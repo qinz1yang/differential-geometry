@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.MayerVietoris
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

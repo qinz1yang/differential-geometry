@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Planar.BranchSlitChart
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

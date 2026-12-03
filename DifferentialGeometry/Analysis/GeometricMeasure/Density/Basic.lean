@@ -15,7 +15,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Me
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitali
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Defs
 
-@[expose] public section
+public section
 
 open Filter Metric Set
 open scoped ENNReal MeasureTheory Topology

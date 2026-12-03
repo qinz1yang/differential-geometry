@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

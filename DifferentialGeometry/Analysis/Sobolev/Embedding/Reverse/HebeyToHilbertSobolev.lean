@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
 
-@[expose] public section
+public section
 
 section
 

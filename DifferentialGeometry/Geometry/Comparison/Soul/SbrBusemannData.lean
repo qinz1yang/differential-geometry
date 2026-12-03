@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

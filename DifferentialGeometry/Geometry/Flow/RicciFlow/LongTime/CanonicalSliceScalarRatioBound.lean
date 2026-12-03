@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HtraceU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanTree
 
-@[expose] public section
+public section
 
 section x_descaf_design_110_23
 

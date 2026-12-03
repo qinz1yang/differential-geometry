@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallTopology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

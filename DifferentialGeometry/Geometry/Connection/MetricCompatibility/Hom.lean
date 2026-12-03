@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 public import DifferentialGeometry.Geometry.Connection.HomBundle.General
 public import DifferentialGeometry.Geometry.Metric.BundleHom
 
-@[expose] public section
+public section
 
 noncomputable section
 

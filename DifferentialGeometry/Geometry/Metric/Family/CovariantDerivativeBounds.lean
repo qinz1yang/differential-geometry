@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

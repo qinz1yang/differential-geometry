@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBou
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

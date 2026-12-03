@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalL
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

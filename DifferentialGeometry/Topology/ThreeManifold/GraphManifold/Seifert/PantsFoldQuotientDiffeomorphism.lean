@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

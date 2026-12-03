@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

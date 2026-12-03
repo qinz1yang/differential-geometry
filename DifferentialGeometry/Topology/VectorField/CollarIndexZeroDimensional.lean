@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.VectorField.IndexTransport
 public import DifferentialGeometry.Topology.VectorField.InteriorIndex
 public import DifferentialGeometry.Topology.VectorField.Pushforward
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

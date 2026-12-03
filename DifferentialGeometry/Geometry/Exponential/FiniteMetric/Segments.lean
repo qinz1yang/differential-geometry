@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

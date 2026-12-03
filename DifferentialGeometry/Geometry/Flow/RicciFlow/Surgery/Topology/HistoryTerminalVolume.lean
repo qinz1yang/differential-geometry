@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingFootprintVolume
 
-@[expose] public section
+public section
 
 noncomputable section
 

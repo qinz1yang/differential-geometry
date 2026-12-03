@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Calculus.Sard
 
-@[expose] public section
+public section
 
 noncomputable section
 

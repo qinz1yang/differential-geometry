@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Maps.CompactFullPreimage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Function

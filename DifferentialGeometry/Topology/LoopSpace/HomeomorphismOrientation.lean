@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.LoopSpace.AffineLift
 public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

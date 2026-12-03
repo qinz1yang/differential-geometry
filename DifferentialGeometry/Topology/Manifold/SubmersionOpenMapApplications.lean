@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

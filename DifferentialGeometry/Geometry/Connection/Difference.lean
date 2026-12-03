@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Conn
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

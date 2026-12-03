@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

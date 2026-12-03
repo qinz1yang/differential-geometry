@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

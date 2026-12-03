@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopTwo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameters
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

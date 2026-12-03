@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.AddCircle
 public import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
 
-@[expose] public section
+public section
 
 section
 

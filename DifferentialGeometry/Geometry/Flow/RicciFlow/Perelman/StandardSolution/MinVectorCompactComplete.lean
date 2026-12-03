@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVector
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RegDomainLimit
 
-@[expose] public section
+public section
 
 section
 

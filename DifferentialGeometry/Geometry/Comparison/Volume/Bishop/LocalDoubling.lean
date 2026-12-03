@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
 public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

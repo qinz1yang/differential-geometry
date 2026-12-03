@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

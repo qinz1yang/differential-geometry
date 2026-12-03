@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

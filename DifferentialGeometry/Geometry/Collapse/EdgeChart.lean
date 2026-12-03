@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

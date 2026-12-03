@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 
-@[expose] public section
+public section
 
 section
 

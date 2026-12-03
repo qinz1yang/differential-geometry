@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
 
-@[expose] public section
+public section
 
 open Set Topology
 

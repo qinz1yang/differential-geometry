@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -93,7 +93,7 @@ end DifferentialGeometry
 end
 end
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -177,7 +177,7 @@ end DifferentialGeometry
 end
 end
 
-@[expose] public section
+public section
 
 noncomputable section
 

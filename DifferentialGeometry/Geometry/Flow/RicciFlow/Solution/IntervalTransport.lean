@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

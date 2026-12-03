@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-@[expose] public section
+public section
 
 noncomputable section
 

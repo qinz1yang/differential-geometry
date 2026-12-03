@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
 
-@[expose] public section
+public section
 
 section
 

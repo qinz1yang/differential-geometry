@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

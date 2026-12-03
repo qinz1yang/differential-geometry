@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

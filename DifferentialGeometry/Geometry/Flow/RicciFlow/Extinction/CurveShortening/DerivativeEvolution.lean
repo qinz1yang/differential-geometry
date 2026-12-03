@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TensorDerivatives
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-@[expose] public section
+public section
 
 section
 

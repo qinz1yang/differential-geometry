@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

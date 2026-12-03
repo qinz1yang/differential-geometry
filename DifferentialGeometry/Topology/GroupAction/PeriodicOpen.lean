@@ -4,7 +4,7 @@ public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Endomorph
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 
-@[expose] public section
+public section
 
 noncomputable section
 

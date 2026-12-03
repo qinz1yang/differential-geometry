@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderIm
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

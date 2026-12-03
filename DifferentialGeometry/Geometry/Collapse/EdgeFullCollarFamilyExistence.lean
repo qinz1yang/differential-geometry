@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

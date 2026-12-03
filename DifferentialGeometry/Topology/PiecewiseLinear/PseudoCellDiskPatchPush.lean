@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightDistance
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.SliceLift
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectedNormalizedCoverJet
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

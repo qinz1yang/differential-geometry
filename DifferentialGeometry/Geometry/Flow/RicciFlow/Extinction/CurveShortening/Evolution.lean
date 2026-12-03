@@ -16,7 +16,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.MovingCurve
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Coercivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

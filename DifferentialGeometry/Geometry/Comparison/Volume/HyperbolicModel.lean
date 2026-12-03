@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

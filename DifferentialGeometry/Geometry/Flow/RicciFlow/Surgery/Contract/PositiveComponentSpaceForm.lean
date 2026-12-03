@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry
 public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature (diffeomorphOfPartialDiffeomorphUniv)
 

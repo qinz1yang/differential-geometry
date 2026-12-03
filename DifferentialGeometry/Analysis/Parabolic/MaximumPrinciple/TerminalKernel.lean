@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 
-@[expose] public section
+public section
 
 section
 

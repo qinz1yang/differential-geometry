@@ -5,7 +5,7 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 public import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Topology.MetricSpace.Holder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

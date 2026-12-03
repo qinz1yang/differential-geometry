@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.Calculus.Sard
 
-@[expose] public section
+public section
 
 noncomputable section
 

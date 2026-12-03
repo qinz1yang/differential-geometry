@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.AlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

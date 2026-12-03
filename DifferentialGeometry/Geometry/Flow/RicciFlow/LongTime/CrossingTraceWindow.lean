@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 public import DifferentialGeometry.Topology.VectorField.CollarNormalization
 public import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalAlternativeTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalBoundsLimit
 
-@[expose] public section
+public section
 
 section
 

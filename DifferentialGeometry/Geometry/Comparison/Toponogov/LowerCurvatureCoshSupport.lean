@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
-@[expose] public section
+public section
 section
 
 noncomputable section

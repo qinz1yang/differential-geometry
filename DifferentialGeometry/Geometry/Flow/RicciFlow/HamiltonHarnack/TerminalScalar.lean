@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
 public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

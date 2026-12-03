@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvature
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

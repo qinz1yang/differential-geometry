@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

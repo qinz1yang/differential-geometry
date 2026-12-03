@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlatComplete
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Convex.GaugeRescale
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 public import DifferentialGeometry.Topology.PlanarJordan.PolarStrip
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

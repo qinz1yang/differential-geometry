@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QueryReserve
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.RicciFlow

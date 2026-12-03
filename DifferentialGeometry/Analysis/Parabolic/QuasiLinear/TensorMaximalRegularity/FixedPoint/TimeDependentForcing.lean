@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set Filter

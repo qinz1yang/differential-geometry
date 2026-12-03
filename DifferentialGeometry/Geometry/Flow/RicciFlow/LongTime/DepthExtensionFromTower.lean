@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -10,7 +10,7 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Topology.Algebra.Order.Field
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

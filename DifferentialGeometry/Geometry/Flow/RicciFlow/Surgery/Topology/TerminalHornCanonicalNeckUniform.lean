@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Topology.Connected.InteriorCollar
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section
 

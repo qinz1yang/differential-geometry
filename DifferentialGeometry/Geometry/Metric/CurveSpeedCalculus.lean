@@ -32,7 +32,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

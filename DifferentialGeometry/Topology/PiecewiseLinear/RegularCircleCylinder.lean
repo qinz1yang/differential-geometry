@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassific
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactRegularNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set Topology
 

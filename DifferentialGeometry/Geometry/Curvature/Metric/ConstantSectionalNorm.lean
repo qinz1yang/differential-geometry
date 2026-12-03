@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantCurvatureNorm
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

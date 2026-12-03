@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaF
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.RawCapsPort
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

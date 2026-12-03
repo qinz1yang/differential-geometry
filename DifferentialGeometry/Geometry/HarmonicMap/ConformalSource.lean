@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace

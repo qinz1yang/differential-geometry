@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 public import DifferentialGeometry.Topology.Manifold.CurveExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

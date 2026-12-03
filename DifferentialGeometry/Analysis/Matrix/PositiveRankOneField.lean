@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Matrix.PositiveRankOne
 
-@[expose] public section
+public section
 
 noncomputable section
 

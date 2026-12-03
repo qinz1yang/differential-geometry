@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-@[expose] public section
+public section
 
 namespace ContinuousLinearMap
 

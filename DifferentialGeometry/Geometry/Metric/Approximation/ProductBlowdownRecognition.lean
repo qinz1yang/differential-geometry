@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBl
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

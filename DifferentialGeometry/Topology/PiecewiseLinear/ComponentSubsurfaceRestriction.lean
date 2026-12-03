@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentSubsurfaceEmbedding
 
-@[expose] public section
+public section
 
 open Set
 

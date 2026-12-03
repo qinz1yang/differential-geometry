@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowAndCutCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

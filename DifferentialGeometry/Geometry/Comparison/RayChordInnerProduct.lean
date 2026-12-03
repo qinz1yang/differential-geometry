@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 public import DifferentialGeometry.Geometry.Comparison.RayChord
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

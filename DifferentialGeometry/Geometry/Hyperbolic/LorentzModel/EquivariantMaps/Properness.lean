@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDom
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
 public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
 
-@[expose] public section
+public section
 
 noncomputable section
 

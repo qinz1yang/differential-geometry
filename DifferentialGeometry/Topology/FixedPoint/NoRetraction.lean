@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 
-@[expose] public section
+public section
 
 open Metric Module
 

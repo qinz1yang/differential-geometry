@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

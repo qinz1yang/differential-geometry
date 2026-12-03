@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set
 

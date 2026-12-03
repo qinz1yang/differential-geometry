@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Thickening
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

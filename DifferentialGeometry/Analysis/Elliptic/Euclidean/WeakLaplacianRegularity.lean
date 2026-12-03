@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 
-@[expose] public section
+public section
 
 section
 

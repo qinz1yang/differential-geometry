@@ -29,7 +29,7 @@ import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.Module.LocallyConvex
 import all Mathlib.Topology.Connected.LocallyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

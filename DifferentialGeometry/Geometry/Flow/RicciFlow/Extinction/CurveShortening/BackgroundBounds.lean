@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

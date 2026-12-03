@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

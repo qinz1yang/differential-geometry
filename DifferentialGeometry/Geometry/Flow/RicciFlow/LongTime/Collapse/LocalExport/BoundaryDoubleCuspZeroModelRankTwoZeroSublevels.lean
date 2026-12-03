@@ -41,7 +41,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsSequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

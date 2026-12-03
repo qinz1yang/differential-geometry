@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShorten
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter Manifold Set

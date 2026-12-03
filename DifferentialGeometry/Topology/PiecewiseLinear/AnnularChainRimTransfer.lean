@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 public import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
-@[expose] public section
+public section
 
 section
 

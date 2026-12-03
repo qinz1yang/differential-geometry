@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

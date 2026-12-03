@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 section
 

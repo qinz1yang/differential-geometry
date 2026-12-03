@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

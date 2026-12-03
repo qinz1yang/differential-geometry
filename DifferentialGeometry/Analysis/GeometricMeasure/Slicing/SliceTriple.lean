@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.IntegerSer
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

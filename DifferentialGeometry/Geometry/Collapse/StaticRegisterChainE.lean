@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegister
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Back
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 
-@[expose] public section
+public section
 
 noncomputable section
 

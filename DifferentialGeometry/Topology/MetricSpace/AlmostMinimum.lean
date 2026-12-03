@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

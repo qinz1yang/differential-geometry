@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 
-@[expose] public section
+public section
 
 section
 

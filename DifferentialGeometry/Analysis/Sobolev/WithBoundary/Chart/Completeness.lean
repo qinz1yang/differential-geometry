@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
 
-@[expose] public section
+public section
 
 section
 

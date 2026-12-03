@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

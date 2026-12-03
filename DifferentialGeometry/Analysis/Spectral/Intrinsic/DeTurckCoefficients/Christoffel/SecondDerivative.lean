@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 public import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelSecondDerivative
 
-@[expose] public section
+public section
 section
 
 open DifferentialGeometry.Geometry.Operator

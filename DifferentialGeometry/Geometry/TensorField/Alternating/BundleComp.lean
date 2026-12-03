@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 
-@[expose] public section
+public section
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology

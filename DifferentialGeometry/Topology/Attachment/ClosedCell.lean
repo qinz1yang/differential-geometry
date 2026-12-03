@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Attachment.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

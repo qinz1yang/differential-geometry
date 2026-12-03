@@ -38,7 +38,7 @@ import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Monoid.Defs
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

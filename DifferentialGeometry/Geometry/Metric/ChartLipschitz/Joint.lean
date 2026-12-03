@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Topology.LipschitzComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

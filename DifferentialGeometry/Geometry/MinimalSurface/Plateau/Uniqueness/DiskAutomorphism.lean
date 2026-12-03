@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniqueness
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

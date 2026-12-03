@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.ExcellentFamily
 public import DifferentialGeometry.Topology.Morse.GraphReplacement
 public import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

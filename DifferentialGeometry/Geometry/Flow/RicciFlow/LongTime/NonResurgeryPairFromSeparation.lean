@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowPersis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

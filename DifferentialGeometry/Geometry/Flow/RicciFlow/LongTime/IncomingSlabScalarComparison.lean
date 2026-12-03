@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

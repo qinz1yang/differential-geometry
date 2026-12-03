@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
-@[expose] public section
+public section
 
 noncomputable section
 

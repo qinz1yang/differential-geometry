@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Basic
 public import DifferentialGeometry.Geometry.Neck.FiniteSelection
 public import DifferentialGeometry.Topology.Manifold.GraphIsotopy
 
-@[expose] public section
+public section
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 

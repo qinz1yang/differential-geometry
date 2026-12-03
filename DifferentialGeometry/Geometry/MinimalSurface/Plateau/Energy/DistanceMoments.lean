@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Scalar
 public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
-@[expose] public section
+public section
 
 section
 

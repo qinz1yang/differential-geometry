@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

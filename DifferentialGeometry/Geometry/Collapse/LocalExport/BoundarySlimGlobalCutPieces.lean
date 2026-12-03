@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSub
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitOfArcPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

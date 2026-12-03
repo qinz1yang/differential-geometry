@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PatchEnumeration
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCarriers
 
-@[expose] public section
+public section
 
 open Set
 

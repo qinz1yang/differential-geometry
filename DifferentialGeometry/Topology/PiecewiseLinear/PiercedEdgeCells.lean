@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskFamilies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

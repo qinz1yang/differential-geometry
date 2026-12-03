@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTo
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerSolidTorusToroidalShell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskCylinderCoordinates
 
-@[expose] public section
+public section
 
 open Set Topology
 

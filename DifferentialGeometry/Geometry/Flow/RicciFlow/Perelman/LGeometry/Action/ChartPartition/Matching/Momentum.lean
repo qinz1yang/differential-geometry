@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Topology.Manifold.CurveChart.InitialSegment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

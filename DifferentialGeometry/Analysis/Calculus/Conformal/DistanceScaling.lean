@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Up
 public import DifferentialGeometry.Geometry.Metric.Family.CurveDistance
 public import DifferentialGeometry.Geometry.Metric.Family.MovingEndpoints
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 
-@[expose] public section
+public section
 
 section
 

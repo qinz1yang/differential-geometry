@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvatu
 public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
 public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

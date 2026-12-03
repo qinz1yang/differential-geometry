@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointCoordinates
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

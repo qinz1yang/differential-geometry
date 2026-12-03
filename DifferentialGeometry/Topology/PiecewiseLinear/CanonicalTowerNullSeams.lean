@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurfaceNullSeams
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 

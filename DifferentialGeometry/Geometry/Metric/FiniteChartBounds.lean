@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 public import DifferentialGeometry.Geometry.Metric.SourceCoefficients
 
-@[expose] public section
+public section
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

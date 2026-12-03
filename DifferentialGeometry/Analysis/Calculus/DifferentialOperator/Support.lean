@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Manifold ContDiff Topology

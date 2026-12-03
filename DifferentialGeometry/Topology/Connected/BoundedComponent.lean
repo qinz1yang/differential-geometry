@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Bounded
 
-@[expose] public section
+public section
 
 open Set Bornology
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import DifferentialGeometry.Analysis.Convex.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

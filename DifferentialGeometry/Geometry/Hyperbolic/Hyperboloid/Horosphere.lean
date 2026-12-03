@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Busemann
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

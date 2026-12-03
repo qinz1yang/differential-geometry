@@ -22,7 +22,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Me
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Module Set Metric
 open scoped CompactlySupported ENNReal NNReal Topology

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsDef
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

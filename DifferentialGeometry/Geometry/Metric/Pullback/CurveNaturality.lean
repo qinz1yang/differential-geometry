@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 public import DifferentialGeometry.Geometry.Curvature.Curve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

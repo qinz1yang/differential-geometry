@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Quadratic
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
 public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

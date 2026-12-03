@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactExcessCrossings
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceMeetsMeridians
 
-@[expose] public section
+public section
 
 open Set Topology
 

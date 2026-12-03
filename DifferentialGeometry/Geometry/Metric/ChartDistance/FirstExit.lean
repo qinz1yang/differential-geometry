@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 section
 

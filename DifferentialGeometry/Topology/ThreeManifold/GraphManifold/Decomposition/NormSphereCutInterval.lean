@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitSphereApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecStep
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

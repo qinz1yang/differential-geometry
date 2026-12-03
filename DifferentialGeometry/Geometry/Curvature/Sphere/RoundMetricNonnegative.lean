@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Curvature.SectionalBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappaFromDepth
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

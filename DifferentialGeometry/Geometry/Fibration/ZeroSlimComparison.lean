@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
 
-@[expose] public section
+public section
 
 section OverlapBindingZeroComparisonSource
 

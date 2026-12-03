@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 public import DifferentialGeometry.Topology.Connected.ClosedAttachments
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 
-@[expose] public section
+public section
 
 open Set
 

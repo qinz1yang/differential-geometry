@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
 public import DifferentialGeometry.Topology.Attachment.TransitionGluing.Overlap
 
-@[expose] public section
+public section
 
 section
 

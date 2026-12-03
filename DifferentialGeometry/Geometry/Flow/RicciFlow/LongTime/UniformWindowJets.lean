@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

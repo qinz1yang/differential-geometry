@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

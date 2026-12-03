@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Histor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

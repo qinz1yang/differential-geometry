@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Topology.Manifold.Orientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

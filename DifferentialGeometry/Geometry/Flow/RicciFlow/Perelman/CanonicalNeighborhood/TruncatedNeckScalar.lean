@@ -17,7 +17,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

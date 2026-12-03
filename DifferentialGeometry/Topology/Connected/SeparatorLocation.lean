@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Connected.Separation
 
-@[expose] public section
+public section
 
 open Set
 

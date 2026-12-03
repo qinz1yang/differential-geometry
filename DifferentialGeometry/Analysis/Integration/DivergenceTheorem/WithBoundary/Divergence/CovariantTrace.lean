@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 public import DifferentialGeometry.Geometry.Operator.Divergence
 public import DifferentialGeometry.Geometry.Operator.DivergenceNaturality
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 

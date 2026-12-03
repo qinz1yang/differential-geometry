@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
-@[expose] public section
+public section
 
 noncomputable section
 

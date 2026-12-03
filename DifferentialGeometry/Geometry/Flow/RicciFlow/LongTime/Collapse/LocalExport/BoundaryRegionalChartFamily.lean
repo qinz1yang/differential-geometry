@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

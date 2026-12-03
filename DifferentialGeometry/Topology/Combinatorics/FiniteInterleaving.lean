@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Nat.SuccPred
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-@[expose] public section
+public section
 
 section
 

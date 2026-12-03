@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointBufferedCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

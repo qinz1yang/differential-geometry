@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.ContinuousMap.Compact
 public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
-@[expose] public section
+public section
 
 open Set
 open scoped NNReal ENNReal

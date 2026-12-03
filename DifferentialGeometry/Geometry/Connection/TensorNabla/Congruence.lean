@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 public import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
 public import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 

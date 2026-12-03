@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

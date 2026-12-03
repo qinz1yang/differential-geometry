@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 
-@[expose] public section
+public section
 
 noncomputable section
 

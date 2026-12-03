@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricHomology
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

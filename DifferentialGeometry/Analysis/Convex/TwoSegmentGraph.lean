@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

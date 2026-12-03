@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

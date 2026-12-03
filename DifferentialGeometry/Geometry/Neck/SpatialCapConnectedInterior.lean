@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Topology.Connected.InteriorUnion
 public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 
-@[expose] public section
+public section
 
 noncomputable section
 

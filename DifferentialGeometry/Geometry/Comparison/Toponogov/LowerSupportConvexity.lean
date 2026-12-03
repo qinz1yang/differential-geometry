@@ -8,7 +8,7 @@ public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

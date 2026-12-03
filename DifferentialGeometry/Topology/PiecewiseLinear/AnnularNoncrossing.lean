@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSameSideObstruction
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
 
-@[expose] public section
+public section
 
 open Set Topology
 

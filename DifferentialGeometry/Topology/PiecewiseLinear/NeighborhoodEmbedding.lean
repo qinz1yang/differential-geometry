@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborho
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
-@[expose] public section
+public section
 
 open Set Topology
 

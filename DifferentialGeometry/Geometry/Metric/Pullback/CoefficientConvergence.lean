@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullbac
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 section
 

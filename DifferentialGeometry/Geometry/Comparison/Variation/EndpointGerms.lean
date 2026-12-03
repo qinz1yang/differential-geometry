@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 
-@[expose] public section
+public section
 
 noncomputable section
 

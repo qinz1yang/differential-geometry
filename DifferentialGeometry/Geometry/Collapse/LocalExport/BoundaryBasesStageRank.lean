@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSt
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

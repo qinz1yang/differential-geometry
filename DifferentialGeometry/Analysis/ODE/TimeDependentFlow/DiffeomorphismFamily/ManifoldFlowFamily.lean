@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.Hartman
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

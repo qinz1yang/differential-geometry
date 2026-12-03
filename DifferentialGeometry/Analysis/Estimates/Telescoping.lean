@@ -4,7 +4,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Real.Basic
 public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

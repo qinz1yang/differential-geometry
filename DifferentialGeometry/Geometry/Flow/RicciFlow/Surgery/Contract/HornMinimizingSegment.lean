@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

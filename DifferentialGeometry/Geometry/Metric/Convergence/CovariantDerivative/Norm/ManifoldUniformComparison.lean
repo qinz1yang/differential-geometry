@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

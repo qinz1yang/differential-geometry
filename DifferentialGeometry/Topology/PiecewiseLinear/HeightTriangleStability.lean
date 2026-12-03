@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleFiber
 
-@[expose] public section
+public section
 
 section
 

@@ -17,7 +17,7 @@ import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 open Bundle
 open scoped Manifold ContDiff

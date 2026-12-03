@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Topology.Manifold
 

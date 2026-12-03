@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.GroupTheory.Perm.Fin
 
-@[expose] public section
+public section
 
 namespace Module.Basis
 

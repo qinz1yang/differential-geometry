@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.MetricSpace.InjectivePath
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPathTopology
 public import DifferentialGeometry.Topology.PlanarJordan.StripExtension
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped Topology ContDiff

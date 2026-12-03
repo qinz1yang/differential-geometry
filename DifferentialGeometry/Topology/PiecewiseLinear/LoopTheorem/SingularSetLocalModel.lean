@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetTriangulation
 
-@[expose] public section
+public section
 
 section SingularSetChartGermFold
 

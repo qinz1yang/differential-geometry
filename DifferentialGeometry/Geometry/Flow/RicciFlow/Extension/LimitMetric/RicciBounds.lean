@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

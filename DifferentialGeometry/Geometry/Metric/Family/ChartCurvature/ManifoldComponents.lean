@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.CovariantDeri
 public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

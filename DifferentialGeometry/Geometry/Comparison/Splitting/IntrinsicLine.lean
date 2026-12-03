@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.Busemann
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.OperatorNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection

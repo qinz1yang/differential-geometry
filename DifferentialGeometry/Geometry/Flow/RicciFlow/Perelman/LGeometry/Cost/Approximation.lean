@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

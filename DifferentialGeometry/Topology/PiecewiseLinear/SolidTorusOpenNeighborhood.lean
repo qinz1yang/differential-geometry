@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.Topology.Instances.ENat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleSolidTorus
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

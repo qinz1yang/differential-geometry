@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExpandedSquareCrossi
 public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedBaseArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedFillingEnlargement
 
-@[expose] public section
+public section
 
 open Set
 

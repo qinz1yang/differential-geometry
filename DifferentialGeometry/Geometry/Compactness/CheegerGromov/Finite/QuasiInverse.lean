@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Che
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullback
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuasiInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

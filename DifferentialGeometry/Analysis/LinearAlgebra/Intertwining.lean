@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

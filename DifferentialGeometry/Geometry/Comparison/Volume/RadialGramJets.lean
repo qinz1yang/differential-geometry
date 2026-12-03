@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialJacobiJets
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurveJets
 
-@[expose] public section
+public section
 
 noncomputable section
 

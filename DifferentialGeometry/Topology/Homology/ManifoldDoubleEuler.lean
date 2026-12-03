@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.Manifold
 public import DifferentialGeometry.Topology.Homology.ManifoldBoundary
 public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

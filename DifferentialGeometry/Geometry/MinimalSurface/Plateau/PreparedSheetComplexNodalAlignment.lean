@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

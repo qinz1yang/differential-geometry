@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PlanarJordan.ArcAccess
 public import DifferentialGeometry.Topology.PlanarJordan.GraphSubdivision
 
-@[expose] public section
+public section
 
 open Set Schoenflies
 open DifferentialGeometry.Topology.PlanarJordan DifferentialGeometry.Topology.PiecewiseLinear

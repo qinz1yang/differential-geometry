@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDiskLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusDisjointCircleFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

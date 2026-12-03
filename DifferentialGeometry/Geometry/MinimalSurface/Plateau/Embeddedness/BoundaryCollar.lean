@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 public import DifferentialGeometry.Geometry.Boundary.Collar
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

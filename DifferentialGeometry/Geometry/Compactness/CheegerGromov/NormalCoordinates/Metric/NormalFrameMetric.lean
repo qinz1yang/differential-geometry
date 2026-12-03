@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

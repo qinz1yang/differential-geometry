@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthLateExtension
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

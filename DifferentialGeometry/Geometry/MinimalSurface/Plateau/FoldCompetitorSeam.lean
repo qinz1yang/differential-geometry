@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalFoldComp
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCei
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

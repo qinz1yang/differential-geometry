@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 
-@[expose] public section
+public section
 
 noncomputable section
 

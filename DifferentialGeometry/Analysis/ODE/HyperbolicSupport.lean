@@ -12,7 +12,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

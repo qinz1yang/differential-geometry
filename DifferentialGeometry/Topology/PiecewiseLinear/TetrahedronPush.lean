@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskStraightening
 
-@[expose] public section
+public section
 
 open Set
 

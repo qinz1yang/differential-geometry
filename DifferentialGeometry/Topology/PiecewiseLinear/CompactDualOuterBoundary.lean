@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSepa
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualStructure
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterCarrier
 
-@[expose] public section
+public section
 
 open Set Topology
 

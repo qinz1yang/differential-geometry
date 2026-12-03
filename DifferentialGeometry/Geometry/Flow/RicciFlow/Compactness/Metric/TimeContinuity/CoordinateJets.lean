@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrizati
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

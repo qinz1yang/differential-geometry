@@ -37,7 +37,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.NhdsWithin
 
-@[expose] public section
+public section
 
 noncomputable section
 

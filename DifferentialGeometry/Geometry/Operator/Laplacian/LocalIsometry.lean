@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalPullback
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

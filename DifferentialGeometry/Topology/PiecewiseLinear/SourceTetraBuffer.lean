@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceFaceTorusModel
 
-@[expose] public section
+public section
 
 open Set
 

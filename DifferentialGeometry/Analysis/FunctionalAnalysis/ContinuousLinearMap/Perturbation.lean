@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.GCongr
 
-@[expose] public section
+public section
 
 open Filter Topology
 

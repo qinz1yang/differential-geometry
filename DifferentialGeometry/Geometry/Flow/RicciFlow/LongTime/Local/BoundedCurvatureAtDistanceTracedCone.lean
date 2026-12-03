@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Topology.MetricSpace.Completion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

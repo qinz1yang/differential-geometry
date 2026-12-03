@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

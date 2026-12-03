@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

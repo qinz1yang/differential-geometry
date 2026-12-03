@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

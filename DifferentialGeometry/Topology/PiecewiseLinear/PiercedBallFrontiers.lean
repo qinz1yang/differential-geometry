@@ -10,7 +10,7 @@ public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Set Topology
 

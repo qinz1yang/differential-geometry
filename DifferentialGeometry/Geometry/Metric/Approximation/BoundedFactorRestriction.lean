@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Topology.MetricSpace.CoarseGap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

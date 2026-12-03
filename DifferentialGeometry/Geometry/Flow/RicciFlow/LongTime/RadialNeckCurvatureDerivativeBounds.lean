@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemann
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
 
-@[expose] public section
+public section
 section x_descaf_design_110_07
 
 set_option autoImplicit false

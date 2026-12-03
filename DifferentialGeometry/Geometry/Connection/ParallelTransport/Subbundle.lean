@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

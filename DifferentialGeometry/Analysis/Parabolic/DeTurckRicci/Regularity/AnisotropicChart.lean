@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
 
-@[expose] public section
+public section
 
 section
 

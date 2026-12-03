@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.MetricSpace.CompactBaseIsometry
 public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

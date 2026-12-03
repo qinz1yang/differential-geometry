@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactArcEndpoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterIncidence
 
-@[expose] public section
+public section
 
 open Set
 

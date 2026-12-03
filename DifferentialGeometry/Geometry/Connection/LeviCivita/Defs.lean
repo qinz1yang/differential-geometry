@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

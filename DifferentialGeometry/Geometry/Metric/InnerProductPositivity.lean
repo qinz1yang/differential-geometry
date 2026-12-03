@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

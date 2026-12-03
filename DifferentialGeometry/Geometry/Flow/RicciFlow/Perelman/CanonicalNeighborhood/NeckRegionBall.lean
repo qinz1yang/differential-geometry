@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

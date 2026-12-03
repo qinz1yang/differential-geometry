@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

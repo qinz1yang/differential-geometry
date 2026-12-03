@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
 public import DifferentialGeometry.Topology.PlanarJordan.PolygonalCrosscut
 
-@[expose] public section
+public section
 
 open Set
 

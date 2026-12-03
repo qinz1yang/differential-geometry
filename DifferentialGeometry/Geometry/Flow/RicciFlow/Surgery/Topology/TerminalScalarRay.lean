@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.UniformBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

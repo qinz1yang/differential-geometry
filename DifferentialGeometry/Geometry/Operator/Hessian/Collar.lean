@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

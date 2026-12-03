@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Piecewise
 
-@[expose] public section
+public section
 
 section
 

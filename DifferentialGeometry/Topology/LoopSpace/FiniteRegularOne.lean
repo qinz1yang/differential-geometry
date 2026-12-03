@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
 
-@[expose] public section
+public section
 
 noncomputable section
 

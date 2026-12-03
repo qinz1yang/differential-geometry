@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

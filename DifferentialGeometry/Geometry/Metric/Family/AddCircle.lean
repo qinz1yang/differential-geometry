@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.AddCircle
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 noncomputable section
 

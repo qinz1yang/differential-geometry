@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.IntegrationByParts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.ReloweringFlux
 
-@[expose] public section
+public section
 
 noncomputable section
 

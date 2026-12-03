@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

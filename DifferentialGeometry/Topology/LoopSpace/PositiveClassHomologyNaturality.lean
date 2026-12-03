@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
 
-@[expose] public section
+public section
 
 noncomputable section
 

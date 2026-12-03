@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceCarrying
 
-@[expose] public section
+public section
 
 open Set Topology
 

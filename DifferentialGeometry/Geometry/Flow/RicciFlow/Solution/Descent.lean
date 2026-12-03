@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegular
 public import DifferentialGeometry.Geometry.Metric.Family.Descent
 public import DifferentialGeometry.Geometry.Metric.Quotient
 
-@[expose] public section
+public section
 
 noncomputable section
 

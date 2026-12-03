@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProdu
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

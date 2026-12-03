@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace Analysis

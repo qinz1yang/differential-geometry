@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 
-@[expose] public section
+public section
 section
 
 open Set Topology

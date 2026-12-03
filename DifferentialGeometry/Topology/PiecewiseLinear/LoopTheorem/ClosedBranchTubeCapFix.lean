@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeCrosscuts
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectorDisks
 
-@[expose] public section
+public section
 
 open Set
 

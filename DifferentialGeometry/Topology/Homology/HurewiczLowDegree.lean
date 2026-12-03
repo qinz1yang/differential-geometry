@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClos
 public import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-@[expose] public section
+public section
 
 noncomputable section
 

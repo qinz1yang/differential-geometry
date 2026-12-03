@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterizati
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 public import DifferentialGeometry.Geometry.Connection.Hessian
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

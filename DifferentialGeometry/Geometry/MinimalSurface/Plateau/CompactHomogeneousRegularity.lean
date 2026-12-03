@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.UniformCharts
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
-@[expose] public section
+public section
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

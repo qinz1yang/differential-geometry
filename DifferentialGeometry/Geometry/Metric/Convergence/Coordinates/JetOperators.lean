@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformParam
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory

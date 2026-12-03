@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureO
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

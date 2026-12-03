@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

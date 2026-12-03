@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoveringEdgeCel
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCellIntersections
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexEdgePasting
 
-@[expose] public section
+public section
 
 open Set Topology Function
 

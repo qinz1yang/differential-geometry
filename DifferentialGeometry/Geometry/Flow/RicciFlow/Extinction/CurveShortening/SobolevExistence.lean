@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (radius)
 

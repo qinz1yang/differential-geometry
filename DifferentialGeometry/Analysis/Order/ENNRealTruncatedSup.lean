@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Basic.ENNReal.Real
 
-@[expose] public section
+public section
 
 open scoped ENNReal
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
 public import DifferentialGeometry.Topology.Attachment.ClosedCell
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

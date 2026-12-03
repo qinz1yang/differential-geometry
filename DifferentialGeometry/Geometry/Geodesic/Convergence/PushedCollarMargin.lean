@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimiz
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MovingPairingLimit
 public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

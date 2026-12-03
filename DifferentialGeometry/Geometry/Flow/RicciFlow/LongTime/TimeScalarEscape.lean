@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeBoundedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

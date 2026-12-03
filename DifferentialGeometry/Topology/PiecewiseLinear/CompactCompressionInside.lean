@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionCa
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

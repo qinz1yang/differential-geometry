@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Join
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

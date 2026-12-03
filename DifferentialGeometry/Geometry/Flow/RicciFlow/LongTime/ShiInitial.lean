@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

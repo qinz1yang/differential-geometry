@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelSeamPiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelSeamPorts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

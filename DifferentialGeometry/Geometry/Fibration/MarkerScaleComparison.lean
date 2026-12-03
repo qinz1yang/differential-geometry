@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
 public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Da
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow

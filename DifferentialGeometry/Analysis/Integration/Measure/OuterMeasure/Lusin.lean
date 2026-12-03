@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.Reg
 public import Mathlib.MeasureTheory.Function.Egorov
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped ENNReal Topology

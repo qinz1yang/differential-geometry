@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPlaneChart
 
-@[expose] public section
+public section
 
 open Set Topology
 

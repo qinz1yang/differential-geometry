@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 
-@[expose] public section
+public section
 
 
 noncomputable section

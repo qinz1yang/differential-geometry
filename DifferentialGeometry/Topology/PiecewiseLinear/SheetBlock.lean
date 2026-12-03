@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockRecentre
 public import DifferentialGeometry.Topology.ContinuousMap.Fiber
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

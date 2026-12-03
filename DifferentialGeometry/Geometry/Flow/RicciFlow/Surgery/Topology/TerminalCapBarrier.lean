@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckNormalization
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergenceRatio
 
-@[expose] public section
+public section
 
 section
 

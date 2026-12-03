@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Constan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalBounds
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

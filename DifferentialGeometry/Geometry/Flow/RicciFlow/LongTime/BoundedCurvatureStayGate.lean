@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
 
-@[expose] public section
+public section
 section x_descaf_design_110_29
 
 open DifferentialGeometry.CheegerGromovCompactness

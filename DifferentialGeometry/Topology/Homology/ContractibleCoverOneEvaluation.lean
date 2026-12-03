@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
 public import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
 
-@[expose] public section
+public section
 
 noncomputable section
 

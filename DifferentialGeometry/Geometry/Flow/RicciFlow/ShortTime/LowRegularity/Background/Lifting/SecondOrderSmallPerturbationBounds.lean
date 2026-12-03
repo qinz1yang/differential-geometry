@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 
-@[expose] public section
+public section
 
 noncomputable section
 

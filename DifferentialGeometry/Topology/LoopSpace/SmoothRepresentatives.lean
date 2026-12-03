@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
 public import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 
-@[expose] public section
+public section
 
 noncomputable section
 

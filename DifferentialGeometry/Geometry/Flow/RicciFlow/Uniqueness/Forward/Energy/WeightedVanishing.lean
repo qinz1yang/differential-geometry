@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
-@[expose] public section
+public section
 
 noncomputable section
 

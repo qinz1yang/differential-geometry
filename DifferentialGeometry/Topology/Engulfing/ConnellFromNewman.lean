@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.CellEngulfing
 public import DifferentialGeometry.Topology.Engulfing.ConnellCover
 public import DifferentialGeometry.Topology.Sphere.TwoOpenCells
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.Chart.Defs
 public import DifferentialGeometry.Geometry.Curvature.AmbientNeckChartLeastRicci
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

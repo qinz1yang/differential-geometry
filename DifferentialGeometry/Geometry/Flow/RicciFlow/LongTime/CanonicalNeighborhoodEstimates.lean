@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

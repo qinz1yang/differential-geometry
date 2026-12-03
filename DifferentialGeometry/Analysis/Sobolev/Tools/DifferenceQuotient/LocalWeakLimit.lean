@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Analysis.Sobolev.DifferenceQuotient.WeakDerivativeExistence
 
-@[expose] public section
+public section
 
 section WeakLimitBody
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainRow
 public import DifferentialGeometry.Geometry.Fibration.StageEdgePlanes
 public import DifferentialGeometry.Geometry.Fibration.StageSlimPlanes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

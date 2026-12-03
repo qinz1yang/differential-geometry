@@ -50,7 +50,7 @@ import all Mathlib.Topology.Algebra.Group.Quotient
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

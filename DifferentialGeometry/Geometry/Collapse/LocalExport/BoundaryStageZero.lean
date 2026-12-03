@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCh
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalCornerDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

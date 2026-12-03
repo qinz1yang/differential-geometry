@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
 
-@[expose] public section
+public section
 
 section ComponentPartitionEquivalenceBody
 

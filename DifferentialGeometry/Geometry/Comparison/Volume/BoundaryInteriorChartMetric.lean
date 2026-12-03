@@ -44,7 +44,7 @@ public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
-@[expose] public section
+public section
 
 section
 

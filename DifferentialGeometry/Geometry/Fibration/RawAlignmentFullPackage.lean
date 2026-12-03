@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplicatio
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

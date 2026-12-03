@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

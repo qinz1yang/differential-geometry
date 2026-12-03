@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

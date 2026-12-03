@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossReg
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingPrecomp
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomy
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

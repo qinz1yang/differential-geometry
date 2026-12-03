@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThre
 public import DifferentialGeometry.Geometry.Affine.Crystallographic.CrystallographicRestriction
 public import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

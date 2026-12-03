@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomology
 public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
 public import DifferentialGeometry.Topology.Homology.SmallChains.Union
 
-@[expose] public section
+public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

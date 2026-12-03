@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 

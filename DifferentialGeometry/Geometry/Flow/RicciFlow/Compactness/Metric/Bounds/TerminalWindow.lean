@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.St
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
-@[expose] public section
+public section
 
 section
 

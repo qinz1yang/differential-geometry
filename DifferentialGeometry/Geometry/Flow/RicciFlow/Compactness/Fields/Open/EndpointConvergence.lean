@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.EndpointConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

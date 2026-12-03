@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Geometry.Curve.Frenet
 
-@[expose] public section
+public section
 
 noncomputable section
 

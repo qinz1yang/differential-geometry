@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 
-@[expose] public section
+public section
 
 open Set
 

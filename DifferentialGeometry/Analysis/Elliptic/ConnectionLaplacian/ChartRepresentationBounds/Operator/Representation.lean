@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

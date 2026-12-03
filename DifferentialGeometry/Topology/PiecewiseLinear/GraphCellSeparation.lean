@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphMarkedPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualFaceRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetRecognitionOfTiling
 
-@[expose] public section
+public section
 
 open Set Function Topology
 

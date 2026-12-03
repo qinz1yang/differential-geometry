@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Topology.Sequences.DiagonalChoice
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
 
-@[expose] public section
+public section
 
 section HornSliceSeparatedSides
 

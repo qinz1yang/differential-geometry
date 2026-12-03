@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

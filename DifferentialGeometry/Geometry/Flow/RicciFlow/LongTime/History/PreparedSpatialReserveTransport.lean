@@ -8,7 +8,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.OwnThresholdDerivatives
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

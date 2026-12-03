@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.RieszRepresentation
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.DeformationIntegral
 
-@[expose] public section
+public section
 open Set Filter MeasureTheory Function
 open scoped Topology ENNReal NNReal CompactlySupported BoundedContinuousFunction
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.SmoothMax
 public import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
 
-@[expose] public section
+public section
 
 open Set
 

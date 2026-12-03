@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelHomologyCarry
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicMeridianSystem
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianLongitude
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

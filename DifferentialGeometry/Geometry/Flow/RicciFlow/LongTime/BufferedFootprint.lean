@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
 
-@[expose] public section
+public section
 
 section
 open DifferentialGeometry.CheegerGromovCompactness

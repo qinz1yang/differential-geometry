@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

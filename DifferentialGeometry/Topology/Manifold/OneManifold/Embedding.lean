@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Handle.Manifold
 
-@[expose] public section
+public section
 
 open Set Function
 set_option autoImplicit false

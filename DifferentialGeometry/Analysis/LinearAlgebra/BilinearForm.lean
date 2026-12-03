@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 namespace LinearMap.BilinForm
 

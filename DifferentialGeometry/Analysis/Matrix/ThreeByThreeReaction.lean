@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

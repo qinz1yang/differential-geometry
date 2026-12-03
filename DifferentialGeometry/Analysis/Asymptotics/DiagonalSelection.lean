@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 
-@[expose] public section
+public section
 
 
 

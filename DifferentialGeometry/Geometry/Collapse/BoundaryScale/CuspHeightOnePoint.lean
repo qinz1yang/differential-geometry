@@ -37,7 +37,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 public import DifferentialGeometry.Geometry.Metric.BasicBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 public import DifferentialGeometry.Topology.UniformSpace.ProperMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

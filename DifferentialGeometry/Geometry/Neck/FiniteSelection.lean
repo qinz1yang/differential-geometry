@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCollar
 public import DifferentialGeometry.Topology.Combinatorics.IntersectionChain
 public import DifferentialGeometry.Topology.MetricSpace.SeparatedCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

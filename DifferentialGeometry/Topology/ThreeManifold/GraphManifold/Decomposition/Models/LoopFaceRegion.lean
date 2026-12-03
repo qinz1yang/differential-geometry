@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallSpherePartition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopProjectionSigns
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

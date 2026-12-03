@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Maps.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

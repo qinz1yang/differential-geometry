@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.Fo
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.StrictSignedTraceLift
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

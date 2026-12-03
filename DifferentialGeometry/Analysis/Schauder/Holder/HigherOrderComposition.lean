@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Topology NNReal

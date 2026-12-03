@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Klein.Defs
 public import DifferentialGeometry.Geometry.Metric.Klein.Metric
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

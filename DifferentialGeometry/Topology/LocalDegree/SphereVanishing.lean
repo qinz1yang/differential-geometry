@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.LocalDegree.SphereHomology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Metric

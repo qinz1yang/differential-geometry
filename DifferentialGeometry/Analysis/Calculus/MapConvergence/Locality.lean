@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Sets.Opens
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
-@[expose] public section
+public section
 
 section
 

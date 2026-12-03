@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Coordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ElementaryGroups
 
-@[expose] public section
+public section
 
 noncomputable section
 

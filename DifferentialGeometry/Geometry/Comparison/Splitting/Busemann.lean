@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelMetric
 
-@[expose] public section
+public section
 
 section
 

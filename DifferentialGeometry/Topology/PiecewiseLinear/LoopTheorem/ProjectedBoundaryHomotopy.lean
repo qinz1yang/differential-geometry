@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalMode
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 
-@[expose] public section
+public section
 
 open Set Topology
 

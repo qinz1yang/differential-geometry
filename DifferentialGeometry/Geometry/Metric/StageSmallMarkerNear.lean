@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

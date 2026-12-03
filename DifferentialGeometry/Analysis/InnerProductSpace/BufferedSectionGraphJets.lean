@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContraction
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped BigOperators InnerProductSpace

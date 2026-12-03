@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationT
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 
-@[expose] public section
+public section
 
 open Set
 

@@ -34,7 +34,7 @@ import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

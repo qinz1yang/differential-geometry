@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDef
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 public import DifferentialGeometry.Geometry.Metric.Convergence.CkErr
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

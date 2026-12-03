@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceInd
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AttachmentIndependence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

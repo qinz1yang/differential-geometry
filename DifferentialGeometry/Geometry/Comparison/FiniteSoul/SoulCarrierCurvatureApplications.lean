@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvature
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

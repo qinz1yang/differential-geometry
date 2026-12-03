@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Boundary.UniformGradientFlow
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Topology.Manifold.FlowInjectivity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

@@ -44,7 +44,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTop
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingInwardMotion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingInwardPreprocessing
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Local.Manifold
 public import DifferentialGeometry.Topology.SimplicialComplex.FaceLinkLocalEuler
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

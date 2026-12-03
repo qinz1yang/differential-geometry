@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 
-@[expose] public section
+public section
 
 open Set
 

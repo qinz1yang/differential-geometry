@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
-@[expose] public section
+public section
 
 noncomputable section
 

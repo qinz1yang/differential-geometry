@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 
-@[expose] public section
+public section
 
 section
 

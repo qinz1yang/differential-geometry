@@ -5,7 +5,7 @@ public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Normed.Group.Real
 
-@[expose] public section
+public section
 
 section
 

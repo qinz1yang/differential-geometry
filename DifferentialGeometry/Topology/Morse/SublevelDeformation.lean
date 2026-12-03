@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.Homotopy.EquivUnder
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.DescendingField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

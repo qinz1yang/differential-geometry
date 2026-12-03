@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Singular
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionClauses
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallProductBlockPerturbation
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

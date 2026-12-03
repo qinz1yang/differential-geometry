@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Compactness.LocallyFinite
 
-@[expose] public section
+public section
 
 open Set Topology
 

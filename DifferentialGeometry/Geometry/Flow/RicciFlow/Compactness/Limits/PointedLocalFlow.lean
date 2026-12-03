@@ -29,7 +29,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.CheegerGromovCompactness

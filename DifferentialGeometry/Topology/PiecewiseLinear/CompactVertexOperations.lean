@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMouthAvoidance
 
-@[expose] public section
+public section
 
 open Set Topology
 

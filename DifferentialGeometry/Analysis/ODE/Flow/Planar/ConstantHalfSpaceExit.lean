@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
 
-@[expose] public section
+public section
 
 section
 

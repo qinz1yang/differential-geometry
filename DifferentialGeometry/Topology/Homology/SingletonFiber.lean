@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

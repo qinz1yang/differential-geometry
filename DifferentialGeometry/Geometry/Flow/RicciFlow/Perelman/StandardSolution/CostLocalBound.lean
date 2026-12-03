@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Topology.Compactness.LocallyBounded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -111,7 +111,7 @@ end DifferentialGeometry.RicciFlow
 
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

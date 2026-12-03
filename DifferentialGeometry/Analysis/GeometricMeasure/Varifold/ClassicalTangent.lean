@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.CanonicalRepresentative
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal CompactlySupported

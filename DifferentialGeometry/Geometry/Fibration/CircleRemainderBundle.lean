@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Compactness.RelativeFrontier
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

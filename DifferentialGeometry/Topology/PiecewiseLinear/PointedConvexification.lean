@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.Homogeneity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
 
-@[expose] public section
+public section
 
 open Set Topology
 

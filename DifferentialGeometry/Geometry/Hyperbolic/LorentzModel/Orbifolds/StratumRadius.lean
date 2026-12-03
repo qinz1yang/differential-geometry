@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Strata
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.FixedPoint
 
-@[expose] public section
+public section
 
 noncomputable section
 

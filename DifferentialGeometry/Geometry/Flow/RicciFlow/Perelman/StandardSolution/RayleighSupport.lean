@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

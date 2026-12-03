@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

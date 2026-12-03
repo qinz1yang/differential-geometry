@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSou
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

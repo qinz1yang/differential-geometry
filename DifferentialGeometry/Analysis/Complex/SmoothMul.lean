@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-@[expose] public section
+public section
 
 section
 

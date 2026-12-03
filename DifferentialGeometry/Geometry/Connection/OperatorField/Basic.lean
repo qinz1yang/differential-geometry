@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Connection

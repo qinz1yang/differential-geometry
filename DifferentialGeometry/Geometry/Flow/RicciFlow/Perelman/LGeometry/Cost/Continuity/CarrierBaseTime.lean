@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 public import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

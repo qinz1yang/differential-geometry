@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBa
 public import DifferentialGeometry.Topology.Attachment.ClosedCell
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

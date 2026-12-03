@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

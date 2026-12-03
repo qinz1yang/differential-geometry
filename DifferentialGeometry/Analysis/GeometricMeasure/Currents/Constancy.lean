@@ -16,7 +16,7 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDeri
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter Set Metric
 open scoped ContDiff ENNReal NNReal Topology

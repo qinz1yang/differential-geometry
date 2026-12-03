@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
 
-@[expose] public section
+public section
 
 section
 

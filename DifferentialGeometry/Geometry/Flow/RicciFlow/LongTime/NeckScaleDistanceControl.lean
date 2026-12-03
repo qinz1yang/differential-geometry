@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
 public import DifferentialGeometry.Analysis.Calculus.OrderedRingBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

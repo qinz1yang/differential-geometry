@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 
-@[expose] public section
+public section
 
 open Set
 

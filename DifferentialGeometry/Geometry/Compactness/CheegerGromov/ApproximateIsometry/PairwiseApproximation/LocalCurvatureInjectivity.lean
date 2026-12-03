@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.CapturedSets
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.MetricConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

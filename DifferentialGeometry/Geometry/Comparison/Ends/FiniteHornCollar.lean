@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

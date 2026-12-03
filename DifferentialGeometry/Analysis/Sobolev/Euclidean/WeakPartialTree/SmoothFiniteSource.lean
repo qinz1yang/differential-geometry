@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
 public import Mathlib.Data.Fin.Tuple.Basic
 
-@[expose] public section
+public section
 
 section
 

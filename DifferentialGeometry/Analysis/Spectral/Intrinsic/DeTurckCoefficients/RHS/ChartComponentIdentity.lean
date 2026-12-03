@@ -12,7 +12,7 @@ import all Mathlib.Data.FunLike.IsApply
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceNeighborhood
 public import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

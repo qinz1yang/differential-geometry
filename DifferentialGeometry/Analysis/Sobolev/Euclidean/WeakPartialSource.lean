@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCutoffRadius
 
-@[expose] public section
+public section
 
 section
 

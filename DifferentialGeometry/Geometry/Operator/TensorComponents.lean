@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
-@[expose] public section
+public section
 
 noncomputable section
 

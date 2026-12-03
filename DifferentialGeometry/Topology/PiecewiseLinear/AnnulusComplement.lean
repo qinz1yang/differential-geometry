@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import DifferentialGeometry.Topology.PartitionOfUnity.Derivative
 
-@[expose] public section
+public section
 
 open Set MeasureTheory
 open scoped ContDiff Manifold Topology

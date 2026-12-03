@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
 
-@[expose] public section
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

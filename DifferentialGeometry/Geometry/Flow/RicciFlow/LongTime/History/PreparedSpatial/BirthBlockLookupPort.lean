@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

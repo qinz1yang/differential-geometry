@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
 public import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
 import all DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

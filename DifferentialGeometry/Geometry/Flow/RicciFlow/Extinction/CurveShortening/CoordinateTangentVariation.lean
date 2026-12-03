@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.TangentVa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalLift
 public import DifferentialGeometry.Geometry.Curve.Curvature
 
-@[expose] public section
+public section
 
 noncomputable section
 

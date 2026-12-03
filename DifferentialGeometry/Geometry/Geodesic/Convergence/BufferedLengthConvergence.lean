@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.MetricUnitCompa
 public import DifferentialGeometry.Geometry.Metric.Convergence.DistanceStability
 import all DifferentialGeometry.Geometry.Geodesic.Convergence.MetricUnitCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

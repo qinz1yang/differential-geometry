@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.ManifoldCapDuality
 
-@[expose] public section
+public section
 
 noncomputable section
 

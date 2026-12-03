@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold Topology Convex

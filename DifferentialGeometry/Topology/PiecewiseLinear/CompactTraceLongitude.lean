@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceDegree
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianLongitude
 
-@[expose] public section
+public section
 
 open Set Topology
 

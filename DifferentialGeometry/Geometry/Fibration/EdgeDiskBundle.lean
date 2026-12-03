@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeComponents
 public import DifferentialGeometry.Geometry.Fibration.EdgeBaseDiskBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

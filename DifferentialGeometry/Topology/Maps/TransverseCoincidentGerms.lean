@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHal
 public import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

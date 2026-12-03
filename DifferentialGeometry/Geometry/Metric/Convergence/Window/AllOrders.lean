@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

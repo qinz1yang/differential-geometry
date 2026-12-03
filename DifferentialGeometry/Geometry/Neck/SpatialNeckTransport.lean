@@ -4,7 +4,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
 public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

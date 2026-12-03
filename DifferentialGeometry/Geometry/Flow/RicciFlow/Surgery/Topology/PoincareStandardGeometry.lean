@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 
-@[expose] public section
+public section
 
 section DiscardedCoreGeometrySource
 

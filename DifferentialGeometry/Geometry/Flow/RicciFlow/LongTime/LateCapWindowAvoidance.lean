@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparat
 public import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

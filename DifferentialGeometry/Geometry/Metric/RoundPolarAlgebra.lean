@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import DifferentialGeometry.Geometry.Metric.Radial
 
-@[expose] public section
+public section
 
 open scoped InnerProductSpace
 

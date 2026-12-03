@@ -8,7 +8,7 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.Topology.ClosedBall.Complement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

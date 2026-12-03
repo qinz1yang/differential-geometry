@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

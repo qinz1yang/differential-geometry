@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSeparationBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBallExterior
 
-@[expose] public section
+public section
 
 section
 

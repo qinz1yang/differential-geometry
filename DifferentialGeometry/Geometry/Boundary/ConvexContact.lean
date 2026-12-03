@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

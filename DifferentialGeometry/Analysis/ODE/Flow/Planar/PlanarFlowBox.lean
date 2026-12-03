@@ -6,7 +6,7 @@ public import Mathlib.Dynamics.Flow
 public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric

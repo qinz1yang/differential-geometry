@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesg
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCrosscut
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

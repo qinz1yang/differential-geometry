@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
 
-@[expose] public section
+public section
 
 open Set
 

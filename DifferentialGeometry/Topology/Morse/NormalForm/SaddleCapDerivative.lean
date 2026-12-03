@@ -46,7 +46,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold

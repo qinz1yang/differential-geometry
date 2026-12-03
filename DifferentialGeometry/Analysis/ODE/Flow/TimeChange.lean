@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 
-@[expose] public section
+public section
 
 section
 

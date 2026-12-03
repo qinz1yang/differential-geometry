@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.C
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsSummandContinuityIntegrability
 
-@[expose] public section
+public section
 
 noncomputable section
 

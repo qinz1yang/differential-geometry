@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorPa
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
 
-@[expose] public section
+public section
 
 section
 

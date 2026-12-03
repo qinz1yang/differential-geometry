@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 noncomputable section
 

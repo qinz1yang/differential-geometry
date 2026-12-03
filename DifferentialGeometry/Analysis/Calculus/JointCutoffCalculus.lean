@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.NormalizedScale
 public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 public import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
 public import DifferentialGeometry.Topology.Maps.OpenMap
 public import DifferentialGeometry.Topology.Manifold.Boundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.CriticalPoints
 public import DifferentialGeometry.Topology.Connected.FiniteSeparation
 public import DifferentialGeometry.Topology.Order.RegularLevelSeparation
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

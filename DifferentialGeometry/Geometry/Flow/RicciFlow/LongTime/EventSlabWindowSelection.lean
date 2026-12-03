@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

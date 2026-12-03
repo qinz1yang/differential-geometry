@@ -4,7 +4,7 @@ public import Mathlib.Data.Prod.Lex
 public import Mathlib.Data.Sum.Order
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

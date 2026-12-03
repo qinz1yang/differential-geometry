@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 
-@[expose] public section
+public section
 
 noncomputable section
 

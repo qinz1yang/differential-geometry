@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set MeasureTheory MeasureTheory.Measure

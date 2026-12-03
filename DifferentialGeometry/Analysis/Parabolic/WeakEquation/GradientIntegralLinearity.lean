@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Analysis.Normed.Module.Connected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

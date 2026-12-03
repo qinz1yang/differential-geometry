@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualVertexCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

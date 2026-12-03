@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalarTransfer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

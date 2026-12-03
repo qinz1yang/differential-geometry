@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 
-@[expose] public section
+public section
 
 noncomputable section
 

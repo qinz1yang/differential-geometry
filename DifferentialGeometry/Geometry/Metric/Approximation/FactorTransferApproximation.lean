@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproxim
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

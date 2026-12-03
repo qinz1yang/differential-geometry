@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Interpolation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
 
-@[expose] public section
+public section
 
 noncomputable section
 

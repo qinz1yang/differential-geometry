@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-@[expose] public section
+public section
 
 section
 

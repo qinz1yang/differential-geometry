@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
-@[expose] public section
+public section
 
 noncomputable section
 

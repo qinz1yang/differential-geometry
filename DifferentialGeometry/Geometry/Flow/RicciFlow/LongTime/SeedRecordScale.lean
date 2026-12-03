@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cuto
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

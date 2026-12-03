@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Tensor0SBundle

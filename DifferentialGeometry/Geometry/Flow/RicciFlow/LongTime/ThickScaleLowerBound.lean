@@ -20,7 +20,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

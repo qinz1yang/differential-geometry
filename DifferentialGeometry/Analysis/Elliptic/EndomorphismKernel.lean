@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 
-@[expose] public section
+public section
 
 section
 

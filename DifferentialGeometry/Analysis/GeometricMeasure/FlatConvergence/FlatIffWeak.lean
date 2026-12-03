@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryRe
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.TopDimensionalApproximation
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

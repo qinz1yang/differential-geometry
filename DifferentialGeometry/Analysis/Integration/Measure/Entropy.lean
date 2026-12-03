@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
 public import DifferentialGeometry.Geometry.Metric.Approximation.InverseMetricApproximationBall
 
-@[expose] public section
+public section
 
 noncomputable section
 

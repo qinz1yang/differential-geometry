@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.MeasureTheory.Measure.Prod
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

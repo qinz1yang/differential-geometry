@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Tangent
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-@[expose] public section
+public section
 
 section
 

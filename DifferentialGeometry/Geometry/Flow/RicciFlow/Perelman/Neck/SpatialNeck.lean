@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Neck.PrecisionMonotonicity
 public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

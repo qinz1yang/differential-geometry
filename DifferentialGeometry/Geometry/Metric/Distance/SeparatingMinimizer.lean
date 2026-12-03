@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 public import DifferentialGeometry.Topology.MetricSpace.MinimizingCrossing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

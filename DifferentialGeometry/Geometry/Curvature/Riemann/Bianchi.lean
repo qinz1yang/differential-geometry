@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Su
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

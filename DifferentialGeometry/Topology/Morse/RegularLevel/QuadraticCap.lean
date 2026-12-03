@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 public import DifferentialGeometry.Topology.Morse.RegularLevel.HeightComponents
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff

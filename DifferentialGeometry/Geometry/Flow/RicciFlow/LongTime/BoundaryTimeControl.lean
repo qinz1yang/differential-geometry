@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Analysis.Calculus.Subsequence
 public import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

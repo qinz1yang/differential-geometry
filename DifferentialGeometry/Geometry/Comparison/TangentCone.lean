@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
 public import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
 public import DifferentialGeometry.Geometry.Metric.TangentCone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

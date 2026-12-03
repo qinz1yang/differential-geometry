@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

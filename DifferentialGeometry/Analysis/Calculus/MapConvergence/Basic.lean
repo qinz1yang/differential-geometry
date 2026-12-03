@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inequalities
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Defs
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

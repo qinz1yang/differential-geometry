@@ -11,7 +11,7 @@ public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Topology.Morse.Defs
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 
-@[expose] public section
+public section
 
 open scoped Topology Manifold ContDiff
 

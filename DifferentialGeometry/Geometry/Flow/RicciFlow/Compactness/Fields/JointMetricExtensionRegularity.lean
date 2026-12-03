@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.So
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

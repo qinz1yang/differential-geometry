@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostBoundaryDis
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
 public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
 
-@[expose] public section
+public section
 
 section OutermostCircleCrosscut
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
 public import DifferentialGeometry.Topology.Maps.FiniteFiber
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

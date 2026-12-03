@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTracePrimitiveHomology
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeWeighted
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

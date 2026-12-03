@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.SlimRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

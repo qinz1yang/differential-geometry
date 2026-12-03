@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

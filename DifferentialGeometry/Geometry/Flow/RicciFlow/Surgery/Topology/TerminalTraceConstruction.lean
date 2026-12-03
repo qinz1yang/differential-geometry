@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Back
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 public import DifferentialGeometry.Analysis.ODE.Riccati
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SmoothSolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

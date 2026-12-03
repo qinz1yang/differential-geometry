@@ -5,7 +5,7 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 section
 open Set Metric

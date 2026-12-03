@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.ContinuousMap.Compact
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoRe
 public import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
 public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

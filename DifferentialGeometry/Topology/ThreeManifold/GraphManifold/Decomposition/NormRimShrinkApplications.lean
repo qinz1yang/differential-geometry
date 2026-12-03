@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSidesApplications
 import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereCertificate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

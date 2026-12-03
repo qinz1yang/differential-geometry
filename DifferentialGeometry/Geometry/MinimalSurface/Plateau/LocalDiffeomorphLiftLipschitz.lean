@@ -28,7 +28,7 @@ import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

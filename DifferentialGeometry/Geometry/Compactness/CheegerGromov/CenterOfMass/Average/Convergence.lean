@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

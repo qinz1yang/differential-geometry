@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
 
-@[expose] public section
+public section
 
 noncomputable section
 

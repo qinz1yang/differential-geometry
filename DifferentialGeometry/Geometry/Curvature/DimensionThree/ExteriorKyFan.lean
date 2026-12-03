@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
 import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

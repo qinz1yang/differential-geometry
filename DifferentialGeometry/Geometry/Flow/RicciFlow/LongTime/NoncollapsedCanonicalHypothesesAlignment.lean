@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagona
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

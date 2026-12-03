@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

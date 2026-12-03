@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 section
 

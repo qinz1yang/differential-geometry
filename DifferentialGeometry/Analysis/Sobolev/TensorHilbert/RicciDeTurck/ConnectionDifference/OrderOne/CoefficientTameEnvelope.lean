@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

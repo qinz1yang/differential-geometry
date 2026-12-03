@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 public import DifferentialGeometry.Geometry.Operator.WithBoundary.TimeLaplacian
 
-@[expose] public section
+public section
 
 noncomputable section
 

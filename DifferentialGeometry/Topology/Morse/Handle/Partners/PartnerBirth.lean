@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.LocalInverse
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

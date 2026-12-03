@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeS
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

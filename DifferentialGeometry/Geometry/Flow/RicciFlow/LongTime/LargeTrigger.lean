@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerMain
 
-@[expose] public section
+public section
 
 section
 

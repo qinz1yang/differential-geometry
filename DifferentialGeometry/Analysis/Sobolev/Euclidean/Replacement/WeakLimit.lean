@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory Filter

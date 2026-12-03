@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyAtHorizon
 public import DifferentialGeometry.Analysis.Order.Monotone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

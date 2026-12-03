@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
 
-@[expose] public section
+public section
 
 noncomputable section
 

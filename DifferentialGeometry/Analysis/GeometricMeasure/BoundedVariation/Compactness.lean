@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Ex
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal

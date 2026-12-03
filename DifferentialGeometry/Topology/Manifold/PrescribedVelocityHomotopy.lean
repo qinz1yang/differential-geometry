@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

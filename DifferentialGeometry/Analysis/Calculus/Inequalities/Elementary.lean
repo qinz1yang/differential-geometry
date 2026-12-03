@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 
 namespace DifferentialGeometry.Analysis

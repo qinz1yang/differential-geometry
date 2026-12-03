@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
 
-@[expose] public section
+public section
 
 noncomputable section
 

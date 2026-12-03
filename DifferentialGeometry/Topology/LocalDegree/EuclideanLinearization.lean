@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
 public import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric Set

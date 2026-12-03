@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.OneSaddleIncidence
 public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticCap
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

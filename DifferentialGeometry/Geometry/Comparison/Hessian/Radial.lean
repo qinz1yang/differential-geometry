@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMouthAvoidanc
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPolygonFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPuncturedLink
 
-@[expose] public section
+public section
 
 open Set Topology
 

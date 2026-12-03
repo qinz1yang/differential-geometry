@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Measure.Area.CurveFactorization
 
-@[expose] public section
+public section
 
 section
 

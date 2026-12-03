@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceBallInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 

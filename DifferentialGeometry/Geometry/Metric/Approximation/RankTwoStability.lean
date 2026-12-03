@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

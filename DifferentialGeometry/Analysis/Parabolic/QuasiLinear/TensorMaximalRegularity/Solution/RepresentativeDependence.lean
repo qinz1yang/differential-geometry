@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.HeatTraceLift
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousRepresentative
 
-@[expose] public section
+public section
 
 noncomputable section
 

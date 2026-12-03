@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingBufferStabil
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBuffers
 
-@[expose] public section
+public section
 
 open Set
 

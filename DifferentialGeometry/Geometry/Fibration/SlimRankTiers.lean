@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

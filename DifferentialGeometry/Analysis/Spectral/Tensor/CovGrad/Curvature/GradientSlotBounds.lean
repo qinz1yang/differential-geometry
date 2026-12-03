@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Operator.Curvature.GradientSlot
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply

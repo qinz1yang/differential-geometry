@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrd
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreRecentre
 
-@[expose] public section
+public section
 
 section
 

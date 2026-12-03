@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
 
-@[expose] public section
+public section
 
 noncomputable section
 

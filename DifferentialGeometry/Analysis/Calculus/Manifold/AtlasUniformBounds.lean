@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Group.Real
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

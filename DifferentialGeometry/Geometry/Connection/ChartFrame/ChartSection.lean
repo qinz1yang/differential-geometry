@@ -16,7 +16,7 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 public import DifferentialGeometry.Geometry.Bundle.SectionMFDeriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Abel
 
-@[expose] public section
+public section
 
 open scoped Topology
 

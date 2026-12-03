@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteAlignment
 public import DifferentialGeometry.Topology.Manifold.BufferedBumpCovering
 public import DifferentialGeometry.Topology.Manifold.LinePatch
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Filter Topology

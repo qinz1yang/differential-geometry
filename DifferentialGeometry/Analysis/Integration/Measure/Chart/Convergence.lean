@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Uniform
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

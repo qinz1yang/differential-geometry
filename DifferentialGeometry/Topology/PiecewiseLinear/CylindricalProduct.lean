@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 
-@[expose] public section
+public section
 
 open Set
 

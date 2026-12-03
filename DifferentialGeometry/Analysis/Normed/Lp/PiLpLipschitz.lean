@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 
-@[expose] public section
+public section
 
 section
 

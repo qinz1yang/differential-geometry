@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
 
-@[expose] public section
+public section
 
 section
 

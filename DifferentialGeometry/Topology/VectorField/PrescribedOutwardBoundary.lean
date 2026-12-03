@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Topology.Order.FiniteSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

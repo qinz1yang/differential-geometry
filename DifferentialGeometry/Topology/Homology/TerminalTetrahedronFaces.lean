@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
 public import DifferentialGeometry.Topology.Homology.TetrahedronConeHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology

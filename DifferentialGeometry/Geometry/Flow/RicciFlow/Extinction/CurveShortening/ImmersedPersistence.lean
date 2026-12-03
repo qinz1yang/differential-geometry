@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 public import DifferentialGeometry.Geometry.Bundle.Tangent
 import all DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

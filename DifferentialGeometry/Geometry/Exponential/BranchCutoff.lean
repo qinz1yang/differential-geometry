@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
 public import DifferentialGeometry.Geometry.Operator.CutoffSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 

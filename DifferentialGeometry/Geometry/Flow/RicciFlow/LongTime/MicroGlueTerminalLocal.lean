@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.LevelSetChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimits
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

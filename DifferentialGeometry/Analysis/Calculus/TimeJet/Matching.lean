@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 
-@[expose] public section
+public section
 
 section
 

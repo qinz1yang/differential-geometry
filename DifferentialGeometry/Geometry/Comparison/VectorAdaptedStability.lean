@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

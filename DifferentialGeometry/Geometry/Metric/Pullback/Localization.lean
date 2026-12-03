@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Topology.Manifold.BumpFunction.Nested
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 
-@[expose] public section
+public section
 
 section
 

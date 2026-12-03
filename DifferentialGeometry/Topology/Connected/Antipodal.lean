@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.BallSphere
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

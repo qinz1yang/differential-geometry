@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

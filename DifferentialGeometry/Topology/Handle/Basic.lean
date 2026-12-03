@@ -7,7 +7,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Handle.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Handle
 

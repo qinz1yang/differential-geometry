@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.S
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff Bundle Topology

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

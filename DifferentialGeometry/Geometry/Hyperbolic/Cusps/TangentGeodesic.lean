@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeode
 public import DifferentialGeometry.Geometry.Metric.Approximation.InverseMetricApproximationBall
 public import DifferentialGeometry.Topology.ContinuousMap.IntervalModification
 
-@[expose] public section
+public section
 
 noncomputable section
 

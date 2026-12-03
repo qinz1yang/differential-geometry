@@ -13,7 +13,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature

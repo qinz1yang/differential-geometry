@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRic
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 
-@[expose] public section
+public section
 
 section
 

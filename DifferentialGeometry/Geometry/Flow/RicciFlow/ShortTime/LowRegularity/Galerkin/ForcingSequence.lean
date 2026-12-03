@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Gal
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 
-@[expose] public section
+public section
 
 noncomputable section
 

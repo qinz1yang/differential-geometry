@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Handle.LowHandles
 public import DifferentialGeometry.Topology.Morse.Handle.MiddleHandles
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

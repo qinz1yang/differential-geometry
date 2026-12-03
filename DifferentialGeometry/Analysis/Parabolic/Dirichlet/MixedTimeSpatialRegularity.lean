@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivat
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 
-@[expose] public section
+public section
 
 noncomputable section
 

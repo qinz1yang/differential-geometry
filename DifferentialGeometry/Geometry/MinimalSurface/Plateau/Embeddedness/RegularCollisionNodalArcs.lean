@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Planar.SmoothNodalArcs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularCollisionContact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

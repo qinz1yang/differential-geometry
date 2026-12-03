@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

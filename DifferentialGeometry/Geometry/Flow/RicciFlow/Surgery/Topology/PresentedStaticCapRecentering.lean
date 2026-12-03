@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.UnitCircleCompa
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature

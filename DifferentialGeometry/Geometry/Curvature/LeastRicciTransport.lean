@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Convex.Exposed
 public import DifferentialGeometry.Geometry.Curvature.RicciPullback
 public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

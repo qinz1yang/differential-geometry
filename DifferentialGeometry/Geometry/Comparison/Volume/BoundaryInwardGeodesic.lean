@@ -21,7 +21,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduct
 public import DifferentialGeometry.Geometry.Geodesic.Local
 public import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

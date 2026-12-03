@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplac
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

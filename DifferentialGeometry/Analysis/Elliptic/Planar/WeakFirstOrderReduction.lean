@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

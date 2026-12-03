@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-@[expose] public section
+public section
 
 open Set
 

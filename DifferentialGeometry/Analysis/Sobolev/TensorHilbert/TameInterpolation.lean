@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLaplacian.CommutatorCoefficientTame
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle

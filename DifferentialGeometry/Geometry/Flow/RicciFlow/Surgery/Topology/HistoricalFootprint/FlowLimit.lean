@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

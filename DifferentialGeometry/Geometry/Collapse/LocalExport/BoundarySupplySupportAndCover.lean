@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCol
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

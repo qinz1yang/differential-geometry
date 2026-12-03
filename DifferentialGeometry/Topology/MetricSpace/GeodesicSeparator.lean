@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Compactness.ConvergentFamily
 public import DifferentialGeometry.Topology.Embedding.Frontier
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

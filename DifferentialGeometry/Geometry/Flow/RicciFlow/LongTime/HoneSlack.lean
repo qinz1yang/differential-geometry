@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HpiEtaSupNu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleModelExplicit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

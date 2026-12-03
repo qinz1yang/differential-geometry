@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesi
 public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

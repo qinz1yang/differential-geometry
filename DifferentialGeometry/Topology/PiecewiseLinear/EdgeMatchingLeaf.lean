@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.JointCellMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedDeletedTorus
 
-@[expose] public section
+public section
 
 open Set Topology
 

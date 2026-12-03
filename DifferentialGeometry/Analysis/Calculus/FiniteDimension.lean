@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
-@[expose] public section
+public section
 
 open Function Module Set
 

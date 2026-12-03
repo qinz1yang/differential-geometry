@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 
-@[expose] public section
+public section
 
 noncomputable section
 

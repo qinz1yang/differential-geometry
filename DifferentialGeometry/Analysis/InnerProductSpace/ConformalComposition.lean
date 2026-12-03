@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Conformal
 public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
 public import Mathlib.Tactic.CategoryTheory.Map
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

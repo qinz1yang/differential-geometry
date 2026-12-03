@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 
-@[expose] public section
+public section
 
 noncomputable section
 

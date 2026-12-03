@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraHoles
 
-@[expose] public section
+public section
 
 open Set
 

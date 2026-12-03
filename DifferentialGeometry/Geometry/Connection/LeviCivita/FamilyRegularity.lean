@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 
-@[expose] public section
+public section
 
 noncomputable section
 

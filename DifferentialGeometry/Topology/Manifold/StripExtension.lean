@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

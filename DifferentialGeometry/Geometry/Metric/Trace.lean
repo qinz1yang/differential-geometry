@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow

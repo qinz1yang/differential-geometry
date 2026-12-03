@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

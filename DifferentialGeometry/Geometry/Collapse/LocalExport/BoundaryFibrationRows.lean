@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupers
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

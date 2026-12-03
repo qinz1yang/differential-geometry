@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

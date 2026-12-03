@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
 public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 public import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

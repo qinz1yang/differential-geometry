@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

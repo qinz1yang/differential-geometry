@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

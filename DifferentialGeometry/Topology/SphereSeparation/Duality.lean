@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
 public import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

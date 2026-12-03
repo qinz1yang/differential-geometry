@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedColla
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
 import all DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

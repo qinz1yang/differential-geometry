@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegion
 public import DifferentialGeometry.Topology.SlabBoundary
 
-@[expose] public section
+public section
 
 section
 

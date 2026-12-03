@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 
-@[expose] public section
+public section
 
 open Set Topology
 

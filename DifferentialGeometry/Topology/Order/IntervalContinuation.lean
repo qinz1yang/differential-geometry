@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Order.Interval.Set.LinearOrder
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace Set
 

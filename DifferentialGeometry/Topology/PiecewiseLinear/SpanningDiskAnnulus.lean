@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

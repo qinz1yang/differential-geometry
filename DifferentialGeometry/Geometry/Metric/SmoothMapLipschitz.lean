@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

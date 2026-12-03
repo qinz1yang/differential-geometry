@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Set

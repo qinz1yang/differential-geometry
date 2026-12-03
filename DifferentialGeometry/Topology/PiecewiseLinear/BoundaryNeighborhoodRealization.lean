@@ -9,7 +9,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
-@[expose] public section
+public section
 
 open Set Topology
 

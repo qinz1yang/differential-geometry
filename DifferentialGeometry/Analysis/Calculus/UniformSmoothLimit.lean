@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.MetricSpace.Cauchy
 
-@[expose] public section
+public section
 
 noncomputable section
 

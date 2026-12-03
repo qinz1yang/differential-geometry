@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricLowerB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

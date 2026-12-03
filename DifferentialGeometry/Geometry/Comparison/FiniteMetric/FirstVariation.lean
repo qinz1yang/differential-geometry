@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import Mathlib.Topology.MetricSpace.Sequences
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

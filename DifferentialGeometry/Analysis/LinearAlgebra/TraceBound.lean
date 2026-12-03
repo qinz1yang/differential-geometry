@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 
-@[expose] public section
+public section
 
 section
 

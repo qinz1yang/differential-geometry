@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
-@[expose] public section
+public section
 
 noncomputable section
 

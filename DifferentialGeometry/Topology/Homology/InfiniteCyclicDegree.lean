@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveClass
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

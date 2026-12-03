@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCurveGluing
 
-@[expose] public section
+public section
 
 open Set Topology
 

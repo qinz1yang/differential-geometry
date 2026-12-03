@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderProductChart
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

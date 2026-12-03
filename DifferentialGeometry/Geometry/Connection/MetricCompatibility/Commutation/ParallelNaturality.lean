@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

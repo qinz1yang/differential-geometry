@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 open scoped Topology
 

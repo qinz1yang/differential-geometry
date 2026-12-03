@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Hadamard.CoveringMap
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

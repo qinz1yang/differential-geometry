@@ -10,7 +10,7 @@ public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 
-@[expose] public section
+public section
 section FoldedInnerProductSpaceWeakLowerSemicontinuity
 
 noncomputable section

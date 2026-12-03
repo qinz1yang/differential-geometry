@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
-@[expose] public section
+public section
 
 open Set Topology
 

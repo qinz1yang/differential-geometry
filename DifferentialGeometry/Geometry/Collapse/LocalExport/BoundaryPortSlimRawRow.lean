@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSli
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

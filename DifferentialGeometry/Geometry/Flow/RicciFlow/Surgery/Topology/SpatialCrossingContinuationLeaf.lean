@@ -26,7 +26,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Spat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowBirthGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

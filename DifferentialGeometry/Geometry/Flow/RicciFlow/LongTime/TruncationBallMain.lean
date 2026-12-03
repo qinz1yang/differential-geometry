@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Distance
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationHeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

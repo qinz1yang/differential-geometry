@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
 
-@[expose] public section
+public section
 
 open scoped Topology Manifold
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualTiling
 public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial.Boundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

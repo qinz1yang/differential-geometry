@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatchCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SublevelIsotopy
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Morse
 

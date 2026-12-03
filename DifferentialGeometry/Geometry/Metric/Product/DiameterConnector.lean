@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curve.VelocityScaling
 public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

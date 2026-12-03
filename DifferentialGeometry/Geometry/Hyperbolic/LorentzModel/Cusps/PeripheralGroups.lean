@@ -7,7 +7,7 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.AxialGroups
 
-@[expose] public section
+public section
 
 noncomputable section
 

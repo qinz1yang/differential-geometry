@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

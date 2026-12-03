@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

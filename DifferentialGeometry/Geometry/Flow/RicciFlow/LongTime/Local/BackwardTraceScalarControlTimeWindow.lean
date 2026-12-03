@@ -7,7 +7,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backwar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

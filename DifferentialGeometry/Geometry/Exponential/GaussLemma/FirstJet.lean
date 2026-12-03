@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 noncomputable section
 

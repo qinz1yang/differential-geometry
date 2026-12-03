@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

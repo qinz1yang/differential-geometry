@@ -5,7 +5,7 @@ public import Mathlib.Topology.Path
 public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 public import DifferentialGeometry.Topology.Connected.PathCrossing
 
-@[expose] public section
+public section
 
 open Set
 

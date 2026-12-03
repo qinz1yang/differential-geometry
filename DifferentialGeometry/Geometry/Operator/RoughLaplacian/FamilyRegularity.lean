@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
 public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

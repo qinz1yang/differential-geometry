@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
 public import DifferentialGeometry.Topology.Compactness.Sublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

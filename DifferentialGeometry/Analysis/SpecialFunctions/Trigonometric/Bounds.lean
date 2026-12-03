@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 section
 

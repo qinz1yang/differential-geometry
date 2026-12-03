@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenera
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
 public import DifferentialGeometry.Topology.Homology.Hurewicz
 
-@[expose] public section
+public section
 
 open Set
 

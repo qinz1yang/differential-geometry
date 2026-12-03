@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

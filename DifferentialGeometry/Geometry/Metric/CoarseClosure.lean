@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

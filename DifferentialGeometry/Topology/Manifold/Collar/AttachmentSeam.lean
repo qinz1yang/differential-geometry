@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Topology.Collar.AttachmentSeam
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 open Set Function Manifold Topology
 open scoped ContDiff

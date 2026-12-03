@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Attachment.TransitionGluing
 public import DifferentialGeometry.Topology.Embedding.SubtypePreimage
 
-@[expose] public section
+public section
 
 section
 

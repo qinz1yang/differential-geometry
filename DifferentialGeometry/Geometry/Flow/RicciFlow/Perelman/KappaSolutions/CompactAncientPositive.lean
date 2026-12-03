@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 public import DifferentialGeometry.Topology.CylinderBoundarySide
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

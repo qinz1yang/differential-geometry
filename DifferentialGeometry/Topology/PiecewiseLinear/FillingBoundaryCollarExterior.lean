@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 
-@[expose] public section
+public section
 
 section RelativeExtension
 

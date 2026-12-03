@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBase
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalCornerDescent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

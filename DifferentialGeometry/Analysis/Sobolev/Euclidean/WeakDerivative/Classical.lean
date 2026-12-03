@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Bas
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric

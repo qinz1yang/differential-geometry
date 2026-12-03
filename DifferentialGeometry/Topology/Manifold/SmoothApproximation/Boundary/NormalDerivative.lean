@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

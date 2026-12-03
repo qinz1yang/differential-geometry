@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

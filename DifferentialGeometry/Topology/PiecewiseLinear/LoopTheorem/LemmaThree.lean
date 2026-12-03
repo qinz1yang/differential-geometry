@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree.Defs
 public import DifferentialGeometry.Topology.SimplicialComplex.VertexCollision
 
-@[expose] public section
+public section
 
 open Set Topology
 

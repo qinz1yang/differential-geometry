@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCir
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

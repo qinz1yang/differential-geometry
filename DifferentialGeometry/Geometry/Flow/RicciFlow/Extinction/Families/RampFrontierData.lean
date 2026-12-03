@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.D
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

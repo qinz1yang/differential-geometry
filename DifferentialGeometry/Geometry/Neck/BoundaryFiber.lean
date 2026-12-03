@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
 public import DifferentialGeometry.Geometry.Neck.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

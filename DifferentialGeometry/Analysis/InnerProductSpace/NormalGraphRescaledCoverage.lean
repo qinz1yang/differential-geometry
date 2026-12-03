@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDi
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphTruncation
 public import DifferentialGeometry.Geometry.Metric.HausdorffRescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 public import DifferentialGeometry.Geometry.Metric.SmoothSubbundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

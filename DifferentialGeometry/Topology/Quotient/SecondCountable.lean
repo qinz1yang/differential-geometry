@@ -6,7 +6,7 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homeomorph.Quotient
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

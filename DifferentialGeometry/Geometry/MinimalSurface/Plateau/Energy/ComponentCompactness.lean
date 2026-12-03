@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartL
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MetricTargetCompactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 
-@[expose] public section
+public section
 
 section
 

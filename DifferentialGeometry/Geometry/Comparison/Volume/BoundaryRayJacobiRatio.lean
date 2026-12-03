@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 
-@[expose] public section
+public section
 
 section
 

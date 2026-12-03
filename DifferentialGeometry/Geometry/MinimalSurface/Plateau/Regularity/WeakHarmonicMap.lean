@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.WeakEquation
 public import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ContinuousRepresentative
 
-@[expose] public section
+public section
 
 noncomputable section
 

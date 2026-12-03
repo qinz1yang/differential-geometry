@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

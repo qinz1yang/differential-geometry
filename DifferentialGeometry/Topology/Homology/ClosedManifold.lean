@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

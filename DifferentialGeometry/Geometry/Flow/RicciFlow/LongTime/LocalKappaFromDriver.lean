@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

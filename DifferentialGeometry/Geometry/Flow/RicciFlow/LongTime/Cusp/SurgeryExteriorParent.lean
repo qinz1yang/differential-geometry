@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
 
-@[expose] public section
+public section
 
 section SurgeryExteriorParentInjSource
 

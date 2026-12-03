@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.UniformPairedConfiguration
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

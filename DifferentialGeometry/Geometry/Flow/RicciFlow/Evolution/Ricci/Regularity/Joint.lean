@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricF
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

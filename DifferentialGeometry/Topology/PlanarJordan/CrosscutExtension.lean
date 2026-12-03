@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
 public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
 
-@[expose] public section
+public section
 
 open Set
 

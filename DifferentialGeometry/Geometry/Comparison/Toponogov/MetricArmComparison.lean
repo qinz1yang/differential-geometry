@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
 
-@[expose] public section
+public section
 
 noncomputable section
 

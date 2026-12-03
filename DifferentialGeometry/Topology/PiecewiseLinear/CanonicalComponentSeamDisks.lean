@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceStat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerNullSeamDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
 
-@[expose] public section
+public section
 
 open Set
 

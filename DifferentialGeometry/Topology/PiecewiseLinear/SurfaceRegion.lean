@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Connected.CompactRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
 
-@[expose] public section
+public section
 
 open Set
 

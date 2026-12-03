@@ -5,7 +5,7 @@ public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

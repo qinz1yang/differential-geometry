@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceC
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
-@[expose] public section
+public section
 
 noncomputable section
 

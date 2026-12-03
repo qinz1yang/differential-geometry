@@ -6,7 +6,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

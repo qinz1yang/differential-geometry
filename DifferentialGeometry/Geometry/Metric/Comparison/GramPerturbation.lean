@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.NeumannBound
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.LinearAlgebra.Basis.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

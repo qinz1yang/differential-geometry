@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.IsometryTranspo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

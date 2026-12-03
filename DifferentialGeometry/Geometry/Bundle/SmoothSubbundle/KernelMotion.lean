@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Complemented
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

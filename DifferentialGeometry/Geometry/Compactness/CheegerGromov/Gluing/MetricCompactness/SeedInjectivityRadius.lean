@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

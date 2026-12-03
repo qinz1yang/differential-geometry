@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgePoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

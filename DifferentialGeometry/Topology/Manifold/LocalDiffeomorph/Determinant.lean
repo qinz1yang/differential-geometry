@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.LinearAlgebra.Determinant
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

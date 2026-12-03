@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjug
 public import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 
-@[expose] public section
+public section
 
 section
 open Set

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

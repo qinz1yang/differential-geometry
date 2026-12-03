@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
 
-@[expose] public section
+public section
 
 section
 

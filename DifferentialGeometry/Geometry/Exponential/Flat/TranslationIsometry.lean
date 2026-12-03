@@ -5,7 +5,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
 public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
-@[expose] public section
+public section
 
 noncomputable section
 

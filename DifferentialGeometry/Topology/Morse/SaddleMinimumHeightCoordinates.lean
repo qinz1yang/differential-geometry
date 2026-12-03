@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.StripHeightCoordinates
 public import DifferentialGeometry.Topology.Morse.SaddleMinimumEndTransitions
 
-@[expose] public section
+public section
 
 open Set Filter Function Topology
 open scoped ContDiff Manifold

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import DifferentialGeometry.Topology.Homology.Algebra.CokernelHomotopy
 public import DifferentialGeometry.Topology.Homology.Algebra.LocallyNilpotent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

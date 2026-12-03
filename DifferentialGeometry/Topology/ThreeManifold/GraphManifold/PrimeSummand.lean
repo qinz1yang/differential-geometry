@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.CompactComparis
 public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

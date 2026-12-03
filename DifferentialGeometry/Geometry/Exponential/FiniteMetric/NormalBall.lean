@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

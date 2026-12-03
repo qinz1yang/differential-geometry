@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticFamily
 public import DifferentialGeometry.Topology.SphereSeparation.HeightCap
 public import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

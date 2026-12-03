@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Projecte
 public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 
-@[expose] public section
+public section
 
 open Set Topology
 

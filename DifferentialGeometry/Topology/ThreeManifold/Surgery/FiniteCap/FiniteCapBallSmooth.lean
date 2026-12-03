@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

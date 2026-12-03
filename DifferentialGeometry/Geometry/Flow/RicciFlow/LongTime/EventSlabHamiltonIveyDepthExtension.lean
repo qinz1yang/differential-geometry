@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthH
 public import DifferentialGeometry.Analysis.Order.EventualBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

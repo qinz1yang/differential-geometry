@@ -45,7 +45,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

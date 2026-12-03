@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIden
 public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
-@[expose] public section
+public section
 
 noncomputable section
 

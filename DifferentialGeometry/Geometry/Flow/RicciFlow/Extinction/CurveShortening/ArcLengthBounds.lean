@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Curve.ArcLengthBounds
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

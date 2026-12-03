@@ -26,7 +26,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 

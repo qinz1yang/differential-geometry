@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

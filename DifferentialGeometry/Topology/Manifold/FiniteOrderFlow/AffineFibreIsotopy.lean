@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.AffineFibreInterpolation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

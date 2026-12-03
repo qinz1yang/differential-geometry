@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Diagonal
 
-@[expose] public section
+public section
 
 section
 

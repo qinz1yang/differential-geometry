@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

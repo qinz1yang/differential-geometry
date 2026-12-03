@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
 public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

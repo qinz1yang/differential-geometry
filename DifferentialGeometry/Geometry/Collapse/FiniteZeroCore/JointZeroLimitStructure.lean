@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlo
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

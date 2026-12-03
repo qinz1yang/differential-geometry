@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evalu
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 public import DifferentialGeometry.Geometry.Exponential.Trivialization
 
-@[expose] public section
+public section
 
 noncomputable section
 

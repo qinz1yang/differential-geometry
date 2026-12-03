@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyTorsion
 public import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

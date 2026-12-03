@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

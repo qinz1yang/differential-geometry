@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProductChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 
-@[expose] public section
+public section
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 

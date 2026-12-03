@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

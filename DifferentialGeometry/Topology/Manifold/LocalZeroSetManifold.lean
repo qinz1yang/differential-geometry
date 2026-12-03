@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
 public import DifferentialGeometry.Topology.Manifold.LocalSubmersionSlices
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

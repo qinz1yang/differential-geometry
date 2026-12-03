@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

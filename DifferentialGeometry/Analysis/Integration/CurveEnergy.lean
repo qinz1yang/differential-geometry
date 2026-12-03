@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

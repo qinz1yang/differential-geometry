@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingOutsideDensity
 
-@[expose] public section
+public section
 
 open Set Topology
 

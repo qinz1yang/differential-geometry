@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-@[expose] public section
+public section
 
 noncomputable section
 

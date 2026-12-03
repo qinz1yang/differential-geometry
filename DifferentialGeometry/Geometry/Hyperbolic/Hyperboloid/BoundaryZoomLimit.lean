@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Coordinates.StereographicConvergence
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
 
-@[expose] public section
+public section
 
 noncomputable section
 

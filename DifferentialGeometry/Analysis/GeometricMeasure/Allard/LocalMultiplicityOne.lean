@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphTangent
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.LpMonotonicity
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology EuclideanSpace
 open scoped ENNReal NNReal

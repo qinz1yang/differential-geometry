@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Ends.ComplementComponents
 public import DifferentialGeometry.Topology.MetricSpace.Proper
 
-@[expose] public section
+public section
 
 noncomputable section
 

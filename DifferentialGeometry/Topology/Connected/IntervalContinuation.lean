@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Interval.Set.Basic
 
-@[expose] public section
+public section
 
 open Set
 

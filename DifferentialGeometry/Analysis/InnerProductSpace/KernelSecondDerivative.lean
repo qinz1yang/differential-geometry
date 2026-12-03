@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 
 

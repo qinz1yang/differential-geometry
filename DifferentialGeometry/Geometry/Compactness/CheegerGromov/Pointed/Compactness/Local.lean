@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 import all DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

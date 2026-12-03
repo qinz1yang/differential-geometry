@@ -21,7 +21,7 @@ public import DifferentialGeometry.Topology.Connected.LimitSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLLocalSeparationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Expansion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

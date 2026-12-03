@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
 
-@[expose] public section
+public section
 
 section
 

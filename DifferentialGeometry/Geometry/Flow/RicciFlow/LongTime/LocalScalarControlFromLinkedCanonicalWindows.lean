@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleDis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplySubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

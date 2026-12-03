@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
 public import DifferentialGeometry.Topology.EMetricSpace.Geodesic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

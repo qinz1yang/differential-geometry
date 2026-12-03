@@ -6,9 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOriginalError
 public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

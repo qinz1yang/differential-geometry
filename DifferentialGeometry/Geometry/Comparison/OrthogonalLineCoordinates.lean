@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.LineBusemann
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
 import all DifferentialGeometry.Geometry.Comparison.LineBusemann
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Topology

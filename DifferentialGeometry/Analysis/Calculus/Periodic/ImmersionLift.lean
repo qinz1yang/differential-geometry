@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Ring.Periodic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
 
-@[expose] public section
+public section
 
 noncomputable section
 

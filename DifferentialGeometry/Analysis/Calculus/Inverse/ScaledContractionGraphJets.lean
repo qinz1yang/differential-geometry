@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraphJet
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-@[expose] public section
+public section
 section Rescaling
 
 set_option autoImplicit false

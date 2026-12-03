@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

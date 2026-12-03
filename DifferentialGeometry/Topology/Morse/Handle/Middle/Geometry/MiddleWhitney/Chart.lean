@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleL
 public import DifferentialGeometry.Analysis.ODE.Flow.FirstIntegral
 public import DifferentialGeometry.Analysis.Calculus.ZeroSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

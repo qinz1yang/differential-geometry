@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
 public import DifferentialGeometry.Topology.MetricSpace.CompactPackingTransport
 public import DifferentialGeometry.Topology.MetricSpace.EuclideanPacking
 
-@[expose] public section
+public section
 
 section UniformRadialDefect
 

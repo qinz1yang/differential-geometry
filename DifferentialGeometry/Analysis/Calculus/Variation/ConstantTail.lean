@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

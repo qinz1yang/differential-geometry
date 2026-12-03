@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.UniformSpace.Cauchy
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

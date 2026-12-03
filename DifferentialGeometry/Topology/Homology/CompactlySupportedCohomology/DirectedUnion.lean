@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 

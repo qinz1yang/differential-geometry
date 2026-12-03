@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDe
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

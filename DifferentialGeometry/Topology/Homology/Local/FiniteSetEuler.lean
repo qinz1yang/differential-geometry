@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.Data.Fintype.Order
 public import DifferentialGeometry.Topology.Homology.Local.FiniteSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

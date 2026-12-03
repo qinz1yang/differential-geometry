@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 public import Mathlib.Data.Set.Card
 
-@[expose] public section
+public section
 
 section DisjointSupportedPLEmbeddings
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
 
-@[expose] public section
+public section
 
 open Set Topology
 

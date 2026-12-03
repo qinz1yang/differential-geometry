@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
 
-@[expose] public section
+public section
 
 open Set Topology
 

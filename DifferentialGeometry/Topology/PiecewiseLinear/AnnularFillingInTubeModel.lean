@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.EmptyAnnularRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
 
-@[expose] public section
+public section
 
 open Set
 

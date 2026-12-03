@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionEx
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

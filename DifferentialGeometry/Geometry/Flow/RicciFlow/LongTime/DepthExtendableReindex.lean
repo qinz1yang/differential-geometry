@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControlWithCutoffRecords
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

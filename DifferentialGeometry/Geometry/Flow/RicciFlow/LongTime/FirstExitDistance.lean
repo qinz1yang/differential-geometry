@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUpperSemicontinuity
 public import DifferentialGeometry.Analysis.ODE.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

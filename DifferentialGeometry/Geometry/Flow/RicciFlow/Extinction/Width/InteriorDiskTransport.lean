@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Measure

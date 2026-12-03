@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

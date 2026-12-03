@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Boundary.ConvexContact
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -71,7 +71,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 end
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -163,7 +163,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 end
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -241,7 +241,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 end
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -334,7 +334,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 end
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -474,7 +474,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 end
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

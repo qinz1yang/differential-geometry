@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

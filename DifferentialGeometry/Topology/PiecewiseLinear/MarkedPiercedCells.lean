@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalFrontierCrossin
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellMarkerMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

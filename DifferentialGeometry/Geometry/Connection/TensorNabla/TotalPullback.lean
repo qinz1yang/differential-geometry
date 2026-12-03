@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basi
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
 public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

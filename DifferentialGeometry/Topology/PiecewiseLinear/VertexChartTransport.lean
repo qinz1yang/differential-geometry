@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialPairImage
 
-@[expose] public section
+public section
 
 open Set Topology
 

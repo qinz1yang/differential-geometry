@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
 
-@[expose] public section
+public section
 
 section
 

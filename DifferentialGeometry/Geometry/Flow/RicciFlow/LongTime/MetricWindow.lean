@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

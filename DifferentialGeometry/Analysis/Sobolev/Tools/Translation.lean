@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Analysis.Convolution
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
-@[expose] public section
+public section
 
 noncomputable section
 

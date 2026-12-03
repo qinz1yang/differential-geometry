@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRowApplications
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRowInstances
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

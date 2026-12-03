@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
 public import DifferentialGeometry.Analysis.Calculus.IntermediateValue
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

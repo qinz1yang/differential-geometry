@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Handle.HalfBallAbsorption
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapAttachment
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapBall
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

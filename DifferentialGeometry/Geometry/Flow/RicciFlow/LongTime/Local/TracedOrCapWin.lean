@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

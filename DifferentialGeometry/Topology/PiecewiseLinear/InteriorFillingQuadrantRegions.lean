@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

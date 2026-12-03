@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKappa
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

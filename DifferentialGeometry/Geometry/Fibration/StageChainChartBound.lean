@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinate
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateLowerBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

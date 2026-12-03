@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasi
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
 public import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

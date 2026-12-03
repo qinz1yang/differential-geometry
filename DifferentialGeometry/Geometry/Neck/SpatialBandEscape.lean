@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
 
-@[expose] public section
+public section
 
 open Set Manifold Filter
 open scoped Manifold ContDiff

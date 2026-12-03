@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampContinuation
 
-@[expose] public section
+public section
 
 noncomputable section
 

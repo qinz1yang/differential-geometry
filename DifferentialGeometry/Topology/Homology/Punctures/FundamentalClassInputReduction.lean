@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
-@[expose] public section
+public section
 
 noncomputable section
 

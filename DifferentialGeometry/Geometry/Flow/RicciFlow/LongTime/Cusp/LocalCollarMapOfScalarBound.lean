@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedConfinement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTpwTopRange
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTupl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbund
 public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
 public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

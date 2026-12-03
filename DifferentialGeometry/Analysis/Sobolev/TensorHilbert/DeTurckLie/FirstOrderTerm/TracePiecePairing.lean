@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Covaria
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)

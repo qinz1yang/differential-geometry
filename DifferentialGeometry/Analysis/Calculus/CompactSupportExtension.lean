@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff

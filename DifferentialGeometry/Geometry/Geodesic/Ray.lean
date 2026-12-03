@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Ray
 public import DifferentialGeometry.Geometry.Metric.Segment
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixStageBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

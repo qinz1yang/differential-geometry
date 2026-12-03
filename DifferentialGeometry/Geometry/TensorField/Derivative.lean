@@ -7,7 +7,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 
-@[expose] public section
+public section
 
 
 noncomputable section

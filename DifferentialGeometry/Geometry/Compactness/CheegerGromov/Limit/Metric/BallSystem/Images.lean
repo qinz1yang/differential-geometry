@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.BallImage
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

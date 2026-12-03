@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivati
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.WeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
 
-@[expose] public section
+public section
 
 noncomputable section
 

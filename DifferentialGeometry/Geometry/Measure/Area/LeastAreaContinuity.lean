@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
 public import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformDepthExtensionDriverResidualOnTerminalSlab
 
-@[expose] public section
+public section
 
 section
 

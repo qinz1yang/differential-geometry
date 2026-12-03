@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

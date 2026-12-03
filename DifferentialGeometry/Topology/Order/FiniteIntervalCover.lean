@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.Order.IntervalContinuation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

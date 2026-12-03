@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

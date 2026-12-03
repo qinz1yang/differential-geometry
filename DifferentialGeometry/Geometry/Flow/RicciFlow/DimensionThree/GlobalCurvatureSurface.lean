@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 public import DifferentialGeometry.Topology.Morse.EuclideanModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

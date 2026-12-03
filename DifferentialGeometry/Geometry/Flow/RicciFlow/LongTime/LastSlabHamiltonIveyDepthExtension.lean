@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoreSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Regularity
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-@[expose] public section
+public section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff ENNReal Manifold Topology

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ShellCrossingFan
 
-@[expose] public section
+public section
 
 section
 

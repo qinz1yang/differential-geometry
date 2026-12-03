@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArc
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

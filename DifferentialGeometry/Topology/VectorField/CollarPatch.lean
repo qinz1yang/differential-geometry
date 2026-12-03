@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.VectorField.DiffeomorphPatch
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalRadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 section
 

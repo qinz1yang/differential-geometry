@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

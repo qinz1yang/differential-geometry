@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 open scoped Topology
 open Set

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
 section
 

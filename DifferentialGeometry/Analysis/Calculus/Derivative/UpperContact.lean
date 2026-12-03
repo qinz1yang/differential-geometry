@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 
-@[expose] public section
+public section
 
 section
 

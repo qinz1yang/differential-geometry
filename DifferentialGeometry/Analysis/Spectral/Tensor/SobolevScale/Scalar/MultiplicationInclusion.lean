@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
 
-@[expose] public section
+public section
 
 noncomputable section
 

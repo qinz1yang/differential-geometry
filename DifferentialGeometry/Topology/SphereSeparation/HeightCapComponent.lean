@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.ExtremumIndex
 public import DifferentialGeometry.Topology.Morse.QuadraticComponent
 public import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
 
-@[expose] public section
+public section
 
 open Set Metric
 open Manifold

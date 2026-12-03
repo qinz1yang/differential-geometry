@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurvatureDistance
 public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 public import DifferentialGeometry.Topology.DenseEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrd
 public import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
 public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

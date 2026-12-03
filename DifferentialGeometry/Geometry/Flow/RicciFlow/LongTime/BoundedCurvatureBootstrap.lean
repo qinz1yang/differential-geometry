@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
 public import DifferentialGeometry.Analysis.ODE.GridBootstrap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

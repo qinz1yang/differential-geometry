@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCutoffRecordsWithSpatialWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffCanonicalNeighborhood
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

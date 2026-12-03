@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
 
-@[expose] public section
+public section
 
 open Set
 

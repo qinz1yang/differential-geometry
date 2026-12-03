@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RescaledPointPicking
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

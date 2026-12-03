@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
 public import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
 public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

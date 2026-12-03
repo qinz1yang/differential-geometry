@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 
-@[expose] public section
+public section
 
 noncomputable section
 

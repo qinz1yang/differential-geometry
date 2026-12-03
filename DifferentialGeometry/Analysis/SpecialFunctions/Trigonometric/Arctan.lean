@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Push
 
-@[expose] public section
+public section
 
 noncomputable section
 

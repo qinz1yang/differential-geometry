@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridianBarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
-@[expose] public section
+public section
 
 section
 

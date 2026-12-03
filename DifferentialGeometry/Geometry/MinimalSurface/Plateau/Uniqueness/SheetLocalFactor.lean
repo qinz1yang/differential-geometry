@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferent
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalComposition
 public import DifferentialGeometry.Topology.Manifold.LocalImmersionFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

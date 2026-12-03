@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
 public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
-@[expose] public section
+public section
 
 open Set Filter Manifold Schoenflies
 open scoped ContDiff Topology

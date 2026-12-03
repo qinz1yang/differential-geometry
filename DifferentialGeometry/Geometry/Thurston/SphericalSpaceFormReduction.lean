@@ -14,7 +14,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

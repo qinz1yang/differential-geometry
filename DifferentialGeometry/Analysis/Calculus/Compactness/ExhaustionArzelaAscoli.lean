@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 
-@[expose] public section
+public section
 
 section
 

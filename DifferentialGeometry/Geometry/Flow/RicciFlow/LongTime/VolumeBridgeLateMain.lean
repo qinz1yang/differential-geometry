@@ -30,7 +30,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Trace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeMain
 
-@[expose] public section
+public section
 
 section VolumeBridgeEarly
 

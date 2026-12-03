@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.EinsteinFromScalar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import Mathlib.Topology.MetricSpace.Bounded
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

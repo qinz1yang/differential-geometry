@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierStrongConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.ActionDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

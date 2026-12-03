@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

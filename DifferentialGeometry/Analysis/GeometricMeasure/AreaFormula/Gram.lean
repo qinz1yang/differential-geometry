@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Multiplicity
 
-@[expose] public section
+public section
 
 section
 

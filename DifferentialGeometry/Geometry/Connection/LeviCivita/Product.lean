@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Pr
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
-@[expose] public section
+public section
 
 noncomputable section
 

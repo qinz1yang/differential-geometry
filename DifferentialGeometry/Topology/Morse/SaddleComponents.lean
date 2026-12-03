@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Topology
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped Topology Manifold ContDiff

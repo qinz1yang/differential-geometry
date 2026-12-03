@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRatio
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

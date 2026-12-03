@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

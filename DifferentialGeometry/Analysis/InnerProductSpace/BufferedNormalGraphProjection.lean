@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGrap
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

@@ -5,7 +5,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

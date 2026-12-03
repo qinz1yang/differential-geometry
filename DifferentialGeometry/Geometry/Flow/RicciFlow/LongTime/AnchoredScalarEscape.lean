@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

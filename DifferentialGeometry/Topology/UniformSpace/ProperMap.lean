@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.UniformSpace.Cauchy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

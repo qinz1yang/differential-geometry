@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.DerivativeLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

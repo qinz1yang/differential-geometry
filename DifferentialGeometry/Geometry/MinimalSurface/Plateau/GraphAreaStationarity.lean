@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Pun
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

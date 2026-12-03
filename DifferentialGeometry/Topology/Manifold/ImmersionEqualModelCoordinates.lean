@@ -14,7 +14,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

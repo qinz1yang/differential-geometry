@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.Regularization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 section
 

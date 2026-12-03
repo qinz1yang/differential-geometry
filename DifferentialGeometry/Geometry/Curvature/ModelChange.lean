@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalC
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 

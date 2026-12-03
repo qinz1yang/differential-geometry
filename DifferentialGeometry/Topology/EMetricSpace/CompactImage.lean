@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 section
 

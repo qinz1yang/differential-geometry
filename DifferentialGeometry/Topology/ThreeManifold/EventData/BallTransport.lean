@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

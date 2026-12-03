@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransf
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

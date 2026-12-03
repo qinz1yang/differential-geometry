@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Fini
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
 public import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

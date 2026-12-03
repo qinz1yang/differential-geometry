@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Basic.ENNReal.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

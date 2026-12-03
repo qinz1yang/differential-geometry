@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

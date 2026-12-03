@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentFacesFinite
 
-@[expose] public section
+public section
 
 open Set Topology
 

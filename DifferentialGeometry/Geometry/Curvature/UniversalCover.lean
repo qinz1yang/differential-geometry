@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.AttainerStability
 public import DifferentialGeometry.Geometry.MinimalSurface.MorreyExteriorDiskAttainment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigi
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 
-@[expose] public section
+public section
 
 section
 

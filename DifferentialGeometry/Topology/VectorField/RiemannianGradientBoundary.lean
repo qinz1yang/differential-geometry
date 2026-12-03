@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

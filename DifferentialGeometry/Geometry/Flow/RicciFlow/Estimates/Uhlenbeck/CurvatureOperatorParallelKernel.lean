@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Exterior
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

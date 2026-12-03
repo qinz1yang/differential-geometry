@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.MetricDifference
 public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
-@[expose] public section
+public section
 
 
 open Bundle Manifold Filter Set

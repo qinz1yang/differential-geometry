@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

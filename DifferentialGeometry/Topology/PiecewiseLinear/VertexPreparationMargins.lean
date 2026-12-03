@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCores
 public import DifferentialGeometry.Topology.Metric.SeparationMargins
 
-@[expose] public section
+public section
 
 section LocalMargins
 

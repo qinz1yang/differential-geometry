@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (retained_image_eq_of_trace_heq retained_image_of_buffered_finite_caps)
 

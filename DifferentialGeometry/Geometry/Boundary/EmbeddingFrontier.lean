@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingar
 public import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
 public import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

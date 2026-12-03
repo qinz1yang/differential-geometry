@@ -2,7 +2,7 @@ module
 
 public import Mathlib.GroupTheory.PushoutI
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

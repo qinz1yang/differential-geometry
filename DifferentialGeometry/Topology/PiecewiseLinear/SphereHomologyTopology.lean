@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
 
-@[expose] public section
+public section
 
 section PLSphereHomology
 

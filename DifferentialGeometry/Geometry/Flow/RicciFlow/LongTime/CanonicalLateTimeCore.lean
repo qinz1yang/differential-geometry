@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

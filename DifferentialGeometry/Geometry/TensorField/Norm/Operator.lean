@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

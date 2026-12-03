@@ -6,7 +6,7 @@ public import Mathlib.Order.Filter.Basic
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section
 

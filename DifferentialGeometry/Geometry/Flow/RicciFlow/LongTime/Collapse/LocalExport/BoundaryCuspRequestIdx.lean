@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamilySuccessor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

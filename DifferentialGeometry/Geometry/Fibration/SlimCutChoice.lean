@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
 public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
-@[expose] public section
+public section
 
 open scoped InnerProductSpace
 section

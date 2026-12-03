@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 section
 

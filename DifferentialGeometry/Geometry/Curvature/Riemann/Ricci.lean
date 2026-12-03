@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

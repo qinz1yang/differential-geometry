@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.Algebra.Group.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

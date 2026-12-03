@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 public import DifferentialGeometry.Topology.Compactness.RelativeFrontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

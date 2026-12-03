@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleAdaptedKernels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Calculus.Variation.ConstantTail
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

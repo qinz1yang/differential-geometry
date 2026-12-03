@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBr
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeCapFix
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSquareLoop
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
 public import DifferentialGeometry.Analysis.Matrix.ContDiff
 
-@[expose] public section
+public section
 
 open Set Function Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature

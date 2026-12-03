@@ -41,7 +41,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 public import DifferentialGeometry.Topology.Connected.FinitePartitions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

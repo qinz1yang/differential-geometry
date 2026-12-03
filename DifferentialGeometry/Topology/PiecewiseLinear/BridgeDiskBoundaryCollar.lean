@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridgeDis
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

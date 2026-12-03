@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
-@[expose] public section
+public section
 
 noncomputable section
 

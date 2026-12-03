@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

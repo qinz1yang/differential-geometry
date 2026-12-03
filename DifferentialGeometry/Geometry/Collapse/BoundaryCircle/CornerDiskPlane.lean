@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Geometry.Submanifold.ProductChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

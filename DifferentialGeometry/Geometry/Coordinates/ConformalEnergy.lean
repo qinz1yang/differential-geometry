@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivit
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace

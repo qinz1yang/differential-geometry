@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTo
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPointedPseudoIsotopy
 
-@[expose] public section
+public section
 
 open Set
 

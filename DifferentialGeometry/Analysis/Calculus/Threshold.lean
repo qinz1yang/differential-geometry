@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Choose
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

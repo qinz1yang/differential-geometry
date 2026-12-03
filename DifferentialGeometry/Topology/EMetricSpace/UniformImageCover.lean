@@ -4,7 +4,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section
 

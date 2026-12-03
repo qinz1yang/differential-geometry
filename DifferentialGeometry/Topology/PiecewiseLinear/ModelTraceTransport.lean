@@ -11,7 +11,7 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
-@[expose] public section
+public section
 
 open Set Topology
 

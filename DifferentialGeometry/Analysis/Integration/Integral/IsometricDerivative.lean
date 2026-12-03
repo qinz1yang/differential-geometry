@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-@[expose] public section
+public section
 
 noncomputable section
 

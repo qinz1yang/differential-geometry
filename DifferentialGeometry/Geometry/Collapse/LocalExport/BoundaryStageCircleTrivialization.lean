@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCove
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleChartTrivialization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

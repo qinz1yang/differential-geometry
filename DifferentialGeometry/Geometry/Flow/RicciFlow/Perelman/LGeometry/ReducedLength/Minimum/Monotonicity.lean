@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Joining
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

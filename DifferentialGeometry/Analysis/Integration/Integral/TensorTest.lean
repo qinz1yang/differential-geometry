@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set

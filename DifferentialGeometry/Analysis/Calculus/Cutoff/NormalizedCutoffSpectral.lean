@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedB
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
 public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

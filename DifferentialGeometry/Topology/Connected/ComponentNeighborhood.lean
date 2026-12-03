@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Connected.LocalSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

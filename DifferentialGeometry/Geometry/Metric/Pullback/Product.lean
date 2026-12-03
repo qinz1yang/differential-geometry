@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Product
 public import DifferentialGeometry.Topology.Diffeomorph.Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

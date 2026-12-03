@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.ChainRule
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 

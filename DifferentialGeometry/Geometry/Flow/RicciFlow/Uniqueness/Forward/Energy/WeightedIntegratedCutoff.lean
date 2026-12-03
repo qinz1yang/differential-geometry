@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.DominatedSubsolutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

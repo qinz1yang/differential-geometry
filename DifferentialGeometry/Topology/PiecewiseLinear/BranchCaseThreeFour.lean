@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordFourArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSeparationBoundary
 
-@[expose] public section
+public section
 section
 
 open Set Topology

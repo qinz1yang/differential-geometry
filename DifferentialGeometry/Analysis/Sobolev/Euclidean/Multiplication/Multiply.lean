@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

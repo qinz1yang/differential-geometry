@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

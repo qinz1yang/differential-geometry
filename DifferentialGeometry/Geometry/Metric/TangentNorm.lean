@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
 public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

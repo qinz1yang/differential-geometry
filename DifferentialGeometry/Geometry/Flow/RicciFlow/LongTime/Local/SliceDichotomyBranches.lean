@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowBranch
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

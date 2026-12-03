@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

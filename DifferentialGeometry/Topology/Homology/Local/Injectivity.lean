@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Local.PointRestriction
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits
 

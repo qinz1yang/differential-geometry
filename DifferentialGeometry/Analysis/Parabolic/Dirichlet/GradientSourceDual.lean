@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChart
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.VerticalCompression
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

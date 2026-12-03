@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedPiercingSubdivision
 
-@[expose] public section
+public section
 
 open Set Topology
 

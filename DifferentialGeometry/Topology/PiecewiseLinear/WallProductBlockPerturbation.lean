@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionBlocks
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallProductBlockTypedTransport
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

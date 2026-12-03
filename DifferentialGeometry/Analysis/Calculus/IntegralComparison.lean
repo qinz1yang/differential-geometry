@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterNormalizedScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeparationCeiling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Metric.Quotient
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff ENNReal
 

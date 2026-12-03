@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionInverse
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetDiskCancellation
 
-@[expose] public section
+public section
 
 open Set Topology
 

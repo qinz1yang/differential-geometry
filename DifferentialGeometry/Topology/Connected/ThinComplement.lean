@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

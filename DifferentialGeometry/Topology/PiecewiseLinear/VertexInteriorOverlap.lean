@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexMarkerInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornLimitPoint
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

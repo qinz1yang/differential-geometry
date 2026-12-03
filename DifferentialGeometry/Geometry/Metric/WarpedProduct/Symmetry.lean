@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.ProductSlice
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

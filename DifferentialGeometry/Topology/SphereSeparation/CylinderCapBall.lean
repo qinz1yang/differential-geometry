@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapBallReconstruction
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

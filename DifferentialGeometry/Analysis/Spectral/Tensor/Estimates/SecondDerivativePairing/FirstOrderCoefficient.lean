@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Analysis.Sobolev.OperatorField.SecondDerivativePairing
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

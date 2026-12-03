@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMassRigidity
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpa
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Tools.RestrictedDiffQuotLp
 
-@[expose] public section
+public section
 
 section
 

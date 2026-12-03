@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
-@[expose] public section
+public section
 
 noncomputable section
 

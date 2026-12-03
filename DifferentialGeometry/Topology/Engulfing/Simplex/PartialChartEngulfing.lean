@@ -4,7 +4,7 @@ public import Mathlib.Topology.PartialHomeomorph.Basic
 public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
 public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

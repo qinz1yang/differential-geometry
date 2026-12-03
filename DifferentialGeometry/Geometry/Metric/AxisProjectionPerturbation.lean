@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

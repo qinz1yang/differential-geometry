@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Connected.LocallyPathConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Layers
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TensorNabla
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

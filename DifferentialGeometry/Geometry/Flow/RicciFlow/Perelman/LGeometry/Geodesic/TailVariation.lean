@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParalle
 public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
 
-@[expose] public section
+public section
 
 section
 

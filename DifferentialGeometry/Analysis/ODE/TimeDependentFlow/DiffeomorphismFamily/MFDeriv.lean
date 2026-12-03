@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.ODE.ExistUnique
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

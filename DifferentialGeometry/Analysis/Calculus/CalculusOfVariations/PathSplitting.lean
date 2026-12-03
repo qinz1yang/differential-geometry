@@ -5,7 +5,7 @@ public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Group.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Calculus.CalculusOfVariations
 

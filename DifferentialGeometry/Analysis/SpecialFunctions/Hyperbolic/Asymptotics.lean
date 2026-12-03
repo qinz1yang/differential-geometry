@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
-@[expose] public section
+public section
 
 open Filter Topology
 

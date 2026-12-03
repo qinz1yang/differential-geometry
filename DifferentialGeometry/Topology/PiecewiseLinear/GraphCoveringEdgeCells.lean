@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeGraphRegions
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPiercedCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedEdgeCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

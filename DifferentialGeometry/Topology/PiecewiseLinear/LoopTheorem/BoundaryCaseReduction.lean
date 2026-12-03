@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Boundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ResolvedCellNormal
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamBoundaryHomotopy
 
-@[expose] public section
+public section
 
 open Set Topology
 

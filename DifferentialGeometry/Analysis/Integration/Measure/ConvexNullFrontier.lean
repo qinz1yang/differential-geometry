@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Measure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

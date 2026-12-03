@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Normalize
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology

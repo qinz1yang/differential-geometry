@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

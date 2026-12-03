@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

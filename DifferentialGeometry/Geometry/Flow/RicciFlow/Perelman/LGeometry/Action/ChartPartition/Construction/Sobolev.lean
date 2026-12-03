@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannianAbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ChartPartition
 
-@[expose] public section
+public section
 
 noncomputable section
 

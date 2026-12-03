@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
 public import Mathlib.Topology.Covering.Basic
 
-@[expose] public section
+public section
 
 open Function Topology
 

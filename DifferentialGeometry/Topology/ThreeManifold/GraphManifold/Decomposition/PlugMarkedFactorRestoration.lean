@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugMarkedRestoration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

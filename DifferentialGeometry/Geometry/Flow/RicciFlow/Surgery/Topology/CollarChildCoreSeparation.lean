@@ -16,7 +16,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology

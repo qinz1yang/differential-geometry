@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 public import DifferentialGeometry.Topology.Connected.FinitePartition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 
-@[expose] public section
+public section
 
 open Set Topology
 

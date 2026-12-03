@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
 public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 public import DifferentialGeometry.Geometry.Bundle.Hom
 
-@[expose] public section
+public section
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

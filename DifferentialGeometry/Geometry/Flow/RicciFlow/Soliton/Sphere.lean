@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ConstantPotential
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

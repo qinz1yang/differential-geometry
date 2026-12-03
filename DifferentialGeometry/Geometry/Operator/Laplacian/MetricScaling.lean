@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
 public import DifferentialGeometry.Geometry.Operator.Scaling
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 section
 

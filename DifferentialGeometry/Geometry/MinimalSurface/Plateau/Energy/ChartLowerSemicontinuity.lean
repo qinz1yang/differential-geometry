@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
 
-@[expose] public section
+public section
 
 section
 

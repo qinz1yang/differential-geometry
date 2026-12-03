@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
-@[expose] public section
+public section
 
 open Set
 

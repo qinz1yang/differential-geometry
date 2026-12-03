@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.PeakFunction
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

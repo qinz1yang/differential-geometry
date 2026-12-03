@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorField.IndexSum
 public import DifferentialGeometry.Topology.VectorField.MorseReferenceField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

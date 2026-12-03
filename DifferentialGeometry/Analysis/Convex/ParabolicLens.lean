@@ -11,7 +11,7 @@ public import Mathlib.Topology.Order.Real
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped Topology

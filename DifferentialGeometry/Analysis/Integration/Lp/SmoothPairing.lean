@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter MeasureTheory Set

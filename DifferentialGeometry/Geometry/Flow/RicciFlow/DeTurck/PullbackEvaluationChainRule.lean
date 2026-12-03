@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

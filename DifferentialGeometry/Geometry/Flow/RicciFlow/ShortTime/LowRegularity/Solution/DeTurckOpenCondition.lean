@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.Remainder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.AllOrders
 
-@[expose] public section
+public section
 
 noncomputable section
 

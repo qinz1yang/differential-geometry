@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

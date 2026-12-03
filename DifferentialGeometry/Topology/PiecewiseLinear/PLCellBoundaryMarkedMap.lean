@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairRelativeGlui
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereBoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 
-@[expose] public section
+public section
 
 section MarkedSphereFamilyMap
 

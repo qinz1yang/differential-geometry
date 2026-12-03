@@ -4,7 +4,7 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

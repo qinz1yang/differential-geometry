@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 
-@[expose] public section
+public section
 
 noncomputable section
 

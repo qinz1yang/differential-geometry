@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Ba
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
 public import DifferentialGeometry.Topology.Simplex.VertexContraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

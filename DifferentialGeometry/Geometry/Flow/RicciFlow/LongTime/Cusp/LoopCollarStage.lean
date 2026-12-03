@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyBicollar
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

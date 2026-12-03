@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DeTurckVFSmoothnessKeystone

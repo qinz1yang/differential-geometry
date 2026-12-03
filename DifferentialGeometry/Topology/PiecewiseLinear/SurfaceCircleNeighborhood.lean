@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 
-@[expose] public section
+public section
 
 section
 

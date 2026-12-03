@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
 
-@[expose] public section
+public section
 
 noncomputable section
 

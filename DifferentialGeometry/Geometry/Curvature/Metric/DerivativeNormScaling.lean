@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

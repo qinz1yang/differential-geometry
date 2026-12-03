@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

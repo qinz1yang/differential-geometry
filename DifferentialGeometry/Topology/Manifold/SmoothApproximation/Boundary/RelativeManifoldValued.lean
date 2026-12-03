@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteCompos
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

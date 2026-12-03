@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
 public import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

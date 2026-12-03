@@ -5,7 +5,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
 
-@[expose] public section
+public section
 
 noncomputable section
 

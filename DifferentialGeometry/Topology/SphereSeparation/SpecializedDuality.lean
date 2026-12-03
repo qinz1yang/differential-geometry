@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Simplex.Coordinates
 public import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
 public import DifferentialGeometry.Topology.Homology.Relative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

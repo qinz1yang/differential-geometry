@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 open Bundle Manifold DifferentialGeometry Set Filter
 open scoped Bundle Manifold ContDiff Topology

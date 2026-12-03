@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 
-@[expose] public section
+public section
 
 open scoped EuclideanSpace
 

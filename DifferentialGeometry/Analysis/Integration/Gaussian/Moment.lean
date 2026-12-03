@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
-@[expose] public section
+public section
 
 noncomputable section
 

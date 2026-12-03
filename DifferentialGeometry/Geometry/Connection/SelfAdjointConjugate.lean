@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
 public import DifferentialGeometry.Geometry.Metric.SelfAdjointConjugate
 
-@[expose] public section
+public section
 
 noncomputable section
 

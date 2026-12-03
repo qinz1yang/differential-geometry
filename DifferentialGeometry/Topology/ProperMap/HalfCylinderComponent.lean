@@ -19,7 +19,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set
 open scoped NNReal

@@ -43,7 +43,7 @@ import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

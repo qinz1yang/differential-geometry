@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPl
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -14,7 +14,7 @@ public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Geometry.Manifold.HasGroupoid
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 
-@[expose] public section
+public section
 
 open Set
 

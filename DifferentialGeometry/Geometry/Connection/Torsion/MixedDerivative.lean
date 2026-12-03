@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-@[expose] public section
+public section
 
 noncomputable section
 

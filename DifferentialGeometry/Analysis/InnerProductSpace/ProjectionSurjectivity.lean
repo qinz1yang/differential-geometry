@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 section
 

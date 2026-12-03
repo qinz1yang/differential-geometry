@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFa
 public import DifferentialGeometry.Geometry.Metric.CkCloseness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section RightFamily
 

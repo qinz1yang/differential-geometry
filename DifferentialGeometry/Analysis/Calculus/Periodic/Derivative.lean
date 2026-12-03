@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
-@[expose] public section
+public section
 
 section
 

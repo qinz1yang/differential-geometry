@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurva
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

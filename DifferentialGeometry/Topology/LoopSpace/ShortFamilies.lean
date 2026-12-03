@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
 public import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
 public import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

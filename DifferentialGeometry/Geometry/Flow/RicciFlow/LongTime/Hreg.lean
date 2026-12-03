@@ -36,7 +36,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

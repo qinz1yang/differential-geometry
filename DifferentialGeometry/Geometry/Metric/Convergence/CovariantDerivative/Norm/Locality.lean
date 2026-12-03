@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Op
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

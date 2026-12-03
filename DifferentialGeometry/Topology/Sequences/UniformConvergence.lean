@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

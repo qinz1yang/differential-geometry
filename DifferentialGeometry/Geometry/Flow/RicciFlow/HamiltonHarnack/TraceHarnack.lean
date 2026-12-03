@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matri
 public import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

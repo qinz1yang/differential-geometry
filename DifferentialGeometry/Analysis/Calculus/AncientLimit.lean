@@ -15,7 +15,7 @@ public import Mathlib.Order.Hom.PowersetCard
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.ODE.Comparison
 
-@[expose] public section
+public section
 
 
 

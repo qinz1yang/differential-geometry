@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Wind
 public import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
 
-@[expose] public section
+public section
 
 section
 

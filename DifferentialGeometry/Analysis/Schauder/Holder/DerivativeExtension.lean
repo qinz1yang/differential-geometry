@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Topology.ExtendFrom
 public import Mathlib.Topology.UniformSpace.Cauchy
 
-@[expose] public section
+public section
 
 section
 

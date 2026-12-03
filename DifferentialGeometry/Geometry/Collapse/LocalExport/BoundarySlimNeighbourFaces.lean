@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

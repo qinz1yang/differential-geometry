@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.Boundar
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

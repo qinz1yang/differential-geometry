@@ -28,7 +28,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcSplit
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 
-@[expose] public section
+public section
 
 section PLCellBoundaryDiskSeparation
 

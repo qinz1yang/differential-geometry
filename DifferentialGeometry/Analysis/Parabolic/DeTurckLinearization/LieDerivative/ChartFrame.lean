@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

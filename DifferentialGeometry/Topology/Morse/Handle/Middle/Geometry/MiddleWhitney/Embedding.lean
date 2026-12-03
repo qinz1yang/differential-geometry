@@ -11,7 +11,7 @@ public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.GenericPosition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

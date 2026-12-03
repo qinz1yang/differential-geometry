@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointNormali
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledTracedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

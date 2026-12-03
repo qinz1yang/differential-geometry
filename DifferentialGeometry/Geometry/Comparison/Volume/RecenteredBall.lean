@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

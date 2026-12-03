@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulation
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationInduction
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

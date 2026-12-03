@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restrict
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
 public import DifferentialGeometry.Topology.DenseEmbedding
 
-@[expose] public section
+public section
 section x_descaf_design_110_16
 
 set_option autoImplicit false

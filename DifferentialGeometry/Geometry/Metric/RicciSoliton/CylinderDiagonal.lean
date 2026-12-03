@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

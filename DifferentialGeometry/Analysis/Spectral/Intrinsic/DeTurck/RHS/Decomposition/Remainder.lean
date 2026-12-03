@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.Tenso
 public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.Symmetrization
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
-@[expose] public section
+public section
 
 noncomputable section
 

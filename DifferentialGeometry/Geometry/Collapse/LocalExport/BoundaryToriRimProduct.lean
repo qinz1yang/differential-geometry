@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExi
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfSourceBufferedDecomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

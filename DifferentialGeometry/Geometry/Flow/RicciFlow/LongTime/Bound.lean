@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexample
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

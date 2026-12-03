@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.UniformSpace.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

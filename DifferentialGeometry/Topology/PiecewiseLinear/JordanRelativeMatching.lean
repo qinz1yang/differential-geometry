@@ -9,7 +9,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 
-@[expose] public section
+public section
 
 section
 

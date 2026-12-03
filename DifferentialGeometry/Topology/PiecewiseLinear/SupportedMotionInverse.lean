@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold.Supported
 
-@[expose] public section
+public section
 
 open Set Topology
 

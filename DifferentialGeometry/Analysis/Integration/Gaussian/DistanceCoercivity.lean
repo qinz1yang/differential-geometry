@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
 
-@[expose] public section
+public section
 
 noncomputable section
 

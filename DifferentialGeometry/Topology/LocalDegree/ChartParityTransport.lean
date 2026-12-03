@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.ChartParity
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology Manifold

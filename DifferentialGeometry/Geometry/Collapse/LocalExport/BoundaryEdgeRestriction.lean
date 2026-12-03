@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLab
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
 public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
-@[expose] public section
+public section
 
 section
 

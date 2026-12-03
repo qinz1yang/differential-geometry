@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskBallNeighbo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellNestedShell
 
-@[expose] public section
+public section
 
 open Set Topology
 

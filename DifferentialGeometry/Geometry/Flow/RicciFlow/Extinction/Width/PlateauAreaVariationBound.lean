@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Disk
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Measure

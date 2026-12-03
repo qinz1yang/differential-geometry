@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
 public import DifferentialGeometry.Analysis.Calculus.Derivative.BilinearForm
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

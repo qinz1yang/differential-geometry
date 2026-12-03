@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.Formula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Density
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.RadonConvergence
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory Metric
 

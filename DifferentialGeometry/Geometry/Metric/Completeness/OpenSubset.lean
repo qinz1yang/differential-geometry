@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.O
 public import Mathlib.Geometry.Manifold.Metrizable
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry Bundle

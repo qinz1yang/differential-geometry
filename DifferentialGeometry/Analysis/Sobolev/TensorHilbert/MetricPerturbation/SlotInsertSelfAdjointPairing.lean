@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPai
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)

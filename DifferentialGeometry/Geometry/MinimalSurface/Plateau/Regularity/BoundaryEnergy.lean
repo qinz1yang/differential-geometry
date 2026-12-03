@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Embedd
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
 
-@[expose] public section
+public section
 
 noncomputable section
 

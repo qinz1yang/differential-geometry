@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

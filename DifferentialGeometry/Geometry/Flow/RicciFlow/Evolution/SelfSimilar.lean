@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

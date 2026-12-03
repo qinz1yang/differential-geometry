@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapt
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

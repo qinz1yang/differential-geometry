@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Topology.NhdsWithin
 public import DifferentialGeometry.Topology.Compactness.FiniteReplacement
 
-@[expose] public section
+public section
 
 open Set
 open scoped Topology

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.UniformSpace.HeineCantor
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Topology Interval

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompletenes
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

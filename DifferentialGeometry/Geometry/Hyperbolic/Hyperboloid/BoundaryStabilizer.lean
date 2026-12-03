@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneFixedPoint
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Elementary
 
-@[expose] public section
+public section
 
 noncomputable section
 

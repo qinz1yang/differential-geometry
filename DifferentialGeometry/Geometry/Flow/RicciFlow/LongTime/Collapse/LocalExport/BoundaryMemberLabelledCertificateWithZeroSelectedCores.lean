@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
 public import DifferentialGeometry.Geometry.Collapse.BoundaryProductLabels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

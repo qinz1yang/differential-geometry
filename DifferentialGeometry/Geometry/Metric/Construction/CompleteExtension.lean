@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 public import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

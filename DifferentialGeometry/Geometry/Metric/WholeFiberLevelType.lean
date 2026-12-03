@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
 public import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Function

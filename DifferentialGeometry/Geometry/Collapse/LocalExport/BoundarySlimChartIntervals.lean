@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFib
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
 public import DifferentialGeometry.Topology.Sets.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

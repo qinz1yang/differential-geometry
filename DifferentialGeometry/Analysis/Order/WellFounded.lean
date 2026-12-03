@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Order.MinimalBad
 
-@[expose] public section
+public section
 
 section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
 public import DifferentialGeometry.Topology.RelativeInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

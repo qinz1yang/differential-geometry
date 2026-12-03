@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheo
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 
-@[expose] public section
+public section
 
 open Set
 

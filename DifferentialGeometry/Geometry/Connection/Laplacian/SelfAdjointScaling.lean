@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Congruence
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Scaling
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
 
-@[expose] public section
+public section
 
 noncomputable section
 

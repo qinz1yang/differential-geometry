@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperato
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric.Defs
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

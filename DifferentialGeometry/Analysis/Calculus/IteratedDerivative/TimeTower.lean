@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
-@[expose] public section
+public section
 
 noncomputable section
 

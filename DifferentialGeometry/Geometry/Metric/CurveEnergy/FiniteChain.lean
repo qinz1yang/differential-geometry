@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory

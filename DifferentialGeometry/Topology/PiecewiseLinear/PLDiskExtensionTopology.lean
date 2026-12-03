@@ -14,7 +14,7 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
-@[expose] public section
+public section
 
 section CenteredDiskSimplexMap
 

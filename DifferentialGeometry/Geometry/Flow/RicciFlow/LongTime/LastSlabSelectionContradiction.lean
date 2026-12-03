@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

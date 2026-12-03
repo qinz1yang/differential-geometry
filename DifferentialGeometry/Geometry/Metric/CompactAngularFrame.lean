@@ -5,7 +5,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

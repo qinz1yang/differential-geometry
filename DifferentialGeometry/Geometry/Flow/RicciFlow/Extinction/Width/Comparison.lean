@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLipschitz
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 
-@[expose] public section
+public section
 
 noncomputable section
 

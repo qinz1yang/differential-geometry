@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceInteriorSurjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

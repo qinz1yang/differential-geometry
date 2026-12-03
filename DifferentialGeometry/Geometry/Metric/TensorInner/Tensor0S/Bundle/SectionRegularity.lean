@@ -15,7 +15,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.ContinuousLinearMap
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.CoordinateTensorInner
 
-@[expose] public section
+public section
 
 noncomputable section
 

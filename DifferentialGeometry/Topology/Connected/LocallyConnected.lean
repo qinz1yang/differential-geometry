@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Connected.LocallyConnected
 
-@[expose] public section
+public section
 
 open Set
 

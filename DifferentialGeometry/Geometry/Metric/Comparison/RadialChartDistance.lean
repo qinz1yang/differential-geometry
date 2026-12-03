@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
 public import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

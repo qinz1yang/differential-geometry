@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ImmersionPullback
 public import DifferentialGeometry.Geometry.Metric.Pullback.ImmersionDistance
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

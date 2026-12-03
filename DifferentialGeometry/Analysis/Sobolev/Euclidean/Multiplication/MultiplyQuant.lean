@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 
-@[expose] public section
+public section
 
 noncomputable section
 

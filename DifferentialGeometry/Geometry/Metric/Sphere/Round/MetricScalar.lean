@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

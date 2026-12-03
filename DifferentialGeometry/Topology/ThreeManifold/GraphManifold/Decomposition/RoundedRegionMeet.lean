@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionCycle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionLevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

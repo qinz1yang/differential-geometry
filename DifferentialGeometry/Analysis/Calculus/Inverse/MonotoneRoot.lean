@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-@[expose] public section
+public section
 
 noncomputable section
 

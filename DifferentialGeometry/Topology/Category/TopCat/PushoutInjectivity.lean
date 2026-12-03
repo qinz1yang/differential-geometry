@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

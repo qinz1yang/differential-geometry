@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Cu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackCurvatureDerivativeBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

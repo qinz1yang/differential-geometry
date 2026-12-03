@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

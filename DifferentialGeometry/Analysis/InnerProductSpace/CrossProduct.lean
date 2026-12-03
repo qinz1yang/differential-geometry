@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

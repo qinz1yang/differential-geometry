@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Convex.MovingSetDistance
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

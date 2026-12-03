@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceConjugateEmbe
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceCrossingFrontiers
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallModel
 
-@[expose] public section
+public section
 
 open Set Topology
 

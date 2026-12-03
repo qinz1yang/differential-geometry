@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

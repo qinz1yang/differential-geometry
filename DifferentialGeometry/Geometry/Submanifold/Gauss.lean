@@ -10,7 +10,7 @@ import all DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
 import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
-@[expose] public section
+public section
 
 noncomputable section
 

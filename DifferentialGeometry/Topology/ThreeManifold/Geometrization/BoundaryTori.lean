@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Compactness.Finite
 public import DifferentialGeometry.Topology.Connected.ClosedCover
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open Set Function
 open DifferentialGeometry.Topology.Manifold

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Algebra.Order.Ring.Cast
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

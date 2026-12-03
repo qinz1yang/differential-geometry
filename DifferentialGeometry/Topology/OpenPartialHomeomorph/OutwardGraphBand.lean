@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.GraphBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

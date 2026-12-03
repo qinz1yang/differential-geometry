@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Topology.MetricSpace.Completeness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

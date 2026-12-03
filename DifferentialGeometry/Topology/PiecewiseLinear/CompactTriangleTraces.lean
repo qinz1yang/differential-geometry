@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
 
-@[expose] public section
+public section
 
 open Set
 

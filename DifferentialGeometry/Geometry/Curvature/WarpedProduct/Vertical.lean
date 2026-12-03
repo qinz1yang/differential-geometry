@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobal
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

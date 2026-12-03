@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkHeightSubdivisio
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCrossingLevel
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexIsolation
 
-@[expose] public section
+public section
 
 open Set Topology
 

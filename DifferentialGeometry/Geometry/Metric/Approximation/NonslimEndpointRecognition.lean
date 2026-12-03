@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsome
 public import DifferentialGeometry.Geometry.Metric.ProductBallIsometry
 public import DifferentialGeometry.Topology.MetricSpace.RealBallCharts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

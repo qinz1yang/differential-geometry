@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.RegularNearby
 
-@[expose] public section
+public section
 
 noncomputable section
 

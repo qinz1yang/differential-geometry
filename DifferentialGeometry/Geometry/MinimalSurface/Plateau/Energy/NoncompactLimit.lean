@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartD
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ComponentCompactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
 
-@[expose] public section
+public section
 
 section
 

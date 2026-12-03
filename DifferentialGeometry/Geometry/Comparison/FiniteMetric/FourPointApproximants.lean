@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Distance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

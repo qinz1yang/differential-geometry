@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

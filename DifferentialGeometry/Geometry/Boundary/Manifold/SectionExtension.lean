@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

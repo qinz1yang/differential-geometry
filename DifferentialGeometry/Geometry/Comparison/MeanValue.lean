@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

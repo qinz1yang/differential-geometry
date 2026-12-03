@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.DiskDistance
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SphereStabilityRadius
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

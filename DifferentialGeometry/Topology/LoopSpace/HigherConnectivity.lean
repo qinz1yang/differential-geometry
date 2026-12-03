@@ -4,7 +4,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Topology.Homotopy.Connectivity
 public import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
 
-@[expose] public section
+public section
 
 noncomputable section
 

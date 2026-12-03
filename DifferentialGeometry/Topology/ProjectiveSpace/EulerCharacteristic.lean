@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.Coordinates
 public import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
 public import DifferentialGeometry.Topology.Simplex.AttachmentEuler
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

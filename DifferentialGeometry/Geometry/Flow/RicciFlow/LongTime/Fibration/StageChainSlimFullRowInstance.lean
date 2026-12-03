@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
 
-@[expose] public section
+public section
 
 noncomputable section
 

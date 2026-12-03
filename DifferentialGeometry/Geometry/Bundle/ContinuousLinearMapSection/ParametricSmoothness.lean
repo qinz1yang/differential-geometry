@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 public import DifferentialGeometry.Geometry.Bundle.Frame
 
-@[expose] public section
+public section
 
 noncomputable section
 

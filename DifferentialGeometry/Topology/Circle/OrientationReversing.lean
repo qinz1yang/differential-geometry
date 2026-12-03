@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

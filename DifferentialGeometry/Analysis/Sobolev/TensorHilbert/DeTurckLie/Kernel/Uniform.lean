@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.TraceRadiusFreeBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

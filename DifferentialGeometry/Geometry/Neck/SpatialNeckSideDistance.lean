@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
 public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 

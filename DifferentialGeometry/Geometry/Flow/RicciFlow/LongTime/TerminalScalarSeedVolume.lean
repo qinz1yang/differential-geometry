@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

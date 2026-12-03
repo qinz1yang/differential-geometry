@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

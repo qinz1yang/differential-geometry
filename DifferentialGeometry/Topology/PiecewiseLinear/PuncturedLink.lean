@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifol
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexLink
 
-@[expose] public section
+public section
 
 open Set
 

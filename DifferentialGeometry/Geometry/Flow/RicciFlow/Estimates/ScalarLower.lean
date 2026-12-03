@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

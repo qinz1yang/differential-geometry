@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

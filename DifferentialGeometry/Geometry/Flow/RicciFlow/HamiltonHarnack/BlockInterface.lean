@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Spectral.BlockReaction
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

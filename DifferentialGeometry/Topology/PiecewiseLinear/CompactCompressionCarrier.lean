@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygon
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

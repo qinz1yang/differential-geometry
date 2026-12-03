@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.LevelSetChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedPositive
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

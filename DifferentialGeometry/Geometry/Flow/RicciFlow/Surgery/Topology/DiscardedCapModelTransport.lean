@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Disc
 public import DifferentialGeometry.Topology.Manifold.Components
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

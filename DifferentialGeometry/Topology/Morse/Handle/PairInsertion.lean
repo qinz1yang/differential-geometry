@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Morse.IsotopyExtension
 public import DifferentialGeometry.Topology.Morse.LevelAnnulus
 public import DifferentialGeometry.Topology.Morse.Handle.AttachingCircle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

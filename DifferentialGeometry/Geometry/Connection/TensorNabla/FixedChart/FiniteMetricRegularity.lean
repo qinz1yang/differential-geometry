@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

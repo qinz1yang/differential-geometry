@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
 public import DifferentialGeometry.Topology.Connected.ArcFrontier
 
-@[expose] public section
+public section
 
 open Set
 

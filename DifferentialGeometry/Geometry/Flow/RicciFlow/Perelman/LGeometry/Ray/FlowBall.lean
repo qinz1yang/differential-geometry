@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Derivatives.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

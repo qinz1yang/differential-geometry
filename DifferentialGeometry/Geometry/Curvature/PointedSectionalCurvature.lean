@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.MetricDifference
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

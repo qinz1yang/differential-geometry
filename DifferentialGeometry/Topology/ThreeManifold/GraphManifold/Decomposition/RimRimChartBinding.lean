@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 section
 

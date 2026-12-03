@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
 public import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff

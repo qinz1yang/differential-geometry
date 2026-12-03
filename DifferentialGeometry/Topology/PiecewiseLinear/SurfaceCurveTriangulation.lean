@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

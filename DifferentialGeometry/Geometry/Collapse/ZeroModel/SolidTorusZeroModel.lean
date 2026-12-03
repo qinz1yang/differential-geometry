@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrame
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

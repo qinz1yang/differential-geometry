@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 public import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

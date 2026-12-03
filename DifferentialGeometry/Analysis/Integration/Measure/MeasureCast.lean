@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

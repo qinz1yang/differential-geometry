@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorp
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.KernelNaturality
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

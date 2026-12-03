@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
 public import DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homeomorph.SmallPerturbation
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.ModelTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

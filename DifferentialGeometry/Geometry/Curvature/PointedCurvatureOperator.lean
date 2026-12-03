@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperato
 public import DifferentialGeometry.Geometry.Curvature.Convergence.OperatorCone
 public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

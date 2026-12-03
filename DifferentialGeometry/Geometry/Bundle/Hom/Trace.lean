@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Trace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter

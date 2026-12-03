@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

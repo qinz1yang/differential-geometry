@@ -9,7 +9,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCores
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 
-@[expose] public section
+public section
 
 open Set Topology
 

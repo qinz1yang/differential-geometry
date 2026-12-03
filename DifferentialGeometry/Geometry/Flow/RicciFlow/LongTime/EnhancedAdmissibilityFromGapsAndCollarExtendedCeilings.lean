@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromGapsAndCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

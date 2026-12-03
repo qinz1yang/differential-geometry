@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
 
-@[expose] public section
+public section
 
 open Set
 

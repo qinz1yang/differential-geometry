@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeRealisation
 
-@[expose] public section
+public section
 
 open Set
 

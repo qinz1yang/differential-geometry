@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.DifferenceJets
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceDerivatives
 public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

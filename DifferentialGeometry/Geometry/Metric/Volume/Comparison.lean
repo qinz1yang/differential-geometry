@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

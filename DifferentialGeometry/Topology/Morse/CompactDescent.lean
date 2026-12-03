@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.Flow
 public import DifferentialGeometry.Topology.Morse.ConnectingOrbit
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

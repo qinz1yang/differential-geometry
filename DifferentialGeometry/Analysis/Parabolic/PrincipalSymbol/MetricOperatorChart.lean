@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 
-@[expose] public section
+public section
 
 noncomputable section
 

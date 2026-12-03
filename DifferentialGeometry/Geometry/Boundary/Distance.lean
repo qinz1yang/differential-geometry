@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

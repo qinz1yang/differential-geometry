@@ -37,7 +37,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Topology

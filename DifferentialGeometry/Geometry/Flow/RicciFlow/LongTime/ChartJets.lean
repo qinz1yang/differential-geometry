@@ -28,7 +28,7 @@ import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
-@[expose] public section
+public section
 
 section
 

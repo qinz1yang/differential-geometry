@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
 public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

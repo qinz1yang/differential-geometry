@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

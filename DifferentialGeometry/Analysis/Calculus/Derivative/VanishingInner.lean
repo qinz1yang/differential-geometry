@@ -8,7 +8,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.LinearAlgebra.Basis.Defs
 
-@[expose] public section
+public section
 
 section
 

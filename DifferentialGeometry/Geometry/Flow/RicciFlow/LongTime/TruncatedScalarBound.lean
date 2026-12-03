@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

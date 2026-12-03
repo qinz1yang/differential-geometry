@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ManifoldMetric
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

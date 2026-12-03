@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import DifferentialGeometry.Topology.Morse.Existence
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

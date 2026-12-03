@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

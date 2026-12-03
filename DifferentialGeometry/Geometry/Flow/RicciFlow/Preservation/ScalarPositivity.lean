@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.St
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

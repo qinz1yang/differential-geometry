@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupplyAgree
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
 import all Mathlib.Geometry.Manifold.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

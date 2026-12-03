@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

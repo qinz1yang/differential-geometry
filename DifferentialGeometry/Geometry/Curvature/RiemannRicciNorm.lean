@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReacti
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicciNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

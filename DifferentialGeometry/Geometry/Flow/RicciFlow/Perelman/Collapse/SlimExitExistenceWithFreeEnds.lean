@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Sli
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEndFreeEnds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 
-@[expose] public section
+public section
 
 section SlimArcExitWithFreeEndCriterion
 

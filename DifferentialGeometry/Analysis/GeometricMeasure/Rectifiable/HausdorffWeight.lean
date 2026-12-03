@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Ar
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.LipschitzImage
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory Metric
 open scoped Topology ENNReal NNReal CompactlySupported Pointwise

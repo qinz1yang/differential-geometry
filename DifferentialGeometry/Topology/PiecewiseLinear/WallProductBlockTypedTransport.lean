@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlocksOfWallProductBlocks
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopology
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

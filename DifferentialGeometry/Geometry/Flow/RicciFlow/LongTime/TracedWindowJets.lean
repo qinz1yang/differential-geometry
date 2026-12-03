@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindow
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman
 

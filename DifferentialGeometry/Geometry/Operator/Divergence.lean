@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionForm
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

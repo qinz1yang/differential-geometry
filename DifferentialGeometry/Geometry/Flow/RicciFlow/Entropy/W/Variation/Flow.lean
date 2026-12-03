@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVar
 public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
 public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

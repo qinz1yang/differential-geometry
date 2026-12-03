@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLi
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import Mathlib.Data.Int.Basic
 
-@[expose] public section
+public section
 
 section SphereTwoTimesCircleSimplyConnected
 

@@ -4,7 +4,7 @@ public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
 public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

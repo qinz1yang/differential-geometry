@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.Topology.EMetricSpace.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

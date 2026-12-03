@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 public import DifferentialGeometry.Geometry.Fibration.LocalCollarGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

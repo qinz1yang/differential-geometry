@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ReserveQualityData
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.Step
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ public import Mathlib.Dynamics.Ergodic.Conservative
 public import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
 public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

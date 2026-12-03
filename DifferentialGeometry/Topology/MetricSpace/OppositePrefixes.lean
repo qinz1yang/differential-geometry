@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.MetricSpace.ShortCurvePrefix
 
-@[expose] public section
+public section
 
 open Set
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

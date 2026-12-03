@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRe
 public import DifferentialGeometry.Topology.Manifold.DisjointUnionComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.FiniteConnectedSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

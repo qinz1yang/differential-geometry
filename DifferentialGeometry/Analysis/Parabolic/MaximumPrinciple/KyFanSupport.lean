@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Endomorph
 public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 
-@[expose] public section
+public section
 
 section
 

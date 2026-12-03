@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

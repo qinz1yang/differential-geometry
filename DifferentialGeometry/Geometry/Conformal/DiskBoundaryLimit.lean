@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Vanishing
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

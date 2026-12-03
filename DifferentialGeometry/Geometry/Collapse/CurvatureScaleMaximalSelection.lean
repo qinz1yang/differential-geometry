@@ -31,7 +31,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

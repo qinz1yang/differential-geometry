@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.MeasureTheory.Measure.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

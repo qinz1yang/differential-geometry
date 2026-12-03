@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowComparison
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 
-@[expose] public section
+public section
 
 section
 

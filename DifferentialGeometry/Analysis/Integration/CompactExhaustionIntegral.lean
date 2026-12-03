@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

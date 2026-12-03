@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannInward
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

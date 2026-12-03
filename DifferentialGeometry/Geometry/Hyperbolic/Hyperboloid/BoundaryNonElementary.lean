@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDis
 public import DifferentialGeometry.Topology.GroupAction.ThickPart
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
-@[expose] public section
+public section
 
 open scoped Topology
 

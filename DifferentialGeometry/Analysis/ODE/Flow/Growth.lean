@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

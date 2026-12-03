@@ -132,7 +132,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Stateme
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SphereExample
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

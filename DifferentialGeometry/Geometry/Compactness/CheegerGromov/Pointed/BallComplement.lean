@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.BallComplement
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

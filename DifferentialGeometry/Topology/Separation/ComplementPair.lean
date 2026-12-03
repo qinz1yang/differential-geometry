@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

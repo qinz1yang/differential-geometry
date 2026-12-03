@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWith
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecksDistance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

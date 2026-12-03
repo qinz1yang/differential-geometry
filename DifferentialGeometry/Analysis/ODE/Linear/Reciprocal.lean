@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

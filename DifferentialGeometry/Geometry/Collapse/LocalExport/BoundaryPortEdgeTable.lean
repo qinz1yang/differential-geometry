@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableB
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

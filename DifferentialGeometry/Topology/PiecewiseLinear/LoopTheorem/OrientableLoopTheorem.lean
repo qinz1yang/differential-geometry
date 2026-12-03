@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPositionInDou
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableDoubleCoverReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentStepOrientable
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

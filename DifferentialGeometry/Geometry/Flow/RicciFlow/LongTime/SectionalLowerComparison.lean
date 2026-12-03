@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

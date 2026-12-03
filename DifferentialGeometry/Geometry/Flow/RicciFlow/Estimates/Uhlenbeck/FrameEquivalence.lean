@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 
-@[expose] public section
+public section
 
 noncomputable section
 

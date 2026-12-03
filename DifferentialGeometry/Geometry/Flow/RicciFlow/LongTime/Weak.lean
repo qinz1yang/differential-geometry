@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IcoDatum
 
-@[expose] public section
+public section
 
 section
 

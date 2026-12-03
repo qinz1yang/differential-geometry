@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

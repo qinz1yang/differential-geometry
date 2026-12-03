@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

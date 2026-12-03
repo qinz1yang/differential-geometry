@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
 public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
 public import DifferentialGeometry.Topology.MetricSpace.AlmostMinimum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

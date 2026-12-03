@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.C
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 import all DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
 
-@[expose] public section
+public section
 
 section
 

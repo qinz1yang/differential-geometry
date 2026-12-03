@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Uniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixHdist
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

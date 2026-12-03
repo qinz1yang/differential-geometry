@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Lipschitz
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Module Set Topology
 open scoped ENNReal NNReal Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-@[expose] public section
+public section
 
 noncomputable section
 

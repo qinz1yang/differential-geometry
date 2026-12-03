@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
 
-@[expose] public section
+public section
 section x_descaf_design_110_11
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

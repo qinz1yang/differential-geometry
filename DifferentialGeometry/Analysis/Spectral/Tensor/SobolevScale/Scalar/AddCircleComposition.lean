@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 section
 

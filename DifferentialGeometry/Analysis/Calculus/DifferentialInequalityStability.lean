@@ -10,7 +10,7 @@ public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameters
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryPairFromSeparation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

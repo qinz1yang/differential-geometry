@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Kosz
 public import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

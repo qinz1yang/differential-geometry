@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Instances.RealVectorSpace
 public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

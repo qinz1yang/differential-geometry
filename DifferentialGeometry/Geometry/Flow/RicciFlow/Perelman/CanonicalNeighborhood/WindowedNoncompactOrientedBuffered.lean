@@ -11,8 +11,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EscapingStrongNecks
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 section
 set_option autoImplicit false
@@ -106,7 +106,7 @@ end
 
 end
 end
-@[expose] public section
+public section
 
 section NoncompactPositiveCap
 
@@ -466,7 +466,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 end NoncompactPositiveBufferedCap
 end
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

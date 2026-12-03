@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
 public import Mathlib.Basic.ENNReal.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

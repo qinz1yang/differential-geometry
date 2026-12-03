@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ClosedNoncompactLimit
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Component
 
-@[expose] public section
+public section
 
 noncomputable section
 

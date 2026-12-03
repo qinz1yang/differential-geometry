@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.CoveringBall
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleRegionCorners
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

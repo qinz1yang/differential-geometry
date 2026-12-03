@@ -33,7 +33,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

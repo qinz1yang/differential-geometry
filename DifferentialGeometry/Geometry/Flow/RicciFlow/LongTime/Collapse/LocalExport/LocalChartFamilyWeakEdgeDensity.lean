@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEd
 public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-@[expose] public section
+public section
 
 section
 

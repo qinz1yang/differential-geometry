@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

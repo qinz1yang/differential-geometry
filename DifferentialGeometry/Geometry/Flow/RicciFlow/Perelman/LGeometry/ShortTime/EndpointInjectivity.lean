@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SliceInjectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

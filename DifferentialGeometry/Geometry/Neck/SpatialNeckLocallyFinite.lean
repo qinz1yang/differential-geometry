@@ -4,7 +4,7 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

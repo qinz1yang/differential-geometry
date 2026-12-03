@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

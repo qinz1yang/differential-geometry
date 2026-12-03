@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffThresh
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

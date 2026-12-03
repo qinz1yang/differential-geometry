@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Convex.Centroid
 public import DifferentialGeometry.Topology.Homology.SimplicialChain
 
-@[expose] public section
+public section
 
 open Finset
 

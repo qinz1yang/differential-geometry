@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoStabilit
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

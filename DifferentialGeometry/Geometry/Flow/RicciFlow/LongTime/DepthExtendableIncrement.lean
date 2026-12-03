@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

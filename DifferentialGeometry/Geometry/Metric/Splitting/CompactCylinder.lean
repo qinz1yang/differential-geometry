@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 noncomputable section
 

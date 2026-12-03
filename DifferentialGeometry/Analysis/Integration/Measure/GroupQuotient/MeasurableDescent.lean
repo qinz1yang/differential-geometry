@@ -6,7 +6,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

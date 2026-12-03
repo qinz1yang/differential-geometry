@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Trace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

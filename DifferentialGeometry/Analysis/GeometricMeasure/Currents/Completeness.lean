@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLo
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassRepresentation
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
-@[expose] public section
+public section
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open MeasureTheory Filter Set Metric
 open scoped ENNReal NNReal _root_.Topology

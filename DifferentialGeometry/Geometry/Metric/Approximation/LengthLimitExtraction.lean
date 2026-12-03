@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfe
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.MetricGeometry
 

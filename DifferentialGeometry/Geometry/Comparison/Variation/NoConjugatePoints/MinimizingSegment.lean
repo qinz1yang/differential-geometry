@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 public import DifferentialGeometry.Geometry.Metric.MinimizingSegment
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

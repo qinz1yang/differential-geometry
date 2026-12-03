@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
 public import DifferentialGeometry.Geometry.Comparison.TangentCone
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbat
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 
-@[expose] public section
+public section
 
 section
 

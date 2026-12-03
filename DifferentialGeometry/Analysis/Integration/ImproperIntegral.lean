@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-@[expose] public section
+public section
 
 noncomputable section
 

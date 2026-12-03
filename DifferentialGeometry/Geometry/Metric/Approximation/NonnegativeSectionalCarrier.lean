@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Sm
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

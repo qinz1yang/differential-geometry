@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Geometry.Bundle.SectionExtension
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

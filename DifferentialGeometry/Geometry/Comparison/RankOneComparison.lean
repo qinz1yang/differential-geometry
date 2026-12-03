@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

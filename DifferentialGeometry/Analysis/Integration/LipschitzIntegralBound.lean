@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 noncomputable section
 

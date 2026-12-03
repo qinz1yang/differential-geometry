@@ -38,7 +38,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.MetricSpace.Basic
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Closure
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-@[expose] public section
+public section
 
 noncomputable section
 

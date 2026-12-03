@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialConeData
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

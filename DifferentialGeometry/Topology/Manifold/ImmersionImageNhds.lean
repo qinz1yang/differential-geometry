@@ -20,7 +20,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Basic
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 

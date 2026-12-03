@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Re
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

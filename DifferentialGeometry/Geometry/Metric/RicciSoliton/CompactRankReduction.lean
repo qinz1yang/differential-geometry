@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.RankReduction
 public import DifferentialGeometry.Geometry.Operator.HessianExtrema
 public import Mathlib.Data.Int.Star
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

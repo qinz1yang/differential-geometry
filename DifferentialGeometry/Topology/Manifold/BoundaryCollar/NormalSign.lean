@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 public import DifferentialGeometry.Topology.Manifold.Interval.StripHeight
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

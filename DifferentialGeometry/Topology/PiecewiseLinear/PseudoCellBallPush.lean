@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellFlatChart
 
-@[expose] public section
+public section
 
 open Set Topology
 

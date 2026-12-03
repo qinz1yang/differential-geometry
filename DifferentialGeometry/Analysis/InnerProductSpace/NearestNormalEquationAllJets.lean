@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContraction
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphAffineRemainderJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

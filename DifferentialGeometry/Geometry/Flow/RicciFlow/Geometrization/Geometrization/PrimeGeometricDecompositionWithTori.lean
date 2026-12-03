@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.HyperbolicPieceGroupFI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.PrimeGeometricDecompositionWithToriTerminal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

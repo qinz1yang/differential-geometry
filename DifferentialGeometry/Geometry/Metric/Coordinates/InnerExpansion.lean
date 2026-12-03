@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

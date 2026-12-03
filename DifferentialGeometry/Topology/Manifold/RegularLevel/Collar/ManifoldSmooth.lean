@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAt
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Manifold

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProducti
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

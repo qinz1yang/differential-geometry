@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Basis.Defs
 
-@[expose] public section
+public section
 
 section
 

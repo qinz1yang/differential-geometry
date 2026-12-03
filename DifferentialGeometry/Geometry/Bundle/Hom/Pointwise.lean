@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Bundle.Section
 
-@[expose] public section
+public section
 
 noncomputable section
 

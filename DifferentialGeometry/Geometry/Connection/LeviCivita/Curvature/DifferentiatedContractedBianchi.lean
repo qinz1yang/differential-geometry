@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Line
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

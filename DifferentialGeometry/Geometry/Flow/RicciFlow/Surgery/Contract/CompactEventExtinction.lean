@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

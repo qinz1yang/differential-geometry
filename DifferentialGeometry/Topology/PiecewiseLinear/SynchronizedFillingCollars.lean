@@ -56,7 +56,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalLocalChar
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
 
-@[expose] public section
+public section
 
 section CollarAvoidance
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.LocalComparisonCappedTypes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

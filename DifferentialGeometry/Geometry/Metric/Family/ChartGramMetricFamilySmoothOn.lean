@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -13,7 +13,7 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Defs
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Module Set
 open scoped CompactlySupported ENNReal NNReal Topology

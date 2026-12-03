@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Topology.Manifold.DiskIsotopy
 
-@[expose] public section
+public section
 
 open Set Metric Topology Schoenflies
 

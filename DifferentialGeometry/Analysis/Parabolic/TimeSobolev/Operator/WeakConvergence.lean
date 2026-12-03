@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

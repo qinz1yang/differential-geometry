@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricIntegral
 public import DifferentialGeometry.Topology.StandardModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

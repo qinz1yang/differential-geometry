@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSourceBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

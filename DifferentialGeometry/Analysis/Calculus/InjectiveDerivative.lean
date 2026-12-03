@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

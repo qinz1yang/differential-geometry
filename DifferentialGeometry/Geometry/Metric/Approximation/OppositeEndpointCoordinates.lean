@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinat
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 import all DifferentialGeometry.Geometry.Comparison.LineBusemann
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

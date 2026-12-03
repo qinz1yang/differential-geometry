@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Cu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarHessian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow

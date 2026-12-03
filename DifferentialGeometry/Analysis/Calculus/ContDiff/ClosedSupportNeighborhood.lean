@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

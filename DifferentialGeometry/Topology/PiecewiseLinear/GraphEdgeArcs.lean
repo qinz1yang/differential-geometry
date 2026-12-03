@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestric
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualCover
 
-@[expose] public section
+public section
 
 open Set
 

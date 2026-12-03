@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

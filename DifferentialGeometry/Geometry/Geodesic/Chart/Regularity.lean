@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Regularity.SecondOrderBootstrap
 public import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

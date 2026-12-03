@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLin
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

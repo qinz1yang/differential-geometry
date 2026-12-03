@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

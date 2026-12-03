@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

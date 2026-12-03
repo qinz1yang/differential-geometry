@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.Metric.Distance.Comparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

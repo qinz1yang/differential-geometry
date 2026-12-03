@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSta
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

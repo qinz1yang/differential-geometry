@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpa
 public import Mathlib.Order.Monotone.Basic
 public import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

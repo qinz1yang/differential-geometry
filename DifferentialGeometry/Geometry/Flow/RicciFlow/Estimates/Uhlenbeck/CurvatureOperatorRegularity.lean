@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.J
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

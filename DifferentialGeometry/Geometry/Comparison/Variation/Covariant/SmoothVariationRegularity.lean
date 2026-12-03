@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

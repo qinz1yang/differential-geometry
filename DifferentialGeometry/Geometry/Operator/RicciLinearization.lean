@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.R
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.FamilySmoothness
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LieCovariantDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

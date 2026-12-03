@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

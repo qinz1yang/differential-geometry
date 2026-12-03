@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

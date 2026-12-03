@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.OrthogonalCurve
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

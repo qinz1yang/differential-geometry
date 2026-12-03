@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set Filter

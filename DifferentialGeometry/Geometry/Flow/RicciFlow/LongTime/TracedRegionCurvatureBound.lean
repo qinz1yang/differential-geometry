@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.La
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeDependentApplication
 public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.Continuity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Spectral

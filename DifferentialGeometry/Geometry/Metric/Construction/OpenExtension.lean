@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

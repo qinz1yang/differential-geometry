@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

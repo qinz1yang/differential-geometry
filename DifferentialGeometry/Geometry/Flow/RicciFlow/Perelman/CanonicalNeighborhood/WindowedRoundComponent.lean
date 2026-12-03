@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

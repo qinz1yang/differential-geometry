@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
 public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
 public import DifferentialGeometry.Topology.Planar.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

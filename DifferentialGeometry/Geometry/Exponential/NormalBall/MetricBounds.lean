@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

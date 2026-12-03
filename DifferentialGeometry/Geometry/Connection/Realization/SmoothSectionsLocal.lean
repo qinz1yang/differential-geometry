@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

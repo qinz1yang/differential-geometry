@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 

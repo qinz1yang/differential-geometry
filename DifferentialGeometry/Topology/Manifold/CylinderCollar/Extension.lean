@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Compression
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

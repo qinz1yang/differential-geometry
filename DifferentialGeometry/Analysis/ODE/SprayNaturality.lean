@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Tactic.Abel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

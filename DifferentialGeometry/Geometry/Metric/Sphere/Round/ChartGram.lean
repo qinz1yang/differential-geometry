@@ -22,7 +22,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivat
 public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import DifferentialGeometry.Geometry.Exponential.CompactBall
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

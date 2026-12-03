@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfin
 public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 public import DifferentialGeometry.Geometry.Operator.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
-@[expose] public section
+public section
 
 section
 

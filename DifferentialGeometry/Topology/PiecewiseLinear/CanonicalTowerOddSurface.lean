@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
 
-@[expose] public section
+public section
 
 open Set Topology
 

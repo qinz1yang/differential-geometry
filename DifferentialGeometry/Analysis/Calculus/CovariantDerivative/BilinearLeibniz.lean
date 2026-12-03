@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Lin
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)

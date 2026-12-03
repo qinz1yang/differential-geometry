@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set
 

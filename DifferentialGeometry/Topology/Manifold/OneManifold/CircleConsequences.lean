@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassific
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

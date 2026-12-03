@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelCutDataBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelCutDataLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

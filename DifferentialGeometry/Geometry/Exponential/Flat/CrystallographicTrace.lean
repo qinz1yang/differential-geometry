@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import DifferentialGeometry.Geometry.Affine.Crystallographic.CrystallographicRestriction
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

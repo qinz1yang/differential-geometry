@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

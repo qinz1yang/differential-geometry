@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgerySeparationSupply
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

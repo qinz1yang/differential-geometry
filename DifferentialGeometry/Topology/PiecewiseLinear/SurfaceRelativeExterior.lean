@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBicollarSubspace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegionInSolidTorus
 
-@[expose] public section
+public section
 
 open Set Topology
 

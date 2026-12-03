@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallRoof
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingMarkerRoutes
 public import DifferentialGeometry.Topology.PiecewiseLinear.SignedHeightCrossing
 
-@[expose] public section
+public section
 
 open Set Topology
 

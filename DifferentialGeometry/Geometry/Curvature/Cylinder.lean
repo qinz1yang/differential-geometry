@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Metric.Cylinder
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff EuclideanSpace

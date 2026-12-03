@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrderGrowth
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

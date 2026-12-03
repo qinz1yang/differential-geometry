@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Projecte
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHomotopy
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Isometry
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

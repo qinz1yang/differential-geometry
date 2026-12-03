@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 public import DifferentialGeometry.Topology.Connected.Separation
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +15,7 @@ noncomputable section
 
 section MoveCollarGlobalHeight
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -337,7 +337,7 @@ end MoveCollarGlobalHeight
 
 section MoveCollarOverlapCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

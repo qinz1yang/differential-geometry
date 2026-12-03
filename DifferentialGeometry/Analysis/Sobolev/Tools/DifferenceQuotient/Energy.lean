@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

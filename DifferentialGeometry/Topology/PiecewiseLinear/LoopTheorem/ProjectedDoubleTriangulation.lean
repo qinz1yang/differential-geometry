@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproxim
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedDoubleInvolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
-@[expose] public section
+public section
 
 section
 

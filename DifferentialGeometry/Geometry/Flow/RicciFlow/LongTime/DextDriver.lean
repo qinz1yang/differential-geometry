@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaR
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

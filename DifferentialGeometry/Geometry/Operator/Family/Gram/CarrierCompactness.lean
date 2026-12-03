@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basi
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

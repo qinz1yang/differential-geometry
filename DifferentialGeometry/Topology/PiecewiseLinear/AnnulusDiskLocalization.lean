@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.Manifold.Frontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

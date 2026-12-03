@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 open Set Metric
 

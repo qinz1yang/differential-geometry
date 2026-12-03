@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Embedded
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

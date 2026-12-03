@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

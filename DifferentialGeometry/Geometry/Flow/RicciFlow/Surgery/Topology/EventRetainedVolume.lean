@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

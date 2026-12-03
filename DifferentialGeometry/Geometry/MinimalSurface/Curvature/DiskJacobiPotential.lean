@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.ScalarGauss
 public import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

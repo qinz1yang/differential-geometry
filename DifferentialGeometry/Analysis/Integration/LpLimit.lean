@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
-@[expose] public section
+public section
 
 noncomputable section
 

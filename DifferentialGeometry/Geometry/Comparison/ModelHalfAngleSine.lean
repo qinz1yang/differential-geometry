@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Hyper
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicShiftRatio
 public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

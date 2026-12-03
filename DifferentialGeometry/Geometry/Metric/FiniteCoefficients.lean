@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

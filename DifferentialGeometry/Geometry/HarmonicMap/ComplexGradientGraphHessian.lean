@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedGraph
 public import Mathlib.Analysis.CStarAlgebra.Unitization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

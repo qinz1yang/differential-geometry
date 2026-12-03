@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteBoxPacking
 public import DifferentialGeometry.Topology.MetricSpace.FinitePacking
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

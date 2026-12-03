@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DiskPushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskPrism
 
-@[expose] public section
+public section
 
 section
 

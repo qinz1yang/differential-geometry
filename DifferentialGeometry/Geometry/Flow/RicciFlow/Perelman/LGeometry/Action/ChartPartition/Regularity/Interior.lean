@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.AccelerationAtNodes
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

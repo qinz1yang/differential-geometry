@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
 public import DifferentialGeometry.Geometry.Fibration.StageChainLater
 public import DifferentialGeometry.Topology.Maps.FibreSaturation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

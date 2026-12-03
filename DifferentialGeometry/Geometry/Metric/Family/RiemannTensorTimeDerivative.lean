@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
-@[expose] public section
+public section
 
 noncomputable section
 

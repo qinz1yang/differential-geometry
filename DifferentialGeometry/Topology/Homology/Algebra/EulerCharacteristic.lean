@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

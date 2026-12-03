@@ -3,7 +3,7 @@ module
 public import Mathlib.GroupTheory.Transfer
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeNormalizerFixedAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

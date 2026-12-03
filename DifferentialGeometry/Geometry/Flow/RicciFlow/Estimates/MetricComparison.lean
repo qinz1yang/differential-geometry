@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Comparison
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

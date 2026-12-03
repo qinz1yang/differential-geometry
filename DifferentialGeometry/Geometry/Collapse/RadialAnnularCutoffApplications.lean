@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.MetricSpace.RadialAnnularCutoff
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

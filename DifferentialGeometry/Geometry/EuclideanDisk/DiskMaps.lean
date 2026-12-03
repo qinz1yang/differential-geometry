@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
-@[expose] public section
+public section
 
 noncomputable section
 

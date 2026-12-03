@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Geometry.Boundary.EmbeddedManifoldComponent
 
-@[expose] public section
+public section
 
 section
 

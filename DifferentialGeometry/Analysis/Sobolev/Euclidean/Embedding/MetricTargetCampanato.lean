@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepres
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanato
 public import DifferentialGeometry.Topology.MetricSpace.DistanceContinuity
 
-@[expose] public section
+public section
 
 section
 

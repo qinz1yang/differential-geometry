@@ -21,7 +21,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 public import DifferentialGeometry.Topology.SimplicialComplex.PuncturedConnected
 
-@[expose] public section
+public section
 
 section
 open Set

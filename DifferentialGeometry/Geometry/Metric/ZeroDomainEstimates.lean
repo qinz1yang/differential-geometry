@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

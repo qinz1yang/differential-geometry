@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Covering.SmoothLift
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

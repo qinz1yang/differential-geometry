@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
 public import DifferentialGeometry.Topology.MetricSpace.PathVariation
 public import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

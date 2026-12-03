@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
 
-@[expose] public section
+public section
 
 section
 

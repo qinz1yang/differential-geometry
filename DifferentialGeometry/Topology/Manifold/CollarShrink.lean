@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

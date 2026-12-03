@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalC
 public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

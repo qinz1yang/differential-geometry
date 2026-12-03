@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

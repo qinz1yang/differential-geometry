@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 noncomputable section
 

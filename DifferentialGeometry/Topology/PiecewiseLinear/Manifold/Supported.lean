@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedd
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 
-@[expose] public section
+public section
 
 open Set
 

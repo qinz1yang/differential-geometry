@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
-@[expose] public section
+public section
 
 noncomputable section
 

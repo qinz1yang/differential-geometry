@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 public import DifferentialGeometry.Topology.PlanarJordan.StripExtension
 
-@[expose] public section
+public section
 
 section
 

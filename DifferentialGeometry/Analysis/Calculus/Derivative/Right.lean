@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

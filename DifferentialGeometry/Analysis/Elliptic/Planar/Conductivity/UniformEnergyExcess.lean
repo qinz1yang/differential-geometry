@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Asymptotics.CoupledEnergyExcess
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

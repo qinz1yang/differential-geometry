@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Bo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductEmbedding
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

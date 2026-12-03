@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 
-@[expose] public section
+public section
 
 open Finset
 

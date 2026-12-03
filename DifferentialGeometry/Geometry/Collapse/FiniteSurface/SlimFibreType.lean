@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import DifferentialGeometry.Topology.LevelSet.Graph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

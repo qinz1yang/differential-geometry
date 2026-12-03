@@ -5,7 +5,7 @@ public import Mathlib.RingTheory.Complex
 public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

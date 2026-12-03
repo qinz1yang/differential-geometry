@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLocalApproximation
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

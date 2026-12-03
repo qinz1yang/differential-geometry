@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

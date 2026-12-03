@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Deformatio
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.Slicing
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

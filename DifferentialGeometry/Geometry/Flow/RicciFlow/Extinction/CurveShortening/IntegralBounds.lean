@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Analysis.Integration.Periodic
 public import DifferentialGeometry.Analysis.Integration.WeightedComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

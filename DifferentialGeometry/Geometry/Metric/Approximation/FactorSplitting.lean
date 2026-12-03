@@ -24,7 +24,7 @@ import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 
 open Set Filter MeasureTheory

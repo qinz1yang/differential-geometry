@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

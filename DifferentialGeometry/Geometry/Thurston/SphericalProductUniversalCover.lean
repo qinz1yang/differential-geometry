@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Covering.SmoothLift
 public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

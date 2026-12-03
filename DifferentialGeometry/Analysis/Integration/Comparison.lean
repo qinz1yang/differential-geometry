@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 

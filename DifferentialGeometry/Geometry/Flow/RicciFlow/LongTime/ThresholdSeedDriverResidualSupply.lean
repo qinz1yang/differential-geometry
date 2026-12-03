@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffDriverResidualSupply
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

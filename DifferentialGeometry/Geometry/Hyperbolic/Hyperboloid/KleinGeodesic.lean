@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
 
-@[expose] public section
+public section
 
 noncomputable section
 

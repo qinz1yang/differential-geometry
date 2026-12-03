@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.EllipsoidRadialGraph
 public import DifferentialGeometry.Topology.Manifold.RadialShell
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold Module

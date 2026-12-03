@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.MetricSpace.CompactChart
 public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

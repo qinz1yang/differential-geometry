@@ -6,7 +6,7 @@ import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicLine
 public import DifferentialGeometry.Topology.MetricSpace.LpProductEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

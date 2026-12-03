@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficient
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
 
-@[expose] public section
+public section
 
 section
 

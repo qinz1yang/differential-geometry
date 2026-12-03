@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import DifferentialGeometry.Topology.Manifold.LocalInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionMonotonicity
 public import DifferentialGeometry.Analysis.Order.WellFounded
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

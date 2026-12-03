@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

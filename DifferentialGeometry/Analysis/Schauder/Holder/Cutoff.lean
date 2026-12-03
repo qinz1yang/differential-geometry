@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

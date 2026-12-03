@@ -4,7 +4,7 @@ public import Mathlib.Topology.SeparatedMap
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

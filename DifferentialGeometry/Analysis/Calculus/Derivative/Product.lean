@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -20,7 +20,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Order.Real
 
-@[expose] public section
+public section
 
 section
 

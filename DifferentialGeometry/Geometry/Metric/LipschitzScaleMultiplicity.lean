@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
 public import DifferentialGeometry.Geometry.Metric.SupportScalePacking
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRay
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
 
-@[expose] public section
+public section
 
 noncomputable section
 

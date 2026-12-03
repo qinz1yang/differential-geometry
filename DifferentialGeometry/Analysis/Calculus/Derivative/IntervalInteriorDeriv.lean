@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter Set Bundle Manifold

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

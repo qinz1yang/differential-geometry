@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageCo
 public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 public import DifferentialGeometry.Topology.LocalHomeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

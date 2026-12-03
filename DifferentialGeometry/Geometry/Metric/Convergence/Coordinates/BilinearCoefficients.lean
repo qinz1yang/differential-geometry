@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

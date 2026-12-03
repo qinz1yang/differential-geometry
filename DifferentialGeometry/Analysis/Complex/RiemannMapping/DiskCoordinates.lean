@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
 public import DifferentialGeometry.Analysis.Complex.Univalent
 public import DifferentialGeometry.External.RiemannMapping.RiemannMapExtremal
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Tactic.FieldSimp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

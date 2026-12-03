@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partitio
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Topology.FiniteSubdivision
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

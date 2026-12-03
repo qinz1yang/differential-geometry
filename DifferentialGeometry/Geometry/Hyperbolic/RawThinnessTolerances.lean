@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.RawMetricThinness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

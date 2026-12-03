@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.GraphBandComplement
 public import DifferentialGeometry.Topology.Manifold.GraphBand
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

@@ -27,7 +27,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-@[expose] public section
+public section
 
 section
 

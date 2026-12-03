@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 
-@[expose] public section
+public section
 
 noncomputable section
 

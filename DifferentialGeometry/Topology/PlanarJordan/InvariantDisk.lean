@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
 public import DifferentialGeometry.Topology.PlanarJordan.PeriodicOrbit
 
-@[expose] public section
+public section
 
 open Set Metric
 

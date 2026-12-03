@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryEuler
 public import DifferentialGeometry.Topology.SimplicialComplex.LinkEulerSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

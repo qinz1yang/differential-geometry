@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

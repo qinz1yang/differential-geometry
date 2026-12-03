@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import DifferentialGeometry.Topology.ClosedBall.Retraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

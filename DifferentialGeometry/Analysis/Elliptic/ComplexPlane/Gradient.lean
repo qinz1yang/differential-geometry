@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Complex.Norm
 
-@[expose] public section
+public section
 
 section
 

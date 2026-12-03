@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 public import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
 public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 
-@[expose] public section
+public section
 
 open MeasureTheory
 

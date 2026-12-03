@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

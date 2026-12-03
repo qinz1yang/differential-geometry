@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
 
-@[expose] public section
+public section
 
 open Set
 

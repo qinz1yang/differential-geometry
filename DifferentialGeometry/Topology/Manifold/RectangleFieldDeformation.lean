@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstan
 public import DifferentialGeometry.Topology.Connected.RectangleComplement
 public import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

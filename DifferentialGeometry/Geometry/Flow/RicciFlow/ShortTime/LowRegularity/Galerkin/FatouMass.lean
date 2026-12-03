@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.FatouIdentification
 
-@[expose] public section
+public section
 
 noncomputable section
 

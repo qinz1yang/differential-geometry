@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.IntegratedCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
 
-@[expose] public section
+public section
 
 noncomputable section
 

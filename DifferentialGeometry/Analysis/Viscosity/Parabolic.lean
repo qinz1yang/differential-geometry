@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
 public import DifferentialGeometry.Analysis.Viscosity.Distribution
 
-@[expose] public section
+public section
 
 section
 

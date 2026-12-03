@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.De
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanLocalLimit
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

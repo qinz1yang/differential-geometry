@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 
-@[expose] public section
+public section
 
 section
 

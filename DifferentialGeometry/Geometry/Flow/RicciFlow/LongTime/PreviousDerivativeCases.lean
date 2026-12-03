@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

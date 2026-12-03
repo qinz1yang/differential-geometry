@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
-@[expose] public section
+public section
 
 noncomputable section
 

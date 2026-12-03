@@ -44,7 +44,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
-@[expose] public section
+public section
 section ArcComplementAccess
 
 open Set Metric

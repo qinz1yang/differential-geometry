@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

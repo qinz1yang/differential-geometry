@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-@[expose] public section
+public section
 
 section
 

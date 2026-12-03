@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

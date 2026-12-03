@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 section
 

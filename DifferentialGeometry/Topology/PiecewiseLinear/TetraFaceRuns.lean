@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraFaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraHoles
 
-@[expose] public section
+public section
 
 open Set
 

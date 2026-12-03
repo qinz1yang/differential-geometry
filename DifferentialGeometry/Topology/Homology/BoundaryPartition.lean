@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Homology.ManifoldEulerParity
 public import DifferentialGeometry.Topology.Homology.OpenCover
 public import Mathlib.Topology.Spectral.Prespectral
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

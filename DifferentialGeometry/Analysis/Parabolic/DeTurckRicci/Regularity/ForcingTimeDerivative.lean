@@ -11,7 +11,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

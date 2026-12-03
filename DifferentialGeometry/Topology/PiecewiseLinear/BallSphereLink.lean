@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexLink
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

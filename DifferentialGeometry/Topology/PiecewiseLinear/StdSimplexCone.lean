@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 

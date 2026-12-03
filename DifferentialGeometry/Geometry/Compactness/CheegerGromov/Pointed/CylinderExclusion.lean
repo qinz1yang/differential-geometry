@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

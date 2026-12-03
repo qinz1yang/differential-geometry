@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.Product.Completeness
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

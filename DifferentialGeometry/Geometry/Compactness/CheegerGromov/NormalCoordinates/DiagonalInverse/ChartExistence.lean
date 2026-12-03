@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.MetricBounds
 public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Manifold

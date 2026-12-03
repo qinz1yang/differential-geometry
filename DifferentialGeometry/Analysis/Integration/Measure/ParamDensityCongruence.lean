@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

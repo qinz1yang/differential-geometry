@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgree
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

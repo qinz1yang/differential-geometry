@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology

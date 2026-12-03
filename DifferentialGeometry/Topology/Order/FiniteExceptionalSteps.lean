@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Set.Finite.Lattice
 public import DifferentialGeometry.Topology.Order.AntitoneSteps
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

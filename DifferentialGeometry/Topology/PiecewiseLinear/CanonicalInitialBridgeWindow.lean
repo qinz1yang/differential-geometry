@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedComponent
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Attachment.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

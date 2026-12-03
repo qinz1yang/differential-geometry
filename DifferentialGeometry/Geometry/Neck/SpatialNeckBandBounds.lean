@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

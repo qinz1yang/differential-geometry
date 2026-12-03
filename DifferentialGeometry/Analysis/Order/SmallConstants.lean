@@ -6,7 +6,7 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

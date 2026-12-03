@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityMinGE
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathToSphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

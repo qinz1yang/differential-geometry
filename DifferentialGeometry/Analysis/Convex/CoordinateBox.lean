@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Convex.Basic
 
-@[expose] public section
+public section
 
 section
 

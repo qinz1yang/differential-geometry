@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

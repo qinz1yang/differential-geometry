@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatCoverProjection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

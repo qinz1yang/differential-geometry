@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

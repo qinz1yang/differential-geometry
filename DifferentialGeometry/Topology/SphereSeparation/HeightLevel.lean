@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
 public import DifferentialGeometry.Topology.SphereSeparation.HeightTangent
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff

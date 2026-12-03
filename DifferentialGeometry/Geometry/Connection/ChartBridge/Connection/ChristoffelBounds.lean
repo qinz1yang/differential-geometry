@@ -6,7 +6,7 @@ public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 public import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

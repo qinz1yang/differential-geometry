@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.External.DeGiorgi.StampacchiaTruncation
 
-@[expose] public section
+public section
 
 noncomputable section
 

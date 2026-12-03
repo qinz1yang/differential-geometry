@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

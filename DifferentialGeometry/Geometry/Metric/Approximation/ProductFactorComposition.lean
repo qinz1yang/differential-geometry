@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

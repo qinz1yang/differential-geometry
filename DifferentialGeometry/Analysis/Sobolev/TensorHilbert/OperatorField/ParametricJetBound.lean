@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricS
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

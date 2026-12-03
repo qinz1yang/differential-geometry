@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceExit
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff

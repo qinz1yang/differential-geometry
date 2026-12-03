@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
 public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +15,7 @@ noncomputable section
 
 section MovePulledCoreClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -208,7 +208,7 @@ end MovePulledCoreClosed
 
 section MoveOpenBallSublevelType
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

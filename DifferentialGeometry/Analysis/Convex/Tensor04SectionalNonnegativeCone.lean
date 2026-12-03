@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Convex.ProperConeFace
 public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

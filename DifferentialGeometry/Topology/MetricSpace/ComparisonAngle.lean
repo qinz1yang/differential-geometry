@@ -4,7 +4,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Set

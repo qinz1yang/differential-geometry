@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
 
-@[expose] public section
+public section
 
 open Set Topology
 

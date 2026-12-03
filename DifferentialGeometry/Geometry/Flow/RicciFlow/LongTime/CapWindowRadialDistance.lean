@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

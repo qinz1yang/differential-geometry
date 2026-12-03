@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

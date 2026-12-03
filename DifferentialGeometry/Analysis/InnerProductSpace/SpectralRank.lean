@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.Matrix.Spectrum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

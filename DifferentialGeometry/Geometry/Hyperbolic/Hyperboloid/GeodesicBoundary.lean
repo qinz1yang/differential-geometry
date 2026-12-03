@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
 
-@[expose] public section
+public section
 
 noncomputable section
 

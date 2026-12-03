@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.LocalMeasurability
 
-@[expose] public section
+public section
 
 open MeasureTheory Set Filter Function
 open scoped ENNReal Topology

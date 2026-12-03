@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-@[expose] public section
+public section
 
 open Set Function Bundle
 open DifferentialGeometry.Geometry.Curvature

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import DifferentialGeometry.Topology.LocalLipschitzVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

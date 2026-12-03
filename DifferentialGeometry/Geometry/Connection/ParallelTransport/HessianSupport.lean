@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Support
 public import DifferentialGeometry.Topology.Manifold.Curve
 
-@[expose] public section
+public section
 
 noncomputable section
 

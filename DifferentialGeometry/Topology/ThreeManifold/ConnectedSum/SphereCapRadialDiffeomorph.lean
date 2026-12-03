@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

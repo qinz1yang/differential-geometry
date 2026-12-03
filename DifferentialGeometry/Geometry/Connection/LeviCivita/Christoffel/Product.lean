@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Eu
 public import DifferentialGeometry.Geometry.Connection.Product
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

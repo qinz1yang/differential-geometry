@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.IsometryComplete
 public import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

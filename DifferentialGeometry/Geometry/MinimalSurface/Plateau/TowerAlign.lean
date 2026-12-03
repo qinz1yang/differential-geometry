@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdge
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReparametrizedFoldCompetitor
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VertexCollisionPairsDescent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

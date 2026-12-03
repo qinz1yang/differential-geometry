@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.Corner
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Comparison
 public import DifferentialGeometry.Analysis.Calculus.SupportedMultiplication
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

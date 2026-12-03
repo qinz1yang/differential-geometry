@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 
-@[expose] public section
+public section
 
 noncomputable section
 

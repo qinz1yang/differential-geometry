@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold

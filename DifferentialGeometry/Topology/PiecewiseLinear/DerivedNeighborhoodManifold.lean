@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.JoinBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 
-@[expose] public section
+public section
 
 open Set
 

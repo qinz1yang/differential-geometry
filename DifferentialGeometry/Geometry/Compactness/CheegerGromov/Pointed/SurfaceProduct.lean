@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
 
-@[expose] public section
+public section
 
 noncomputable section
 

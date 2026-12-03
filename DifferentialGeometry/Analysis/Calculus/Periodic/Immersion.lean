@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.AddCircle
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

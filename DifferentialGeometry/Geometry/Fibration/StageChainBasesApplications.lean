@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainBases
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowDihedralInhabitant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

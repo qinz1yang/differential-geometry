@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

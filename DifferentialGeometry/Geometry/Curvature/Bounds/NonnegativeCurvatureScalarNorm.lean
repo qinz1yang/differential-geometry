@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruct
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

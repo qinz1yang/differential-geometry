@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
 public import DifferentialGeometry.Geometry.TensorField.Field
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator

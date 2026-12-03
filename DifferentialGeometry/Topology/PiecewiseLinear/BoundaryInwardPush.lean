@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.InwardPush
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

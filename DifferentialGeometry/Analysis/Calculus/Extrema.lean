@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

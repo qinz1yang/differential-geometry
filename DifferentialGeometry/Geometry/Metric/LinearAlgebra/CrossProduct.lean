@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.CrossProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

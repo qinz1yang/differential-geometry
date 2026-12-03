@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff Topology

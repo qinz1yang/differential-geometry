@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConn
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
-@[expose] public section
+public section
 
 noncomputable section
 

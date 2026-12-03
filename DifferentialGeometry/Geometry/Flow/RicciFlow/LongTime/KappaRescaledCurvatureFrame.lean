@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepBodyDist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

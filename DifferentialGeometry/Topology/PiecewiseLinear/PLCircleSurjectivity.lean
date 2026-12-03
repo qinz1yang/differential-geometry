@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTransfer
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

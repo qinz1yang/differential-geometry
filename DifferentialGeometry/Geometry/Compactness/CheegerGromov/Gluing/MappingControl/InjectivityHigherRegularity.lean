@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Map
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.BufferHigherRegularity
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

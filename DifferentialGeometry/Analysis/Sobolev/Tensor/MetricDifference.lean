@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Metric.IntrinsicThirdJet
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
-@[expose] public section
+public section
 
 section
 

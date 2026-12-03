@@ -4,7 +4,7 @@ public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

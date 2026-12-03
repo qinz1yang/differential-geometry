@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 public import DifferentialGeometry.Geometry.Operator.MetricTracePullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Geometry.Coordinates.Isothermal.Disk
 public import DifferentialGeometry.Geometry.Measure.Area.ConformalEnergy
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

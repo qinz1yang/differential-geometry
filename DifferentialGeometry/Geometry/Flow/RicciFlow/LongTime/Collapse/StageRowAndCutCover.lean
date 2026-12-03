@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sta
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumerics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

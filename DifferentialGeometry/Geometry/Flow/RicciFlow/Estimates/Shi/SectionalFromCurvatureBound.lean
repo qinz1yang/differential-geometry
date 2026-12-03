@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

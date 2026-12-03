@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

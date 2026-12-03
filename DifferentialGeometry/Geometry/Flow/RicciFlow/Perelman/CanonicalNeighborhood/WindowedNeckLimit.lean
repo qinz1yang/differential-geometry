@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LineCylinderNeck
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

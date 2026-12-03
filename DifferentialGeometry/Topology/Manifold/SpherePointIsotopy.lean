@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
 public import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 public import DifferentialGeometry.Topology.Manifold.SpherePlanarChart
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold

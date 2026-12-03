@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

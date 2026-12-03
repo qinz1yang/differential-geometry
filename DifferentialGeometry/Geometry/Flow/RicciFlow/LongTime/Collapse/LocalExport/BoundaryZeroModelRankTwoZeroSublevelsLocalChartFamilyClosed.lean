@@ -26,7 +26,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

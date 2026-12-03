@@ -123,7 +123,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawClosedBoundaryGluing
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

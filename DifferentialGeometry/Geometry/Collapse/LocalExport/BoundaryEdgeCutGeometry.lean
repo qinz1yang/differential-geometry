@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDisk
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRankTwo
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

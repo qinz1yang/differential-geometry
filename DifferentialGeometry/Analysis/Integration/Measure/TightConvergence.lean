@@ -8,7 +8,7 @@ public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

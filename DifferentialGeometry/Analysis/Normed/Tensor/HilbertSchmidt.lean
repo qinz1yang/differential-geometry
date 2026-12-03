@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 
-@[expose] public section
+public section
 
 noncomputable section
 

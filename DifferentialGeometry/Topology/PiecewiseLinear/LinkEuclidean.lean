@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 
-@[expose] public section
+public section
 
 open Set Topology
 

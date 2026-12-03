@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.St
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.CurvatureNullity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

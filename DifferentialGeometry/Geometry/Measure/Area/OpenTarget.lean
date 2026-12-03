@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 open Bundle Manifold DifferentialGeometry
 open scoped Bundle Manifold ContDiff

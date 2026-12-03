@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitSta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
 public import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

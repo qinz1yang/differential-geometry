@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open Set
 

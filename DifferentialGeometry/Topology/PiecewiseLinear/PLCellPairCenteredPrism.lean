@@ -8,9 +8,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

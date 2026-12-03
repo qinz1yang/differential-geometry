@@ -5,7 +5,7 @@ public import Mathlib.Algebra.BigOperators.WithTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabEndpoints
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

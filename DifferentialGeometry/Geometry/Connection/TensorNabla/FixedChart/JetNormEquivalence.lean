@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.DerivativeFormula
 
-@[expose] public section
+public section
 
 
 noncomputable section

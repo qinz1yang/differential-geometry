@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Topology.MetricSpace.CoarseGeometry.QuasiIsometricEmbedding
 public import DifferentialGeometry.Topology.MetricSpace.CoarseGeometry.UniformContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

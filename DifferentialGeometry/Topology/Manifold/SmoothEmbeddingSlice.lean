@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

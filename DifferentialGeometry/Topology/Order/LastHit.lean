@@ -4,7 +4,7 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

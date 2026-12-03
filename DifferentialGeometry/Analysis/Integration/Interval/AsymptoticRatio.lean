@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

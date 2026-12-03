@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.External.TauCeti.Analysis.ODE.Regularity
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

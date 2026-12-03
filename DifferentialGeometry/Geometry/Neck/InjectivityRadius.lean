@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadiusExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

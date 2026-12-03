@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Interval.Set.Infinite
 
-@[expose] public section
+public section
 
 open Set
 

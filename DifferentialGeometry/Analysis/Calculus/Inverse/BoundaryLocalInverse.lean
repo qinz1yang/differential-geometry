@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

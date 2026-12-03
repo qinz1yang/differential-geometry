@@ -5,7 +5,7 @@ public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 
-@[expose] public section
+public section
 
 section ExistenceBody
 

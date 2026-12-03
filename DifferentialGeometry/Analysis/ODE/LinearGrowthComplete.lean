@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

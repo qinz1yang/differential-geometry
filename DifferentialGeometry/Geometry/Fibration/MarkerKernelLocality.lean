@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldKernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

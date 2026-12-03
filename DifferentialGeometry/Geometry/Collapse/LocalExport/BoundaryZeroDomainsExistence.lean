@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceConnectedness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

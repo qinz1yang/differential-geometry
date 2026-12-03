@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 public import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

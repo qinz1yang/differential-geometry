@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

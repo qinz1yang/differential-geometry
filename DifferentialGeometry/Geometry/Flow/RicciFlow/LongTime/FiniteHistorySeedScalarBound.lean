@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySuppl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
 public import DifferentialGeometry.Geometry.Curvature.ScalarThreshold
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

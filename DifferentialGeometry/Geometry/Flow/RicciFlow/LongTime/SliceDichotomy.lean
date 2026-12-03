@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomy
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 

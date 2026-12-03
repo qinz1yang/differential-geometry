@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import DifferentialGeometry.Geometry.Boundary.Model.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

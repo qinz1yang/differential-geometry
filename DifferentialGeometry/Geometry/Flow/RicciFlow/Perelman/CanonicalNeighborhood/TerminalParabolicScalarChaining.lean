@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

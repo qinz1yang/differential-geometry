@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

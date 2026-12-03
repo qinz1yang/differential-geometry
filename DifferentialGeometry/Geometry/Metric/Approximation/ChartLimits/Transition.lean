@@ -8,7 +8,7 @@ public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 
-@[expose] public section
+public section
 
 open Filter Set Metric Topology
 open scoped NNReal

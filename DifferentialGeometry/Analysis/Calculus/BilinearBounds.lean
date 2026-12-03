@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

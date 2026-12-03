@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 
-@[expose] public section
+public section
 
 open Set
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

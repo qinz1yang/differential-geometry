@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphSplitBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplementCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
 
-@[expose] public section
+public section
 
 section GraphArcBoundaries
 

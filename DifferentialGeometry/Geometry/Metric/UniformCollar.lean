@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorBundle.Homotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Metric.BundleInnerContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

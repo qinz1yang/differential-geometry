@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 
-@[expose] public section
+public section
 
 section
 

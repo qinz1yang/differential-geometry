@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 
-@[expose] public section
+public section
 
 section
 

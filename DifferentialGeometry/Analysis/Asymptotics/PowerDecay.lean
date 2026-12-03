@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 public import Mathlib.Algebra.EuclideanDomain.Basic
 public import Mathlib.Algebra.EuclideanDomain.Field
 
-@[expose] public section
+public section
 
 section
 open Set

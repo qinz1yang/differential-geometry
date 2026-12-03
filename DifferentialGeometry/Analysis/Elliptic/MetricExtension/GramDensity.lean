@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

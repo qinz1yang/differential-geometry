@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseGraphCauchy
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.TwoDiskGraphDifference
 
-@[expose] public section
+public section
 
 noncomputable section
 

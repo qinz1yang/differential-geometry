@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnCross
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDisks
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Metric.ReferenceNormComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

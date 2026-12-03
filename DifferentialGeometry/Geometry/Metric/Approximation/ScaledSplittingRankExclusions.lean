@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Rank.LineExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlanarExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

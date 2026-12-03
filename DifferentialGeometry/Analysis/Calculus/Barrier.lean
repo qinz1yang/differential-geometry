@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set
 

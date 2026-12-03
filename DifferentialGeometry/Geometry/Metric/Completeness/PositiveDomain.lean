@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

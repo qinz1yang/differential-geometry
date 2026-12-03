@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteCompos
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartUnion
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
 
-@[expose] public section
+public section
 
 section
 

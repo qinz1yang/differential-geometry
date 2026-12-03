@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.ClosedTriangleCentralE
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteHost
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteSlopeData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Engulfing.Prism.Stretch
 public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
 public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Smoo
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalRegionSublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

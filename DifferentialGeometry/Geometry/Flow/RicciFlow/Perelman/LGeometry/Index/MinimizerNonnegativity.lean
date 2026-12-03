@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SecondVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

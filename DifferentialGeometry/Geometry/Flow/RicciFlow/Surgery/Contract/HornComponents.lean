@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.ScalarDistanceBarrier
 public import DifferentialGeometry.Topology.Manifold.ImmersionRange
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

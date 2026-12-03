@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
 public import DifferentialGeometry.Topology.Compactness.RunningMaximum
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Topology

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.H0SmoothMultiplier
 
-@[expose] public section
+public section
 
 noncomputable section
 

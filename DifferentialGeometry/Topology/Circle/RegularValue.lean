@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.Sard
 public import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

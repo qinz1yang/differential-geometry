@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle

@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 
-@[expose] public section
+public section
 
 section
 

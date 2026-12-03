@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.Fin.Basic
 public import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

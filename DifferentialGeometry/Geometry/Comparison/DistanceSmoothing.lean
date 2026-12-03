@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgree
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

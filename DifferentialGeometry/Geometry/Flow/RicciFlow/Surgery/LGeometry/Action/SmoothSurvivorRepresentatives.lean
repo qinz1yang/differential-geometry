@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IndexEstimate
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
 
-@[expose] public section
+public section
 
 noncomputable section
 

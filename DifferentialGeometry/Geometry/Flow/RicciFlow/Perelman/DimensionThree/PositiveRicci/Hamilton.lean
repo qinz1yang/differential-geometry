@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Closed
 public import DifferentialGeometry.Geometry.Curvature.SphericalCover
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

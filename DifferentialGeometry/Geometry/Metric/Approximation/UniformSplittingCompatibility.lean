@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

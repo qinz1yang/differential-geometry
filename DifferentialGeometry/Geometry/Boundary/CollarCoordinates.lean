@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Boundary.ChartTangent
 public import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
 public import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

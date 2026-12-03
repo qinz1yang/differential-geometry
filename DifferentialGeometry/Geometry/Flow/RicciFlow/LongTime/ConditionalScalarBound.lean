@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalScalarControlWithVariableThreshold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

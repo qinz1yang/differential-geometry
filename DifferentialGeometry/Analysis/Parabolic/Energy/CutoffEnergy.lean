@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 public import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

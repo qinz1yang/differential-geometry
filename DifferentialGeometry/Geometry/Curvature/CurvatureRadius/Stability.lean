@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ra
 public import DifferentialGeometry.Geometry.Metric.Pullback.MetricBounds
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

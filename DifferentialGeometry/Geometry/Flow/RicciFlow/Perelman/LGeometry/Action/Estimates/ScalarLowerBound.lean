@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 
-@[expose] public section
+public section
 
 
 namespace DifferentialGeometry.RicciFlow.Perelman

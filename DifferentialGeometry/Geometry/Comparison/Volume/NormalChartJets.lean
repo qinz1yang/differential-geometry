@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
 
-@[expose] public section
+public section
 
 noncomputable section
 

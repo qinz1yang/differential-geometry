@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.SmoothMetricWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 
-@[expose] public section
+public section
 
 section
 

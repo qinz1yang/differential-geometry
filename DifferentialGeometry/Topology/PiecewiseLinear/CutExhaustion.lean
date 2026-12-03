@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
 
-@[expose] public section
+public section
 
 open Set Topology
 

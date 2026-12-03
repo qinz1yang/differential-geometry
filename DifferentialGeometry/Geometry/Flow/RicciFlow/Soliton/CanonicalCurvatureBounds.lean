@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology Metric

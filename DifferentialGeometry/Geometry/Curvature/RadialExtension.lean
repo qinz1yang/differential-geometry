@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

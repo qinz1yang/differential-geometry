@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

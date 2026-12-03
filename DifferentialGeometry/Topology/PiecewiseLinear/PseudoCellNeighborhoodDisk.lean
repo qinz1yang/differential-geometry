@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

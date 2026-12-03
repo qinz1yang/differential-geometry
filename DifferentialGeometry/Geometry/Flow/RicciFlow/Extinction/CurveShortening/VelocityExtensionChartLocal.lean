@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Geometry.Coordinates.ChartReading
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 
-@[expose] public section
+public section
 
 noncomputable section
 

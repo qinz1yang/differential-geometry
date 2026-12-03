@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
 public import DifferentialGeometry.Analysis.Calculus.Contraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

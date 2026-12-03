@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsAf
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurvivingTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

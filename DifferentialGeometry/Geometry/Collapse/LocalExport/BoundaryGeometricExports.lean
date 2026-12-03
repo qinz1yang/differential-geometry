@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRim
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfEmbeddings
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

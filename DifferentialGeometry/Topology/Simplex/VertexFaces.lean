@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 public import DifferentialGeometry.Topology.Simplex.VertexMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

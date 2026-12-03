@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositio
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBicollarSubspace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

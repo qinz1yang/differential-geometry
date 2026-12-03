@@ -20,7 +20,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 

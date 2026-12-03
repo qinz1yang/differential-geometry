@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Engulfing.Prism.Prism
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

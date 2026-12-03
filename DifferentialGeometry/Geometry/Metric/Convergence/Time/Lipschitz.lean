@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

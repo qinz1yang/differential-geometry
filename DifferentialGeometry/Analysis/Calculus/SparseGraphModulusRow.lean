@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Module.Submodule.Union
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

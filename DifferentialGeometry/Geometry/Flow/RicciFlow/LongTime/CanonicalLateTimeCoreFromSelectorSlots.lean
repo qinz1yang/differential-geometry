@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScaleSep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCapWindowAvoidance
 public import DifferentialGeometry.Analysis.Calculus.MonotoneEnvelope
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

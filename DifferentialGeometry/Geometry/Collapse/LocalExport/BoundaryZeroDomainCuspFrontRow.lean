@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ProperMap.Basic
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreWholeFiber
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

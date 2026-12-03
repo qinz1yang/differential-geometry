@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

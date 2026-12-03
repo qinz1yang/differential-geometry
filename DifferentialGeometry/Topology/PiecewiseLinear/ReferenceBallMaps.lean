@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ReferenceSphereMaps
 
-@[expose] public section
+public section
 
 open Set
 

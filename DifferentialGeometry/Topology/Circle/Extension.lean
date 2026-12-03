@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Homeomorph.Ball
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

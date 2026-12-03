@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.SphereFaceChains
 public import DifferentialGeometry.Topology.Homology.TriangleConeHomotopy
 public import DifferentialGeometry.Topology.Simplex.FaceCompatibility
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology

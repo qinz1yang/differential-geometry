@@ -24,7 +24,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.NhdsWithin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLink
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
-@[expose] public section
+public section
 
 open Set
 

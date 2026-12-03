@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodC
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodTriangle
 
-@[expose] public section
+public section
 
 open Set Topology
 

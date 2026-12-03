@@ -28,7 +28,7 @@ public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 
-@[expose] public section
+public section
 
 open Set
 

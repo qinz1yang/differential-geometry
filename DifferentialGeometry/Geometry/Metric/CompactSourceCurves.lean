@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -17,7 +17,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

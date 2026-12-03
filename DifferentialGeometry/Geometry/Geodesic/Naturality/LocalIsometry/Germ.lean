@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

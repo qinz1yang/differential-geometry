@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

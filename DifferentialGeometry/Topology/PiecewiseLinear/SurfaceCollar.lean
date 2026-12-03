@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
 
-@[expose] public section
+public section
 
 open Set Topology
 

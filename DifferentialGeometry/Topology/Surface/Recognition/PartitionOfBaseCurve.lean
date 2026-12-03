@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePieces
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBase
 public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionOfFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

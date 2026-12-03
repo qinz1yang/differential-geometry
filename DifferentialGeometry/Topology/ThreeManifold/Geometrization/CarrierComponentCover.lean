@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 noncomputable section
 

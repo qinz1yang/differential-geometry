@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 
-@[expose] public section
+public section
 
 open Set
 

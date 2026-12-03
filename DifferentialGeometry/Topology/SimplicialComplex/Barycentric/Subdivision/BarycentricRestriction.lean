@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

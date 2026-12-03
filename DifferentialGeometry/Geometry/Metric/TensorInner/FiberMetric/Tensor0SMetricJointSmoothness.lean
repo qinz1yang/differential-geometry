@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGramRegularity
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

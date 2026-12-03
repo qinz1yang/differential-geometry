@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

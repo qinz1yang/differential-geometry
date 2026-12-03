@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.RegularFrontierLineC
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicFaceTorusModel
 
-@[expose] public section
+public section
 
 open Set Topology
 

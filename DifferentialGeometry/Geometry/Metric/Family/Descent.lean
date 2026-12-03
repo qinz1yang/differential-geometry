@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.DescentTensor
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

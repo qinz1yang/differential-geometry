@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModif
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Basic.Finite.Prod
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.FixedPoint
 
-@[expose] public section
+public section
 
 noncomputable section
 

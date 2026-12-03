@@ -13,7 +13,7 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.RingTheory.TotallySplit
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

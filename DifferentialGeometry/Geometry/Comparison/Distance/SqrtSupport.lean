@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoot
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

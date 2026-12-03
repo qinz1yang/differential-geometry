@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.C
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (dualTensorFrame

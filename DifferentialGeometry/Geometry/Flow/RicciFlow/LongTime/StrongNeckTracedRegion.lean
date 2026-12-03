@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilin
 public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.LocallyConstant.Basic
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

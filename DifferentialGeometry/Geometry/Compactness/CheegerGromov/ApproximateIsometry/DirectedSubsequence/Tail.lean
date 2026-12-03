@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

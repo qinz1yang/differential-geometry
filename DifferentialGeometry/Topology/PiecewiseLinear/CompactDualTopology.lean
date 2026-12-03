@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
 
-@[expose] public section
+public section
 
 section CompactDualBoundary
 

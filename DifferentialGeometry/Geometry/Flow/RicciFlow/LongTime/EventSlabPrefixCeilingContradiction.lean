@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHami
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateParabolicRmControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

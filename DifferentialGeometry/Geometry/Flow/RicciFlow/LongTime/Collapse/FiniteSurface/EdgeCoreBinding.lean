@@ -27,7 +27,7 @@ public import DifferentialGeometry.Topology.LevelSet.BandProduct
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

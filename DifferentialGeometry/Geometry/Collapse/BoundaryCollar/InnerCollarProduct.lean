@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProduct
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

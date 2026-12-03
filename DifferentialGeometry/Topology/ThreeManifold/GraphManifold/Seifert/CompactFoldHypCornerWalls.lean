@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Normed.Module.Convex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

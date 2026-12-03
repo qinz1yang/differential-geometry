@@ -6,7 +6,7 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
 public import DifferentialGeometry.Geometry.Metric.ChartConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

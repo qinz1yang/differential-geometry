@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 
-@[expose] public section
+public section
 
 namespace ContinuousMap
 

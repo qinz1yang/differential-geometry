@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inve
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

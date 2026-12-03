@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeo
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
-@[expose] public section
+public section
 
 section
 

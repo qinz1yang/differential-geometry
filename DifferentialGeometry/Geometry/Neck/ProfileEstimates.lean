@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 
-@[expose] public section
+public section
 
 noncomputable section
 

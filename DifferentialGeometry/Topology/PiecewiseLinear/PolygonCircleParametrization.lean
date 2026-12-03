@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassific
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

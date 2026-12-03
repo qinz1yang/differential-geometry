@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

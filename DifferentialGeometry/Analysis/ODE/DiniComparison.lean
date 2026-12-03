@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 public import DifferentialGeometry.Analysis.ODE.ScalarComparison
 public import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

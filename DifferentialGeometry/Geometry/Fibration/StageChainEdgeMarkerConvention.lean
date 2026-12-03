@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
 
-@[expose] public section
+public section
 
 noncomputable section
 

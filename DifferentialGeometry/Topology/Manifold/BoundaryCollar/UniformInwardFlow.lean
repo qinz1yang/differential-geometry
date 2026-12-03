@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
 public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
 
-@[expose] public section
+public section
 
 open Set Function Filter Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

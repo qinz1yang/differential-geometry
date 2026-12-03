@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
 
-@[expose] public section
+public section
 
 open Set Topology
 

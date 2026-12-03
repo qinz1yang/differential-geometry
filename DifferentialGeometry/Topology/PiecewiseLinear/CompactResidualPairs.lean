@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualForeign
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraBall
 
-@[expose] public section
+public section
 
 open Set Topology
 

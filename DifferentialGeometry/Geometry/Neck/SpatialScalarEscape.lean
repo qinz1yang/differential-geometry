@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialBandEscape
 public import DifferentialGeometry.Topology.Compactness.SublevelEscape
 
-@[expose] public section
+public section
 
 open Set Manifold Filter
 open scoped Manifold ContDiff

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -64,7 +64,7 @@ public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

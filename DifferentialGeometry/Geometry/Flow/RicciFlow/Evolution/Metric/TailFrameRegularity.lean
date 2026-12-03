@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

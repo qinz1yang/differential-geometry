@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Conformal.Liouville
 
-@[expose] public section
+public section
 
 noncomputable section
 

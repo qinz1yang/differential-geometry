@@ -9,7 +9,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Data.Set.Card
 
-@[expose] public section
+public section
 
 open Set
 

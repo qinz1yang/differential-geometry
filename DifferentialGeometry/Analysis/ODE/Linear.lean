@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-@[expose] public section
+public section
 
 noncomputable section
 

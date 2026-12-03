@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

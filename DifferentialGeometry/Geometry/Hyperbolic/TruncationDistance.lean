@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationBall
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

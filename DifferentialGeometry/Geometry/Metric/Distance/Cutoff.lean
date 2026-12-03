@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDeriva
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Topology.Manifold.SublevelCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

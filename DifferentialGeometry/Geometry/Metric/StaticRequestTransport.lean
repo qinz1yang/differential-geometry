@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.StaticRequests
 public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

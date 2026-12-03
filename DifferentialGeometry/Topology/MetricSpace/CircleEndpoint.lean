@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Topology.MetricSpace.CircleDistance
 public import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineEndToEnd
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedCon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeSectionalCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

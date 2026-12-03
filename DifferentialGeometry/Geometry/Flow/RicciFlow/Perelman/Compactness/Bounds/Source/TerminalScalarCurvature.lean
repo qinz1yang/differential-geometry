@@ -41,7 +41,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

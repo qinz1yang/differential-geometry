@@ -30,7 +30,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedCellInDouble
 
-@[expose] public section
+public section
 
 section AdaptedCapPrism
 

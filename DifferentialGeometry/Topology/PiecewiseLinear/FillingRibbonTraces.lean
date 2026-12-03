@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarRibbonTraces
 
-@[expose] public section
+public section
 
 open Set Topology
 

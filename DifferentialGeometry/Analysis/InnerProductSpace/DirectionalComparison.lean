@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 
-@[expose] public section
+public section
 
 section
 

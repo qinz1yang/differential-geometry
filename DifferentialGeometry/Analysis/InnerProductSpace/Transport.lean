@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

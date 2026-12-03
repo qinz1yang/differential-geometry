@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalFiniteEvenAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerStabilization
 
-@[expose] public section
+public section
 
 open Set Topology
 

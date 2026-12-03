@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

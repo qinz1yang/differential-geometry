@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

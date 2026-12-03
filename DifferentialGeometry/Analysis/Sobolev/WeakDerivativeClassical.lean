@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 
-@[expose] public section
+public section
 
 section
 

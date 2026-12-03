@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicBoundaryCap
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
 
-@[expose] public section
+public section
 
 section
 

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Control
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 public import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
-@[expose] public section
+public section
 
 open Set Topology
 

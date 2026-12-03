@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyDiskConfinement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianLoop
 
-@[expose] public section
+public section
 
 section CuspMeridianCompetitors
 

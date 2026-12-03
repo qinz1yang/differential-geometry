@@ -39,7 +39,7 @@ import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

@@ -9,7 +9,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

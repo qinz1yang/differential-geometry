@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Metric.Gluing
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

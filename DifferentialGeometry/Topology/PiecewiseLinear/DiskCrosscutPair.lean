@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
 
-@[expose] public section
+public section
 
 open Set
 

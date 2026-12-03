@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
 
-@[expose] public section
+public section
 
 noncomputable section
 

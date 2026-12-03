@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Curvat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LocalProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

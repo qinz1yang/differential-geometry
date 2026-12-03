@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
 
-@[expose] public section
+public section
 
 section
 

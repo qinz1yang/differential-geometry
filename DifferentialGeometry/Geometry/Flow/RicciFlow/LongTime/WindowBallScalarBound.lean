@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
-@[expose] public section
+public section
 
 section
 

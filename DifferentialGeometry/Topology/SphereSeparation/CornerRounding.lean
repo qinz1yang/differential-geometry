@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
 public import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
 public import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
 
-@[expose] public section
+public section
 
 open Set Metric
 

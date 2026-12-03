@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 open scoped Manifold

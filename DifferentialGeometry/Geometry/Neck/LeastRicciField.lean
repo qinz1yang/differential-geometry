@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Gradient.SignedDifference
 public import DifferentialGeometry.Geometry.Neck.Chart
 public import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvectorUniqueness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

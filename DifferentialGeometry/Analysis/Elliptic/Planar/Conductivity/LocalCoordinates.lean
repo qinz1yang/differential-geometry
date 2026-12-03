@@ -15,7 +15,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 
-@[expose] public section
+public section
 
 section
 

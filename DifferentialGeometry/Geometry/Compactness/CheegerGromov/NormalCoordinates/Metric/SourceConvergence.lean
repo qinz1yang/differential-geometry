@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
 
-@[expose] public section
+public section
 
 section
 

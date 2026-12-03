@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coeffic
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

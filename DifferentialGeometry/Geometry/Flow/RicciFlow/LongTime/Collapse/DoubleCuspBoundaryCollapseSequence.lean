@@ -42,7 +42,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryCompone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamilySuccessor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

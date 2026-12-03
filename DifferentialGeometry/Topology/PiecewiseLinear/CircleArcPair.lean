@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 
-@[expose] public section
+public section
 
 open Set
 

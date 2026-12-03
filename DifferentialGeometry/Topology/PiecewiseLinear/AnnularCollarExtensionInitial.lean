@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDens
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionAdaptation
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

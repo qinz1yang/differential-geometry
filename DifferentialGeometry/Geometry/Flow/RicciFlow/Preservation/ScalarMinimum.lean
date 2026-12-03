@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Analysis.Parabolic.Operator
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

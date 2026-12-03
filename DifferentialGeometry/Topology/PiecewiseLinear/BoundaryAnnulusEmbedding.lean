@@ -24,7 +24,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

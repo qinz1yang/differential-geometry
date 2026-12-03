@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orie
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 
-@[expose] public section
+public section
 
 namespace LinearEquiv
 

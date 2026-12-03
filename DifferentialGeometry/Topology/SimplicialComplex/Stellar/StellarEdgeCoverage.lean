@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

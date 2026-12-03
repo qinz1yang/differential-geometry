@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 public import DifferentialGeometry.Analysis.Sobolev.OperatorField.ApplicationTame
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)

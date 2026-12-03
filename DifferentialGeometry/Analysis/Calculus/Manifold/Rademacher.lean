@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
 
-@[expose] public section
+public section
 
 noncomputable section
 

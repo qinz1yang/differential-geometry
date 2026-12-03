@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
-@[expose] public section
+public section
 
 section
 

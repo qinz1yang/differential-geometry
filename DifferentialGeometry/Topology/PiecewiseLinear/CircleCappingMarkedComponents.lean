@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSpli
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskAttachmentComponentEuler
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphComponents
 
-@[expose] public section
+public section
 
 open Set
 

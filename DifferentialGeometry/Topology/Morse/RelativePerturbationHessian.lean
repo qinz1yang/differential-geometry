@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.RegularZeroTangent
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationZeroLocus
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

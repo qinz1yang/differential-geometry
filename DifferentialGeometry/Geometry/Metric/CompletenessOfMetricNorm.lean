@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

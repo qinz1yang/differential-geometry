@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

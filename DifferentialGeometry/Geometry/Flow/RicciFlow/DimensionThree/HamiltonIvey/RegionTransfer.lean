@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

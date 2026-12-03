@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Projecti
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 
-@[expose] public section
+public section
 
 noncomputable section
 

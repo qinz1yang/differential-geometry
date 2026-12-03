@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

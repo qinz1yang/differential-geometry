@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
 public import DifferentialGeometry.Geometry.Metric.TangentConeDensity
 
-@[expose] public section
+public section
 
 section
 

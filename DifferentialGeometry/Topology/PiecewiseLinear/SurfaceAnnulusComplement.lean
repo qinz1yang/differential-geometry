@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEuler
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 
-@[expose] public section
+public section
 
 open Set Topology
 

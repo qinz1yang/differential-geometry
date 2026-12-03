@@ -7,7 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

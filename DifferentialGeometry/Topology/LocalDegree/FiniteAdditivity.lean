@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.LocalDegree.ClosedBall
 public import DifferentialGeometry.Topology.LocalDegree.FiniteSetLocal
 public import DifferentialGeometry.Topology.LocalDegree.FiniteZeros
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
-@[expose] public section
+public section
 
 noncomputable section
 

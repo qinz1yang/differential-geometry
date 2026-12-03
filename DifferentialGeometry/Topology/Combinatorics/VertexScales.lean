@@ -6,7 +6,7 @@ public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

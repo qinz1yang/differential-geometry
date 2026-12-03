@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
 public import DifferentialGeometry.Geometry.Metric.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

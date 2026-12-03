@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCrossingGerms
 
-@[expose] public section
+public section
 
 open Set Topology
 

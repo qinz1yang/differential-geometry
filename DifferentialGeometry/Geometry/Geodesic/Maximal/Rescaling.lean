@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 public import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

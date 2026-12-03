@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 public import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
 
-@[expose] public section
+public section
 
 section
 

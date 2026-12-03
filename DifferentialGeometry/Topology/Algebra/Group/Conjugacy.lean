@@ -5,7 +5,7 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Tactic.Group
 public import Mathlib.Algebra.Notation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Algebra.Group
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

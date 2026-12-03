@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold

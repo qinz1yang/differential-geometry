@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Regularity.FirstOrderSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.TailVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Retraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

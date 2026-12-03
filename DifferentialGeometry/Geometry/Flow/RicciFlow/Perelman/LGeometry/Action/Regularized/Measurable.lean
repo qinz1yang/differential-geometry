@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 public import DifferentialGeometry.Geometry.Metric.Family.Measurable
 
-@[expose] public section
+public section
 
 
 open MeasureTheory Set

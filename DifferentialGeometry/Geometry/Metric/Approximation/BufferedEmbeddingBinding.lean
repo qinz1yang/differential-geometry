@@ -52,7 +52,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

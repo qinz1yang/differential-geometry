@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Monotonicity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry

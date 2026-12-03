@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

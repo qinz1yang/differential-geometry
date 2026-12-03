@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReacti
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

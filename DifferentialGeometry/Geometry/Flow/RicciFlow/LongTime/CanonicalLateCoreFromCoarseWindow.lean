@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

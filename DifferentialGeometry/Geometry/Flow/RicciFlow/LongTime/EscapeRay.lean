@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
 public import DifferentialGeometry.Geometry.Metric.Distance.Path
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

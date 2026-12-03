@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

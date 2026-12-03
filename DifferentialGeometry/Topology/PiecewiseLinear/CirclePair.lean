@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtensio
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSection
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
-@[expose] public section
+public section
 
 open Set
 

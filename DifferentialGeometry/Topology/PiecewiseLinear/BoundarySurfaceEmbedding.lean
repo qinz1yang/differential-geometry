@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbedding
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

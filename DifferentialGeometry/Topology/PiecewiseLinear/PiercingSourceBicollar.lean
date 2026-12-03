@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
 
-@[expose] public section
+public section
 
 open Set Topology
 

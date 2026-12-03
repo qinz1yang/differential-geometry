@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import DifferentialGeometry.Geometry.Operator.ConformalDiskBoundary
 
-@[expose] public section
+public section
 
 noncomputable section
 

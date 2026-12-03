@@ -10,7 +10,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

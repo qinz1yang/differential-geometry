@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Chart
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

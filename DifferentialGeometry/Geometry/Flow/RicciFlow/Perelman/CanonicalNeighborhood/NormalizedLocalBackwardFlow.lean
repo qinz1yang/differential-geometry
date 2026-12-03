@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

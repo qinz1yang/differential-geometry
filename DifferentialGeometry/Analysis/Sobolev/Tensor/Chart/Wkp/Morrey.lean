@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.IteratedHolder
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

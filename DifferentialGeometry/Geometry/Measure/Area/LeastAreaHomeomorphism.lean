@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
 public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

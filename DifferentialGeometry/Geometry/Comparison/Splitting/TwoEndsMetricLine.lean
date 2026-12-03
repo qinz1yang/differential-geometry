@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Topology.Ends.ProperMaps
 public import DifferentialGeometry.Topology.Ends.Line
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCoincidentPush
 
-@[expose] public section
+public section
 
 open Set
 

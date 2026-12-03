@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffNeckScaleBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

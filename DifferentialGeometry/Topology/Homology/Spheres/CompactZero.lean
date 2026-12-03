@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Spheres.HomotopySphereCompactness
 
-@[expose] public section
+public section
 
 universe u
 

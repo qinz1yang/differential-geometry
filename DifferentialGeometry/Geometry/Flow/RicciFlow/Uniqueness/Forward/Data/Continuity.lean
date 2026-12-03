@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 public import DifferentialGeometry.Geometry.Curvature.Estimates
 public import Mathlib.Topology.Instances.Matrix
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter Set

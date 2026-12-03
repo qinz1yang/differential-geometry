@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

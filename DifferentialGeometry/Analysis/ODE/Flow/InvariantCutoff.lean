@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 
-@[expose] public section
+public section
 
 section
 

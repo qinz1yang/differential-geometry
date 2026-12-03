@@ -6,7 +6,7 @@ public import Mathlib.Topology.Neighborhoods
 public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProd
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
 
-@[expose] public section
+public section
 
 noncomputable section
 

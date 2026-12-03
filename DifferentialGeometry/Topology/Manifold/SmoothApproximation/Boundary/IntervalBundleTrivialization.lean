@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreSmoothing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
 public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

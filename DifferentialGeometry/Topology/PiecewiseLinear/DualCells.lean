@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

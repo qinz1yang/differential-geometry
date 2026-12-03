@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSheetLocalization
 
-@[expose] public section
+public section
 
 open Set Topology
 

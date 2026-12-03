@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

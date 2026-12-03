@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 public import DifferentialGeometry.Topology.Morse.CriticalPoint
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

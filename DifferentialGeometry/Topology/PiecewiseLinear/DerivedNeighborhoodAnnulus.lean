@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 section
 

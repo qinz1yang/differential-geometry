@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

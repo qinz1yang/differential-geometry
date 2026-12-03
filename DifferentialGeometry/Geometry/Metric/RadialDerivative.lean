@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import DifferentialGeometry.Geometry.Metric.RadialField
 public import DifferentialGeometry.Analysis.Calculus.NormDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

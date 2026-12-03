@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplication
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
-@[expose] public section
+public section
 
 section
 

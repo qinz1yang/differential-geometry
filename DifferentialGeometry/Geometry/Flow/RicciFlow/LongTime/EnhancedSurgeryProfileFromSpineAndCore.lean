@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterSelect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingGradientBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingMarginAndCutoffRecords
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

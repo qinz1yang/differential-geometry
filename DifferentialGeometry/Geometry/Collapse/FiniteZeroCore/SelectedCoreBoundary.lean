@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemanni
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

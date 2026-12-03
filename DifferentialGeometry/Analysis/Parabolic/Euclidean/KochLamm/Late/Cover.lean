@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Pi
 public import DifferentialGeometry.Analysis.Integration.FiniteCover
 public import Mathlib.MeasureTheory.Integral.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

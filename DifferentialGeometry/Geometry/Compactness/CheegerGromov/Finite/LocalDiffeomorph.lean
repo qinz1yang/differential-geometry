@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basi
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

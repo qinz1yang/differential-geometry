@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology

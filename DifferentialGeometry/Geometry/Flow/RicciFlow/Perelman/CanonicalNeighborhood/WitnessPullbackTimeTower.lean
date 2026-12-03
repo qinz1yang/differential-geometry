@@ -12,7 +12,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLower
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

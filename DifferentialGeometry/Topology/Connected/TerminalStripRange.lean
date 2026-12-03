@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.FrontierCover
 public import DifferentialGeometry.Topology.Embedding.Frontier
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

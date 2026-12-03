@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
-@[expose] public section
+public section
 
 section
 

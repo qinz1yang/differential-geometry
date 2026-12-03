@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

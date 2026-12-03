@@ -30,7 +30,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

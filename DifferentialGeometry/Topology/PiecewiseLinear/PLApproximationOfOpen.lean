@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Endgame
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenSourceReduction
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 
-@[expose] public section
+public section
 
 noncomputable section
 

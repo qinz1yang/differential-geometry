@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.M
 public import DifferentialGeometry.Geometry.Curvature.PIdentities
 public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

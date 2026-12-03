@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicPolygonFill
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicVertexCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicVertexTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

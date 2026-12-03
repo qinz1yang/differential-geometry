@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreFromCoarseData
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

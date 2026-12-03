@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Nat.Choose.Sum
 public import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

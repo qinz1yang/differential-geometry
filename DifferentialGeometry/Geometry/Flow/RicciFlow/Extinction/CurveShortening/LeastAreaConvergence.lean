@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

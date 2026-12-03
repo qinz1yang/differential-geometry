@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.TotallySplit
 
-@[expose] public section
+public section
 
 noncomputable section
 

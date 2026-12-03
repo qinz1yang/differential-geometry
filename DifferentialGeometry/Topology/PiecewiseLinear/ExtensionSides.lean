@@ -20,7 +20,7 @@ public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSideChaining
 
-@[expose] public section
+public section
 
 open Set Topology
 

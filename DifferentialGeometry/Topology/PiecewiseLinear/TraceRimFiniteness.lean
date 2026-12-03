@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentFacesFinite
 
-@[expose] public section
+public section
 
 open Set
 

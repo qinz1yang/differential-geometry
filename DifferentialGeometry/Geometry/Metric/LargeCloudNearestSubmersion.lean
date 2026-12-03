@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescale
 public import DifferentialGeometry.Topology.Manifold.BufferedNormalGraphSubmersion
 public import DifferentialGeometry.Topology.Manifold.NearestSubmersionGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

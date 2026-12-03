@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
 public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

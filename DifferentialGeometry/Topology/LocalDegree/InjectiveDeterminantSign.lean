@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.BoundaryHomotopy
 public import DifferentialGeometry.Topology.LocalDegree.Determinant
 
-@[expose] public section
+public section
 
 open Metric Set Filter
 open scoped Topology unitInterval

@@ -23,7 +23,7 @@ public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

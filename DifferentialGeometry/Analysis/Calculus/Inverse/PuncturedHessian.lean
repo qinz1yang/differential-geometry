@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

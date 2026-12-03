@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-@[expose] public section
+public section
 section x_descaf_design_110_19
 
 open DifferentialGeometry.CheegerGromovCompactness

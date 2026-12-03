@@ -30,7 +30,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.Separation.Connected
 
-@[expose] public section
+public section
 
 section
 

@@ -27,7 +27,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
-@[expose] public section
+public section
 
 open Set Topology
 

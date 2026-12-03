@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
 public import DifferentialGeometry.Geometry.MinimalSurface.Regularity.BoundaryArc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

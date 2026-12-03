@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskNeighbor
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

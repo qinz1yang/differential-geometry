@@ -2,7 +2,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
-@[expose] public section
+public section
 
 noncomputable section
 

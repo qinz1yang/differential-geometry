@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComponentCom
 public import DifferentialGeometry.Topology.PiecewiseLinear.TowerSurfaceComponentDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairSimplyConnected
 
-@[expose] public section
+public section
 
 open Set Topology
 

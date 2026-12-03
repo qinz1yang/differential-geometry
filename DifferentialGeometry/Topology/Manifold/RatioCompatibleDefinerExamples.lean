@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

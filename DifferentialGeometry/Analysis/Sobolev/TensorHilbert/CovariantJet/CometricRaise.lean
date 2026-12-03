@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
 
-@[expose] public section
+public section
 
 noncomputable section
 

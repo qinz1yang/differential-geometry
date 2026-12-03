@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Defs.Filter
 
-@[expose] public section
+public section
 
 open Set
 open scoped Topology

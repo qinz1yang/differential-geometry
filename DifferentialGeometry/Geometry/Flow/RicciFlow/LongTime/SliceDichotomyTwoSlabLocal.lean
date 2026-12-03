@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

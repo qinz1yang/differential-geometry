@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Order.FiniteSeparation
 
-@[expose] public section
+public section
 
 open Set
 

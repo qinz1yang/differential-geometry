@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Connected.BallComplement
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -9,7 +9,7 @@ public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

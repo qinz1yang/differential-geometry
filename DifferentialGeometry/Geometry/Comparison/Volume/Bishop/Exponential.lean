@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvatu
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

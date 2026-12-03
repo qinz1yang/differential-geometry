@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBa
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeOfGraphDualCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

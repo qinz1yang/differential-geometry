@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

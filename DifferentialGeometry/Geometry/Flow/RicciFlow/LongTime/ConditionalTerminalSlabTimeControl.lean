@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControlWithCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

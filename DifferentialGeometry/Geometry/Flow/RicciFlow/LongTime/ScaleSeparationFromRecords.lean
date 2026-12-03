@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

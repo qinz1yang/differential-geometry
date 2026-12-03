@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientApproximation
 
-@[expose] public section
+public section
 
 noncomputable section
 

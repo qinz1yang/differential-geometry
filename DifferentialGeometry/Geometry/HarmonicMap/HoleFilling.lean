@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.HoleFilling
 public import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

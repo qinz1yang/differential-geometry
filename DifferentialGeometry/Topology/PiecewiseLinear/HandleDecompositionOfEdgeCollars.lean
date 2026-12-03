@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.SeparatingComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 
-@[expose] public section
+public section
 
 open Set Topology
 

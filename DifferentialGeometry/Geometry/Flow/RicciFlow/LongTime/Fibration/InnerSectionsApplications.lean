@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Analysis.Calculus.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeSection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

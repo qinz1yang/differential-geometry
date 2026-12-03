@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.Components
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric

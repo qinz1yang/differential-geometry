@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

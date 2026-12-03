@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArc
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitOfArcPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

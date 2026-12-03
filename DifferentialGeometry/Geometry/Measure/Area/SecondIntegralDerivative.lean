@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

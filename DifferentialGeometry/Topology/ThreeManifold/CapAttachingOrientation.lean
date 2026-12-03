@@ -22,7 +22,7 @@ import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Result
 
-@[expose] public section
+public section
 
 noncomputable section
 

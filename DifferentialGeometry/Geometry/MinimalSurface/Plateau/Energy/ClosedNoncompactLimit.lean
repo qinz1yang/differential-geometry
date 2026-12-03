@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.No
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactHarmonicMap
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
-@[expose] public section
+public section
 
 noncomputable section
 

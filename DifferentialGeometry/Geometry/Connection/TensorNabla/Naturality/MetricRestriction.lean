@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set Manifold Filter TopologicalSpace DifferentialGeometry.TensorLieDeriv

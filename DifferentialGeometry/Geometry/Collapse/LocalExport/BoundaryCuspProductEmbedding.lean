@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

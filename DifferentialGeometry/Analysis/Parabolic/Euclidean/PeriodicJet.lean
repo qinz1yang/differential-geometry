@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Field.Periodic
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.Compactness.PeriodicImage
 
-@[expose] public section
+public section
 
 open Set
 

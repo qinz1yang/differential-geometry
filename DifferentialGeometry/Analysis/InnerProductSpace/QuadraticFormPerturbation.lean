@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-@[expose] public section
+public section
 
 noncomputable section
 

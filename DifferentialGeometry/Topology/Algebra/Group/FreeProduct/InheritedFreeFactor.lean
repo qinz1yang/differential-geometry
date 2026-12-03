@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

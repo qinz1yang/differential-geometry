@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
 
-@[expose] public section
+public section
 
 noncomputable section
 

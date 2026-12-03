@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

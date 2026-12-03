@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
-@[expose] public section
+public section
 
 open Set
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

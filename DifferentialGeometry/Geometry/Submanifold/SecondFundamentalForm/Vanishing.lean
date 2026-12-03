@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
-@[expose] public section
+public section
 
 noncomputable section
 

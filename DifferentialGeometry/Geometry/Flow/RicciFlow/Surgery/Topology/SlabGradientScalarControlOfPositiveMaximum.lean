@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

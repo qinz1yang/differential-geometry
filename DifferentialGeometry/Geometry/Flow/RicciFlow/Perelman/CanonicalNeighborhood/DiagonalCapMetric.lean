@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonal
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

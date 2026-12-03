@@ -5,7 +5,7 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

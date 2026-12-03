@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFr
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 public import DifferentialGeometry.Analysis.Integration.WeightedEndpointBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

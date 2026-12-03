@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.VertexApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartScales
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeVertex
 
-@[expose] public section
+public section
 
 open Set Topology
 

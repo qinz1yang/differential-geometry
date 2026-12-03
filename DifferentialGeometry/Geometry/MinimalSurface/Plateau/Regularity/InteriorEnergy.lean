@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Sc
 public import DifferentialGeometry.Geometry.HarmonicMap.HoleFilling
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

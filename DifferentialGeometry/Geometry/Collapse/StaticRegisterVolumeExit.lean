@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

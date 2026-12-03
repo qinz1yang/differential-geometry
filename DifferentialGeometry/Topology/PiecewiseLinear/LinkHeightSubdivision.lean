@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 
-@[expose] public section
+public section
 
 open Set
 

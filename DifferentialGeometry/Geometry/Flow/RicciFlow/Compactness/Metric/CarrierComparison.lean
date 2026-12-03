@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Metric.Family.UniformComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

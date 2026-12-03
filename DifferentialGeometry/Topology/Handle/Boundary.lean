@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.Constructions
 public import DifferentialGeometry.Topology.Handle.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Handle
 

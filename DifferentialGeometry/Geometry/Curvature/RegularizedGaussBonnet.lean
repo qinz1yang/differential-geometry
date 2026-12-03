@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

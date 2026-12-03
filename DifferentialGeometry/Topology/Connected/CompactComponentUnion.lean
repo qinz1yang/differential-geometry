@@ -4,7 +4,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Topology

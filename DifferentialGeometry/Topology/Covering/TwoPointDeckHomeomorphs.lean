@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

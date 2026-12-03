@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

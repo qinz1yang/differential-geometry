@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

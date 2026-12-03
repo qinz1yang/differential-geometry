@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Laplacian.SubbundleRestriction
 public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

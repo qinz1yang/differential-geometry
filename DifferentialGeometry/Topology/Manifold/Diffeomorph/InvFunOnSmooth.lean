@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

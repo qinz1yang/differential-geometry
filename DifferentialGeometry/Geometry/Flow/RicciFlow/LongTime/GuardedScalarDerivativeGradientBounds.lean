@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedStayScalarDerivativeGradientBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

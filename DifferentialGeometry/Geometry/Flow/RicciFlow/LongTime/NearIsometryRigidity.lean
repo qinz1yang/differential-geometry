@@ -33,7 +33,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential

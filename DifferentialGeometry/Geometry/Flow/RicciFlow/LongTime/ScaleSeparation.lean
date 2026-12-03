@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyStandardCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

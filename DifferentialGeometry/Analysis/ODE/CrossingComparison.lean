@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set
 open scoped ENNReal NNReal

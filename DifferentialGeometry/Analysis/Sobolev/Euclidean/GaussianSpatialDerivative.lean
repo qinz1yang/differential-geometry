@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
 
-@[expose] public section
+public section
 
 noncomputable section
 

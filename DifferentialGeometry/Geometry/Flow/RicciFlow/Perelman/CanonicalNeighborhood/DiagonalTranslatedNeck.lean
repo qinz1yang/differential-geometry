@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDif
 public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

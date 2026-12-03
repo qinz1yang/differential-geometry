@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 
-@[expose] public section
+public section
 
 section
 

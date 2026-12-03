@@ -7,7 +7,7 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

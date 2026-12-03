@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

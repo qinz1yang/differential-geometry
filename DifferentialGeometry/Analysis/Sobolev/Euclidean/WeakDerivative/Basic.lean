@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 noncomputable section
 

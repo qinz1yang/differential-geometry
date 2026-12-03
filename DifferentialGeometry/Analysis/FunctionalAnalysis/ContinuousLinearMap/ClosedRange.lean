@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Analysis.Normed.Operator.Prod
 
-@[expose] public section
+public section
 
 namespace ContinuousLinearMap
 

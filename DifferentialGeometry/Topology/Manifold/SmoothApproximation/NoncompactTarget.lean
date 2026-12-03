@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

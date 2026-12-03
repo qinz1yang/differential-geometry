@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
 public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 
-@[expose] public section
+public section
 
 open Set
 

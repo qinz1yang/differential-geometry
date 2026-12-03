@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.CompactSide
 public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 public import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

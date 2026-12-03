@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-@[expose] public section
+public section
 
 section
 open Set

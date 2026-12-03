@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
 
-@[expose] public section
+public section
 
 open scoped NNReal
 

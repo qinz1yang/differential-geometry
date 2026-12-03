@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.SphereSeparation.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

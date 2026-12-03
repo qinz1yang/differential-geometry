@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Orthono
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply covariantTensorInnerPointwise
   exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent fiberNormSqSummand

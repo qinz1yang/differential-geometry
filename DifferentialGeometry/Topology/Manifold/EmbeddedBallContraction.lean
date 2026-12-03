@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
 public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

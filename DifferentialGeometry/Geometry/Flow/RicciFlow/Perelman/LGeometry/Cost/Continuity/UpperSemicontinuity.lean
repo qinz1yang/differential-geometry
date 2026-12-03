@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Semicontinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

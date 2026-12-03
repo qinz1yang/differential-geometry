@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapBallCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
 
-@[expose] public section
+public section
 
 section HistorySurvivorIncomingDerivatives
 

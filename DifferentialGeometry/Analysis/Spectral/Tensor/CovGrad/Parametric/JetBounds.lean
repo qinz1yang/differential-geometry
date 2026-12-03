@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.J
 public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

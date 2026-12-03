@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -20,7 +20,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

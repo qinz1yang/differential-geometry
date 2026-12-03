@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoin
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-@[expose] public section
+public section
 
 section
 

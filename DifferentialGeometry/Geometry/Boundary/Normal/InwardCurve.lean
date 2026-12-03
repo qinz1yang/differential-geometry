@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

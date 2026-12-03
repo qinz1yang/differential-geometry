@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

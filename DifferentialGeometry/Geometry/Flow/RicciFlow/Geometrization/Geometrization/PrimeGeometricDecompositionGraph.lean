@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.FactorInheritance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.Interfaces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

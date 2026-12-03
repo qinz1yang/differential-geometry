@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

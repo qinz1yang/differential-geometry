@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantR
 public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

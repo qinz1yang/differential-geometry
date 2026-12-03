@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 section
 

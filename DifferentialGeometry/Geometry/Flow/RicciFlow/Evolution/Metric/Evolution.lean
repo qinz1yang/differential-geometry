@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

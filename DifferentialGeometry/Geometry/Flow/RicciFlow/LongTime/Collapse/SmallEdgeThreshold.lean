@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Collapse.SmallScaleCompactness
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

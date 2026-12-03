@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

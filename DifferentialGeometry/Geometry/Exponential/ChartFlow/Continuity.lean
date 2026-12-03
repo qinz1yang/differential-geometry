@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

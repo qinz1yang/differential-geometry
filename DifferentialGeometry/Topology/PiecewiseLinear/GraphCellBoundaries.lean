@@ -9,9 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneModelCover
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

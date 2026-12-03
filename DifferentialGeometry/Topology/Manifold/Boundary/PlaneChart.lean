@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinate
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 
-@[expose] public section
+public section
 
 open Set Metric Topology Manifold
 open scoped Manifold ContDiff

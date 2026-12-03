@@ -6,7 +6,7 @@ import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

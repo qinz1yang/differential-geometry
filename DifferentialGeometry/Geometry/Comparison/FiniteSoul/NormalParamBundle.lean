@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

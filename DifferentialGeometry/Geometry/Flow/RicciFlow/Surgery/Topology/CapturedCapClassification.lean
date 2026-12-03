@@ -96,7 +96,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
-@[expose] public section
+public section
 
 section
 

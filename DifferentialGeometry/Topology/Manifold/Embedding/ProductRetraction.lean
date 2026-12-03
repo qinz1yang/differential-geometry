@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

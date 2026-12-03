@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Metric.Convergence.PointedExtensionJetControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
 
-@[expose] public section
+public section
 
 section
 

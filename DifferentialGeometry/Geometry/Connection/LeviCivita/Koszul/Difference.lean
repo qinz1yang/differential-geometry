@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 
-@[expose] public section
+public section
 
 
 namespace DifferentialGeometry

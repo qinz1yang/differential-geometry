@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 import all DifferentialGeometry.Analysis.Calculus.SqrtComparison
 import all DifferentialGeometry.Geometry.Operator.GradientEstimate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

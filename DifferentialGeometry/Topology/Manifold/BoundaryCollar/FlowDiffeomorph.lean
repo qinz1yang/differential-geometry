@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbeddin
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ProductLift
 
-@[expose] public section
+public section
 
 open Set Function Filter Manifold Topology TopologicalSpace
 open scoped ContDiff

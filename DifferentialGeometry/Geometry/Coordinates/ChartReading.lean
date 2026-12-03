@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 
-@[expose] public section
+public section
 
 noncomputable section
 

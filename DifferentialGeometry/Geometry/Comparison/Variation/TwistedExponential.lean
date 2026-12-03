@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpo
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 public import DifferentialGeometry.Geometry.Exponential.IsometryEquivariance
 
-@[expose] public section
+public section
 section
 
 noncomputable section

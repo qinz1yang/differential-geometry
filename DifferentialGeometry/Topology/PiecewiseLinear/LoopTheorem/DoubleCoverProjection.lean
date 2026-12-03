@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Covering.EmbeddedProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
 
-@[expose] public section
+public section
 
 open Set Topology
 

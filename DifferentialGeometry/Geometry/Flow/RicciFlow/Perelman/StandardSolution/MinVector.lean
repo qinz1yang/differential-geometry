@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

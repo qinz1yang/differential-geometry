@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

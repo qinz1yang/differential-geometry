@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-@[expose] public section
+public section
 
 section
 

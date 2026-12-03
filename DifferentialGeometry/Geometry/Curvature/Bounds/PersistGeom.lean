@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
 public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

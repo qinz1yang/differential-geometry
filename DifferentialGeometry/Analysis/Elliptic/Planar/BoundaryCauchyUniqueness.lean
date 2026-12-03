@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Analytic.Uniqueness
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 
-@[expose] public section
+public section
 
 section
 

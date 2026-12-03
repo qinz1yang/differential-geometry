@@ -4,7 +4,7 @@ public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.ClosedCover
 public import Mathlib.Data.Fintype.Option
 
-@[expose] public section
+public section
 
 open Set
 

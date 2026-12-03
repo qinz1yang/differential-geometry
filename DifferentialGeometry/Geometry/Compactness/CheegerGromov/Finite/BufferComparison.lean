@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

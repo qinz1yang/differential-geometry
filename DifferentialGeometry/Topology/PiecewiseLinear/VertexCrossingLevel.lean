@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCrossing
 
-@[expose] public section
+public section
 
 open Set Topology
 

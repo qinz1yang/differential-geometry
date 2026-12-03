@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.ClosedBallImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

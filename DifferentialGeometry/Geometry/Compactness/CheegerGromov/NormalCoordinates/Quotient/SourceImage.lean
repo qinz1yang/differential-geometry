@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Convergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

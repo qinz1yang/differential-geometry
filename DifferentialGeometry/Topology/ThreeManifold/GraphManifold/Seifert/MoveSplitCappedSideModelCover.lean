@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Attachment.CappingComponents
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

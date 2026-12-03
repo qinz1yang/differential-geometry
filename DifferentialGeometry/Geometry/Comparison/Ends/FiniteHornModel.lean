@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

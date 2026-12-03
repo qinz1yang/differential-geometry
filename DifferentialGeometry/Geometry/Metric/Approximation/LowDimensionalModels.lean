@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProd
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.VaryingKleinerLottConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Metric

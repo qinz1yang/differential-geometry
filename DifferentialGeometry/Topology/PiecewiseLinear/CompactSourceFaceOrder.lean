@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBoundaryIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceFacets
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Analysis.SpecificLimits.Normed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

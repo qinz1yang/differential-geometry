@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
-@[expose] public section
+public section
 
 noncomputable section
 

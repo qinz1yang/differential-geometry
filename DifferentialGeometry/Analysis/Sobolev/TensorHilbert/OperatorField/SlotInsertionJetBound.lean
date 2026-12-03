@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.Tenso
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

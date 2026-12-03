@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Dirichlet
 public import DifferentialGeometry.Topology.Manifold.Orientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

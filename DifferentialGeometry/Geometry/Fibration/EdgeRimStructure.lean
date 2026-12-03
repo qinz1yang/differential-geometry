@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
 public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

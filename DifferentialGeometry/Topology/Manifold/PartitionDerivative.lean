@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold BigOperators

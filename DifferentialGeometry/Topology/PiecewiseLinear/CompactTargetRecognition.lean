@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
 
-@[expose] public section
+public section
 
 open Set
 

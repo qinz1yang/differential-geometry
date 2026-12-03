@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
 
-@[expose] public section
+public section
 
 section
 

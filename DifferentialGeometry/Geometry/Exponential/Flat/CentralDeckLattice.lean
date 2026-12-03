@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGauge
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

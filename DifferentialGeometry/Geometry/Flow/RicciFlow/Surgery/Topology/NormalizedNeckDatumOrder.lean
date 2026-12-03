@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedNeckDatum
 public import DifferentialGeometry.Geometry.Neck.OrderReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

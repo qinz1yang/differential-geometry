@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Po
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 section
 

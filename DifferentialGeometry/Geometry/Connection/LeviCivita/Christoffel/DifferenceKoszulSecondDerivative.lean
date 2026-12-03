@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

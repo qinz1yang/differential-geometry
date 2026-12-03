@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.QuasiIsometry
 public import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
 

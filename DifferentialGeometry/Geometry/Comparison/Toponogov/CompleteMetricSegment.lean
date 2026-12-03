@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 

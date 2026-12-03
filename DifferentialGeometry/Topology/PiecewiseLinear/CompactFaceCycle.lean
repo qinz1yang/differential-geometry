@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 
-@[expose] public section
+public section
 
 open Set
 

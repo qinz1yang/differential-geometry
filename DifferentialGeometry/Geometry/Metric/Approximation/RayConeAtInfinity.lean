@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.CompactParamete
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
 public import DifferentialGeometry.Geometry.Metric.RayCone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

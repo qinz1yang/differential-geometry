@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

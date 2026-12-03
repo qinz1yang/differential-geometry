@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
 public import DifferentialGeometry.Topology.FiniteSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

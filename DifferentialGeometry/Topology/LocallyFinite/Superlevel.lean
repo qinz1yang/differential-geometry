@@ -5,7 +5,7 @@ public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

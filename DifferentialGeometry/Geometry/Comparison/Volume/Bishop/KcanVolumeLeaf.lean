@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

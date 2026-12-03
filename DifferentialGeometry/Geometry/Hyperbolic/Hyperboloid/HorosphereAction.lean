@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

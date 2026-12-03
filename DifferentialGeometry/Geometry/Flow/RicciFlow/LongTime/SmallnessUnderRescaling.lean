@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

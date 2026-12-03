@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 public import DifferentialGeometry.Analysis.InnerProductSpace.TwoDimensionalArea
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

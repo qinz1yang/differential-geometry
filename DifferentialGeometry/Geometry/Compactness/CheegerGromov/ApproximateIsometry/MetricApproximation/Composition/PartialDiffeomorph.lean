@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorphReverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

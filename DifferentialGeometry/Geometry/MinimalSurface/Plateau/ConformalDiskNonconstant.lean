@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

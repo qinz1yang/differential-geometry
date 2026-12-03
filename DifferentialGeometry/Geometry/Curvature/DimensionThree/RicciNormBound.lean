@@ -6,7 +6,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

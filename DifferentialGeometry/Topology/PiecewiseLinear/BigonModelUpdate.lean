@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonInvariantUpdate
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCurveCrossings
 
-@[expose] public section
+public section
 
 open Set Topology
 

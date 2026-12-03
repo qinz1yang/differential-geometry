@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

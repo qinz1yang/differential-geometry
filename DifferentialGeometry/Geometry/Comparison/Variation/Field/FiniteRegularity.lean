@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 
-@[expose] public section
+public section
 
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

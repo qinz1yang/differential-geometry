@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

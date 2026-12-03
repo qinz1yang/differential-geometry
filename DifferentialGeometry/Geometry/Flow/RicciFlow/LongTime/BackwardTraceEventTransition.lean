@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfOpenIncomingSlabScalarBarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

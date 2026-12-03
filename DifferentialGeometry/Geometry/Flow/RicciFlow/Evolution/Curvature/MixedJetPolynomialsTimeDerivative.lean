@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
 
-@[expose] public section
+public section
 
 open Set Topology
 

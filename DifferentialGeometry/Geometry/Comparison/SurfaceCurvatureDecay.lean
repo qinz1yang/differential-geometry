@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

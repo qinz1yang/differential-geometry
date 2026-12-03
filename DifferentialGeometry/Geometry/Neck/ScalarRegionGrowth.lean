@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

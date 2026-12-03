@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 public import DifferentialGeometry.Geometry.Metric.PointPicking
 
-@[expose] public section
+public section
 
 noncomputable section
 

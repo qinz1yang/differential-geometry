@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSpanningDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 
-@[expose] public section
+public section
 
 section
 

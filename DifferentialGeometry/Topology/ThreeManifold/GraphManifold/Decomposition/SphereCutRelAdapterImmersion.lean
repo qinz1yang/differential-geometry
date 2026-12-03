@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

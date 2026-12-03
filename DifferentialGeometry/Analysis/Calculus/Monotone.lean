@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Order.Monotone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

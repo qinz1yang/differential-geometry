@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

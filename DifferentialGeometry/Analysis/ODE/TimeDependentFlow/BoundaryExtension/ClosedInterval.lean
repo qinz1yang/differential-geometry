@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.CutoffExtension
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

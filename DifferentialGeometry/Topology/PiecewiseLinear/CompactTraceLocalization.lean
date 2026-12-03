@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 public import DifferentialGeometry.Topology.Connected.FiniteUnion
 
-@[expose] public section
+public section
 
 open Set Topology
 

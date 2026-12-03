@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LipschitzApp
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicApproximation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 
-@[expose] public section
+public section
 
 noncomputable section
 

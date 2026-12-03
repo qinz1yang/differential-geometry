@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function Topology Manifold

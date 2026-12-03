@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.In
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

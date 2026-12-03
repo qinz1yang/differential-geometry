@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Manifold.LocalCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Bundle DifferentialGeometry Manifold MeasureTheory Set

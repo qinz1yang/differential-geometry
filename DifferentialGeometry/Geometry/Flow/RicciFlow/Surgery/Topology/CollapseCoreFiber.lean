@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDescendants
 
-@[expose] public section
+public section
 
 attribute [local instance]
   DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.Lusin
 
-@[expose] public section
+public section
 
 open Filter Metric Set MeasureTheory
 open scoped ENNReal Topology

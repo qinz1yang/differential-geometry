@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Operator.Pullback
 public import DifferentialGeometry.Geometry.Operator.GradientPullback
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

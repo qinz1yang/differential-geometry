@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRa
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapNormalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

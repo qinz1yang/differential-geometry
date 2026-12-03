@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 public import DifferentialGeometry.Topology.UniformConvergence
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

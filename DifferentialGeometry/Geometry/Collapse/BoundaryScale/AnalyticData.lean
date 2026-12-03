@@ -38,7 +38,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingAttai
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolumeApplications
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

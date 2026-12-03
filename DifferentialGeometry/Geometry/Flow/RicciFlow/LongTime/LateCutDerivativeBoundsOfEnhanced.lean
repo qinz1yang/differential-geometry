@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
 
-@[expose] public section
+public section
 section LateCutFamilyEventualDerivativeBounds
 
 set_option autoImplicit false

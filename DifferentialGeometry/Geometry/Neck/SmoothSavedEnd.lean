@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoreAtlas
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

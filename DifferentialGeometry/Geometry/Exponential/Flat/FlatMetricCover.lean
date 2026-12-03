@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
 public import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

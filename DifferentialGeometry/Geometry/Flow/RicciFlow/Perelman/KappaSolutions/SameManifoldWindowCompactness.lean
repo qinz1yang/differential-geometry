@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.JetConvergence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

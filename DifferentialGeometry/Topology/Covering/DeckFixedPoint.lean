@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Covering.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Covering
 

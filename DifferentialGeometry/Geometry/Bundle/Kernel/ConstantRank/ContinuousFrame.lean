@@ -10,7 +10,7 @@ public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 
-@[expose] public section
+public section
 
 open Set
 

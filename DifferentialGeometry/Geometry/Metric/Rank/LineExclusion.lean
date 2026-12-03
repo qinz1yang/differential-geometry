@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Rank.LineThreePoints
 public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

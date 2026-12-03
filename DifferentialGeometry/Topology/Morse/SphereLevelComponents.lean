@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.ExtremumChart
 public import DifferentialGeometry.Topology.Morse.QuadraticSublevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

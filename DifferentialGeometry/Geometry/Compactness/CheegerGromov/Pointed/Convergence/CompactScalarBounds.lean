@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Topology.ContinuousMap.UniformLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

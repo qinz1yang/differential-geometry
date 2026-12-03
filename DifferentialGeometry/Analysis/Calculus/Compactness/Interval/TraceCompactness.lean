@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 
-@[expose] public section
+public section
 
 section UniformLimit
 

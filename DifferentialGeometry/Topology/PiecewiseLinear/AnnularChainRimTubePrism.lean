@@ -8,7 +8,7 @@ module
 public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeCenteredPrismCoordinates
 
-@[expose] public section
+public section
 
 open Set Topology
 open DifferentialGeometry.Simplex

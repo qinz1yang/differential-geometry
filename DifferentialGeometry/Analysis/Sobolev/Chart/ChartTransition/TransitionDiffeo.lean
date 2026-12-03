@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

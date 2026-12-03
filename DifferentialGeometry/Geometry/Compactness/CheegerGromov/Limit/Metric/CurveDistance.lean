@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Compactness.SegmentTail
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.StrictPar
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
 import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInteriorImage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

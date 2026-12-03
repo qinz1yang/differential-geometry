@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.FunctionExtension
 public import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
 public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

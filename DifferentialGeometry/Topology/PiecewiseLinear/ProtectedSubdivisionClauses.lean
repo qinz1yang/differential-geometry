@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionStability
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

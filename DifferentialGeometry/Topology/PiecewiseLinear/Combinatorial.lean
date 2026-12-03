@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangulationExistence
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 open scoped Manifold

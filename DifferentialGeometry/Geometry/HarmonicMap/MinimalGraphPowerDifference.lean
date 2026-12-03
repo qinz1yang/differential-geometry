@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphHessian
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

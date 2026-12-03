@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

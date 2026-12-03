@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

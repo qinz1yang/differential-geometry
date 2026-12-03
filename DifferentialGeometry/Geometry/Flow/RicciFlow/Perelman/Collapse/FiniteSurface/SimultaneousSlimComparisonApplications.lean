@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Sm
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

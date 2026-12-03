@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.GlobalMultiplier
 
-@[expose] public section
+public section
 
 section
 

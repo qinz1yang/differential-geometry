@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 
-@[expose] public section
+public section
 
 open Set Function
 

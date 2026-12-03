@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCover
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

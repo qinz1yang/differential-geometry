@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Handle.Embedding
 public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

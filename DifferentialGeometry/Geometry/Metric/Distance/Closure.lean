@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 public import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

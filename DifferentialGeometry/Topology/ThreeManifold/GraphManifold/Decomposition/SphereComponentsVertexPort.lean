@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

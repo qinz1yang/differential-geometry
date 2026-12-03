@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageJointPrefixContradiction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

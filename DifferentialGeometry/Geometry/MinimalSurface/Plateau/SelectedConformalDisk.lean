@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegul
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

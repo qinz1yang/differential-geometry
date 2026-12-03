@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

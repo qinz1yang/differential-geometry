@@ -3,7 +3,7 @@ module
 public import Mathlib.Dynamics.OmegaLimit
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

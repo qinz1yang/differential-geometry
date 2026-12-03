@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 noncomputable section
 

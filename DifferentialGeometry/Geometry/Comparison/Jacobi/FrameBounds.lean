@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

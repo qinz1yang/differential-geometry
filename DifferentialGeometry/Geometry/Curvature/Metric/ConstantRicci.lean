@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

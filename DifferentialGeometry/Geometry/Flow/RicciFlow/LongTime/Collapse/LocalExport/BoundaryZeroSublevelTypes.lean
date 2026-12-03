@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCar
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.CarrierSublevelClassification
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

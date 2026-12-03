@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.WeakIdentification
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

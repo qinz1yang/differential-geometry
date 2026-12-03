@@ -4,7 +4,7 @@ public import Mathlib.Data.Subtype
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

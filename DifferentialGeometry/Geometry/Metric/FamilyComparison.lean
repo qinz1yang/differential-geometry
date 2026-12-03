@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
-@[expose] public section
+public section
 
 noncomputable section
 

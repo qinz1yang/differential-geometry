@@ -25,7 +25,7 @@ public import DifferentialGeometry.Topology.MetricSpace.BoundedFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSides
 
-@[expose] public section
+public section
 
 open Set Topology
 

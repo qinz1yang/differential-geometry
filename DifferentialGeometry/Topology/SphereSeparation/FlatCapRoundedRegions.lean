@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Embedding.FlatCapRounding
 public import DifferentialGeometry.Topology.SphereSeparation.CornerRounding
 public import DifferentialGeometry.Topology.SphereSeparation.Transport
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Convex
 
-@[expose] public section
+public section
 
 open Set Topology
 

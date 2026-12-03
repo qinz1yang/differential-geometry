@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscapeWithModelBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

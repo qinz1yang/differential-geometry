@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 section
 

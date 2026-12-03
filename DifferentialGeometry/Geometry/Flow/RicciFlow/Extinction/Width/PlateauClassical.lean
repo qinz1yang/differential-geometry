@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.UniformCharts
 public import DifferentialGeometry.Topology.Connected.Component
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Measure.LipschitzDisk

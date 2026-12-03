@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Convex.Star
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
 
-@[expose] public section
+public section
 
 open Set Metric
 

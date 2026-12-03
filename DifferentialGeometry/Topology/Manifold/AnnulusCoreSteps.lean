@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.PolarBandChart
 public import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
 public import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

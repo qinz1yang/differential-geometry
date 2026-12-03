@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Metric.OpenTangentCone
 public import DifferentialGeometry.Geometry.Metric.TangentLinearDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

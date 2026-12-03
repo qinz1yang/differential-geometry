@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetract
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarCompletionMetric
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompletionMetricTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

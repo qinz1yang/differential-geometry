@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Compactness.UniformBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

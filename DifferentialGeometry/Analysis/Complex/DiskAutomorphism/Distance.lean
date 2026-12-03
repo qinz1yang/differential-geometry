@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Tactic.LinearCombination
 
-@[expose] public section
+public section
 
 section
 

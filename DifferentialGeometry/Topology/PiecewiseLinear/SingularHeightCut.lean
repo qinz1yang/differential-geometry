@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCut
 
-@[expose] public section
+public section
 
 open Set Topology
 

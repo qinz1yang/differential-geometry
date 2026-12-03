@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

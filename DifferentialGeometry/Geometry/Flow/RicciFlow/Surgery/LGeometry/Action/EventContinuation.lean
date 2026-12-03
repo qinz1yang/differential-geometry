@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
 public import DifferentialGeometry.Analysis.Calculus.Infimum
 
-@[expose] public section
+public section
 
 noncomputable section
 

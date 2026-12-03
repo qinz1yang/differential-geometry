@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.UnitInterval
 
-@[expose] public section
+public section
 
 noncomputable section
 

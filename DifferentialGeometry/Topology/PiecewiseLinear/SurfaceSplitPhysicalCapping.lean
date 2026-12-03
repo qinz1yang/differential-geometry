@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitRealization
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -13,7 +13,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Connected.LocallyConnected
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 

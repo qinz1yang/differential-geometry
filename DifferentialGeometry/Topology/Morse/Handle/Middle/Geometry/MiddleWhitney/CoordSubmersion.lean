@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

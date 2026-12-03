@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsConsequences
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionAllRegisters
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

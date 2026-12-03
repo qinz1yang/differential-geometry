@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCircleHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying
 
-@[expose] public section
+public section
 
 open Set Topology
 

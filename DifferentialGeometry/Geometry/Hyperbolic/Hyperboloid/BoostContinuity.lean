@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
 public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

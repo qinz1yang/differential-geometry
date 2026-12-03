@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.ArcHalfChart
 public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponents
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

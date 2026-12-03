@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

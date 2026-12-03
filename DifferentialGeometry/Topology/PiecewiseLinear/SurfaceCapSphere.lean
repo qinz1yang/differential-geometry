@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceEulerChar
 
-@[expose] public section
+public section
 
 section
 

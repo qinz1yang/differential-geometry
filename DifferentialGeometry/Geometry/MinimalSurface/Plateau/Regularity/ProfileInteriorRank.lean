@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.Br
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileBranchDeckExclusion
 import all DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckMorreyNodal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

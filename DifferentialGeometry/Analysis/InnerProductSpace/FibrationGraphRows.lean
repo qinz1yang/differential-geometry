@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.GraphCoverage
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 public import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

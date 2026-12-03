@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Geometry.Boundary.BoundaryLevelStrips
 public import DifferentialGeometry.Geometry.Boundary.LevelComponents
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

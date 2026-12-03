@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
 public import DifferentialGeometry.Geometry.Operator.GradientPullback
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Operator
 

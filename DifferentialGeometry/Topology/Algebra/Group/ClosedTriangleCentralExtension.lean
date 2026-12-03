@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.LinearRelations
 public import DifferentialGeometry.Topology.Algebra.Group.FiniteExtension
 public import DifferentialGeometry.Topology.Algebra.Group.SphericalTriangleGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

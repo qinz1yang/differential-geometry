@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 public import DifferentialGeometry.Geometry.Neck.FrontierBandCapture
 
-@[expose] public section
+public section
 
 noncomputable section
 

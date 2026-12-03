@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactBand
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

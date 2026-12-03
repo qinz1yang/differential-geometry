@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SeamDecompositionPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

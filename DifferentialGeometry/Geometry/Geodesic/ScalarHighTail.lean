@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Order.LastThreshold
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

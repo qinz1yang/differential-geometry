@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CubicBarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

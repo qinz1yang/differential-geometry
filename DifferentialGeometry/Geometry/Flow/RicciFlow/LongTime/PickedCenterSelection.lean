@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

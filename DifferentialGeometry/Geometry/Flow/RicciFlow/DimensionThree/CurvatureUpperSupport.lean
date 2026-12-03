@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKyF
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 public import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

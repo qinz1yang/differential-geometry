@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplicat
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

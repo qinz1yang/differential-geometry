@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
 public import DifferentialGeometry.Topology.PlanarJordan.AlternatingCross
 
-@[expose] public section
+public section
 
 section
 

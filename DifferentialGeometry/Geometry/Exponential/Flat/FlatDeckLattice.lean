@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeckCover
 public import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

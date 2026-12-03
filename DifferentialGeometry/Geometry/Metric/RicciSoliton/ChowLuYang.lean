@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
 public import DifferentialGeometry.Topology.ProperMap.Minimum
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 
-@[expose] public section
+public section
 
 open Set
 

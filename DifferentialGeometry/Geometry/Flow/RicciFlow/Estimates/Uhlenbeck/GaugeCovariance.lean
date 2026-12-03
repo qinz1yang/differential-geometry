@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 public import DifferentialGeometry.Analysis.ODE.EnergyUniqueness
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

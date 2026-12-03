@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatur
 public import DifferentialGeometry.Geometry.Curvature.FluxIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.VelocityPost
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

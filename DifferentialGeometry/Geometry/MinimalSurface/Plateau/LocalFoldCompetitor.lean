@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortenin
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.HomotopyGroups
 public import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsHypothesis
 
-@[expose] public section
+public section
 
 noncomputable section
 

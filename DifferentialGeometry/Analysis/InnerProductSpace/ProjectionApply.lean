@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
-@[expose] public section
+public section
 
 open scoped InnerProductSpace
 

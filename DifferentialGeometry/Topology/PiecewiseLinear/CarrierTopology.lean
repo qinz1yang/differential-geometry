@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
 
-@[expose] public section
+public section
 
 section CarriesGeneratorOrIsPLCellOfDisjointCarrier
 

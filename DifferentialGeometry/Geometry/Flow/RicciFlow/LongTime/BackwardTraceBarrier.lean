@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
 
-@[expose] public section
+public section
 
 noncomputable section
 

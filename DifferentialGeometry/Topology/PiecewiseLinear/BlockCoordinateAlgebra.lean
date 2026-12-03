@@ -8,7 +8,7 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneCoordinates
 
-@[expose] public section
+public section
 
 open Set
 

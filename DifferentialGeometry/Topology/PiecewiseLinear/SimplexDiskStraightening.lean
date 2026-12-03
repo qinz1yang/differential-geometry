@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskDeletion
 
-@[expose] public section
+public section
 
 open Set
 

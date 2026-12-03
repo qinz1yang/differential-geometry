@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 public import DifferentialGeometry.Topology.Morse.SmoothNormalForm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

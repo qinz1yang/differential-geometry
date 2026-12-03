@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNei
 public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarVolumeBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

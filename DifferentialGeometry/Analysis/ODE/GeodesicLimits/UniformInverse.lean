@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

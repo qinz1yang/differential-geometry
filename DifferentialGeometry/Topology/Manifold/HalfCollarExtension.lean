@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.CompactBicollar
 public import DifferentialGeometry.Topology.Manifold.CompactProductBoundaryExtension
 public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalLocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

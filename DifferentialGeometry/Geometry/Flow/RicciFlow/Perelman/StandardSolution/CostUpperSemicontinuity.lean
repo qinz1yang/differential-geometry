@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactChartAction
 public import DifferentialGeometry.Topology.Manifold.CurveCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Bundle Manifold MeasureTheory

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.Connected.OpenPartition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

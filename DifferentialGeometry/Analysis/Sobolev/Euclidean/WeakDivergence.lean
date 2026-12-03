@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 

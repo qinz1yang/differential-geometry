@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighQuotient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

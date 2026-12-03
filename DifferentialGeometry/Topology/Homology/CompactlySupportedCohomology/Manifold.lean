@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.CompactHomologyFamily
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.EuclideanOpen
 public import DifferentialGeometry.Topology.Manifold.ChartBasis
 
-@[expose] public section
+public section
 
 noncomputable section
 

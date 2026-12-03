@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.CollarPartition
 public import DifferentialGeometry.Geometry.Neck.CollarPatch
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Topology

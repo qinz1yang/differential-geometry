@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Curvature.Metric.MetricRicciDifference
 public import DifferentialGeometry.Geometry.Curvature.Convergence.Ricci
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

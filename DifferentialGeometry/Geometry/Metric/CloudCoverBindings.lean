@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 public import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

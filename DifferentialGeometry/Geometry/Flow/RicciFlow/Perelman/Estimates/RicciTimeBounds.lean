@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureCon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciTimeBounds
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

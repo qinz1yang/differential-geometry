@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

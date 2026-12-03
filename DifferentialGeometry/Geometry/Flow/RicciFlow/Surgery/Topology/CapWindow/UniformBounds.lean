@@ -28,7 +28,7 @@ public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section
 noncomputable section

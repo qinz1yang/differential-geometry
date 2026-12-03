@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

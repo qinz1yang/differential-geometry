@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Normed.Euclidean
 public import DifferentialGeometry.Analysis.InnerProductSpace.PlanarFrame
 public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

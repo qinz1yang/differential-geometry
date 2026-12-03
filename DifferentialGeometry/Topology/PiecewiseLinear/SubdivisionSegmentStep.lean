@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
 
-@[expose] public section
+public section
 
 open Set Topology
 

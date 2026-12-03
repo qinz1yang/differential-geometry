@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.Variation
 public import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ContinuousRepresentative
 
-@[expose] public section
+public section
 
 noncomputable section
 

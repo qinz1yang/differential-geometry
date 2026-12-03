@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Termin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

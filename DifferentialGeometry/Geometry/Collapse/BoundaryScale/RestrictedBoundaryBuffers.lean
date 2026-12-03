@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBou
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

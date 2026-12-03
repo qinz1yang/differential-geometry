@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

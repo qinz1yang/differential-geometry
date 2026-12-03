@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

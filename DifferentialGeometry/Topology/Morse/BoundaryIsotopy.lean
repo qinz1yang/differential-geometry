@@ -52,7 +52,7 @@ import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

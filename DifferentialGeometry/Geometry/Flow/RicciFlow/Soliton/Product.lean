@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
 public import DifferentialGeometry.Geometry.Metric.Product.Completeness
 public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

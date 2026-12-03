@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

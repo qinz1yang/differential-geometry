@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallOrbit
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

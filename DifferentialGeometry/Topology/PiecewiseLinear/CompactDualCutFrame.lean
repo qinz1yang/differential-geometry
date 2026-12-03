@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualFlags
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactLinkCondition
 
-@[expose] public section
+public section
 
 open Set
 

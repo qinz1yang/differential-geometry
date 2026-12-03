@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Geometry.Neck.SpatialSectionCurvature
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

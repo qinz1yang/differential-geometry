@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDerivedNeighborhood
 
-@[expose] public section
+public section
 
 open Set
 

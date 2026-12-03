@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Geometry.Connection.Hessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

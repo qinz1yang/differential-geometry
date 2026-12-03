@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 
-@[expose] public section
+public section
 
 noncomputable section
 

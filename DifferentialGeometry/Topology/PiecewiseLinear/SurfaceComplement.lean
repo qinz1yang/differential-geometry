@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosit
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 
-@[expose] public section
+public section
 
 section OneManifoldBoundary
 

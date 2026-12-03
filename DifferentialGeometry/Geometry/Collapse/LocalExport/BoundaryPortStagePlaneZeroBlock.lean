@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroBlockIsolation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 
-@[expose] public section
+public section
 
 open Finset
 

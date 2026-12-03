@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleCompleme
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskPatchPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellInnermostTrace
 
-@[expose] public section
+public section
 
 open Set
 

@@ -17,7 +17,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

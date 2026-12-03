@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Geometry.Manifold.Instances.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

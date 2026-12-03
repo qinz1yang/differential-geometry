@@ -5,7 +5,7 @@ public import Mathlib.Topology.SeparatedMap
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 open scoped Topology NNReal
 

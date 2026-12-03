@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

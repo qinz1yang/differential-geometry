@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homology.Punctures.RoundedDouble
 public import DifferentialGeometry.Topology.Manifold.LinearRechart
 public import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
 
-@[expose] public section
+public section
 
 universe u
 

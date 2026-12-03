@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

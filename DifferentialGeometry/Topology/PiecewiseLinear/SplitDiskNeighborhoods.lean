@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.LocallyFiniteSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeEnds
 
-@[expose] public section
+public section
 
 open Set Topology
 

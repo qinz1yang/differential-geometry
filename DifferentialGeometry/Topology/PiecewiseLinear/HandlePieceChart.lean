@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceEulerChar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSinglePolygonTraces
 
-@[expose] public section
+public section
 
 open Set Topology
 

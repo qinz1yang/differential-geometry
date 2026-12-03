@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Connected.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 
-@[expose] public section
+public section
 
 open Set Topology
 

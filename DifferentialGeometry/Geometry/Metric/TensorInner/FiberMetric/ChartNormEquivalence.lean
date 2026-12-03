@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

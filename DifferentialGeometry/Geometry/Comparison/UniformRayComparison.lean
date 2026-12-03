@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeCompar
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

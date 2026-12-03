@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.WithTop
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

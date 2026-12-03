@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

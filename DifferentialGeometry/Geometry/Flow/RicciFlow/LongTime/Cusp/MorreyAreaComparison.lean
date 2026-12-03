@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

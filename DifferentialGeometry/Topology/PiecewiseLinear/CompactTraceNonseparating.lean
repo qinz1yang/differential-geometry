@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingOperations
 
-@[expose] public section
+public section
 
 open Set Topology
 

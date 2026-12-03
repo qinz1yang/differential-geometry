@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalBasis
 
-@[expose] public section
+public section
 
 noncomputable section
 

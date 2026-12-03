@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CurveDistance
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

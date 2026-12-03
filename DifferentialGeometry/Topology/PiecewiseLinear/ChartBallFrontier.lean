@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold

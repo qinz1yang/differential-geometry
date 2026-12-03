@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

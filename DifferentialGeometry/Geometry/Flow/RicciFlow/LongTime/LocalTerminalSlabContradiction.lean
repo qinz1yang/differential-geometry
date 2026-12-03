@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryCanonicalControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyTruncation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

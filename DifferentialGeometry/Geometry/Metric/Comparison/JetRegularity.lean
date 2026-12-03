@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTo
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

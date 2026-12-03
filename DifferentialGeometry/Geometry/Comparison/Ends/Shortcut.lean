@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

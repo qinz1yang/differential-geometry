@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

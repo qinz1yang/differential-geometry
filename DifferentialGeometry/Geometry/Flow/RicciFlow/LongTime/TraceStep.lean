@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfOpenIncomingSlabScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryTerminalScalarBarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

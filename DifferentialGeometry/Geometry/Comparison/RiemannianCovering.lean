@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
 public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric Manifold

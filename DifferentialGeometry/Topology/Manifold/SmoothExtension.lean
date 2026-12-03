@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ClosedBall.Extension
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology ContDiff Manifold

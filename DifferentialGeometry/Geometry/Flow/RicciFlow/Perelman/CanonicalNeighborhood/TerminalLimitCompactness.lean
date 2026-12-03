@@ -11,8 +11,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
 public import DifferentialGeometry.Analysis.Pinching.Admissible
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 set_option autoImplicit false
 noncomputable section

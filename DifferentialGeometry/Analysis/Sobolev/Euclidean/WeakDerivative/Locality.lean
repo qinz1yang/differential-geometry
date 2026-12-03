@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
 
-@[expose] public section
+public section
 
 section
 

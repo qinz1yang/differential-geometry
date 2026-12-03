@@ -13,7 +13,7 @@ public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

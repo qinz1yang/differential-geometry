@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
 public import DifferentialGeometry.Topology.Homology.LocalOrientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBigonNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

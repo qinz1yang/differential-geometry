@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

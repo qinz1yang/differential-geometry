@@ -15,7 +15,7 @@ import all Mathlib.MeasureTheory.Function.LpSpace.Basic
 import all Mathlib.Order.Filter.Basic
 import all Mathlib.Order.Filter.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 

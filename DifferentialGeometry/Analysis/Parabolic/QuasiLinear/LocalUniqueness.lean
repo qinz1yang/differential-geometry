@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
-@[expose] public section
+public section
 
 noncomputable section
 

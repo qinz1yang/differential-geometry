@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

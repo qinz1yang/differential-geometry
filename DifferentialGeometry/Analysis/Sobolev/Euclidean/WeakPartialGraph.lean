@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Product
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

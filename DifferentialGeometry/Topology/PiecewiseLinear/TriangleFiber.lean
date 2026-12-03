@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
-@[expose] public section
+public section
 
 open Set
 

@@ -32,7 +32,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.DenselyOrdered
 
-@[expose] public section
+public section
 
 open scoped ContDiff Topology Manifold
 

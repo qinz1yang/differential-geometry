@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

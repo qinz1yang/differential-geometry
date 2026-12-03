@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Identification
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.OpenTarget
 
-@[expose] public section
+public section
 
 section
 

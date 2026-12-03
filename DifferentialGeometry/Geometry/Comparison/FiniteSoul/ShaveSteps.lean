@@ -21,7 +21,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

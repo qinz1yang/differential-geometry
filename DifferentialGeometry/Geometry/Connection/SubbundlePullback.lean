@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.Equiv
 public import DifferentialGeometry.Geometry.Connection.Subbundle
 
-@[expose] public section
+public section
 
 noncomputable section
 

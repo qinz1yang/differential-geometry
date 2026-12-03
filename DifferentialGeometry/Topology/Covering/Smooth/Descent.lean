@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Covering.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

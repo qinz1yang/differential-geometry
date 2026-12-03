@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.InteriorSublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

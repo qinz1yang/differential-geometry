@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
 public import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

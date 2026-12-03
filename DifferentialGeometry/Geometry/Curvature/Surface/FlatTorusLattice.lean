@@ -7,7 +7,7 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

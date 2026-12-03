@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

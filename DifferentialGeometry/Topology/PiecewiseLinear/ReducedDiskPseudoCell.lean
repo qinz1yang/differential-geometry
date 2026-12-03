@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralSphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellReducedTrace
 
-@[expose] public section
+public section
 
 open Set
 

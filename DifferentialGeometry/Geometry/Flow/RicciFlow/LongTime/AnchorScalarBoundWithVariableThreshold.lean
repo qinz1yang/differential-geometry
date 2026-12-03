@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

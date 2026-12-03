@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

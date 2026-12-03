@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Geometry.Metric.Rank.PlanarCone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

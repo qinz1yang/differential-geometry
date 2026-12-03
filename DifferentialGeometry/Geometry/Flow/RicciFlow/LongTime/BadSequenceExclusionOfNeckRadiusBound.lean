@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeEndExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LipschitzSmoothing
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

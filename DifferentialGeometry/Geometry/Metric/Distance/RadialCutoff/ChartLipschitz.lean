@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Intrinsic
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

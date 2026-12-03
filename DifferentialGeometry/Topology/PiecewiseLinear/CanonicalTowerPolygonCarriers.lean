@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfO
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCarrierOfSpine
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

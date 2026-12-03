@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import DifferentialGeometry.Topology.Manifold.AffineCharts
 public import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold

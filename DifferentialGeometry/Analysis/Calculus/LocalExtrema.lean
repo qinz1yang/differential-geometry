@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology Manifold ContDiff

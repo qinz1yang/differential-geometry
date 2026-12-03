@@ -8,7 +8,7 @@ module
 public import Mathlib.LinearAlgebra.Projection
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
 
-@[expose] public section
+public section
 
 open Set Topology
 

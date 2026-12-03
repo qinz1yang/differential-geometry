@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.LocallyConstant.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

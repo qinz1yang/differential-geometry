@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

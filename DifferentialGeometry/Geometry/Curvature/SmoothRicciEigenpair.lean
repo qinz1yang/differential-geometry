@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
 public import DifferentialGeometry.Geometry.Metric.Eigenpair
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

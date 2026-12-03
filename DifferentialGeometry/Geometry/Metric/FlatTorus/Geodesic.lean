@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Eu
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.Homothety
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

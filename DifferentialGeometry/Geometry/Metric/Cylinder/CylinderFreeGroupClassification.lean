@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.GroupAction.SphereOrthogonalFixedPoi
 public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalInvolution
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

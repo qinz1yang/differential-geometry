@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

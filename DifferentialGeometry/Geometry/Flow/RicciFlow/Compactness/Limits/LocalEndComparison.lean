@@ -22,7 +22,7 @@ import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

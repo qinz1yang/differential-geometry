@@ -6,7 +6,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

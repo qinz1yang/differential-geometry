@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 public import DifferentialGeometry.Topology.VectorField.CollarExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

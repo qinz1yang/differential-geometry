@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProd
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 section
 

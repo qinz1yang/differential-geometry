@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

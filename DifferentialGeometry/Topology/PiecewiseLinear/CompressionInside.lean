@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
 
-@[expose] public section
+public section
 
 open Set Topology
 

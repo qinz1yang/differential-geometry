@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLi
 public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
 
-@[expose] public section
+public section
 
 section SphereTwoTimesCircleOrientationClosureBody
 

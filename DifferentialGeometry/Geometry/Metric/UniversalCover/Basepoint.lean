@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Covering.Basepoint
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

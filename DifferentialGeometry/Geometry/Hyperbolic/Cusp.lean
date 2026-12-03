@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instance
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

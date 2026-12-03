@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialRecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.StepDerivative
 
-@[expose] public section
+public section
 
 section
 

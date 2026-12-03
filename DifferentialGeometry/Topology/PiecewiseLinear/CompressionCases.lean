@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

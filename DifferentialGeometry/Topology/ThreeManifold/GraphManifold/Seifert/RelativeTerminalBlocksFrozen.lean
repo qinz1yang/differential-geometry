@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
 public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

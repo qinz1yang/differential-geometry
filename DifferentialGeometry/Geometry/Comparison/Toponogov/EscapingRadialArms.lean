@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShorten
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
-@[expose] public section
+public section
 
 section
 

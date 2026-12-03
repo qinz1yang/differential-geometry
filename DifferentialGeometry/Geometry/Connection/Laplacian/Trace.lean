@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.HomTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

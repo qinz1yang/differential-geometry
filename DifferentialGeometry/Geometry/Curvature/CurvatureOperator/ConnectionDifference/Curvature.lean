@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

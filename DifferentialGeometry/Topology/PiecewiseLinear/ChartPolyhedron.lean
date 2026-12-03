@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Complex.Circle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

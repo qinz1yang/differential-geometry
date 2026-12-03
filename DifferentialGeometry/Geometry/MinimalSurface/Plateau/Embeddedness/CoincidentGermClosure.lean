@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Maps.CollisionPairs
 public import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
 public import DifferentialGeometry.Analysis.Elliptic.Planar.ZeroGerm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

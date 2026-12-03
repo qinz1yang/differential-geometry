@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.FamilyRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

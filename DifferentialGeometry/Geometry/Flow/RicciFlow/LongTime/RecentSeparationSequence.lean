@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthLateness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.SpacetimeLipschitz
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

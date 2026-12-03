@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.PrimeGeometricDecompositionGraph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.PrimeGeometricDecompositionHyperbolic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

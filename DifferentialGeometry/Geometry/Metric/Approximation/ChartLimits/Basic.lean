@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEval
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation.Distance
 public import DifferentialGeometry.Topology.Compactness.AsymptoticLipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

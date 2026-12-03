@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillLoopRegular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

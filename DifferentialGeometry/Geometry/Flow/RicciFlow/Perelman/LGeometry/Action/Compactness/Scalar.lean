@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

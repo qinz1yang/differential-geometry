@@ -24,7 +24,7 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

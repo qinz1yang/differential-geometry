@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Topology

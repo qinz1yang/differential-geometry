@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Estimates.SeparationThreshold
 public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
 public import DifferentialGeometry.Analysis.Order.EventualBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

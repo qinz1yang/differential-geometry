@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

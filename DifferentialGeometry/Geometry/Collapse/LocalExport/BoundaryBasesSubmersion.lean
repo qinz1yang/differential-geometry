@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSt
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

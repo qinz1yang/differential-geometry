@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

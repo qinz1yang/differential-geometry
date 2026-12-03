@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Covering.FiberMonotonicity
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
-@[expose] public section
+public section
 
 noncomputable section
 

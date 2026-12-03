@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 public import DifferentialGeometry.Geometry.Metric.Restriction
 
-@[expose] public section
+public section
 
 section
 

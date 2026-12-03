@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 
-@[expose] public section
+public section
 
 noncomputable section
 

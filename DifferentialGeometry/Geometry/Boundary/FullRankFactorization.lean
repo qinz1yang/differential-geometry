@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Geometry.Boundary.ModelInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology Manifold

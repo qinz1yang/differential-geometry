@@ -7,7 +7,7 @@ public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Basic.ENNReal.Real
 public import DifferentialGeometry.Topology.Order.Argmin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

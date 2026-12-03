@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.LeftRightNhds
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

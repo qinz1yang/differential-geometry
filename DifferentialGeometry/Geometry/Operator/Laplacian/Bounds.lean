@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

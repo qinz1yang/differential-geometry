@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInterior
 
-@[expose] public section
+public section
 
 open Set
 

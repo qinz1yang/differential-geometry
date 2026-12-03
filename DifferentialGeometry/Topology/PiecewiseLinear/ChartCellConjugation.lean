@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartTameNestedCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

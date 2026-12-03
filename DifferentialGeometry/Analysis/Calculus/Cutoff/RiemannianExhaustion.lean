@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Approximation
 public import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
 
-@[expose] public section
+public section
 
 section
 

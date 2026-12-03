@@ -23,7 +23,7 @@ public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

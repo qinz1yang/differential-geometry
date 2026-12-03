@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Radia
 public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 public import DifferentialGeometry.Topology.MetricSpace.RadialBall
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.RimAnchoredTrapping
 
-@[expose] public section
+public section
 
 open Set Topology
 

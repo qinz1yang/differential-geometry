@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistor
 public import DifferentialGeometry.Analysis.ODE.CrossingComparison
 public import DifferentialGeometry.Topology.Order.LeftLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 noncomputable section
 

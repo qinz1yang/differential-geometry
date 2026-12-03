@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 namespace DifferentialGeometry.Topology

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
-@[expose] public section
+public section
 
 section
 

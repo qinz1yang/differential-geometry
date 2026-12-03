@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter

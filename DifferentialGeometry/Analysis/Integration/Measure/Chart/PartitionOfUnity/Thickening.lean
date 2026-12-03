@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

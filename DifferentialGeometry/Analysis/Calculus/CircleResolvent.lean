@@ -4,7 +4,7 @@ public import Mathlib.Topology.ContinuousMap.Units
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
 public import DifferentialGeometry.Analysis.Integration.Integral.Circle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Geometry.Metric.LocalIsometry.Sheets
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

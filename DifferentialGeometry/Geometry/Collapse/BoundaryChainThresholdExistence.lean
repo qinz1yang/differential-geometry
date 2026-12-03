@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

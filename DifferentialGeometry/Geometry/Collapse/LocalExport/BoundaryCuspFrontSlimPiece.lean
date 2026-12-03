@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEquality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

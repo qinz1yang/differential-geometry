@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

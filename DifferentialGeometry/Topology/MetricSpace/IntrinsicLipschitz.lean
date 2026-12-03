@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LocalLipschitzVariation
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

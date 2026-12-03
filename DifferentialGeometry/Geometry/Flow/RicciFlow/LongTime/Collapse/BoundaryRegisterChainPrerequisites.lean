@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

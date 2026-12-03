@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Convergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

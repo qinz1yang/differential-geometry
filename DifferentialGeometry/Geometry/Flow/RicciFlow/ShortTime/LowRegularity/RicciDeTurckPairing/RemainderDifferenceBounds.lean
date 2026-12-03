@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrec
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.RicciTerms
 public import DifferentialGeometry.Analysis.Estimates.QuadraticSeminorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

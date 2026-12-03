@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.VectorBundle.Riemannian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

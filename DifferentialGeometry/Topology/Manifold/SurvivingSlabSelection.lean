@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
 public import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

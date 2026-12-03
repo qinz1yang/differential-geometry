@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

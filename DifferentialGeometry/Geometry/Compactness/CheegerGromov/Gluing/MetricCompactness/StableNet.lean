@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

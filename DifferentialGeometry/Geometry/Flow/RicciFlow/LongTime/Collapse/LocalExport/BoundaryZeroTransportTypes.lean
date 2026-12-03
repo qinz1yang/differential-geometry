@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportApplicationsIdx
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroSublevelTypes
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

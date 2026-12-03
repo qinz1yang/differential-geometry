@@ -9,7 +9,7 @@ public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

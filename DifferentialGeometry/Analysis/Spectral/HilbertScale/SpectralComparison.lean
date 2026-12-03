@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Spectral
 

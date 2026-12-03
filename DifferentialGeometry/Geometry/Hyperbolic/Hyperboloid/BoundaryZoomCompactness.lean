@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoom
 public import DifferentialGeometry.Geometry.Metric.Isometry.OrbitCompactness
 public import DifferentialGeometry.Topology.GroupAction.CompactLifting
 
-@[expose] public section
+public section
 
 noncomputable section
 

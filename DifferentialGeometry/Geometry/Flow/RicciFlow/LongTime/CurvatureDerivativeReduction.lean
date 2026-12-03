@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOpe
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCompactness
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

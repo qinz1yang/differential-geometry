@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

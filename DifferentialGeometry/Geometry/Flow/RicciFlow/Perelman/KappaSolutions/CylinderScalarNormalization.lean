@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

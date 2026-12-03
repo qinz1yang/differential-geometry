@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornLimitPoint
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 public import DifferentialGeometry.Geometry.Metric.Distance.Completion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

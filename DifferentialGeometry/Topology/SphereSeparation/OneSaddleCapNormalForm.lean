@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
 public import DifferentialGeometry.Topology.SphereSeparation.HeightCapChart
 public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleIncidence
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

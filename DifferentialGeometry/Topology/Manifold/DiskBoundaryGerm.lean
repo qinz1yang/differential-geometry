@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Handle.Embedding
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

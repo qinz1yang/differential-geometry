@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Geometry.Boundary.Manifold.SectionExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

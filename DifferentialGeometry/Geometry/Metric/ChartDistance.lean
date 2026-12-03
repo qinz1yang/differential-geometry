@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Metric.EuclideanChart
 
-@[expose] public section
+public section
 
 noncomputable section
 

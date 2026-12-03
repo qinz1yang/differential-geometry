@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.RegularFrontier
 public import DifferentialGeometry.Topology.Homeomorph.Support
 public import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
 
-@[expose] public section
+public section
 
 section
 open Set Metric

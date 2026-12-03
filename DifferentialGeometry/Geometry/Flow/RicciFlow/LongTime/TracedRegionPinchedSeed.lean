@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

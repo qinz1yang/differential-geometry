@@ -5,7 +5,7 @@ public import Mathlib.GroupTheory.Perm.Support
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

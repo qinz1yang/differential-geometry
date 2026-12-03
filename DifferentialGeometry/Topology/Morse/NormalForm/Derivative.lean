@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

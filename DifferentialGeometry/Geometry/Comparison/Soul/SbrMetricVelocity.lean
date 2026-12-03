@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
 public import DifferentialGeometry.Analysis.Convex.SupportGradient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

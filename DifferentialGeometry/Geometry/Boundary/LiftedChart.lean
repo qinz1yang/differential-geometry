@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.OpenEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

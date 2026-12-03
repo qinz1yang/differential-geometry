@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScal
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

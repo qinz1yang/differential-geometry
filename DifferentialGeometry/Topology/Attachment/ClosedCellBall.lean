@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Attachment.Defs
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Set Metric
 

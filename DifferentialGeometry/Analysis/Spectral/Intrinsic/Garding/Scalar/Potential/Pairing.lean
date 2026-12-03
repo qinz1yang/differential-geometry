@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
 public import DifferentialGeometry.Analysis.Sobolev.Absorption
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature

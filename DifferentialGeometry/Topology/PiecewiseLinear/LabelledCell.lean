@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
-@[expose] public section
+public section
 
 section LocallyFinitePLPastingManifold
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Variation.QuadraticLagrangian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

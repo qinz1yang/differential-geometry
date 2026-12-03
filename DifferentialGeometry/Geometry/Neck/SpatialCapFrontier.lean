@@ -25,7 +25,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

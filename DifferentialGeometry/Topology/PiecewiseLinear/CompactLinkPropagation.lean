@@ -9,7 +9,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEdgeCarriers
 
-@[expose] public section
+public section
 
 open Set
 

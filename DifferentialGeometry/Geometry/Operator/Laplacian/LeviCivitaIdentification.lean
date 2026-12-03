@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

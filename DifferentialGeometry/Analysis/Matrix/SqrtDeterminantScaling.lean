@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
 
-@[expose] public section
+public section
 
 section
 

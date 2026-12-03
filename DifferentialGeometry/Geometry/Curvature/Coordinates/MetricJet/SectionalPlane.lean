@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPlane
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

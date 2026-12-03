@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 

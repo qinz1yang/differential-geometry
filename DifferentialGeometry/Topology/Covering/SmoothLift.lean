@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.Manifold.Quotient
 
-@[expose] public section
+public section
 
 noncomputable section
 

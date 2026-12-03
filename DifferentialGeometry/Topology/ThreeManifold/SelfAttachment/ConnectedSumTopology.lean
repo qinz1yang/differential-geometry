@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

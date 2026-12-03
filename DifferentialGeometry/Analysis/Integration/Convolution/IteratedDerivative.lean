@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

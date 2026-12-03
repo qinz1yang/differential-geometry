@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

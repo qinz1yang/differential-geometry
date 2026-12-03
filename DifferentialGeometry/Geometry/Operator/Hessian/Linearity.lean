@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowMargin
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

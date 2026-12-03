@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 
-@[expose] public section
+public section
 
 open MeasureTheory Set Filter
 

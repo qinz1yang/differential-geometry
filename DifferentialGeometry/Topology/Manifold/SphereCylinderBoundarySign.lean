@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module

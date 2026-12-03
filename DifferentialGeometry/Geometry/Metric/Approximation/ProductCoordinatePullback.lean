@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoordinatePullback
 public import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

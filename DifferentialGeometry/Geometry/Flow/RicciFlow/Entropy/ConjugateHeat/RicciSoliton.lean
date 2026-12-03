@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.PerelmanV
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PerelmanBracket
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraEdges
 
-@[expose] public section
+public section
 
 open Set
 

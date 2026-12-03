@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

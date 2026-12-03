@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyBasic
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Isotopy.VelocityField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

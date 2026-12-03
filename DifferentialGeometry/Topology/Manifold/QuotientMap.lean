@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.GroupAction.Quotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Quotient
 
-@[expose] public section
+public section
 
 noncomputable section
 

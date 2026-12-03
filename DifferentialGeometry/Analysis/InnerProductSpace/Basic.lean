@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.OfNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

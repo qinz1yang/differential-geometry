@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedr
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlaneBoxGraphPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlock
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

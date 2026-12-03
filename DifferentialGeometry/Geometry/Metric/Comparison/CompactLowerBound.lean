@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

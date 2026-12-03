@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.Frontier
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

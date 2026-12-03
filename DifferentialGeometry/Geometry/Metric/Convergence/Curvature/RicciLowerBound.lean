@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

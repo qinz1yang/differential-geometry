@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

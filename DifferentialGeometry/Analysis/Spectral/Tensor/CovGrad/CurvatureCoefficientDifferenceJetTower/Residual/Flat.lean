@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.FlatGagliardoNirenberg
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.FlatSupremum
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

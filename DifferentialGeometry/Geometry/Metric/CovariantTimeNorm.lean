@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNo
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Derivative
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

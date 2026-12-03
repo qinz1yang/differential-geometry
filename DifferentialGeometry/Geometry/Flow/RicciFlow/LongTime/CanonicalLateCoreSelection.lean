@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

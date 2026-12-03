@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
-@[expose] public section
+public section
 
 open Set Topology
 

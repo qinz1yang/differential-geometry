@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageCloudsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageSlimTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

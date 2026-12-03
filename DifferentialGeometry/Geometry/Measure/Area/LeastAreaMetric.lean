@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComposition
 public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
 
-@[expose] public section
+public section
 
 noncomputable section
 

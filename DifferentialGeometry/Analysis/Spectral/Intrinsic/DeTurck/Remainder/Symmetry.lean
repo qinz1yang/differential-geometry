@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Reali
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
 
-@[expose] public section
+public section
 
 noncomputable section
 

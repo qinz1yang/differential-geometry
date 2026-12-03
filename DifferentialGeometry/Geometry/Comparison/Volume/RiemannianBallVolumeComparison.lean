@@ -33,7 +33,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

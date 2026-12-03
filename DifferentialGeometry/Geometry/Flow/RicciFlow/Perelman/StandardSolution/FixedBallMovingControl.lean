@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

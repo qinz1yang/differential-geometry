@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold

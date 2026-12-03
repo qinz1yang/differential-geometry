@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.MonotoneContinuity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
 public import DifferentialGeometry.Topology.Circle.Lift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

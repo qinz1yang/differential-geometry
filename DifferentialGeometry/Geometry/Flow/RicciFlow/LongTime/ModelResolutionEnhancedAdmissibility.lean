@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedCon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequenceWithModelBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimitWithModelBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

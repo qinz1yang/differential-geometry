@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

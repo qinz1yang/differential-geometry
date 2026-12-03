@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

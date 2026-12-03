@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank.Interior
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

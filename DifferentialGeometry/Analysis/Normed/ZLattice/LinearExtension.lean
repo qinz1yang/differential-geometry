@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 public import DifferentialGeometry.Geometry.Exponential.Flat.HolonomyCardinality
 public import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

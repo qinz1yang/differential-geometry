@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

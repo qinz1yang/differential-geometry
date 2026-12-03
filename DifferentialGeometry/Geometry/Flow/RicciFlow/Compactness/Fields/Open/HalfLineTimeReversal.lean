@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature

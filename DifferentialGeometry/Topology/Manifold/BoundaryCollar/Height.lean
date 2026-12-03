@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
 
-@[expose] public section
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

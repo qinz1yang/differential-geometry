@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtens
 public import DifferentialGeometry.Topology.MetricSpace.SphereNeighborhood
 public import DifferentialGeometry.Topology.Manifold.ChartTube
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

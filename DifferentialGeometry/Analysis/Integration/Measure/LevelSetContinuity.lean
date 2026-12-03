@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Continuity
 public import Mathlib.Topology.Order.LeftRight
 public import Mathlib.Topology.Order.AtTopBotIxx
 
-@[expose] public section
+public section
 
 noncomputable section
 

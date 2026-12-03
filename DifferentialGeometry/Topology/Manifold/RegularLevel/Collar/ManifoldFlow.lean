@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.TransverseFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Manifold

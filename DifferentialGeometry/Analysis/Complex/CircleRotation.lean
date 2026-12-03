@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Analysis.Complex.Circle
 
-@[expose] public section
+public section
 
 theorem rotation_exp_circleMap (α θ : ℝ) :
     rotation (Circle.exp α) (circleMap 0 1 θ) = circleMap 0 1 (α + θ) := by

@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 
-@[expose] public section
+public section
 
 universe u v w
 

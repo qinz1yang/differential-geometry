@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped BigOperators

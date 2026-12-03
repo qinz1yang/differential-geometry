@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalSlimValue
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

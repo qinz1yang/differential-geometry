@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Topology.Manifold.CurveConnectivity
 public import DifferentialGeometry.Topology.Manifold.CurveSplice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

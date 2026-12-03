@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SlotContraction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 

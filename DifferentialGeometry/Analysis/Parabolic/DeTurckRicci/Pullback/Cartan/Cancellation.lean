@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

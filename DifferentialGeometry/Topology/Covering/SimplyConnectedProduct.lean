@@ -3,7 +3,7 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Homotopy.Contractible
 
-@[expose] public section
+public section
 
 noncomputable section
 

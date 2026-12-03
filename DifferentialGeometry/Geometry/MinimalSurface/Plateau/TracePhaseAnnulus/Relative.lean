@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.LoopLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativeArea
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativePasting
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Metric DifferentialGeometry

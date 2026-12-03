@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

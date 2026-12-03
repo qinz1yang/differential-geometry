@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedJointCanonicalLateCore
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

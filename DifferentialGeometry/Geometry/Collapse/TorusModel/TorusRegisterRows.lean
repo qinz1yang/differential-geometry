@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBoun
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

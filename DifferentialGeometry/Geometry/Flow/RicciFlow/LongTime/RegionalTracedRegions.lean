@@ -21,7 +21,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
 
-@[expose] public section
+public section
 
 section
 

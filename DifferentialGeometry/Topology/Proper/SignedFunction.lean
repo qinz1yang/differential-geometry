@@ -5,7 +5,7 @@ public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UrysohnsLemma
 public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman
 

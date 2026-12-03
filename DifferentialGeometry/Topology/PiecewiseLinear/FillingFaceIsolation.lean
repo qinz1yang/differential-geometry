@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedBandFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

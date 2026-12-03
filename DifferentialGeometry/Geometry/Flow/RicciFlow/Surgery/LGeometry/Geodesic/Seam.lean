@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Win
 public import DifferentialGeometry.Geometry.Curve.OneSidedDerivative
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section MinimizerRegularity
 

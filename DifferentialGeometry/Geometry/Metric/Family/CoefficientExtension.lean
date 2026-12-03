@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set Filter Manifold

@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.Prescribe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

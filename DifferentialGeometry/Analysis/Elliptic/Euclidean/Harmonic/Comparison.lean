@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticCompar
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

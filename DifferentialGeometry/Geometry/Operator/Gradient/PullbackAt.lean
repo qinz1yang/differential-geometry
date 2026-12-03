@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Operator
 

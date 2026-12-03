@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalInvolution
 
-@[expose] public section
+public section
 
 section
 

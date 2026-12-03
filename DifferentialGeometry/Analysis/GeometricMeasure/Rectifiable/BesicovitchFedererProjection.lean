@@ -18,7 +18,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Density.HausdorffCo
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.AreaNormalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Module Set Metric
 open scoped ENNReal NNReal Topology

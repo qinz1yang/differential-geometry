@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
 
-@[expose] public section
+public section
 
 section
 

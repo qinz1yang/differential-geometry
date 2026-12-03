@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

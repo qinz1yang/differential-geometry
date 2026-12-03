@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopolog
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

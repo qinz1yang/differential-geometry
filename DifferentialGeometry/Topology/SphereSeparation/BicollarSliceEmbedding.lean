@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.Factor
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

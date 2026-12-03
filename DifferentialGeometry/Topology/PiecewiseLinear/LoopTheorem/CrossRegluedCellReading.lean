@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalMode
 public import DifferentialGeometry.Topology.Connected.Preimage
 public import DifferentialGeometry.Topology.NowhereDense
 
-@[expose] public section
+public section
 
 open Set Topology
 

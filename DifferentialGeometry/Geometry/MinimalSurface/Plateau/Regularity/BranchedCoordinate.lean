@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExp
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchOrder
 public import DifferentialGeometry.Topology.Covering.ComplexPowerExpansion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

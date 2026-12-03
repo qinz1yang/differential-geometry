@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceFacets
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceIncidence
 
-@[expose] public section
+public section
 
 open Set
 

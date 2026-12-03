@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedStageData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

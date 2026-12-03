@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognit
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

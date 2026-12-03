@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Term
 public import DifferentialGeometry.Geometry.Metric.Distance.ProperEscape
 public import DifferentialGeometry.Topology.Compactness.CompactSections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

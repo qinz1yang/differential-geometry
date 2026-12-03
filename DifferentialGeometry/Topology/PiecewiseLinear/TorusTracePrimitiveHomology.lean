@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Simplex.NormedBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTraceCircles
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

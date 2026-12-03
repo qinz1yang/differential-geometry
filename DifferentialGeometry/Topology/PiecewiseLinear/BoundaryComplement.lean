@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 
-@[expose] public section
+public section
 
 open Set
 

@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 
-@[expose] public section
+public section
 
 section BallHomotopy
 

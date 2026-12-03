@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.StripNeighborhood
 
-@[expose] public section
+public section
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff

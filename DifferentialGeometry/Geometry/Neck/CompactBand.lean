@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.GroupWithZero
 public import DifferentialGeometry.Geometry.Neck.Chart
 public import DifferentialGeometry.Topology.Compactness.OpensProductChartBand
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

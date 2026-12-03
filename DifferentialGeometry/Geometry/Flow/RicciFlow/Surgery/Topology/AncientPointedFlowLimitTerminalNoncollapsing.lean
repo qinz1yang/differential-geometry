@@ -7,7 +7,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Ancient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

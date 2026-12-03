@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

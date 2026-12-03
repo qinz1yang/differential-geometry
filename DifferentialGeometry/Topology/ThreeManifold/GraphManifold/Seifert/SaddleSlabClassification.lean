@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcSlab
 public import Mathlib.RingTheory.TotallySplit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ProductSourceChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Topology.Compactness.Sublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

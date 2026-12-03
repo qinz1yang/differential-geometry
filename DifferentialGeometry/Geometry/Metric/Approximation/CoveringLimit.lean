@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.Floor.Ring
 public import DifferentialGeometry.Geometry.Metric.Approximation.NetTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
-@[expose] public section
+public section
 
 open Filter Set
 

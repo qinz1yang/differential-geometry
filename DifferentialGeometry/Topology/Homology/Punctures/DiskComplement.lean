@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits Set
 open scoped ContinuousMap

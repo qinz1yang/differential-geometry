@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Diameter
 
-@[expose] public section
+public section
 
 noncomputable section
 

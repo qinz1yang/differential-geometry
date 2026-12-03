@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

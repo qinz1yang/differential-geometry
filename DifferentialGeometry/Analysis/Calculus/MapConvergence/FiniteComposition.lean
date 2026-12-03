@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCong
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 namespace DifferentialGeometry.CheegerGromovCompactness

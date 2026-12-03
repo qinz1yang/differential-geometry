@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Metric.Comparison.ApproximateIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

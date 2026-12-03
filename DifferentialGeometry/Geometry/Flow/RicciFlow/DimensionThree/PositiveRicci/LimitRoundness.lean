@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Positi
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Einstein
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Collar.Attachment
 public import DifferentialGeometry.Topology.Manifold.Collar.SeamDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

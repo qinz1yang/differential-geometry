@@ -64,7 +64,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped Topology RealInnerProductSpace ContDiff Manifold

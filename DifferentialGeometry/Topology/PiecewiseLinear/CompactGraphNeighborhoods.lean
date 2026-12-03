@@ -24,7 +24,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
-@[expose] public section
+public section
 
 section
 

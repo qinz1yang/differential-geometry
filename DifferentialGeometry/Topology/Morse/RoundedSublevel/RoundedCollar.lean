@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 public import DifferentialGeometry.Topology.Morse.Strip.RegularBand
 public import DifferentialGeometry.Topology.Schoenflies.CollarRescale
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

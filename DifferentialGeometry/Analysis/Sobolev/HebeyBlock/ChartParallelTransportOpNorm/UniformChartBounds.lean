@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.Weig
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 public import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature

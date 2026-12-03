@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.En
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.WeightedEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

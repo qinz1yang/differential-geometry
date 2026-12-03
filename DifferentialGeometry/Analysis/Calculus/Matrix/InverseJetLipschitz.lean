@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

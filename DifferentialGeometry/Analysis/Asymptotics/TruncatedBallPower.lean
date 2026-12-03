@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 
-@[expose] public section
+public section
 
 section
 

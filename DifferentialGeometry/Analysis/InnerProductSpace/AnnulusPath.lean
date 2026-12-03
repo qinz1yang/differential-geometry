@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import DifferentialGeometry.Analysis.InnerProductSpace.Interpolation
 
-@[expose] public section
+public section
 
 section
 

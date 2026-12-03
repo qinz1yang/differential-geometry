@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

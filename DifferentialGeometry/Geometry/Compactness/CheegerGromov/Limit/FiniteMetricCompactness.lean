@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtra
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
 public import DifferentialGeometry.Topology.Metric.PathConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

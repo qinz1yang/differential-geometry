@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

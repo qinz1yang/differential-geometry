@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Covering.Basic
 
-@[expose] public section
+public section
 
 open Set Topology
 

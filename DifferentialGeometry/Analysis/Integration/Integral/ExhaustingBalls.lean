@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import DifferentialGeometry.Analysis.Integration.BallBoundary
 public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubseque
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Topology.Equicontinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

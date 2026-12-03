@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff

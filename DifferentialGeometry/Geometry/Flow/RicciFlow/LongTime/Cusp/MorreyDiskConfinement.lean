@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

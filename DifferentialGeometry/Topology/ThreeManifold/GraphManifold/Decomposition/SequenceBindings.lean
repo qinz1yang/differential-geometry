@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

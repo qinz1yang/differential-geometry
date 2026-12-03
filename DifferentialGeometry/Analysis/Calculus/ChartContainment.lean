@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 open Set MeasureTheory
 

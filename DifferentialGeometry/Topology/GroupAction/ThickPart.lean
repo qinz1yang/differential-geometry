@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 public import DifferentialGeometry.Topology.GroupAction.CompactLifting
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.GroupAction
 

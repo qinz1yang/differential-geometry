@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 public import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
 public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

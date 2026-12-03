@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Analysis.InnerProductSpace.AreaEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

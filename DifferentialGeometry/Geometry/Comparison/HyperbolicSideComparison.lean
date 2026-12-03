@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

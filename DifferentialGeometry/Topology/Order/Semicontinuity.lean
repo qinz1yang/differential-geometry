@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.WithTop
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Lift
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

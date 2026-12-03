@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 
-@[expose] public section
+public section
 
 noncomputable section
 

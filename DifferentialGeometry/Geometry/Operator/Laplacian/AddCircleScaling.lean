@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

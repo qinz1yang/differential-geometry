@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
 public import DifferentialGeometry.Topology.Homology.CompactChainSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 

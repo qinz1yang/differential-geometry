@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

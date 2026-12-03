@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

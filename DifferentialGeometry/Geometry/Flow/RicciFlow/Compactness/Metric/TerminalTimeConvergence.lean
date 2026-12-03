@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialMetricTimeBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

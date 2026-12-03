@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.DiskConformal
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

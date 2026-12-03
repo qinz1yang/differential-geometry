@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Antilipschitz
 public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Topology.UnitInterval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

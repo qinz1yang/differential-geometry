@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.Superlevel
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationChart
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

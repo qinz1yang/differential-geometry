@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 open Set Metric
 

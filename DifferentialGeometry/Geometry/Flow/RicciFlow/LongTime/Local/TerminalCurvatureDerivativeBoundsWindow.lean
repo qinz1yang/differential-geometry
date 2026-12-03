@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Histor
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 
-@[expose] public section
+public section
 section HistorySurvivorIncomingDerivativesWindowSource
 
 set_option autoImplicit false

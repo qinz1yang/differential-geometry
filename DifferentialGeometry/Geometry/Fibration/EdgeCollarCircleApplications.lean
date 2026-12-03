@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConor
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 public import DifferentialGeometry.Topology.Manifold.OpenEuclideanChart
 
-@[expose] public section
+public section
 
 noncomputable section
 

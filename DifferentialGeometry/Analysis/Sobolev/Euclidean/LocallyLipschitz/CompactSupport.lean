@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 

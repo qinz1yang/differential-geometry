@@ -31,7 +31,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

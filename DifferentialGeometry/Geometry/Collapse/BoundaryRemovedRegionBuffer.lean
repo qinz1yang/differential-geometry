@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 public import DifferentialGeometry.Topology.MetricSpace.BoundaryNeighbourhood
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

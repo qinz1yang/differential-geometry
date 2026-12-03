@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Topology.Maps.Extension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

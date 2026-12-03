@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.UniformBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PlanarJordan.ArcStraightening
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-@[expose] public section
+public section
 
 section
 

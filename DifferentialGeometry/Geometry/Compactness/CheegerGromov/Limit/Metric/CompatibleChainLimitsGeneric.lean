@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Estimates
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

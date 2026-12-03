@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelCon
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

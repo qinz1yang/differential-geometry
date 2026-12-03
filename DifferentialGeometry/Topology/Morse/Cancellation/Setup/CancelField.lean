@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField.Defs
 
-@[expose] public section
+public section
 
 open Set Filter
 

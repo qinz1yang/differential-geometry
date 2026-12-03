@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.ArcChain
 public import DifferentialGeometry.Topology.PlanarJordan.ArcChainLimit
 public import DifferentialGeometry.Topology.PlanarJordan.EndpointCollarChain
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

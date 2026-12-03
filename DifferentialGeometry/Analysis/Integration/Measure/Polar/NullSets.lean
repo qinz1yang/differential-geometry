@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

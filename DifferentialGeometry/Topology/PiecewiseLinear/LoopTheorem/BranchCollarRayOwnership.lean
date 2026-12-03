@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 
-@[expose] public section
+public section
 
 open Set
 

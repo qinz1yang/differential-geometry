@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.OpenEuclideanChart
 
-@[expose] public section
+public section
 
 noncomputable section
 

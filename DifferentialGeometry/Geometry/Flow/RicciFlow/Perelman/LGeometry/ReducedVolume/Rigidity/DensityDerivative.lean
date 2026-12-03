@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Rigidity.Equation
 public import DifferentialGeometry.Geometry.Operator.LaplacianExponential
 
-@[expose] public section
+public section
 
 noncomputable section
 

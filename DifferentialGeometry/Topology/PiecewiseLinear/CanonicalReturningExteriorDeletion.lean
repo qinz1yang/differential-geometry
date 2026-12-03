@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningAnnulusDeletion
 
-@[expose] public section
+public section
 
 open Set Topology
 

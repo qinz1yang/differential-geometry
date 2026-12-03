@@ -9,7 +9,7 @@ public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCandidatesOfCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromSource
 
-@[expose] public section
+public section
 
 open Set Topology
 

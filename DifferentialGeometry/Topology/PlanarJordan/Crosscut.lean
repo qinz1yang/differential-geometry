@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.ArcExtension
 public import DifferentialGeometry.Topology.PlanarJordan.Transport
 public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
-@[expose] public section
+public section
 
 open Set
 

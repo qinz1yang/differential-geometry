@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

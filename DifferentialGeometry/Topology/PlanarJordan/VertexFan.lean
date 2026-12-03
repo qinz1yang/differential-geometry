@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PlanarJordan.BoundaryFan
 public import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
 
-@[expose] public section
+public section
 
 open Set
 

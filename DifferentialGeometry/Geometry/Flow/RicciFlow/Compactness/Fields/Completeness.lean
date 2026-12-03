@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ClosedBall
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 open scoped EuclideanSpace

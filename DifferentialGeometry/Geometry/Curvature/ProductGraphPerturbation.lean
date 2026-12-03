@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Topology.Manifold.TransverseGraph
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

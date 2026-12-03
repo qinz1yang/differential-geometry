@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
 public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

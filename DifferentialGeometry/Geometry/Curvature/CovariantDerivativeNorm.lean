@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 public import Mathlib.Geometry.Manifold.Instances.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

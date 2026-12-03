@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Continuity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

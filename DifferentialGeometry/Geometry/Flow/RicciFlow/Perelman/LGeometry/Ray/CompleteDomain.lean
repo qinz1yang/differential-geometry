@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.Range
 
-@[expose] public section
+public section
 
 noncomputable section
 

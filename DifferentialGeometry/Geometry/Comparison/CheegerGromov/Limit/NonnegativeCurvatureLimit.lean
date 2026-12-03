@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.IntrinsicSectional
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.SectionalTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

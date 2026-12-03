@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairCenteredPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCommonChart
 
-@[expose] public section
+public section
 
 open Set
 

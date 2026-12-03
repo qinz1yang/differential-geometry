@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientProductRicciBackground
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
 
-@[expose] public section
+public section
 
 noncomputable section
 

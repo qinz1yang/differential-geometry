@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

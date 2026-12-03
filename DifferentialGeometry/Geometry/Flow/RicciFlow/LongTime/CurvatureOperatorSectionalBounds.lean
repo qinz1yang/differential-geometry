@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

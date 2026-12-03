@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
 public import Mathlib.Basic.Countable.Defs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

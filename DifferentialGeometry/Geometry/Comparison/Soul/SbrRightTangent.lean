@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

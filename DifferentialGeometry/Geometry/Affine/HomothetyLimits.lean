@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.LineDeriv
 public import DifferentialGeometry.Geometry.Affine.PlaneRigidity
 public import DifferentialGeometry.Topology.Algebra.Module.AffineLimit
 
-@[expose] public section
+public section
 
 open scoped Topology
 

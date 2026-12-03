@@ -24,7 +24,7 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
 open Set
 

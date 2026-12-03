@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

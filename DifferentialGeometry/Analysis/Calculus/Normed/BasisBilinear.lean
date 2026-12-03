@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

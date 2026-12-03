@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
 public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

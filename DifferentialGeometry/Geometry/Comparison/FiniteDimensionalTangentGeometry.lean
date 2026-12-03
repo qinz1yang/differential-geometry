@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactDirections
 public import DifferentialGeometry.Geometry.Metric.TangentGeometry
 public import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
 
-@[expose] public section
+public section
 
 section
 

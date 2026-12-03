@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturba
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
-@[expose] public section
+public section
 
 noncomputable section
 

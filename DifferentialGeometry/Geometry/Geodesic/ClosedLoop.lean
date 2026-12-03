@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
 public import Mathlib.Analysis.Calculus.MeanValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -42,7 +42,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.Manifold.Sigma
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

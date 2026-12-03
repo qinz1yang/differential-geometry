@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorField.GradientLinearization
 public import DifferentialGeometry.Topology.VectorField.IndexLinearization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

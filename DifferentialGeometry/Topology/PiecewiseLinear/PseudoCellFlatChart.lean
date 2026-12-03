@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighb
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

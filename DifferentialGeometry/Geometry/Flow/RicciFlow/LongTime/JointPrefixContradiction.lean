@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

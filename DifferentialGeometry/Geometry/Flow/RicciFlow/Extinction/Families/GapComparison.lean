@@ -8,7 +8,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter intervalIntegral

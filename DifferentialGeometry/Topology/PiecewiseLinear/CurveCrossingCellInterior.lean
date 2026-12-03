@@ -10,9 +10,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

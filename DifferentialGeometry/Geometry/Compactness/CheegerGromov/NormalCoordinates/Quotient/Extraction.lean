@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceDiffeomorphs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceImage
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Analytic.Christoffel
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

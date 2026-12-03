@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.ImmersionPullback
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

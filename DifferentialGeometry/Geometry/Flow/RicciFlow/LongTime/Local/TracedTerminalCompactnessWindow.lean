@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

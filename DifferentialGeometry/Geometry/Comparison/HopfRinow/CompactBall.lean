@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
-@[expose] public section
+public section
 
 noncomputable section
 

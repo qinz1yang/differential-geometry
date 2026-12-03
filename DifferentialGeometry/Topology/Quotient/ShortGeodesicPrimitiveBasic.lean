@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import DifferentialGeometry.Topology.Quotient.SameFibers
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

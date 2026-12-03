@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Order.Filter.Cofinite
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 open Set Filter
 

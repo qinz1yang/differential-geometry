@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

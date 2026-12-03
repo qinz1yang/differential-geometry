@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
 public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Homeomorph.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

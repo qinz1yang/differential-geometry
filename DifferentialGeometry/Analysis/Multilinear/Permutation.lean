@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
-@[expose] public section
+public section
 
 namespace MultilinearMap
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

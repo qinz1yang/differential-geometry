@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

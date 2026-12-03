@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodR
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedCellBase
 
-@[expose] public section
+public section
 
 section
 

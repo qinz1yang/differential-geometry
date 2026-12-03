@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Connected.CollarCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

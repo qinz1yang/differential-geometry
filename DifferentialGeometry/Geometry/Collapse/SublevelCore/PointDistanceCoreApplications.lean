@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

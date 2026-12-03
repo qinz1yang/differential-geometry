@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeo
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

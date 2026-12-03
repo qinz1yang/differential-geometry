@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Double.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

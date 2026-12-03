@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorLocalized
 public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
 
-@[expose] public section
+public section
 
 section
 

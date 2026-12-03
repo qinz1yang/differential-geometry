@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfBarrierAndLeftEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierConfined
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

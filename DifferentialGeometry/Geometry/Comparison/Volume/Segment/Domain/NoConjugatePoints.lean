@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

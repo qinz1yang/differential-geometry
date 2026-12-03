@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
 public import DifferentialGeometry.Geometry.Metric.Distance.ScalarGradient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

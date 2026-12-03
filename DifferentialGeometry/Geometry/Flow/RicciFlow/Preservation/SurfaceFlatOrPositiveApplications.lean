@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

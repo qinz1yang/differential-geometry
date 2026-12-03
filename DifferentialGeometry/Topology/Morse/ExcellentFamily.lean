@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.FinitePointBumps
 public import DifferentialGeometry.Topology.Morse.ConstantGerm
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

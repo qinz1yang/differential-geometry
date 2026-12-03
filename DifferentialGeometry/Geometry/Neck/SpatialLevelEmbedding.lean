@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Topology.Manifold.SliceEmbedding
 
-@[expose] public section
+public section
 
 noncomputable section
 

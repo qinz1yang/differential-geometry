@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactLinkPropagation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexTrace
 
-@[expose] public section
+public section
 
 open Set
 

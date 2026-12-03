@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
 public import DifferentialGeometry.Topology.Manifold.PlanarFieldDeformation
 public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

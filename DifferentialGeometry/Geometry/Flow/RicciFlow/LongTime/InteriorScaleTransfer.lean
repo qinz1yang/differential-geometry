@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScal
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

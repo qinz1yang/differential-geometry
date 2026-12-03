@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Convergence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 set_option autoImplicit false

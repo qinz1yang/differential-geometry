@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

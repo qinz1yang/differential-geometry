@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

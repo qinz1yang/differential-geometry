@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballLoop
 public import DifferentialGeometry.Geometry.Comparison.HoroballMain
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Hyperbolic.Horospherical

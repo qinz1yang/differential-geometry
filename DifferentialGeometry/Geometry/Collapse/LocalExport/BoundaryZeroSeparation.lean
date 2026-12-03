@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBou
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

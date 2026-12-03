@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import Mathlib.Analysis.Convex.Intrinsic
 
-@[expose] public section
+public section
 
 open Set Topology
 

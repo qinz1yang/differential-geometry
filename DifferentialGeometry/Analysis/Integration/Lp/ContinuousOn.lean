@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 open scoped ENNReal

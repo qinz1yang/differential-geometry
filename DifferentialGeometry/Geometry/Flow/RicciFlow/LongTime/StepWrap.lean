@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepThick
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

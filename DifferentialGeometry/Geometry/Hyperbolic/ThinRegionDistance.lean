@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Th
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Attachment.MappingCylinder
 public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
 public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

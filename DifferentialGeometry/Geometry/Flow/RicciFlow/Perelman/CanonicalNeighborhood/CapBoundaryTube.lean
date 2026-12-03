@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Cylinder
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 noncomputable section
 

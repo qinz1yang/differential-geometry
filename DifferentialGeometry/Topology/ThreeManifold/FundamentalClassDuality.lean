@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassR
 public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
 public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
 
-@[expose] public section
+public section
 
 noncomputable section
 

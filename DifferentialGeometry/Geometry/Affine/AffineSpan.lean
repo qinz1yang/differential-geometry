@@ -3,7 +3,7 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Basis
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Affine
 

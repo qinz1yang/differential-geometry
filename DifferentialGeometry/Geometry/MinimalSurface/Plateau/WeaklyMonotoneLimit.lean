@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

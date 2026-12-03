@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 
-@[expose] public section
+public section
 
 open Set
 

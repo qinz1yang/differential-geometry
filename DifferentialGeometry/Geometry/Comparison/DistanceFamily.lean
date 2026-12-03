@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.CompactFamily
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

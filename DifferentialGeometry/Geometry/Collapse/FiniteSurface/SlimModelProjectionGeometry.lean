@@ -33,7 +33,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alterna
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

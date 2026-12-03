@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.CurvatureDerivative
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

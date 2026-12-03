@@ -9,7 +9,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
 
-@[expose] public section
+public section
 
 open Set Topology
 

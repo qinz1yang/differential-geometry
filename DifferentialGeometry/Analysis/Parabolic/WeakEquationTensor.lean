@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
 
-@[expose] public section
+public section
 
 noncomputable section
 

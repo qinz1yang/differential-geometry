@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.Convergence.Sectional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

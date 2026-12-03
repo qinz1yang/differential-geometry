@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairExistence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

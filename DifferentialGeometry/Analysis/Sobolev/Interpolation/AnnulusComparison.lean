@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 section
 noncomputable section

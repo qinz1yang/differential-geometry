@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

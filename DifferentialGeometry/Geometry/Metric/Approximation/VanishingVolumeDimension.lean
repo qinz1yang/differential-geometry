@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
 public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.Order.LiminfLimsup
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

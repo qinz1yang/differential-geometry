@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

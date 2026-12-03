@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwardComparison
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityClosure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -2666,7 +2666,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman
 

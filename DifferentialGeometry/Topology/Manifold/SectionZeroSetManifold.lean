@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEqui
 public import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold
 public import DifferentialGeometry.Topology.Maps.RelativeZeroSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

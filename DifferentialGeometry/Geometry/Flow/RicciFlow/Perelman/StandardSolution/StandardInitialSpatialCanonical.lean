@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Neck.EndNeckPerturbation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

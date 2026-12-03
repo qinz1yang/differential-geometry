@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 section
 

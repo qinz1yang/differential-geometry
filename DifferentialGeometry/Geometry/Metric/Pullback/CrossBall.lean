@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
-@[expose] public section
+public section
 
 noncomputable section
 

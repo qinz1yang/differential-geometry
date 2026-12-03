@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbati
 public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Geometry.Boundary.ModelCollarInverse
 public import DifferentialGeometry.Topology.Manifold.ModelRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

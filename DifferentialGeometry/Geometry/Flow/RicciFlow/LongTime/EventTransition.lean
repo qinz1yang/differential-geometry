@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FineMarginOfCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

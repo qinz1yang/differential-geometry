@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSinglePolygonTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellChartDisks
 
-@[expose] public section
+public section
 
 open Set Topology
 

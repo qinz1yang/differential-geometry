@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

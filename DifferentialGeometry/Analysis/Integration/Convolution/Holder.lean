@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Topology.MetricSpace.Holder
 
-@[expose] public section
+public section
 
 noncomputable section
 

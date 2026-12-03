@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 noncomputable section
 

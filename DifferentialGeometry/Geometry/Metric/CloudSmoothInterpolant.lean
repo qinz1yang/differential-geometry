@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CloudNormalGraphJets
 public import DifferentialGeometry.Geometry.Metric.CloudZeroSetManifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

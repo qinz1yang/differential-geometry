@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.Plane
 public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
 
-@[expose] public section
+public section
 
 open Set Metric Topology Schoenflies
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeRatioLimit
 
-@[expose] public section
+public section
 
 noncomputable section
 

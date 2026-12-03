@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
-@[expose] public section
+public section
 
 section
 

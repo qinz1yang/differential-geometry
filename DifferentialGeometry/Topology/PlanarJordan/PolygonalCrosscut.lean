@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homeomorph.UniformGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorAccess
 public import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
 
-@[expose] public section
+public section
 
 open Set Topology
 

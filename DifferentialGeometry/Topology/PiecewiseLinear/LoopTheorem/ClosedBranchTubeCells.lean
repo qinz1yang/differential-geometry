@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientab
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeMarkedCell
 
-@[expose] public section
+public section
 
 open Set
 

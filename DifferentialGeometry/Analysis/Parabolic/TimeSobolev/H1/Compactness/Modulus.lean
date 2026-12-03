@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

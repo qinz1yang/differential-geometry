@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

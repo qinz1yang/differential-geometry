@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

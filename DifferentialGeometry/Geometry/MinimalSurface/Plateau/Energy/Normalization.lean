@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.LoopSpace.DiskAutomorphism
 public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

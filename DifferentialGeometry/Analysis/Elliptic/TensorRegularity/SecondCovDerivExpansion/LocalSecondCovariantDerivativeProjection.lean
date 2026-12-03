@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.S
 public import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

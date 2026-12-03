@@ -7,7 +7,7 @@ import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegu
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.PiLpLift
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic (circleDerivativeH1 circleFirstJet circle_firstJetHs_normalized)
 

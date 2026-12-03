@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Connected.LocallyPathConnected
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.SimplicialComplex
 

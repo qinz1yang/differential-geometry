@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.P
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic

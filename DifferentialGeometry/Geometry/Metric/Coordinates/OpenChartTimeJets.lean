@@ -43,7 +43,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

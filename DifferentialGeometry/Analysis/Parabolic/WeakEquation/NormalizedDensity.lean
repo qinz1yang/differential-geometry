@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
 public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 public import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
 
-@[expose] public section
+public section
 
 noncomputable section
 

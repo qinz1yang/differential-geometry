@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskDerivedNeighborhood
 
-@[expose] public section
+public section
 
 open Set
 

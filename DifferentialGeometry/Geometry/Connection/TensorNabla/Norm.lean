@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

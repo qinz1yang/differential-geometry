@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 
-@[expose] public section
+public section
 
 noncomputable section
 

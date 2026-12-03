@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RicciTraceEstimate
 public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

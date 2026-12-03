@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Fa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.RicciFlow.Extinction.Families

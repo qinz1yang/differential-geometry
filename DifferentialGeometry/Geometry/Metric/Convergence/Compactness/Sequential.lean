@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

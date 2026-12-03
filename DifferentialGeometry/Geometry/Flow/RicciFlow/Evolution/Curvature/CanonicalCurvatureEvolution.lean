@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

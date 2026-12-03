@@ -8,7 +8,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Topology.Bornology.BoundedOperation
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

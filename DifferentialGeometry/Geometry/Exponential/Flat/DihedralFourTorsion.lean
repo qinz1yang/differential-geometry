@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodC
 public import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
 public import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

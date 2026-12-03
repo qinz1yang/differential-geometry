@@ -45,7 +45,7 @@ import all Mathlib.Topology.Order.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

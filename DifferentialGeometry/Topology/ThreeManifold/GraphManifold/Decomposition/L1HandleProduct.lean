@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneGluing
 public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

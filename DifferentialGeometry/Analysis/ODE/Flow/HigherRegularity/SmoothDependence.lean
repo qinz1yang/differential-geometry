@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 public import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
 public import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

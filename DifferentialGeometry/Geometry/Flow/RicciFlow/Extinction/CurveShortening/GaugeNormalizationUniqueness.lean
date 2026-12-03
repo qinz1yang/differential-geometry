@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleUniqu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

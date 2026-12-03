@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.Parabolic.PhysicalClock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CollarCompetitors
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
 
-@[expose] public section
+public section
 
 section PhysicalWeightedLocalizedBarrierMerge
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.LoopEmbedding
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-@[expose] public section
+public section
 
 section
 

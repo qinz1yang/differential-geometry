@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSideAlternation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrescribedAnnularRegion
 
-@[expose] public section
+public section
 
 open Set Topology
 

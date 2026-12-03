@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryGeometry
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 noncomputable section
 

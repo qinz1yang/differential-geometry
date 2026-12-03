@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Ehresmann.CircleBaseCurveHalfChart
 public import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfHalfCharts
 
-@[expose] public section
+public section
 
 
 noncomputable section

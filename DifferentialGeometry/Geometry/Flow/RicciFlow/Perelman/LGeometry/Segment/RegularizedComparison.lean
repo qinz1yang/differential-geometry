@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Value
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

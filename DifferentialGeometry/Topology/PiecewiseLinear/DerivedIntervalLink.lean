@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 
-@[expose] public section
+public section
 
 open Set
 

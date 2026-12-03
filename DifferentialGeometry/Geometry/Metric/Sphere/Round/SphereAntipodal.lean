@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

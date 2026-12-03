@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankOnePersistence
 
-@[expose] public section
+public section
 
 noncomputable section
 

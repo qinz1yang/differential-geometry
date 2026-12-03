@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSideAlternation
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 

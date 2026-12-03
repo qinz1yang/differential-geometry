@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

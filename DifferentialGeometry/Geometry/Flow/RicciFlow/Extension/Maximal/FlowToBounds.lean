@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Analysis.Calculus.Sqrt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

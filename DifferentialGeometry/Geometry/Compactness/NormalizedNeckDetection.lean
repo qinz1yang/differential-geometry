@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

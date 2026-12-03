@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 
-@[expose] public section
+public section
 
 section
 

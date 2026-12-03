@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
 public import DifferentialGeometry.Topology.Homotopy.BasepointGroup
 
-@[expose] public section
+public section
 
 noncomputable section
 

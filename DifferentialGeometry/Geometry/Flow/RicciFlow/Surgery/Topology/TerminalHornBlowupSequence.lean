@@ -49,7 +49,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Surge
 public import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSideBallClause
 public import DifferentialGeometry.Topology.Sequences.RescalingFactor
 
-@[expose] public section
+public section
 
 section
 

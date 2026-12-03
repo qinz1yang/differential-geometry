@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
 public import DifferentialGeometry.Topology.MetricSpace.RadialBall
 public import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

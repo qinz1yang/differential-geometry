@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 

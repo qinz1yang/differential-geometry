@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

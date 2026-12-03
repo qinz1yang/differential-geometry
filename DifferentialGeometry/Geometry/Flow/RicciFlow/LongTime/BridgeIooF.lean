@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

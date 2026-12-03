@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyFlow
 public import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
 public import DifferentialGeometry.Topology.Manifold.Isotopy.Extension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

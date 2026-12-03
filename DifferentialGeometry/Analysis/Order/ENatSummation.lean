@@ -4,7 +4,7 @@ public import Mathlib.Data.ENat.BigOperators
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Instances.ENat
 
-@[expose] public section
+public section
 
 namespace ENat
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.HolderNorm
 public import Mathlib.Topology.MetricSpace.Snowflaking
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 
-@[expose] public section
+public section
 
 section
 

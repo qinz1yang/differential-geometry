@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
 public import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
 public import DifferentialGeometry.Geometry.Metric.CurveLength
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.Thickening
 
-@[expose] public section
+public section
 
 open Set
 

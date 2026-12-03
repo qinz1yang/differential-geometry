@@ -6,7 +6,7 @@ public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Analysis.NormedRing.Zassenhaus
 public import DifferentialGeometry.Geometry.Metric.Isometry.SmallDisplacement
 
-@[expose] public section
+public section
 
 namespace MulAction
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Normed.Euclidean
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Metric.ZeroDomainEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

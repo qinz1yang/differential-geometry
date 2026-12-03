@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 
-@[expose] public section
+public section
 
 noncomputable section
 

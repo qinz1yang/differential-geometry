@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

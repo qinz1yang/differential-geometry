@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

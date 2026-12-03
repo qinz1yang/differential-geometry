@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
 public import DifferentialGeometry.Geometry.Metric.CloudZeroMarkerBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

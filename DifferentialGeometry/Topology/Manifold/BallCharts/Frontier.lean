@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 
-@[expose] public section
+public section
 
 noncomputable section
 

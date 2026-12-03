@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.Bas
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

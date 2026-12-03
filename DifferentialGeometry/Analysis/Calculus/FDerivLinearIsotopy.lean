@@ -8,7 +8,7 @@ public import Mathlib.Topology.UnitInterval
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 section
 open Set Filter Asymptotics

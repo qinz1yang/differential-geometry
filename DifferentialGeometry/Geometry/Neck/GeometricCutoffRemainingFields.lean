@@ -48,7 +48,7 @@ public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

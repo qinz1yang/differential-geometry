@@ -12,9 +12,9 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 public import DifferentialGeometry.Topology.Ehresmann.SlimEndSide
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -140,7 +140,7 @@ end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

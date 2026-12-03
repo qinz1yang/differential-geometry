@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Trace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

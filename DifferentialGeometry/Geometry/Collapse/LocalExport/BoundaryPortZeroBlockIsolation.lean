@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Connected.BallInterior
 public import DifferentialGeometry.Topology.Connected.CircleCaps
 public import DifferentialGeometry.Topology.Connected.MaximumPrinciple
 
-@[expose] public section
+public section
 
 section
 

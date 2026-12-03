@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaReparametrizat
 public import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
 public import DifferentialGeometry.Topology.LoopSpace.MonotoneLiftApproximation
 
-@[expose] public section
+public section
 
 noncomputable section
 

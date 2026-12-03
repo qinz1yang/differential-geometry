@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-@[expose] public section
+public section
 
 section
 

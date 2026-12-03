@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

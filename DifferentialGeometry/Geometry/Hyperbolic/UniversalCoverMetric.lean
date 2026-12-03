@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff Bundle
 

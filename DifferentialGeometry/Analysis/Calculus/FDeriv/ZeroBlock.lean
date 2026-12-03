@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.FunLike.Basic
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

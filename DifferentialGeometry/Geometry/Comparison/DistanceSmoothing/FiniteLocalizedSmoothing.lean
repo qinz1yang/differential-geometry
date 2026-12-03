@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

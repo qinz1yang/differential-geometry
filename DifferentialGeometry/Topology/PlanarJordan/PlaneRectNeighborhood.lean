@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
 
-@[expose] public section
+public section
 
 open Set Metric
 

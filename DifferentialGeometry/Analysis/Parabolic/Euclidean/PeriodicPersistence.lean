@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
 public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
-@[expose] public section
+public section
 
 open Set
 

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDiffer
 public import DifferentialGeometry.Analysis.Integration.Fatou
 public import DifferentialGeometry.Analysis.Convex.Differentiability
 
-@[expose] public section
+public section
 
 section
 noncomputable section

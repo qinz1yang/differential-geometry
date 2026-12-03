@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.Indicator
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

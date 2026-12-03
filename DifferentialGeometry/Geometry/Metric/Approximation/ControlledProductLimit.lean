@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFact
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinateApproximation
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

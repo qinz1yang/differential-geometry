@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Diffeomorphism
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

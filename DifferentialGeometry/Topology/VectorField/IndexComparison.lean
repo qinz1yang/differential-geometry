@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorField.FinitePerturbationIndexSum
 public import DifferentialGeometry.Topology.VectorField.RegularIndexComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

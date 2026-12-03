@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

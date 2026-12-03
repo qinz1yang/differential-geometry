@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Gradient.ScaledChartDifferential
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

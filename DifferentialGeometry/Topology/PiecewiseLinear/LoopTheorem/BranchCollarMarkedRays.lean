@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarRayOwnership
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 
-@[expose] public section
+public section
 
 open Set
 

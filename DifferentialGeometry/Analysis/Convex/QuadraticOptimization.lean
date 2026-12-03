@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Convex.Optimization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

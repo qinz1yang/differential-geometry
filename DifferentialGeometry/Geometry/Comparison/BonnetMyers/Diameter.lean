@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

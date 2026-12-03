@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.CompactTranslation
 
-@[expose] public section
+public section
 
 open Set Function Manifold
 open scoped ContDiff

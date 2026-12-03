@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubspace
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
-@[expose] public section
+public section
 
 open Set Topology
 

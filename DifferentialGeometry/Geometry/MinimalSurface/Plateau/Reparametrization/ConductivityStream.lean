@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univale
 public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 section
 

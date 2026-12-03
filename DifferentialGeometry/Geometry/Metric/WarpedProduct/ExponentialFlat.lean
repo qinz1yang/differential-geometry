@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
-@[expose] public section
+public section
 
 noncomputable section
 

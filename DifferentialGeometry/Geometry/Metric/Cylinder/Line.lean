@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Product.Completeness
 public import DifferentialGeometry.Topology.Covering.Line
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 open scoped Topology

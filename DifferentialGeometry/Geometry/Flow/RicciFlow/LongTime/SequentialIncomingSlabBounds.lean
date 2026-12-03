@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalStarSca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabRegularityBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

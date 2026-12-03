@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightDistance
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.TangentGeodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff Bundle ENNReal Topology

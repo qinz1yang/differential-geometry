@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import DifferentialGeometry.External.Schoenflies.JordanClosed
 
-@[expose] public section
+public section
 
 open Set
 

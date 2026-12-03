@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.DistanceUpper
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

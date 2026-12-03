@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
 
-@[expose] public section
+public section
 
 noncomputable section
 

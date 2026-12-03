@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
 
-@[expose] public section
+public section
 
 open Set Topology
 

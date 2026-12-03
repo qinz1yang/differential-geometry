@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualBalls
 
-@[expose] public section
+public section
 
 open Set Topology
 

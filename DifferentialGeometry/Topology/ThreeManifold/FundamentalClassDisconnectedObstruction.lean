@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 public import DifferentialGeometry.Topology.Homology.DisjointUnion
 
-@[expose] public section
+public section
 
 noncomputable section
 

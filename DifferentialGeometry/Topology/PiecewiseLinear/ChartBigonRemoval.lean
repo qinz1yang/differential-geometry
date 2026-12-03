@@ -58,7 +58,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Data.Set.Card
 
-@[expose] public section
+public section
 
 section BigonCrosscutBypass
 

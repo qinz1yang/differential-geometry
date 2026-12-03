@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarJoin
 
-@[expose] public section
+public section
 
 open Set
 

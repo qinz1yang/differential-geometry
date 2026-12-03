@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBr
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSourceSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceSubdivision
 
-@[expose] public section
+public section
 
 open Set
 

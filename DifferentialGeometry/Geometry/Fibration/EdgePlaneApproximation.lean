@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

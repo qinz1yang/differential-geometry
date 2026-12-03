@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskContactControl
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerSheetSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 
-@[expose] public section
+public section
 
 open Set Topology
 

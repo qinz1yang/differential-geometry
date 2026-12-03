@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

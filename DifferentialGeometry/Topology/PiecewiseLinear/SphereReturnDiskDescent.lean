@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubinterval
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskContainment
 
-@[expose] public section
+public section
 
 open Set Topology
 

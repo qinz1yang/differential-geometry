@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.ImplicitFunction
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 public import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

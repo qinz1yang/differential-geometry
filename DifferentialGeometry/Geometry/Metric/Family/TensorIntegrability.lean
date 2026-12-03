@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Prope
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
-@[expose] public section
+public section
 
 noncomputable section
 

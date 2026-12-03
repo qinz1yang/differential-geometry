@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFr
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
 public import DifferentialGeometry.Topology.Algebra.Module.ExactSequenceRankOne
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 
-@[expose] public section
+public section
 
 open Set CategoryTheory
 

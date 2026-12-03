@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
 
-@[expose] public section
+public section
 
 open Set
 

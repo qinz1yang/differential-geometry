@@ -29,7 +29,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
 
-@[expose] public section
+public section
 
 open Set
 

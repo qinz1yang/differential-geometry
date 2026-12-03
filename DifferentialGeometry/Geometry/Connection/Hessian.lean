@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracke
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 public import DifferentialGeometry.Geometry.Connection.Hessian.SecondCovariantDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

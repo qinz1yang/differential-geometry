@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
-@[expose] public section
+public section
 
 section
 

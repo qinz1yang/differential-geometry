@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

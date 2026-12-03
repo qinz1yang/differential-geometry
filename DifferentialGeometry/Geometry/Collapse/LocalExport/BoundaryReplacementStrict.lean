@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementWitnessApplications
 public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

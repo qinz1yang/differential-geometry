@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
 public import DifferentialGeometry.Geometry.Metric.CloudCrossData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

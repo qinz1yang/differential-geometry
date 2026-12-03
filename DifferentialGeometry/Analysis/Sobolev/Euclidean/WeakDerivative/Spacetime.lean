@@ -8,7 +8,7 @@ public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivative
 public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanCoordinates
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

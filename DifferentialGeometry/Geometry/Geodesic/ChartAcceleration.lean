@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Co
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Geodesic.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

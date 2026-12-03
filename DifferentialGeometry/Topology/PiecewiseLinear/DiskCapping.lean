@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
-@[expose] public section
+public section
 
 open Set
 

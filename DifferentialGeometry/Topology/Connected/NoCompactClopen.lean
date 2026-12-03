@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

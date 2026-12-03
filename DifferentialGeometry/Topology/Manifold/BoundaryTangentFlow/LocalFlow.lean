@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordi
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
 public import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

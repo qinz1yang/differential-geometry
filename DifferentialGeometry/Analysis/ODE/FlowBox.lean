@@ -8,7 +8,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.Real
 
-@[expose] public section
+public section
 
 section LevelFlowBody
 

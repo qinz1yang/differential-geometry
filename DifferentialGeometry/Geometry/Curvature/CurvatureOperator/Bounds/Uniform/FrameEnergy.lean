@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAc
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (dualTensorFrameS

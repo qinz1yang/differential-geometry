@@ -10,7 +10,7 @@ public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Order.Interval.Set.Infinite
 public import DifferentialGeometry.Topology.Morse.CriticalFinite
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.VanKampen.SmoothCollarRealization
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

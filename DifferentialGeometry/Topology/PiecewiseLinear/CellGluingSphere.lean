@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 
-@[expose] public section
+public section
 
 open Set Topology
 

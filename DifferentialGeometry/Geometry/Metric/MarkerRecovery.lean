@@ -4,7 +4,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

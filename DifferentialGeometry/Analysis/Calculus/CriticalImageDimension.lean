@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
 
-@[expose] public section
+public section
 
 section
 

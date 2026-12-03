@@ -5,7 +5,7 @@ public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.Constructions
 public import Mathlib.Algebra.Notation
 
-@[expose] public section
+public section
 
 open scoped Pointwise
 

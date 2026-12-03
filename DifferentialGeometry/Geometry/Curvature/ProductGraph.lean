@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.GraphBand
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.Manifold.TransverseGraph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

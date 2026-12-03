@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Comparison.Soul.RadialNormalFlow
 
-@[expose] public section
+public section
 
 section
 

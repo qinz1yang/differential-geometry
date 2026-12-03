@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

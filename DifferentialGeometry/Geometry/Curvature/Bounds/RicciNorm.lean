@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 
-@[expose] public section
+public section
 
 noncomputable section
 

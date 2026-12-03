@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.HessianNaturality
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

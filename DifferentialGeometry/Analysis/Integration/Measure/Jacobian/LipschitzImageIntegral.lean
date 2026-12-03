@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIn
 public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped ENNReal

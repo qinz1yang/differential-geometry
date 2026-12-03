@@ -27,7 +27,7 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal

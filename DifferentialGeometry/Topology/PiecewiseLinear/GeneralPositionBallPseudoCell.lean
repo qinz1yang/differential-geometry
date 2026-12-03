@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellNeighborhoodDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellTransverseBall
 
-@[expose] public section
+public section
 
 open Set Topology
 

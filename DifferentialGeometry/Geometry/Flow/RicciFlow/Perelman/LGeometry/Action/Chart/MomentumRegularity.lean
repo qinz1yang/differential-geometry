@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.C1Velocity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

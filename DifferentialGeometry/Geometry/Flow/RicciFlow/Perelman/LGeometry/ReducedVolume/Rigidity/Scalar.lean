@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.UpperBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CanonicalIdentification
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchModels
 
-@[expose] public section
+public section
 
 section
 

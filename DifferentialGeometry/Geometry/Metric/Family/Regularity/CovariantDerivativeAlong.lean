@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

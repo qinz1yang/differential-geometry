@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.En
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

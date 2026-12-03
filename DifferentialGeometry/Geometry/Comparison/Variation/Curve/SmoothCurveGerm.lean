@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothReparametrization
 public import DifferentialGeometry.Topology.Manifold.CurveExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

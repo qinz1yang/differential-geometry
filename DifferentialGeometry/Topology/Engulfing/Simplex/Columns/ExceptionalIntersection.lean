@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Optima
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
 public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

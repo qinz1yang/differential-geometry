@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormM
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

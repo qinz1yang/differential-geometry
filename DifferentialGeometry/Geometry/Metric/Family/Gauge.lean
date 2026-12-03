@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

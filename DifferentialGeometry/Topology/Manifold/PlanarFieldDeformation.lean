@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
 public import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

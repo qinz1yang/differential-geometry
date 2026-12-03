@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometr
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 
-@[expose] public section
+public section
 
 noncomputable section
 

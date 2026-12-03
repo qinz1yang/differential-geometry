@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupDatum
 
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

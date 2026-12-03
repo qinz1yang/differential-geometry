@@ -35,7 +35,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Data.Set.Image
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

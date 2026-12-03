@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTra
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

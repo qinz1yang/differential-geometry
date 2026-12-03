@@ -3,7 +3,7 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
-@[expose] public section
+public section
 
 section
 

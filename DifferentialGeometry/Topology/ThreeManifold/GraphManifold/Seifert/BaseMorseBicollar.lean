@@ -39,7 +39,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

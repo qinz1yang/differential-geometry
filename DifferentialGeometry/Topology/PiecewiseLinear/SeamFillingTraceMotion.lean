@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedCrosscutNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCrosscutCancellation
 
-@[expose] public section
+public section
 
 open Set Topology
 

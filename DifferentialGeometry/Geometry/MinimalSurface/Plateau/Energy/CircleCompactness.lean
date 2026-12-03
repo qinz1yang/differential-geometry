@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.LoopSpace.CircleParameter
 public import DifferentialGeometry.Topology.UniformConvergence
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.CircleCompactness
 
-@[expose] public section
+public section
 
 section
 

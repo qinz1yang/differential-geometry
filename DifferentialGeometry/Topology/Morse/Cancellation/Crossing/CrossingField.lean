@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldBand
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingFlow
 
-@[expose] public section
+public section
 
 open Set Filter
 

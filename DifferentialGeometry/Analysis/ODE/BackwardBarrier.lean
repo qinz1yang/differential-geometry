@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

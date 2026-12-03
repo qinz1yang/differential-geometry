@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Covering.EmbeddedProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
-@[expose] public section
+public section
 
 open Set Topology
 

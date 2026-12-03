@@ -4,7 +4,7 @@ public import Mathlib.Topology.CompactOpen
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

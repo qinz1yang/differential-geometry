@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.Fini
 public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
 public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Transition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

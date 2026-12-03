@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

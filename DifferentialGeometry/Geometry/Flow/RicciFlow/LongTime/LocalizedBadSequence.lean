@@ -38,7 +38,7 @@ import all Mathlib.Topology.Instances.Rat
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

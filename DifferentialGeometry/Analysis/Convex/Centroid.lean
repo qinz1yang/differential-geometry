@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Centroid
 public import Mathlib.Algebra.Notation
 
-@[expose] public section
+public section
 
 section
 

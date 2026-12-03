@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneCoord
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 public import DifferentialGeometry.Topology.LocalSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

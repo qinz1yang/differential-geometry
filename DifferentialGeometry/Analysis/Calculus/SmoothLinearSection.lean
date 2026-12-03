@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Basis.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

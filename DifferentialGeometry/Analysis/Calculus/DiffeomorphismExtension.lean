@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
 
-@[expose] public section
+public section
 
 noncomputable section
 

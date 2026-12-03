@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

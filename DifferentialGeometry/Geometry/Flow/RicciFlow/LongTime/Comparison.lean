@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianED
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HyperbolicInverseComparison
 public import DifferentialGeometry.Topology.Manifold.Embedding
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

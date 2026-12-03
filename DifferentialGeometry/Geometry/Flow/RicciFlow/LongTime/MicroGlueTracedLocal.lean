@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLoc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedPositive
 public import DifferentialGeometry.Topology.MetricSpace.Completion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Measure
 

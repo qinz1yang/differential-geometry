@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

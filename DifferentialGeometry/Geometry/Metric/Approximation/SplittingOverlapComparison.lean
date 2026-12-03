@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChord
 public import DifferentialGeometry.Geometry.Metric.Approximation.RawScaleThreshold
 public import DifferentialGeometry.Geometry.Metric.Approximation.UniformSplittingCompatibility
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

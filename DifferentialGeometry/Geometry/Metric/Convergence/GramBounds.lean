@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Topology.Manifold.FineChartCover
 public import DifferentialGeometry.Geometry.Metric.Convergence.UniformChartBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

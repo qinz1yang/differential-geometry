@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

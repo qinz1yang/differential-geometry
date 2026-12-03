@@ -8,7 +8,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Data.Finset.Max
 
-@[expose] public section
+public section
 
 open Set
 

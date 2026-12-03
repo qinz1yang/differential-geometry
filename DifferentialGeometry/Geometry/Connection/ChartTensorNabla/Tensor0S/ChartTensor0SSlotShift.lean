@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

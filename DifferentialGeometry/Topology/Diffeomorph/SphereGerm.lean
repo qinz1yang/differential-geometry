@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.SphereDerivative
 public import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 public import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold RealInnerProductSpace Topology

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalize
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Analysis.CStarAlgebra.Unitization
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Tensor.Coordinates

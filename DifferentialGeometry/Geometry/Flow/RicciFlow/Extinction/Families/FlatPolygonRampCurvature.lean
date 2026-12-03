@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.I
 public import DifferentialGeometry.Analysis.Calculus.Variation.UnimodalArctan
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 
-@[expose] public section
+public section
 
 section
 

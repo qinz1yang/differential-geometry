@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

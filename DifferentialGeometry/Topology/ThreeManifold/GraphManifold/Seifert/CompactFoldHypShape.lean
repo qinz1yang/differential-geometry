@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

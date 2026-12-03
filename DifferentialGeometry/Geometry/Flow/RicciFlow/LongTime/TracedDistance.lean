@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledTracedDistance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

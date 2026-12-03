@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeConv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

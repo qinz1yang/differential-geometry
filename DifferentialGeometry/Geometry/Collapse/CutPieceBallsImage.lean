@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

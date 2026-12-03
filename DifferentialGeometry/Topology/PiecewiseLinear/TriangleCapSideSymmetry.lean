@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParameterizedTriangleCap
 
-@[expose] public section
+public section
 
 open Set Topology
 

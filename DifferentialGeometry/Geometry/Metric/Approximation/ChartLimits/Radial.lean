@@ -14,7 +14,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -33,7 +33,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedTwoOverlapExtension
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedTwoOverlapExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

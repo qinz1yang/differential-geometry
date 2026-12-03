@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
 
-@[expose] public section
+public section
 
 open Set
 

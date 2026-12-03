@@ -8,7 +8,7 @@ public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.GroupTheory.Index
 
-@[expose] public section
+public section
 
 noncomputable section
 

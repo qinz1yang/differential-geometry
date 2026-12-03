@@ -35,7 +35,7 @@ import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

@@ -29,7 +29,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 public import DifferentialGeometry.Topology.Covering.Metric
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

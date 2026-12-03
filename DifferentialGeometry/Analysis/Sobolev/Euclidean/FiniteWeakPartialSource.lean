@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
-@[expose] public section
+public section
 
 section
 

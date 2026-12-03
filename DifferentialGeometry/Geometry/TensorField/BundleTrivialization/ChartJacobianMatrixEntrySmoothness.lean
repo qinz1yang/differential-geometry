@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Transport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

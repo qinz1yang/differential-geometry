@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal

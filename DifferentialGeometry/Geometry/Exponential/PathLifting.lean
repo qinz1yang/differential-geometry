@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

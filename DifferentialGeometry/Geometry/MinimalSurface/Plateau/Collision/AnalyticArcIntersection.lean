@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Analytic.Composition
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.DiscreteSubset
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

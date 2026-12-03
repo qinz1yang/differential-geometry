@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalSt
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

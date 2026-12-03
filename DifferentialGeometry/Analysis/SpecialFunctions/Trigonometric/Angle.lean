@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
 
-@[expose] public section
+public section
 
 section
 

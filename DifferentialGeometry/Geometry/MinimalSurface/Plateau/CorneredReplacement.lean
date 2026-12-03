@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadia
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Topology.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

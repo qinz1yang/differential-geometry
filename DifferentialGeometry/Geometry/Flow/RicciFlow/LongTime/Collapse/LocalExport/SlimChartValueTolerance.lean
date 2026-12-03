@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProjectionGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

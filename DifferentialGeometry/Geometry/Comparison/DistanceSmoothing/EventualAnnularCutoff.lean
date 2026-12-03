@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

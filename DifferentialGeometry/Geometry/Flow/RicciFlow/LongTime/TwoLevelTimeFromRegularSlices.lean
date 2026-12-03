@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapingScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices.NeckRadiusRegime
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

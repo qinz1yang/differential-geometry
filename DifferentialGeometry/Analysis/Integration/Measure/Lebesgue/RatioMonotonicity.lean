@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Order.Interval.Set.Disjoint
 
-@[expose] public section
+public section
 
 open Set
 open scoped ENNReal

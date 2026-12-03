@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Neck.RecenteringMetric
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 

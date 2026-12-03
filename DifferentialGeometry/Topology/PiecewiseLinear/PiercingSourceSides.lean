@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 
-@[expose] public section
+public section
 
 open Set Topology
 

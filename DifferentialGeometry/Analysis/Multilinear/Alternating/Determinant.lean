@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
-@[expose] public section
+public section
 
 namespace AlternatingMap
 

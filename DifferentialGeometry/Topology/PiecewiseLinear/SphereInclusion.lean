@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
 
-@[expose] public section
+public section
 
 open Set
 

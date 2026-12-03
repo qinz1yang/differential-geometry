@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
 
-@[expose] public section
+public section
 
 open Set Topology
 

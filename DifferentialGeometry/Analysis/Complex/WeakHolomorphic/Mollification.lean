@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

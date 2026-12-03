@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Constru
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Topology.Manifold.UniformChartRadius
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

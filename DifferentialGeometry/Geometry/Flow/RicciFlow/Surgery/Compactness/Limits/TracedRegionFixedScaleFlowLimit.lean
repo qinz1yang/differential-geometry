@@ -11,7 +11,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedR
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

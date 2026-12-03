@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.LocallyFinite
 
-@[expose] public section
+public section
 
 open Set Topology
 

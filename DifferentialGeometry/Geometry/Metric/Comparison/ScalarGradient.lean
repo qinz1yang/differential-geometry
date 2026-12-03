@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

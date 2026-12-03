@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

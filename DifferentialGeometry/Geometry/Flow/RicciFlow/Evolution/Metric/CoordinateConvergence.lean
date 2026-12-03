@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Clos
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciPairing
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

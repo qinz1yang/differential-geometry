@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodR
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCellInteriors
 
-@[expose] public section
+public section
 
 open Set Topology
 

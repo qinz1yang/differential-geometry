@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent

@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

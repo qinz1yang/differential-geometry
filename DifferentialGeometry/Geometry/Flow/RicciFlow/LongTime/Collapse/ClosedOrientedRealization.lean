@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRe
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

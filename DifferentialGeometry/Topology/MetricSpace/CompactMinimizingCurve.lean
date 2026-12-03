@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

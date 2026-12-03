@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MetricTargetCampanato
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
-@[expose] public section
+public section
 
 section
 

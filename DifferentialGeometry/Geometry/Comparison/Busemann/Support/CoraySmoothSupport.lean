@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 public import DifferentialGeometry.Geometry.Comparison.Distance.SegmentSmoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

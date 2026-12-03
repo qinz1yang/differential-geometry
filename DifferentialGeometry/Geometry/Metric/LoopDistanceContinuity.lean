@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.LoopDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

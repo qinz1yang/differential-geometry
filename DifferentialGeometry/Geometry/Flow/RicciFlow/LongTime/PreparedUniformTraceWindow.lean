@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurviva
 public import DifferentialGeometry.Analysis.Calculus.SeedSurvivalBudget
 public import DifferentialGeometry.Analysis.Calculus.UniformSeedWindowConstants
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

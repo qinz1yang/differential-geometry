@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

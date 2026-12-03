@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 public import DifferentialGeometry.Geometry.Connection.MetricLocality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

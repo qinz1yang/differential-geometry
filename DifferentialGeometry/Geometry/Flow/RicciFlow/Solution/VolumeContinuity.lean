@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramCon
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

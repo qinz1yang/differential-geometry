@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMet
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section
 

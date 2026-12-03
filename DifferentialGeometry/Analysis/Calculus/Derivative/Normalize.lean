@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
-@[expose] public section
+public section
 
 open scoped InnerProductSpace
 

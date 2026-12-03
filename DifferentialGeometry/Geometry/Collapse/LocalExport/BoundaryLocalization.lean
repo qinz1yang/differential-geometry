@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.SectionalZeroScale
 public import DifferentialGeometry.Geometry.Boundary.Distance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

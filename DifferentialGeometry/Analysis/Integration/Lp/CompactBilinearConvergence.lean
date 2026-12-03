@@ -5,7 +5,7 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

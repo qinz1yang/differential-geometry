@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter

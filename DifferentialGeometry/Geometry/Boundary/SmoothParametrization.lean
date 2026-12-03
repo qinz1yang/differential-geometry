@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

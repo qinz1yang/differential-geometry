@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 
-@[expose] public section
+public section
 
 noncomputable section
 

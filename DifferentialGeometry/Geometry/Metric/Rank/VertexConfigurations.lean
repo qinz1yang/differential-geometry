@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

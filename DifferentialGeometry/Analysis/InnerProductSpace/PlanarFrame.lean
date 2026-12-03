@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticBounds
 public import DifferentialGeometry.Analysis.Normed.Euclidean
 
-@[expose] public section
+public section
 
 section
 

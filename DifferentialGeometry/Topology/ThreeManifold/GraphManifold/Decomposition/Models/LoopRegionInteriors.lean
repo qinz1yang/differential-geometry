@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

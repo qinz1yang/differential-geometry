@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.Preorder.Finite
 public import DifferentialGeometry.Topology.SphereSeparation.Nesting
 
-@[expose] public section
+public section
 
 section
 

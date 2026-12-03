@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointContinuity
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
-@[expose] public section
+public section
 
 open Set Function Bundle
 open DifferentialGeometry.Geometry.Curvature

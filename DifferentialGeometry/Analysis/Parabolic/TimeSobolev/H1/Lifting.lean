@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

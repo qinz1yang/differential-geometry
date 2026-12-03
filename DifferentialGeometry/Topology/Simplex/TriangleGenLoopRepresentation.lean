@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
 public import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
 
-@[expose] public section
+public section
 
 noncomputable section
 

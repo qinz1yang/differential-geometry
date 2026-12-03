@@ -35,7 +35,7 @@ import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 section
 

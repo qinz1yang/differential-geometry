@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngul
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

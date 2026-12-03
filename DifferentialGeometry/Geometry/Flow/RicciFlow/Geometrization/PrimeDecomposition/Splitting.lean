@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Poincare
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

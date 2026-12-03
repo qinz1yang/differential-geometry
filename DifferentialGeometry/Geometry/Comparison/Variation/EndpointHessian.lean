@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

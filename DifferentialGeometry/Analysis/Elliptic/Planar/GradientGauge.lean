@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderReduction
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

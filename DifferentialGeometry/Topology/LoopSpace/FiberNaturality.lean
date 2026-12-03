@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.BasedAdjunctionNaturality
 public import DifferentialGeometry.Topology.LoopSpace.FiberInclusion
 
-@[expose] public section
+public section
 
 noncomputable section
 

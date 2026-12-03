@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 public import DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff

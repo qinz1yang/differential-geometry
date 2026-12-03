@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

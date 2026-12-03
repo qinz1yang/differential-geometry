@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
 public import DifferentialGeometry.Geometry.Metric.PositiveApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

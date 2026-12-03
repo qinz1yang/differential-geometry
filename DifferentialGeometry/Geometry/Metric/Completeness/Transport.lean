@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Isometry
 public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

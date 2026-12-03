@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.PuncturedConeEnd
 public import DifferentialGeometry.Analysis.Asymptotics.RayProductBound
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

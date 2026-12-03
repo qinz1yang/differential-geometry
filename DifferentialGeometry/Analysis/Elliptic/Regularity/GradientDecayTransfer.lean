@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 
-@[expose] public section
+public section
 
 noncomputable section
 

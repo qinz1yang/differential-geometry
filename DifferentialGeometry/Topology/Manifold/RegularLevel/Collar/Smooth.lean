@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.AtlasCompatibility
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

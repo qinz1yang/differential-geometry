@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConstrainedInfimum
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

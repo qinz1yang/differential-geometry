@@ -4,7 +4,7 @@ public import Mathlib.Algebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.Dimension.Localization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

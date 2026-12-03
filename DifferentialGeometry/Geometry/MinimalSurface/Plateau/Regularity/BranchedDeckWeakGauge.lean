@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingCo
 public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

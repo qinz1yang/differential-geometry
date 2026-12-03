@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

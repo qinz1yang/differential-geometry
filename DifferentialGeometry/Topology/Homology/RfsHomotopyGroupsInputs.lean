@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsHypothesis
 public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
 
-@[expose] public section
+public section
 
 noncomputable section
 

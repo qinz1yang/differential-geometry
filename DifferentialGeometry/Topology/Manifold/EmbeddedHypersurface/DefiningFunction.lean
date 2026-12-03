@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Compac
 public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.RegularDefiningNeighborhood
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

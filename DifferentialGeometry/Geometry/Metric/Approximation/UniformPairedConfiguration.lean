@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

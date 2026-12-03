@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

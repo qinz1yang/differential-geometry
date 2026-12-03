@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitSca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBoundTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroBlockDepthScalarBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

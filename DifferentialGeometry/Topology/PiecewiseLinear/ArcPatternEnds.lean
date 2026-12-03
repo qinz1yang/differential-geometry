@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 
-@[expose] public section
+public section
 
 section
 

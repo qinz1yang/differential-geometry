@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
 
-@[expose] public section
+public section
 section BridgeIooCoreSource
 
 set_option autoImplicit false

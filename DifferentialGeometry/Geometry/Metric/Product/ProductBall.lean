@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

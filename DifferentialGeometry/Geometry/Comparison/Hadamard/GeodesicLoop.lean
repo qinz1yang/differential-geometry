@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Geometry.Exponential.CartanHadamard
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

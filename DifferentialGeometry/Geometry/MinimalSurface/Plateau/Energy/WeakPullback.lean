@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PullbackEnergy
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Manifold

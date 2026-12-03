@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.AffinePointwiseNormIntegral
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.PrincipalCometricStability
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral

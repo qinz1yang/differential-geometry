@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

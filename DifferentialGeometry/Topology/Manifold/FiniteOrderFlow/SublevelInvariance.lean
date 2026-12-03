@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.FibreTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

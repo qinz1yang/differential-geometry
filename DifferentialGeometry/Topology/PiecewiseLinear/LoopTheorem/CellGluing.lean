@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 public import DifferentialGeometry.Topology.Connected.FrontierCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

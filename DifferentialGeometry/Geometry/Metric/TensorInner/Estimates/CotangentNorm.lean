@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

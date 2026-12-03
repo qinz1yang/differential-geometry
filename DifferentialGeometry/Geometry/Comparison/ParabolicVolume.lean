@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.ComparisonVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

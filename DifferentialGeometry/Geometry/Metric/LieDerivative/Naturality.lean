@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

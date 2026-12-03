@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Covering.ImmersionLift
 public import DifferentialGeometry.Topology.Covering.SmoothLift
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

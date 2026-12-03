@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

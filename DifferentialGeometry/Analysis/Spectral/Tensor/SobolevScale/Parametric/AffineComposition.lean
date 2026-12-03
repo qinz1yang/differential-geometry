@@ -25,7 +25,7 @@ import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.MetricSpace.Pseudo.Pi
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff BigOperators
 

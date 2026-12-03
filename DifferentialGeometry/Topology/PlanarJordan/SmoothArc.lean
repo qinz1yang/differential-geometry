@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 public import DifferentialGeometry.Topology.PlanarJordan.CutPair
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

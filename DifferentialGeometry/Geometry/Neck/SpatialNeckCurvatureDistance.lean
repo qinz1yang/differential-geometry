@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Analysis.Metric.WeightedDistance
 public import DifferentialGeometry.Topology.Connected.Antipodal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.EquivFin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

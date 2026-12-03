@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundar
 public import DifferentialGeometry.Topology.Compactness.EventualLocality
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

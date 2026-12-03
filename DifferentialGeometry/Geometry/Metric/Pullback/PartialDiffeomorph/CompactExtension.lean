@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

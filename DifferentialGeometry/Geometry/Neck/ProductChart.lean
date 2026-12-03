@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Topology.Manifold.ProductChartGluing
 public import DifferentialGeometry.Topology.MetricSpace.CompletionTendsto
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

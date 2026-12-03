@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 
-@[expose] public section
+public section
 
 open Set
 

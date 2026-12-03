@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Collar.Rescaling
 
-@[expose] public section
+public section
 
 open Set Function Filter Manifold Topology TopologicalSpace
 open scoped ContDiff

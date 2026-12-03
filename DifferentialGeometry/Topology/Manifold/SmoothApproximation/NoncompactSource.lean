@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 public import DifferentialGeometry.Topology.UniformConvergence
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

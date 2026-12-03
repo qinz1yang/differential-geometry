@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 
-@[expose] public section
+public section
 
 section
 

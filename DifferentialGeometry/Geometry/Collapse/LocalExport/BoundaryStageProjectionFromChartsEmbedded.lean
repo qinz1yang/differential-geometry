@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Determinant
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 
-@[expose] public section
+public section
 
 noncomputable section
 

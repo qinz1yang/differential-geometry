@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Sobolev
 
-@[expose] public section
+public section
 
 noncomputable section
 

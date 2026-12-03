@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualP
 public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 public import DifferentialGeometry.Topology.MetricSpace.TriangleExcess
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

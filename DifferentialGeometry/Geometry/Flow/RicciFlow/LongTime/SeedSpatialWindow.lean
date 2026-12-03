@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThreshold
 
-@[expose] public section
+public section
 
 section
 

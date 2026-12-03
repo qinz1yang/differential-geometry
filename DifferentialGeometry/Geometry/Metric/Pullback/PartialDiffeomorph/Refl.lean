@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

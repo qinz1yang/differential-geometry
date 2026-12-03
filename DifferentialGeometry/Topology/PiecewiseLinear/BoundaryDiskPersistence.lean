@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 
-@[expose] public section
+public section
 
 open Set
 

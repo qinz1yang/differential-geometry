@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
 
-@[expose] public section
+public section
 
 section
 open DifferentialGeometry.Geometry.Curvature

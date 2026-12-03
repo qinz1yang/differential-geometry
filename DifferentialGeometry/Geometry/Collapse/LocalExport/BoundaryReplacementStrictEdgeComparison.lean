@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValue
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

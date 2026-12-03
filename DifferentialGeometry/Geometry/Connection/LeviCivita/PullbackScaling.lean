@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 public import DifferentialGeometry.Geometry.Connection.PullbackScaling
 
-@[expose] public section
+public section
 
 noncomputable section
 

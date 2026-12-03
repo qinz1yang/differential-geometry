@@ -4,7 +4,7 @@ public import Mathlib.Data.Finset.Order
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
 
-@[expose] public section
+public section
 
 noncomputable section
 

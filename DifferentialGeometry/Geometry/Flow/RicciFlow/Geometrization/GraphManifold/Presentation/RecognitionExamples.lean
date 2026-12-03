@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonConfiguration
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Presentation.RecognitionApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

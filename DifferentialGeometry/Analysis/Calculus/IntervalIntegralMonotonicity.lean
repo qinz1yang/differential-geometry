@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 section
 open Set Filter MeasureTheory

@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import Mathlib.Topology.MetricSpace.Holder
 
-@[expose] public section
+public section
 
 section
 

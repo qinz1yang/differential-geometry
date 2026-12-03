@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.So
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.IndexCoefficients
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

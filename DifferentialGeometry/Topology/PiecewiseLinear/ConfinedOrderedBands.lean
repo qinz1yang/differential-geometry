@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.InternalBandTrapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingOrderedBands
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

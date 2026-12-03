@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.TensorField.Field
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCut
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

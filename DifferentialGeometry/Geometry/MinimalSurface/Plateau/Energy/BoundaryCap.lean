@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

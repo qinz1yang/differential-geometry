@@ -20,8 +20,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCa
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskOfDoubleCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchModels
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 open Set
 

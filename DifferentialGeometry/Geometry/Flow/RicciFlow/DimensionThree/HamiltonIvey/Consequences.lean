@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Hamilt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

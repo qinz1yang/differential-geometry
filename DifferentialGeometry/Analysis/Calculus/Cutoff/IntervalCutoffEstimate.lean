@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology

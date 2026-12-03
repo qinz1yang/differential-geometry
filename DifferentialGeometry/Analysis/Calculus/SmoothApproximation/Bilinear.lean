@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
 
-@[expose] public section
+public section
 
 section
 

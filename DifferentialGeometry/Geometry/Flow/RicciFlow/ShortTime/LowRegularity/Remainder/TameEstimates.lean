@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.ForcingFirstOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients

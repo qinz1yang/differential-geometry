@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.LocalExtr
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

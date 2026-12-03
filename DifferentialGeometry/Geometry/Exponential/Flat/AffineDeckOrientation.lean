@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
 public import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

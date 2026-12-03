@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

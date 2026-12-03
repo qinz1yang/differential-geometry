@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

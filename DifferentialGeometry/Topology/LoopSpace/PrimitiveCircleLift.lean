@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
 
-@[expose] public section
+public section
 
 open Set AddSubgroup
 

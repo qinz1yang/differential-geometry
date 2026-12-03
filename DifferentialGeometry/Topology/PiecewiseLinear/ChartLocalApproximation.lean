@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

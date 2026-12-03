@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Connected.RelativeSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
 
-@[expose] public section
+public section
 
 section CircleArcCycle
 

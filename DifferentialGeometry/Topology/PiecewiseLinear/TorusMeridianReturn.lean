@@ -15,7 +15,7 @@ public import Mathlib.Topology.Order.LocalExtr
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 
-@[expose] public section
+public section
 
 section
 

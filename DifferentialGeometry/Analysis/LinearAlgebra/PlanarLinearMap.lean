@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

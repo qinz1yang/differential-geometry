@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff

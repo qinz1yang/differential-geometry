@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Double.SmoothCopies
 public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

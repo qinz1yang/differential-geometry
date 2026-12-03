@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

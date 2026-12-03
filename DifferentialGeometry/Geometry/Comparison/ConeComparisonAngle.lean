@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 public import DifferentialGeometry.Geometry.Metric.EuclideanCone
 public import Mathlib.Analysis.Real.Pi.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

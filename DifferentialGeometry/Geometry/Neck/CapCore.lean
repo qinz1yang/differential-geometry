@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

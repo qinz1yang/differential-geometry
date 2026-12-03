@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Hsm
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

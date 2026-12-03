@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

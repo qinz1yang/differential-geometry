@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Cobordism.HomotopySphere
 public import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
 public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

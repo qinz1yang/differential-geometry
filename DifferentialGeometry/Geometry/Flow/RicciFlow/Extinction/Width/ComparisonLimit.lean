@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comp
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Order.ENNRealLiminf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

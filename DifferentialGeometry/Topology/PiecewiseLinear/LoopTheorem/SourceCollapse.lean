@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

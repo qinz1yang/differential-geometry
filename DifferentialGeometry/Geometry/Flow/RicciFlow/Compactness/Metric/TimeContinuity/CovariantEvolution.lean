@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

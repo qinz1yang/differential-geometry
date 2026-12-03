@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

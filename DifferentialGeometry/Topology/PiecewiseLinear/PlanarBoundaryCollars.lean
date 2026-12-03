@@ -9,7 +9,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

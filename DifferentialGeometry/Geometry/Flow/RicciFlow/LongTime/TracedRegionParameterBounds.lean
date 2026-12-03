@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

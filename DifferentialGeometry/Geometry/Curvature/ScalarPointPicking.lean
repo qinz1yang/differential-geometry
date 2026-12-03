@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.PointPickingSequence
 public import DifferentialGeometry.Topology.Manifold.LocalCompactness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

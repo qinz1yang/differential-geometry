@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 
-@[expose] public section
+public section
 
 section ArcDecompositionMoved
 

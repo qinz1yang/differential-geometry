@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
 
-@[expose] public section
+public section
 
 open Set
 

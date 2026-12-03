@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.CanonicalR
 public import Mathlib.MeasureTheory.Covering.Vitali
 public import Mathlib.MeasureTheory.Integral.Layercake
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal ContDiff

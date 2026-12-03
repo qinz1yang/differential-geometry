@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCellMotion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetTubeMotion
 
-@[expose] public section
+public section
 
 open Set Topology
 

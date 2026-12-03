@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryNormalParity
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
 
-@[expose] public section
+public section
 
 open Module
 

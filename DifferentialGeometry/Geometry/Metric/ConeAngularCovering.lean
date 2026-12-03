@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.EuclideanCone
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

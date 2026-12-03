@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.OneSaddleComponents
 public import DifferentialGeometry.Topology.Morse.SphereLevelComponents
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

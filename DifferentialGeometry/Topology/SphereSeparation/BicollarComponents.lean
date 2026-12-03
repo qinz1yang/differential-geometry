@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarHomotopy
 public import DifferentialGeometry.Topology.Bicollar.Components
 
-@[expose] public section
+public section
 
 noncomputable section
 

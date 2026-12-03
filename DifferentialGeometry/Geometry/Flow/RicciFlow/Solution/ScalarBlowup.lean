@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Analysis.Calculus.BlowupTime
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

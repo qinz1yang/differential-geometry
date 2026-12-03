@@ -17,7 +17,7 @@ public import Mathlib.Topology.Order.LiminfLimsup
 public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
 public import DifferentialGeometry.Analysis.Integration.Fatou
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 
-@[expose] public section
+public section
 
 open Set
 

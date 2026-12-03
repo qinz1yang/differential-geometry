@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 import all DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

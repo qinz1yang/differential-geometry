@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.RemainderDifferenceBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

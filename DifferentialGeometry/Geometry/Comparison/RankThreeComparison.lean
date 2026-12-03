@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 public import DifferentialGeometry.Geometry.Metric.ConeIsometryDilation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

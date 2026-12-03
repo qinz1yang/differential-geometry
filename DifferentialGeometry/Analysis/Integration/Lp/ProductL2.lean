@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import DifferentialGeometry.Analysis.Integration.Lp.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

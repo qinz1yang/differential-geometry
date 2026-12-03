@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.RotationRestriction
 public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

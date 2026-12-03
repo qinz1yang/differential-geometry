@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Topology.Compactness.Nonvanishing
 public import DifferentialGeometry.Topology.FiniteSubdivision
 
-@[expose] public section
+public section
 
 open Set
 

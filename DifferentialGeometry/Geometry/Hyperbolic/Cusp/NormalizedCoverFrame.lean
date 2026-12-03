@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

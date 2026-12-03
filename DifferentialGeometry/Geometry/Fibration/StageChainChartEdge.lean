@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Topology.Maps.Extension
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.RayRecognition
 public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 public import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicon
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
 public import DifferentialGeometry.Topology.Order.LiminfSum
 
-@[expose] public section
+public section
 
 section
 

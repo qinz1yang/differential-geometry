@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ChartTrivializationDerivative
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

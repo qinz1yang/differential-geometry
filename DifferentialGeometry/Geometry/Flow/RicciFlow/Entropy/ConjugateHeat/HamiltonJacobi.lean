@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.D
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

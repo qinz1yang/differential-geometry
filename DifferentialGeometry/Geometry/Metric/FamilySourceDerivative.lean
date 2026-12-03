@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 
-@[expose] public section
+public section
 
 noncomputable section
 

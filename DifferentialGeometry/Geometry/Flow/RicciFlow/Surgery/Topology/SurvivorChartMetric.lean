@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.InteriorImage
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import all Mathlib.Geometry.Manifold.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

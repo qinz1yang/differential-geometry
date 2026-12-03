@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopolog
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
 
-@[expose] public section
+public section
 
 section
 

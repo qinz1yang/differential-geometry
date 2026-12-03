@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.Fatou
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FourthOrderBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

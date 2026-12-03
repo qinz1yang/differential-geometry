@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Meridia
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
 public import DifferentialGeometry.Geometry.Geodesic.ClosedLoop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

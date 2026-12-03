@@ -10,7 +10,7 @@ public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Topology.Manifold.Quotient
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

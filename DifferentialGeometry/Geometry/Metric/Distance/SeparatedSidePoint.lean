@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 public import DifferentialGeometry.Topology.MetricSpace.SeparatedSide
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

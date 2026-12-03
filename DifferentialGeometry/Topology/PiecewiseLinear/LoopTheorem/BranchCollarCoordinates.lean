@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
-@[expose] public section
+public section
 
 noncomputable section
 

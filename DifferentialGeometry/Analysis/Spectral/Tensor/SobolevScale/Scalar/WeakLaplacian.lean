@@ -14,7 +14,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.UniformMulAction
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace RealInnerProductSpace

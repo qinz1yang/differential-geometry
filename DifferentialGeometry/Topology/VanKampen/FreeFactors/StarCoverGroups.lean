@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.VanKampen.FundamentalGroupUnion
 public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
 import all DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

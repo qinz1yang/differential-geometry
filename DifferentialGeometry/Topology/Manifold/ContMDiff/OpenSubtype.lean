@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Topology.ContinuousMap.Basic
 
-@[expose] public section
+public section
 
 open Set Function Manifold TopologicalSpace
 open scoped ContDiff

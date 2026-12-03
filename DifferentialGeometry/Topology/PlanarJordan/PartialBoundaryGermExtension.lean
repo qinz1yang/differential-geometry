@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

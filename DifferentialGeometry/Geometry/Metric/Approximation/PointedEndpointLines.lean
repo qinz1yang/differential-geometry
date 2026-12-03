@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointLines
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

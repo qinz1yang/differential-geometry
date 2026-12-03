@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

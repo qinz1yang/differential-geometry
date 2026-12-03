@@ -12,7 +12,7 @@ import DifferentialGeometry.Topology.Manifold.SliceEmbedding
 import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

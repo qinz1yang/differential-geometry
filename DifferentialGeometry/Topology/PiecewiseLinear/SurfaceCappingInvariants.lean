@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleCollar
 
-@[expose] public section
+public section
 
 section
 

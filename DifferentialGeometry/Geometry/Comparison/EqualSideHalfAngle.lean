@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

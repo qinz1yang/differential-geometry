@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottAppr
 public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
 public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

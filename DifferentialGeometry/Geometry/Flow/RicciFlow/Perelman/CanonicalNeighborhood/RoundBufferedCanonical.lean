@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelWitness
 public import Mathlib.Analysis.Real.Pi.Bounds
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.RicciFlow.Surgery.Topology

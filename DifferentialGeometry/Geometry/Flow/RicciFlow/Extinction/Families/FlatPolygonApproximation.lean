@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 
-@[expose] public section
+public section
 
 noncomputable section
 

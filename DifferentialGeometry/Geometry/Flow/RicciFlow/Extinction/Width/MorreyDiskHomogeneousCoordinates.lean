@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousChartRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 
-@[expose] public section
+public section
 
 noncomputable section
 

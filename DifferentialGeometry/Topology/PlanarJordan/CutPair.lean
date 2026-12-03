@@ -4,7 +4,7 @@ public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
 public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
 public import DifferentialGeometry.External.Schoenflies.JordanSeparates
 
-@[expose] public section
+public section
 
 open Set
 

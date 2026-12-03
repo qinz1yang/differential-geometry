@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Sphe
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

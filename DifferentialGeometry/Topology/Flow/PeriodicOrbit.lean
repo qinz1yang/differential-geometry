@@ -4,7 +4,7 @@ public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Metric.RadialDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

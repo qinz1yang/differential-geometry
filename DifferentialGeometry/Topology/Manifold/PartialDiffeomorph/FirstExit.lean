@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

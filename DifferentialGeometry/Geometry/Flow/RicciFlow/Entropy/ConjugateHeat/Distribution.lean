@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.DivergenceForm
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

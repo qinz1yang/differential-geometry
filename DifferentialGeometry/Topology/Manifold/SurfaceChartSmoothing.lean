@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Topology.Homeomorph.PlanarGermIsotopy
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology Manifold Schoenflies
 open scoped ContDiff Manifold

@@ -9,7 +9,7 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Fin.Basic
 public import Lean.Elab.Tactic.Omega
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

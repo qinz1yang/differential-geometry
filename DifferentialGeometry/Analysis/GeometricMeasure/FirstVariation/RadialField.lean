@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Mean
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Module Set Topology
 open scoped ENNReal NNReal Topology InnerProductSpace

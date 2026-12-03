@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Order.Group
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

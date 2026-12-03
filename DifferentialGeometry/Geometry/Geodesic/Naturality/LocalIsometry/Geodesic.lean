@@ -19,7 +19,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryBallVolume
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

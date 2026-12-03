@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Disk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskSmoothness
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Measure

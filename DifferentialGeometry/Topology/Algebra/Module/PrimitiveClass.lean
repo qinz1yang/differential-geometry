@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Group.Int.Units
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

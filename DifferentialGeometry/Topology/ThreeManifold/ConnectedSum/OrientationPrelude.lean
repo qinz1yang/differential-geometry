@@ -31,7 +31,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

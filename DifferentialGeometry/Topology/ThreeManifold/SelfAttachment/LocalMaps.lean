@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRes
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

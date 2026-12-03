@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphM
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.PrimeGeometricDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

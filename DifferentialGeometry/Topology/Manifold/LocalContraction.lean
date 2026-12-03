@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Manifold ContDiff Topology

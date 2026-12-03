@@ -32,7 +32,7 @@ public import DifferentialGeometry.Geometry.Thurston.Descent
 
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

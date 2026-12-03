@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeConnected
 
-@[expose] public section
+public section
 
 open Set Topology
 

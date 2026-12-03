@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Ove
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Fl
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
 public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.TameBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

@@ -16,7 +16,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.GromovProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

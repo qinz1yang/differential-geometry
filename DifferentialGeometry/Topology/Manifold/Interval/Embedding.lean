@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.Manifold.Interval.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

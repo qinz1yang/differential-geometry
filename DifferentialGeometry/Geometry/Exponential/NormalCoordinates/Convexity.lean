@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.ClosedGeodesic
 public import DifferentialGeometry.Geometry.Exponential.MinimizingVector
 public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 
-@[expose] public section
+public section
 
 section
 open DifferentialGeometry.CheegerGromovCompactness

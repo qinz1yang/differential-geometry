@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SpeedDerivative
 public import DifferentialGeometry.Geometry.Connection.Torsion.MixedDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

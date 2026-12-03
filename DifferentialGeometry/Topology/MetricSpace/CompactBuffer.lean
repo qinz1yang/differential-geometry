@@ -3,7 +3,7 @@ module
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Topology.MetricSpace.Thickening
 
-@[expose] public section
+public section
 
 open Set
 

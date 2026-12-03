@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceArcEndpoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDisksDisjoint
 
-@[expose] public section
+public section
 
 open Set
 

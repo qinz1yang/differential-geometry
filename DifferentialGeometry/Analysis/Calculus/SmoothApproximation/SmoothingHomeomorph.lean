@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart
 
-@[expose] public section
+public section
 
 section
 

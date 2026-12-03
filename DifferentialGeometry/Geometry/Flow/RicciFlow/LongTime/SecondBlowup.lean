@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJ
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TriangularMappedJets
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

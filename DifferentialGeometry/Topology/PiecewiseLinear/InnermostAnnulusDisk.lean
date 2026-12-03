@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichotomy
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

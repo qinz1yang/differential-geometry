@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
 
-@[expose] public section
+public section
 
 section WedgeGramPositivityBody
 

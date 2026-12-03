@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFir
 public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

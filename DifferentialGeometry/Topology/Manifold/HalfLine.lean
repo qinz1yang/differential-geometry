@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 public import DifferentialGeometry.Topology.Manifold.HalfLine.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

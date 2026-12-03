@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteC
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

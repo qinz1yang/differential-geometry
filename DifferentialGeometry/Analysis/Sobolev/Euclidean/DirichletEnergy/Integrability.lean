@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 
-@[expose] public section
+public section
 
 section
 open Set MeasureTheory

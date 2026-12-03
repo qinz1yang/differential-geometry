@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequen
 public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

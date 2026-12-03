@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
 public import DifferentialGeometry.Geometry.Metric.BundleMixed
 
-@[expose] public section
+public section
 
 noncomputable section
 

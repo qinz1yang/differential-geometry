@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTrans
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-@[expose] public section
+public section
 
 noncomputable section
 

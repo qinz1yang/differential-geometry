@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBridgeD
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskCenter
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
 
-@[expose] public section
+public section
 
 open Set
 

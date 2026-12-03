@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.Radial
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

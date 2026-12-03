@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

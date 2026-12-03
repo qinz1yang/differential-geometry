@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow (distance_lower_of_radial distance_upper_of_radial radial_neck_image_eq)
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
 public import DifferentialGeometry.Topology.Diffeomorph.Partial
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

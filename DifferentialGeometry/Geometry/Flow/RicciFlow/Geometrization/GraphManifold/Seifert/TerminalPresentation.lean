@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphM
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.ClosedTerminalPrime
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

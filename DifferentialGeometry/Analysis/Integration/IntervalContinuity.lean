@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-@[expose] public section
+public section
 
 noncomputable section
 

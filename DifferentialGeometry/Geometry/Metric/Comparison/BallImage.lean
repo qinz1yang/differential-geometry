@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.MetricSpace.Cauchy
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

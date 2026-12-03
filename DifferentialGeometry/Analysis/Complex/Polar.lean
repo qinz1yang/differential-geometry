@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 noncomputable section
 

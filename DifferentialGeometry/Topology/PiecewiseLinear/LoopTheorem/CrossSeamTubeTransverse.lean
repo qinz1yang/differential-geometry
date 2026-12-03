@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.Order
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
 
-@[expose] public section
+public section
 
 open Set Topology
 

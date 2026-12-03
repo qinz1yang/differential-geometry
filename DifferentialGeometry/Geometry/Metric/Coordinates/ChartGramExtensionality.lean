@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import DifferentialGeometry.Topology.Homology.Algebra.PushoutExact
 
-@[expose] public section
+public section
 
 open CategoryTheory CategoryTheory.Limits
 

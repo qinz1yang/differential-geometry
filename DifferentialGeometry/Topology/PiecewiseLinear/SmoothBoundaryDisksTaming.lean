@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundaryPlane
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskMove
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

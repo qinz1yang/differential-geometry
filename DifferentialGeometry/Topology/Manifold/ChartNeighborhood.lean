@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
-@[expose] public section
+public section
 
 open Set
 

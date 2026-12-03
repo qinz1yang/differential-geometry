@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondScaleS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
 public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 
-@[expose] public section
+public section
 section x_descaf_design_110_05
 
 set_option autoImplicit false

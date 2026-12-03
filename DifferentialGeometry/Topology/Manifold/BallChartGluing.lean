@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

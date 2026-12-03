@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.CurvatureLevel
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

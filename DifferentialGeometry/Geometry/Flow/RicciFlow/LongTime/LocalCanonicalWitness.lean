@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeAnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
-@[expose] public section
+public section
 section ClosedSlabLocalizationSource
 
 open DifferentialGeometry.Analysis.Calculus

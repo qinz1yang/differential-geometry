@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.Real.Pi.Bounds
 
-@[expose] public section
+public section
 
 section
 

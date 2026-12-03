@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 section
 

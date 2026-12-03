@@ -11,7 +11,7 @@ public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

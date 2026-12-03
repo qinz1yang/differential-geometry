@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.Trivial
 
-@[expose] public section
+public section
 
 noncomputable section
 

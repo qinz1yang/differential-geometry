@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

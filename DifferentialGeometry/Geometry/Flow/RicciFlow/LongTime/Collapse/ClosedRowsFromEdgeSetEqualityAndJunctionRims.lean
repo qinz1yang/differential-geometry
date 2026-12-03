@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFrom
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
 
-@[expose] public section
+public section
 
 section
 

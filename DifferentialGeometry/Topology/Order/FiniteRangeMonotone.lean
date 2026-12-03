@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Preorder.Finite
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

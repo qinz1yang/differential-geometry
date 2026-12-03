@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

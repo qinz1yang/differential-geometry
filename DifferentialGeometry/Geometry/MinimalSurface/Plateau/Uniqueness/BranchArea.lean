@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

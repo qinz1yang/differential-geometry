@@ -11,7 +11,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPathTopology
 
-@[expose] public section
+public section
 
 open Set
 

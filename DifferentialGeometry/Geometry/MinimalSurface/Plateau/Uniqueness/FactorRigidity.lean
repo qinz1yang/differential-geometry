@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundar
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphism
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

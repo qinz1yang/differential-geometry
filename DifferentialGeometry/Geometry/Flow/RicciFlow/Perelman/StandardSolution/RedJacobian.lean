@@ -18,8 +18,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 set_option autoImplicit false
 
@@ -307,7 +307,7 @@ theorem lExpTrace_eq_branch
 end DifferentialGeometry.RicciFlow
 end
 end
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -821,7 +821,7 @@ theorem lActBranch_hess_le_of_rm
 end DifferentialGeometry.RicciFlow
 end
 end
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -1137,7 +1137,7 @@ theorem lActBranch_trace_le_of_rm
 end DifferentialGeometry.RicciFlow
 end
 end
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

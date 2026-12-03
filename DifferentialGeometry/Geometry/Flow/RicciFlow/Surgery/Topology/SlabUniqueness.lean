@@ -16,7 +16,7 @@ import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 

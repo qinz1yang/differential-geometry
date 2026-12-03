@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

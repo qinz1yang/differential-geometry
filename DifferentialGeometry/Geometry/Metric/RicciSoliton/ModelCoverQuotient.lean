@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelQuotient
 public import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

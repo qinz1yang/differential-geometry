@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
 public import DifferentialGeometry.Geometry.Metric.EuclideanCone
 public import Mathlib.Tactic.LinearCombination
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

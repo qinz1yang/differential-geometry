@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedd
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
 
-@[expose] public section
+public section
 
 section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.Jaco
 public import DifferentialGeometry.Topology.Manifold.SphereRadialChart
 public import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module

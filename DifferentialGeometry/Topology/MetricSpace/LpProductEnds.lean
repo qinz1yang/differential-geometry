@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.MetricSpace.Isometry
 public import DifferentialGeometry.Topology.MetricSpace.ProductEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

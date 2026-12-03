@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoot
 public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedStrongNeckTransport
 public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
 
-@[expose] public section
+public section
 
 section WindowedComponentImage
 

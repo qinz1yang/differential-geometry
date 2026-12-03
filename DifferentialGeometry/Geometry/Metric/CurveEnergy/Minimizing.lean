@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.Comparison
 public import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

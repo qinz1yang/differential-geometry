@@ -52,7 +52,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.NormalCoordinates.FiniteNormalCharts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 public import DifferentialGeometry.Topology.Manifold.IntervalExtension
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

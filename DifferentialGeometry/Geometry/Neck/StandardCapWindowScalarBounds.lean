@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

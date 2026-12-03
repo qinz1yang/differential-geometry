@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBr
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCellSheetLabels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTube
 
-@[expose] public section
+public section
 
 open Set
 

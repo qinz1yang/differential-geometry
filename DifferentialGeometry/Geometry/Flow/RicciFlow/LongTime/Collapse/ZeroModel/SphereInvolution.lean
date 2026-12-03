@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
 public import DifferentialGeometry.Topology.Morse.EuclideanModelReverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.BumpFunction
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

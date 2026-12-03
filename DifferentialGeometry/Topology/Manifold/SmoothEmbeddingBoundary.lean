@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

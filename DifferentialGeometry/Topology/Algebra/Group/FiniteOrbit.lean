@@ -2,7 +2,7 @@ module
 
 public import Mathlib.GroupTheory.Index
 
-@[expose] public section
+public section
 
 namespace MulAction
 

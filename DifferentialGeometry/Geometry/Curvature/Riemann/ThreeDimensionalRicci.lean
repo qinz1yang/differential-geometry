@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-@[expose] public section
+public section
 
 noncomputable section
 

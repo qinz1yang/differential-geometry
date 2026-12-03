@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 public import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
 
-@[expose] public section
+public section
 
 noncomputable section
 

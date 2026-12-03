@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
 public import DifferentialGeometry.Geometry.Comparison.Soul.ShavingChain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

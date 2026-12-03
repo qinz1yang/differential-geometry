@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.LevelSet.Connected
 public import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
 public import DifferentialGeometry.Topology.LevelSet.Regular
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.AddCircle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

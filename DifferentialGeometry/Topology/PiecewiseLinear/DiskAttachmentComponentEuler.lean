@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTo
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
-@[expose] public section
+public section
 
 section
 

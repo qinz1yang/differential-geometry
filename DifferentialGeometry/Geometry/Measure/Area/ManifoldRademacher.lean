@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
 
-@[expose] public section
+public section
 
 noncomputable section
 

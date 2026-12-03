@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
-@[expose] public section
+public section
 
 section
 

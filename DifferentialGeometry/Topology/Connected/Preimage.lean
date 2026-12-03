@@ -6,7 +6,7 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 
-@[expose] public section
+public section
 
 open Set Topology
 

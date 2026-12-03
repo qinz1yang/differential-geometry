@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import Mathlib.Topology.Separation.CompletelyRegular
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Value
 
-@[expose] public section
+public section
 
 noncomputable section
 

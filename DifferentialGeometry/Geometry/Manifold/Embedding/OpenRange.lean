@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Manifold.ImmersionRange
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

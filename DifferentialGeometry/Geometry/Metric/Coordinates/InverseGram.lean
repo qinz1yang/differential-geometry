@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Preco
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 public import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

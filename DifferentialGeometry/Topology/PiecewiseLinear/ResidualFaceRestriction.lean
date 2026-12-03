@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualCover
 
-@[expose] public section
+public section
 
 open Set
 

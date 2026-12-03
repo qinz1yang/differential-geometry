@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
 public import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

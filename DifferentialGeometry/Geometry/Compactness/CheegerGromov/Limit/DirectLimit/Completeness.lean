@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Properness
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

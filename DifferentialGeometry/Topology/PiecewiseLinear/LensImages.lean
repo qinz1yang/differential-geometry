@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LensIsolation
 
-@[expose] public section
+public section
 
 open Set Topology
 

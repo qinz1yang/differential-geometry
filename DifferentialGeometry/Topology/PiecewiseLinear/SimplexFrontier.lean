@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 
-@[expose] public section
+public section
 
 open Set
 

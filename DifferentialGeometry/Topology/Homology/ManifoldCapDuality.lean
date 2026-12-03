@@ -4,7 +4,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CompactCap
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Manifold
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPi
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

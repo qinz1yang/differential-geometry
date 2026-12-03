@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Convex.GaugeRescale
 public import DifferentialGeometry.Topology.Homeomorph.Alexander
 public import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped Topology ContDiff Manifold

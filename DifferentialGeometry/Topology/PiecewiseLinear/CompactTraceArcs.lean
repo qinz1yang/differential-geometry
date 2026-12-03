@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 
-@[expose] public section
+public section
 
 open Set
 

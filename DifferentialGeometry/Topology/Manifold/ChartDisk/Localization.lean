@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.ChartDisk
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

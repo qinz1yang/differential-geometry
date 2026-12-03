@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentReg
 public import DifferentialGeometry.Geometry.Metric.Distance.Completion
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

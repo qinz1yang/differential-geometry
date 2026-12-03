@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
 
-@[expose] public section
+public section
 
 noncomputable section
 

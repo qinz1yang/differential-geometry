@@ -5,7 +5,7 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
-@[expose] public section
+public section
 
 section
 

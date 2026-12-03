@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle

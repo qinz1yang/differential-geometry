@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VanKampen.FreeFactors.CollarFreeFactor
 public import DifferentialGeometry.Topology.VanKampen.FreeFactors.OpenCoverFreeFactors
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

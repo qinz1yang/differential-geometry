@@ -35,7 +35,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
 public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

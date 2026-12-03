@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

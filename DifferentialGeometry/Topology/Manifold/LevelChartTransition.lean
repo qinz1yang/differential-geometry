@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.FiberPreservingGerm
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
 public import DifferentialGeometry.Topology.Manifold.RegularSurfaceChart
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

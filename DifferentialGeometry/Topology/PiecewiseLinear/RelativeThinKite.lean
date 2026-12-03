@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 
-@[expose] public section
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

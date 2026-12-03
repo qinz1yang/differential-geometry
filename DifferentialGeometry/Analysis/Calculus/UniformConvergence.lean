@@ -12,7 +12,7 @@ public import Mathlib.Order.CompleteLattice.Finset
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
 public import Mathlib.Topology.Constructions.SumProd
 
-@[expose] public section
+public section
 
 noncomputable section
 

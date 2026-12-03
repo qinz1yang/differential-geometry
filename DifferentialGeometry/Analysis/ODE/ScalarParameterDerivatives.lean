@@ -4,7 +4,7 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

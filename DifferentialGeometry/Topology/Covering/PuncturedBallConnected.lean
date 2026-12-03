@@ -6,7 +6,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.PuncturedConnected
 
-@[expose] public section
+public section
 
 noncomputable section
 

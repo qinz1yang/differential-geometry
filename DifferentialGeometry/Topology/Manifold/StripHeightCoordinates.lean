@@ -35,7 +35,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set Function
 open scoped ContDiff Manifold Topology

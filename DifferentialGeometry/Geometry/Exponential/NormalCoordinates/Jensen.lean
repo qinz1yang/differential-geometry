@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.CenterOfMass.Basic
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convexity
 
-@[expose] public section
+public section
 
 noncomputable section
 

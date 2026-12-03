@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.LocalPullbackRicci
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

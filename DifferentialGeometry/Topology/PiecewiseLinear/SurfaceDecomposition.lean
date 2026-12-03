@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopo
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 
-@[expose] public section
+public section
 
 section SubsurfaceInteriorComponent
 

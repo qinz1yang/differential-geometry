@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

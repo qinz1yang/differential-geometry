@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

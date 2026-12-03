@@ -6,7 +6,7 @@ public import Mathlib.Basic.ENNReal.BigOperators
 public import Mathlib.Basic.ENNReal.Operations
 public import Mathlib.Algebra.Order.Ring.Defs
 
-@[expose] public section
+public section
 
 section
 

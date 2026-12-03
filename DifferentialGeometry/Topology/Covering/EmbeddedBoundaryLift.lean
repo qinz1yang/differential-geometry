@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Covering.EmbeddedLift
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

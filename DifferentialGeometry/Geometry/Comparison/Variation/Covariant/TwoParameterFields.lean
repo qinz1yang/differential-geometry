@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Constru
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

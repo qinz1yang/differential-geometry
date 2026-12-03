@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Lp.Product
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 section
 open Filter MeasureTheory Set

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Flow.PeriodicOrbit
 public import DifferentialGeometry.Topology.PlanarJordan.Regions
 
-@[expose] public section
+public section
 
 open Set
 

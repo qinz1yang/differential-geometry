@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import DifferentialGeometry.Analysis.Integration.LpNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

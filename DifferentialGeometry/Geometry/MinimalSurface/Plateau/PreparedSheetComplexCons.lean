@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensColla
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocalLine
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

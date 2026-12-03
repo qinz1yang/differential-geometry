@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.ParameterSelection.GreedySelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelInst
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 
-@[expose] public section
+public section
 
 section HfamPackaging
 

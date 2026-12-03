@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.B
 public import DifferentialGeometry.Analysis.Calculus.NormedAlgebra.Bilinear
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
-@[expose] public section
+public section
 
 noncomputable section
 

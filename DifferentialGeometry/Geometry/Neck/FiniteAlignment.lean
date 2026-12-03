@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Gradient.AffineCoordinate
 public import DifferentialGeometry.Geometry.Gradient.SignedDifference
 public import DifferentialGeometry.Geometry.Neck.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

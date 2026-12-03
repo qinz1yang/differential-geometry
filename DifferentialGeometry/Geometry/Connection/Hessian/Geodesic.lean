@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
-@[expose] public section
+public section
 
 noncomputable section
 

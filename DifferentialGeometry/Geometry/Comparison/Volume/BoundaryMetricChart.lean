@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.ModelExtension
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 public import DifferentialGeometry.Geometry.Metric.LocalRealization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceBallSandwich
 public import Mathlib.Analysis.Real.Pi.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

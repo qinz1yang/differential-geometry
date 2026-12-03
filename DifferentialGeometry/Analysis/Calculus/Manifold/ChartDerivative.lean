@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
 
-@[expose] public section
+public section
 
 noncomputable section
 

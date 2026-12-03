@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hami
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Pinching
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 section PinchingTimeScaleSource
 

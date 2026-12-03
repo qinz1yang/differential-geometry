@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
 
-@[expose] public section
+public section
 
 open Set
 

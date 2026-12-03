@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

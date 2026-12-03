@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Ehresmann.ArcEndNotInterior
 public import DifferentialGeometry.Topology.Ehresmann.SubArc
 public import DifferentialGeometry.Topology.Manifold.OneManifold.ArcPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

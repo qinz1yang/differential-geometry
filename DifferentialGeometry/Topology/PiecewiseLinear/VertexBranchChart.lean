@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCrossingLevel
 
-@[expose] public section
+public section
 
 open Set Topology
 

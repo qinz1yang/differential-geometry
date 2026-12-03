@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
 
-@[expose] public section
+public section
 
 noncomputable section
 

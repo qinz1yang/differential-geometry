@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstCont
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

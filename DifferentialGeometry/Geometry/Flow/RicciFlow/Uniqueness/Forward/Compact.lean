@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Locality
 public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

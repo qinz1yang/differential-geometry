@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 
-@[expose] public section
+public section
 
 open Set
 

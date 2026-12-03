@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

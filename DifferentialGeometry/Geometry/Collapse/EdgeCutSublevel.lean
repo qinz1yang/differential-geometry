@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
 public import DifferentialGeometry.Topology.Sets.RegularClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

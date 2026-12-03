@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import DifferentialGeometry.Topology.EMetricSpace.CompactImage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

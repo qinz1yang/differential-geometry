@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

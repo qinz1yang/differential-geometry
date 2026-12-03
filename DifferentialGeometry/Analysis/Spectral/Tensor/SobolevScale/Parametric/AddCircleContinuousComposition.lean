@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

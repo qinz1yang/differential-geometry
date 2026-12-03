@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

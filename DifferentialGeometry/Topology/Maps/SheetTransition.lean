@@ -5,7 +5,7 @@ public import Mathlib.Topology.Baire.CompleteMetrizable
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

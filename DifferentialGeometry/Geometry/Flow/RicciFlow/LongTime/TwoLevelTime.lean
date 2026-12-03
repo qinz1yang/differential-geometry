@@ -25,7 +25,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOute
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromBadSequenceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRecentSupplyWithStandardCeilings
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

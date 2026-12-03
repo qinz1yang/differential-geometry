@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphTangentialEstimate
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.PieceWeightedBlowup
 
-@[expose] public section
+public section
 
 noncomputable section
 

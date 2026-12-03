@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Combinatorics.GraphCoboundary
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Combinatorics
 

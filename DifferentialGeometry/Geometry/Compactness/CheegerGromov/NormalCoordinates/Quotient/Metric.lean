@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.ChartGluing
 public import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
 public import DifferentialGeometry.Topology.Manifold.OpenTransitionDerivative
 
-@[expose] public section
+public section
 
 section
 

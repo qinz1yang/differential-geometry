@@ -11,7 +11,7 @@ public import Mathlib.Combinatorics.Graph.Maps
 public import DifferentialGeometry.External.Schoenflies.Curve
 public import DifferentialGeometry.Topology.PathConcatenation
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

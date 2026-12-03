@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
-@[expose] public section
+public section
 
 open Set
 

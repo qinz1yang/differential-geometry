@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectionCoefficient
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

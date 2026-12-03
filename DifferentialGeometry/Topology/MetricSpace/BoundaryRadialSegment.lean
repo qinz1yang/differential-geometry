@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
 public import DifferentialGeometry.Topology.MetricSpace.ShortCurvePrefix
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

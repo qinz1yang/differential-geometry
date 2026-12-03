@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
 
-@[expose] public section
+public section
 
 noncomputable section
 

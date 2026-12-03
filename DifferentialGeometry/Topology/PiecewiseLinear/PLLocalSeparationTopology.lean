@@ -11,7 +11,7 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.MetricSpace.Bounded
 
-@[expose] public section
+public section
 
 section ToleranceControlBody
 

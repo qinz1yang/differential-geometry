@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
 public import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 

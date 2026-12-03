@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.Momentum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

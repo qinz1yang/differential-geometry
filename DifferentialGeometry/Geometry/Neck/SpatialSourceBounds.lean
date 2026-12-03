@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

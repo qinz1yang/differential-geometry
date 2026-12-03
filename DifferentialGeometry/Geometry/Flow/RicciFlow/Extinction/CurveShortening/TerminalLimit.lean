@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Compactness.DerivativeBounds
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

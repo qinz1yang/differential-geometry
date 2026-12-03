@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Convex.Between
 public import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusConfiguration
 
-@[expose] public section
+public section
 
 open Set Topology
 

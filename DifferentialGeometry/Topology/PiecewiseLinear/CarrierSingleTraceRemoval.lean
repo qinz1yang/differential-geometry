@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsAf
 public import DifferentialGeometry.Topology.PiecewiseLinear.SecondVertexMotion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingleCrossingComponents
 
-@[expose] public section
+public section
 
 open Set Topology
 

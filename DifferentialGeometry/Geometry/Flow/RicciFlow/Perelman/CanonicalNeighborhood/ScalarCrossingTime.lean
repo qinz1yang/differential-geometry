@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedGoodPointBounds
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

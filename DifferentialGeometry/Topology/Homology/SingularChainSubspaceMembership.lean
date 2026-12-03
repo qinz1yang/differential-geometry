@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeHomology
 
-@[expose] public section
+public section
 
 noncomputable section
 

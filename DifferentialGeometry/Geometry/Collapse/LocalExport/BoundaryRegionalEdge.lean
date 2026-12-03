@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelec
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

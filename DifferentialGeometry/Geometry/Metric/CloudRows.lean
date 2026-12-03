@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphAllJets
 public import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

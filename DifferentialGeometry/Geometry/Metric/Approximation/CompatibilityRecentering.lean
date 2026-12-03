@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplitti
 public import DifferentialGeometry.Geometry.Metric.Approximation.NormalizedSplittingRecentering
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

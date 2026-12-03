@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Weak
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

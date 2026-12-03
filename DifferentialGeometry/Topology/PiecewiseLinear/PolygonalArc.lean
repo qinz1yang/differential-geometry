@@ -10,7 +10,7 @@ public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
 public import DifferentialGeometry.External.Schoenflies.PolyLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 
-@[expose] public section
+public section
 
 open Set
 

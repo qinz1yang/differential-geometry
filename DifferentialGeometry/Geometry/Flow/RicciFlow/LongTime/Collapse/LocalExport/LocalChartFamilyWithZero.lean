@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFam
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyExistence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

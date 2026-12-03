@@ -9,7 +9,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Metric.CurveLength.Reparameterization
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

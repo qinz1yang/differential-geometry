@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorFi
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSobolevEstimates
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.SobolevBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

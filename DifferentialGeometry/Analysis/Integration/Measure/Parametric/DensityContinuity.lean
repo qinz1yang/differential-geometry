@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Instances.Matrix
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 
-@[expose] public section
+public section
 
 noncomputable section
 

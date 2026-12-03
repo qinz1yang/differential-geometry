@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.TameSolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 
-@[expose] public section
+public section
 
 noncomputable section
 

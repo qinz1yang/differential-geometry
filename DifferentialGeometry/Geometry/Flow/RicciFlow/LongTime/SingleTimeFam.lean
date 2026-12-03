@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

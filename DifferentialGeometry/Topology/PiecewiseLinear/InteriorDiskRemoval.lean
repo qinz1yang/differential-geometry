@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InnerFirstMotionStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskTraceDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetFirstDiskCancellation
 
-@[expose] public section
+public section
 
 open Set Topology
 

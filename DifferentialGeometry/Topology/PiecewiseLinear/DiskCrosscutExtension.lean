@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArc
 
-@[expose] public section
+public section
 
 open Set Topology
 

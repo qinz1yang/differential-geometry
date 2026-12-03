@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Topology.Order.LiminfSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

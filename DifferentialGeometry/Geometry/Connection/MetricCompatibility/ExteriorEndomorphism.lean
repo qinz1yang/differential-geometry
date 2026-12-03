@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Exter
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 public import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphismBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

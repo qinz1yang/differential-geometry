@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

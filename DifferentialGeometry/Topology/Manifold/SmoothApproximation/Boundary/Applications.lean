@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Relative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

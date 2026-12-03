@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.C
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

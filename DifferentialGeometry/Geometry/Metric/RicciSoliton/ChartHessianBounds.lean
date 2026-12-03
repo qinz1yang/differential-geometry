@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalC
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

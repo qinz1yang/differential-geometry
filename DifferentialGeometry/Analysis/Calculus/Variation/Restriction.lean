@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

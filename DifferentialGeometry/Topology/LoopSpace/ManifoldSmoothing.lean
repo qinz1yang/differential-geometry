@@ -37,7 +37,7 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 public import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 
-@[expose] public section
+public section
 
 noncomputable section
 

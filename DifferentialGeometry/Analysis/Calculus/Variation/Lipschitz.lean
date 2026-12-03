@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.BoundedVariation
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
-@[expose] public section
+public section
 
 noncomputable section
 

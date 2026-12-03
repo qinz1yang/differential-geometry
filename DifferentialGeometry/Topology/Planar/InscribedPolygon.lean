@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.Realization
 public import DifferentialGeometry.Analysis.Calculus.Periodic.ChordSeparation
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

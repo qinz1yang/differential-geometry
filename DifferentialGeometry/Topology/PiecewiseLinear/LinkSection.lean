@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 
-@[expose] public section
+public section
 
 open Set Topology
 

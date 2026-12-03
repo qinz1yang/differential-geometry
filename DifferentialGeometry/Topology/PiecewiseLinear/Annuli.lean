@@ -23,7 +23,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

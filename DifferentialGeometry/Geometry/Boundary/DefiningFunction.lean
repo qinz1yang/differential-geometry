@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Neck.ConeEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedConeWindowAge
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

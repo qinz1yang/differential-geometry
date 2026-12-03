@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

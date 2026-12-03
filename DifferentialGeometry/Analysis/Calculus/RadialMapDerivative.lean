@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.NormDerivative
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function

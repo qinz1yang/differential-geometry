@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

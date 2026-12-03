@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorBlowupExclusion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

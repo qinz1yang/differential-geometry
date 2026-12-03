@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.SetTheory.Cardinal.Finite
 
-@[expose] public section
+public section
 
 namespace Nat
 

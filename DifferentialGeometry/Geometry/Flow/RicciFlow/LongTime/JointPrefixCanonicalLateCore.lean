@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalJointPr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreFromCoarseWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

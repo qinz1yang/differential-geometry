@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
 public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

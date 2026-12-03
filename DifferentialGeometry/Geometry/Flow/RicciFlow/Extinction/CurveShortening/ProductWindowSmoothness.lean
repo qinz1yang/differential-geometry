@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.DescentTensor
 public import DifferentialGeometry.Geometry.Metric.Family.Product
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
-@[expose] public section
+public section
 
 noncomputable section
 

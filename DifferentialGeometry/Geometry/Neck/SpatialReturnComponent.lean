@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Topology.Connected.ComponentFilling
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

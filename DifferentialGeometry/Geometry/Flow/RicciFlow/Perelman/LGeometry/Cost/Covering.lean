@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

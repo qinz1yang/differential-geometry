@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
-@[expose] public section
+public section
 
 open Set Topology
 

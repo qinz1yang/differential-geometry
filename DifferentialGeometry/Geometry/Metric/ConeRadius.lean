@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentReg
 public import DifferentialGeometry.Geometry.Metric.ConeDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.Differential
 
-@[expose] public section
+public section
 
 section
 

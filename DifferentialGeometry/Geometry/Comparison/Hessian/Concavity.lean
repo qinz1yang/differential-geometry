@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
-@[expose] public section
+public section
 
 open Set Bundle
 open scoped Manifold ContDiff

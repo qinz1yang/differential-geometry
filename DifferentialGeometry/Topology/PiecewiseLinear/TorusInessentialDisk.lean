@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
-@[expose] public section
+public section
 
 open Set Topology
 

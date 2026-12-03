@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralTrace
 public import DifferentialGeometry.Topology.Cell.Jordan
 
-@[expose] public section
+public section
 
 open Set Topology
 

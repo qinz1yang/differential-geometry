@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.LocallyConstant.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

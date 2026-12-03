@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 
-@[expose] public section
+public section
 
 open Set Metric
 

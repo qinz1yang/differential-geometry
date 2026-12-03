@@ -15,7 +15,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
-@[expose] public section
+public section
 
 noncomputable section
 

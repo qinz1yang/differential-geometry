@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorDiskRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorInnermostDisk
 
-@[expose] public section
+public section
 
 section
 

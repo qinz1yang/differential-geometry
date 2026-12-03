@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

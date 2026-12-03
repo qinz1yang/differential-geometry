@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
 public import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff ENNReal
 

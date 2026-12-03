@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Boundary.Transversal
 public import DifferentialGeometry.Topology.Compactness.Tube
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

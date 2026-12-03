@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

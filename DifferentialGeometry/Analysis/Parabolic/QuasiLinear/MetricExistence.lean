@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.RicciFlow

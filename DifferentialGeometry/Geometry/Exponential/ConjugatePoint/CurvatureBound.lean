@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Frame
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Framed
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates

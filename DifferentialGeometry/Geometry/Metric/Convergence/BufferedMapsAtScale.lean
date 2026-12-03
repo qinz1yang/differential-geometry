@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

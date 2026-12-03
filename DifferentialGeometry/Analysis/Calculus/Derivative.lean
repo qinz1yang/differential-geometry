@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Connected.Order
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 namespace HasDerivWithinAt
 

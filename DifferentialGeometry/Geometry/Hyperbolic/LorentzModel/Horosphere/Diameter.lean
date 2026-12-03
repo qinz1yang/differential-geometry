@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.P
 public import DifferentialGeometry.Topology.GroupAction.CompactLifting
 public import Mathlib.Analysis.Complex.Trigonometric
 
-@[expose] public section
+public section
 
 open scoped Topology NNReal ENNReal
 

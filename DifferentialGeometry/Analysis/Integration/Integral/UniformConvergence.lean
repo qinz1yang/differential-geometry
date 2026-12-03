@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter MeasureTheory Set

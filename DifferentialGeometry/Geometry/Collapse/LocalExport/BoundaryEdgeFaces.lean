@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidua
 public import DifferentialGeometry.Topology.Attachment.ClosedCell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalDiskResidualFaces
 
-@[expose] public section
+public section
 
 section
 

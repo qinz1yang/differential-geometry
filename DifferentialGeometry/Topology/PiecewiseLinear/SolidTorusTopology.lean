@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositio
 public import DifferentialGeometry.Topology.PiecewiseLinear.SpineNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCompression
 
-@[expose] public section
+public section
 
 section CylindricalManifold
 

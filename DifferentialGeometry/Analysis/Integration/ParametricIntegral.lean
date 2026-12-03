@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

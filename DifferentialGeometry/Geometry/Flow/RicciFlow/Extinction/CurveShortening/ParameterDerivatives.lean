@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

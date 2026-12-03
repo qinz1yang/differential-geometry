@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import DifferentialGeometry.Topology.LocallyUniformConvergence
 
-@[expose] public section
+public section
 
 open Filter Set
 

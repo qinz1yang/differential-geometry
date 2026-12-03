@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.Pr
 public import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
 public import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

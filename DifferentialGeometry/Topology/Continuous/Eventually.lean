@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 noncomputable section
 

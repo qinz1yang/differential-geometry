@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.CompleteGeodesic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

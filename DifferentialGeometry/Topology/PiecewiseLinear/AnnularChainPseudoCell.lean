@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRim
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPair
 
-@[expose] public section
+public section
 
 open Set Topology
 

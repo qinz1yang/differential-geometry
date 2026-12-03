@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_nonneg)

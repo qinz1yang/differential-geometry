@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Asymptotics
 

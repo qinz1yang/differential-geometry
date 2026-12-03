@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 section
 

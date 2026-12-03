@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Metric.VelocityComposition
 public import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic
 
-@[expose] public section
+public section
 
 
 namespace DifferentialGeometry.RicciFlow.Perelman

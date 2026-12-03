@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

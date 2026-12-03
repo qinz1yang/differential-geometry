@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskExtension
 
-@[expose] public section
+public section
 
 section
 

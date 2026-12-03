@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-@[expose] public section
+public section
 
 section
 

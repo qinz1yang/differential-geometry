@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConn
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Estimates DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 

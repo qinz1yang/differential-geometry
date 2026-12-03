@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenne
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

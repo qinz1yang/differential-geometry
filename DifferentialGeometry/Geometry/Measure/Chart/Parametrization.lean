@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 

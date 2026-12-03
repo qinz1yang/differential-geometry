@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealizatio
 public import DifferentialGeometry.Topology.Manifold.BallChartScale
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionOrientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric Manifold Filter

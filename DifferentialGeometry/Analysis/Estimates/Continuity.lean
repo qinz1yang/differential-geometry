@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

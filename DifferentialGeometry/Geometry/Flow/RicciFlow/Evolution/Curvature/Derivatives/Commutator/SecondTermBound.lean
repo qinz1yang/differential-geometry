@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActi
 public import DifferentialGeometry.Analysis.Normed.FiniteSum
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

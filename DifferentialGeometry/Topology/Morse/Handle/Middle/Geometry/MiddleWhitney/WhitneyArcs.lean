@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Defs
 public import DifferentialGeometry.Topology.Manifold.EmbeddedSphereArc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

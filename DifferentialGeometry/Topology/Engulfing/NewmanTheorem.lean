@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanDim
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanLocalAttachment
 public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPreparedAttachment
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

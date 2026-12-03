@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectr
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

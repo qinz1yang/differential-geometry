@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter Set

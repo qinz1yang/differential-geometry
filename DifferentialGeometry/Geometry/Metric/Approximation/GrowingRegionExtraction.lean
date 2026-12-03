@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.CeilComparisonExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

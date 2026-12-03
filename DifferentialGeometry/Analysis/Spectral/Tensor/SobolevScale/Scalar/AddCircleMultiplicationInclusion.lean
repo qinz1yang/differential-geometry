@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.H0MultiplicationInclusion
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

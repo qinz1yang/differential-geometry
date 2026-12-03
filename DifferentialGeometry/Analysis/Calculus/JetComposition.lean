@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section JetLipschitz
 

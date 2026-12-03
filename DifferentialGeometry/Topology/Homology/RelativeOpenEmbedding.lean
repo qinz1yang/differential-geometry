@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Sets.Compacts
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorField.IndexLinearization
 public import DifferentialGeometry.Topology.VectorField.InteriorIndex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Bundle Filter Set

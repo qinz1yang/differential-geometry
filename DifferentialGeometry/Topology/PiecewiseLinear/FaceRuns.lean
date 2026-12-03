@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
 
-@[expose] public section
+public section
 
 open Set
 

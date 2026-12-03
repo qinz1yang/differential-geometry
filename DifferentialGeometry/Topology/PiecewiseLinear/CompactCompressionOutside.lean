@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideTube
 
-@[expose] public section
+public section
 
 open Set Topology
 

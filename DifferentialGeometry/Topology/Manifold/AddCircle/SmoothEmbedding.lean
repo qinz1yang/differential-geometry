@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
-@[expose] public section
+public section
 
 open Manifold Set
 open scoped Manifold ContDiff

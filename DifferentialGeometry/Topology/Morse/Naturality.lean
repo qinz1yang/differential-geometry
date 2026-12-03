@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 public import DifferentialGeometry.Topology.Morse.Hessian
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology Manifold ContDiff

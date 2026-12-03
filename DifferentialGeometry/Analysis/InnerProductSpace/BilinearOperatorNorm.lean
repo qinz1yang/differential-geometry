@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

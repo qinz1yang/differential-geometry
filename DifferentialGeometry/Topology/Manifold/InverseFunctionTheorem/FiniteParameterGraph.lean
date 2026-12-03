@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Deriva
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

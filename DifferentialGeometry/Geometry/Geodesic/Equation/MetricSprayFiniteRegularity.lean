@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

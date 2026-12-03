@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellSphereCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set
 

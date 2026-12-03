@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 public import DifferentialGeometry.Topology.VectorField.Transport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

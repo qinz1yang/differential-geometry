@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedConeScal
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

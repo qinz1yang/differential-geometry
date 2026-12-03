@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciSharpPerturbation
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

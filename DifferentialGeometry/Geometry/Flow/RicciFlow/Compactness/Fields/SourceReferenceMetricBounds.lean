@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Pu
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

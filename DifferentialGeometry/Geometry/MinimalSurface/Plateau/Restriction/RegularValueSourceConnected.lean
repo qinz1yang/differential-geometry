@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.CountableCriticalValues
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

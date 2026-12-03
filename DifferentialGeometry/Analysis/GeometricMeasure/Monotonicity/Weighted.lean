@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal ContDiff

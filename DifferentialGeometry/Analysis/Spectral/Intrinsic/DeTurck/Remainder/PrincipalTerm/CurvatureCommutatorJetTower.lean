@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.JetBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.SobolevScaleSummability
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

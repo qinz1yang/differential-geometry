@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.ClosedCover
 
-@[expose] public section
+public section
 
 noncomputable section
 

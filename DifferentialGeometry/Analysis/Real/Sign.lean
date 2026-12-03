@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 section
 

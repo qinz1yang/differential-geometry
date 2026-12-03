@@ -5,7 +5,7 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Int.GCD
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

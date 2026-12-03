@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Covering.Smooth.Manifold
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-@[expose] public section
+public section
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
-@[expose] public section
+public section
 
 section
 

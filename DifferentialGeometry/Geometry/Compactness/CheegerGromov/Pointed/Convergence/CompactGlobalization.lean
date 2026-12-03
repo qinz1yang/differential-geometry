@@ -4,7 +4,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

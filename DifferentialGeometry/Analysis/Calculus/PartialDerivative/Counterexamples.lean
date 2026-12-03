@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 section
 

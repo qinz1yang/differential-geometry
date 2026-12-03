@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.WeakLowerSemicontinuity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 
-@[expose] public section
+public section
 
 noncomputable section
 

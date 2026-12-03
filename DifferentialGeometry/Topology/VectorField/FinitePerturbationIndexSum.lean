@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorField.ChartIndexHomotopy
 public import DifferentialGeometry.Topology.VectorField.FinitePerturbation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

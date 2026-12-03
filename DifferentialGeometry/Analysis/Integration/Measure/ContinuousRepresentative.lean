@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

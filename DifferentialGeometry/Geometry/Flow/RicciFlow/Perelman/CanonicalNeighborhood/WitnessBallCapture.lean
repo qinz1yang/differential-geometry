@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

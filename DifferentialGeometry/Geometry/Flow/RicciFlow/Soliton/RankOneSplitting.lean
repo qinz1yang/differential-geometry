@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRank
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

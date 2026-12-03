@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
 public import DifferentialGeometry.Geometry.Conformal.RegularizedIntegralComparison
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCoefficientExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

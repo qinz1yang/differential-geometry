@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalMode
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential

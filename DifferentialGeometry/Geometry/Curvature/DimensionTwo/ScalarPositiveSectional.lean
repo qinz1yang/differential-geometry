@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

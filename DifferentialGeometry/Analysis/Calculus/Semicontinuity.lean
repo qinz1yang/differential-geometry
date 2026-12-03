@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.Semicontinuity.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

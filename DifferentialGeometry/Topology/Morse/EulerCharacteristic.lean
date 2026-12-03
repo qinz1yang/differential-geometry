@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 public import DifferentialGeometry.Topology.Morse.FiniteBandEuler
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

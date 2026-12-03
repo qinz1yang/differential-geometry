@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeComparison
 
-@[expose] public section
+public section
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature

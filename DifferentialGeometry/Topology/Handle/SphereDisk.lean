@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.Stereographic
 public import DifferentialGeometry.Topology.Handle.SphereComplement
 public import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

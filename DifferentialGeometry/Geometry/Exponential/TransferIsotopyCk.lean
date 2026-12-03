@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.TransferField
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential

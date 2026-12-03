@@ -54,7 +54,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
 
-@[expose] public section
+public section
 
 section PoincareStandardGeometricFrontierSource
 

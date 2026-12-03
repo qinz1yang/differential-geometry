@@ -5,7 +5,7 @@ public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

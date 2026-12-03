@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold

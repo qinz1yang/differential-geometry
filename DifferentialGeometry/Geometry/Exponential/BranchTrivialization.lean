@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
 public import DifferentialGeometry.Geometry.Exponential.Trivialization
 
-@[expose] public section
+public section
 
 noncomputable section
 

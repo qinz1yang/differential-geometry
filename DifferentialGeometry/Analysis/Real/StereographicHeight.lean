@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Real
 

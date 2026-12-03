@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

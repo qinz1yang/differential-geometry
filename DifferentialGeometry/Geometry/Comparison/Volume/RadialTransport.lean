@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
-@[expose] public section
+public section
 
 noncomputable section
 

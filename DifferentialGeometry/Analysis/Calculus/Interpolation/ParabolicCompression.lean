@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Push
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped ContDiff Topology

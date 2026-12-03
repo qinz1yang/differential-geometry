@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
 
-@[expose] public section
+public section
 
 noncomputable section
 

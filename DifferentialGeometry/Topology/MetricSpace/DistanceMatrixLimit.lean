@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Set

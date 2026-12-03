@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 
-@[expose] public section
+public section
 
 section
 

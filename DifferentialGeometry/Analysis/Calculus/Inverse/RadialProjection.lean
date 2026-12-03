@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology
 open scoped ContDiff

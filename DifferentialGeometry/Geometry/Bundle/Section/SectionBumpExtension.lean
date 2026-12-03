@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

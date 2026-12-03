@@ -6,7 +6,7 @@ public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
-@[expose] public section
+public section
 
 noncomputable section
 

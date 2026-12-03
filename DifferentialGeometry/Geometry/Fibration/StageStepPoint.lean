@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

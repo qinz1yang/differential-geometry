@@ -7,7 +7,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-@[expose] public section
+public section
 
 open Set
 open scoped Topology

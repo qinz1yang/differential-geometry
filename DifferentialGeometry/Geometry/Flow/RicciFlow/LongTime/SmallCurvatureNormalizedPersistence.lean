@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

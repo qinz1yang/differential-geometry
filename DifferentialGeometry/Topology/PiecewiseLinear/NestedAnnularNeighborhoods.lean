@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmallSolidTorus
 
-@[expose] public section
+public section
 
 open Set Topology
 

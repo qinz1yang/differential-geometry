@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCrossi
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
 
-@[expose] public section
+public section
 
 open Set Topology
 

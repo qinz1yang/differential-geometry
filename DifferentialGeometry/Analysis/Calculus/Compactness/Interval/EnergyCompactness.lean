@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceCompactness
 
-@[expose] public section
+public section
 
 section
 

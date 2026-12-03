@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBandMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentOrientedBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterMatchedAnnularRegion
 
-@[expose] public section
+public section
 
 open Set
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeMesh
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

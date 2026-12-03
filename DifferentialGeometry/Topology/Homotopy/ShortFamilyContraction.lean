@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.Loops
 public import DifferentialGeometry.Topology.Homotopy.SphereVanishing
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology

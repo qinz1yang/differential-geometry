@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 

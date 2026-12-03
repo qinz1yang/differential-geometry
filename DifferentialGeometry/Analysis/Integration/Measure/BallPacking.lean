@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.Order.Zorn
 public import Mathlib.Topology.MetricSpace.Cover
 
-@[expose] public section
+public section
 
 open scoped NNReal ENNReal
 

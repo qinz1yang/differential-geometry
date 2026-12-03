@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedSta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

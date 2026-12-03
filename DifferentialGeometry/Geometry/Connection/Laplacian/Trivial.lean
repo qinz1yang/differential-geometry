@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

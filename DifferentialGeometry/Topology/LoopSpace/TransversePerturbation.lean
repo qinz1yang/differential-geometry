@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.LoopSpace.FamilyDerivatives
 public import DifferentialGeometry.Topology.Manifold.TransversePerturbation
 public import DifferentialGeometry.Topology.Combinatorics.FiniteLocalPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 

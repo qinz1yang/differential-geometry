@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

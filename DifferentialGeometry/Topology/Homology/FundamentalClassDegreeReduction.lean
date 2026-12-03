@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.UniformInverseMetricDifferenceSlotCoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.PathBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

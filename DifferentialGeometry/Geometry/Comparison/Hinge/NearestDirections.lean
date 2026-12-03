@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureH
 public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Real Metric

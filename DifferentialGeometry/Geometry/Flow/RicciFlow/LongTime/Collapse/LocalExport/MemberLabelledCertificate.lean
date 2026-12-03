@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLanding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryEdgeRestriction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryProductLabels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

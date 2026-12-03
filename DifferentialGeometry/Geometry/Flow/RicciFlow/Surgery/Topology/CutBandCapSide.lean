@@ -31,7 +31,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

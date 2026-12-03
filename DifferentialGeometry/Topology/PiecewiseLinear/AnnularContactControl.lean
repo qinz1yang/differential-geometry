@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedAnnularFilling
 
-@[expose] public section
+public section
 
 open Set
 

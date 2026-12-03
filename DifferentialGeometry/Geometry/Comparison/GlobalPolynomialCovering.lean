@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
 public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

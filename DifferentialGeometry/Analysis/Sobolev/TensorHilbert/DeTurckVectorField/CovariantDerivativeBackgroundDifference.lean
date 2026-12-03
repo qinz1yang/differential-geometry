@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorF
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 
-@[expose] public section
+public section
 
 noncomputable section
 

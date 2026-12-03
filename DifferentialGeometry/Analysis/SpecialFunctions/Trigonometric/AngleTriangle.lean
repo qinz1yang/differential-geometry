@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

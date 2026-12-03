@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
 public import DifferentialGeometry.Geometry.Curvature.SmoothRestrictedRoundCylinderLeastRicci
 public import DifferentialGeometry.Geometry.Gradient.CylinderPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Filter

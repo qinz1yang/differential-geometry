@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Lo
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

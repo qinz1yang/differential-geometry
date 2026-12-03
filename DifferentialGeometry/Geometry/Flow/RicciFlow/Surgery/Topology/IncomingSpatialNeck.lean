@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

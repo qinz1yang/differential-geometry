@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTracedRegionConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubArith
 
-@[expose] public section
+public section
 
 section
 

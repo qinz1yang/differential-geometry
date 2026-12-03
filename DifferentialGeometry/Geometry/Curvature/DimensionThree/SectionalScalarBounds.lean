@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
-@[expose] public section
+public section
 
 section
 

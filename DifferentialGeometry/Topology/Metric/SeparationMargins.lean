@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLTopology
 
-@[expose] public section
+public section
 
 open Set
 

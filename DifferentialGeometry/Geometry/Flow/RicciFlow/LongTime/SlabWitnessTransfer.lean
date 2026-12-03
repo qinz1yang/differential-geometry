@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostCoverLef
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

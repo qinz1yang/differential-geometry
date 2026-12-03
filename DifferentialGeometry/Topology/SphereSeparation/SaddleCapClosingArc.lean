@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
 public import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

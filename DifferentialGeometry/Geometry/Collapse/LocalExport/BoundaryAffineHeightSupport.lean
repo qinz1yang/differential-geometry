@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ noncomputable section
 
 section MoveCollarOverlap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -124,7 +124,7 @@ end MoveCollarOverlap
 
 section MoveSupportListsCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -400,7 +400,7 @@ end MoveSupportListsCollar
 
 section MoveBoundaryAffineHeightWitness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

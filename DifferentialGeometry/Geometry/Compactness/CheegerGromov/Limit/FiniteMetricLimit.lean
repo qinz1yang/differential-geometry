@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerSolidTorusToroidalShell
 
-@[expose] public section
+public section
 
 section
 

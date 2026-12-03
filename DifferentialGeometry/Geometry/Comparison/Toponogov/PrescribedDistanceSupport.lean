@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoot
 public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

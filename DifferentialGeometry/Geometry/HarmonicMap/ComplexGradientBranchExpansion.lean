@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

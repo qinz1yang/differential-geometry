@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

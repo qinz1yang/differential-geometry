@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.CollarStretch
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CuspBoundarySeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

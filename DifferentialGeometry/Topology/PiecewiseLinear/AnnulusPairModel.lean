@@ -25,7 +25,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationT
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
 
-@[expose] public section
+public section
 section
 
 open Set

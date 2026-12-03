@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import DifferentialGeometry.Geometry.Boundary.Collar.Flow
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
-@[expose] public section
+public section
 
 open Set Function Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

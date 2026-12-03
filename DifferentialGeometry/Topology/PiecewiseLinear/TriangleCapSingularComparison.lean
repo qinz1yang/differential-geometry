@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParameterizedTriangleCap
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSideSymmetry
 
-@[expose] public section
+public section
 
 open Set Topology
 

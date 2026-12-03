@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.LeftRightNhds
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

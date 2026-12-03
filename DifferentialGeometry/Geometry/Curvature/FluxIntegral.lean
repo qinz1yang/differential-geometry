@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

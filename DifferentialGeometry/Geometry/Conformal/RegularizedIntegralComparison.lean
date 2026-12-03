@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization
 public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

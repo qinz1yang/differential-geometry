@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereAnnulus
 
-@[expose] public section
+public section
 
 open Set Topology
 

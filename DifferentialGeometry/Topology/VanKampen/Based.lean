@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Category.ULift
 public import DifferentialGeometry.Topology.VanKampen.SelectedObjects
 public import DifferentialGeometry.Topology.VanKampen.Based.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

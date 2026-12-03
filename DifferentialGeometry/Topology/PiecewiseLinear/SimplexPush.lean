@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

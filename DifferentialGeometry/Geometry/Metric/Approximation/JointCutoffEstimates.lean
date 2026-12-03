@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphImageCoverage
 public import DifferentialGeometry.Analysis.Calculus.GraphRankAdjustment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

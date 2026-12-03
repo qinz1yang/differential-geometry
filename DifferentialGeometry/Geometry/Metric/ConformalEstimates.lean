@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
 public import DifferentialGeometry.Geometry.Metric.ConformalFactor
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Coordinates
 

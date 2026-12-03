@@ -34,7 +34,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

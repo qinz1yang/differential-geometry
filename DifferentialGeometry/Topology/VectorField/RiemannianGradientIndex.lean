@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.VectorField.GradientLinearization
 public import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
 public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

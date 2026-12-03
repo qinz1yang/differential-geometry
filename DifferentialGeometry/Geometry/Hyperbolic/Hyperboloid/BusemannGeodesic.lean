@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannPertu
 public import DifferentialGeometry.Analysis.Calculus.Taylor
 public import DifferentialGeometry.Geometry.Connection.Hessian.Geodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 

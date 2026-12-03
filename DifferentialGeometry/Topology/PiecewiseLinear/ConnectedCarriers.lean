@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexInteriorOverlap
 
-@[expose] public section
+public section
 
 open Set Topology
 

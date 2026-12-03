@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxAmbientIsotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

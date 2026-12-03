@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.RelativeOpenInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Neck.CapSeparation
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.CheegerGromovCompactness

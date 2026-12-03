@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalC
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

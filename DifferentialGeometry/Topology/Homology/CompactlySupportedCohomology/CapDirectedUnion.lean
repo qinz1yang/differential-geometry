@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbeddin
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
 public import DifferentialGeometry.Topology.Homology.DirectedUnion
 
-@[expose] public section
+public section
 
 noncomputable section
 

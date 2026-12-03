@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Topology.LocallyLipschitzOperations
 public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

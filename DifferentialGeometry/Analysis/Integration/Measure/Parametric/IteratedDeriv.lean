@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Finit
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

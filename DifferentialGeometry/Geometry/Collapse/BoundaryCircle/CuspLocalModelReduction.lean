@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalMod
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 
-@[expose] public section
+public section
 
 section
 

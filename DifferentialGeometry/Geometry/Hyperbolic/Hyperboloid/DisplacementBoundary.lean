@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
 public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Displacement
 
-@[expose] public section
+public section
 
 open scoped Topology
 

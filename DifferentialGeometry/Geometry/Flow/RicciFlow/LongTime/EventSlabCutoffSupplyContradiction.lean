@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section
 

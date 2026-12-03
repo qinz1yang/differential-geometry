@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.Boundary.GeometricProjectiveObstruction
 public import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

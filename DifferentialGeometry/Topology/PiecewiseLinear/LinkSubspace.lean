@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
 section
 

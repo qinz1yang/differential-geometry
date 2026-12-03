@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ChartBalance
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

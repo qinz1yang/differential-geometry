@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

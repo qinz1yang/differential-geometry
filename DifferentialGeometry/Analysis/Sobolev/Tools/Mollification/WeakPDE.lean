@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
 
-@[expose] public section
+public section
 
 section
 

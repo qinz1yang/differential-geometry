@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Basic.Real.Pointwise
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Topology.Retraction.FiniteComposition
 
-@[expose] public section
+public section
 
 open Set Topology
 

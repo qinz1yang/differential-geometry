@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoRe
 public import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

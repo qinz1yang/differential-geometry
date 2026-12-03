@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

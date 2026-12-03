@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
 public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

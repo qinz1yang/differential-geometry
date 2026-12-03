@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.List.Pairwise
 public import DifferentialGeometry.Topology.MetricSpace.ModelSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

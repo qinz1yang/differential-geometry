@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
 public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
 
-@[expose] public section
+public section
 
 noncomputable section
 

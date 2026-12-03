@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Ring.Periodic
 
-@[expose] public section
+public section
 
 noncomputable section
 

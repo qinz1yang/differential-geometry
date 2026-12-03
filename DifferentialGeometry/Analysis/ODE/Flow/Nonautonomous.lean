@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
 
-@[expose] public section
+public section
 
 section
 

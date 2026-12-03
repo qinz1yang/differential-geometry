@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciPairing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

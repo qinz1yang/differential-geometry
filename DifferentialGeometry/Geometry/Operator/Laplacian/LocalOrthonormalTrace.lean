@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

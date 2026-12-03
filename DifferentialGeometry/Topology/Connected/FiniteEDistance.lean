@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.EMetricSpace.CompactImage
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

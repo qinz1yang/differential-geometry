@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyFibres
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyWithEdgeDiskCollars
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

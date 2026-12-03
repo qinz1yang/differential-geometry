@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Dual
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
 
-@[expose] public section
+public section
 
 noncomputable section
 

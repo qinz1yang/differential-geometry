@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightRotation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleConvexification
 
-@[expose] public section
+public section
 
 open Set Topology
 

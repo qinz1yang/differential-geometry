@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.JoinJets
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

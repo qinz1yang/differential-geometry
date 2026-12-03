@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSphereSurgery
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCoincidentPush
 
-@[expose] public section
+public section
 
 open Set Topology
 

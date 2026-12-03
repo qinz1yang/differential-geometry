@@ -5,7 +5,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.MinMax
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

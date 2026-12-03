@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

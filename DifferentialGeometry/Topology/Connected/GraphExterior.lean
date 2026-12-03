@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.FrontierCover
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

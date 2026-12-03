@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

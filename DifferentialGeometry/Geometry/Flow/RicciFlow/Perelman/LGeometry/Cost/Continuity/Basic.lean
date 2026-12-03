@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
 public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

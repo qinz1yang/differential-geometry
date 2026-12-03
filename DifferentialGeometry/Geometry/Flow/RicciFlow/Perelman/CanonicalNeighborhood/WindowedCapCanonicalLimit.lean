@@ -16,9 +16,9 @@ public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 public import DifferentialGeometry.Topology.Manifold.CollarReparametrization
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -133,7 +133,7 @@ end
 
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -216,7 +216,7 @@ end
 
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

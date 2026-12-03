@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalMetric
 public import DifferentialGeometry.Geometry.Curvature.CompatibleAtlas.SectionalCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

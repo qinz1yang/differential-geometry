@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

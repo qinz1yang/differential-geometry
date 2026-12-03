@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commuta
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

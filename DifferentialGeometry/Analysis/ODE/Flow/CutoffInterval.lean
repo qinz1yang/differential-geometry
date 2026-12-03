@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.Complete
 public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannDiameter
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannLevel
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 

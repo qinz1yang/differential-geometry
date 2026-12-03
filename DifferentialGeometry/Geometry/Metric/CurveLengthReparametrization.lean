@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Variation.Periodic
 public import DifferentialGeometry.Geometry.Metric.CurveVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 

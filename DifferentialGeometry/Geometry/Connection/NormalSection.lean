@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Bundle.Section
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

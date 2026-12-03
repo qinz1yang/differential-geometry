@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
 public import DifferentialGeometry.Topology.Manifold.Boundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
 public import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

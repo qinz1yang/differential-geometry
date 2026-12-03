@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
 
-@[expose] public section
+public section
 section
 
 noncomputable section

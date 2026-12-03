@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

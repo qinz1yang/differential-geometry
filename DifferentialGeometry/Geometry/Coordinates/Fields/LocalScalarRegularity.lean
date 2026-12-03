@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 
-@[expose] public section
+public section
 
 noncomputable section
 

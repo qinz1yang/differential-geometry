@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 
-@[expose] public section
+public section
 
 section
 

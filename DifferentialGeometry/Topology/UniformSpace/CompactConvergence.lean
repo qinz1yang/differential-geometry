@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

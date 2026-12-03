@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.Covering.DeckGroup
 
-@[expose] public section
+public section
 
 section
 

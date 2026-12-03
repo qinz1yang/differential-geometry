@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Analysis.Normed.Module.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter

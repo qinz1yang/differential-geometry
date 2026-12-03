@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

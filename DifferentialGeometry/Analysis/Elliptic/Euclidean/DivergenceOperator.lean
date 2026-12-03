@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.TraceHessi
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.SimpleRing.Principal
 
-@[expose] public section
+public section
 
 section
 

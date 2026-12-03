@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Covering.CyclicSections
 
-@[expose] public section
+public section
 
 open Set
 

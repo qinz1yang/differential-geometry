@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.Boun
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-@[expose] public section
+public section
 
 section
 

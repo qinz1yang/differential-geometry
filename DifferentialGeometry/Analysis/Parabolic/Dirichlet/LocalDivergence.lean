@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLoca
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

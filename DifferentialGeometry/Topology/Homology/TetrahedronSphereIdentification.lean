@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.TetrahedronSphereConstant
 public import DifferentialGeometry.Topology.Simplex.BoundarySphereReplacement
 public import DifferentialGeometry.Topology.Simplex.Extension
 
-@[expose] public section
+public section
 
 noncomputable section
 

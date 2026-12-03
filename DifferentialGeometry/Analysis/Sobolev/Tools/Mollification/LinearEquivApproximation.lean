@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Support
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

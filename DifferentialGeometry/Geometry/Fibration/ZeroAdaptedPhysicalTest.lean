@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

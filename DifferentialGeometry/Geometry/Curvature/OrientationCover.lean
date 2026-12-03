@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.OrientationCover
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold

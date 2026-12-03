@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichoto
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

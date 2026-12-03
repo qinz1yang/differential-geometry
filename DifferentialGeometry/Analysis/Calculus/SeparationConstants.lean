@@ -5,7 +5,7 @@ public import Mathlib.Tactic.NormNum.Ineq
 public import Batteries.Tactic.Lint.Frontend
 public import Mathlib.Tactic.Ring.RingNF
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

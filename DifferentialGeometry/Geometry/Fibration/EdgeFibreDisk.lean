@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplica
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

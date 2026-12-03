@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.MultipleEndsBlo
 public import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

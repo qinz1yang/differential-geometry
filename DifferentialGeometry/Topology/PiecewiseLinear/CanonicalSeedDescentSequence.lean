@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalCompletionR
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalDisplayedSeparators
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalStableEvenAnnuli
 
-@[expose] public section
+public section
 
 open Set Topology
 

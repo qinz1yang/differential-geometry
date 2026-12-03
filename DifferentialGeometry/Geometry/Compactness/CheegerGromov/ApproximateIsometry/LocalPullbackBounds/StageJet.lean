@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import DifferentialGeometry.Topology.MetricSpace.BallPersistence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

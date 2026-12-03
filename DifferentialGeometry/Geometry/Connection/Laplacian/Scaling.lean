@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 
-@[expose] public section
+public section
 
 noncomputable section
 

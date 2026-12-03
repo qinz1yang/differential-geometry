@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-@[expose] public section
+public section
 
 open Set
 

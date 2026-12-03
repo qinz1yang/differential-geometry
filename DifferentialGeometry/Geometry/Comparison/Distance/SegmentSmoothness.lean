@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDista
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
-@[expose] public section
+public section
 
 section
 

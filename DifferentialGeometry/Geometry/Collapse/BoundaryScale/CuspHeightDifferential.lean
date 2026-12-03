@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEqu
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

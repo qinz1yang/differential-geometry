@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

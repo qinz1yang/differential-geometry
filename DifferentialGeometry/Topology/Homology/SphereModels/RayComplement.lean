@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Homotopy.RayComplement
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

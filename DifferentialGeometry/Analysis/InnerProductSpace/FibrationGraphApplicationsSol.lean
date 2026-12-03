@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverage
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

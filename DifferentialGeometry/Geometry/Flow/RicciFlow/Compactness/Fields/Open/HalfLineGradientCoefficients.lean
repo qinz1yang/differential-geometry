@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 

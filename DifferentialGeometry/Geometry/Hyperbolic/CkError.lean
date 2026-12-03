@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Curvature.Curve
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Analysis.Normed.Ring.Units
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 
-@[expose] public section
+public section
 
 section
 

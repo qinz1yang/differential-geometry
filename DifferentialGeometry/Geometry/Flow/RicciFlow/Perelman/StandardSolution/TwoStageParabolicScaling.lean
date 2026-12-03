@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

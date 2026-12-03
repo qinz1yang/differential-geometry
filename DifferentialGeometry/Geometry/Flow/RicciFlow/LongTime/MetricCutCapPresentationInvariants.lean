@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTowerTrace
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

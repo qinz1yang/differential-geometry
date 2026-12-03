@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromDiagonal
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

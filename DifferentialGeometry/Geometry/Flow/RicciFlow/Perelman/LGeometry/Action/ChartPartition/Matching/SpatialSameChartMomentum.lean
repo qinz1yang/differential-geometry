@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Boun
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.MomentumRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.ChartPiece
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

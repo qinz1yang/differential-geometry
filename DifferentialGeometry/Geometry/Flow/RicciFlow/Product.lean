@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
-@[expose] public section
+public section
 
 noncomputable section
 

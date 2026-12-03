@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

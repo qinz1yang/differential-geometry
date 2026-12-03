@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLo
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

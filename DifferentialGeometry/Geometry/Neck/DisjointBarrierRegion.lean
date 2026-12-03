@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Connected.CompactComponentUnion
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
 import all DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Neck.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

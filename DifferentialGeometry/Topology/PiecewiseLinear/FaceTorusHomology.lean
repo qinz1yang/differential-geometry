@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.Simplex.NormedBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
 
-@[expose] public section
+public section
 
 open Set Topology
 

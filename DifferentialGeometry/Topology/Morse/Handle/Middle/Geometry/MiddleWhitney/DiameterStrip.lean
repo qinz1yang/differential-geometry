@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.FlowStrip
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldCalculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

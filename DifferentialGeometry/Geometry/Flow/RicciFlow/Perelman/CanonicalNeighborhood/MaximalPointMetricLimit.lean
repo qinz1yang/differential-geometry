@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientConvergenceSubsequence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 
-@[expose] public section
+public section
 
 section
 

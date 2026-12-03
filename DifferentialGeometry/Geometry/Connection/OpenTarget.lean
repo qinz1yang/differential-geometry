@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Connection.GermInvariance
 
-@[expose] public section
+public section
 
 open Bundle Manifold DifferentialGeometry Set Filter
 open DifferentialGeometry.Geometry.Riemannian

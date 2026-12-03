@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorrey
 public import DifferentialGeometry.Geometry.Curvature.NegTraceRicci
 public import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

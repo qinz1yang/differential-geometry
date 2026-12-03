@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Analysis.Convex.Hyperbolic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

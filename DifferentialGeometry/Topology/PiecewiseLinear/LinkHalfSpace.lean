@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorWind
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorFromShiCurvatureBounds
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

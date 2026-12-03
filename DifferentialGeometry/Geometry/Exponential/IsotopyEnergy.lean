@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
 public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyCk
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
 

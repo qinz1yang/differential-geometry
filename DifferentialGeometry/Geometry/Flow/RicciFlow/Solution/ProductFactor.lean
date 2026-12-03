@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.ProductSlice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

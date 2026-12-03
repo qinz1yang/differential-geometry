@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstCloud
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

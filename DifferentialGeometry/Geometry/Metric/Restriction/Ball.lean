@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Metric.Restriction
 
-@[expose] public section
+public section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature

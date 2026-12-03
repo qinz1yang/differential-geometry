@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

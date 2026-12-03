@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

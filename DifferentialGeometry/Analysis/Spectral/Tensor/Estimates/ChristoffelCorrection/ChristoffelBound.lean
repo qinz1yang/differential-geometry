@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

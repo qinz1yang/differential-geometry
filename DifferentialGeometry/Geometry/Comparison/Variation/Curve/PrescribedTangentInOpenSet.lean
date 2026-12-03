@@ -27,7 +27,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.Manifold.CurveExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

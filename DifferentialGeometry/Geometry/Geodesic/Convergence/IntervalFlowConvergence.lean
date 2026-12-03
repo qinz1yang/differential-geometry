@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFlowConfinement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

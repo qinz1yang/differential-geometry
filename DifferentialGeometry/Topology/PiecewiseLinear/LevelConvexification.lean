@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

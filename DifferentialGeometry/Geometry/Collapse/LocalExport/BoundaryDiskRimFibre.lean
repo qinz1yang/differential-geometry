@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

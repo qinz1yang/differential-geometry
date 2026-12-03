@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
 public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
 
-@[expose] public section
+public section
 
 noncomputable section
 

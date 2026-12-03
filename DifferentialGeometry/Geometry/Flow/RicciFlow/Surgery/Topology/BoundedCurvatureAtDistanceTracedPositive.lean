@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedSecondLevel
 public import DifferentialGeometry.Geometry.Neck.ConeEnd
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

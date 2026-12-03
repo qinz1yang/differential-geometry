@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

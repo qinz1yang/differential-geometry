@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
 public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

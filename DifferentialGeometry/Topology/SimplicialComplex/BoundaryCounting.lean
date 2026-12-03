@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.SimplicialComplex.LinkCounting
 
-@[expose] public section
+public section
 
 open Finset
 

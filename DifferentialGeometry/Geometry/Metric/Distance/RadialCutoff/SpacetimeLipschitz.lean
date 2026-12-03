@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
 public import DifferentialGeometry.Topology.LocallyLipschitzOperations
 
-@[expose] public section
+public section
 
 noncomputable section
 

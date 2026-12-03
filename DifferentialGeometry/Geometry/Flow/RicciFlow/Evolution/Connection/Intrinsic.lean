@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Metr
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

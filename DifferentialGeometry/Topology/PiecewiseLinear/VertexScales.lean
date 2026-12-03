@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
 public import DifferentialGeometry.Topology.Combinatorics.VertexScales
 
-@[expose] public section
+public section
 
 open Set
 

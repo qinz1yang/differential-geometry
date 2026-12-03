@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Spacetime
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

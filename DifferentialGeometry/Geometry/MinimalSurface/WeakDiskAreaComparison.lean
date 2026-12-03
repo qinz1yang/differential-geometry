@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
 public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

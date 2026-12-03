@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
-@[expose] public section
+public section
 
 section
 

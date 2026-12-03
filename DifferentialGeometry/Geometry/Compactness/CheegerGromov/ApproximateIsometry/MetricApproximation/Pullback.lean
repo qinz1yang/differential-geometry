@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEqu
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

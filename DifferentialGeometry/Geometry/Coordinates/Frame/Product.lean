@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 

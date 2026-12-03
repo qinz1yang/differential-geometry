@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 public import DifferentialGeometry.Topology.Ends.CylindricalCore
 
-@[expose] public section
+public section
 
 noncomputable section
 

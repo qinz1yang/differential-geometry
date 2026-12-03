@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

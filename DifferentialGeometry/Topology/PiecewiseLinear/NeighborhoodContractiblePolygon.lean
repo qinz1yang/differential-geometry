@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
 
-@[expose] public section
+public section
 
 section
 

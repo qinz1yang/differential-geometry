@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
 public import DifferentialGeometry.Analysis.Parabolic.Operator.Logarithmic
 
-@[expose] public section
+public section
 
 noncomputable section
 

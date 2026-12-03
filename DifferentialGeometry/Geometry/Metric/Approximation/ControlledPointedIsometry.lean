@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

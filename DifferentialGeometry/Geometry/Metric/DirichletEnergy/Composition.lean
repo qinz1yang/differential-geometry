@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

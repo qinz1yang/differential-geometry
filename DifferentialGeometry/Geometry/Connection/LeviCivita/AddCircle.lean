@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Dimen
 public import DifferentialGeometry.Geometry.Metric.AddCircle
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

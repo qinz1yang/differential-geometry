@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

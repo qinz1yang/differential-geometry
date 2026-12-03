@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
 public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

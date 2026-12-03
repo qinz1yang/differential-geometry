@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Analysis.Matrix.BoundedTorsion
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
 
-@[expose] public section
+public section
 
 noncomputable section
 

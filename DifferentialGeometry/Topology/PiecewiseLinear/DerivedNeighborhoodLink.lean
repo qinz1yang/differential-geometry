@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
 public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
 public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLink
 
-@[expose] public section
+public section
 
 open Set
 

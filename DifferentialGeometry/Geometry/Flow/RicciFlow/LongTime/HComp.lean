@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

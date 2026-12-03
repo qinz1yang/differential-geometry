@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSm
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
-@[expose] public section
+public section
 
 noncomputable section
 

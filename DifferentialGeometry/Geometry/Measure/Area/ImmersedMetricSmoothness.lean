@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

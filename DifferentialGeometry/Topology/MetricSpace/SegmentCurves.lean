@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Topology.MetricSpace.CurveVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

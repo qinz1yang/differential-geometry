@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

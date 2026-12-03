@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBa
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
 public import DifferentialGeometry.Topology.PiecewiseLinear.WedgeLift
 
-@[expose] public section
+public section
 section
 
 open Set Topology

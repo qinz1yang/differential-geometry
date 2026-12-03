@@ -35,7 +35,7 @@ import all Mathlib.Topology.Connected.LocallyConnected
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 
-@[expose] public section
+public section
 
 noncomputable section Comp
 

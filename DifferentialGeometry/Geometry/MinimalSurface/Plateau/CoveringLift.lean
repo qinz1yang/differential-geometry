@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Topology.Covering.SmoothLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveChar
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 public import DifferentialGeometry.Topology.Covering.LatticeCovector
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

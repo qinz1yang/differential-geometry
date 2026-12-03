@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Sequences.RatioRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardRegularSeed
 
-@[expose] public section
+public section
 
 section
 

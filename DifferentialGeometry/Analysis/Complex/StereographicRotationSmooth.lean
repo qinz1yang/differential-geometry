@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

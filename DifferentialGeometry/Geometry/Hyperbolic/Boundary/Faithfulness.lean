@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFaithfulness
 
-@[expose] public section
+public section
 
 noncomputable section
 

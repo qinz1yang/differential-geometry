@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

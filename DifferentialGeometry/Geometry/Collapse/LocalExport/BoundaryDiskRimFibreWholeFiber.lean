@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCol
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

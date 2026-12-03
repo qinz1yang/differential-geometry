@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRest
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateThinSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalConnection
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantChain
 
-@[expose] public section
+public section
 
 noncomputable section
 

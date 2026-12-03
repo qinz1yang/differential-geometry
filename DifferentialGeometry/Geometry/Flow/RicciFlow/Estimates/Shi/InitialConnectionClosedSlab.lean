@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

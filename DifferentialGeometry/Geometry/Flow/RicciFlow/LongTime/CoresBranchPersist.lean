@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.BallProper
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
 
-@[expose] public section
+public section
 
 section
 

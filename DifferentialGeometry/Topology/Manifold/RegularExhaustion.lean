@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
 
-@[expose] public section
+public section
 
 noncomputable section
 

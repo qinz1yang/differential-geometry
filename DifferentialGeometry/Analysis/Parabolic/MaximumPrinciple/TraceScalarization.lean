@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Operator
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set

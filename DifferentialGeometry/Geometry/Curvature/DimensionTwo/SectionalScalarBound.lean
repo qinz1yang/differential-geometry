@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

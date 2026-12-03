@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Locality
 
-@[expose] public section
+public section
 
 section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 public import DifferentialGeometry.Geometry.Fibration.ComparisonGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

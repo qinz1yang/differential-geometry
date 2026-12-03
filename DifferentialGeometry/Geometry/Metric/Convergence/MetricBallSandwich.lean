@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

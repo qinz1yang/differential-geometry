@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AreaMinimality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CompactMinimizer
 
-@[expose] public section
+public section
 
 noncomputable section
 

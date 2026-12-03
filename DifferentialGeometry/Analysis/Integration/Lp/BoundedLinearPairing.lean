@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 
-@[expose] public section
+public section
 
 noncomputable section
 

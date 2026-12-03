@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

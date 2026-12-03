@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAct
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

@@ -20,7 +20,7 @@ public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

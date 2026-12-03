@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Affine.Isometry
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

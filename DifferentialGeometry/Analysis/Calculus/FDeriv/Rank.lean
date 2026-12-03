@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Topology.Order.DenselyOrdered
 
-@[expose] public section
+public section
 
 noncomputable section
 

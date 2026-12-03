@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 
-@[expose] public section
+public section
 
 open Set
 

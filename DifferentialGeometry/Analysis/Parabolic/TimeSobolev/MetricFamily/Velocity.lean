@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitiv
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
 
-@[expose] public section
+public section
 
 section
 

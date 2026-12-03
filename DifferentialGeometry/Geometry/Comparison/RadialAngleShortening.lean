@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
 public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

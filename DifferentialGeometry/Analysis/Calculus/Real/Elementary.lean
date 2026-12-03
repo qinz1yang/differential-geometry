@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Int
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

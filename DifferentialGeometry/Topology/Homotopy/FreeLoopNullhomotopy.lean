@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homotopy.SquareBoundary
 public import DifferentialGeometry.Topology.LoopSpace.BasedNaturality
 public import DifferentialGeometry.Topology.LoopSpace.Rotation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

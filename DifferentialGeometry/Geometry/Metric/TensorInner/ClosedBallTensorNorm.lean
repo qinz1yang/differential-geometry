@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTe
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

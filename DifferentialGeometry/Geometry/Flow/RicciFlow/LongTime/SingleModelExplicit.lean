@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringT
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Asymptotics DifferentialGeometry.Analysis.Calculus
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 import all Mathlib.Geometry.Manifold.Submersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

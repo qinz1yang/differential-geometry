@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierT
 public import DifferentialGeometry.Geometry.Hyperbolic.Distance
 public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

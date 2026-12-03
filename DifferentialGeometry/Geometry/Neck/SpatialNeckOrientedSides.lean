@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckPositiveTopology
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckReflection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

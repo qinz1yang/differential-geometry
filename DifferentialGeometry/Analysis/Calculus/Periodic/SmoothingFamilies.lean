@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Support
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 
-@[expose] public section
+public section
 
 section
 

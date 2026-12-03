@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciPullback
 public import DifferentialGeometry.Geometry.Curvature.RoundSphere
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckProductForm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

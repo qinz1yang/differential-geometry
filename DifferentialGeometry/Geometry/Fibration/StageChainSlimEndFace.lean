@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
 public import DifferentialGeometry.Topology.LevelSet.HalfSpace
 public import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

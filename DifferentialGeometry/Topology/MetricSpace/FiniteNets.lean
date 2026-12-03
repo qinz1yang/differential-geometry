@@ -6,7 +6,7 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace Metric
 

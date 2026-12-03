@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialFlow
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
 
-@[expose] public section
+public section
 
 noncomputable section
 

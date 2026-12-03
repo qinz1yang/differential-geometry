@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

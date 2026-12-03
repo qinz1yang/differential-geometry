@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTra
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

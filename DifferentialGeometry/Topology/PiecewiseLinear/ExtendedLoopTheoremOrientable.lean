@@ -23,7 +23,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 public import Mathlib.RingTheory.Finiteness.Prod
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

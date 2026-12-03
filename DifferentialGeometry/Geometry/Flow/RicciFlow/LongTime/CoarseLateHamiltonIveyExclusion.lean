@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthH
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarExtensionCongruence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

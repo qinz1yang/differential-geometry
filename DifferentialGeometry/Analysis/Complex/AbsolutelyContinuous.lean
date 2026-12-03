@@ -10,7 +10,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Tactic.Choose
 public import DifferentialGeometry.Analysis.Integration.Measure.ComplexImageStrip
 
-@[expose] public section
+public section
 
 section
 

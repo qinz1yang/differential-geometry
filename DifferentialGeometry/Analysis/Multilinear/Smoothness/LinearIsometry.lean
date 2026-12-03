@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 
-@[expose] public section
+public section
 
 namespace LinearIsometry
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceMeetsM
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceNonseparating
 public import DifferentialGeometry.Topology.PiecewiseLinear.Trace
 
-@[expose] public section
+public section
 
 open Set Topology
 

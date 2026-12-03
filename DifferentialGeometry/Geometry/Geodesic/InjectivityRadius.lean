@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

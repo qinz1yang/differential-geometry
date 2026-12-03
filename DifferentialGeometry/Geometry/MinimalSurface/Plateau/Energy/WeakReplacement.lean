@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Zer
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakLocalComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

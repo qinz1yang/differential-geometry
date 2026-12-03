@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixTerminalContradiction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

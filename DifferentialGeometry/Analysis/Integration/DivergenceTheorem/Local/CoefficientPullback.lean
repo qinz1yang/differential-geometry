@@ -22,7 +22,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Order.Notation
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
-@[expose] public section
+public section
 
 noncomputable section
 

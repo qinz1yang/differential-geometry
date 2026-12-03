@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
 public import DifferentialGeometry.Geometry.Fibration.StageChainLater
 
-@[expose] public section
+public section
 
 noncomputable section
 

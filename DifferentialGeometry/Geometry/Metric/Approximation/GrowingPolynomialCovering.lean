@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

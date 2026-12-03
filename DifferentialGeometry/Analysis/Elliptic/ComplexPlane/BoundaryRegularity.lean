@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryLiftin
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Metric InnerProductSpace

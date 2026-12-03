@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Topology.Double.ClosedCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

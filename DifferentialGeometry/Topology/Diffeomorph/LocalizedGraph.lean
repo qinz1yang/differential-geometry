@@ -15,7 +15,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold NNReal
 

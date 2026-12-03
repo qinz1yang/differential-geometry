@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
 
-@[expose] public section
+public section
 
 open RealInnerProductSpace InnerProductSpace Filter
 open scoped Topology

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBarrier
 
-@[expose] public section
+public section
 
 section
 

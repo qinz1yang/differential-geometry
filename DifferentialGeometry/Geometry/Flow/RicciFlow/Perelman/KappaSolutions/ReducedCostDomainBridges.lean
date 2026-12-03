@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

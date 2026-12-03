@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankSt
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

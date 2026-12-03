@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.HigherSobolev
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

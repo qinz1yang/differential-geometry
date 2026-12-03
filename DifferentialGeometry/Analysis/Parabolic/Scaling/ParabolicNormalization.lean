@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

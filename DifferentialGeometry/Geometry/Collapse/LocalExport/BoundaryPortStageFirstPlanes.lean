@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortMod
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstTest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

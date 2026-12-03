@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SolutionResidual
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

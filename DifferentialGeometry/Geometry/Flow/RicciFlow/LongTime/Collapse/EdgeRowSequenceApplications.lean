@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

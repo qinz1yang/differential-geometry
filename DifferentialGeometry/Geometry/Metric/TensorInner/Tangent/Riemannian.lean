@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

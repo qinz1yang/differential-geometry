@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvivalHamiltonIvey
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

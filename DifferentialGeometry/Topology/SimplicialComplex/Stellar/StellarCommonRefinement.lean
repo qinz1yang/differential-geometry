@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

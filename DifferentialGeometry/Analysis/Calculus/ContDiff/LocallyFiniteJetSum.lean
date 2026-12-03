@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.Monoid
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

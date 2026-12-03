@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHi
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 public import DifferentialGeometry.Topology.MetricSpace.InfDist
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

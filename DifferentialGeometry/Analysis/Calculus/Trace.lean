@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Trace
 
-@[expose] public section
+public section
 
 open Set
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

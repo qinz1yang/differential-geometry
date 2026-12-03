@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

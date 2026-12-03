@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfacesTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

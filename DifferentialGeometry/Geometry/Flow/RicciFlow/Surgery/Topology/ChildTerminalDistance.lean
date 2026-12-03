@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 attribute [local instance]
   DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts

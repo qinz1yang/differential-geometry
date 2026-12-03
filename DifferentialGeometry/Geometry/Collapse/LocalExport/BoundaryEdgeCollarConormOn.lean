@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

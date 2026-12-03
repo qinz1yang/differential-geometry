@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplicatio
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
 public import DifferentialGeometry.Topology.Compactness.LevelSet
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Connected.ComponentCollar
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 public import DifferentialGeometry.Topology.Manifold.SphereFrontierRegion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

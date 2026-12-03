@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

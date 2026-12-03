@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphOuterTorusNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutFrame
 
-@[expose] public section
+public section
 
 open Set Topology
 

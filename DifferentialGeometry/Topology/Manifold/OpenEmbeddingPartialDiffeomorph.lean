@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedPartialDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

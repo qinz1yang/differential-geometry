@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import DifferentialGeometry.Analysis.Calculus.ProdWithin
 
-@[expose] public section
+public section
 
 noncomputable section
 

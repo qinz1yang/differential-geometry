@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evalu
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SecondDerivativeBernstein
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExten
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereBandChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusShrink
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

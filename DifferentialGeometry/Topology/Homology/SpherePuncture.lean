@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
 
-@[expose] public section
+public section
 
 noncomputable section
 

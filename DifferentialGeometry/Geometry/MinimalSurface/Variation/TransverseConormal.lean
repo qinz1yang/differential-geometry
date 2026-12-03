@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
 public import DifferentialGeometry.Geometry.Submanifold.Conormal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

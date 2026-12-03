@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.Basis
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Affine
 

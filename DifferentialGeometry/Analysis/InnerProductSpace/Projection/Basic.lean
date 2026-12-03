@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

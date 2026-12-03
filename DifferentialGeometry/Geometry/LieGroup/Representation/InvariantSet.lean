@@ -6,7 +6,7 @@ public import Mathlib.RepresentationTheory.Continuous.Basic
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Nagumo
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

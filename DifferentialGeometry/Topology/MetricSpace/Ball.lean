@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

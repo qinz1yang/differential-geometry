@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimCircle
 public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

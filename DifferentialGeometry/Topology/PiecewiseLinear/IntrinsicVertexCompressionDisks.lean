@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
 
-@[expose] public section
+public section
 
 section PLCellBoundaryCircleFilling
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Energy
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

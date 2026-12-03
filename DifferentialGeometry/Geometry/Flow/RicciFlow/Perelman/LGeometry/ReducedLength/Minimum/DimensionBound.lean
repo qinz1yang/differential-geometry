@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedLengthLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

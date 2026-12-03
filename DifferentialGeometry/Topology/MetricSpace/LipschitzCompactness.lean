@@ -4,7 +4,7 @@ public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 open Set Filter BoundedContinuousFunction
 open scoped Topology NNReal

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

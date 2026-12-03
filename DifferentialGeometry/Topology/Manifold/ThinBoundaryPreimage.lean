@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

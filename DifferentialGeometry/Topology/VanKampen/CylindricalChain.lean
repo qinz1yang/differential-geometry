@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 public import DifferentialGeometry.Topology.Connected.FiniteChain
 public import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
 
-@[expose] public section
+public section
 
 noncomputable section
 

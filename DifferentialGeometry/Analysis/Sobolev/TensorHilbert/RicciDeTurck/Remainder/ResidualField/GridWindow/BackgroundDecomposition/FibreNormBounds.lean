@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Palatini
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

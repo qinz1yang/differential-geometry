@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 open scoped _root_.Manifold ContDiff

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 

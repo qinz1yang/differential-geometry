@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Operator.Tensor.CometricRaise
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 
-@[expose] public section
+public section
 
 noncomputable section
 

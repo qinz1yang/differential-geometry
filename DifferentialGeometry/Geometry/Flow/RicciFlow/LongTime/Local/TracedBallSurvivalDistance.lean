@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvival
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

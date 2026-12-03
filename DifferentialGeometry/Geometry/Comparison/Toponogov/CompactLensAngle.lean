@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensA
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 public import DifferentialGeometry.Topology.MetricSpace.ComparisonAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Set

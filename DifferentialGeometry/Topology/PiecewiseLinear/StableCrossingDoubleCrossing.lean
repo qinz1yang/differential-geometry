@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.NormalCrossingTransp
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
 public import DifferentialGeometry.Topology.ThreeManifold.PL.StableCrossing
 
-@[expose] public section
+public section
 
 open Set Topology
 

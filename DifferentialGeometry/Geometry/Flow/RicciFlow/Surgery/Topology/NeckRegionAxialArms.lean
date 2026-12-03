@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section HornNeckImprovement
 

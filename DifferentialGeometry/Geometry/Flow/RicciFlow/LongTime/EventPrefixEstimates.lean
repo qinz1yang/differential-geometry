@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

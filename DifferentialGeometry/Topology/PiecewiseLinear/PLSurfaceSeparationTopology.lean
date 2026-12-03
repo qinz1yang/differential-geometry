@@ -20,7 +20,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
 
-@[expose] public section
+public section
 
 section EuclideanSurfaceOrientation
 

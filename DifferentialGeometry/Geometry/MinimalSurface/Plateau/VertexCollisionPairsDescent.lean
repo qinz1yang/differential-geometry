@@ -37,7 +37,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.Covering.DoubleCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

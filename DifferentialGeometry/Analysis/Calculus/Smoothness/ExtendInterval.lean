@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
-@[expose] public section
+public section
 
 section
 

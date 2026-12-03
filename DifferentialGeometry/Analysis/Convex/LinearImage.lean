@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Analysis.Convex.SupportFunction
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped BigOperators

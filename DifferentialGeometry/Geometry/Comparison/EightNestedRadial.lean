@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInt
 public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

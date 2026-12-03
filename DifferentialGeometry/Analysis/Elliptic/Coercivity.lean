@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 

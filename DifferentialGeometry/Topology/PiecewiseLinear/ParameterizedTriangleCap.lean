@@ -45,7 +45,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParameterizedDiskUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryNonsingular
 
-@[expose] public section
+public section
 
 open Set Topology
 

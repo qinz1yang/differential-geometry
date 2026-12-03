@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

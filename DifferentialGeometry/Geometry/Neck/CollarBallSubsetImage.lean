@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 
-@[expose] public section
+public section
 
 noncomputable section
 

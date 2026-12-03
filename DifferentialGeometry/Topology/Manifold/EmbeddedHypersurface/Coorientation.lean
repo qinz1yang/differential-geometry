@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

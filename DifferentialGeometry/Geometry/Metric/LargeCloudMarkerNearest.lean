@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
 public import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

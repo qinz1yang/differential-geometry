@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeFiberSign
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

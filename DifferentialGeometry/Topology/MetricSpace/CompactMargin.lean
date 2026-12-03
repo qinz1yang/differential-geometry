@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

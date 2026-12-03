@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Rademacher
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 
-@[expose] public section
+public section
 
 noncomputable section
 

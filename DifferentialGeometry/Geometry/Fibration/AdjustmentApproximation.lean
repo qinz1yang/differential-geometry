@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Tactic.FunProp
 public import DifferentialGeometry.Analysis.Calculus.SmoothMax
 public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

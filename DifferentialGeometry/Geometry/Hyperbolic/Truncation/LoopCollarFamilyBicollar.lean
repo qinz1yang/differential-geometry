@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyMain
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

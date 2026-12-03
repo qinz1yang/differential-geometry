@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
 public import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

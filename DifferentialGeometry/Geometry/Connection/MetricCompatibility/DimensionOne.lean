@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 
-@[expose] public section
+public section
 
 open Bundle
 open scoped Manifold ContDiff

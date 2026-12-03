@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Constructions
 
-@[expose] public section
+public section
 
 open Set
 

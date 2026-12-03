@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 
-@[expose] public section
+public section
 
 section
 

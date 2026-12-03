@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCoreSaturation
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

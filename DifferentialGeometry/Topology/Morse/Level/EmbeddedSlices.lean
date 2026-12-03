@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Analysis.Normed.Module.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

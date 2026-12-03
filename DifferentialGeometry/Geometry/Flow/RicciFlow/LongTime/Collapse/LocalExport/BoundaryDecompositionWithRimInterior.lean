@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesR
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

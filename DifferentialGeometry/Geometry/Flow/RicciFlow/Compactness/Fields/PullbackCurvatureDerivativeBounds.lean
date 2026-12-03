@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.De
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 
-@[expose] public section
+public section
 
 noncomputable section
 

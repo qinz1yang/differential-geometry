@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Logic.Equiv.Fin.Basic
 
-@[expose] public section
+public section
 
 namespace Matrix
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatchMobius
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapSphere
 
-@[expose] public section
+public section
 
 open Set
 

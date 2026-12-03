@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

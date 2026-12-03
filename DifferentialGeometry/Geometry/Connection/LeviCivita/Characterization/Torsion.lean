@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 open Set
 

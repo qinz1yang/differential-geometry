@@ -11,7 +11,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Hessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

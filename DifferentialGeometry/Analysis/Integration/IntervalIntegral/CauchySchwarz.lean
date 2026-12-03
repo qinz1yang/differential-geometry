@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.MeanInequalities
 
-@[expose] public section
+public section
 
 noncomputable section
 

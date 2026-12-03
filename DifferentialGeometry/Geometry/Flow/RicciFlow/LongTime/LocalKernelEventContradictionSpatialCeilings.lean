@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRerunKernel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

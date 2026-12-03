@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 
-@[expose] public section
+public section
 
 section
 

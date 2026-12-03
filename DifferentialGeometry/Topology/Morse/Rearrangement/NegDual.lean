@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

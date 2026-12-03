@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallFwd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingSeedWindow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

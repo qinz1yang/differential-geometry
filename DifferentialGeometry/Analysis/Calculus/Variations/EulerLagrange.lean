@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange.De
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

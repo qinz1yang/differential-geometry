@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.MetricSpace.AngleKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
 public import DifferentialGeometry.Geometry.Metric.ConeDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

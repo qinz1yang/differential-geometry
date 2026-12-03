@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import DifferentialGeometry.Topology.Manifold.Involution.LocalLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.T
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
 public import DifferentialGeometry.Analysis.Integration.Integral.IntervalAverage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

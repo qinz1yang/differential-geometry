@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

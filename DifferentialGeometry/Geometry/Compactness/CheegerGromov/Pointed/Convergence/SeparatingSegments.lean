@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Su
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.CheegerGromovCompactness

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
 
-@[expose] public section
+public section
 
 noncomputable section
 

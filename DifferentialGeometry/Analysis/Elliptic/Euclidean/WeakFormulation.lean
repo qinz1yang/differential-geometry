@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Cla
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

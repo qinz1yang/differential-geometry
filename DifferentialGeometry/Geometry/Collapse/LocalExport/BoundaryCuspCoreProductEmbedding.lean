@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublev
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

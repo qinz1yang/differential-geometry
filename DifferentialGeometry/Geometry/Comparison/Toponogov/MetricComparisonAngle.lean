@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 

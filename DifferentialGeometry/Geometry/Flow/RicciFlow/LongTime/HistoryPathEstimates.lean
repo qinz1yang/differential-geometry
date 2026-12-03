@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

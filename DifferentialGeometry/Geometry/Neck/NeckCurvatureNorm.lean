@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlge
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

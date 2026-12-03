@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

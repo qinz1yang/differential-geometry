@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Cano
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComparisonLimit
 public import DifferentialGeometry.Topology.LoopSpace.PositiveClassHomologyNaturality
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.ChartDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

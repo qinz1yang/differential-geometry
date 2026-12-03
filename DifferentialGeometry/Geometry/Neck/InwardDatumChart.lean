@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.NormalizedNeckDatum
 public import DifferentialGeometry.Geometry.Neck.Orientation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function Manifold

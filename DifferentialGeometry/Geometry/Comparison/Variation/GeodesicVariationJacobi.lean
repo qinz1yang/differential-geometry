@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

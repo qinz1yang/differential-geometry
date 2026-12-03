@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

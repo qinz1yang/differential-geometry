@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

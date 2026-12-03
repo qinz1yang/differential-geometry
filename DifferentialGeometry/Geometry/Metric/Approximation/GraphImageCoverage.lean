@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

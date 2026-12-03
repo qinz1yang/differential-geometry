@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLinkedCanonicalWindows
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

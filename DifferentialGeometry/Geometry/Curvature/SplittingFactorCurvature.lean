@@ -53,7 +53,7 @@ import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

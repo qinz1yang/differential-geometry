@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
-@[expose] public section
+public section
 
 section
 

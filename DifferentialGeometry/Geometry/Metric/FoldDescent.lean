@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry

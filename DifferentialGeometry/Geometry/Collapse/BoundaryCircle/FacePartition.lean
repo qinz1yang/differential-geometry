@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePar
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionRowsSupport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.Frontier
 public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

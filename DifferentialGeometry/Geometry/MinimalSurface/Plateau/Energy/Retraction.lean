@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 
-@[expose] public section
+public section
 
 section
 

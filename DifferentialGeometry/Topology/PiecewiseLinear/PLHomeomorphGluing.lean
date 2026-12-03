@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 
-@[expose] public section
+public section
 
 open Set
 

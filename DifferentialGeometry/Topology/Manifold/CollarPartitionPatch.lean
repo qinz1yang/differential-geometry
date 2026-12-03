@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
 public import DifferentialGeometry.Topology.Manifold.PartitionDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

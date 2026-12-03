@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSect
 public import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
 public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

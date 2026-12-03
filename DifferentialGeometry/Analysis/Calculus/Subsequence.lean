@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Algebra.BigOperators.WithTop
 public import Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 section FiniteProductCompactness
 
 set_option autoImplicit false

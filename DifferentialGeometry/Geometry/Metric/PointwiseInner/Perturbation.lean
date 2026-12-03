@@ -6,7 +6,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 noncomputable section
 

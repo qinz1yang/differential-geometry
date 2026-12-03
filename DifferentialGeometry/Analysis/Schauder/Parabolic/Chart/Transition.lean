@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.HolderSpace
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 
-@[expose] public section
+public section
 
 noncomputable section
 

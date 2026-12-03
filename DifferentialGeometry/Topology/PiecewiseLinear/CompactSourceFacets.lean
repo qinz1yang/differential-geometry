@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnIntrinsicInt
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellSphereCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 
-@[expose] public section
+public section
 
 open Set
 

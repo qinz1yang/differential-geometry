@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

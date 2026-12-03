@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
-@[expose] public section
+public section
 
 section
 

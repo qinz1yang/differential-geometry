@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.GeodesicStrip
 public import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

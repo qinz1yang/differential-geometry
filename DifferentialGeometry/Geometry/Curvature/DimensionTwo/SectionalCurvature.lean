@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

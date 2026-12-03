@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Topology.ChartDeformation
 
-@[expose] public section
+public section
 
 open Set Topology
 

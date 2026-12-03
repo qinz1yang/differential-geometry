@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplementCo
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphTetrahedronBoundary
 
-@[expose] public section
+public section
 
 open Set
 

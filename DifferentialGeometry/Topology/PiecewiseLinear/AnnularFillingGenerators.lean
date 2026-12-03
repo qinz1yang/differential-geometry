@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
 public import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
 
-@[expose] public section
+public section
 
 open Set
 

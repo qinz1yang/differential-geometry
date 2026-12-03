@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

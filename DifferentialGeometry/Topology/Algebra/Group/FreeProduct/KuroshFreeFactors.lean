@@ -7,7 +7,7 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

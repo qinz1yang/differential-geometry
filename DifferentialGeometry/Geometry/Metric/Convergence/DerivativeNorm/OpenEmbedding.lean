@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

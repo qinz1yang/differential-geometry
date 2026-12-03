@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlFromTracedSeed
 public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

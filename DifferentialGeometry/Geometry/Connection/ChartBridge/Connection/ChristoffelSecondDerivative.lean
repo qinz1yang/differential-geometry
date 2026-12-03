@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients

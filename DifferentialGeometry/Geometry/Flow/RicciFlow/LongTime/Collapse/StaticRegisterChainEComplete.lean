@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

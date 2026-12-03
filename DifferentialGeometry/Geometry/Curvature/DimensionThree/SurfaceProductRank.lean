@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 public import Mathlib.RingTheory.TotallySplit
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 section
 

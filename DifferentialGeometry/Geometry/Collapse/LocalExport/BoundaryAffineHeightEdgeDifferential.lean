@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHeightBudget
 public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

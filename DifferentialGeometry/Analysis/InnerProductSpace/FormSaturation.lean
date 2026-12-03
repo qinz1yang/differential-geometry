@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

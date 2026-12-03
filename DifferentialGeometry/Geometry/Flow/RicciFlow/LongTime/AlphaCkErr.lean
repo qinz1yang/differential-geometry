@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
 public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 
-@[expose] public section
+public section
 section
 
 

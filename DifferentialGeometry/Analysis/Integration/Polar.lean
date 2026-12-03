@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 
-@[expose] public section
+public section
 
 noncomputable section
 

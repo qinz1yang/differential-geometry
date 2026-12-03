@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleAdjacency
 
-@[expose] public section
+public section
 
 open Set
 

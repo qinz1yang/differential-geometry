@@ -30,7 +30,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -5,7 +5,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Interval.Set.WithBotTop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

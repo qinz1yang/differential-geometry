@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Tactic
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

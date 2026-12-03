@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

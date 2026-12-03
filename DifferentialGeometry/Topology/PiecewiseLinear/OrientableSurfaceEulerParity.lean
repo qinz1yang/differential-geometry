@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientatio
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 
-@[expose] public section
+public section
 
 open Set Topology
 

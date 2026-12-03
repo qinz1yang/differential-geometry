@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
 public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 public import DifferentialGeometry.Topology.VectorField.Transport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

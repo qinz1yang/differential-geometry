@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

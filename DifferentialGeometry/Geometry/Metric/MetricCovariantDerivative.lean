@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiabi
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

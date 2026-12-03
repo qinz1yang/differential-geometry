@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import Mathlib.RingTheory.Finiteness.Prod
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

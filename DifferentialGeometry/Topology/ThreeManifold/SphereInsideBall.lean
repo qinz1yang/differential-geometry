@@ -25,7 +25,7 @@ import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 noncomputable section
 

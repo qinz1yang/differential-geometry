@@ -14,7 +14,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

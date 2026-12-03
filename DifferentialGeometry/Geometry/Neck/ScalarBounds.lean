@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamo
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 

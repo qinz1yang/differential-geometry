@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Matrix.Norms.Elementwise

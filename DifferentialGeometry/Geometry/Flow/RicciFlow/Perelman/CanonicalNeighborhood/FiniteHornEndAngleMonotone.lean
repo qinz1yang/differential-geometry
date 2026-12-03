@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornArmCompari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndAngle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRayApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

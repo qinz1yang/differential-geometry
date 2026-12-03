@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Analysis.Convex.SemiconcaveDerivativeLimit
 
-@[expose] public section
+public section
 
 noncomputable section
 

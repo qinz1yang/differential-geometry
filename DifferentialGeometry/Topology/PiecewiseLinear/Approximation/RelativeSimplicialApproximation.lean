@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdiv
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
 public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
 
-@[expose] public section
+public section
 
 section RelativeBarycentricApproximation
 

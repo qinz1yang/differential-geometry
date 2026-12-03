@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.SphereFaceChains
 public import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyPairing
 public import DifferentialGeometry.Topology.Homology.TriangleSphereHurewicz
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.LebesgueEquality
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal

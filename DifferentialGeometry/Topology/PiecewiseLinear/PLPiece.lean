@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

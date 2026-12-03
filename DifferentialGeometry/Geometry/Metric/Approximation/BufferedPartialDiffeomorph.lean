@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsMan
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

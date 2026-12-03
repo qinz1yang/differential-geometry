@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
 public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Measure

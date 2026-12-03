@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructure
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

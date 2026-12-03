@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hessian
 public import DifferentialGeometry.Geometry.Metric.BundleContinuity
 public import DifferentialGeometry.Geometry.Metric.BundleLipschitz
 
-@[expose] public section
+public section
 
 section
 

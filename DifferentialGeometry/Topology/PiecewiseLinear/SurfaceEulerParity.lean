@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

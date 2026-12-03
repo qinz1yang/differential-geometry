@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

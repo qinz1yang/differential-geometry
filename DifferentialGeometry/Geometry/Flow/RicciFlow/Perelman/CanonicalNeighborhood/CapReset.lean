@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Neck.QuarterBandPacking
 
-@[expose] public section
+public section
 section x_descaf_design_111_12
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck

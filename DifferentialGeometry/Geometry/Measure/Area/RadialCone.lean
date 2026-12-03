@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
 public import DifferentialGeometry.Geometry.Measure.Area.Euclidean
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
 
-@[expose] public section
+public section
 
 noncomputable section
 

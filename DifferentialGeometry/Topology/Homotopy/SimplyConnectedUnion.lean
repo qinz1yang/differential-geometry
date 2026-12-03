@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

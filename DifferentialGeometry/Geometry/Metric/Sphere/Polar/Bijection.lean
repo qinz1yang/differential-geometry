@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

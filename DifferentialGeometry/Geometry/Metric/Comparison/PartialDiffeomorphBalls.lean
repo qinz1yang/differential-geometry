@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
-@[expose] public section
+public section
 
 open Manifold Set
 open scoped Manifold ContDiff ENNReal

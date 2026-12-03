@@ -4,7 +4,7 @@ public import Mathlib.Logic.Function.Iterate
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckNesting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

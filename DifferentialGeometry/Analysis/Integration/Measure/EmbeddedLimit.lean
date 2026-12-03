@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-@[expose] public section
+public section
 
 noncomputable section
 

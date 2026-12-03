@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.OpenCover
 public import DifferentialGeometry.Topology.LocalDegree.SphereCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Metric

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Comparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausd
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

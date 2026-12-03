@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 public import DifferentialGeometry.Topology.Compactness.ProdReal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

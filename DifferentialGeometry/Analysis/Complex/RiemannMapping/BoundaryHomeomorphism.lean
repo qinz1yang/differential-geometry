@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
 public import DifferentialGeometry.Topology.Connected.CircleCaps
 public import DifferentialGeometry.Topology.Homeomorph.ExtensionFibers
 
-@[expose] public section
+public section
 
 section
 

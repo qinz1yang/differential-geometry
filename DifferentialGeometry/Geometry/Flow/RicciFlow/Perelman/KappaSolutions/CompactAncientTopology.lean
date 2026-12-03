@@ -40,7 +40,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Ha
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLocalCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.LocalFlowInjectivity
 
-@[expose] public section
+public section
 
 section
 

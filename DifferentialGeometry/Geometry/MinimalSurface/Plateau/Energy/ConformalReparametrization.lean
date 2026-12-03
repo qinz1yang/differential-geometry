@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Conformal
 public import Mathlib.Algebra.Module.StablyFree.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

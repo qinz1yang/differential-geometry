@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

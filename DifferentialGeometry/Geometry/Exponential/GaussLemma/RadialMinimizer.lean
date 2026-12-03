@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

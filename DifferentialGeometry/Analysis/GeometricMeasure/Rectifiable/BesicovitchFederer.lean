@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ConeTrichotomy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.EilenbergInequality
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Module Set
 open scoped CompactlySupported ENNReal NNReal Topology

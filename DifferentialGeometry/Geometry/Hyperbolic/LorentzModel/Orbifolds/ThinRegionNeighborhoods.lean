@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.OrbifoldThinRegions
 

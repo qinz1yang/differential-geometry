@@ -15,7 +15,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

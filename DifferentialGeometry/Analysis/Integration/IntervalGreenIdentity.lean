@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open Set MeasureTheory
 

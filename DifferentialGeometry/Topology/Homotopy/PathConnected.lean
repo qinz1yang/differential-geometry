@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Homotopy.Path
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

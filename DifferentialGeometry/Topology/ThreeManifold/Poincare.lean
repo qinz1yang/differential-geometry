@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Ex
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

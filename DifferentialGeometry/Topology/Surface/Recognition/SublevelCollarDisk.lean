@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

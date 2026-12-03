@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Wea
 public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-@[expose] public section
+public section
 
 section
 

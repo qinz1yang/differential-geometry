@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreSelection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

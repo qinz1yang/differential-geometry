@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.FirstJet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

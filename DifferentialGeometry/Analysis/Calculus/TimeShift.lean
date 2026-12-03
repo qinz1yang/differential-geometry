@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

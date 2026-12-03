@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernel
 public import DifferentialGeometry.Geometry.Fibration.StageChainE
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

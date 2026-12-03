@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embeddi
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianPairing
 
-@[expose] public section
+public section
 
 noncomputable section
 

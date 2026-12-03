@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInvers
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

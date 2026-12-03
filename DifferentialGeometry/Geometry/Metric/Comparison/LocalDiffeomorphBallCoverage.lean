@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 public import DifferentialGeometry.Geometry.Operator.Product
 public import DifferentialGeometry.Geometry.Operator.Pullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

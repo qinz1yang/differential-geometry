@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.GaugeRescale
 public import Mathlib.Tactic.Module
 
-@[expose] public section
+public section
 
 section
 

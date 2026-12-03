@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
-@[expose] public section
+public section
 
 section
 

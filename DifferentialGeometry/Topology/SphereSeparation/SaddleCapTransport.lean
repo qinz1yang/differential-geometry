@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparatio
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleTransport
 public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff

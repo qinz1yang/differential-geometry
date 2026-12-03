@@ -17,7 +17,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Eq
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

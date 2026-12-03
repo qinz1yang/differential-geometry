@@ -9,7 +9,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCylinder
 public import DifferentialGeometry.Topology.FundamentalGroup.Level
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

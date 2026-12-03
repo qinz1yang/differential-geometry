@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Topology.Exhaustion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

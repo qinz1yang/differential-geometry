@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Order.FirstExitWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Order
 

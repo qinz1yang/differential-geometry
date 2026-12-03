@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
 public import DifferentialGeometry.Analysis.Sobolev.Time.CompositionH2
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory Filter

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

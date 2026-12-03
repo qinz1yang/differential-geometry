@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
 public import DifferentialGeometry.Topology.Manifold.OrientationTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

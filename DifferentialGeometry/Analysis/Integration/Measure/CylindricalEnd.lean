@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.Ends.CylindricalCore
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory
 open scoped Topology ENNReal

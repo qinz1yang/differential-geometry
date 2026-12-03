@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoun
 public import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoffSupport
 public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

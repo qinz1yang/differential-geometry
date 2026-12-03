@@ -6,7 +6,7 @@ public import Mathlib.Topology.PartitionOfUnity
 public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Topology.PartitionOfUnity.FiniteSum
 
-@[expose] public section
+public section
 
 section
 

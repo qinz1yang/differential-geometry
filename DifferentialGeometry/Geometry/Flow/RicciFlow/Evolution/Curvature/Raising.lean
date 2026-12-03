@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

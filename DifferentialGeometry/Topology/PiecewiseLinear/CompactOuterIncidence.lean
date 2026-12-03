@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBoundaryThinn
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceIncidence
 
-@[expose] public section
+public section
 
 open Set
 

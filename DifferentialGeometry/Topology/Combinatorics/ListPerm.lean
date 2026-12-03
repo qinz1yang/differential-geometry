@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.Perm.Basic
 
-@[expose] public section
+public section
 
 universe v w
 

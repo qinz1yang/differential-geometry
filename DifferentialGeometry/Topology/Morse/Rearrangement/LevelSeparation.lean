@@ -5,7 +5,7 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Data.Fintype.EquivFin
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
 public import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
 
-@[expose] public section
+public section
 
 noncomputable section
 

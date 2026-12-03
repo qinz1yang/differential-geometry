@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Double.NegativeTransition
 public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

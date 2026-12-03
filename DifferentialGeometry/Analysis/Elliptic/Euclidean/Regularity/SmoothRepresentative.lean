@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 
-@[expose] public section
+public section
 
 section
 

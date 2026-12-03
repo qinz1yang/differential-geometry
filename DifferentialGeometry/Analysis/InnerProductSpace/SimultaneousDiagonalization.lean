@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
-@[expose] public section
+public section
 
 section
 

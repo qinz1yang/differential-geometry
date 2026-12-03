@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormPerturbation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

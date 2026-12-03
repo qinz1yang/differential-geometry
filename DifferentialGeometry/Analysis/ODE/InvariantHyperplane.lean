@@ -4,7 +4,7 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

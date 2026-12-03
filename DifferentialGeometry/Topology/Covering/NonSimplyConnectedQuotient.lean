@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.Deck
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

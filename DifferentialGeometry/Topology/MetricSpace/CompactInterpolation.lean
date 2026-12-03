@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
-@[expose] public section
+public section
 
 open Set Filter
 

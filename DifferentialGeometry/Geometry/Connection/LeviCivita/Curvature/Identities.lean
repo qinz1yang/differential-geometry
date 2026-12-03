@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
 public import DifferentialGeometry.Geometry.Connection.Curvature.Bianchi
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

@@ -11,7 +11,7 @@ public import Mathlib.Tactic.IntervalCases
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

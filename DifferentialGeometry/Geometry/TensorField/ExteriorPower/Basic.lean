@@ -6,7 +6,7 @@ public import Mathlib.Topology.VectorBundle.FiniteDimensional
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

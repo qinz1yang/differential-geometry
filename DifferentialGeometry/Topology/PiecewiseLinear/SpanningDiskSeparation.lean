@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskNeighbor
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

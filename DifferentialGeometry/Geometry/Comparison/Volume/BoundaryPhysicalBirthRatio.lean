@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRa
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-@[expose] public section
+public section
 
 section
 

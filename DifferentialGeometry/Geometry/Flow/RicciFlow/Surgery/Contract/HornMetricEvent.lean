@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Norm
 public import DifferentialGeometry.Geometry.Neck.ScalarCutReindex
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Analysis.Normed.Module.Convex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

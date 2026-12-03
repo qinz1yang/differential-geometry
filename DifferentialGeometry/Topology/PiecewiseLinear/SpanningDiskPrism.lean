@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutting
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
 
-@[expose] public section
+public section
 
 section
 

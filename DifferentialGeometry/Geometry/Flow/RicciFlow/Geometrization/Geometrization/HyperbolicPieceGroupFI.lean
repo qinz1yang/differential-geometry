@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDe
 public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

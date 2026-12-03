@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 public import DifferentialGeometry.Topology.FirstExit
 public import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory

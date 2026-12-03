@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSection
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
 
-@[expose] public section
+public section
 
 open Set Topology
 

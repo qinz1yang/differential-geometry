@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 public import DifferentialGeometry.Geometry.Comparison.ParabolicVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

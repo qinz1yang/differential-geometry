@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschi
 public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

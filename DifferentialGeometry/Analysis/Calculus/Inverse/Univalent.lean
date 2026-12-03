@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 public import DifferentialGeometry.Topology.LocalHomeomorph.Univalent
 
-@[expose] public section
+public section
 
 section
 

@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.Algebra.Ring.Fin
 public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
 
-@[expose] public section
+public section
 
 open Set Topology
 

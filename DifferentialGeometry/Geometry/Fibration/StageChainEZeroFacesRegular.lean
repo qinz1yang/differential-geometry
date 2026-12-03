@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ParamDiffeomorphism
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

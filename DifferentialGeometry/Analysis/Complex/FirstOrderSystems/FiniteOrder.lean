@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Ring.Units
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

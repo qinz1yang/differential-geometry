@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
 
-@[expose] public section
+public section
 
 section
 

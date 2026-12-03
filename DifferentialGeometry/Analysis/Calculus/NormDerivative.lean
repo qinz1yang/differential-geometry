@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

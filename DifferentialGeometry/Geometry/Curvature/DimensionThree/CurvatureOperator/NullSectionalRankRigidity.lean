@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

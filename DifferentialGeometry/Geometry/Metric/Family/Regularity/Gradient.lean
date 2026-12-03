@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

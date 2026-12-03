@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JointRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

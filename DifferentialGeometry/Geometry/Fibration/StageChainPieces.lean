@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

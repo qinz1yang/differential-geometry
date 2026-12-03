@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.ReplacementIndexApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 
-@[expose] public section
+public section
 
 noncomputable section
 

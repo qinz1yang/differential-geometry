@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.LeastEigenvalueGap
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairDerivative
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
 
-@[expose] public section
+public section
 
 noncomputable section
 

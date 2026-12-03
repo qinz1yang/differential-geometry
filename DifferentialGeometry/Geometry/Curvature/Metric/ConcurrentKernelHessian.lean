@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

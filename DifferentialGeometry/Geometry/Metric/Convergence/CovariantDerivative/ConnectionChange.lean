@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

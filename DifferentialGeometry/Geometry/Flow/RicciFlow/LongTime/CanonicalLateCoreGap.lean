@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

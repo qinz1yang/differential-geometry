@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 
-@[expose] public section
+public section
 
 section
 

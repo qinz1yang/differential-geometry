@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.BandCollar
 public import DifferentialGeometry.Topology.PlanarJordan.BandCut
 public import DifferentialGeometry.Topology.PlanarJordan.Regions
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

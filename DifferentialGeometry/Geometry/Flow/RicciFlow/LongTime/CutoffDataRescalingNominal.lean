@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

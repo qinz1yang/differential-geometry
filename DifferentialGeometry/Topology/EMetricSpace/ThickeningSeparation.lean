@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Thickening
 
-@[expose] public section
+public section
 
 noncomputable section
 

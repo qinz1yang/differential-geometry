@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 section
 

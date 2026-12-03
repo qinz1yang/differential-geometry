@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperat
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

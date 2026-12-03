@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
-@[expose] public section
+public section
 
 open Bundle Function Set
 open scoped Manifold Interval

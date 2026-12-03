@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

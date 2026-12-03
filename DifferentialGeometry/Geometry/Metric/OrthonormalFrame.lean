@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

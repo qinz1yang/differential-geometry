@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyTracedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

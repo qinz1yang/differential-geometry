@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Function.Holder
 public import DifferentialGeometry.Analysis.Integration.Lp.Lifting
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 
-@[expose] public section
+public section
 
 noncomputable section
 

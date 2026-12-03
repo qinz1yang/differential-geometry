@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.CircleCurryFamilies
 public import DifferentialGeometry.Topology.LoopSpace.FamilyAdjunction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.RegularDomain
 public import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
 
-@[expose] public section
+public section
 
 noncomputable section
 

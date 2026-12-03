@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
 
-@[expose] public section
+public section
 
 noncomputable section
 

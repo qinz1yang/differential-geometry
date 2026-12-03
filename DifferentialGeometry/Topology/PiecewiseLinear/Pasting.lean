@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Pasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 
-@[expose] public section
+public section
 
 open Set Topology
 

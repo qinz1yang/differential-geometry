@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

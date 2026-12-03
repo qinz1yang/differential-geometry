@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
 public import DifferentialGeometry.Topology.MetricSpace.BaireSelection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

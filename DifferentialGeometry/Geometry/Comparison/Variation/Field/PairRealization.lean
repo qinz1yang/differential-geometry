@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.Fix
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 

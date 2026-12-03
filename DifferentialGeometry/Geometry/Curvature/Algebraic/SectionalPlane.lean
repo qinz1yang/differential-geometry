@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 

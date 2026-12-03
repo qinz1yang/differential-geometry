@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Simplex.HomotopyExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

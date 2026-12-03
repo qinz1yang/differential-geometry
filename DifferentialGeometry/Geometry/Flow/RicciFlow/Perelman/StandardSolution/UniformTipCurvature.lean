@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardPositiveCurvature
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciLowerBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

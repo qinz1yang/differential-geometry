@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ENNReal NNReal Topology

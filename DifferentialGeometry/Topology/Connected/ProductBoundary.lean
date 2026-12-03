@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 public import DifferentialGeometry.Topology.Manifold.IntervalReflection
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDeriva
 public import DifferentialGeometry.Geometry.Metric.Duality
 public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricJointSmoothness
 public import DifferentialGeometry.Geometry.TensorField.Estimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

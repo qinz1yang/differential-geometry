@@ -15,7 +15,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Div
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
-@[expose] public section
+public section
 
 section LaplacianTests
 

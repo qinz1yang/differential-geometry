@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.Refinem
 public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarCommonRefinement
 public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

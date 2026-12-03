@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 
-@[expose] public section
+public section
 
 open Set
 

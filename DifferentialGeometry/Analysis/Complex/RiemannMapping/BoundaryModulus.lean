@@ -5,7 +5,7 @@ public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
-@[expose] public section
+public section
 
 section
 

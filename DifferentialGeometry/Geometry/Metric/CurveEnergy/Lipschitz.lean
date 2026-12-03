@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
 public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 
-@[expose] public section
+public section
 
 section
 

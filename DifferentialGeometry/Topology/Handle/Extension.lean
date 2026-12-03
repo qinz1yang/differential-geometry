@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Embedding.Extension
 public import DifferentialGeometry.Topology.Handle.Embedding
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

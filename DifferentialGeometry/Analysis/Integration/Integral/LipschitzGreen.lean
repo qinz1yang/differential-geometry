@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 
-@[expose] public section
+public section
 
 section
 

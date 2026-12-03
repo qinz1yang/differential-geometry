@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateFaces
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

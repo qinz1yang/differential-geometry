@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 public import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

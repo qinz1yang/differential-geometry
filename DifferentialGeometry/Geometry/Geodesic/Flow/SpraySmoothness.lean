@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold

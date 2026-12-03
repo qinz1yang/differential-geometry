@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

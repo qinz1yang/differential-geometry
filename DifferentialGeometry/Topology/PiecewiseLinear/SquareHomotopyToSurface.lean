@@ -19,7 +19,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.Connected.SeparatingComponent
 public import DifferentialGeometry.Topology.UniformSpace.Chain
 
-@[expose] public section
+public section
 
 section SquareCrossingChain
 

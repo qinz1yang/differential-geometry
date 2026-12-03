@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.LineFromSeparatingSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

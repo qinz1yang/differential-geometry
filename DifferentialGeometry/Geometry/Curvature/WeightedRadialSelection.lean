@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RadialCurvatureSelection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerPolygonCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTraceCircles
 
-@[expose] public section
+public section
 
 open Set Topology
 

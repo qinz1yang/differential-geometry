@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -35,7 +35,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialC
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

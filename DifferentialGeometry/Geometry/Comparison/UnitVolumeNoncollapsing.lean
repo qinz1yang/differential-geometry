@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNonc
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Comparison

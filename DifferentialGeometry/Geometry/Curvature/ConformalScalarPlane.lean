@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

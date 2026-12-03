@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessHeightEstimate
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.ApproximateTangent
 
-@[expose] public section
+public section
 
 noncomputable section
 

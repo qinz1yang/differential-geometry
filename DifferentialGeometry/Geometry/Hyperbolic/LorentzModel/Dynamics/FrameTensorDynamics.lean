@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Ergodic.InvariantFields
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
 public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
 
-@[expose] public section
+public section
 
 noncomputable section
 

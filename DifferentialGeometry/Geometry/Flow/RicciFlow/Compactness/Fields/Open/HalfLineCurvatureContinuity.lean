@@ -3,7 +3,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTe
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

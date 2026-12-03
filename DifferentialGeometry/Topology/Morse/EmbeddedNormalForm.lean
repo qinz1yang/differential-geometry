@@ -13,7 +13,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.QuadraticForm.Signature
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff

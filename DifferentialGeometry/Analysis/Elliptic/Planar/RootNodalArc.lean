@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.SmoothZeroArc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

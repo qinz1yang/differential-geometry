@@ -3,7 +3,7 @@ module
 public import Mathlib.GroupTheory.IndexNormal
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalKleinThreeTorsion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

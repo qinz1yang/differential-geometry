@@ -8,7 +8,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.PlanarJordan.PlanarLocalAffine
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

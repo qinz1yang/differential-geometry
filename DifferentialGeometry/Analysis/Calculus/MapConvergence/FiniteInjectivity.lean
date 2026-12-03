@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

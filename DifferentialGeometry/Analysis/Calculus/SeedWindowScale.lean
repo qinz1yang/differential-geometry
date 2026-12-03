@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
 
-@[expose] public section
+public section
 
 section
 

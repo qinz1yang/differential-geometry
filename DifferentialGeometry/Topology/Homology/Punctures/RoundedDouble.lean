@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
 public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

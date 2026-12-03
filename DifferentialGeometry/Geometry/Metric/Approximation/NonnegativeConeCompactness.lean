@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.RadialConeLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

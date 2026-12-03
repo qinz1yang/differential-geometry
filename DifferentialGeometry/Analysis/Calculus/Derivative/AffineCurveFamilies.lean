@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

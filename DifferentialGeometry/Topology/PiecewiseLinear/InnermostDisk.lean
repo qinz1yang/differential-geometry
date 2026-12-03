@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
 
-@[expose] public section
+public section
 
 section LocalInnermostDisk
 

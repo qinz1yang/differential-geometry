@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

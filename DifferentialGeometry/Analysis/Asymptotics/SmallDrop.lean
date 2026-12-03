@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
-@[expose] public section
+public section
 
 section
 

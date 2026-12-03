@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

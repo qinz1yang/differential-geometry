@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Choose
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

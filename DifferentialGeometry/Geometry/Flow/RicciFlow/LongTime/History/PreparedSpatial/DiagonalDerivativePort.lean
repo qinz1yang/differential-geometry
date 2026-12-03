@@ -7,7 +7,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Prepared
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

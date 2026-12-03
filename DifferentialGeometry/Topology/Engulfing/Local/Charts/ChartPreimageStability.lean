@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

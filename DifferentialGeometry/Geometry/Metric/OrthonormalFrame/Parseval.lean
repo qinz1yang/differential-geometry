@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
 
-@[expose] public section
+public section
 
 noncomputable section
 

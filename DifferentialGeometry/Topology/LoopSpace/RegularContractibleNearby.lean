@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.RegularContractible
 public import DifferentialGeometry.Topology.LoopSpace.RegularMetricNearby
 
-@[expose] public section
+public section
 
 noncomputable section
 

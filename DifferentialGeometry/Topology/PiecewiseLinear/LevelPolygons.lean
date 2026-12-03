@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
 
-@[expose] public section
+public section
 
 open Set
 

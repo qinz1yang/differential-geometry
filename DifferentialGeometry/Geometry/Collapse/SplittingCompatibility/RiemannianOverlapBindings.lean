@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChord
 public import DifferentialGeometry.Geometry.Metric.Approximation.UniformSplittingCompatibility
 public import DifferentialGeometry.Geometry.Metric.Approximation.OverlapComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

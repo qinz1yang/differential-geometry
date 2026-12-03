@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

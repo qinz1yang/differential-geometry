@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutBandCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
 
-@[expose] public section
+public section
 
 section
 

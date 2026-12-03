@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 
-@[expose] public section
+public section
 
 open Set Topology
 

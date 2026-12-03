@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.Analytic.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 

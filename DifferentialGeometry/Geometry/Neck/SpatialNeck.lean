@@ -17,7 +17,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

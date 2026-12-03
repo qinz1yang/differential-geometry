@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Algebra.Group.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

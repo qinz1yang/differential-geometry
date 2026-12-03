@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle DifferentialGeometry.Tensor0SBundle

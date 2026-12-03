@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

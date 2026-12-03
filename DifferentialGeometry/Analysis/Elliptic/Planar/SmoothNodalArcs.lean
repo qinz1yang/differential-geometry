@@ -17,7 +17,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTa
 public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 public import DifferentialGeometry.Analysis.Calculus.Taylor
 
-@[expose] public section
+public section
 
 section GradientFactorJetsBody
 

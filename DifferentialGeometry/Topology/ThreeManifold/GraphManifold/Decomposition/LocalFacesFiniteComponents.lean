@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

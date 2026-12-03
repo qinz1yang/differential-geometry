@@ -12,7 +12,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 noncomputable section

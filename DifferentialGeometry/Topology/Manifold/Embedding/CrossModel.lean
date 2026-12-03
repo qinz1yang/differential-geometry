@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

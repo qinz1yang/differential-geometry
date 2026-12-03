@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
 
-@[expose] public section
+public section
 
 section
 

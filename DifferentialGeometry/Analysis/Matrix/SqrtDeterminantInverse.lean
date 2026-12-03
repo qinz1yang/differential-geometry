@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 
-@[expose] public section
+public section
 
 section
 

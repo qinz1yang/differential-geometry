@@ -17,7 +17,7 @@ import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Quotient
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientat
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

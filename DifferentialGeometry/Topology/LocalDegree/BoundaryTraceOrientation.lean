@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.EmbeddingTranslation
 public import DifferentialGeometry.Topology.LocalDegree.HalfSpaceOpen
 
-@[expose] public section
+public section
 
 open Set
 

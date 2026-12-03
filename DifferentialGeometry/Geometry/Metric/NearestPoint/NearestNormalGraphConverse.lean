@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquat
 public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalGraphStationarity
 public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStationarity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

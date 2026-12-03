@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.NormalizationConsequences
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

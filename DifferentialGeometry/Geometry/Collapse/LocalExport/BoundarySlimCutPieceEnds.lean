@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimExitOfArcs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

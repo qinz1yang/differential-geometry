@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

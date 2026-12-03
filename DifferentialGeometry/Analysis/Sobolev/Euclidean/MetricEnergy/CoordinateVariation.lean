@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
 
-@[expose] public section
+public section
 
 section
 

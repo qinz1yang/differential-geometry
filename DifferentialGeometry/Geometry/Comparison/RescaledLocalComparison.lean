@@ -5,7 +5,7 @@ public import Mathlib.Topology.Bases
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

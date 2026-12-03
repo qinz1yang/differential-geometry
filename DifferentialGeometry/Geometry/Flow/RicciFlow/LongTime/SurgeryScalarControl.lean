@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarContro
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

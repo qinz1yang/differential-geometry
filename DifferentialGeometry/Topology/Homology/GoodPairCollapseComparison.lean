@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.GoodPairQuotientIsomorphism
 public import DifferentialGeometry.Topology.Homology.RelativeReducedCollapse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

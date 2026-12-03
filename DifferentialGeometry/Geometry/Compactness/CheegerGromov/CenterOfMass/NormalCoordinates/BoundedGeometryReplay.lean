@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeo
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
 public import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

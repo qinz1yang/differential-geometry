@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

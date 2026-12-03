@@ -3,7 +3,7 @@ module
 public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Topology.EMetricSpace.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldFlowFamily
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.LocalFlowSmoothness
 
-@[expose] public section
+public section
 
 section
 open Set Function Filter Metric Bundle

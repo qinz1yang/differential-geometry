@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
 public import DifferentialGeometry.Geometry.Collapse.Centres
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

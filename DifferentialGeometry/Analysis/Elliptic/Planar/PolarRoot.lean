@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Topology.Order.LeftRight
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
 
-@[expose] public section
+public section
 
 section
 

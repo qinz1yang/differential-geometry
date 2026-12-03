@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodEmbedding
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

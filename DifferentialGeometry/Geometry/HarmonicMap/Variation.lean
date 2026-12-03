@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
 public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

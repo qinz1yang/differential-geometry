@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 
-@[expose] public section
+public section
 
 section
 

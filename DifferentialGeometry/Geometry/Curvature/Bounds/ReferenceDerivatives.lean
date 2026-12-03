@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ConnectionDifference
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

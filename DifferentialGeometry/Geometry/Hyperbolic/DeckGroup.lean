@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckReprese
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.FixedPoint
 public import DifferentialGeometry.Geometry.Metric.Covering.DeckGroup
 
-@[expose] public section
+public section
 
 noncomputable section
 

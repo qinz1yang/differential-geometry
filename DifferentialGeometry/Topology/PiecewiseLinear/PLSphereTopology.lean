@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 
-@[expose] public section
+public section
 
 section SphereCircleCapSplit
 

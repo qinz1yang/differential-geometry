@@ -18,7 +18,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 public import DifferentialGeometry.Topology.Simplex.Face
 
-@[expose] public section
+public section
 
 namespace Convexity.StdSimplex
 

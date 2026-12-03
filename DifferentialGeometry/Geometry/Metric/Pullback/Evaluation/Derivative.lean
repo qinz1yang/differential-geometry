@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Metric.Pullback
 

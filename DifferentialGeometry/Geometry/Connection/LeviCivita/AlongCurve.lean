@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Hessian.SecondCovariantDe
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapingScalarExclusion
 
-@[expose] public section
+public section
 
 section
 

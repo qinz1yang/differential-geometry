@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

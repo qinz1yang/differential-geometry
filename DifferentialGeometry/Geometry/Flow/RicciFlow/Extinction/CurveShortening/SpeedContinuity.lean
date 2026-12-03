@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.VelocityLift.Continuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 
-@[expose] public section
+public section
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature

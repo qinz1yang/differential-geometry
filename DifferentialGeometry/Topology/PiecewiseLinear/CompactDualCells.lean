@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphApproxim
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

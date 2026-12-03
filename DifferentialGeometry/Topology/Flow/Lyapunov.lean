@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.MonotoneConvergence
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

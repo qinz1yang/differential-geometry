@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

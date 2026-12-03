@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal

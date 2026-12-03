@@ -52,7 +52,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentClo
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
 
-@[expose] public section
+public section
 
 open Set Topology
 

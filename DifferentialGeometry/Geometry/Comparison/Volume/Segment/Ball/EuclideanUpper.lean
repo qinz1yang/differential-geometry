@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

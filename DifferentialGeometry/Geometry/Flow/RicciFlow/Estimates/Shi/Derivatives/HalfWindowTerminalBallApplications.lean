@@ -16,7 +16,7 @@ import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

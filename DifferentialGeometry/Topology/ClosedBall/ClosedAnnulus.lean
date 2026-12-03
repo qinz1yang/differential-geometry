@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

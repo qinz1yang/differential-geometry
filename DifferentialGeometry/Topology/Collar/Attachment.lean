@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Collar.AttachmentRescaling
 public import DifferentialGeometry.Topology.Order.IntervalPush
 
-@[expose] public section
+public section
 
 open Set Function Topology
 set_option autoImplicit false

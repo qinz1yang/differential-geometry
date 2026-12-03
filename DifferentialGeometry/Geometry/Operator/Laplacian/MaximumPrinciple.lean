@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

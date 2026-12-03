@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

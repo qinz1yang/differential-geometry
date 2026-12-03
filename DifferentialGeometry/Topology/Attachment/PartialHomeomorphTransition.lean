@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

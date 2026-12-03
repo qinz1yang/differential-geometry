@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrinciple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 public import DifferentialGeometry.Analysis.ODE.ForwardScalar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

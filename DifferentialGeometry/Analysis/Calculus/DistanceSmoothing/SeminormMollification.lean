@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

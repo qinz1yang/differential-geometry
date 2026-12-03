@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 noncomputable section
 

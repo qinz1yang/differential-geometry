@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAtta
 public import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
 public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

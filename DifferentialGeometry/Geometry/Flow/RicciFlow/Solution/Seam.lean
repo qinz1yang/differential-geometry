@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Clos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Seam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

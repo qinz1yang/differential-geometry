@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.AxialSubmersion
 public import DifferentialGeometry.Geometry.Neck.RegularEndpoints
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

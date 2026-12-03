@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Homology.BettiNumber
 public import DifferentialGeometry.Topology.Homology.SmallChains.FiniteType
 public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
 
-@[expose] public section
+public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

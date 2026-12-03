@@ -25,7 +25,7 @@ public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Separation.Connected
 public import Mathlib.Topology.Subpath
 
-@[expose] public section
+public section
 
 section MarkedAnnulusRecognitionBody
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneSplitt
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

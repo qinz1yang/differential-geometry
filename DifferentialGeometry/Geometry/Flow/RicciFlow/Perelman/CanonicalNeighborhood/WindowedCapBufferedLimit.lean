@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonDistanc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
 
-@[expose] public section
+public section
 
 section
 

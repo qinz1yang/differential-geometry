@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerPullback
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
 
-@[expose] public section
+public section
 
 noncomputable section
 

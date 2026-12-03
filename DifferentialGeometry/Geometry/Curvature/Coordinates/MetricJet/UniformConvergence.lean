@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

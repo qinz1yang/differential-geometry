@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Bundle.Dual
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

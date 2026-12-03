@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Presentation.Recognition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

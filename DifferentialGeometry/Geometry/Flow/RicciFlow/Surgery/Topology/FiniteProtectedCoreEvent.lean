@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCutCa
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 
-@[expose] public section
+public section
 
 noncomputable section
 

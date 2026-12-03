@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReacti
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

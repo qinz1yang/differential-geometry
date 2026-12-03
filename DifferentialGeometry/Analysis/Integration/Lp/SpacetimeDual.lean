@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Lp.ProductL2
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory

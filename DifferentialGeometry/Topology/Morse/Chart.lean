@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

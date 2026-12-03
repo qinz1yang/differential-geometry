@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeCompo
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningWindowReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
 
-@[expose] public section
+public section
 
 open Set
 

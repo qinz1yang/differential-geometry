@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RetainedTraceNonempty
 
-@[expose] public section
+public section
 
 open Set Topology
 

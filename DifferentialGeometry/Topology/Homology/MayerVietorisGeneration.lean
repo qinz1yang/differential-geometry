@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Homology.Reduced
 public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
 public import DifferentialGeometry.Topology.Homology.SmallChains.Union
 
-@[expose] public section
+public section
 
 open Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

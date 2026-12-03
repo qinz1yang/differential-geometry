@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceSplit
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfacePairCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
 
-@[expose] public section
+public section
 
 open Set Topology
 

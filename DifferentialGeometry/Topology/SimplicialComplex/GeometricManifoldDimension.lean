@@ -4,7 +4,7 @@ public import Mathlib.Order.Preorder.Finite
 public import DifferentialGeometry.Topology.Homology.Local.Graded
 public import DifferentialGeometry.Topology.SimplicialComplex.MaximalFaceChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

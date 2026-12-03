@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

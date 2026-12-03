@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 noncomputable section
 

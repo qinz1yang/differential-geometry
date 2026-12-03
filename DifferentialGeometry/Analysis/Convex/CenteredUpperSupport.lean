@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
-@[expose] public section
+public section
 section
 
 open Set Filter

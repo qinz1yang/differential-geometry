@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFr
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

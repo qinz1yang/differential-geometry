@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PicardIntegral
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSectionalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

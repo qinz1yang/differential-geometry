@@ -4,7 +4,7 @@ public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Analysis.Integration.Lp.MovingBall
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Radon.LocalDualF
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.VectorFunctionalL1
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
 
-@[expose] public section
+public section
 
 open CompactlySupportedContinuousMap MeasureTheory Set Filter
 open scoped CompactlySupported ENNReal Topology

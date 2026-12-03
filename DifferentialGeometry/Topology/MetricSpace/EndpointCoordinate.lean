@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
 public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

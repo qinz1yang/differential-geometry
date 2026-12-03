@@ -35,7 +35,7 @@ import all Mathlib.Tactic.Push
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

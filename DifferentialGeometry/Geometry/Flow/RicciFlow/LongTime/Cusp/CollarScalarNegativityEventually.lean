@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionErrorBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 
-@[expose] public section
+public section
 
 section
 

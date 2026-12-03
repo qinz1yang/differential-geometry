@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

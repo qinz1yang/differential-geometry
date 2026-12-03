@@ -5,7 +5,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-@[expose] public section
+public section
 
 section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

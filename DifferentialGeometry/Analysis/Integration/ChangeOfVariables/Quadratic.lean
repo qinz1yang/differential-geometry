@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 
-@[expose] public section
+public section
 
 noncomputable section
 

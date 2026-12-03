@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

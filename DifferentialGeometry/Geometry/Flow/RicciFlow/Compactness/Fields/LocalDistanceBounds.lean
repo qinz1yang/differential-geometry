@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Connection
 

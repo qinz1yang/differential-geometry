@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 public import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

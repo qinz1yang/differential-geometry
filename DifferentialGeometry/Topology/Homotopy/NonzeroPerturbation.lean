@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

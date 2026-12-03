@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
 
-@[expose] public section
+public section
 
 noncomputable section
 

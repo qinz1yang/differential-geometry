@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedRescaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter

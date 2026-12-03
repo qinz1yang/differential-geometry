@@ -5,7 +5,7 @@ public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

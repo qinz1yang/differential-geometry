@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.VertexFaces
 public import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

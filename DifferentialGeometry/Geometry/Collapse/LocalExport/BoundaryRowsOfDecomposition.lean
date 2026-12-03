@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.Polyhed
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.Slicing
 public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

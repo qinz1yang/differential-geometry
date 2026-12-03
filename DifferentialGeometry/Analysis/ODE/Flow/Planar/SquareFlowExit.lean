@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Flow.FirstReturn
 public import DifferentialGeometry.Topology.Flow.TransverseReturns
 public import DifferentialGeometry.Topology.PlanarJordan.ReturnDisk
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
 public import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
 public import DifferentialGeometry.Analysis.Sobolev.Interval.Poincare
 
-@[expose] public section
+public section
 
 open Set intervalIntegral MeasureTheory
 open scoped RealInnerProductSpace

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Normed.Module.Dual
 
-@[expose] public section
+public section
 
 namespace MeasureTheory
 

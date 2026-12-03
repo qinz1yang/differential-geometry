@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredCylinderFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
 
-@[expose] public section
+public section
 
 open Set
 

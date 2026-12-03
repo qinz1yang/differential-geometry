@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

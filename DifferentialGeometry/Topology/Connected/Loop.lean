@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set
 

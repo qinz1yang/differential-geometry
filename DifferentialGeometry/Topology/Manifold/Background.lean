@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.Background.Defs
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

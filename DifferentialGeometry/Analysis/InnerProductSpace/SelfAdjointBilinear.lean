@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace

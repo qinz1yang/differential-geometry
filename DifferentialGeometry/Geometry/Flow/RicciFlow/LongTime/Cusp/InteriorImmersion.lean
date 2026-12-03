@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.Pr
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

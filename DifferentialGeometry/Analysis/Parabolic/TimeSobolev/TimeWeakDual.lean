@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Support
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.ContinuousMap.Basic
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
-@[expose] public section
+public section
 
 noncomputable section
 

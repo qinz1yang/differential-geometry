@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 open Set Topology
 

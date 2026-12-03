@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

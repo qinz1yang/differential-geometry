@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
 
-@[expose] public section
+public section
 
 noncomputable section
 

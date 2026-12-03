@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUn
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

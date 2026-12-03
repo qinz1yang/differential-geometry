@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Logarithm
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
 
-@[expose] public section
+public section
 
 noncomputable section
 

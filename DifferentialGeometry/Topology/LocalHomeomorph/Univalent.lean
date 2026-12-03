@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-@[expose] public section
+public section
 
 section
 

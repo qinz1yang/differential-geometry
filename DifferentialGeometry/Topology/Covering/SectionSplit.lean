@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

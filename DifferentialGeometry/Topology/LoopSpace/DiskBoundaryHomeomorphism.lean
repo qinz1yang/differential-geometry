@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
 
-@[expose] public section
+public section
 
 section
 

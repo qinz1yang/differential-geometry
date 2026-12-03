@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.ShortTimeExis
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Pullback
 

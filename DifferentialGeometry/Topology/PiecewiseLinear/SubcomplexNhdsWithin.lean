@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerivedNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

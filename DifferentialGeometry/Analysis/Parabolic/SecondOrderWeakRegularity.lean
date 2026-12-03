@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

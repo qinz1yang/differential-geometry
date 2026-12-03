@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Connected.Separation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundaryProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

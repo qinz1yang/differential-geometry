@@ -83,8 +83,8 @@ import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -205,7 +205,7 @@ end Flow
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 end
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter
@@ -301,7 +301,7 @@ theorem solution_ricciPair_hasDerivWithinAt_terminal
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 end
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter TopologicalSpace

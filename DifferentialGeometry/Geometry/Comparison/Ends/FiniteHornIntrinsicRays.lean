@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Geometry.Metric.Distance.Completion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

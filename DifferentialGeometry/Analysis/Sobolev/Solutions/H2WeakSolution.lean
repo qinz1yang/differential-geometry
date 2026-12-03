@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.DeGiorgi.PositivePart
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
 
-@[expose] public section
+public section
 
 noncomputable section
 

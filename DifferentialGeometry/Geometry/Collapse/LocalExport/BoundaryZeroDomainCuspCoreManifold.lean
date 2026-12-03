@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Topology.Manifold.RegularSublevel
 public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

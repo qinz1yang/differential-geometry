@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

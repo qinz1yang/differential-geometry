@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineCapContracts
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman
 

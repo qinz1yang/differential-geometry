@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.Compactness.Lindelof
 
-@[expose] public section
+public section
 
 section
 

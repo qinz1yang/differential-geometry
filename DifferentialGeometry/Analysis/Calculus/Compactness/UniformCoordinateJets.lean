@@ -26,7 +26,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

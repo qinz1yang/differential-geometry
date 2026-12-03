@@ -12,7 +12,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.PuncturedConnected
 public import DifferentialGeometry.Topology.Covering.PuncturedLifting
 
-@[expose] public section
+public section
 
 noncomputable section
 

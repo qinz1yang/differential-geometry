@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVari
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 
-@[expose] public section
+public section
 
 noncomputable section
 

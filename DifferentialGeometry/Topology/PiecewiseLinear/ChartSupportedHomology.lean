@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Homology.HurewiczOne
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

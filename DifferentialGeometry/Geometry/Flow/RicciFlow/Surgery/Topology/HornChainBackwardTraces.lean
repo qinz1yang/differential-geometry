@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Topology.EMetricSpace.BallChain
 public import DifferentialGeometry.Geometry.Metric.Distance.Chain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

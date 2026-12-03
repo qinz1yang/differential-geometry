@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.Energy
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

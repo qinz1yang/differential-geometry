@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 
-@[expose] public section
+public section
 
 noncomputable section
 

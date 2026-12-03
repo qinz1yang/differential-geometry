@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyWithStableThickness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.DifferentialOperator
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

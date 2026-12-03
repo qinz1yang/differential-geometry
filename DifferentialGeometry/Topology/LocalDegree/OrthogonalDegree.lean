@@ -3,7 +3,7 @@ module
 public import Mathlib.Basic.Sign.Basic
 public import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric Submodule

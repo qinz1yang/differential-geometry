@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.Translation
 public import DifferentialGeometry.Topology.FirstExit
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

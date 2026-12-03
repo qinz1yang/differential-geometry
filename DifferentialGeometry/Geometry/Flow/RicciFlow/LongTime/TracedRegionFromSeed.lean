@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
 
-@[expose] public section
+public section
 section TracedRegionDepthReachSource
 
 set_option autoImplicit false

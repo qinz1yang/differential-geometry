@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Module Set
 open scoped ENNReal NNReal Topology

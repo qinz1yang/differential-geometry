@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Topology.MetricSpace.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorp
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle

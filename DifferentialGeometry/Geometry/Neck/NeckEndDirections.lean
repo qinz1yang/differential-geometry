@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 public import DifferentialGeometry.Topology.DenseEmbedding
 public import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

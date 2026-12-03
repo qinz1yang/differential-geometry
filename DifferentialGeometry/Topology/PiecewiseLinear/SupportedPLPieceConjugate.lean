@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellEnlargements
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedHomeomorphism
 
-@[expose] public section
+public section
 
 open Set Topology
 

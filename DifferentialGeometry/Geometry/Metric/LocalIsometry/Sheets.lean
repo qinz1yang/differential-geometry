@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Star
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
 
-@[expose] public section
+public section
 
 noncomputable section
 

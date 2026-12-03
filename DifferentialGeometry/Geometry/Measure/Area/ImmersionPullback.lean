@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowExcl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundedness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

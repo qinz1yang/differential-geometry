@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Lp.Product
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
-@[expose] public section
+public section
 
 section
 

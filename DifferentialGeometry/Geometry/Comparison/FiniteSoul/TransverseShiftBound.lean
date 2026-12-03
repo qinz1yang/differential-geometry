@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseS
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

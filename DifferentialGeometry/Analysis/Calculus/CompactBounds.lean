@@ -6,7 +6,7 @@ public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.ODE.Comparison
 
-@[expose] public section
+public section
 
 section
 

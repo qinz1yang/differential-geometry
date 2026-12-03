@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergTimeEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

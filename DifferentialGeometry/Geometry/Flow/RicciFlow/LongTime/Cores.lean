@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGe
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

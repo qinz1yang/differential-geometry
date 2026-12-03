@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
-@[expose] public section
+public section
 
 section CompactDualSource
 

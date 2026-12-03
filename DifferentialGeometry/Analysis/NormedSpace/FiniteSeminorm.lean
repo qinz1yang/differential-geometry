@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

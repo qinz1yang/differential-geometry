@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 public import DifferentialGeometry.Topology.Homology.ClosedManifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Homotopy.Path
 
-@[expose] public section
+public section
 
 open Set
 

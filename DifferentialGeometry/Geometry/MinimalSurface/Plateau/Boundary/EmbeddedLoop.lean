@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 public import DifferentialGeometry.Geometry.Metric.LoopEmbedding
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

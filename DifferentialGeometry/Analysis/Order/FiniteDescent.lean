@@ -4,7 +4,7 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

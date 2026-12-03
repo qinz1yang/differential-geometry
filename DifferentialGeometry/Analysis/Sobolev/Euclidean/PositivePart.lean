@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -139,7 +139,7 @@ theorem exists_abs_memW01p {Ω : Set E} (hΩ : IsOpen Ω)
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

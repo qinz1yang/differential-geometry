@@ -8,7 +8,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 import all DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

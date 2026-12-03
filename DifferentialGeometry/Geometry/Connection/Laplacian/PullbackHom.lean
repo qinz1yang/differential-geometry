@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 public import DifferentialGeometry.Geometry.Connection.PullbackHom
 
-@[expose] public section
+public section
 
 noncomputable section
 

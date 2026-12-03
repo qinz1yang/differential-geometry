@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TerminalFaceBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSegmentStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereBallInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 
-@[expose] public section
+public section
 
 open Set
 

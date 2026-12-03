@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingGerms
 public import DifferentialGeometry.Analysis.Real.FiniteMin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

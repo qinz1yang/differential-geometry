@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrder
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 
-@[expose] public section
+public section
 
 open Set
 

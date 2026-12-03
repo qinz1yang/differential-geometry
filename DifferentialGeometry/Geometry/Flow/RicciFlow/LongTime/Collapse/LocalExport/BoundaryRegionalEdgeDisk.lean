@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Edg
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

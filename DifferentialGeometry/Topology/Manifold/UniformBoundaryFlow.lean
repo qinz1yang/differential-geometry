@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Data.Finset.Lattice.Fold
 public import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

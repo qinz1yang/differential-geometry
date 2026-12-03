@@ -30,7 +30,7 @@ public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 

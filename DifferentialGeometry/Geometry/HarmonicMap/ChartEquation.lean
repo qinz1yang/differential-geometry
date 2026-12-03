@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Aff
 public import DifferentialGeometry.Geometry.HarmonicMap.WeakEquation
 public import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 
-@[expose] public section
+public section
 
 section
 

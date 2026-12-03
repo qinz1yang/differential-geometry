@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

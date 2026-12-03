@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-@[expose] public section
+public section
 
 noncomputable section
 

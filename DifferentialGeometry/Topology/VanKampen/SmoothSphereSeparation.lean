@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 public import DifferentialGeometry.Topology.VanKampen.SmoothCollarBoundary
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

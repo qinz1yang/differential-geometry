@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

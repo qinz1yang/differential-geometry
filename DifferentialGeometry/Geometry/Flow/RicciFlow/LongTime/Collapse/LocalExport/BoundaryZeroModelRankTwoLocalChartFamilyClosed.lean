@@ -26,7 +26,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelLocalChartFamilyClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

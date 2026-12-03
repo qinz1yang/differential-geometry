@@ -28,7 +28,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

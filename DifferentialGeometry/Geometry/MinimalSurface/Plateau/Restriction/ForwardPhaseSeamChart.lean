@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ForwardPhaseSeamChart
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

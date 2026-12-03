@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

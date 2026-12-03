@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
 public import DifferentialGeometry.Geometry.Metric.BasicBounds
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

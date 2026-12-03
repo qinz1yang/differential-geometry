@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
 public import DifferentialGeometry.Topology.Handle.Extension
 
-@[expose] public section
+public section
 
 section
 

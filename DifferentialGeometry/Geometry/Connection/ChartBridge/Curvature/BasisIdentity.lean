@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
 public import DifferentialGeometry.Geometry.Metric.UniformDefect
 
-@[expose] public section
+public section
 
 section
 

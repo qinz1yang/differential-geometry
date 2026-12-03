@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 
-@[expose] public section
+public section
 
 open Set Filter Manifold
 open scoped ContDiff Manifold Topology

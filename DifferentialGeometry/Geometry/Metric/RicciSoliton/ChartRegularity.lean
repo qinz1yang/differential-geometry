@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineHessian
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
 
-@[expose] public section
+public section
 
 noncomputable section
 

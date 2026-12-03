@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

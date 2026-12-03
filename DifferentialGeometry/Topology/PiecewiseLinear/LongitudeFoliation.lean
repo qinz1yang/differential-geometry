@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvaria
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 section CylindricalCircleCut
 

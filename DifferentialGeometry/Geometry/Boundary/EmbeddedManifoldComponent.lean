@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

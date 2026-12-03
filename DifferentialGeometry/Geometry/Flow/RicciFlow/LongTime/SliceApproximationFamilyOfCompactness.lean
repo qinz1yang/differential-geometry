@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

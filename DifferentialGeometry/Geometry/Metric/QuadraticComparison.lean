@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

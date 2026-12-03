@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 public import DifferentialGeometry.Geometry.Metric.SupportScaleEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

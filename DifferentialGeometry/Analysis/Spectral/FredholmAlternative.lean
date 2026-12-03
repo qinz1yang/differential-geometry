@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.GDelta.MetrizableSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter

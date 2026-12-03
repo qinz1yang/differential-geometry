@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

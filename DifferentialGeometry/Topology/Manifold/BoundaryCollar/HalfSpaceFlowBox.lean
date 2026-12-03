@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlo
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveFlowBox
 
-@[expose] public section
+public section
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff

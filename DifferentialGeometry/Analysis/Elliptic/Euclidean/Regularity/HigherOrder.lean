@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Div
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 
-@[expose] public section
+public section
 
 section
 

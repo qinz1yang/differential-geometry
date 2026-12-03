@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

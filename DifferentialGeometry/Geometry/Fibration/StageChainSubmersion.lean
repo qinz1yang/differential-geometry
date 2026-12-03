@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.LocalNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Measure
 

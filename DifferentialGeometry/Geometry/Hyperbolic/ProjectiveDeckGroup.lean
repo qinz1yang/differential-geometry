@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrt
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
 import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
 
-@[expose] public section
+public section
 
 noncomputable section
 

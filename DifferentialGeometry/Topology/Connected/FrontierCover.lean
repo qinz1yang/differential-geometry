@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Fin.Basic
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 open Set
 

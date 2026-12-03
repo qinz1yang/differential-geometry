@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 

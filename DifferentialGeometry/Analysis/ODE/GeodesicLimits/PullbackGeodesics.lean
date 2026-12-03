@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 public import DifferentialGeometry.Analysis.ODE.SprayNaturality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

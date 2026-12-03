@@ -12,7 +12,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prepare
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

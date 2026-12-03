@@ -35,7 +35,7 @@ public import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
 public import DifferentialGeometry.Topology.LoopSpace.RegularMetric
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

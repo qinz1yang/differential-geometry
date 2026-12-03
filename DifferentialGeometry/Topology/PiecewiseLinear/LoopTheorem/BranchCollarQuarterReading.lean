@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeLabels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSides
 
-@[expose] public section
+public section
 
 open Set
 

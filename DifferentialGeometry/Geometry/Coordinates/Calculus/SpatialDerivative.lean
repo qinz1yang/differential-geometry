@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

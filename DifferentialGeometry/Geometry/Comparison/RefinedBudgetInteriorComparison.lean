@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFif
 public import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
 public import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

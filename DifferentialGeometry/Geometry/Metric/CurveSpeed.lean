@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 public import DifferentialGeometry.Geometry.Metric.Path.Speed
 
-@[expose] public section
+public section
 
 noncomputable section
 

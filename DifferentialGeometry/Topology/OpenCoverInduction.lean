@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Data.Set.Finite.Lattice
 
-@[expose] public section
+public section
 
 open Set
 

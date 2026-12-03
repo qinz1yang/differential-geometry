@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSplit
 
-@[expose] public section
+public section
 
 open Set Topology
 

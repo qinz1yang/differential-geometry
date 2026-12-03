@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
 public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 
-@[expose] public section
+public section
 
 
 noncomputable section

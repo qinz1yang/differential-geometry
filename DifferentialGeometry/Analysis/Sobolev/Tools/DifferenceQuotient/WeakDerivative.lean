@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDeri
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

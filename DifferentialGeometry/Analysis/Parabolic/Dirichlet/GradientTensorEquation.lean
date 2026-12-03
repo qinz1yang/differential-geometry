@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 
-@[expose] public section
+public section
 
 noncomputable section
 

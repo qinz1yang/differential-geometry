@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDif
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
 public import DifferentialGeometry.Geometry.Neck.Spatial
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

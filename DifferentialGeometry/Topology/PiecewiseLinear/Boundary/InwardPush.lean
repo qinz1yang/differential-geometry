@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingInner
 
-@[expose] public section
+public section
 
 noncomputable section
 

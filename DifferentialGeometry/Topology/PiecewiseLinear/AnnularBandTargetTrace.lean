@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
 
-@[expose] public section
+public section
 
 open Set
 

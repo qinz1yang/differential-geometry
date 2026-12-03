@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

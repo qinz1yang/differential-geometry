@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
 
-@[expose] public section
+public section
 
 noncomputable section
 

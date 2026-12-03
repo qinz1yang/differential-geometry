@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

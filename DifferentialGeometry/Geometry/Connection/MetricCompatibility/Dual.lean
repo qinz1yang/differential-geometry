@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.HomBundle.General
 public import DifferentialGeometry.Geometry.Connection.Trivial
 public import DifferentialGeometry.Geometry.Metric.BundleMusical
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegulari
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialDifferenceQuotient
 
-@[expose] public section
+public section
 
 noncomputable section
 

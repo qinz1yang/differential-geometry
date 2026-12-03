@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.ConeEnd
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

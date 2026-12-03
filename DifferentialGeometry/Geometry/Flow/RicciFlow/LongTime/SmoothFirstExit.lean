@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.PathLength
 public import DifferentialGeometry.Analysis.Order.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

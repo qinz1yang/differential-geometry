@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactLensAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

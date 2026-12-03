@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Quotient.SameFibers
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

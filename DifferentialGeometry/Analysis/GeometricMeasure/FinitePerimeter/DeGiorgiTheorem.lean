@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Module Set
 open scoped CompactlySupported ENNReal NNReal Topology

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

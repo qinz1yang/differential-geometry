@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
 public import DifferentialGeometry.Geometry.Fibration.FirstGraph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

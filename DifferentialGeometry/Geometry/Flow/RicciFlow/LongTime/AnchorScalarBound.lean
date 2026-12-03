@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDeriva
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

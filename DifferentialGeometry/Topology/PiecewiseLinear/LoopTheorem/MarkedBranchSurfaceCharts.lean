@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchChartPL
 
-@[expose] public section
+public section
 
 open Set
 

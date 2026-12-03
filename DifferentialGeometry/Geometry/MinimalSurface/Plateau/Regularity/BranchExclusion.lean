@@ -16,7 +16,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 public import DifferentialGeometry.Topology.Covering.FiberContact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

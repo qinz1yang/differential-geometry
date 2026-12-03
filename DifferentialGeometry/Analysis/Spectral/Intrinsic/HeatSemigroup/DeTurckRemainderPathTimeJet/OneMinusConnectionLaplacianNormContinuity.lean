@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInner
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.JointSmoothness
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.FamilySmoothness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
 
-@[expose] public section
+public section
 
 open Set
 

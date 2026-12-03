@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedd
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCircleSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
 
-@[expose] public section
+public section
 
 open Set Topology
 

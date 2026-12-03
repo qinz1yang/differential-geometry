@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Extension
 public import DifferentialGeometry.Topology.PiecewiseLinear.FundamentalGroupBijective
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrame
 
-@[expose] public section
+public section
 
 open Set Topology
 

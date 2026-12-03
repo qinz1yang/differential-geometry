@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.Calculus.MeanValue
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

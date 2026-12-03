@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacob
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 
-@[expose] public section
+public section
 
 noncomputable section
 

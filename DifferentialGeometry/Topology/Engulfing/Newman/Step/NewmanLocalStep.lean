@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalDat
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
 public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalEngulfing
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

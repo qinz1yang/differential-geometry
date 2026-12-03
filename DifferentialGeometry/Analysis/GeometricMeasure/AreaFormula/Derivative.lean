@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Approximation
 
-@[expose] public section
+public section
 
 open MeasureTheory MeasureTheory.Measure Metric Filter Set Module Asymptotics TopologicalSpace
 open scoped NNReal ENNReal Topology Pointwise

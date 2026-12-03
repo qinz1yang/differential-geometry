@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.Extension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold Topology

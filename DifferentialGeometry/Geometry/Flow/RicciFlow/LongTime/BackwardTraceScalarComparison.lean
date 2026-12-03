@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
-@[expose] public section
+public section
 
 noncomputable section
 

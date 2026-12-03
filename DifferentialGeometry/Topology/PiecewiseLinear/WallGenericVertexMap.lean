@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopol
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopology
 
-@[expose] public section
+public section
 
 section
 

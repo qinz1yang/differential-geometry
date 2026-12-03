@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

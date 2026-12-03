@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-@[expose] public section
+public section
 
 noncomputable section
 

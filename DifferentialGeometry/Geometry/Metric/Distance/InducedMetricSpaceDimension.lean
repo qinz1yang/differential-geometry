@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

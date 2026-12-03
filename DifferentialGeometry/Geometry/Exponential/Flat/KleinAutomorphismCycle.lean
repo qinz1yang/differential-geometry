@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

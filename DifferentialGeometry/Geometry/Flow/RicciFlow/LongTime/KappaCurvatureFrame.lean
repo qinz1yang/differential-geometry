@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepBodyDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTower
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

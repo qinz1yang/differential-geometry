@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Clos
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

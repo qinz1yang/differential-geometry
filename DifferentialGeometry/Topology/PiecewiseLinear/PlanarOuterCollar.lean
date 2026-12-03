@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
 
-@[expose] public section
+public section
 
 open Set Topology
 

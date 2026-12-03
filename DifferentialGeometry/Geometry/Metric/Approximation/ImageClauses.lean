@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

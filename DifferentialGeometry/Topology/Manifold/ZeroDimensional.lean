@@ -8,7 +8,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.Homology.EulerCharacteristic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

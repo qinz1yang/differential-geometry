@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 namespace LocallyLipschitzOn
 

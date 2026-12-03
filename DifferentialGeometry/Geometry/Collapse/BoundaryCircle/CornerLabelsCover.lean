@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

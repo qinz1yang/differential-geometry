@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 

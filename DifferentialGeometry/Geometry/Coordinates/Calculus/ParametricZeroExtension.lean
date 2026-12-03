@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 public import DifferentialGeometry.Topology.LipschitzSupport
 
-@[expose] public section
+public section
 
 open Filter Set Manifold
 open scoped Topology

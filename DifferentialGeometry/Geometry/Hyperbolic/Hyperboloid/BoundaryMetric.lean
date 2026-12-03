@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Conformal
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

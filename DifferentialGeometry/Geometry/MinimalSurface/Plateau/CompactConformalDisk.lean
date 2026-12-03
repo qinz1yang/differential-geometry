@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MetricComplet
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDisk
 
-@[expose] public section
+public section
 
 noncomputable section
 

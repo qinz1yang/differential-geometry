@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.DiskPatchFirstVariation
 public import DifferentialGeometry.Geometry.Measure.Area.IsotopyFirstVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
 public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.CompactSectionExtension
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

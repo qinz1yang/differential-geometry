@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
 public import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

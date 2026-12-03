@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterT
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Transversality.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

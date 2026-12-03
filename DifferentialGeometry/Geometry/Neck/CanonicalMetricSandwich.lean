@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.MetricBallSandwic
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

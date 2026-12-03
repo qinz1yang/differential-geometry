@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

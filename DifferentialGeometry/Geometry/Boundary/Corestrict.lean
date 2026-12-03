@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 

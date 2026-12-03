@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
 
-@[expose] public section
+public section
 
 section
 

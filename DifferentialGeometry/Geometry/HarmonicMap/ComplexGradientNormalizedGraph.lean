@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

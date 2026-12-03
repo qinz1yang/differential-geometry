@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRa
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

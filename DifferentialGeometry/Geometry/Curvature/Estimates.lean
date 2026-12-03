@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 
-@[expose] public section
+public section
 
 noncomputable section
 

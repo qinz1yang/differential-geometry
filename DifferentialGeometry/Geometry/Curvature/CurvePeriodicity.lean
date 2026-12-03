@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

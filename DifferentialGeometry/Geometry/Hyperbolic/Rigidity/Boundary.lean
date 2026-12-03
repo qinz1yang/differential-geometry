@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.Fra
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicErgodicity
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Rigidity.RecurrentBoundary
 
-@[expose] public section
+public section
 
 open MeasureTheory DifferentialGeometry.ProjectiveOrthogonalGroup
 

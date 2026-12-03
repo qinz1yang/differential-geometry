@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.MassBound
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.Slicing
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

@@ -10,7 +10,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backwar
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

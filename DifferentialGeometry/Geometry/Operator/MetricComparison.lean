@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplac
 public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappaVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffEstimates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

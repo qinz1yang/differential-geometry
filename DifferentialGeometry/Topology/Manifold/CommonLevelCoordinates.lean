@@ -32,7 +32,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold

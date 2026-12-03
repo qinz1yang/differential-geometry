@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Geometry.Metric.CurveLength
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

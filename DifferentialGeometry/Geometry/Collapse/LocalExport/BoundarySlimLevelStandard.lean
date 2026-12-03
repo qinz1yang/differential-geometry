@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInputs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

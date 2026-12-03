@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open Filter
 open scoped _root_.Topology

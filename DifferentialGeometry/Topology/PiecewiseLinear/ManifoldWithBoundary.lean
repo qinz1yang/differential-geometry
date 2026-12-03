@@ -23,7 +23,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
 
-@[expose] public section
+public section
 
 open Set
 

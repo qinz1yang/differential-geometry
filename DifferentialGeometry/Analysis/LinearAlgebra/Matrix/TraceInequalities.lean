@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

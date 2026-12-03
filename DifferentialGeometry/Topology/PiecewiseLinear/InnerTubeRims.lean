@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
 
-@[expose] public section
+public section
 
 open Set
 

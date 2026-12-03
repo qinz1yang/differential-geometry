@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitaliConsequences
 public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.RegularityGDelta
 
-@[expose] public section
+public section
 
 open Filter Metric Set
 open scoped ENNReal Topology

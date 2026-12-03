@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundar
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Projection
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

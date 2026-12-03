@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePatchCurvature
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
 public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

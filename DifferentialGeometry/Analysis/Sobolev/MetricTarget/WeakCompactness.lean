@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
 
-@[expose] public section
+public section
 
 section
 

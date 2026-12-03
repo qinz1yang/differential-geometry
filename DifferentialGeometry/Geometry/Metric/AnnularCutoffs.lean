@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Logic.Small.Set
 public import Mathlib.Basic.Countable.Small
 
-@[expose] public section
+public section
 
 universe u v w
 

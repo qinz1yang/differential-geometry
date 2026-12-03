@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
-@[expose] public section
+public section
 
 open Set
 

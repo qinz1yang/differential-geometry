@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
 public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

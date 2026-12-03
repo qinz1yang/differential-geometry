@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

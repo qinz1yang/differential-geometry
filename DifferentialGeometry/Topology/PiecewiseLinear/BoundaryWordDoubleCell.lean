@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordFourArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskRims
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskTraceDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetDiskCancellation
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Operator.LieDerivative.Gradient
 public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

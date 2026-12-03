@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

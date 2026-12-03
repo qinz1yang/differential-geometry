@@ -7,7 +7,7 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
 public import DifferentialGeometry.Analysis.Convex.NormalCone
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology NNReal RealInnerProductSpace

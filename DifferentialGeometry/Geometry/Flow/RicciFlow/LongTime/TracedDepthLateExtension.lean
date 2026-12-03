@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Crossi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundAtDistanceClosureWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

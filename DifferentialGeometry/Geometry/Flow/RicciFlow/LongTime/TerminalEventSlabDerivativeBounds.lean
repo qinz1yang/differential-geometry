@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeilingLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
 public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

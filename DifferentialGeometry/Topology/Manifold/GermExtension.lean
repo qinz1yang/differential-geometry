@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
 public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold NNReal

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter Set Bundle TopologicalSpace

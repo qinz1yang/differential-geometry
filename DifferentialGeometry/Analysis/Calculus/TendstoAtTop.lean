@@ -5,7 +5,7 @@ public import Mathlib.Order.Filter.AtTopBot.Field
 public import Mathlib.Order.Filter.AtTopBot.Ring
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 
-@[expose] public section
+public section
 section AdapterTrunc
 
 

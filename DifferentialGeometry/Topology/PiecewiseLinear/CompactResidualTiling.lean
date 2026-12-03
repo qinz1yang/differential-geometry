@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBoundaryIncid
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPairs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPatchCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

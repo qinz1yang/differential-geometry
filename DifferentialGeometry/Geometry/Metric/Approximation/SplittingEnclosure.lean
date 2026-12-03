@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

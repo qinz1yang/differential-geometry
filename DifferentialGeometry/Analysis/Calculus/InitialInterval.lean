@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
-@[expose] public section
+public section
 
 section
 

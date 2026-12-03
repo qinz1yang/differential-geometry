@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

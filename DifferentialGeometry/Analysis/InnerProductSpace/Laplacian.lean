@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Directio
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 open Filter InnerProductSpace
 open scoped Topology ContDiff InnerProductSpace

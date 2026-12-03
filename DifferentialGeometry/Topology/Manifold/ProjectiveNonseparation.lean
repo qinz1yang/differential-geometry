@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Normal
 public import DifferentialGeometry.Topology.Manifold.SeparatingCollarBoundary
 public import DifferentialGeometry.Topology.ProjectiveSpace.Connected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

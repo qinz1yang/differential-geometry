@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 
-@[expose] public section
+public section
 
 section
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image exists_normalized_slab_collar frontier_image_positive_tube disjoint_frontier_image_closedSlab proj)

@@ -6,7 +6,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.Boundary
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 open MeasureTheory

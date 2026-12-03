@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Crossi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
 public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

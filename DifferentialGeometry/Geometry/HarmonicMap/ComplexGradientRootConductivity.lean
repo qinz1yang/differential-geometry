@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingCo
 public import DifferentialGeometry.Analysis.Calculus.Taylor
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

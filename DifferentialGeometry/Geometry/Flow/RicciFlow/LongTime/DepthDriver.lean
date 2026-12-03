@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSc
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

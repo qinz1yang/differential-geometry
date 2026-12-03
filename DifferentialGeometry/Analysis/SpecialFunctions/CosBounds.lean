@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

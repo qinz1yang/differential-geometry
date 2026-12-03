@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegular
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Nodal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

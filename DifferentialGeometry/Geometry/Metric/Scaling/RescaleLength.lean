@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

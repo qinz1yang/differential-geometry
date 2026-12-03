@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Tactic.Tauto
 
-@[expose] public section
+public section
 
 open Set
 

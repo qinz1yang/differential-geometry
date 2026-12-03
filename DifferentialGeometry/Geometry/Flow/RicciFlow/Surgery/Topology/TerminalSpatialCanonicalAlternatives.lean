@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Neck.SphericalBarrier
 public import DifferentialGeometry.Geometry.Neck.CapAttachment
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

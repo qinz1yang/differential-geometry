@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetri
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
 public import DifferentialGeometry.Topology.FixedPoint.Brouwer
 
-@[expose] public section
+public section
 
 noncomputable section
 

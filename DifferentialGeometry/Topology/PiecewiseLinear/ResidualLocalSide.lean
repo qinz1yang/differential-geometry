@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCarriers
 
-@[expose] public section
+public section
 
 open Set Topology
 

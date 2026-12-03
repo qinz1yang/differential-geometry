@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter

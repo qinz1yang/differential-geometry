@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryPairFromSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
 
-@[expose] public section
+public section
 
 section
 

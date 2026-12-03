@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

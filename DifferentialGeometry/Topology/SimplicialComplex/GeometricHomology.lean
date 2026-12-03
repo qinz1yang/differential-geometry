@@ -9,7 +9,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
 public import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
 
-@[expose] public section
+public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

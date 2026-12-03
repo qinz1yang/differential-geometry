@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodEmbeddin
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

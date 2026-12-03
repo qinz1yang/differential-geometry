@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

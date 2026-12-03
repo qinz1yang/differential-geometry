@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuantitativeReverseStrainer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold

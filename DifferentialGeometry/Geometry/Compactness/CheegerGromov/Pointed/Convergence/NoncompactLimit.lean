@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

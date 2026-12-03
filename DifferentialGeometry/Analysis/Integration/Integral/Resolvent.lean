@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

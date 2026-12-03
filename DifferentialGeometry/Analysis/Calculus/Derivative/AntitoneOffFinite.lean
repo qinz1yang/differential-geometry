@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

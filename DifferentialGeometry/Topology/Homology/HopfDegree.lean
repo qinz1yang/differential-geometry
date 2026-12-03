@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
 public import DifferentialGeometry.Topology.Homology.HurewiczHopfHalf
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAt
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

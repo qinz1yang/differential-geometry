@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.StrictConvexBarrier
 public import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexBarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierFaceAlignedFi
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterMatchedAnnularContacts
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterSolidBandFilling
 
-@[expose] public section
+public section
 
 open Set
 

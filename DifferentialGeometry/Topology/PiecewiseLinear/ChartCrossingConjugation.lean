@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideConjugati
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgePush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

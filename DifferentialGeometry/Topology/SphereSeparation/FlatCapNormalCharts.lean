@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.FlatPatch
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

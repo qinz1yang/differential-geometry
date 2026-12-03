@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

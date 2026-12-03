@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

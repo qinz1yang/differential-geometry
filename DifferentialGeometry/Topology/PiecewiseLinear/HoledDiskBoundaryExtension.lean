@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskFamilyMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
 
-@[expose] public section
+public section
 
 section
 

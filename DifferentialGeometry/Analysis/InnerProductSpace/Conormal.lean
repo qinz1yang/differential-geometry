@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.FieldSimp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

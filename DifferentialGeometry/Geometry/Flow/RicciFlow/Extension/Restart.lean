@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Tim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

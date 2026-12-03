@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMe
 public import DifferentialGeometry.Topology.FundamentalGroup.AreaObstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
 
-@[expose] public section
+public section
 
 
 section

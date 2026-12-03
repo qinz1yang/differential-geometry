@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

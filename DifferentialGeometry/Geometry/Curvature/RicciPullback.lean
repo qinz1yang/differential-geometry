@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

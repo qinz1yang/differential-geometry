@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

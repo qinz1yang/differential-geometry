@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowExit
 public import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
 
-@[expose] public section
+public section
 
 open Set Filter
 

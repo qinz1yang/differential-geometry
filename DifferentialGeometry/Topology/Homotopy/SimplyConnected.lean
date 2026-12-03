@@ -6,7 +6,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.Convex.Contractible
 
-@[expose] public section
+public section
 
 open Set Metric
 

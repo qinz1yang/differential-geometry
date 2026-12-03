@@ -27,7 +27,7 @@ import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff ENNReal

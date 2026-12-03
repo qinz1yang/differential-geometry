@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import Mathlib.GroupTheory.OrderOfElement
 public import DifferentialGeometry.Geometry.Metric.Isometry.Covering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

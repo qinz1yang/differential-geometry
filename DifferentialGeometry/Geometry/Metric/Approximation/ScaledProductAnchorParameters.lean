@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

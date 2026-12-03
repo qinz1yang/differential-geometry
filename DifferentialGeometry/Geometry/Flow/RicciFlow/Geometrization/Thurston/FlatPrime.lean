@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.FlatPrime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.PrimeOfIrreducible
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

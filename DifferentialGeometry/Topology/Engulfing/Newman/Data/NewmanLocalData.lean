@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalA
 public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.CoverRefinement
 public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

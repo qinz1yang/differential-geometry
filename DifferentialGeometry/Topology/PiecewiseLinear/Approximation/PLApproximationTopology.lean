@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
 public import Mathlib.Topology.UniformSpace.HeineCantor
 
-@[expose] public section
+public section
 
 section Approximation_PiecewiseApproximationBody
 

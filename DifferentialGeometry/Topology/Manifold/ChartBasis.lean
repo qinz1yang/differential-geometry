@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Topology.Bases
 
-@[expose] public section
+public section
 
 open Set TopologicalSpace
 

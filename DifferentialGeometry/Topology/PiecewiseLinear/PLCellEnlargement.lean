@@ -21,7 +21,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

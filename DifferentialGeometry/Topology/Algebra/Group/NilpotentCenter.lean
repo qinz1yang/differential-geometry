@@ -6,7 +6,7 @@ module
 
 public import Mathlib.GroupTheory.Nilpotent
 
-@[expose] public section
+public section
 
 noncomputable section
 

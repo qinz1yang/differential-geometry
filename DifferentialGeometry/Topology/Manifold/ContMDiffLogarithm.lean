@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

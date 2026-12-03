@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization.Defs
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral

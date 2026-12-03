@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 
-@[expose] public section
+public section
 
 section
 

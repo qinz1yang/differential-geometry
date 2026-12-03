@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ja
 public import DifferentialGeometry.Analysis.ODE.InnerProductComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

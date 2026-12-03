@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallFwd
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

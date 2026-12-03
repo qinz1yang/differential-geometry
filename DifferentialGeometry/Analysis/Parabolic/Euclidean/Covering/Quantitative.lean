@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
-@[expose] public section
+public section
 
 noncomputable section
 

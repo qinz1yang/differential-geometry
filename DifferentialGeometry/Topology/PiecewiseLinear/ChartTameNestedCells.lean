@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SphericalShellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

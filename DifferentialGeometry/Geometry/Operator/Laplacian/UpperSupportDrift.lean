@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalVossWeyl
 
-@[expose] public section
+public section
 
 noncomputable section
 

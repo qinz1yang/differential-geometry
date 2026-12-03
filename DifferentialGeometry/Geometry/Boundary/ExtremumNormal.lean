@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
 public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff Topology Convex
 

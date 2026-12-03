@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

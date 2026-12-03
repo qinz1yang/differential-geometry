@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
-@[expose] public section
+public section
 
 namespace Metric
 

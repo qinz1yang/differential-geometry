@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 open Set
 

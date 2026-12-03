@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Module Set Topology
 open scoped ENNReal NNReal Topology ContDiff CompactlySupported

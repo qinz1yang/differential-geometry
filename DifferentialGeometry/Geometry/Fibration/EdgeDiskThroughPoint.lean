@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeDiskFibreOverBase
 public import DifferentialGeometry.Geometry.Fibration.EdgeBaseDiskBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped RealInnerProductSpace

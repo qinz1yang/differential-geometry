@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.RadialPath
 public import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
 public import DifferentialGeometry.Topology.Manifold.Path.Segment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

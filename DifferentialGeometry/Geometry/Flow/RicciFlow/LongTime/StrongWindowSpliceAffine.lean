@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCyl
 public import DifferentialGeometry.Geometry.Neck.CylinderAffine
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

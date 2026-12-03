@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleEdgeLink
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.LocalUniformExistence
 
-@[expose] public section
+public section
 
 section
 

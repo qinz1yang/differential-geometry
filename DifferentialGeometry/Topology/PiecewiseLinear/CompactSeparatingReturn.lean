@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexOperations
 
-@[expose] public section
+public section
 
 open Set Topology
 

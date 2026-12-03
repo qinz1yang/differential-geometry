@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
 public import DifferentialGeometry.Topology.Simplex.Skeleton
 
-@[expose] public section
+public section
 
 noncomputable section
 

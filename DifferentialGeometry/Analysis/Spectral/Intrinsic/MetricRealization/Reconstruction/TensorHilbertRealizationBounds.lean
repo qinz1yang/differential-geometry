@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
 
-@[expose] public section
+public section
 
 section
 

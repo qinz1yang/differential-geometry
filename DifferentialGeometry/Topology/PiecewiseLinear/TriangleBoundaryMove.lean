@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcTriangleMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleComplementaryArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskArcGluing
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.LocalInjectivityRadiusDecay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
 public import DifferentialGeometry.Topology.VectorField.BoundaryEulerFromIndex
 public import DifferentialGeometry.Topology.VectorField.PrescribedOutwardBoundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

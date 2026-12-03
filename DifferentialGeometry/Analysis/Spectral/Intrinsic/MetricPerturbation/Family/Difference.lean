@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDi
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs

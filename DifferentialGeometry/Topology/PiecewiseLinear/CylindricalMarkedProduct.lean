@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Simplex.BallCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 
-@[expose] public section
+public section
 
 open Set
 

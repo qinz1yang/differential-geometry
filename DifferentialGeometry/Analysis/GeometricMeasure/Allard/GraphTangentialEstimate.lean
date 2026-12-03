@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 
-@[expose] public section
+public section
 
 noncomputable section
 

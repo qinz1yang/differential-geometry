@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProducti
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

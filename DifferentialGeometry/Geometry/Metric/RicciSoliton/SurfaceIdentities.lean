@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ExponentialFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

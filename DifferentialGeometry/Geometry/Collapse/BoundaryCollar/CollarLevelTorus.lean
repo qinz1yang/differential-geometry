@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Collar.InteriorLevelChart
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

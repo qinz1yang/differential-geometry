@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Calculus.Curve.DistanceMonotone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

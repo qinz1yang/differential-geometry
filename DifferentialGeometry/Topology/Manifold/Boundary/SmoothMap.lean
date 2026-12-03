@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 
-@[expose] public section
+public section
 
 open Set Function Filter Manifold Topology
 open scoped ContDiff

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Analysis.Order.FiniteDescent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

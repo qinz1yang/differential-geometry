@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
 
-@[expose] public section
+public section
 
 open Set
 

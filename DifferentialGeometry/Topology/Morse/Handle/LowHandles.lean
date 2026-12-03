@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.IndexOne
 public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
 public import DifferentialGeometry.Topology.Order.FinsetBounds
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

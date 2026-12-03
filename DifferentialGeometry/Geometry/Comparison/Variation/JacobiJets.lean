@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 
-@[expose] public section
+public section
 
 noncomputable section
 

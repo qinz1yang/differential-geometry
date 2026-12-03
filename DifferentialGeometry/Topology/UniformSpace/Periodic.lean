@@ -5,7 +5,7 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Topology.UniformSpace.HeineCantor
 
-@[expose] public section
+public section
 
 noncomputable section
 

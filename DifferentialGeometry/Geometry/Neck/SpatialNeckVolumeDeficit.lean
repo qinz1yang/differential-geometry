@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

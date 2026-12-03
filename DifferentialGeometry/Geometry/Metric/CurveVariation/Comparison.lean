@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 
-@[expose] public section
+public section
 
 noncomputable section
 

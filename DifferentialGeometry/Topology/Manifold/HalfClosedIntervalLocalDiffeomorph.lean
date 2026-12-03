@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

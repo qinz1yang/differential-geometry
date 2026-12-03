@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Topology.Ehresmann.SmoothEmbeddedBaseArcEnd
 public import DifferentialGeometry.Topology.Manifold.InteriorEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

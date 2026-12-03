@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProd
 public import DifferentialGeometry.Geometry.Curvature.RoundSphere
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

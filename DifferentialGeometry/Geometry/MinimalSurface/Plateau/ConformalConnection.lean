@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

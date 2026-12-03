@@ -13,7 +13,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 public import DifferentialGeometry.Topology.Order.PeriodicHomeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

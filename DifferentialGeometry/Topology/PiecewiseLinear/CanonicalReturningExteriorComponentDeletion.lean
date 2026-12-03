@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningComponentDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningExteriorDeletion
 
-@[expose] public section
+public section
 
 open Set Topology
 

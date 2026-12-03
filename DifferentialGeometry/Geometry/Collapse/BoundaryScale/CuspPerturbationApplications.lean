@@ -39,7 +39,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInt
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

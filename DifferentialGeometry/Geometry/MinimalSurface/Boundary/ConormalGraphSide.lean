@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 public import DifferentialGeometry.Analysis.Calculus.Sign
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -19,7 +19,7 @@ import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold

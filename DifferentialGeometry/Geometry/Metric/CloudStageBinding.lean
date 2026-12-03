@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudContributorLocality
 public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
 public import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

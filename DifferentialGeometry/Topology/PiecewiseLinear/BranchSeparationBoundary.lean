@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideChartForw
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideConjugation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
 
-@[expose] public section
+public section
 
 section
 

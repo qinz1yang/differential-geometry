@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMeridianRetur
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceLongitude
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

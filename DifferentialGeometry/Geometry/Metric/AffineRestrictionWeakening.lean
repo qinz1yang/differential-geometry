@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

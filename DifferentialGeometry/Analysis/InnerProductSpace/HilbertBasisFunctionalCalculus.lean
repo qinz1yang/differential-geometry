@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
-@[expose] public section
+public section
 
 section
 

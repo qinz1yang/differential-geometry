@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
-@[expose] public section
+public section
 
 
 noncomputable section

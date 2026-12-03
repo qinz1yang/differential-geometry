@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

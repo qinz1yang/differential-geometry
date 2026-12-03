@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleRea
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

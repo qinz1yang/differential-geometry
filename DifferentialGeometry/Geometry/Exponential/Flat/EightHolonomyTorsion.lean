@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourTorsion
 public import DifferentialGeometry.Geometry.Exponential.Flat.EightDihedralRelations
 public import DifferentialGeometry.Geometry.Exponential.Flat.LargeHolonomyReduction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

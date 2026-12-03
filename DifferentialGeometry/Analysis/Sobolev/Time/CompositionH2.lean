@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

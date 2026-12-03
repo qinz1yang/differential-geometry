@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

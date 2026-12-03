@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

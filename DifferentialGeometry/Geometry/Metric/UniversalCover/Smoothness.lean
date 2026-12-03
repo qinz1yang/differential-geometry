@@ -8,7 +8,7 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Topology.Covering.Smooth.Manifold
 
-@[expose] public section
+public section
 
 open Set Function Filter Bundle
 open scoped Topology ContDiff Manifold

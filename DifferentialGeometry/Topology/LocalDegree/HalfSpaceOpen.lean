@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.HalfSpace
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped Topology

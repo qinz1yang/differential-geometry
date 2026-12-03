@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 
-@[expose] public section
+public section
 
 open Set
 

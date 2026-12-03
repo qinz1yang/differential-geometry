@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

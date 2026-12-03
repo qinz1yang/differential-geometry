@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import DifferentialGeometry.Topology.Embedding.TangentLift
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 
-@[expose] public section
+public section
 
 open Manifold
 open scoped ContDiff

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Compactness.EventualInjectivity
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 public import DifferentialGeometry.Topology.UniformConvergence.Injectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

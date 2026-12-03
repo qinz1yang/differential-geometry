@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRayRegularity
 public import DifferentialGeometry.Geometry.Neck.FiniteHornLimitPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

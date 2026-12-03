@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 
-@[expose] public section
+public section
 
 open Set Topology
 

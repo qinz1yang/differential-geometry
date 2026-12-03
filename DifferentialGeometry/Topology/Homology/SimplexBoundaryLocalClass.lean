@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
 public import DifferentialGeometry.Topology.Homology.CubeLocalClass
 public import DifferentialGeometry.Topology.VanKampen.Representative
 
-@[expose] public section
+public section
 
 noncomputable section
 

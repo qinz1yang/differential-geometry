@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Topology.Manifold.Corner
 public import DifferentialGeometry.Topology.Manifold.Corner.DefiningFunctions
 
-@[expose] public section
+public section
 
 noncomputable section
 

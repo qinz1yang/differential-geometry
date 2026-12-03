@@ -13,7 +13,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Topology.Algebra.Group.Defs
 
-@[expose] public section
+public section
 
 open Set
 

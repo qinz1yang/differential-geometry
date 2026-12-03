@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeChain
 
-@[expose] public section
+public section
 
 section MarkedCyclicDiagram
 

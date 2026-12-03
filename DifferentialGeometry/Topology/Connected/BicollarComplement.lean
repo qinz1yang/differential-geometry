@@ -9,7 +9,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Connected.BicollarSeparation
 public import DifferentialGeometry.Topology.Connected.ClosedCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

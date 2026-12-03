@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceIsolation
 public import DifferentialGeometry.Topology.Compactness.Tube
 
-@[expose] public section
+public section
 
 open Set Topology
 

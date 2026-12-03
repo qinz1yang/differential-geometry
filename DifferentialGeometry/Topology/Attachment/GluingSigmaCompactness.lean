@@ -4,7 +4,7 @@ public import Mathlib.Topology.Gluing
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Topology.Attachment.TransitionGluing
 
-@[expose] public section
+public section
 
 open Set
 

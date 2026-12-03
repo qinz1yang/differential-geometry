@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.Subpath
 
-@[expose] public section
+public section
 
 noncomputable section
 

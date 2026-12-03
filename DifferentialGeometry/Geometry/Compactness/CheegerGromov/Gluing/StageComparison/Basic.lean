@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Sta
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Map
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

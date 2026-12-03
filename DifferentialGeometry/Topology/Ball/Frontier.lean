@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Tactic.NormNum.Basic
 public import DifferentialGeometry.Topology.Connected.BallComplement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

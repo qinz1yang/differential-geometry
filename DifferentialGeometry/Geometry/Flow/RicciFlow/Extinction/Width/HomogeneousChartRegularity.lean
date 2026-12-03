@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

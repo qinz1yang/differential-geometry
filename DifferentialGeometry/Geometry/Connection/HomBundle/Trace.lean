@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Cova
 public import DifferentialGeometry.Geometry.Connection.HomBundle.General
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

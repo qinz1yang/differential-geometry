@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 import all DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Morse
 

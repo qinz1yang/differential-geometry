@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

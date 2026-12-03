@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.ClosedInterval
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
 
-@[expose] public section
+public section
 
 section
 open Set Function Bundle

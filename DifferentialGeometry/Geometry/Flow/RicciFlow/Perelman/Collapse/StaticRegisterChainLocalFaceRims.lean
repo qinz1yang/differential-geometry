@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Sta
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFaces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

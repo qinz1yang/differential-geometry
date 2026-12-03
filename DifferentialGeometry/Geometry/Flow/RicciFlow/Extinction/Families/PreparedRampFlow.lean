@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampLength
 
-@[expose] public section
+public section
 
 section
 

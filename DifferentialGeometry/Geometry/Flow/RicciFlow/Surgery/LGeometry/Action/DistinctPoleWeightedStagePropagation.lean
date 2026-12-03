@@ -15,7 +15,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CostSemicontinuity
 import all DifferentialGeometry.Topology.Semicontinuity.Infimum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

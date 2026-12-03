@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Linear.Reciprocal
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

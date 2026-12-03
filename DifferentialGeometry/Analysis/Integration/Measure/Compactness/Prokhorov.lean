@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
-@[expose] public section
+public section
 
 open Set Filter TopologicalSpace
 open scoped CompactlySupported ENNReal NNReal Topology

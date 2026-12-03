@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Topology.ContinuousMap.CompactRange
 public import DifferentialGeometry.Topology.MetricSpace.DenseExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

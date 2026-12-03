@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPuncturedSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexOperations
 
-@[expose] public section
+public section
 
 open Set Topology
 

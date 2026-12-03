@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 public import DifferentialGeometry.Geometry.Metric.ParameterDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
-@[expose] public section
+public section
 section CommonProjection
 
 set_option autoImplicit false

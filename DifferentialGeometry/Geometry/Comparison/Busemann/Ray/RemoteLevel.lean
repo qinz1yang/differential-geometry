@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 public import DifferentialGeometry.Geometry.Curvature.Nonnegative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

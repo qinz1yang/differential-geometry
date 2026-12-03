@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

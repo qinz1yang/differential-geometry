@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Boundary.ModelExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

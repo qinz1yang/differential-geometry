@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

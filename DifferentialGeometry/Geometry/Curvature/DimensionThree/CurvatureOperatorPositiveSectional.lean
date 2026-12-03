@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

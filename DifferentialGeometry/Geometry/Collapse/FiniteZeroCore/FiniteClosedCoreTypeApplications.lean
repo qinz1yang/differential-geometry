@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTypeConclusions
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

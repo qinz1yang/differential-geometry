@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Topology.Manifold.Gluing.PartitionOfUnity
 public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.Coordinates
 
-@[expose] public section
+public section
 
 section
 

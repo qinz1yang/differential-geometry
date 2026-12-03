@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
-@[expose] public section
+public section
 
 noncomputable section
 

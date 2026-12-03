@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces
 public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.CheegerGromovCompactness

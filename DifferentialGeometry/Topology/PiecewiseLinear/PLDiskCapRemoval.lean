@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheo
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 
-@[expose] public section
+public section
 
 open Set
 

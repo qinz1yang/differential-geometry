@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Floor.Semiring
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 public import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

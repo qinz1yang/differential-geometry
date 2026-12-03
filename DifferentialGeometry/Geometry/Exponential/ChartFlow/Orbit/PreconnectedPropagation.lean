@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentL
 public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

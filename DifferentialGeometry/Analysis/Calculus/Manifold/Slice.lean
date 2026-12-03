@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Topology.Basic
 
-@[expose] public section
+public section
 
 section SliceSmoothness
 

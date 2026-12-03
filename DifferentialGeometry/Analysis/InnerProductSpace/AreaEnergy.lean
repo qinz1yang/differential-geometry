@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Real.Sqrt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

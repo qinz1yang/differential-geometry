@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeckTopScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubWindow
 
-@[expose] public section
+public section
 
 section
 

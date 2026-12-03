@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
 
-@[expose] public section
+public section
 
 open Set
 

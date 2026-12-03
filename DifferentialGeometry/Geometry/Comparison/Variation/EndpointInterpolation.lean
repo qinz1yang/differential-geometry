@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold Topology

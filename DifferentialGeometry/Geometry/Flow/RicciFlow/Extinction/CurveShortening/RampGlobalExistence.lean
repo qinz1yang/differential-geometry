@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

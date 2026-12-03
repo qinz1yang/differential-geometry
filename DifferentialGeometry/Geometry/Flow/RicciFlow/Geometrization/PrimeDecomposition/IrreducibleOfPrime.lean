@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivativ
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Irreducible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

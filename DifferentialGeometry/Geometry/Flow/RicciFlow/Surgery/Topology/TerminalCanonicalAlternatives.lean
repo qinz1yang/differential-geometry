@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IsLUB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
 
-@[expose] public section
+public section
 
 noncomputable section
 

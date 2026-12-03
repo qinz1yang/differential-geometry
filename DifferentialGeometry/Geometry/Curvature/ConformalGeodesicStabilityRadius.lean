@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.StabilityRadius
 public import DifferentialGeometry.Geometry.Conformal.ConformalGeodesicStabilityGE
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalScalarComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

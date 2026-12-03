@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function Topology

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowRad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapSeparation
 
-@[expose] public section
+public section
 
 section
 

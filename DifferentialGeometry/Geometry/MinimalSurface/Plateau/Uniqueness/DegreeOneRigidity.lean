@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.FactorRigidity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

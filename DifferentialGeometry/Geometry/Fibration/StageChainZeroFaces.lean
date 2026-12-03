@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSubleve
 public import DifferentialGeometry.Geometry.Fibration.StageChainZeroBlock
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

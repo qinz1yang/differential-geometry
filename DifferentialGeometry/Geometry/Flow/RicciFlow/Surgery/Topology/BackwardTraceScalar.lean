@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Neck.BufferedRotation
 public import DifferentialGeometry.Geometry.Neck.Orientation
 
-@[expose] public section
+public section
 
 section BackwardTraceScalarMonotonicitySource
 

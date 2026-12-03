@@ -6,7 +6,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
-@[expose] public section
+public section
 
 noncomputable section
 

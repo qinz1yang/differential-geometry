@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

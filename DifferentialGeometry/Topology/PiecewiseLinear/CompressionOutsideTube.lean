@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutside
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThroughTube
 public import Mathlib.Topology.Constructions
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

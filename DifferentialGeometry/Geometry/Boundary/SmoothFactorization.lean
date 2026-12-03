@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.LevelComponents
 public import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

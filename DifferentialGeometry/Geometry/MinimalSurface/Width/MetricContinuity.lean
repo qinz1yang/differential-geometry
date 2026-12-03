@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.FamilyComparison
 public import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

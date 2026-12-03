@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Estimates.ProfileBounds
 public import DifferentialGeometry.Analysis.Estimates.WindowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

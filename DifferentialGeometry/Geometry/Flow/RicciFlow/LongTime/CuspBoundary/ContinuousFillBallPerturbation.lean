@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillCurvature
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -17,7 +17,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.LocalIntegralCurve
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
 
-@[expose] public section
+public section
 
 section
 

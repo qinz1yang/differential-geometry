@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 public import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
 
-@[expose] public section
+public section
 
 noncomputable section
 

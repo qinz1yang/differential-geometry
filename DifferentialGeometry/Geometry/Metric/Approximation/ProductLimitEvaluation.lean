@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinateApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

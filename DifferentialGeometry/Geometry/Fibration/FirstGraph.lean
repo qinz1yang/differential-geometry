@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.HeightComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

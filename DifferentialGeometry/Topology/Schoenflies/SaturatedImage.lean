@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.ContinuousMap.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

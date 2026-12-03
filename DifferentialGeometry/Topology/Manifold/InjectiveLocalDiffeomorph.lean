@@ -12,7 +12,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology Manifold

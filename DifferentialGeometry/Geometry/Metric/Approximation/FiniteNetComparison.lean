@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
 
-@[expose] public section
+public section
 
 namespace GromovHausdorff
 

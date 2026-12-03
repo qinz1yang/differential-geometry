@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

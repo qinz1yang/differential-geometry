@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedFillingCoordin
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianDiskNormalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianGraphClass
 
-@[expose] public section
+public section
 
 open Set
 

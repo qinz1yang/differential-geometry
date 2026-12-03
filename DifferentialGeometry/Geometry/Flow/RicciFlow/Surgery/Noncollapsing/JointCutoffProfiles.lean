@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Order.CommonProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Order
 

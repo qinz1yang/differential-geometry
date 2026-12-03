@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
 
-@[expose] public section
+public section
 
 noncomputable section
 

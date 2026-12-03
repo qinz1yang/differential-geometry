@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

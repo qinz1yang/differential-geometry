@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

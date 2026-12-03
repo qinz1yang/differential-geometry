@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
-@[expose] public section
+public section
 
 section
 

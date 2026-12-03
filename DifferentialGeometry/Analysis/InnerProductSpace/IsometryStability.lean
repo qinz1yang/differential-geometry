@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Algebra.Order.Chebyshev
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

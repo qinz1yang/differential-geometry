@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 
-@[expose] public section
+public section
 
 section
 

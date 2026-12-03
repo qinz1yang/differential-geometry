@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 

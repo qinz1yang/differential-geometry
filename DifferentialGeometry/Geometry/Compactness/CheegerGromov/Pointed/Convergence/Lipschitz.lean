@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

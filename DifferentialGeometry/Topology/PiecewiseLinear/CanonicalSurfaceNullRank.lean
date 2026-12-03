@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceTraceLocality
 
-@[expose] public section
+public section
 
 open Set Topology
 

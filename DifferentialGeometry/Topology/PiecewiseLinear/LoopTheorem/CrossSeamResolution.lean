@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCa
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution.Defs
 
-@[expose] public section
+public section
 
 open Set
 

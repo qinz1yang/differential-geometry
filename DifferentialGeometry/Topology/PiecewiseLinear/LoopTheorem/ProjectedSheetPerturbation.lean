@@ -59,7 +59,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Propagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IndexEstimate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
 
-@[expose] public section
+public section
 
 noncomputable section
 

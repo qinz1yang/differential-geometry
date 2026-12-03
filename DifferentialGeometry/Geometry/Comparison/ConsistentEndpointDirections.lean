@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.HingeDirections
 public import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

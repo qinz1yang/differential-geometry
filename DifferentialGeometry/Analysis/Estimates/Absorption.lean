@@ -6,7 +6,7 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.MetricSpace.HolderNorm
 public import Mathlib.Topology.MetricSpace.Snowflaking
 
-@[expose] public section
+public section
 
 noncomputable section
 

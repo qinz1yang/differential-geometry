@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Covering.Basic
 public import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Topology

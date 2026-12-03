@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

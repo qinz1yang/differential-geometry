@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BaseChart
 public import DifferentialGeometry.Topology.Manifold.ProductChart
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

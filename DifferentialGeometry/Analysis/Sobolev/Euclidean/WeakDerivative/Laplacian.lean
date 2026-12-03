@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 public import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory InnerProductSpace

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparis
 public import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

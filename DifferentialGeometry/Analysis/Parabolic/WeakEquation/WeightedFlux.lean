@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped BigOperators

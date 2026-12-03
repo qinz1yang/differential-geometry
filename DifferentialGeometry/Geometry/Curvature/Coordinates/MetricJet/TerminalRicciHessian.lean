@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivat
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

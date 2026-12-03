@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompa
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

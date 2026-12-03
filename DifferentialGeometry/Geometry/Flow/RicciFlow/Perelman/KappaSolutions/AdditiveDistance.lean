@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCompa
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.MovingEndpoints
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

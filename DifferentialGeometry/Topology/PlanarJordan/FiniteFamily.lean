@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.Plane
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-@[expose] public section
+public section
 
 open Set
 

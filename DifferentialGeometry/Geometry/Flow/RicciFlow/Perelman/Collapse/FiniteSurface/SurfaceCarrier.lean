@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

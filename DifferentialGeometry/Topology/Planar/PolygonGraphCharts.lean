@@ -33,7 +33,7 @@ public import DifferentialGeometry.Analysis.Convex.AffineHalfspace
 public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
 public import DifferentialGeometry.Topology.PlanarJordan.Regions
 
-@[expose] public section
+public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
 

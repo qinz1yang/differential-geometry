@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Convergence
 public import DifferentialGeometry.Analysis.ODE.Flow.VariationalBounds
 public import DifferentialGeometry.Analysis.ODE.Stability.Tube
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE.Flow
 

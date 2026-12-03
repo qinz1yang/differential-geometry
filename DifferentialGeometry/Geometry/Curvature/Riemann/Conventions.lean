@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

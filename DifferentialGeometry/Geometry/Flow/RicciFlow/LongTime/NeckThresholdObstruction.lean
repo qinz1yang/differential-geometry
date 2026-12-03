@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

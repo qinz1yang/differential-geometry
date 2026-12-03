@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import DifferentialGeometry.Topology.Manifold.ModelTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

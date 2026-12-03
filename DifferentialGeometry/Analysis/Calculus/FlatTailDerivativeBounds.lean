@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter

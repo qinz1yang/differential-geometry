@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ClosedUnion
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.FinCases
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

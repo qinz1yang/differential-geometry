@@ -4,7 +4,7 @@ public import Mathlib.Order.Filter.Finite
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Topology.PartitionOfUnity
 
-@[expose] public section
+public section
 
 section
 

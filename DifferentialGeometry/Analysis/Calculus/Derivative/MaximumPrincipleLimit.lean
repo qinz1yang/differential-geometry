@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
-@[expose] public section
+public section
 section SuperlevelMonotonicity
 
 set_option autoImplicit false

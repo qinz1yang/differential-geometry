@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

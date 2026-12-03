@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RawFaceNeigh
 public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

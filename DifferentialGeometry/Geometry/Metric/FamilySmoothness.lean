@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

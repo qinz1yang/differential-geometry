@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VanKampen.Generation
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Planar.TriangleSmoothCore
 public import DifferentialGeometry.Topology.PlanarJordan.FiniteDiskReplacement
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

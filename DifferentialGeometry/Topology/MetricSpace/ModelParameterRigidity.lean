@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

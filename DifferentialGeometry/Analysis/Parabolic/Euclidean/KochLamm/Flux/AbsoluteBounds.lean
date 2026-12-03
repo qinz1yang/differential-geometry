@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Pi
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Cover
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Shell
 
-@[expose] public section
+public section
 
 section
 

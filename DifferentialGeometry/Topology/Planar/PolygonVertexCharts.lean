@@ -8,7 +8,7 @@ public import Mathlib.Tactic.FunProp
 public import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
-@[expose] public section
+public section
 
 section
 open Set Metric

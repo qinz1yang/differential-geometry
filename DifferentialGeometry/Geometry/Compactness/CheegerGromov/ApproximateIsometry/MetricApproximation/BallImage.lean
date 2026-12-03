@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Monotonicity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingGeometry
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

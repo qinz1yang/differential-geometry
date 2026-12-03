@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Bounde
 public import DifferentialGeometry.Topology.Compactness.Interval
 public import DifferentialGeometry.Topology.MetricSpace.IntervalGrid
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

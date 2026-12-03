@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hom
 public import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

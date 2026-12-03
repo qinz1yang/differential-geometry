@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

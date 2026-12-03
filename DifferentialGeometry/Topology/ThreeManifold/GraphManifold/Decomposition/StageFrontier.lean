@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.Maps.ClosedMap
 public import DifferentialGeometry.Topology.RelativeInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

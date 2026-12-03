@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

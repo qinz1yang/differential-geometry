@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.Decomposition
 public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

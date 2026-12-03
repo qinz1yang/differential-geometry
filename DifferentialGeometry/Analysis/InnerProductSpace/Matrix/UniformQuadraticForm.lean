@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 namespace Matrix
 

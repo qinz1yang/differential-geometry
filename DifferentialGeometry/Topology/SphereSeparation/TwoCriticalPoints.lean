@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Handle.QuadraticCapsule
 public import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
 public import DifferentialGeometry.Topology.SphereSeparation.HeightDiskFamily
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

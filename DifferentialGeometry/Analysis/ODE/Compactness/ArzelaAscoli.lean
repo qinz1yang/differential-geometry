@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

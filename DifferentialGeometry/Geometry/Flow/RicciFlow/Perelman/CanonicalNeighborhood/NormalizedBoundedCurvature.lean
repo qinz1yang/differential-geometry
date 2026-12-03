@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedNeckSequence
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

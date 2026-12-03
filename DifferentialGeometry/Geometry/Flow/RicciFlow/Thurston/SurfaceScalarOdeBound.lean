@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Join
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

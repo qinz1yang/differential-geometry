@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

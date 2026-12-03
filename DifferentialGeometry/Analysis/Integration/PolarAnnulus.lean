@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import DifferentialGeometry.Analysis.Integration.Polar
 
-@[expose] public section
+public section
 section
 
 noncomputable section

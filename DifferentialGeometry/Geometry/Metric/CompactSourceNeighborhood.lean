@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 
-@[expose] public section
+public section
 
 section
 

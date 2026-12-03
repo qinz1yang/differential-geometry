@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
 public import DifferentialGeometry.Analysis.Calculus.ExpBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

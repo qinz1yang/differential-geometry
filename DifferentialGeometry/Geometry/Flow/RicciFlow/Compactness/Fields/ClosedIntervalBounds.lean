@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.So
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciPairing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

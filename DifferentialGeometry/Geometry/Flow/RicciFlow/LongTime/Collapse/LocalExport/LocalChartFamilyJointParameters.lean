@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyRowTolerances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyToleranceParameters
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

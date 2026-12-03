@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoCollapsedBoundaryArc
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

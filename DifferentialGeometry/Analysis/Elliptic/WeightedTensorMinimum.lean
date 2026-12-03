@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

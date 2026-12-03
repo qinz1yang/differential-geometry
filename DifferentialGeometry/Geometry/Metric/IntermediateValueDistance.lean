@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

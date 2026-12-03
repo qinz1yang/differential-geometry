@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

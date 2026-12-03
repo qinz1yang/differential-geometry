@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Nat.Nth
 
-@[expose] public section
+public section
 
 open Set
 

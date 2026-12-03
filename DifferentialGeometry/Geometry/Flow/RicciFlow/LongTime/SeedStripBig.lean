@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

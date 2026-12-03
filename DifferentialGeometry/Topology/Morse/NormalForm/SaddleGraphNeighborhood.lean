@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
 public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
 
-@[expose] public section
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

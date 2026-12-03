@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

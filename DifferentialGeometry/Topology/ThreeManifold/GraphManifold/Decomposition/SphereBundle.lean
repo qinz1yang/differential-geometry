@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleClassification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

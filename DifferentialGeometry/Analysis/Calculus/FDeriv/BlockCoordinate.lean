@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Normed.FiniteBlock
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

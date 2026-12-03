@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 
-@[expose] public section
+public section
 
 section
 

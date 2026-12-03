@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 open Filter Set
 

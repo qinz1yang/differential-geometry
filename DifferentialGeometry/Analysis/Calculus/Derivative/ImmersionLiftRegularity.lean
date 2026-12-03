@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 

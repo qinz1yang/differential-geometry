@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

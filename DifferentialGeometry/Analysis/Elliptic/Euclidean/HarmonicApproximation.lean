@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Wea
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
 public import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
 
-@[expose] public section
+public section
 
 noncomputable section
 

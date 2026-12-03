@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

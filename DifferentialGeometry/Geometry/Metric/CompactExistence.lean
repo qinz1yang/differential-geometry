@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Construction.Existence
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

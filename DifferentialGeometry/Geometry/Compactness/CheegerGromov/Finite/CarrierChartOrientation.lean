@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

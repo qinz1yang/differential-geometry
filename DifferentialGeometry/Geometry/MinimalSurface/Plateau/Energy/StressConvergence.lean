@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Radial
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

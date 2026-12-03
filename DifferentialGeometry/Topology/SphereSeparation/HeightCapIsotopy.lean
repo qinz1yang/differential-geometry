@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
 public import DifferentialGeometry.Topology.SphereSeparation.HeightCapVelocity
 public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

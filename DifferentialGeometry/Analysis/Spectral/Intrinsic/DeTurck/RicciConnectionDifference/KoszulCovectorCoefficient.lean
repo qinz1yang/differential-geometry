@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
-@[expose] public section
+public section
 
 noncomputable section
 

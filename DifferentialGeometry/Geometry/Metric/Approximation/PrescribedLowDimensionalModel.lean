@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomi
 public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedCoordinateConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Metric

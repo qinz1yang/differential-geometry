@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphEx
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

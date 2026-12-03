@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchInjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedCell
 
-@[expose] public section
+public section
 
 open Set Topology
 

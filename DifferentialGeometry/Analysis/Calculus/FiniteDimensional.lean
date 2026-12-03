@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace Analysis

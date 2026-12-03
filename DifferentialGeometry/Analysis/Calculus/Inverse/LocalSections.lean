@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Data.Set.Function
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

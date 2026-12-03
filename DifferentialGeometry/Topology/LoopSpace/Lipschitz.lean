@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Covering.FiniteOrderedFiber
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function

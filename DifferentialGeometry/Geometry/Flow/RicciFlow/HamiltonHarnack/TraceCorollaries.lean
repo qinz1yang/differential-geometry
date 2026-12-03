@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Trace
 public import DifferentialGeometry.Analysis.Convex.QuadraticOptimization
 public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Convex
 

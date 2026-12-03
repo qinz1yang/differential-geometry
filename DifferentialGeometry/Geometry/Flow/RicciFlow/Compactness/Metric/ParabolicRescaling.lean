@@ -43,7 +43,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

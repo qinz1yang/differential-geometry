@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataDiagonal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

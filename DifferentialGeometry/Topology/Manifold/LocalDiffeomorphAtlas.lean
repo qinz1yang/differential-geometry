@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

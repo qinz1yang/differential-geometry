@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
 
-@[expose] public section
+public section
 
 noncomputable section
 

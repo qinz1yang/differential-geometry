@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingField
 
-@[expose] public section
+public section
 
 open Set Filter
 

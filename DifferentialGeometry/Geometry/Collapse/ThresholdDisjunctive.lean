@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Collapse.GraphManifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

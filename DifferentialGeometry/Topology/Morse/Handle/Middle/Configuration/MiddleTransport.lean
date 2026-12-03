@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFie
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
 public import DifferentialGeometry.Topology.Order.FinsetBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

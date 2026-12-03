@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
 public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
 public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 
-@[expose] public section
+public section
 
 open Set
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSubcomplex
 
-@[expose] public section
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

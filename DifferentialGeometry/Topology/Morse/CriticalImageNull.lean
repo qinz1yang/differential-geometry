@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Boundary.InwardVector
 public import DifferentialGeometry.Geometry.Boundary.LocalFlow
 public import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

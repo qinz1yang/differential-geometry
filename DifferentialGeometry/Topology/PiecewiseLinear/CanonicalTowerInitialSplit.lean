@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerDiskPa
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamPolyhedral
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

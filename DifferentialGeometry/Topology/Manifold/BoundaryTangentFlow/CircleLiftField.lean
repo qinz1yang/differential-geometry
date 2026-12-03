@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodT
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldExhaustion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

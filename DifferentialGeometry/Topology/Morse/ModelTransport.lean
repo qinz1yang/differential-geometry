@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 public import DifferentialGeometry.Topology.Morse.CriticalPoint
 public import DifferentialGeometry.Topology.Morse.HessianNaturality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

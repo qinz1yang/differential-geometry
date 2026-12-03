@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
 public import DifferentialGeometry.Analysis.Integration.PlaneScaling
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 
-@[expose] public section
+public section
 
 section
 

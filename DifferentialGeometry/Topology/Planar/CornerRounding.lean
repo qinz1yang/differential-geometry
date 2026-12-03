@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.DisjointSupport
 public import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
 public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 
-@[expose] public section
+public section
 
 section
 open scoped ContDiff Manifold

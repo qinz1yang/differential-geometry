@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
-@[expose] public section
+public section
 
 section
 

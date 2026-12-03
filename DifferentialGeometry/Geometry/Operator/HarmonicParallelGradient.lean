@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Geometry.Curvature.Bochner.HarmonicGradient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

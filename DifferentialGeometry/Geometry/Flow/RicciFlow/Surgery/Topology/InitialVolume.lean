@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

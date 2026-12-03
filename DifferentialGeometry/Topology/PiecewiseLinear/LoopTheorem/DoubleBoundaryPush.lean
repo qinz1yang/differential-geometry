@@ -20,8 +20,8 @@ public import Mathlib.Combinatorics.Graph.Maps
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Separation.Connected
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 open Set
 

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.We
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

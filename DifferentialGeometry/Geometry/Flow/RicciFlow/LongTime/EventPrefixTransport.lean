@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.GoodCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

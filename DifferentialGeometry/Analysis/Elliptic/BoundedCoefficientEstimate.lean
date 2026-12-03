@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannOutward
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 

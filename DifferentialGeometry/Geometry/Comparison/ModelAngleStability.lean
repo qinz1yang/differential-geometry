@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

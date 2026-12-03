@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Asymptotics
 public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 
-@[expose] public section
+public section
 
 open Filter
 

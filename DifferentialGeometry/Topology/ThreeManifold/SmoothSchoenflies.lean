@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.CylinderCapSaddles
 public import DifferentialGeometry.Topology.SphereSeparation.OneSaddle
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

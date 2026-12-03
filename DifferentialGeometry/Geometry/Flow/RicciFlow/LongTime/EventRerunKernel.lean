@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescalingTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyDecoupledExclusion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

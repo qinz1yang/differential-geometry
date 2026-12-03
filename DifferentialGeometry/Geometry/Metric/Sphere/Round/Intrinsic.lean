@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

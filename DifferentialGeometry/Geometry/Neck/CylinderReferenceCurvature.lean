@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Cylinder
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

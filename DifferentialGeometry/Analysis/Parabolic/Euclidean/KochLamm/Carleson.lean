@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
 
-@[expose] public section
+public section
 
 noncomputable section
 

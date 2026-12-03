@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

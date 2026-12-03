@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Force
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

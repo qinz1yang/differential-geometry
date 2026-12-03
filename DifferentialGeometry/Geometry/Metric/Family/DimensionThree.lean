@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReacti
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

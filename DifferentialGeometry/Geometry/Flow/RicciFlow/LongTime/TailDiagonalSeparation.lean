@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationResidual
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

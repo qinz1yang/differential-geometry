@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.HorizontalLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

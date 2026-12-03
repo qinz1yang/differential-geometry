@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

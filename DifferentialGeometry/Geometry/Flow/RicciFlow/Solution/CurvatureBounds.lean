@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
-@[expose] public section
+public section
 
 noncomputable section
 

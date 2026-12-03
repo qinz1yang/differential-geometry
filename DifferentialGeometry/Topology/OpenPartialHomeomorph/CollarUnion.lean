@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 open Set
 

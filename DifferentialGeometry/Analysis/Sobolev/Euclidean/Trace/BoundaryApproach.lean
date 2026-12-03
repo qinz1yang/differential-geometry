@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDeriva
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
 public import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
 
-@[expose] public section
+public section
 
 section
 

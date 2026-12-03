@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

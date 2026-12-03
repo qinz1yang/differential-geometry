@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Data.Finset.Lattice.Fold
 
-@[expose] public section
+public section
 
 namespace Set
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Subpath
 
-@[expose] public section
+public section
 
 open Set Topology
 

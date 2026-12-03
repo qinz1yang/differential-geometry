@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

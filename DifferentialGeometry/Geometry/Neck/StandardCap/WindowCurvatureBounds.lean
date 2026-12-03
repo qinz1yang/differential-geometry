@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold Function DifferentialGeometry

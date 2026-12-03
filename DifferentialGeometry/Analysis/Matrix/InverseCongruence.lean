@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-@[expose] public section
+public section
 
 section
 

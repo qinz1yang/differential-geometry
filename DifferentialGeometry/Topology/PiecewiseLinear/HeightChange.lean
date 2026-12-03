@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
 public import DifferentialGeometry.Geometry.Metric.Path.Length
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

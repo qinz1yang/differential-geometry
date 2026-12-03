@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

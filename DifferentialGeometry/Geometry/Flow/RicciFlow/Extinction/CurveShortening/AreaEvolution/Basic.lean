@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ExponentialComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 
-@[expose] public section
+public section
 
 noncomputable section
 

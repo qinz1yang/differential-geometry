@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.RadiusFreeDifference
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

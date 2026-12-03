@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

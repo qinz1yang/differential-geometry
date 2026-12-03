@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Analysis.ODE.Flow.Transverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

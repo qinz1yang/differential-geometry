@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 theorem ContDiff.fderiv_fderiv_prodMk_right_apply
     {𝕜 T E F : Type*} [NontriviallyNormedField 𝕜]

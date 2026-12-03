@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

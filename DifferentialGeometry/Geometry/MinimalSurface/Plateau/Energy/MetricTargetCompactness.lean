@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
 
-@[expose] public section
+public section
 
 section
 

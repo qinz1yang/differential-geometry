@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
 public import DifferentialGeometry.Geometry.Metric.Coordinates.FrameBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

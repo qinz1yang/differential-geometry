@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 public import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
 
-@[expose] public section
+public section
 
 open scoped Manifold BigOperators ContDiff
 

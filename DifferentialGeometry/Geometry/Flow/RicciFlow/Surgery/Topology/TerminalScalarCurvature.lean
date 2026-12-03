@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
-@[expose] public section
+public section
 
 open Set Filter Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness

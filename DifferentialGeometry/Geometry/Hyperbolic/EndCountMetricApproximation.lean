@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.Stability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

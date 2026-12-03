@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciA
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

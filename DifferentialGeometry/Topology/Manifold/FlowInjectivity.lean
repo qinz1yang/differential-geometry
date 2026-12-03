@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
 public import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalRicci
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

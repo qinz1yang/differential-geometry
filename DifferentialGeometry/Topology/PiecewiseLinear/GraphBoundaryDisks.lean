@@ -36,7 +36,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestric
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 
-@[expose] public section
+public section
 
 open Set
 

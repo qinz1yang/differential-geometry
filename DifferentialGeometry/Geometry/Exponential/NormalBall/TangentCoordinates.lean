@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold

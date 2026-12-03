@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Connected.SeparatingComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 
-@[expose] public section
+public section
 
 open Set
 

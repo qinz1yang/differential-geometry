@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

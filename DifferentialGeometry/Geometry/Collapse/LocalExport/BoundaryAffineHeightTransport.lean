@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 import all DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

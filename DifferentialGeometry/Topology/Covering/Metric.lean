@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.Ring.Star
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactInnermostReturn
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingReturn
 
-@[expose] public section
+public section
 
 open Set Topology
 

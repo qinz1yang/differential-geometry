@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

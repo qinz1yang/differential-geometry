@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndi
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

@@ -4,7 +4,7 @@ public import Mathlib.Tactic.FinCases
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
 public import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

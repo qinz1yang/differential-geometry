@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
 public import DifferentialGeometry.Analysis.InnerProductSpace.OperatorPerturbation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

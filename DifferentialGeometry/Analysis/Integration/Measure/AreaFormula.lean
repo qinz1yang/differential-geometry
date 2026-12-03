@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

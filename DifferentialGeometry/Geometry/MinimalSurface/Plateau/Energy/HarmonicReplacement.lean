@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Convex.CoordinateBox
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

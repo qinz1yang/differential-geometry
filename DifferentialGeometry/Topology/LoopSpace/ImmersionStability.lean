@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.ProdWithin
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-@[expose] public section
+public section
 
 noncomputable section
 

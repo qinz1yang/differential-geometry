@@ -28,7 +28,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedd
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
-@[expose] public section
+public section
 
 open Set
 

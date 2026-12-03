@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdg
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

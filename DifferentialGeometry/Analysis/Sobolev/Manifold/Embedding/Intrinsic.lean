@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

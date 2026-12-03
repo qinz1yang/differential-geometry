@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

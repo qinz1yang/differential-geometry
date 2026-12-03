@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

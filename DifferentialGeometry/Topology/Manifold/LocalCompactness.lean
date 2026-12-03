@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Metrizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

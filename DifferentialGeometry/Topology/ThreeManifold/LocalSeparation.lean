@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.Compactness.UniformAvoidance
 
-@[expose] public section
+public section
 
 section PrimitiveCurveJordan
 

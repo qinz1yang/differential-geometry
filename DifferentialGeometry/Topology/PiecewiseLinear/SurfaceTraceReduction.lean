@@ -26,7 +26,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.MetricSpace.BoundedFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 
-@[expose] public section
+public section
 
 section
 open Set

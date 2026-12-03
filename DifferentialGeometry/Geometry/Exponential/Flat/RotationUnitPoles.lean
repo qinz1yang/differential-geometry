@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

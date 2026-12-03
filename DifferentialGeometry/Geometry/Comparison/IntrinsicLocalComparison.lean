@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
 public import DifferentialGeometry.Topology.MetricSpace.RoughDimension
 public import DifferentialGeometry.Topology.MetricSpace.RoughDimensionCompactness
 
-@[expose] public section
+public section
 
 section
 

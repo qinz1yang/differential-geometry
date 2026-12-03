@@ -4,7 +4,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 
-@[expose] public section
+public section
 
 section
 

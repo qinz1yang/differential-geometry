@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
-@[expose] public section
+public section
 
 open Set Topology
 

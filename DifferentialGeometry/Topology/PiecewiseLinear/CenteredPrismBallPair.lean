@@ -29,7 +29,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
 
-@[expose] public section
+public section
 
 open Set Topology
 

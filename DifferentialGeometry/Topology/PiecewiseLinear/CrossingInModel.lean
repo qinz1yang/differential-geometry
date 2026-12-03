@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborh
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelCrossingPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
 
-@[expose] public section
+public section
 
 open Set Topology
 

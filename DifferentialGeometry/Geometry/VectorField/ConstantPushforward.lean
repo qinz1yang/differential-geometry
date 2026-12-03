@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

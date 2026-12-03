@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 open Set Topology
 

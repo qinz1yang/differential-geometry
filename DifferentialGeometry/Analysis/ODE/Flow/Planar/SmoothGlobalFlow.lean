@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 public import DifferentialGeometry.Analysis.ODE.Flow.Complete
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology

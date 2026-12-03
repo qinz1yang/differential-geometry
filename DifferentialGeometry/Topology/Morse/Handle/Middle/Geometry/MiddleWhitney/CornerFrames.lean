@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
 public import DifferentialGeometry.Geometry.Bundle.Kernel.ConstantRank.ContinuousFrame
 public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

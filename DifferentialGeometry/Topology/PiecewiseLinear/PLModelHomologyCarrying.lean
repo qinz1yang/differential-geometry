@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContinuousMap

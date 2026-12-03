@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualCells
 
-@[expose] public section
+public section
 
 open Set
 

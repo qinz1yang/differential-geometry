@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Metric.WeakLength
 public import DifferentialGeometry.Topology.Manifold.LocalCompactness
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

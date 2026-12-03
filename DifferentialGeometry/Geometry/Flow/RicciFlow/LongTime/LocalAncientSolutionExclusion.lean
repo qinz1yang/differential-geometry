@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusionFromCompactness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

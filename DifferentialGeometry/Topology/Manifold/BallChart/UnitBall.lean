@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff Topology

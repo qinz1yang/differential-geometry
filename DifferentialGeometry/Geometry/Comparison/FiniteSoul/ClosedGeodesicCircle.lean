@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

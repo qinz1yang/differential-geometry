@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

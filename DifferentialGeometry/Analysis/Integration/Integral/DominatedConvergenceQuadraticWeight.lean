@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Tauto
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

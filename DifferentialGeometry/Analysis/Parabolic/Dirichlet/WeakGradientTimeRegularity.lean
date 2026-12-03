@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRes
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

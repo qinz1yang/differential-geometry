@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFaceSphereOrTorus
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

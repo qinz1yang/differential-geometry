@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

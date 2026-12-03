@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

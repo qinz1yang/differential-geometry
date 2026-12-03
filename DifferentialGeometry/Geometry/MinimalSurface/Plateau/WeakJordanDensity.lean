@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.LoopLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceLiftLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

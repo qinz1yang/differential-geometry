@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Cellular.CellularCollapse
 public import DifferentialGeometry.Topology.Cellular.CellularFiber
 public import DifferentialGeometry.Topology.Schoenflies.OpenEmbeddingCollapse
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

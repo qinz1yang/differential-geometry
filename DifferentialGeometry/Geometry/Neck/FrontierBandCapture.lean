@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 
-@[expose] public section
+public section
 
 noncomputable section
 

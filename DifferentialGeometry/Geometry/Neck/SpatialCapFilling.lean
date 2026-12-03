@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Topology.Connected.ComponentFilling
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold

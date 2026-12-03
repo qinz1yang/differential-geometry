@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleQuadraticVe
 public import DifferentialGeometry.Topology.SphereSeparation.HeightCapComponent
 public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

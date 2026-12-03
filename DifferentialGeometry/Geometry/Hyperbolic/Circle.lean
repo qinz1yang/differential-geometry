@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Linear
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

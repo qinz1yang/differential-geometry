@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalAnnularChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCirclePair
 
-@[expose] public section
+public section
 
 open Set Topology
 

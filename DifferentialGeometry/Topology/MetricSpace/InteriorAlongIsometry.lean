@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Order.CompleteLatticeIntervals
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 open Set
 

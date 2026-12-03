@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircle
 public import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

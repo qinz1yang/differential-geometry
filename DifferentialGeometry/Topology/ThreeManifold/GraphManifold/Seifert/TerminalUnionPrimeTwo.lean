@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

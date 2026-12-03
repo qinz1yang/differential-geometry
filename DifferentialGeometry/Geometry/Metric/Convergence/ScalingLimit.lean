@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

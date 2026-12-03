@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 public import DifferentialGeometry.Analysis.Calculus.CompactBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

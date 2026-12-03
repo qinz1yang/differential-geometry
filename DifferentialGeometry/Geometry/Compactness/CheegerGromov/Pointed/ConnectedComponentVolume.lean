@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponent
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter DifferentialGeometry

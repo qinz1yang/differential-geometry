@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Lp.Product
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
-@[expose] public section
+public section
 
 noncomputable section
 

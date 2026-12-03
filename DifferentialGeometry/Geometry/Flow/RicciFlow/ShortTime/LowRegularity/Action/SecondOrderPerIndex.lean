@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.SecondOrderAction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 

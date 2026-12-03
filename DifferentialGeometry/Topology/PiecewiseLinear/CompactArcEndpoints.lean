@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphSimplexCofaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
 
-@[expose] public section
+public section
 
 open Set
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

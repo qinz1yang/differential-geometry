@@ -15,7 +15,7 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

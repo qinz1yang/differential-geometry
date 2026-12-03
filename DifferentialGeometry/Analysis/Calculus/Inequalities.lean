@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Order.SetNotation
 
-@[expose] public section
+public section
 
 noncomputable section
 

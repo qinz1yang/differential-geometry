@@ -5,7 +5,7 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

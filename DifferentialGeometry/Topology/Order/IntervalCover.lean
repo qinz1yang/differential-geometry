@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Algebra.Field.GeomSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

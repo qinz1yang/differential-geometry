@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 
-@[expose] public section
+public section
 
 open Set Topology
 

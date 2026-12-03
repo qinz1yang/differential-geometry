@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOne
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 public import DifferentialGeometry.Geometry.Metric.CoarseBorder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

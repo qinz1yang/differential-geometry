@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

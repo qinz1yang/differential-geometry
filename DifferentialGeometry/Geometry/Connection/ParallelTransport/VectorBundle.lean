@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

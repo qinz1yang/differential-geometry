@@ -5,7 +5,7 @@ public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold Topology

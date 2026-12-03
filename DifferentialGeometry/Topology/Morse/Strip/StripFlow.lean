@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.StripFlow.Defs
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import Mathlib.Analysis.Convex.Exposed
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

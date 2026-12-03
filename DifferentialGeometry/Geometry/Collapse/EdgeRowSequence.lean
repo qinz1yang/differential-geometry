@@ -22,7 +22,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowHeight
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

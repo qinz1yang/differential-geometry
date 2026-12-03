@@ -5,7 +5,7 @@ public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Topology.Basic
 public import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 
-@[expose] public section
+public section
 
 open Filter Topology
 

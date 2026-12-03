@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
-@[expose] public section
+public section
 
 noncomputable section
 

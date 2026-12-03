@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbat
 public import DifferentialGeometry.Geometry.Curvature.ScalarTrace
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

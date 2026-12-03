@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigro
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongPair
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 
-@[expose] public section
+public section
 
 section
 

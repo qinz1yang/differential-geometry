@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalizatio
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

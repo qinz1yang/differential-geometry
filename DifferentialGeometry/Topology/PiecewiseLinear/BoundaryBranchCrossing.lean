@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
 
-@[expose] public section
+public section
 
 section
 

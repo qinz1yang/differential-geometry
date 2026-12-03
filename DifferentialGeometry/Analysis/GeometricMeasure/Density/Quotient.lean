@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Measure
 
-@[expose] public section
+public section
 
 noncomputable section
 

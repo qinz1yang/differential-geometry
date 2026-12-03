@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Stat
 public import DifferentialGeometry.Topology.Connected.Sum
 public import DifferentialGeometry.Analysis.Estimates.Telescoping
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

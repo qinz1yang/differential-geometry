@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

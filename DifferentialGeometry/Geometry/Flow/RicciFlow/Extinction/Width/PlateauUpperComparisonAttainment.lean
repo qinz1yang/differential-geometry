@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
 public import DifferentialGeometry.Analysis.Order.Approximation
 
-@[expose] public section
+public section
 
 noncomputable section
 

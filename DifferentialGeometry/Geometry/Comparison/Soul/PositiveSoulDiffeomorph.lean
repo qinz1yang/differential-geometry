@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Geodesic.Germs
 public import DifferentialGeometry.Geometry.Metric.CompletenessOfMetricNorm
 
-@[expose] public section
+public section
 
 section PointNormalBundle
 

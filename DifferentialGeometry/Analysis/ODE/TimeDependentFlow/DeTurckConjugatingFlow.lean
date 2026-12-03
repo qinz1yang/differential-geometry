@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtens
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Pullback
 

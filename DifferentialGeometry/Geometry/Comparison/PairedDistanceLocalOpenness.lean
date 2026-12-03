@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

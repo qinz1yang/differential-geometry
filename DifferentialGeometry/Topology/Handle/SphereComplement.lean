@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Handle.SphereNormalization
 public import DifferentialGeometry.Topology.Manifold.StereographicChart
 public import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 open scoped EuclideanSpace

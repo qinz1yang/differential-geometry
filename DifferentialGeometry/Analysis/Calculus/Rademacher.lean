@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Topology

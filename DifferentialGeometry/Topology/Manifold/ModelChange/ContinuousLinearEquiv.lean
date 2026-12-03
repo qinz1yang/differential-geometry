@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LinearModelChange
 public import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

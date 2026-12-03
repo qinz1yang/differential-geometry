@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

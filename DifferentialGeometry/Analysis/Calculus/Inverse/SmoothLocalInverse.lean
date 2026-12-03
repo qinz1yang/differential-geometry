@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

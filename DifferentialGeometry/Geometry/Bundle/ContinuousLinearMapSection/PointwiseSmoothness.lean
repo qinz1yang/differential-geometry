@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

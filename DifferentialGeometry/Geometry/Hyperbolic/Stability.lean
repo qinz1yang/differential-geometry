@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
 public import DifferentialGeometry.Geometry.Metric.Approximation.Maps
 public import DifferentialGeometry.Topology.MetricSpace.CompactSup
 
-@[expose] public section
+public section
 
 noncomputable section
 

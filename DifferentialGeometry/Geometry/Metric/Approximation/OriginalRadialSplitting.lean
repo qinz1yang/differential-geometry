@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

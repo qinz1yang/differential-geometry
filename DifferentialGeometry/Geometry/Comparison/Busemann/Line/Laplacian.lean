@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Laplacian
 public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
 public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

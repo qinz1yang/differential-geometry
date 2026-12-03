@@ -8,7 +8,7 @@ public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Metric.Pullback.Composition
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

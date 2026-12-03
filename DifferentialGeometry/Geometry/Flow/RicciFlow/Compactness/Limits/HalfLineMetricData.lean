@@ -33,7 +33,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

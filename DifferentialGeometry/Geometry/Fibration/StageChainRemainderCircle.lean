@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCover
 public import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

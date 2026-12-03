@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

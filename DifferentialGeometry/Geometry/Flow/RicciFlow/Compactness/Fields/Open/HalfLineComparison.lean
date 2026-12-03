@@ -38,7 +38,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

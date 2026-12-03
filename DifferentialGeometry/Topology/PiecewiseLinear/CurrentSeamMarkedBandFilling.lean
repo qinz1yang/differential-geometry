@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCollaredFilli
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentPairedFillingSeamNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

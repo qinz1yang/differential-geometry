@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.S
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

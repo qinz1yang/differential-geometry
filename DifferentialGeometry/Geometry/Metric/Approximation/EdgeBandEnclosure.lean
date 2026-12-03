@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

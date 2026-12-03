@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
 
-@[expose] public section
+public section
 
 noncomputable section
 

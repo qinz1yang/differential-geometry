@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEqu
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

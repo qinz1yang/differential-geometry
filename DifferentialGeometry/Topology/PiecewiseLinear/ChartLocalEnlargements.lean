@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEnlargement
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

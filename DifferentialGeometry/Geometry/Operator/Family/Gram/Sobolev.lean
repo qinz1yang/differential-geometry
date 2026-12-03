@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.CoerciveEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

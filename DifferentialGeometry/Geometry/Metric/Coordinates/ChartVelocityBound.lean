@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

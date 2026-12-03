@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

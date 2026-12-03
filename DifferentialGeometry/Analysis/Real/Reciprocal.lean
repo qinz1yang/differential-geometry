@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Linarith.Frontend
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

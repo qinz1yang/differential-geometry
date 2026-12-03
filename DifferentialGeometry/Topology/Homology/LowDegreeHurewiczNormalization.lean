@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFr
 public import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
 
-@[expose] public section
+public section
 
 noncomputable section
 

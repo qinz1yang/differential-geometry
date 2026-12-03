@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinder
 public import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

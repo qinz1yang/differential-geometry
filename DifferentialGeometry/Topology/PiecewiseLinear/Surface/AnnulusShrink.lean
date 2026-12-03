@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 
-@[expose] public section
+public section
 
 open Set Metric Topology Schoenflies
 

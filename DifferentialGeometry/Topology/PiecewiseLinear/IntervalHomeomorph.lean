@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
-@[expose] public section
+public section
 
 open Set
 

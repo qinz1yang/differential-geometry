@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

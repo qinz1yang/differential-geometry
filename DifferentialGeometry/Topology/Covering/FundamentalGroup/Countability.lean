@@ -9,7 +9,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 public import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
 
-@[expose] public section
+public section
 
 open Set Function
 

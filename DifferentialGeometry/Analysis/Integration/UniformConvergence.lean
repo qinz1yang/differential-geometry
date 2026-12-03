@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.InteriorRestriction
 public import DifferentialGeometry.Topology.Morse.SublevelDeformation
 public import DifferentialGeometry.Topology.Morse.SublevelRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import Mathlib.Topology.Homotopy.Equiv
 
-@[expose] public section
+public section
 
 open CategoryTheory AlgebraicTopology
 

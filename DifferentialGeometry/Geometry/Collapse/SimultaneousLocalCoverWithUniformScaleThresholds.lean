@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignmentReordered
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

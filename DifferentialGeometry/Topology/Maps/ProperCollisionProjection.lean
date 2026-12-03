@@ -4,7 +4,7 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.LocalAtTarget
 public import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

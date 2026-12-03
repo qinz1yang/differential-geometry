@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Abel
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 

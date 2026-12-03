@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Metric.LocalPullDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

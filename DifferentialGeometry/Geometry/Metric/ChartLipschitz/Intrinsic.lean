@@ -4,7 +4,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

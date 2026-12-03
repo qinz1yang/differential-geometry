@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import Mathlib.RingTheory.IntegralDomain
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

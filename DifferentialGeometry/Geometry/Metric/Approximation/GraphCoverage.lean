@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

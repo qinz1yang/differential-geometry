@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

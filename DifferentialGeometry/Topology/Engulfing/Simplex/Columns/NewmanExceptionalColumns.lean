@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPoly
 public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalIntersection
 public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

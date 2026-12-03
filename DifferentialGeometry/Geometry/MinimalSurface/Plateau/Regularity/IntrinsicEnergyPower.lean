@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryPower
 
-@[expose] public section
+public section
 
 section
 

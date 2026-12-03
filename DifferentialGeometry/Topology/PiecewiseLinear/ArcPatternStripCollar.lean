@@ -9,7 +9,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

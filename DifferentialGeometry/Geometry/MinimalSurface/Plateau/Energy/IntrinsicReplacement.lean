@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Topology.MetricSpace.BallPasting
 
-@[expose] public section
+public section
 
 section
 

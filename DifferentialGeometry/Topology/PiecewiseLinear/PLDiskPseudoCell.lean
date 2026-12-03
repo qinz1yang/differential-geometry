@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 
-@[expose] public section
+public section
 
 section
 

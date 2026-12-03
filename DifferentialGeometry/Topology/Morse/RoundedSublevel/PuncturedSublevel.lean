@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
 public import DifferentialGeometry.Topology.Morse.RoundedSublevel.SublevelProfile
 public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -9,7 +9,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

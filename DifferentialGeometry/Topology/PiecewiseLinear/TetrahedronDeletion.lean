@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 
-@[expose] public section
+public section
 
 section
 

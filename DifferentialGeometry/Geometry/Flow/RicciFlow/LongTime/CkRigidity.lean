@@ -23,7 +23,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential

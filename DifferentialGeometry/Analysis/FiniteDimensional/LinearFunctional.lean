@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

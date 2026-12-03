@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Convergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

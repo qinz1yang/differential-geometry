@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff RealInnerProductSpace

@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

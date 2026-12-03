@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PuncturedConnected
 public import Mathlib.Topology.ClusterPt
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

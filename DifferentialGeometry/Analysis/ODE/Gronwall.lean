@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Interval.Set.WithBotTop
 public import DifferentialGeometry.Analysis.ODE.DiniComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

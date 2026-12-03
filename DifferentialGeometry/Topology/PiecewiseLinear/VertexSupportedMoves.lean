@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointSupportedHomeomorphs
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
 
-@[expose] public section
+public section
 
 open Set Function
 

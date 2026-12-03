@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Bundle.RightInverse
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

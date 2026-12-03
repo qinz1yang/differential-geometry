@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorSlice
 public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 
-@[expose] public section
+public section
 
 section
 

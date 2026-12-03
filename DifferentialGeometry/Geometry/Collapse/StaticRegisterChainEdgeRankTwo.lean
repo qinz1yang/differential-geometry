@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRank
 public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

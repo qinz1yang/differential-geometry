@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 public import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory

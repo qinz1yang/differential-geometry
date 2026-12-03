@@ -4,7 +4,7 @@ public import Mathlib.Algebra.EuclideanDomain.Int
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
-@[expose] public section
+public section
 
 noncomputable section
 

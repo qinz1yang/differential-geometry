@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

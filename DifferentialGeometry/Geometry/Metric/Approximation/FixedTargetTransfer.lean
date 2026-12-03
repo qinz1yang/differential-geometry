@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter

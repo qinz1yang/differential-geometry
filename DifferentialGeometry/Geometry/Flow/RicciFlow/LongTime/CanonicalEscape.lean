@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Termin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolumeSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

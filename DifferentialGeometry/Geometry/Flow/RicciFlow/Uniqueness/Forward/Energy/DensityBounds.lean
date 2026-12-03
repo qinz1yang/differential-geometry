@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Connect
 public import DifferentialGeometry.Geometry.Comparison.DifferenceDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

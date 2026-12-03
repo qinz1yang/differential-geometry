@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.ConeRadius
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

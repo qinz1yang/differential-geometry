@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointHessian
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

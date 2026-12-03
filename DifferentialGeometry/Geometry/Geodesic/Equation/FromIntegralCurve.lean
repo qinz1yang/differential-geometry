@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
 
-@[expose] public section
+public section
 
 noncomputable section
 

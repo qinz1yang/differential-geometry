@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexLink
 
-@[expose] public section
+public section
 
 open Set
 

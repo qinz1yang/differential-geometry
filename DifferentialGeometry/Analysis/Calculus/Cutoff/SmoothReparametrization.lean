@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-@[expose] public section
+public section
 
 section
 

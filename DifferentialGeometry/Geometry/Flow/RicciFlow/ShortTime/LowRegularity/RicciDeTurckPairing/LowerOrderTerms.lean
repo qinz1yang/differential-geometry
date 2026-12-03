@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.S
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.VectorFieldBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.MixedConnectionTameBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

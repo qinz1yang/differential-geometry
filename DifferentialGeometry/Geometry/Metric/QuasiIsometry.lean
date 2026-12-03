@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

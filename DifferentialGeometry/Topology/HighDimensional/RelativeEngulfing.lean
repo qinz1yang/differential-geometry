@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.ConnellFromNewman
 public import DifferentialGeometry.Topology.Manifold.CompatibleMetric
 public import DifferentialGeometry.Topology.Manifold.SmoothStructureTransport
 
-@[expose] public section
+public section
 
 universe u
 

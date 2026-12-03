@@ -11,7 +11,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 
-@[expose] public section
+public section
 
 section SimplexAffine
 

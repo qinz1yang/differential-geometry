@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.EMetricSpace.Convergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

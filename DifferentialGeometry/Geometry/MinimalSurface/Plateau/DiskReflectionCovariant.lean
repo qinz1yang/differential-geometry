@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 

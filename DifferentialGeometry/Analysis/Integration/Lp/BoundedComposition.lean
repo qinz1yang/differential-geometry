@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
 
-@[expose] public section
+public section
 
 section
 

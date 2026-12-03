@@ -43,7 +43,7 @@ public import DifferentialGeometry.Topology.HeightRange
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 
-@[expose] public section
+public section
 
 section HeightFilling
 open Set Topology

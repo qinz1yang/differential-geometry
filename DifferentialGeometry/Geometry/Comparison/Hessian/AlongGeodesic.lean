@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.Fix
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

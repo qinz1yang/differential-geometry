@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LocalEqual
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

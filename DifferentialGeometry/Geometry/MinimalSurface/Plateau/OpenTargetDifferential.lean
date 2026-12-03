@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferent
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
-@[expose] public section
+public section
 
 open Bundle Manifold DifferentialGeometry Set
 open DifferentialGeometry.Topology

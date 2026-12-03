@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 public import Mathlib.Tactic.Inclusion.Core.Elab
 
-@[expose] public section
+public section
 
 open Set Topology
 

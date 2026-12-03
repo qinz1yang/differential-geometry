@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

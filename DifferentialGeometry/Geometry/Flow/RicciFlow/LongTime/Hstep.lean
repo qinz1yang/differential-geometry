@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Analysis.ParameterSelection.SlowRadius
 
-@[expose] public section
+public section
 
 section x_descaf_design_110_14
 

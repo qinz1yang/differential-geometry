@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleField
 public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
 public import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeFamily
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff

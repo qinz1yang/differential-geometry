@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

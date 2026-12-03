@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Bundle.Hom.Trace
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

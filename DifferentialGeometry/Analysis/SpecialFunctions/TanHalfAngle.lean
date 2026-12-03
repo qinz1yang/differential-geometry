@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 section
 

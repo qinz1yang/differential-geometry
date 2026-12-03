@@ -6,7 +6,7 @@ Authors: Zhengyang Zhang
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.WeakLimits
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

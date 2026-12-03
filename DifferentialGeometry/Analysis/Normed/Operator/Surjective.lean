@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 section
 

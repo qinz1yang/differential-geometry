@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-@[expose] public section
+public section
 
 open Set
 

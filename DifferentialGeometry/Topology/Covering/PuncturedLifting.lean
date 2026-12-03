@@ -4,7 +4,7 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.NeckChartLeastRicci
 public import DifferentialGeometry.Geometry.VectorField.OpenExtension
 public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

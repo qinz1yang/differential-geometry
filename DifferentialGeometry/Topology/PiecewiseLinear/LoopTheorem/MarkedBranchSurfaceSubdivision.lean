@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Embedded
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceCharts
 
-@[expose] public section
+public section
 
 open Set
 

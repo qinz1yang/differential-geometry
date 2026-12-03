@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
 public import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

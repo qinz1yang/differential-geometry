@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBalls
 
-@[expose] public section
+public section
 
 open Set Topology
 

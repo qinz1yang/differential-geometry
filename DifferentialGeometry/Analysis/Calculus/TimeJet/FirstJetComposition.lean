@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
 
-@[expose] public section
+public section
 
 section
 

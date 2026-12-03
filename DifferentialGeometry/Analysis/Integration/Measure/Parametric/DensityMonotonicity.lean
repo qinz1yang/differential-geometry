@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

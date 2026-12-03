@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Na
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

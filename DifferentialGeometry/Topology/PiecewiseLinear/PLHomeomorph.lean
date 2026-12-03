@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
-@[expose] public section
+public section
 
 open Set Topology
 

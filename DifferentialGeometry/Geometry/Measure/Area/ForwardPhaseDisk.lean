@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSele
 public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
 public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

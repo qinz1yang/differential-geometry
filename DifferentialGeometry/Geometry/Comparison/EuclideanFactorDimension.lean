@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 public import DifferentialGeometry.Geometry.Metric.EuclideanFactorCovering
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -74,7 +74,7 @@ end IsometryEquiv
 
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

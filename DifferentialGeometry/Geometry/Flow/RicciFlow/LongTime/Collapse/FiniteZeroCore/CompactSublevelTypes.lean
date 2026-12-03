@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

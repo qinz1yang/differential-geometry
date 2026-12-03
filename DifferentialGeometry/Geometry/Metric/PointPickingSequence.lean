@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.RiemannianPointPicking
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter Set

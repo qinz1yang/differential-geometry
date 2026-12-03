@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

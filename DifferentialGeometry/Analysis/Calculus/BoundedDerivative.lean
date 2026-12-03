@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.UniformSpace.Cauchy
 
-@[expose] public section
+public section
 
 noncomputable section
 

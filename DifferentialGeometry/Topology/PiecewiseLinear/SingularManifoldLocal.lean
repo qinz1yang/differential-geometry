@@ -26,7 +26,7 @@ public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 open scoped Manifold

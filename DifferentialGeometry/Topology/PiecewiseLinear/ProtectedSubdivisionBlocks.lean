@@ -23,7 +23,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

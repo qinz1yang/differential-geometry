@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PositiveTim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.PositiveTimeUniform
 public import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

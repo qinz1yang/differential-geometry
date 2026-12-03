@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformFlow
 
-@[expose] public section
+public section
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff

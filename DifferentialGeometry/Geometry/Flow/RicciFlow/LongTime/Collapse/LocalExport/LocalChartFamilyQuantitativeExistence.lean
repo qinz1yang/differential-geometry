@@ -20,7 +20,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWith
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparat
 public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualBalls
 public import Mathlib.Topology.LocallyFinite
 
-@[expose] public section
+public section
 
 section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.RadiusFree
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Grid.H3Bounded
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.TensorMetric (

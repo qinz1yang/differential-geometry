@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Topology.Connected.PathConnectedExhaustion
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
 public import DifferentialGeometry.Analysis.Order.WithTopENat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleTraces
 
-@[expose] public section
+public section
 
 open Set
 

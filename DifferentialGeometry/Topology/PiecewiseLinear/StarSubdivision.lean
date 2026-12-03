@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
-@[expose] public section
+public section
 
 open Set
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

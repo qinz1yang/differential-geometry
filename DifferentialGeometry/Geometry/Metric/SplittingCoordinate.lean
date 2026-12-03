@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

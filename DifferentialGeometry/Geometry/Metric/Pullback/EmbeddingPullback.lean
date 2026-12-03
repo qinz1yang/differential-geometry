@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Metric.Gluing
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCha
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
 public import DifferentialGeometry.Geometry.Metric.LipschitzScale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

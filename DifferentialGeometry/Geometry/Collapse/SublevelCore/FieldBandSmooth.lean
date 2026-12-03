@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VerticalBand
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

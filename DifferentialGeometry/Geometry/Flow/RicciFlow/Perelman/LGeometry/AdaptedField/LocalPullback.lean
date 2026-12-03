@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Natural
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.InnerProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold

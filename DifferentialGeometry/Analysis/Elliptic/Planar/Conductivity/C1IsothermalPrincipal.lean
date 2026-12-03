@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalSolution
 
-@[expose] public section
+public section
 
 section
 

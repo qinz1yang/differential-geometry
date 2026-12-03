@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadi
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphereSurgery
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

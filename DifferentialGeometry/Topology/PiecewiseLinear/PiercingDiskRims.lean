@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
 
-@[expose] public section
+public section
 
 open Set Topology
 

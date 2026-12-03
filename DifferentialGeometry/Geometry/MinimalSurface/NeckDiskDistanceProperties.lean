@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
 public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapTrim
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

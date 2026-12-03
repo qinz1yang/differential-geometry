@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

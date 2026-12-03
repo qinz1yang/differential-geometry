@@ -9,7 +9,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleExtension
 
-@[expose] public section
+public section
 
 open Set Topology
 

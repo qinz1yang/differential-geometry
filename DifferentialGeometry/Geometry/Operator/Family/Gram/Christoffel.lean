@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 open scoped ENNReal
 

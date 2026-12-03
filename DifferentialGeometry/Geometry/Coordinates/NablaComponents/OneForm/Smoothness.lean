@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

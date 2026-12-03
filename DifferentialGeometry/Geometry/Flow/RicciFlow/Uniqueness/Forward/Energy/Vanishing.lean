@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
 public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointNeckArmFrontier
 public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

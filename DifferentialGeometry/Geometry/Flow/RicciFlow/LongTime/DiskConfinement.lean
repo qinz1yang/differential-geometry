@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.SurvivorConfinement
 public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.Algebra.Module.Torsion.Field
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

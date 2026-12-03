@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
 public import DifferentialGeometry.Analysis.Calculus.SeparationConstants
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

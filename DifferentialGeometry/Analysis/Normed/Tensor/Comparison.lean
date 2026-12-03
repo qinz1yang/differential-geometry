@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.Real.Sqrt
 
-@[expose] public section
+public section
 
 section
 

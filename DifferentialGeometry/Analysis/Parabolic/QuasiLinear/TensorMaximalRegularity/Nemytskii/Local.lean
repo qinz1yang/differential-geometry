@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local.Defs
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

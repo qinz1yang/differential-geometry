@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
 
-@[expose] public section
+public section
 
 open Filter Metric Set
 open scoped ENNReal Topology

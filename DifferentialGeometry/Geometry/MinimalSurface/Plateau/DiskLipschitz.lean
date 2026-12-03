@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 public import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
 public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Handle.Extension
 public import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

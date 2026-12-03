@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.Continuity
 public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
 public import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

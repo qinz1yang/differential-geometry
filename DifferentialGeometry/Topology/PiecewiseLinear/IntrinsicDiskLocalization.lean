@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicMeridianSystem
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

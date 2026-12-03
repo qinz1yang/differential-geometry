@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

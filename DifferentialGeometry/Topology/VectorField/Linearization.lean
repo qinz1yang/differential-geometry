@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.VectorField
 public import Mathlib.LinearAlgebra.Determinant
 
-@[expose] public section
+public section
 
 open Filter ContinuousLinearMap
 open scoped Topology

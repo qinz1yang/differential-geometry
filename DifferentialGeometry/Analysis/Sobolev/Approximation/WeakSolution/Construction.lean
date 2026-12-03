@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 
-@[expose] public section
+public section
 
 noncomputable section
 

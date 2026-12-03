@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpressionRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle

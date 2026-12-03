@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

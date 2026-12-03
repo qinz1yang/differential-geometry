@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoot
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

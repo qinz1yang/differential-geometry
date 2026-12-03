@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEqu
 public import DifferentialGeometry.Geometry.Operator.Restriction
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

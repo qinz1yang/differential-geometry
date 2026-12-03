@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPinchingCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

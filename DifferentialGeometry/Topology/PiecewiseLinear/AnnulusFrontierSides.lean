@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralC
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 section
 

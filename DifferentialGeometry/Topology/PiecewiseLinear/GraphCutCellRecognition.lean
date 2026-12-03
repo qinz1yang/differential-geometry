@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparat
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualBalls
 
-@[expose] public section
+public section
 
 section
 

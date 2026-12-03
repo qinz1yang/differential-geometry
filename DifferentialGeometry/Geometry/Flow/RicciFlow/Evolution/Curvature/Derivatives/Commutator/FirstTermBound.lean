@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Bound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

@@ -5,7 +5,7 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

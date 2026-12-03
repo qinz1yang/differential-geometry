@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.SphereArcs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

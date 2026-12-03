@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
 public import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveStretch
 public import DifferentialGeometry.Topology.SimplicialComplex.Weights.VertexCoordinates
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

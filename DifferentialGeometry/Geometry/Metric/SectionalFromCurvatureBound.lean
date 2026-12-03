@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

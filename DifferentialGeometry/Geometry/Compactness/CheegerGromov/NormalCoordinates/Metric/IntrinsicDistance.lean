@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Manifold

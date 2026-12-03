@@ -43,7 +43,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

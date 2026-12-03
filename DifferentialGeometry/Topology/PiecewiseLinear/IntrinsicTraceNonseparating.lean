@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnOpera
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicSeparatingReturn
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCarrying
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipsch
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

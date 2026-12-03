@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.Basic
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 public import DifferentialGeometry.Topology.Covering.ConnectedFiberLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

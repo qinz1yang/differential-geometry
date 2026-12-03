@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

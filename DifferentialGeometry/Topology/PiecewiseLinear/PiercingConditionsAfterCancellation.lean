@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingReindex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingTraceNonempty
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
 
-@[expose] public section
+public section
 
 open Set Topology
 

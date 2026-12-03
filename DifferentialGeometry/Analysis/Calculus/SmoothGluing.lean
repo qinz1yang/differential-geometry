@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 section
 

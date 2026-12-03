@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 public import DifferentialGeometry.Topology.Manifold.Sard
 
-@[expose] public section
+public section
 
 noncomputable section
 

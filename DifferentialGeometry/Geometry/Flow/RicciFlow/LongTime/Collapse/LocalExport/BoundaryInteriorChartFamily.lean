@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

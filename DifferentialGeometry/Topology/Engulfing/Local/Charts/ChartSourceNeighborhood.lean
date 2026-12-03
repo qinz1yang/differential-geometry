@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Optima
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

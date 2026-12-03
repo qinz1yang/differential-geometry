@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existenc
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

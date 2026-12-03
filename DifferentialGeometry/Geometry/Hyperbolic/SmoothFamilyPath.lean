@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

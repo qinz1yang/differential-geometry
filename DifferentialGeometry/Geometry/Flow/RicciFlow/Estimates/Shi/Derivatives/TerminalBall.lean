@@ -66,7 +66,7 @@ import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

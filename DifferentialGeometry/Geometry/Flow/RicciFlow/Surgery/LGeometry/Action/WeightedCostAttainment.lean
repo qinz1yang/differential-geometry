@@ -13,7 +13,7 @@ import all DifferentialGeometry.Topology.Semicontinuity.Infimum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 
-@[expose] public section
+public section
 
 section PhysicalWeightedStageAttainmentPortSource
 

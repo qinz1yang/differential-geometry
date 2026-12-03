@@ -12,7 +12,7 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.BourbakiWitt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

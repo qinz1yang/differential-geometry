@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
 public import DifferentialGeometry.Analysis.Calculus.DerivativeThreshold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

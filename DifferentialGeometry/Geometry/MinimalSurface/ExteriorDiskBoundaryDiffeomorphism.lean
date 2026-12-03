@@ -35,7 +35,7 @@ public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.UniformPinchingPort
 public import DifferentialGeometry.Analysis.Order.SmallConstants
 
-@[expose] public section
+public section
 
 section
 

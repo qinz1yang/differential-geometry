@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 public import DifferentialGeometry.Topology.Diffeomorph.Graph
 public import DifferentialGeometry.Topology.Homeomorph.LocalizedGraph
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold NNReal

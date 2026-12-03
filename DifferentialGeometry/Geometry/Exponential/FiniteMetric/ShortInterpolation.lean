@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

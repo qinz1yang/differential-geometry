@@ -7,7 +7,7 @@ module
 public import Mathlib.MeasureTheory.Group.AEStabilizer
 public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory
 open scoped Pointwise symmDiff Topology

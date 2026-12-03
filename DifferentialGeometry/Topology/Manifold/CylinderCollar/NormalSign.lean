@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalCoorie
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalDerivative
 import all DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChartDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSubcomplex
 
-@[expose] public section
+public section
 
 open Set
 

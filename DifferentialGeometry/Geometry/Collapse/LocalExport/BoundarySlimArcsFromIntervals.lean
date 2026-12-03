@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.LineCompactOneD
 public import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 
-@[expose] public section
+public section
 
 section
 

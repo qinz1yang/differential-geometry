@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Cl
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Analysis.Convex.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

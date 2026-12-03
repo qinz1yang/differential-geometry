@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

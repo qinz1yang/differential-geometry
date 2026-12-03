@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

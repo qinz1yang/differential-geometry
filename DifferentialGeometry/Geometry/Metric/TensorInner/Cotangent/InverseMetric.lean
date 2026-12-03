@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Duality
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

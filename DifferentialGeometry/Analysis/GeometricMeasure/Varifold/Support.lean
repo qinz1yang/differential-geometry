@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import DifferentialGeometry.Analysis.Convex.Compact
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Module Set Topology
 open scoped ENNReal NNReal Topology InnerProductSpace ContDiff

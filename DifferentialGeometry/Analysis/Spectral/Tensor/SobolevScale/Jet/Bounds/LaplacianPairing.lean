@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 
-@[expose] public section
+public section
 
 section
 

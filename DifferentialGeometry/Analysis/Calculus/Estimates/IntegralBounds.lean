@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.LipschitzIntegralBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

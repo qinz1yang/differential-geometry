@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
 public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

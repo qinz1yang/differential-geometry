@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.Line
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 
-@[expose] public section
+public section
 
 section
 

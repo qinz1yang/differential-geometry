@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Analysis.Complex.Basic
 
-@[expose] public section
+public section
 
 open Set
 open scoped Topology

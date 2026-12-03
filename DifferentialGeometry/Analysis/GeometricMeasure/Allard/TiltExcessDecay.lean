@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessDe
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LocalMultiplicityOne
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Rescaling
 
-@[expose] public section
+public section
 
 section RegularPointsDense
 

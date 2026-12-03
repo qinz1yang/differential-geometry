@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bound
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ConnectionDifference
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

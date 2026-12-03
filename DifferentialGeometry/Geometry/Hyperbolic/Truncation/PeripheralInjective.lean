@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PeripheralInjective
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Topology.MetricSpace.Basic
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

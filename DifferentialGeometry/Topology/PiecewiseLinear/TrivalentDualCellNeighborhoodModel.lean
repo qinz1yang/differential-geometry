@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighbor
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellPiercing
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellPiercingStability
 
-@[expose] public section
+public section
 
 section
 

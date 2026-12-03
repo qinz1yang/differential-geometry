@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

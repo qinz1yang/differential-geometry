@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.RemainderConvexBounds
 public import Mathlib.Algebra.Order.Field.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

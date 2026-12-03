@@ -23,7 +23,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

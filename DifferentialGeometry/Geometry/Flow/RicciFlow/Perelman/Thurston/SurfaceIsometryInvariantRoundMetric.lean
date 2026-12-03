@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianDerivativeDecay
 
-@[expose] public section
+public section
 
 section
 

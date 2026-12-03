@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

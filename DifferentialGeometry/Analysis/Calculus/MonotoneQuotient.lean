@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

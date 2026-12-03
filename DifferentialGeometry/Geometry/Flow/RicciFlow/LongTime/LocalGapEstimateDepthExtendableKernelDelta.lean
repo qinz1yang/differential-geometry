@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtenda
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

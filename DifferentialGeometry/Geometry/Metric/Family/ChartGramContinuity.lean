@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

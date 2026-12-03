@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessEventualBoundaryDecay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

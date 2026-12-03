@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

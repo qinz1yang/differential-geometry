@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Intrinsic.RoughLaplacianSecondDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)

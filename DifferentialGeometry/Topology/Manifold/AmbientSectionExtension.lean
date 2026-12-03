@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
 public import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

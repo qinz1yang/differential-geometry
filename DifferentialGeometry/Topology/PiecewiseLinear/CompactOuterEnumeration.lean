@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualOuterArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplex.BoundaryLink
 
-@[expose] public section
+public section
 
 open Set
 

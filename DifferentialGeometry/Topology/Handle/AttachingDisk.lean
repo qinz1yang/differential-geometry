@@ -35,7 +35,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 open scoped EuclideanSpace

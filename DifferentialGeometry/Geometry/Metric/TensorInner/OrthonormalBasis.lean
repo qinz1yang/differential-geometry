@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

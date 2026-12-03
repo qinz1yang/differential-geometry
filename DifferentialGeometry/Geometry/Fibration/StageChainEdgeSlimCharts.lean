@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
 public import DifferentialGeometry.Topology.Maps.BijOn
 
-@[expose] public section
+public section
 
 noncomputable section
 

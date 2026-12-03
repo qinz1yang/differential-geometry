@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

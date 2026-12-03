@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareHomotopyToSurface
 
-@[expose] public section
+public section
 
 section SurfaceLoopDecomposition
 

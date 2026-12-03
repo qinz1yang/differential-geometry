@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRat
 public import DifferentialGeometry.Topology.Proper.SignedFunction
 public import DifferentialGeometry.Topology.Connected.DomainTrichotomy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

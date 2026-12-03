@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

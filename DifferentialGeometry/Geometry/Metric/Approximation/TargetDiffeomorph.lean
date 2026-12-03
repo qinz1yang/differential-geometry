@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.TargetDiffeomorph
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

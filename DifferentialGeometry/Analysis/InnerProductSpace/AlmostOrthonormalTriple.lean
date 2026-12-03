@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostOrthonormal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecogn
 public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 open DifferentialGeometry.Topology.PiecewiseLinear

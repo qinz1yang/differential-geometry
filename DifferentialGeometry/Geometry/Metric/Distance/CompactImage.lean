@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.EMetricSpace.CompactImage
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleOrder
 
-@[expose] public section
+public section
 
 open Set
 

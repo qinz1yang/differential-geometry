@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
 public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateClauses
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

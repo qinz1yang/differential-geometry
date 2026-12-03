@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialCompa
 public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

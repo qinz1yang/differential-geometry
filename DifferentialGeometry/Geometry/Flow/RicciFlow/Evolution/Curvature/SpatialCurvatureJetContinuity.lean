@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.ChartCurvature
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 
-@[expose] public section
+public section
 
 noncomputable section
 

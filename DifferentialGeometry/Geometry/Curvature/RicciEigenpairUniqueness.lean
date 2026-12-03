@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 public import DifferentialGeometry.Analysis.LinearAlgebra.RayleighMinimizer
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

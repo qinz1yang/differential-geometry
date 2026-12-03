@@ -6,7 +6,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
 
-@[expose] public section
+public section
 
 section CylindricalSeamRotation
 

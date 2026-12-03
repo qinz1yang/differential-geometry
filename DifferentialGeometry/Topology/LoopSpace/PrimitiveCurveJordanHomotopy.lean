@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

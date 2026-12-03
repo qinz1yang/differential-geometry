@@ -10,8 +10,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 open Set Fin.NatCast
 

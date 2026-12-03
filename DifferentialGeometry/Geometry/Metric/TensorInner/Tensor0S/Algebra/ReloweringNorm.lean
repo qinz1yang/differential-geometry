@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorP
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

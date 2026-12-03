@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
-@[expose] public section
+public section
 
 noncomputable section
 

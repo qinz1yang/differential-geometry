@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Determinant
 public import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold

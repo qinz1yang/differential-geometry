@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.HomBundle.General
 
-@[expose] public section
+public section
 
 noncomputable section
 

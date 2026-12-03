@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthSupply
 
-@[expose] public section
+public section
 section CapBirthBudgetParabolicWindowSource
 
 set_option autoImplicit false

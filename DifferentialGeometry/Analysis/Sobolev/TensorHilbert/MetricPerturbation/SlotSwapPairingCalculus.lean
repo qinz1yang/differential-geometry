@@ -14,7 +14,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.MulAction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

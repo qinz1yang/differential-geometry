@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

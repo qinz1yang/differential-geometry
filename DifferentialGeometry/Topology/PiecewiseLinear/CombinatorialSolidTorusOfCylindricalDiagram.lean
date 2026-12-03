@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
-@[expose] public section
+public section
 
 open Set Topology
 

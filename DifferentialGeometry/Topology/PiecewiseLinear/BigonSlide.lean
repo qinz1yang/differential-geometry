@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonModelUpdate
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

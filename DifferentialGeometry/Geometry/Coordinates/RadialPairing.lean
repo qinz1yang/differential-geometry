@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set

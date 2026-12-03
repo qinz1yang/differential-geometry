@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.LineDistance
 public import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

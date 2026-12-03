@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 
-@[expose] public section
+public section
 
 noncomputable section
 

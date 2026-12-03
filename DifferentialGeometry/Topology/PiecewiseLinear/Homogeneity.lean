@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerChart
 
-@[expose] public section
+public section
 
 open Set Topology
 

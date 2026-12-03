@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 
-@[expose] public section
+public section
 
 open Set
 

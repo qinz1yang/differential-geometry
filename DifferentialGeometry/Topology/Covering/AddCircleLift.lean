@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-@[expose] public section
+public section
 
 noncomputable section
 

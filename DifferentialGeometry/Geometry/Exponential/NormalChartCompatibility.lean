@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 
-@[expose] public section
+public section
 
 noncomputable section
 

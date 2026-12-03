@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceSplit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

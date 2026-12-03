@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
 
-@[expose] public section
+public section
 
 open Set
 

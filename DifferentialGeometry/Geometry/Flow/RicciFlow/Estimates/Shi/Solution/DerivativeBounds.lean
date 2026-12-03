@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
-@[expose] public section
+public section
 
 noncomputable section
 

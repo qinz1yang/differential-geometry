@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
 public import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Metric Set

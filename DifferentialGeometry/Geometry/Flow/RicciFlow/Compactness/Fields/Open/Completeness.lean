@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricLowerBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

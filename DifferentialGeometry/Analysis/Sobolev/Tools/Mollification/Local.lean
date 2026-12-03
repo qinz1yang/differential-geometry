@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 section CommutationBody
 

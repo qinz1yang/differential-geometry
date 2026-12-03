@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalar
 public import DifferentialGeometry.Geometry.Operator.ParallelPotential
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_smul_self)

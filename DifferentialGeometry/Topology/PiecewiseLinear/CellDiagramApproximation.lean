@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenSourceReduction
 
-@[expose] public section
+public section
 
 open Set Topology
 

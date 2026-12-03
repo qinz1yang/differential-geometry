@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 
-@[expose] public section
+public section
 
 noncomputable section
 

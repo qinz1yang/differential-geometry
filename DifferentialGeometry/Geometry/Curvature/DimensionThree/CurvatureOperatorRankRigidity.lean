@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
 public import DifferentialGeometry.Analysis.Matrix.Rank
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Co
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

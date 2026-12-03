@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.FamilyRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

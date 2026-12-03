@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexA
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

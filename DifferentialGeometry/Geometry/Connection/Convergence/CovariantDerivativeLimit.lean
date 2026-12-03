@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Order.LeftRightNhds
 
-@[expose] public section
+public section
 
 
 

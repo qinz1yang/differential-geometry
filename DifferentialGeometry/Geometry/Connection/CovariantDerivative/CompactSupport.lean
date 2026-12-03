@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology

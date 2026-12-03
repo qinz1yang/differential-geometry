@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Exter
 public import DifferentialGeometry.Geometry.Connection.SubbundlePullback
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.AlternatingEndomorphismPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

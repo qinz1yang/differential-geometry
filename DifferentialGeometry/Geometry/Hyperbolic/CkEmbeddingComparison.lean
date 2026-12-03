@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Metric
 

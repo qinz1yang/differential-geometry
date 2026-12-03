@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
-@[expose] public section
+public section
 
 noncomputable section
 

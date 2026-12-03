@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 public import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
 
-@[expose] public section
+public section
 
 section
 

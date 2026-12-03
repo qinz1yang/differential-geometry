@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Fini
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CoefficientChart
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

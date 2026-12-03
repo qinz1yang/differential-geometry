@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
 public import DifferentialGeometry.Topology.Maps.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.ConeDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

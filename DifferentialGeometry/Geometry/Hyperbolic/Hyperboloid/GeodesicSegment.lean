@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.StrictConvexBetween
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Po
 public import DifferentialGeometry.Geometry.Metric.BilinearTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

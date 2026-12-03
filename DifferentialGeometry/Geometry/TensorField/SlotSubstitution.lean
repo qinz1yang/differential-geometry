@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

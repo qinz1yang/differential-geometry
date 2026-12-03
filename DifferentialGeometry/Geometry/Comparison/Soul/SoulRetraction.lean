@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

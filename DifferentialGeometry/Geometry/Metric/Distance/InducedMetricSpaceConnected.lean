@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import Mathlib.Topology.Connected.PathConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

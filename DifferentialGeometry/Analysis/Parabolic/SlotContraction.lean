@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Heat.MultiNormHeat
 public import DifferentialGeometry.Analysis.Parabolic.HigherCurvatureContraction
 public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

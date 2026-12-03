@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDef
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
 public import DifferentialGeometry.Geometry.Curvature.RicciBounds
 
-@[expose] public section
+public section
 
 section
 

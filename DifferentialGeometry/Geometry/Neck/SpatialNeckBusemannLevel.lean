@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannOutward
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

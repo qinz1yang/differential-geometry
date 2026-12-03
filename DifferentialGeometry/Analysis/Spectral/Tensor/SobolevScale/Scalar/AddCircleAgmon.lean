@@ -61,7 +61,7 @@ import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Set MeasureTheory Filter

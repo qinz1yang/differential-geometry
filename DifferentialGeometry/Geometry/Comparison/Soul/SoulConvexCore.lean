@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore.Defs
 public import DifferentialGeometry.Geometry.Geodesic.LocalGeodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

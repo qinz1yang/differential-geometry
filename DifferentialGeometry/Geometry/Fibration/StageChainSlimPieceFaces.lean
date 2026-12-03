@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
 public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

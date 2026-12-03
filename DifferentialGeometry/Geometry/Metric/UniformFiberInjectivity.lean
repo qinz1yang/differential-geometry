@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.TangentTube
 
-@[expose] public section
+public section
 
 noncomputable section
 

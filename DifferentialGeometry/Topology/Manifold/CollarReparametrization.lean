@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.Jaco
 public import DifferentialGeometry.Topology.Diffeomorph.Translation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

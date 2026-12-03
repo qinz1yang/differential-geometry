@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
 public import DifferentialGeometry.Geometry.Comparison.Volume.CentreVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

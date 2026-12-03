@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.EMetricSpace.Defs
 public import Mathlib.Order.Filter.Basic
 
-@[expose] public section
+public section
 
 section
 

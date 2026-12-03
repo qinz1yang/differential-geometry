@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
 
-@[expose] public section
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise (Plane)

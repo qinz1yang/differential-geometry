@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

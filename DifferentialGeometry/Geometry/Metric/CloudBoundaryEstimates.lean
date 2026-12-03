@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

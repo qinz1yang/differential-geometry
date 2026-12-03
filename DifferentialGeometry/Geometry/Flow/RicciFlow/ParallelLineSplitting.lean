@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

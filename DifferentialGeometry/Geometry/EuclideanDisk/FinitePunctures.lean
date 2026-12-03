@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ClosedBall.Punctures
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
-@[expose] public section
+public section
 
 open Set Metric DifferentialGeometry.Topology
 open scoped InnerProductSpace

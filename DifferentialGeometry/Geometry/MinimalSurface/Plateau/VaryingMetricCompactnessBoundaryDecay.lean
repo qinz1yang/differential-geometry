@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetric
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessDyadicDecay
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessRotationInvariance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEd
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Metric.CloudCoverBudget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

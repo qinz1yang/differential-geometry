@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Analysis.ODE.Regularity.FirstOrderSmoothness
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

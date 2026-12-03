@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairExistence
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

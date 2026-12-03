@@ -6,7 +6,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.AtTopBot.Field
 public import Mathlib.Order.Interval.Set.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

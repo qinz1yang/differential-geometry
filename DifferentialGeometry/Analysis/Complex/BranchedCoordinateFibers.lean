@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

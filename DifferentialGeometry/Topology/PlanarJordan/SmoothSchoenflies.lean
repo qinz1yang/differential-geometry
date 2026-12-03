@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Planar.CanonicalRounding
 public import DifferentialGeometry.Topology.Planar.PolygonDisk
 public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

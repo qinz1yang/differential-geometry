@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalize
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

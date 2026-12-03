@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSection
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 
-@[expose] public section
+public section
 
 open Set Topology
 

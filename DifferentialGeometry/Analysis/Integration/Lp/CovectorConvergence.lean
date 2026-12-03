@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

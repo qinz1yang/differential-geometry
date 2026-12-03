@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Double.SideHomotopy
 public import DifferentialGeometry.Topology.Homeomorph.HeightBand
 public import DifferentialGeometry.Topology.Homology.OpenCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Hessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

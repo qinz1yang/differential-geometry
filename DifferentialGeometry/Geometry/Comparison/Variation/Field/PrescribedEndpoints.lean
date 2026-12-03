@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalModification
 public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 

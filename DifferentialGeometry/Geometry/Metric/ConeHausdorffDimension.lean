@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ConeRadialParametrization
 public import DifferentialGeometry.Topology.MetricSpace.IntervalProductDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

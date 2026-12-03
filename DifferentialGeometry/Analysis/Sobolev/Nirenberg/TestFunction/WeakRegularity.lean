@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

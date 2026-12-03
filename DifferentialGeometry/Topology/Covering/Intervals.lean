@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Covering.Lifting
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped unitInterval

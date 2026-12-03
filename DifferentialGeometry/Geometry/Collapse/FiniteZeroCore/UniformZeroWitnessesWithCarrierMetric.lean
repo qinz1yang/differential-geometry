@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelB
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

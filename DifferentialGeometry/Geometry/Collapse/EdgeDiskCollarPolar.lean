@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.DiskPolarRemodel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

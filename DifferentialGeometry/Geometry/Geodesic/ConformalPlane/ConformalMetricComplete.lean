@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

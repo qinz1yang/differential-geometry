@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 
-@[expose] public section
+public section
 
 open Set
 

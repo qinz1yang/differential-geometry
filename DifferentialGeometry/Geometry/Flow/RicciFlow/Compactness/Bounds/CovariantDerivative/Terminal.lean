@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

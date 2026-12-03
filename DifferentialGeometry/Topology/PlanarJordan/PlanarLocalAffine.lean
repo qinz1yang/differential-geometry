@@ -10,7 +10,7 @@ public import DifferentialGeometry.External.Schoenflies.Plane
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-@[expose] public section
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

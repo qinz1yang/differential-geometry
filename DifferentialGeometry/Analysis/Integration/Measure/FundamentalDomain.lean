@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Group.Measure
 
-@[expose] public section
+public section
 
 open scoped ENNReal Pointwise
 

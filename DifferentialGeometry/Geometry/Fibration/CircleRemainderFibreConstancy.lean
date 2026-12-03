@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
 public import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircleApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

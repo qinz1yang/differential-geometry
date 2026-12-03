@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

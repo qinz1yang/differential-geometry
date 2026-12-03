@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 section
 

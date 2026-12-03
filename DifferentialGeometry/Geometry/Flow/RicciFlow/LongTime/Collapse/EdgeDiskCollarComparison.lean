@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausd
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

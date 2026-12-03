@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

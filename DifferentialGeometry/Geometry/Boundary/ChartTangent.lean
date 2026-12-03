@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

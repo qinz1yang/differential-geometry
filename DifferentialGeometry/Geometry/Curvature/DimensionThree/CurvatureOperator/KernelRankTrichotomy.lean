@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Matrix
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullReactionRank
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.RankStability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

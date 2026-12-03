@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
 public import DifferentialGeometry.Geometry.Bundle.Section.SectionBumpExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

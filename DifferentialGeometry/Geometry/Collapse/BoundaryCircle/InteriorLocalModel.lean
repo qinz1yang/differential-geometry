@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePar
 public import DifferentialGeometry.Topology.Ehresmann.ArcInteriorOpen
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

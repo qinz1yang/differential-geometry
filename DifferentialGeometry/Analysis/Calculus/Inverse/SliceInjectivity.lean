@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Topology.Compactness.UniformBounds
 
-@[expose] public section
+public section
 section RectangleInjectivity
 
 open Set Filter Topology

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskCompress
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
 
-@[expose] public section
+public section
 
 open Set Topology
 

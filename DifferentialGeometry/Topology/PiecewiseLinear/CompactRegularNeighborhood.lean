@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 
-@[expose] public section
+public section
 
 open Set Topology DifferentialGeometry.Topology.Homotopy
 

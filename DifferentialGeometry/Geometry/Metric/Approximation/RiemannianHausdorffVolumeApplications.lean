@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowe
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

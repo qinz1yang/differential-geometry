@@ -43,7 +43,7 @@ public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

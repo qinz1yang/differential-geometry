@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

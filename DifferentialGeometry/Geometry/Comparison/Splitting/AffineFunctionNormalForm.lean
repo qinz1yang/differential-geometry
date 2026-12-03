@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.Fixe
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Order.IsLUB
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

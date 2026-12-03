@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SkeletonReduction
 
-@[expose] public section
+public section
 
 open Set Topology
 

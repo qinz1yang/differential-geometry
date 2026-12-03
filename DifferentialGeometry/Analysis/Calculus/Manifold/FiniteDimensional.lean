@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

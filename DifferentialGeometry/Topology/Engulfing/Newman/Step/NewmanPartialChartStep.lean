@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanLocalStep
 public import DifferentialGeometry.Topology.Engulfing.Simplex.PartialChartEngulfing
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

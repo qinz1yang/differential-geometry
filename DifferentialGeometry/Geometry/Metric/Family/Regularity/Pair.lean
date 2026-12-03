@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

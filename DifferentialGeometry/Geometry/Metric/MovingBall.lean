@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

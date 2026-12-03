@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory Metric
 open scoped Topology ENNReal

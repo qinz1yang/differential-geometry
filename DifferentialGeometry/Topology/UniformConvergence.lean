@@ -11,7 +11,7 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Topology.UniformSpace.Pi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

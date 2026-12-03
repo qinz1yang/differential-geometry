@@ -9,7 +9,7 @@ public import Mathlib.Topology.SeparatedMap
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Piecewise
 
-@[expose] public section
+public section
 
 open Set Topology
 

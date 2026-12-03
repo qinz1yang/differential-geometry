@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

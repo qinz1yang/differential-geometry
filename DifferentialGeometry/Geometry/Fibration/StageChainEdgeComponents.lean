@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomai
 public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

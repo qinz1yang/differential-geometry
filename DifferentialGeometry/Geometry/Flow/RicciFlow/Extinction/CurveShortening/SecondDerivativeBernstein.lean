@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.HigherDerivativeReaction
 public import DifferentialGeometry.Analysis.Estimates.Bernstein
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

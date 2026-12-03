@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

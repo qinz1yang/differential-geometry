@@ -6,7 +6,7 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
-@[expose] public section
+public section
 
 noncomputable section
 

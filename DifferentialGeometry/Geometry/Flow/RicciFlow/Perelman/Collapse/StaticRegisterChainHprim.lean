@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExpl
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainSlimFaceLabels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

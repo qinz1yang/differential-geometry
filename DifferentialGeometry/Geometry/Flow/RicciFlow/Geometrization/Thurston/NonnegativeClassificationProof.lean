@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Non
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.FlatPrime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.NonnegativeGeometrizes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

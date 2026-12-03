@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

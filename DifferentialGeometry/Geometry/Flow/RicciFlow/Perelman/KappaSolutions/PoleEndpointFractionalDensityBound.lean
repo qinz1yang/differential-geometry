@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Gauss
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

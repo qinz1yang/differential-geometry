@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.Compactness.ImageConvergence
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Pointwise

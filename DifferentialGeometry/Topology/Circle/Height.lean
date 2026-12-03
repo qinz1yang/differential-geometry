@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.Maps.ProperRestriction
 public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 
-@[expose] public section
+public section
 
 noncomputable section
 

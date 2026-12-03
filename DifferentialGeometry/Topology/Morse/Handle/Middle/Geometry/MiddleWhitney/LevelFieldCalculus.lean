@@ -11,7 +11,7 @@ public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 public import DifferentialGeometry.Topology.Morse.Level.EmbeddedSlices
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

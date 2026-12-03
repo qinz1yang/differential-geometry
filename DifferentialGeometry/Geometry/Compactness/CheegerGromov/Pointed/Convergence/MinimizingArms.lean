@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
 public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

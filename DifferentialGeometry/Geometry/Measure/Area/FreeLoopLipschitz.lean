@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.LoopSpace.Loops
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 
-@[expose] public section
+public section
 
 noncomputable section
 

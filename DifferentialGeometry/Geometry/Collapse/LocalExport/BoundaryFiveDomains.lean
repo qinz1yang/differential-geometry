@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompact
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

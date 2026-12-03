@@ -18,7 +18,7 @@ public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 public import DifferentialGeometry.Geometry.Metric.BallConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

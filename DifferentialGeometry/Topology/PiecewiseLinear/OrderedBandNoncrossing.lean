@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.MatchingBandNoncrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandAlternation
 
-@[expose] public section
+public section
 
 open Set Topology
 

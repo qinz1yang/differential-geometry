@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopolog
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

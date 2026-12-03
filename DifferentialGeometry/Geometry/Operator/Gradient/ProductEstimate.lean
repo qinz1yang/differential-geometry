@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
-@[expose] public section
+public section
 
 noncomputable section
 

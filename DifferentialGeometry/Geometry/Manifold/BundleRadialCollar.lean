@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

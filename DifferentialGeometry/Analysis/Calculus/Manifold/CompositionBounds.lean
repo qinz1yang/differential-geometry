@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineComposition
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

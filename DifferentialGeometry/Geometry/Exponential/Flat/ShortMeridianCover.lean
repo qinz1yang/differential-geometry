@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicPrimitive
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.FlatSurface
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 
-@[expose] public section
+public section
 
 noncomputable section
 

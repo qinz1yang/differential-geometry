@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.F
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamilyFrontier
 
-@[expose] public section
+public section
 
 noncomputable section
 

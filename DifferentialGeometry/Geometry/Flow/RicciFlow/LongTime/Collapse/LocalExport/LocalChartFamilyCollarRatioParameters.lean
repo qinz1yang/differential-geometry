@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyWeakEdgeDensity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Geodesic.Local
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

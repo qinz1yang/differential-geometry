@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SurfaceArcSmoothing
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold

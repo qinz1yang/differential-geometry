@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperato
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.RealFiber
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Symmetry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

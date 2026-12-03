@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportC
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

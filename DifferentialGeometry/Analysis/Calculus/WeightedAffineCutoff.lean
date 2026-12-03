@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

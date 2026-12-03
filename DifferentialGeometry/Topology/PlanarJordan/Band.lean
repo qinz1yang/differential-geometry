@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 public import DifferentialGeometry.Topology.Connected.FiniteUnion
 
-@[expose] public section
+public section
 
 open Set
 

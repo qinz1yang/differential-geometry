@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

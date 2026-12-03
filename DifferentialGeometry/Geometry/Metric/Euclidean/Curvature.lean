@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

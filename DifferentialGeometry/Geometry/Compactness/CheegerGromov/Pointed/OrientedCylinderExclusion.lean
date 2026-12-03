@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

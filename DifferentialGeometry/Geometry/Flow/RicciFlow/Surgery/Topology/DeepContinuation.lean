@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformKappaCanonicalThreshold
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 
-@[expose] public section
+public section
 
 noncomputable section
 

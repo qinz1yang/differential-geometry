@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

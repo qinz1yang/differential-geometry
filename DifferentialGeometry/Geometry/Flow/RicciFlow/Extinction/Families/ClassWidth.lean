@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
 public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 
-@[expose] public section
+public section
 
 noncomputable section
 

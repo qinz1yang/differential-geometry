@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorTrace
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Topology.PuncturedConnected
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelAtlas
 public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

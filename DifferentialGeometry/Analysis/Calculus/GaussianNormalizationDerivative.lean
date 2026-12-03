@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 

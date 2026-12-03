@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedNeckDatum
 public import DifferentialGeometry.Analysis.Calculus.Derivative.TargetModulus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 
-@[expose] public section
+public section
 
 noncomputable section
 

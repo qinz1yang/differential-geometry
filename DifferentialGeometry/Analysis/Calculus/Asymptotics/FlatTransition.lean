@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.LHopital
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
 
-@[expose] public section
+public section
 
 section
 

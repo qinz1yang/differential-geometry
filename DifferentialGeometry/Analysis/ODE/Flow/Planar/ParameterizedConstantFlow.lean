@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology Metric

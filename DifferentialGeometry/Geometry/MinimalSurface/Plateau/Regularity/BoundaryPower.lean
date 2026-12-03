@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientGlobal
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroW
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

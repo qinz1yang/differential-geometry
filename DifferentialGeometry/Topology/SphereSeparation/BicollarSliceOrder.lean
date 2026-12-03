@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarSlices
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

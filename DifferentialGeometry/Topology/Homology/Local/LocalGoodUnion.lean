@@ -4,7 +4,7 @@ public import Mathlib.Data.Set.Function
 public import DifferentialGeometry.Topology.Homology.Local.LocalGood
 public import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits
 

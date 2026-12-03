@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 public import DifferentialGeometry.Geometry.Bundle.Section.BumpTimeExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

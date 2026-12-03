@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
 public import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
-@[expose] public section
+public section
 
 noncomputable section
 

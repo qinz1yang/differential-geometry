@@ -6,7 +6,7 @@ public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set
 

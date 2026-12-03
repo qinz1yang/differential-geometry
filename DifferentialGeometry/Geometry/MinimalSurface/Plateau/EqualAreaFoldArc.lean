@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFold
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.SeedScaleAlignment
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

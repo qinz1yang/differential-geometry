@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Lp.SmoothApprox
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

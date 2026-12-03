@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedMissingRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

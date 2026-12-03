@@ -4,7 +4,7 @@ public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Topology

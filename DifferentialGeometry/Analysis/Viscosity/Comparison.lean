@@ -11,7 +11,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

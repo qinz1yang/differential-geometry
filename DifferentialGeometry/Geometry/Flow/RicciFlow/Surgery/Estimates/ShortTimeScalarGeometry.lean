@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.MinimumPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingRecenter
 
-@[expose] public section
+public section
 
 section ShortTimeCurvatureBoundSource
 

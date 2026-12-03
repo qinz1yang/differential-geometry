@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

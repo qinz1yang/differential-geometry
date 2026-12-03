@@ -50,7 +50,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremInjective
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareHomotopyToSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceLoopHomotopy
 
-@[expose] public section
+public section
 
 open Set Topology
 

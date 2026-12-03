@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConfor
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

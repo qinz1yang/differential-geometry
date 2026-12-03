@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Topology
 open scoped MeasureTheory

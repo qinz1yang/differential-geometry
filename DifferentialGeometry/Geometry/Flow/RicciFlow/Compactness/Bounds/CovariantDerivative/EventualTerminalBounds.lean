@@ -19,7 +19,7 @@ import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

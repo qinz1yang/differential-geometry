@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

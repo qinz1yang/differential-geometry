@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 public import DifferentialGeometry.Geometry.Fibration.EdgeSection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyEdgeDiskSection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

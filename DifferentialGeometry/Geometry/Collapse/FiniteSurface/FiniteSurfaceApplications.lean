@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

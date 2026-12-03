@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossS
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
 public import DifferentialGeometry.Topology.Frontier
 
-@[expose] public section
+public section
 
 noncomputable section
 

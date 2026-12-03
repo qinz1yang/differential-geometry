@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

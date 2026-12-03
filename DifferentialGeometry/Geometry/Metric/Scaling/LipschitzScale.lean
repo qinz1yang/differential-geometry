@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialNormalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

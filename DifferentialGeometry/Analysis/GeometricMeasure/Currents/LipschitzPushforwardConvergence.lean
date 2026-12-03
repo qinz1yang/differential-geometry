@@ -17,7 +17,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

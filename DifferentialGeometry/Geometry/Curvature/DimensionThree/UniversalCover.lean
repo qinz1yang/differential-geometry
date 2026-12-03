@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRan
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
 public import DifferentialGeometry.Geometry.Curvature.UniversalCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

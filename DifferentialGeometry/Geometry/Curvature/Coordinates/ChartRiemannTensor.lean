@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

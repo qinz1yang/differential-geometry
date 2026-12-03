@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
 
-@[expose] public section
+public section
 
 section
 

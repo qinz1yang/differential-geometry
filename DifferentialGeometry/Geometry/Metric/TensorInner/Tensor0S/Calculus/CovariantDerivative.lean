@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

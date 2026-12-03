@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.NhdsWithin
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

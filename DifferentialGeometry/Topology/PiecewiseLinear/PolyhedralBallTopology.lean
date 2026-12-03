@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
-@[expose] public section
+public section
 
 open Set Topology
 

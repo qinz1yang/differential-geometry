@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparamet
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
 public import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

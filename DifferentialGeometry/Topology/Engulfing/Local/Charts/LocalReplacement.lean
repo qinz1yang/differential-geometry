@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdiv
 public import DifferentialGeometry.Topology.ContinuousMap.Cutoff
 public import DifferentialGeometry.Topology.ContinuousMap.ClosedReplacement
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

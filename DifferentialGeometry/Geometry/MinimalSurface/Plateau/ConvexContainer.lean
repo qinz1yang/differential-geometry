@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

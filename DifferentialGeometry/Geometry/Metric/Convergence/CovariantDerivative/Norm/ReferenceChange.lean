@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

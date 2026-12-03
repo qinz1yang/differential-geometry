@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

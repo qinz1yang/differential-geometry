@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 public import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
 public import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

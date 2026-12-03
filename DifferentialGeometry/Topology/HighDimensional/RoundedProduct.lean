@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Double.Rounded.RoundedSimplyConnecte
 public import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedCollar
 public import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

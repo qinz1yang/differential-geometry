@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Ge
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 public import DifferentialGeometry.Topology.Manifold.Path.CurveExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

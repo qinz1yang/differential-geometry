@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Data.Set.Card
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal

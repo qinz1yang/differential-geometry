@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 
-@[expose] public section
+public section
 
 noncomputable section
 

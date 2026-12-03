@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Ray
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Metric.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

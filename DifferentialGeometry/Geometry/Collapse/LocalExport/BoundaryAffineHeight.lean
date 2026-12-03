@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

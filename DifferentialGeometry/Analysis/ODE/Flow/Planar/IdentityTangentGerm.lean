@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
 public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

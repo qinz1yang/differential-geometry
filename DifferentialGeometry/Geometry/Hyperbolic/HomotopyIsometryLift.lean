@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
 public import DifferentialGeometry.Topology.Covering.UniversalHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

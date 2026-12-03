@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Exterio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 
-@[expose] public section
+public section
 
 open scoped EuclideanSpace
 

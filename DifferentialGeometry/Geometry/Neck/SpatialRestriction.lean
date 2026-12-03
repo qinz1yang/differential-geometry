@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

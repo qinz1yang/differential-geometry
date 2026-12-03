@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

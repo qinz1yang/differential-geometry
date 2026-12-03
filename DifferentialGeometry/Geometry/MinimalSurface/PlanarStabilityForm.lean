@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoe
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

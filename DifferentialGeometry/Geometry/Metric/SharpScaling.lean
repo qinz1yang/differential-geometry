@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Matrix.PosDef
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

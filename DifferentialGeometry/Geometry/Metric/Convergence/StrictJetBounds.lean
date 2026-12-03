@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

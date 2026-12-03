@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

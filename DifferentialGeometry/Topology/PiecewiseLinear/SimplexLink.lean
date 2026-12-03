@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkRadial
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

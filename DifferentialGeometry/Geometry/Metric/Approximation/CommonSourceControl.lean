@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledPointedIsometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.MetricGeometry
 

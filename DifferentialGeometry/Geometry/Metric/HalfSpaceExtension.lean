@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.LocalRealization
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.HalfSpaceExtension
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Smoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

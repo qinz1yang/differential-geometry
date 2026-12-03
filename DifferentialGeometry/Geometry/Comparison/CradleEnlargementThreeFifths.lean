@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.MetricSpace.CradleStepThreeFifths
 public import DifferentialGeometry.Topology.MetricSpace.GermSegment
 public import Mathlib.Topology.Order.MonotoneConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -74,7 +74,7 @@ theorem tendsto_comparisonAngleNegCurvature_pi_of_cradle_recurrence_three_fifths
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -129,7 +129,7 @@ theorem le_modelSideNegCurvature_of_cradle_recurrence_three_fifths
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -187,7 +187,7 @@ theorem le_modelSideNegCurvature_of_cradle_steps_three_fifths
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -285,7 +285,7 @@ theorem exists_cradle_successor_of_modelSide_lt_three_fifths (H : MinimizingHing
 end Metric.MinimizingHinge
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -329,7 +329,7 @@ theorem exists_hinge_of_germs {κ R S : ℝ} (hR : 0 < R) (hS : 0 < S)
 end Metric.MinimizingHinge
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

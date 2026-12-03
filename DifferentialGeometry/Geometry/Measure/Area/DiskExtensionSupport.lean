@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConvexProjectionBall
 
-@[expose] public section
+public section
 
 section
 

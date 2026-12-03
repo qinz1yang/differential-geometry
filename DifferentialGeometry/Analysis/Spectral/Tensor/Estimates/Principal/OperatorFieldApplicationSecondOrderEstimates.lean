@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Spectral
 

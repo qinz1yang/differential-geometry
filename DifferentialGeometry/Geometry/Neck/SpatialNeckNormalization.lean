@@ -24,7 +24,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

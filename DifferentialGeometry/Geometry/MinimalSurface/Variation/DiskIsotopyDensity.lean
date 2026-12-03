@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricV
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParameterMetricDerivative
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 noncomputable section
 

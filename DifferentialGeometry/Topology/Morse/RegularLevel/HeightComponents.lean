@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Components
 public import DifferentialGeometry.Topology.Connected.LevelComponentTransport
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff

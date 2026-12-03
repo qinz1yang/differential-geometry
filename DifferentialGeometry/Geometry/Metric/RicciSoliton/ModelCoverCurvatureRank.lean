@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

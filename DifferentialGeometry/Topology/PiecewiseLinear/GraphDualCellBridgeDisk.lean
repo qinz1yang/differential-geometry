@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualVertexBou
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
-@[expose] public section
+public section
 
 section GraphDualCellCurveTrace
 

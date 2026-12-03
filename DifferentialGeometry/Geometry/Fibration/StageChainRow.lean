@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 import all Mathlib.Geometry.Manifold.Submersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPositio
 public import DifferentialGeometry.Topology.Morse.Level.Retraction
 public import DifferentialGeometry.Topology.Morse.StableManifold.Dimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

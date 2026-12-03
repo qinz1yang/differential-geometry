@@ -3,7 +3,7 @@ module
 public import Mathlib.Basic.Real.Pointwise
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 section
 

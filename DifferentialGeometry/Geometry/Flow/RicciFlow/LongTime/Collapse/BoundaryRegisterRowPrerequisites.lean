@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowThreshol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThreeChoice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

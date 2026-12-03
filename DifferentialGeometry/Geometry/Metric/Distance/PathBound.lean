@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

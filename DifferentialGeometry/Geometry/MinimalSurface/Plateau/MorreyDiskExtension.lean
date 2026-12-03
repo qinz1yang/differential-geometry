@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionCovariant
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

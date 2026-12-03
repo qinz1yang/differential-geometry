@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
 public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

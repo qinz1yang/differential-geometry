@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convolution
 public import Mathlib.Order.Filter.Tendsto
 public import Mathlib.Probability.Density
 
-@[expose] public section
+public section
 
 noncomputable section
 

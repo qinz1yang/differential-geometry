@@ -9,7 +9,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import DifferentialGeometry.Topology.Algebra.Group.AmalgamatedProduct
 public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

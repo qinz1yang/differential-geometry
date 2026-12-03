@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

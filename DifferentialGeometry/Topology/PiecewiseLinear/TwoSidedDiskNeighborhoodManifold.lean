@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 
-@[expose] public section
+public section
 
 section
 

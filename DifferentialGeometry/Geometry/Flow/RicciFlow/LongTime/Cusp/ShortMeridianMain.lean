@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.ShortMeridianDeep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractP
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorMain
 
-@[expose] public section
+public section
 
 section
 

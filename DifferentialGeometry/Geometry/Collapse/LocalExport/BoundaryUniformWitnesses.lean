@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointSc
 public import DifferentialGeometry.Analysis.Calculus.UniformParameter
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

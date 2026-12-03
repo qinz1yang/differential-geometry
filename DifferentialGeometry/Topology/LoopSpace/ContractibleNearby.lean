@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 

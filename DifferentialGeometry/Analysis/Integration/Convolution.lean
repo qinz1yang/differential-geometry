@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

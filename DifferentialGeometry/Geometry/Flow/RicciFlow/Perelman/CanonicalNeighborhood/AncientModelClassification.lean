@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaConstant.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

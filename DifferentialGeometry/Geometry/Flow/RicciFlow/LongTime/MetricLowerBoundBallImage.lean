@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

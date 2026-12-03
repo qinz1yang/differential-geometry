@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Bounda
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryCap
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
-@[expose] public section
+public section
 
 noncomputable section
 

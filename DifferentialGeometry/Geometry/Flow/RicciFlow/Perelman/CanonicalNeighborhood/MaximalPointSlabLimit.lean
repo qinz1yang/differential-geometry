@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Topology.Exhaustion.Constant
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

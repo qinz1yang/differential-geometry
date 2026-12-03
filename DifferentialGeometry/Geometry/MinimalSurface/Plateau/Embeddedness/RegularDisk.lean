@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Maps.CoincidentGerms
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
 
-@[expose] public section
+public section
 
 noncomputable section
 

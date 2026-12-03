@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diago
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 noncomputable section
 

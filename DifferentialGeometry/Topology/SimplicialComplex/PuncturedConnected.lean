@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.PuncturedConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
 
-@[expose] public section
+public section
 
 open Set
 

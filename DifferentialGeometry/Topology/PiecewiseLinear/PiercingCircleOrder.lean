@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrder
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
 
-@[expose] public section
+public section
 
 open Set
 

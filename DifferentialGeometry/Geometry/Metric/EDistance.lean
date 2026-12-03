@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
-@[expose] public section
+public section
 
 noncomputable section
 

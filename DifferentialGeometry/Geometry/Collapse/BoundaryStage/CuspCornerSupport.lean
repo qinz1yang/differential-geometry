@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalMod
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 public import DifferentialGeometry.Topology.Manifold.SimultaneousIncrease
 
-@[expose] public section
+public section
 
 
 noncomputable section

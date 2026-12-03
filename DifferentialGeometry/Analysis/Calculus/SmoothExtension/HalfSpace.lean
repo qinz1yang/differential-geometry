@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

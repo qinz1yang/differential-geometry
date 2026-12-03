@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology NNReal

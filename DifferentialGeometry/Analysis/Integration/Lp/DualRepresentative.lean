@@ -6,7 +6,7 @@ public import Mathlib.Order.Filter.AtTopBot.Finset
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
-@[expose] public section
+public section
 
 noncomputable section
 

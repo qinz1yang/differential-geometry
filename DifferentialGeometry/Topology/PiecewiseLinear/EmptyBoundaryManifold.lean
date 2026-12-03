@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 
-@[expose] public section
+public section
 
 open Set
 

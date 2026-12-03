@@ -6,7 +6,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTi
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAnchor
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

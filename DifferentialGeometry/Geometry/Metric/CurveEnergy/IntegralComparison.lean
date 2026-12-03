@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory

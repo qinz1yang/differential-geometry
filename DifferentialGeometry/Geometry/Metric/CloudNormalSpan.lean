@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartit
 public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
 public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

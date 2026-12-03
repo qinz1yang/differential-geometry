@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
 
-@[expose] public section
+public section
 
 section
 

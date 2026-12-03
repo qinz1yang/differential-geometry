@@ -26,7 +26,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
 
-@[expose] public section
+public section
 
 open Set Topology
 

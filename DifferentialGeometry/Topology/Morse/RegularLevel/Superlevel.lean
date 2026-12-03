@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Components
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

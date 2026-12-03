@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
 
-@[expose] public section
+public section
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 

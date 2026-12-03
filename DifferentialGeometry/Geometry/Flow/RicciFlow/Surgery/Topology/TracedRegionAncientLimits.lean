@@ -34,7 +34,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Topology.MetricSpace.Completion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureEscape
 
-@[expose] public section
+public section
 
 section BoundedCurvatureAtDistanceAfterEventPullbackSource
 

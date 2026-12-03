@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
 public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
 
-@[expose] public section
+public section
 
 noncomputable section
 

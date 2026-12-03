@@ -28,7 +28,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFi
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 public import DifferentialGeometry.Topology.Connected.LocallyConstant
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

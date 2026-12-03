@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 
-@[expose] public section
+public section
 section KappaWireConstsSource
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

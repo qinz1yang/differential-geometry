@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 
-@[expose] public section
+public section
 
 noncomputable section
 

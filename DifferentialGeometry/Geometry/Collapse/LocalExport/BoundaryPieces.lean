@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

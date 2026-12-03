@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedA
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingComponentInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusAnnulusNullCircleComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

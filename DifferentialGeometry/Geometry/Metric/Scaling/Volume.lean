@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSt
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalGraphSumRealizationReduction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

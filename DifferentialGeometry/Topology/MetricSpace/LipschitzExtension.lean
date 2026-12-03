@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

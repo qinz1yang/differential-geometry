@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneMo
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

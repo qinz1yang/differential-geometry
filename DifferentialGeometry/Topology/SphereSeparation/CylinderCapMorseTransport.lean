@@ -65,7 +65,7 @@ public import DifferentialGeometry.Topology.Embedding.CylinderCap
 public import DifferentialGeometry.Topology.Morse.ReplacementTransport
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
-@[expose] public section
+public section
 
 open Set Metric Manifold Filter
 open scoped ContDiff Manifold Topology

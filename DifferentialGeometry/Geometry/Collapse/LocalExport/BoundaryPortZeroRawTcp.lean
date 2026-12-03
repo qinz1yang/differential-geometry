@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZer
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Collapse.Comparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

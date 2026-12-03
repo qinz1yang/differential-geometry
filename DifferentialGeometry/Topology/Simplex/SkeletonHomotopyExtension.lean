@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Simplex.HomotopyExtension
 public import DifferentialGeometry.Topology.Simplex.Reindex
 public import DifferentialGeometry.Topology.Simplex.Skeleton
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

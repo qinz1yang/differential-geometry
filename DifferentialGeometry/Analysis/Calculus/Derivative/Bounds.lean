@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology ContDiff

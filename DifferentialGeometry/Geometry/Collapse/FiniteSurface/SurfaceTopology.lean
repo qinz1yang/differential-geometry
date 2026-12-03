@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

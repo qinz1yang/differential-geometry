@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
 
-@[expose] public section
+public section
 
 open Set
 

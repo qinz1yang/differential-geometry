@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.Extension
 public import DifferentialGeometry.Topology.Morse.BoundaryIsotopy
 public import DifferentialGeometry.Topology.Morse.BoundaryModification
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

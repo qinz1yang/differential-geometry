@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.AngularCompression
 
-@[expose] public section
+public section
 
 section
 

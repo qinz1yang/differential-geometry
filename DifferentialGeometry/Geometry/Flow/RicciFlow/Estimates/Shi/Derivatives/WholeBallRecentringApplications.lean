@@ -11,7 +11,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

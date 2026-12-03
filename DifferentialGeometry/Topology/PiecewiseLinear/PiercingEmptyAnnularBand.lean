@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleAdjacency
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 
-@[expose] public section
+public section
 
 open Set Topology
 

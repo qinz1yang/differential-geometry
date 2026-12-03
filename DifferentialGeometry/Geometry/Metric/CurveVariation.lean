@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.CurveDistance
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

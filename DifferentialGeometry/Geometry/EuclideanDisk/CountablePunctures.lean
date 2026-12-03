@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

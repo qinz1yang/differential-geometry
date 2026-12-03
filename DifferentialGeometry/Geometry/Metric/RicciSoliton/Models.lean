@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

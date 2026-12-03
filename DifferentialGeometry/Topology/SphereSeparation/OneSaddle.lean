@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleBand
 public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleCutoffStraightening
 public import DifferentialGeometry.Topology.SphereSeparation.TwoCriticalPoints
 
-@[expose] public section
+public section
 
 open Set Filter Metric Manifold
 open scoped ContDiff Manifold Topology

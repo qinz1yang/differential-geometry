@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRul
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoordinateTangentVariation
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

@@ -7,7 +7,7 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 public import DifferentialGeometry.Geometry.Affine.Crystallographic.LatticeMatrices
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

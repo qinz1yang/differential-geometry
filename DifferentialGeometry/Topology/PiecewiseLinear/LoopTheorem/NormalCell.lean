@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.D
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

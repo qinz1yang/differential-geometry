@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedRecordSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

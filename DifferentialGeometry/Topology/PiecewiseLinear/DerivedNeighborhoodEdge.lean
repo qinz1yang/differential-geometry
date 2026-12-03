@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskPair
 
-@[expose] public section
+public section
 
 open Set
 

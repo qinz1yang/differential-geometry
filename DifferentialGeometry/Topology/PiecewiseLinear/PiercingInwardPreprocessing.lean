@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTra
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDef
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

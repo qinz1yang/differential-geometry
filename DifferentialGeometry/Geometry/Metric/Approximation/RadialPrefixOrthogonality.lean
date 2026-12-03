@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.BufferedAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCrossComparison
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

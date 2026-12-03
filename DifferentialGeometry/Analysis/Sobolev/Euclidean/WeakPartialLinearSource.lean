@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
 
-@[expose] public section
+public section
 
 section
 

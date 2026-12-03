@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-@[expose] public section
+public section
 
 noncomputable section
 

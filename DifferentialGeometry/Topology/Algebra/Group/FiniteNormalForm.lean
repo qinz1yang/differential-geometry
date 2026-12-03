@@ -6,7 +6,7 @@ public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.List.Basic
 public import Mathlib.Algebra.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

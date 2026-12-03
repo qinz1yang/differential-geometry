@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 noncomputable section
 

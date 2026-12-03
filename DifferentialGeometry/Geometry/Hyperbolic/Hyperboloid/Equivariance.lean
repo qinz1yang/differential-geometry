@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

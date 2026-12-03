@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromCanonicalEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromCoreBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

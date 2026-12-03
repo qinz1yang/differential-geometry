@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import DifferentialGeometry.Analysis.ODE.MaximalSolution
 
-@[expose] public section
+public section
 
 noncomputable section
 

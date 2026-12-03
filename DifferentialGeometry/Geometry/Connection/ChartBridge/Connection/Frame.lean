@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessia
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChangeOfBasis
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 
-@[expose] public section
+public section
 
 noncomputable section
 

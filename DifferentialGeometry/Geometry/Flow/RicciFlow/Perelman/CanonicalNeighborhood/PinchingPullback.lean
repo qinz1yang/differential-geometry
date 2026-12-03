@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

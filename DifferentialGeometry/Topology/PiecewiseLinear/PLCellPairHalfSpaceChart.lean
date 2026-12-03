@@ -11,9 +11,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPlaneChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairExtension
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

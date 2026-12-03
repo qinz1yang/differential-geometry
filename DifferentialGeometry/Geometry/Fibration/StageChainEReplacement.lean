@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
 public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
 
-@[expose] public section
+public section
 
 noncomputable section
 

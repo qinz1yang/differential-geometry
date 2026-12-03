@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

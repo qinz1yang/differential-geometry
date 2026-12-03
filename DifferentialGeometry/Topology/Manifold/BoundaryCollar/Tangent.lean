@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 
-@[expose] public section
+public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

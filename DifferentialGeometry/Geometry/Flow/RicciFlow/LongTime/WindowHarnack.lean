@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureO
 public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.WindowDrift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

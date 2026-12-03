@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterMatchedAnnularRegion
 
-@[expose] public section
+public section
 
 open Set
 

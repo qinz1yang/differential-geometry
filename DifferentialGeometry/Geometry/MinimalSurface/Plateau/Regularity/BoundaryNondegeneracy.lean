@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExt
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
 public import DifferentialGeometry.Topology.MetricSpace.AnnulusContainment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

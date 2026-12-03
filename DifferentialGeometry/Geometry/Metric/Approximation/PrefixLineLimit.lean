@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Group.Continuity
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 public import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

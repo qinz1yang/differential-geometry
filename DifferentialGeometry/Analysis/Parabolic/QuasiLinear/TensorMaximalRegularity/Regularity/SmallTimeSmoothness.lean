@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

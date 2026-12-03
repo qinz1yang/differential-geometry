@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

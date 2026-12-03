@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEd
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloud
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

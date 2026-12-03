@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactRimCoreBuffer
 
-@[expose] public section
+public section
 
 open Set Topology
 

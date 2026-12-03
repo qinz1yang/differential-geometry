@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry

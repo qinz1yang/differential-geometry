@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 public import DifferentialGeometry.Geometry.Operator.Pullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

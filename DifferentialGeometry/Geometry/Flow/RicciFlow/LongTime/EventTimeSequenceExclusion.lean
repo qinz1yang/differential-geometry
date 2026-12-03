@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Histor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FineMarginOfNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadRerun
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

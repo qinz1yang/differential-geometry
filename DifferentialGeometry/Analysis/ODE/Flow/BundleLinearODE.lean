@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Interval
 public import DifferentialGeometry.Geometry.Bundle.Equiv
 public import DifferentialGeometry.Topology.Manifold.ExtChartAt
 
-@[expose] public section
+public section
 
 noncomputable section
 

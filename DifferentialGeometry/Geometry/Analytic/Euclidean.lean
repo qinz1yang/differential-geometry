@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Analytic.ChartIndependence
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

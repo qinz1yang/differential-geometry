@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

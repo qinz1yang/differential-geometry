@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 

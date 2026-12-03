@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Topology.Manifold.Orientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

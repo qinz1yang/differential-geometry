@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEq
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 
-@[expose] public section
+public section
 
 section BoundaryOriginalLinearJacobi
 

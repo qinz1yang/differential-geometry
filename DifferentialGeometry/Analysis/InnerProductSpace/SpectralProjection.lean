@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

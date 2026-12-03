@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 
-@[expose] public section
+public section
 
 noncomputable section
 

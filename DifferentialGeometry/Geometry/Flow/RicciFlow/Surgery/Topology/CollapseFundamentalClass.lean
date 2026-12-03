@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homology.SingletonFiber
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationNaturality
 
-@[expose] public section
+public section
 
 section
 

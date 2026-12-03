@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOute
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
 
-@[expose] public section
+public section
 section RegimeGlueSource
 
 set_option autoImplicit false

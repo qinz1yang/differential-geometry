@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

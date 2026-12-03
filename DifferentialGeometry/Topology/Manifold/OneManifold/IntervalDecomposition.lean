@@ -6,7 +6,7 @@ public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import DifferentialGeometry.Analysis.Calculus.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

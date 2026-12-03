@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Metric.Pullback
 

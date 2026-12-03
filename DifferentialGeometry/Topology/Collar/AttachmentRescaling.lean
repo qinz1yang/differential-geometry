@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.Attachment.MappingCylinderGluing
 public import DifferentialGeometry.Topology.Collar.Rescaling
 
-@[expose] public section
+public section
 
 open Set Function Topology
 set_option autoImplicit false

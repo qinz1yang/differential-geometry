@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluingExistence
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

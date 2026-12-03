@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Connected.LevelSet
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 
-@[expose] public section
+public section
 
 section
 

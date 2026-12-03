@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBo
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 public import DifferentialGeometry.Geometry.Geodesic.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

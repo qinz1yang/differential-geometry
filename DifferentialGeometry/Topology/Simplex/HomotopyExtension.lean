@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homotopy.BallHomotopyExtension
 public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
 
-@[expose] public section
+public section
 
 noncomputable section
 

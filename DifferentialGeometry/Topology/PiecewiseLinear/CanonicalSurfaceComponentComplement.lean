@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceClosedTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceLocality
 
-@[expose] public section
+public section
 
 open Set Topology
 

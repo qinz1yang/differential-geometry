@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
-@[expose] public section
+public section
 
 noncomputable section
 

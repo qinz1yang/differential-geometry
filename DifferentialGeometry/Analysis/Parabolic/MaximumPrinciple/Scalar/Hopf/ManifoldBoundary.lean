@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Ba
 public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
 public import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

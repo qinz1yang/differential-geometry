@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
 
-@[expose] public section
+public section
 
 noncomputable section
 

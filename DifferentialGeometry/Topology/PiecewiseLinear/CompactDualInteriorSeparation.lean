@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraceIncidence
 
-@[expose] public section
+public section
 
 open Set Topology
 

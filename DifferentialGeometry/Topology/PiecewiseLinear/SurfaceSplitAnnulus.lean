@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 
-@[expose] public section
+public section
 
 open Set
 

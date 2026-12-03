@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabAnchorScalarBound
 
-@[expose] public section
+public section
 
 section
 

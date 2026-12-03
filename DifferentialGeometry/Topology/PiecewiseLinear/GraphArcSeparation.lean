@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphEdgeArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphFaceArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualFaceRestriction
 
-@[expose] public section
+public section
 
 open Set
 

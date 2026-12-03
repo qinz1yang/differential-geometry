@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Topology

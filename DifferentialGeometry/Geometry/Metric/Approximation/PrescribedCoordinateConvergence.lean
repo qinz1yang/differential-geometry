@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.MetricGeometry
 

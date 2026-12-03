@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 public import DifferentialGeometry.Analysis.Sobolev.SteklovAverage
 
-@[expose] public section
+public section
 
 noncomputable section
 

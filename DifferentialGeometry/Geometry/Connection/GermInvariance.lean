@@ -9,7 +9,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

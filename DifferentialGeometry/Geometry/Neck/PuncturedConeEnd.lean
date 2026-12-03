@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.Homeomorph.Interior
 public import DifferentialGeometry.Topology.LocallyFinite.Frontier
 public import DifferentialGeometry.Topology.MetricSpace.InteriorAlongIsometry
 
-@[expose] public section
+public section
 
 noncomputable section
 

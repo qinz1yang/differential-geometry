@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

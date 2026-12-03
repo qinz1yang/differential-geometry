@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.GraphManifold
 public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

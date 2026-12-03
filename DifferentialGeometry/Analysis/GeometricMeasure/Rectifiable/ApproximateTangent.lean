@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaP
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.RectifiableOfTangentMeasure
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.ApproximateTangent
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Module Set
 open scoped CompactlySupported ENNReal NNReal Topology

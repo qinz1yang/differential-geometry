@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

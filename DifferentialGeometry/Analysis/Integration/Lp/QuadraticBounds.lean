@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
-@[expose] public section
+public section
 
 
 open MeasureTheory

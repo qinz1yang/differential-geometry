@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolu
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Metric.Completeness
 
-@[expose] public section
+public section
 
 noncomputable section
 

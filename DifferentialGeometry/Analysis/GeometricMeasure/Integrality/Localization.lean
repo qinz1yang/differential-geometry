@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.WeakLimitPositiveDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.MassBound
-@[expose] public section
+public section
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Integrality
 open MeasureTheory Filter Set Metric
 open scoped ENNReal NNReal _root_.Topology

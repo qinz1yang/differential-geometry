@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
 public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

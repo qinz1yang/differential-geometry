@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
-@[expose] public section
+public section
 
 section TensorSobolevScaleLipschitz
 

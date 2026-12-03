@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

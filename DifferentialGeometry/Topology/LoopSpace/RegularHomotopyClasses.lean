@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
 public import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
 public import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
 
-@[expose] public section
+public section
 
 noncomputable section
 

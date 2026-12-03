@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
 
-@[expose] public section
+public section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace

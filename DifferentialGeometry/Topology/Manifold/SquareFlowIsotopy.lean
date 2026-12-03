@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

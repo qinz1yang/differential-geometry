@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import DifferentialGeometry.Topology.Connected.Dense
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped Manifold ContDiff

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 

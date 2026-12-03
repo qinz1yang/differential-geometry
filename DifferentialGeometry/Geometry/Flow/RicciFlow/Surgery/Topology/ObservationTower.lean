@@ -21,7 +21,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Quotient
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

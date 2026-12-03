@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Ch
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

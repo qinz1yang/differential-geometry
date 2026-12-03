@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

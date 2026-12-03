@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Unif
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

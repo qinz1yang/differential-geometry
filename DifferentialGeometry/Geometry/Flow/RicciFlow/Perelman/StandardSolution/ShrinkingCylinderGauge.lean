@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.Shri
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
 public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

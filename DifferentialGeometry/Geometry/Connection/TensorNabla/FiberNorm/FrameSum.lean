@@ -5,7 +5,7 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

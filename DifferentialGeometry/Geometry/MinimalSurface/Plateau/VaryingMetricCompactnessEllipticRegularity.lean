@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 public import DifferentialGeometry.Analysis.Calculus.FaaDiBruno
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

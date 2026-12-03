@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

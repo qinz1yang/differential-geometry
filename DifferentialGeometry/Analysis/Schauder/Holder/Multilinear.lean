@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 
-@[expose] public section
+public section
 
 section
 

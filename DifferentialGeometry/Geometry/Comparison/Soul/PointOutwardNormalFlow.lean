@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTarge
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

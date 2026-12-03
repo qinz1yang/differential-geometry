@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
 
-@[expose] public section
+public section
 
 noncomputable section
 

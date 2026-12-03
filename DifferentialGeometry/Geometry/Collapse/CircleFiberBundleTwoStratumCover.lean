@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

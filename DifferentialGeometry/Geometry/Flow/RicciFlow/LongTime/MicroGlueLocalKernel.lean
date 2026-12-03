@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

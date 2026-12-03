@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionLabels
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSphereMaps
 public import DifferentialGeometry.Topology.MetricSpace.FiniteSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

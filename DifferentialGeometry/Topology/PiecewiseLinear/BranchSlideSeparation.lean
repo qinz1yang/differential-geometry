@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
 
-@[expose] public section
+public section
 
 open Set Topology
 

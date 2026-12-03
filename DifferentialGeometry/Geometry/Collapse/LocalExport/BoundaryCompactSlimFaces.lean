@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

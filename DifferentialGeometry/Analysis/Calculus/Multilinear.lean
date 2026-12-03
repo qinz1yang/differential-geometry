@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

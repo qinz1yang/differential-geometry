@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.CrossProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

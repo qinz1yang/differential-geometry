@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 

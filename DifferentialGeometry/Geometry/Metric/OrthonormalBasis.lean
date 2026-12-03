@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

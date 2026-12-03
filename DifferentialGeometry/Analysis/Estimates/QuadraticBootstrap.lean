@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace Analysis

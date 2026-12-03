@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperato
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

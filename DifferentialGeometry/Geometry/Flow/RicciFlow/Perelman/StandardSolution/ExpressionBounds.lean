@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Neck.ExpressionBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle

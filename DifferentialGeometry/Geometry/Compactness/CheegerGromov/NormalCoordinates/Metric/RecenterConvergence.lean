@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

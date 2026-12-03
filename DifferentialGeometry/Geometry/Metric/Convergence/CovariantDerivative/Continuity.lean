@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

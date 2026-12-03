@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanat
 public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesFiniteComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegionFiniteComponents
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CloudBoundaryEstimates
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustmentChain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
 
-@[expose] public section
+public section
 
 section
 

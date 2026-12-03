@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 
-@[expose] public section
+public section
 
 noncomputable section
 

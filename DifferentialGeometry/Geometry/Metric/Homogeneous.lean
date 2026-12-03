@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import DifferentialGeometry.Topology.MetricSpace.Complete
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold DifferentialGeometry Set Filter

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Geometry.Metric.Pullback.Gram
 
-@[expose] public section
+public section
 
 noncomputable section
 

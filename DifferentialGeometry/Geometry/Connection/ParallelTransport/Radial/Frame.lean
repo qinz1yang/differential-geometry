@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

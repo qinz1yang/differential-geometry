@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
 public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalDecomposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

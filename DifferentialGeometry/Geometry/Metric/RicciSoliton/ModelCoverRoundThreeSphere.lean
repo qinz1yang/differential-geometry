@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Geometry.Metric.Sphere.DeckGroup
 public import DifferentialGeometry.Topology.Covering.FiniteDeckGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

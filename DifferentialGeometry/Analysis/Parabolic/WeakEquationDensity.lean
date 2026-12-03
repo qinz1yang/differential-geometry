@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficient
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

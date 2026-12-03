@@ -4,7 +4,7 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
 
-@[expose] public section
+public section
 
 section
 

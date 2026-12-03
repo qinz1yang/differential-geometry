@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 public import DifferentialGeometry.Analysis.ODE.Gluing
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

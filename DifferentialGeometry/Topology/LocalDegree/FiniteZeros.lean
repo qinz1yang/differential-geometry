@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Separation.Basic
 public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

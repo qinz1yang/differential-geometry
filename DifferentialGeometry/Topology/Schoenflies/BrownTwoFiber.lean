@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Cellular.CellNeighborhood
 public import DifferentialGeometry.Topology.Cellular.CellularFiber
 public import DifferentialGeometry.Topology.Cellular.CellularLocalization
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

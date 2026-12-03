@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
 
-@[expose] public section
+public section
 
 noncomputable section
 

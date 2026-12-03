@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 public import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

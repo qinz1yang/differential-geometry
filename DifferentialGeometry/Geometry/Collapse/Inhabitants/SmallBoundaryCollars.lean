@@ -41,7 +41,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBound
 public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

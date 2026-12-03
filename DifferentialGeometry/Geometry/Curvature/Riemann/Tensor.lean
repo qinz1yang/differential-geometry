@@ -53,7 +53,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemann
 public import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

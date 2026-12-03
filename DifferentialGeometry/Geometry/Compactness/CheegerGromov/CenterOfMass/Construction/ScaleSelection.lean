@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Implicit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

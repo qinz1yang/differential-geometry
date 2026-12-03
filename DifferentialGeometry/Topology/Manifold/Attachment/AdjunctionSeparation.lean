@@ -4,7 +4,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

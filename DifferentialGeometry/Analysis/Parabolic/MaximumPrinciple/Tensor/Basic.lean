@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Defs
 
-@[expose] public section
+public section
 
 
 

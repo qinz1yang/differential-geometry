@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Module.Basic
 public import DifferentialGeometry.Topology.Manifold.Curve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

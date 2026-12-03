@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.Orientation.ThreeFrameOrienta
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

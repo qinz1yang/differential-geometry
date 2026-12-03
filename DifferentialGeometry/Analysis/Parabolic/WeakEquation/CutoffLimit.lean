@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ProductTest
 
-@[expose] public section
+public section
 
 section
 

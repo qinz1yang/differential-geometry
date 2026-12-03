@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
-@[expose] public section
+public section
 
 
 noncomputable section

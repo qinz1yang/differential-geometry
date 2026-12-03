@@ -58,7 +58,7 @@ import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 
-@[expose] public section
+public section
 
 open Set
 

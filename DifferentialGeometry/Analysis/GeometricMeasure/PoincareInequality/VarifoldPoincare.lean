@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.CanonicalRepresentative
 public import Mathlib.MeasureTheory.Integral.Layercake
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal ContDiff

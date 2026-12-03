@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionPinchedSeed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

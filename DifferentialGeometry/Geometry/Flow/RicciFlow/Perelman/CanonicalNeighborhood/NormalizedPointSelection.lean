@@ -5,7 +5,7 @@ public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Geometry.Metric.RiemannianPointPicking
 
-@[expose] public section
+public section
 
 noncomputable section
 

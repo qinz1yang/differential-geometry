@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCo
 public import DifferentialGeometry.Geometry.Coordinates.ChartFrameCoordinates
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

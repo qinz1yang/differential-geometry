@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbat
 public import DifferentialGeometry.Geometry.Curvature.ScalarTrace
 public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

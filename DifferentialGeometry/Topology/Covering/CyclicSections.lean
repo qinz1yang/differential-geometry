@@ -9,7 +9,7 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set
 

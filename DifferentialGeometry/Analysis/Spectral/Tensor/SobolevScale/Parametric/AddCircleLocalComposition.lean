@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

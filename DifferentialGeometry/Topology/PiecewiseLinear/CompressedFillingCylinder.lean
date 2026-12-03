@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsBallPairOfInte
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
-@[expose] public section
+public section
 
 open Set
 

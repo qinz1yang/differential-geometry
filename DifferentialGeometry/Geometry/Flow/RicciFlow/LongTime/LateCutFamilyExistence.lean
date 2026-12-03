@@ -28,7 +28,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardPara
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeNoncollapsingFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveS
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 open Bundle CovariantDerivative Set
 open scoped Manifold ContDiff Topology InnerProductSpace

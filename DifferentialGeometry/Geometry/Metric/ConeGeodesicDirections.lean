@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ConeAngularMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.RestrictedGeodesicMidpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

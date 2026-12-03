@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Connected.SphereComplement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

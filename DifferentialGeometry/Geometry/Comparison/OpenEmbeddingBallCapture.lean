@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

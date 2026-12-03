@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.MetricSpace.OppositePrefixes
 public import DifferentialGeometry.Topology.MetricSpace.SignedPrefix
 
-@[expose] public section
+public section
 
 open Set
 

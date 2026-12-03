@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingSource
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
 public import DifferentialGeometry.Geometry.Operator.Laplacian.UpperSupportDrift
 
-@[expose] public section
+public section
 
 noncomputable section
 

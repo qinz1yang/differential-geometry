@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 
-@[expose] public section
+public section
 
 noncomputable section
 

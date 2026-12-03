@@ -11,7 +11,7 @@ public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Maps
 public import DifferentialGeometry.External.Schoenflies.CrosscutCells
 
-@[expose] public section
+public section
 
 open Set
 

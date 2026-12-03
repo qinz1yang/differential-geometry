@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Tangent
 
-@[expose] public section
+public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff

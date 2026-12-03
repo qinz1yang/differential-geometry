@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

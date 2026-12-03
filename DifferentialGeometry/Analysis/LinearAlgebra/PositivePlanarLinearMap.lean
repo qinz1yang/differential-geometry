@@ -6,7 +6,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-@[expose] public section
+public section
 
 section
 

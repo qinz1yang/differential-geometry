@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

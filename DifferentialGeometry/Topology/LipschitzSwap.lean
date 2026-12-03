@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.LocallyLipschitzOperations
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

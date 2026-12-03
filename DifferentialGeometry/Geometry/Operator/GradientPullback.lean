@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Operator
 

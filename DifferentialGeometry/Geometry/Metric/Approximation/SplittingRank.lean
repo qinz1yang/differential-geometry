@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleine
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

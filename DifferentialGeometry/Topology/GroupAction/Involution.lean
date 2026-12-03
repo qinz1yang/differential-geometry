@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Topology.ContinuousOn
 
-@[expose] public section
+public section
 
 open Set
 

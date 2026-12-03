@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoreComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
-@[expose] public section
+public section
 
 open Set Topology
 

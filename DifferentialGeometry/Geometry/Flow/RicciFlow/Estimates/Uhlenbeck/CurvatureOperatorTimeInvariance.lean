@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 
-@[expose] public section
+public section
 
 noncomputable section
 

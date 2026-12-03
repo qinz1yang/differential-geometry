@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCharts
 
-@[expose] public section
+public section
 
 open Set Topology
 

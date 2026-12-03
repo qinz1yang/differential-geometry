@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

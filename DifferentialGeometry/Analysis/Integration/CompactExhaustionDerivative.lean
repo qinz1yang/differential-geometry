@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
-@[expose] public section
+public section
 
 noncomputable section
 

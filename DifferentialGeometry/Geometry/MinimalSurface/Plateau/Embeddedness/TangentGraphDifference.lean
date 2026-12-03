@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.GraphHeightDifference
 
-@[expose] public section
+public section
 
 noncomputable section
 

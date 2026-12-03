@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

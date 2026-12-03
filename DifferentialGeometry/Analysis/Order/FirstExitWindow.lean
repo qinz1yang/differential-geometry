@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import DifferentialGeometry.Analysis.Order.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

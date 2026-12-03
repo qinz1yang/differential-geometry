@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Connected.ThinComplement
 public import DifferentialGeometry.Topology.Morse.Level.EmbeddedSlices
 public import DifferentialGeometry.Topology.Morse.StableManifold.Capture
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

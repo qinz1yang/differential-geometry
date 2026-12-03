@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Bas
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.SimpleRing.Principal
 
-@[expose] public section
+public section
 
 noncomputable section
 

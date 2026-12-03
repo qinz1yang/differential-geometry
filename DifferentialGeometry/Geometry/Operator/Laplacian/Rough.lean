@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inve
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

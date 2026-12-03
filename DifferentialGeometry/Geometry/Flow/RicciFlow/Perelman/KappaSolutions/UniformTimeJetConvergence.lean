@@ -40,7 +40,7 @@ import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

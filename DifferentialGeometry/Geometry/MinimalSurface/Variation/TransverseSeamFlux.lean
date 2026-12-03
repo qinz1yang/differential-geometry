@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Indicator
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
 public import DifferentialGeometry.Topology.Manifold.CompactCutoff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

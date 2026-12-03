@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ha
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedField
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-@[expose] public section
+public section
 
 noncomputable section
 

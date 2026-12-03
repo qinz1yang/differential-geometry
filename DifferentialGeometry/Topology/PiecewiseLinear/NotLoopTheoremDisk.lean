@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskLevelSet
 
-@[expose] public section
+public section
 
 open Set Topology
 

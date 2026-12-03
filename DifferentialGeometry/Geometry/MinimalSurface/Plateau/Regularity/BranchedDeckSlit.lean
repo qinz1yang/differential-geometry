@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Planar.RadialStraightening
 public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

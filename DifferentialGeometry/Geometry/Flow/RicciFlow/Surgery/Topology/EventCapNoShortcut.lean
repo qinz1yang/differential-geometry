@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegul
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
 public import DifferentialGeometry.Topology.Manifold.Immersion.Convergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

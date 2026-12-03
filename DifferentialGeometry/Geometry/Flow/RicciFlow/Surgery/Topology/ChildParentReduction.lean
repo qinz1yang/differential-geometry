@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
 
-@[expose] public section
+public section
 
 noncomputable section
 

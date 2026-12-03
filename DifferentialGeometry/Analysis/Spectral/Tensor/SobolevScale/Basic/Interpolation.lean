@@ -4,7 +4,7 @@ public import Mathlib.Analysis.MeanInequalities
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 
-@[expose] public section
+public section
 
 noncomputable section
 

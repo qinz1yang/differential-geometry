@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

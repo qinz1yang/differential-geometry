@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
 public import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleQuadraticFamily
 
-@[expose] public section
+public section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace

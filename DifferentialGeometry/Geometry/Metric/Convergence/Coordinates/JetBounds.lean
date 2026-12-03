@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 
-@[expose] public section
+public section
 
 noncomputable section
 

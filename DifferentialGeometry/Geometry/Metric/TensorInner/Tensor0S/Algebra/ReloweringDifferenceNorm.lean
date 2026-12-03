@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

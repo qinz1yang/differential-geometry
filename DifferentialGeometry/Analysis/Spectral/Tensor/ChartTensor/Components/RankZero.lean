@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.S
 public import DifferentialGeometry.Geometry.TensorField.RankZero
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

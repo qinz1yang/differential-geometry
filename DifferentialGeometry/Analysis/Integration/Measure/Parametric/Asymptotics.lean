@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

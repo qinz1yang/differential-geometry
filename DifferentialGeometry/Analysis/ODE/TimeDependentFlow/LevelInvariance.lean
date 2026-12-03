@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.SublevelInvariance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

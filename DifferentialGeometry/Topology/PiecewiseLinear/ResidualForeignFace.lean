@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualLocalSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraPaths
 
-@[expose] public section
+public section
 
 open Set Topology
 

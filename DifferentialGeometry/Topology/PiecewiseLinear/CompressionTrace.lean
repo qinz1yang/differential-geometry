@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
 
-@[expose] public section
+public section
 
 open Set Topology
 

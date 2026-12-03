@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.MetricSpace.Basic
 
-@[expose] public section
+public section
 
 namespace ProperlyDiscontinuousSMul
 

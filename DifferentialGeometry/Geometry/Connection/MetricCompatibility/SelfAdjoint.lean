@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Subbundle
 public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

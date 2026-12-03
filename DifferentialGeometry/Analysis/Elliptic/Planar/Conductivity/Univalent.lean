@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.LevelSet.Disk.Regular
 public import DifferentialGeometry.Topology.LocalHomeomorph.Fiber
 public import DifferentialGeometry.Topology.LocalHomeomorph.Real
 
-@[expose] public section
+public section
 
 section
 

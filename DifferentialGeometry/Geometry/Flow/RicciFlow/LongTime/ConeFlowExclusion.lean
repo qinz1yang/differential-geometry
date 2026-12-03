@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTupl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
 public import DifferentialGeometry.Topology.MetricSpace.Completion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

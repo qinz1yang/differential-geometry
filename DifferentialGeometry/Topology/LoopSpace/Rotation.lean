@@ -3,7 +3,7 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 
-@[expose] public section
+public section
 
 noncomputable section
 

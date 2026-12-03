@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

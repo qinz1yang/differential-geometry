@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalRadiusSeparatedIncomingSlabScalarComparison
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

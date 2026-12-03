@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
-@[expose] public section
+public section
 
 noncomputable section
 

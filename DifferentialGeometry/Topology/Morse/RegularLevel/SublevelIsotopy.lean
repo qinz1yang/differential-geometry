@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.InvariantInterval
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Morse
 

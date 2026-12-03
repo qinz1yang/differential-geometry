@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
-@[expose] public section
+public section
 
 open Set
 namespace DifferentialGeometry.Topology.Covering

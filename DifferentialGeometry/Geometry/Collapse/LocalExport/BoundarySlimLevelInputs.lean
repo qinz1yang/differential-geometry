@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

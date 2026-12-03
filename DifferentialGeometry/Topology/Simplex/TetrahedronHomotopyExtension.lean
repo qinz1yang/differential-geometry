@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
 public import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Convexity.StdSimplex

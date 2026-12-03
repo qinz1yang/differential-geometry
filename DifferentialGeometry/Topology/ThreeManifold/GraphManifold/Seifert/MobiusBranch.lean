@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranchElementarization
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPiece
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

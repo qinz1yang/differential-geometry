@@ -4,7 +4,7 @@ public import Mathlib.Tactic.LinearCombination
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

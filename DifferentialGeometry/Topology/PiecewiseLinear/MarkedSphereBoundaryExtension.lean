@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 
-@[expose] public section
+public section
 
 section HoledSphereClosed
 

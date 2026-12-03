@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyStandardCeiling
 
-@[expose] public section
+public section
 section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

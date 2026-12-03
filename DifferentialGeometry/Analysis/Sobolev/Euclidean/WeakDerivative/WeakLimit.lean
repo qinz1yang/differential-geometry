@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
-@[expose] public section
+public section
 
 section
 

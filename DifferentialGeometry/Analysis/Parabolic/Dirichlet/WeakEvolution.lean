@@ -50,7 +50,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 noncomputable section
 

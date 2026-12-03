@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.LoopSpace.Regular
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-@[expose] public section
+public section
 
 section
 

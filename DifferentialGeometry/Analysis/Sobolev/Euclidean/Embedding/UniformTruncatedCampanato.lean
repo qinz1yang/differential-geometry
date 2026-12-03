@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
 
-@[expose] public section
+public section
 
 section
 

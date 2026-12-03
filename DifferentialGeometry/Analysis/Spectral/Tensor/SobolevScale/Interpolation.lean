@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-@[expose] public section
+public section
 
 noncomputable section
 

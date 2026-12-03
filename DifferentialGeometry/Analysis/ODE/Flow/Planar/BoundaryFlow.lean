@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
-@[expose] public section
+public section
 
 section
 

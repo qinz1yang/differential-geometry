@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankSt
 public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

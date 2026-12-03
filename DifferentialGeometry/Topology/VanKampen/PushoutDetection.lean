@@ -2,7 +2,7 @@ module
 
 public import Mathlib.GroupTheory.PushoutI
 
-@[expose] public section
+public section
 
 namespace Monoid.PushoutI
 

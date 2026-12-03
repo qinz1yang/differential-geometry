@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCanonicalWindows
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

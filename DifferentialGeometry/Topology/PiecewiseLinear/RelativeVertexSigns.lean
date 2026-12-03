@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierOrientation
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

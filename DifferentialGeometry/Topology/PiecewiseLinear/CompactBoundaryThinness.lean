@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryThinness
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 
-@[expose] public section
+public section
 
 open Set
 

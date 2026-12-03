@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import DifferentialGeometry.Analysis.Integration.Lp.Operator
 
-@[expose] public section
+public section
 
 noncomputable section
 

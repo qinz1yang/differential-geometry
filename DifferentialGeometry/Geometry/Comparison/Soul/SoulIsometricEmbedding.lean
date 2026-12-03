@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbeddi
 public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
 public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

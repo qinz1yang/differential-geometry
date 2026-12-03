@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

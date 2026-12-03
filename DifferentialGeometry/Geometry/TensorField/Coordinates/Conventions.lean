@@ -51,7 +51,7 @@ public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
 public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

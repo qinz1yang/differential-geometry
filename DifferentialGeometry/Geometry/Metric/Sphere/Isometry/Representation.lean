@@ -29,7 +29,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

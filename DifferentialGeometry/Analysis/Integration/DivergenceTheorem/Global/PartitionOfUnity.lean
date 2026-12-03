@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.Rademacher
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorp
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
 
-@[expose] public section
+public section
 
 noncomputable section
 

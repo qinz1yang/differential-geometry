@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Complete
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff

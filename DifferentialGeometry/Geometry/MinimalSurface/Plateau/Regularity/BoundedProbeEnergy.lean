@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocalWeakGradientPowerBound
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 
-@[expose] public section
+public section
 
 section
 

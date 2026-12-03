@@ -6,7 +6,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
 
-@[expose] public section
+public section
 
 section
 open Set Function Filter Bundle

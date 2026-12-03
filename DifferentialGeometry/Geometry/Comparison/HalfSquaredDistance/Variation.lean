@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
 
-@[expose] public section
+public section
 
 
 noncomputable section

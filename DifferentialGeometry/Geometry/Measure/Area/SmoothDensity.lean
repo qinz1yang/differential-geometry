@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
-@[expose] public section
+public section
 
 section
 

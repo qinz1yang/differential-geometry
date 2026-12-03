@@ -8,7 +8,7 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (separableFormAt

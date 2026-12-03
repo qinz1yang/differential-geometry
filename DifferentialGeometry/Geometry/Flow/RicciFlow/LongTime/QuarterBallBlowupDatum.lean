@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupTraced
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 
-@[expose] public section
+public section
 
 section
 

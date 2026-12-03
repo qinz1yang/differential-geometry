@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.Approxim
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianZero
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

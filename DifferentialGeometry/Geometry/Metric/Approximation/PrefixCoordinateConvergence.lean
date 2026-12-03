@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 public import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

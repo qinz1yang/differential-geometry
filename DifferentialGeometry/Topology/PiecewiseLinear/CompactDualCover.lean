@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

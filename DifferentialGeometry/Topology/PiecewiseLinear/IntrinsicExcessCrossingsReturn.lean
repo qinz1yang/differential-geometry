@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturnCharts
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

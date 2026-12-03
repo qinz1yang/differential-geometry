@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
-@[expose] public section
+public section
 
 noncomputable section
 

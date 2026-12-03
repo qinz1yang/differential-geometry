@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAttainment
 public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

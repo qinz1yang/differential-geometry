@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplica
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
 public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

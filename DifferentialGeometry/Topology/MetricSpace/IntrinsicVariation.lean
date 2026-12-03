@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
 public import DifferentialGeometry.Topology.MetricSpace.VariationIsometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

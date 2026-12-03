@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.EuclideanComplement
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
 import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceNonseparating
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTracePrimitiveHomology
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.TraceNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

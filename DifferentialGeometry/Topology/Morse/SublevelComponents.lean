@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.CriticalExtrema
 public import DifferentialGeometry.Topology.Morse.ExtremumIndex
 public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

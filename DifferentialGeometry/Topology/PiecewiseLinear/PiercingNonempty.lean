@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set
 

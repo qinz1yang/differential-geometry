@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

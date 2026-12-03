@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
-@[expose] public section
+public section
 
 section
 

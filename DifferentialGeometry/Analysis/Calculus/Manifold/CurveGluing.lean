@@ -5,7 +5,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

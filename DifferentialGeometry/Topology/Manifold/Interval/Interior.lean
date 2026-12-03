@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
-@[expose] public section
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

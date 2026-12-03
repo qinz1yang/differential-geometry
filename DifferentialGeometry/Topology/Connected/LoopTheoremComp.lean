@@ -88,7 +88,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.Connected.Components
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Topology

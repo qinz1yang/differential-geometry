@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimReg
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.AffineSubdiskExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniqueness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

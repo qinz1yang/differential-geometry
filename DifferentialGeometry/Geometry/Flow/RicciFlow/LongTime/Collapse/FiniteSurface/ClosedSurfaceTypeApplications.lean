@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

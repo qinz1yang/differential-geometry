@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollarProductOrSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

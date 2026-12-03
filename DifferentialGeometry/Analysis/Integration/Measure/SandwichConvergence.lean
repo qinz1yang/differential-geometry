@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

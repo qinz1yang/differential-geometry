@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.MovingPointedLi
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeConeCompactness
 public import DifferentialGeometry.Geometry.Metric.Approximation.VaryingKleinerLottConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

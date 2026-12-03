@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleDegreeOrientat
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 
-@[expose] public section
+public section
 
 section
 

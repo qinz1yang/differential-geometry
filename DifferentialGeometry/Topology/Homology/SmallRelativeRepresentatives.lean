@@ -4,7 +4,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
 
-@[expose] public section
+public section
 
 noncomputable section
 

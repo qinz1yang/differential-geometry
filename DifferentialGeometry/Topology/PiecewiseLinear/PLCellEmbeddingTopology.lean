@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
 
-@[expose] public section
+public section
 
 section IsPLHomeomorphIntoMonoOfIsPLCellOnBody
 

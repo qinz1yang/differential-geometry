@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
 public import DifferentialGeometry.Geometry.Metric.Rank.Derivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

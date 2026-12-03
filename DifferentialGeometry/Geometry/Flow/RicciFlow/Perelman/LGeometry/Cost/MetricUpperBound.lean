@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Topology.Separation.CompletelyRegular
 
-@[expose] public section
+public section
 
 noncomputable section
 

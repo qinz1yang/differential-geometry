@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuad
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

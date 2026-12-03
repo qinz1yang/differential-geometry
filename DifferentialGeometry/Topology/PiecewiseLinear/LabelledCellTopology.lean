@@ -12,7 +12,7 @@ public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Lattice.Nat
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
 
-@[expose] public section
+public section
 
 section LabelledCellWitness
 

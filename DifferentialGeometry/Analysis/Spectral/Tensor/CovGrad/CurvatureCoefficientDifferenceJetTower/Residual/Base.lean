@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.SymmetricPerturbationBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

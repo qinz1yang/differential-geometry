@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
 
-@[expose] public section
+public section
 
 noncomputable section
 

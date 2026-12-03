@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

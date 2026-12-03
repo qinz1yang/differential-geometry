@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

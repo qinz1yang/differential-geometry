@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 
-@[expose] public section
+public section
 
 section
 

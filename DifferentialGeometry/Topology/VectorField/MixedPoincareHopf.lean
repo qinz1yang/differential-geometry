@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
 public import DifferentialGeometry.Topology.VectorField.MixedPoincareHopfCollar
 public import DifferentialGeometry.Topology.VectorField.MixedPoincareHopfCollarOne
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Morse.ConnectingFlow
 public import DifferentialGeometry.Topology.Morse.MinimumSection
 public import DifferentialGeometry.Topology.Morse.SaddleImmersion
 
-@[expose] public section
+public section
 
 open Set Function
 open scoped ContDiff Manifold Topology

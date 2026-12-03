@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

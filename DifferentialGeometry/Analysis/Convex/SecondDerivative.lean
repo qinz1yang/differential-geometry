@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
-@[expose] public section
+public section
 
 open Set Filter Asymptotics
 open scoped Topology

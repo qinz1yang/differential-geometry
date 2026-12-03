@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 
-@[expose] public section
+public section
 
 noncomputable section
 

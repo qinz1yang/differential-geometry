@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

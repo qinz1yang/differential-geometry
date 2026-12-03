@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPr
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneSource
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 
-@[expose] public section
+public section
 
 section
 

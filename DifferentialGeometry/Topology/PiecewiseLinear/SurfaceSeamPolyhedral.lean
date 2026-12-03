@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDeletion
 
-@[expose] public section
+public section
 
 open Set Topology
 

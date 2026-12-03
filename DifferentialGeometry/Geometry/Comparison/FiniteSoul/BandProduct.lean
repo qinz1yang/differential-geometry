@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BoundedFlow
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

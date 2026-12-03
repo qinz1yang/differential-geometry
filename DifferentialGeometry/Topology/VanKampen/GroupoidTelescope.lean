@@ -8,7 +8,7 @@ module
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.Groupoid
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

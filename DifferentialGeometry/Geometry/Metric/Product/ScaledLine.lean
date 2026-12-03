@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Product
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

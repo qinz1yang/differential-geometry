@@ -23,7 +23,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

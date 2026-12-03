@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 public import DifferentialGeometry.Topology.CylinderBoundarySide
 
-@[expose] public section
+public section
 
 open Set
 

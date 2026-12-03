@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeed
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

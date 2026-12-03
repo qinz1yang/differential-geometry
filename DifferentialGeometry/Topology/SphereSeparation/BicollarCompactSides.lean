@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
 public import DifferentialGeometry.Topology.SphereSeparation.EuclideanComplementCompactSide
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ar
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

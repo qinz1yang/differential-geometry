@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Coef
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

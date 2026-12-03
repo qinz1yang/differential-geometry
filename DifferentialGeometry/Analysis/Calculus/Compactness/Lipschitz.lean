@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 open scoped Topology NNReal
 

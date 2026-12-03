@@ -9,9 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

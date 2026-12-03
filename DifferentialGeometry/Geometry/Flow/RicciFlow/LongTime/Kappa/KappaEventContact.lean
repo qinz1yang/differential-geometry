@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventStep
 public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

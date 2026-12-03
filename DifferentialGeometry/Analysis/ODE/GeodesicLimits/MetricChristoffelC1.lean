@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegula
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

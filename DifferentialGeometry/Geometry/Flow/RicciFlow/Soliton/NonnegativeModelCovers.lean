@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangComp
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

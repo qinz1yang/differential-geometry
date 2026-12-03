@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
 
-@[expose] public section
+public section
 
 
 open Set Metric Manifold

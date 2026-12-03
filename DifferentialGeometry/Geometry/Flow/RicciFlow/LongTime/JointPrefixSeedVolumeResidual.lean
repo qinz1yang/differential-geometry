@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageSeedVolume
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

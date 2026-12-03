@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ReceivingCoordinates
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter Manifold Set

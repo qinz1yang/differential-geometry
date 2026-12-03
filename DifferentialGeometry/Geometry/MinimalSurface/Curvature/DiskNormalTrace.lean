@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

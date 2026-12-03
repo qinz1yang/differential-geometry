@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

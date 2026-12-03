@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

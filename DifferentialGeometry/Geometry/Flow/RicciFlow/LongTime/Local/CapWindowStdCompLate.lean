@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Clos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

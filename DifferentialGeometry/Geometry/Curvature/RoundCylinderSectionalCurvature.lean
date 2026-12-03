@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

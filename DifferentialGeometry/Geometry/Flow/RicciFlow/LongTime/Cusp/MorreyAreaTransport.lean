@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 public import DifferentialGeometry.Topology.Order.FiniteIntervalCountable
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

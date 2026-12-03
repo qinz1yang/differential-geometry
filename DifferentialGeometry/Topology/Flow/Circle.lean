@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Flow.PeriodicOrbit
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 public import DifferentialGeometry.Topology.Manifold.Quotient
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

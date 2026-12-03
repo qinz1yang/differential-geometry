@@ -14,7 +14,7 @@ public import Mathlib.Topology.Instances.ENat
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
 
-@[expose] public section
+public section
 
 open Set Topology
 

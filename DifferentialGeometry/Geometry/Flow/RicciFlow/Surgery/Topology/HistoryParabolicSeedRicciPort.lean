@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -17,7 +17,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

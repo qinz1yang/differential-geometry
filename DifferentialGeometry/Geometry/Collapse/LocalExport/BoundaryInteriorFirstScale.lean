@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 public import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

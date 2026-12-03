@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 

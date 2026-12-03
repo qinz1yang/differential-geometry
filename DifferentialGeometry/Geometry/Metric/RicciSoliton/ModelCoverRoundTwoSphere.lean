@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 public import DifferentialGeometry.Topology.ProjectiveSpace.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

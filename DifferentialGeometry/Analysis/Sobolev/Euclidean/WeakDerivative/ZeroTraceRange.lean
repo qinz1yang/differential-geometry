@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 public import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
 
-@[expose] public section
+public section
 
 section
 

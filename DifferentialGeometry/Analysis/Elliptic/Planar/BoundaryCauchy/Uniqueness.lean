@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGau
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

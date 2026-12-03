@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
-@[expose] public section
+public section
 
 section
 

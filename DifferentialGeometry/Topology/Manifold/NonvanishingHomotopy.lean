@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Topology.Connected.BallComplement
 public import DifferentialGeometry.Topology.Manifold.ComplexLogarithm
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

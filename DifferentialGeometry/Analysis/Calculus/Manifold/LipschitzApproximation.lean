@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

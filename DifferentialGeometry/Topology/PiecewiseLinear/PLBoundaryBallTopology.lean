@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 
-@[expose] public section
+public section
 
 section BoundaryBallTransportBody
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.OverlapBinding
 public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

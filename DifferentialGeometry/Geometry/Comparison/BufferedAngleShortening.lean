@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 
-@[expose] public section
+public section
 
 section
 

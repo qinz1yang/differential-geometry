@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

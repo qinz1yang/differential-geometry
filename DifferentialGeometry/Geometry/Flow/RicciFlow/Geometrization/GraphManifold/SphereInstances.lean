@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandOccurrence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

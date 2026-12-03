@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

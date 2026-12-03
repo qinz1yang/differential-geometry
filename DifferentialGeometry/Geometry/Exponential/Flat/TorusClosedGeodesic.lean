@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianCover
 public import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianLattice
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.FlatSurface
 

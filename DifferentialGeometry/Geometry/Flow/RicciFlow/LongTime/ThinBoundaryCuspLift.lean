@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelT
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusDecomposition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Collapse
 

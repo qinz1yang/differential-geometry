@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.SelfDerivative
 
-@[expose] public section
+public section
 
 
 noncomputable section

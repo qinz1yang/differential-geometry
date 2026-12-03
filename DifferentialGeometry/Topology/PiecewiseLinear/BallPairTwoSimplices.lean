@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
 public import DifferentialGeometry.Analysis.Convex.SimplexCut
 
-@[expose] public section
+public section
 
 open Set
 

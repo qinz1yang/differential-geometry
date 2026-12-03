@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

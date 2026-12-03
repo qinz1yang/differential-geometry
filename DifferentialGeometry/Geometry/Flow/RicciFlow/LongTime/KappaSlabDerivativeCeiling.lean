@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDer
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

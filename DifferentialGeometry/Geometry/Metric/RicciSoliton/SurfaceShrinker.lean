@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

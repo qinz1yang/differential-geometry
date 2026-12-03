@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

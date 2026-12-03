@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.RicciBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

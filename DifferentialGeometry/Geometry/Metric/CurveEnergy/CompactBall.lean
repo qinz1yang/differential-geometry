@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Curve.Reparametrization
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold Bundle

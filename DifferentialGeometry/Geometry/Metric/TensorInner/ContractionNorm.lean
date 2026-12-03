@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

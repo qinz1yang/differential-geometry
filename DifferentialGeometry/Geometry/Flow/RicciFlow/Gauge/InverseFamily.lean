@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

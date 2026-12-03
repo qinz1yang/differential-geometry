@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

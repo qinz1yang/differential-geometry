@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDeriva
 public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Topology.Manifold.PartitionDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

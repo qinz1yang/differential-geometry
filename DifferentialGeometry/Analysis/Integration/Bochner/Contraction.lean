@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Mul
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-@[expose] public section
+public section
 
 open MeasureTheory
 

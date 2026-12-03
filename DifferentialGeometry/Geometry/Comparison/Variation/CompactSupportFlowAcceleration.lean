@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Chain
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

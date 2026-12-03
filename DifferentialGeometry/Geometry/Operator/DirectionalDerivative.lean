@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

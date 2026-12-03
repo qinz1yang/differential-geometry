@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Bundle Filter

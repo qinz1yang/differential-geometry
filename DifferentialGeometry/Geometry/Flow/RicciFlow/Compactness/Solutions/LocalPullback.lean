@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

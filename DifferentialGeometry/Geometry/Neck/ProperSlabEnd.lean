@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Compactness.SublevelEscape
 public import DifferentialGeometry.Topology.Manifold.InfiniteSlabProduct
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

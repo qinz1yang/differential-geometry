@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigro
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-@[expose] public section
+public section
 
 section
 

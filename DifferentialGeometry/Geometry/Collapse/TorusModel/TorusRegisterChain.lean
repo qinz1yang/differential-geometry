@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageRecord
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

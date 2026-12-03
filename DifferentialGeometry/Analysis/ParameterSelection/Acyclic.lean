@@ -8,7 +8,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Tactic.Bound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

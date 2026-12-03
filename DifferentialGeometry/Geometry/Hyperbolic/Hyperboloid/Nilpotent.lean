@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.GroupTheory.Nilpotent
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
 
-@[expose] public section
+public section
 
 noncomputable section
 

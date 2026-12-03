@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreSourceDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

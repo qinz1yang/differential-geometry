@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
 public import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
 public import DifferentialGeometry.Geometry.Neck.SphericalBarrier
 
-@[expose] public section
+public section
 
 noncomputable section
 

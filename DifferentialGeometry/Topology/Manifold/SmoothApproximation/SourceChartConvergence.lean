@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Ove
 public import DifferentialGeometry.Topology.UniformConvergence
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

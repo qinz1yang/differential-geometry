@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHeight
 public import DifferentialGeometry.Geometry.Metric.CoarseClosure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

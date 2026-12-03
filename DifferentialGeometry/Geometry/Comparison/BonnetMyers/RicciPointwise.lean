@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

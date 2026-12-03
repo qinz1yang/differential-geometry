@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.ClosedB
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.LocalInjectivityRadiusDecay
 public import DifferentialGeometry.Topology.EMetricSpace.UniformImageCover
 
-@[expose] public section
+public section
 
 section
 

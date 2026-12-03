@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 
-@[expose] public section
+public section
 
 noncomputable section
 

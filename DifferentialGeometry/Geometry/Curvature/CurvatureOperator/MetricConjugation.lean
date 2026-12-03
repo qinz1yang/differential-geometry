@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
 public import DifferentialGeometry.Geometry.Metric.BundlePullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.MetricSpace.Holder
 public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
-@[expose] public section
+public section
 
 section
 

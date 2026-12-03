@@ -11,9 +11,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTop
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

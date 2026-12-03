@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 
-@[expose] public section
+public section
 
 open Set
 open DifferentialGeometry.Topology.PiecewiseLinear

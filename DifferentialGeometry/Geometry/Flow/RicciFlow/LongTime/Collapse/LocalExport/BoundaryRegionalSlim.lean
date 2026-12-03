@@ -25,7 +25,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausd
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProjectionGeometry
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

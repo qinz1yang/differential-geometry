@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

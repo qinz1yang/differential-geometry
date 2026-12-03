@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertionJetBound
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
 

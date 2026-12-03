@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Geometry.Metric.ConvexProjection
 
-@[expose] public section
+public section
 
 section
 

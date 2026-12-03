@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

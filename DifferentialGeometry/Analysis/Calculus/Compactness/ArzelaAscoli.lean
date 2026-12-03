@@ -16,7 +16,7 @@ public import Mathlib.Topology.UniformSpace.CompleteSeparated
 public import Mathlib.Topology.UniformSpace.Real
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 section PointwiseCompact
 
 set_option autoImplicit false

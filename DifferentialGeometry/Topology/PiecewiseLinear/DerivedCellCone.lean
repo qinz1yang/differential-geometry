@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeigh
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellVertexInterface
 
-@[expose] public section
+public section
 
 open Set
 

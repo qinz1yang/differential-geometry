@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Geometry.Metric.Gluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

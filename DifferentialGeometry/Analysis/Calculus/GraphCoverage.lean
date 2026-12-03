@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
 public import DifferentialGeometry.Geometry.Metric.TruncatedRange
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

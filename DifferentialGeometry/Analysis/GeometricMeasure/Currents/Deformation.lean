@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.Polyhed
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.IntegerDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.Localization
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

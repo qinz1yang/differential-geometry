@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

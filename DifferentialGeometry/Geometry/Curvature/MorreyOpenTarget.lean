@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.G
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeComparison
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff Topology NNReal

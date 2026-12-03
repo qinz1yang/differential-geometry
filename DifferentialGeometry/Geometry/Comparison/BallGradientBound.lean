@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

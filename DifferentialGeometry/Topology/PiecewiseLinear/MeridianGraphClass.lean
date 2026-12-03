@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMeridianGraph
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Measure.Area.Manifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

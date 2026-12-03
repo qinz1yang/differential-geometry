@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

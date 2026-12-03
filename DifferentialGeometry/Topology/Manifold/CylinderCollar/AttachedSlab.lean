@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Periodic.ImmersionLift
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
-@[expose] public section
+public section
 
 section
 

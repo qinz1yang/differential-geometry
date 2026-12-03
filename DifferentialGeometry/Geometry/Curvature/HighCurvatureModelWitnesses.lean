@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

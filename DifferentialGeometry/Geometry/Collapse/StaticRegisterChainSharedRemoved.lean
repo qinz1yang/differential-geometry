@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageSharedRemoved
 public import DifferentialGeometry.Topology.RelativeInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

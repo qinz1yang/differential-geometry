@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallMeridians
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicFaceCycle
 
-@[expose] public section
+public section
 
 open Set Topology
 

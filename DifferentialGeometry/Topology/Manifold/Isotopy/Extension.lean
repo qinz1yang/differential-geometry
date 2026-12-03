@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Isotopy.VelocityField
 public import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
 public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

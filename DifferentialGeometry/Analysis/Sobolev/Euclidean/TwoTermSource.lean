@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 
-@[expose] public section
+public section
 
 noncomputable section
 

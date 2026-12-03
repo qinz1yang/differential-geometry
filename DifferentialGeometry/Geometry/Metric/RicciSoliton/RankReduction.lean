@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactAnisotrop
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

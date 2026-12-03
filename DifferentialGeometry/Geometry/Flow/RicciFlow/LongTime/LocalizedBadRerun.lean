@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBad
 public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

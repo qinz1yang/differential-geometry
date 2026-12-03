@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
 public import DifferentialGeometry.Topology.VectorBundle.HomNorm
 public import DifferentialGeometry.Geometry.Metric.BundleContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

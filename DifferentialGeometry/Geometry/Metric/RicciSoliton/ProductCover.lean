@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderProduct
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

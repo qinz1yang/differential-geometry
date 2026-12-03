@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.PathApproximation
 public import DifferentialGeometry.Geometry.Metric.Distance.Path
 public import DifferentialGeometry.Analysis.Order.FirstExit
 
-@[expose] public section
+public section
 section x_descaf_design_110_12
 
 set_option autoImplicit false

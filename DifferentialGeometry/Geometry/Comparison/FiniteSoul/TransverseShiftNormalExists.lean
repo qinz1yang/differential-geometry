@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 public import DifferentialGeometry.Topology.VectorBundle.Negation
 
-@[expose] public section
+public section
 
 section
 

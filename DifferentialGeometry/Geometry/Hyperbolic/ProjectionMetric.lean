@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

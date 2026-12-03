@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

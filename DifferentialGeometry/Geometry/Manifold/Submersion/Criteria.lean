@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Tactic.FieldSimp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

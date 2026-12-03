@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.GramPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

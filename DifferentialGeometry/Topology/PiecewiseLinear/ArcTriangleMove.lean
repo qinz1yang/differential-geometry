@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 
-@[expose] public section
+public section
 
 open Set
 

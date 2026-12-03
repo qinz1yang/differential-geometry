@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

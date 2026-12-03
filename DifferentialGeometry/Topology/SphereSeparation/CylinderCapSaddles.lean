@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparation
 public import DifferentialGeometry.Topology.SphereSeparation.CylinderCapDisplacement
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

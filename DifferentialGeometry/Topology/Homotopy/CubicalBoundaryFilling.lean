@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import DifferentialGeometry.Topology.Homotopy.SquareFilling
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped unitInterval

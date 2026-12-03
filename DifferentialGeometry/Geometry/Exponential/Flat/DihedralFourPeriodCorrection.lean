@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Trace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

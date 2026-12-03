@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import DifferentialGeometry.Topology.CompactSetConnectedNeighborhood
 
-@[expose] public section
+public section
 
 open Set
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Set.Function
 
-@[expose] public section
+public section
 
 
 open Set Function

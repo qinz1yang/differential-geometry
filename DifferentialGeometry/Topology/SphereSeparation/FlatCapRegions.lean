@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Handle.SphereEmbedding
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapNormalCharts
 public import DifferentialGeometry.Topology.SphereSeparation.SmoothReconstructionRegions
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

@@ -11,7 +11,7 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

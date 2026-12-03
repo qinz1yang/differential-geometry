@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNo
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

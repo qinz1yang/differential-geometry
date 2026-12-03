@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeArcShrinking
 
-@[expose] public section
+public section
 
 section BridgeDiskBoundaryArc
 

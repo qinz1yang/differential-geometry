@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
 public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

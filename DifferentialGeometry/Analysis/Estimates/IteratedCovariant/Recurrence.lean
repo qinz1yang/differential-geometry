@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

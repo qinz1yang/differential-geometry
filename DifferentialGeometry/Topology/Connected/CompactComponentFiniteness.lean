@@ -8,7 +8,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import Mathlib.Analysis.Normed.Module.Convex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

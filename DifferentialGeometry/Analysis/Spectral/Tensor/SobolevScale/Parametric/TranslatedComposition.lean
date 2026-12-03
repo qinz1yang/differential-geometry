@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.ClosedBall
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal

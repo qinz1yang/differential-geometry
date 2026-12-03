@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 public import DifferentialGeometry.Topology.PiecewiseLinear.TrivalentDualCellNeighborhoodModel
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal

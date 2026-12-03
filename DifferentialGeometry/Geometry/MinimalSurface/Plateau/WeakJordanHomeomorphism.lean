@@ -39,7 +39,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
-@[expose] public section
+public section
 
 section
 

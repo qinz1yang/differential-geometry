@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeScalar
 public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

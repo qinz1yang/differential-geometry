@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.OuterMeasure
 public import Mathlib.MeasureTheory.Measure.Support
 
-@[expose] public section
+public section
 
 open MeasureTheory Set Filter
 open scoped ENNReal Topology

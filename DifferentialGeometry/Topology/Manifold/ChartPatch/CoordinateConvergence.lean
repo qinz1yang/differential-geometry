@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
 public import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

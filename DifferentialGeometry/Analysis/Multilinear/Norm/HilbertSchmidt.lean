@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
-@[expose] public section
+public section
 
 section
 

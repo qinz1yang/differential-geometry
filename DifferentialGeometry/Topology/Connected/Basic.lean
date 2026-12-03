@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

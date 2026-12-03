@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.CurveChart.SegmentReplaceme
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
 public import DifferentialGeometry.Analysis.Calculus.Variation.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

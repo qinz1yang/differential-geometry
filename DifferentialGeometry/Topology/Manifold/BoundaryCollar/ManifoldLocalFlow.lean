@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.LocalFlow
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
 
-@[expose] public section
+public section
 
 open Set Function Topology Filter Manifold
 open scoped ContDiff

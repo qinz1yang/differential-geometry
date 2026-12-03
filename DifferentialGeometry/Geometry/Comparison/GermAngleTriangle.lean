@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import Mathlib.Topology.Bases
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SmoothCutCapGraphSumRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GraphSumRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

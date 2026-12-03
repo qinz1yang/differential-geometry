@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
 public import DifferentialGeometry.Geometry.Metric.Product.DiameterConnector
 public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

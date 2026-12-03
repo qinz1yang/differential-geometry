@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel.Defs
 public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 
-@[expose] public section
+public section
 
 noncomputable section
 

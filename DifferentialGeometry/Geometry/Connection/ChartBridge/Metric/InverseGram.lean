@@ -12,7 +12,7 @@ public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

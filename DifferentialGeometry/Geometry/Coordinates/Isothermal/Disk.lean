@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
 public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
 
-@[expose] public section
+public section
 
 section
 

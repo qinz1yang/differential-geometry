@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicc
 public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold

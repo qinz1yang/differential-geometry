@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
 
-@[expose] public section
+public section
 
 section
 

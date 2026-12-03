@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

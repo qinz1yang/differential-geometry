@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinateApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimSlabEndDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

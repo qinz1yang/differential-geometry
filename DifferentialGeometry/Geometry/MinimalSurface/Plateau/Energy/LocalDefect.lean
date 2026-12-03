@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartF
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
 
-@[expose] public section
+public section
 
 section
 

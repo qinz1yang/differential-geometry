@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.NormalizedSecondVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.NormBounds
 
-@[expose] public section
+public section
 
 section
 

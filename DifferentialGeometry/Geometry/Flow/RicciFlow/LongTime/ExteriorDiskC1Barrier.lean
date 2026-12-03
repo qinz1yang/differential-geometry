@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

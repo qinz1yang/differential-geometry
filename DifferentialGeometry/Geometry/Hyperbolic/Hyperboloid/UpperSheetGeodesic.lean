@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeo
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
 
-@[expose] public section
+public section
 
 noncomputable section
 

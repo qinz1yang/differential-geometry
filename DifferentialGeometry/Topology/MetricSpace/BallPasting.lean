@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.LevelLipschitzPasting
 
-@[expose] public section
+public section
 
 section
 

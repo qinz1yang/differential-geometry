@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

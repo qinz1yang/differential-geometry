@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeMatchingLeaf
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingPackage
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPreparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

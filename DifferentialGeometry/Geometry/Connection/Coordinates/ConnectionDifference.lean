@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBo
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients

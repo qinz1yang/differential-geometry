@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Topology.Compactness.Connected
 
-@[expose] public section
+public section
 
 section
 

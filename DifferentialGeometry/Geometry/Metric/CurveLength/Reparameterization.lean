@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

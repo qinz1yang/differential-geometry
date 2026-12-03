@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryRestr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardAndNativeExclusions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterSelectionCompatibility
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

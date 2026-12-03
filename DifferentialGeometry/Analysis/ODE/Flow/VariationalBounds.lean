@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE.Flow
 

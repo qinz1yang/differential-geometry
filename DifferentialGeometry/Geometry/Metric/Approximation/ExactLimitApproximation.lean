@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottAppr
 public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Hyper
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.LogCosineBound
 public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
 
-@[expose] public section
+public section
 
 section
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

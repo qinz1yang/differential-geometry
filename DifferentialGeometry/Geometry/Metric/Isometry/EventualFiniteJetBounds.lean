@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

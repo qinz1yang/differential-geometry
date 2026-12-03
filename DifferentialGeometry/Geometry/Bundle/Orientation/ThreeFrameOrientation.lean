@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
 
-@[expose] public section
+public section
 
 
 

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 
 noncomputable section

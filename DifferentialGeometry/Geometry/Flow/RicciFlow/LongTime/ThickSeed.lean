@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsInj
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsMain
 
-@[expose] public section
+public section
 
 section
 

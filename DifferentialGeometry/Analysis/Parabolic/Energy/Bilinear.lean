@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
 
-@[expose] public section
+public section
 
 noncomputable section
 

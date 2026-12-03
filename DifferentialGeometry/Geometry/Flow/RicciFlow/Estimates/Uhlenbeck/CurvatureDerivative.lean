@@ -5,7 +5,7 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.ODE.ExistUnique
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
 
-@[expose] public section
+public section
 
 noncomputable section
 

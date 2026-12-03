@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Bundle.Section
 
-@[expose] public section
+public section
 
 open Bundle
 

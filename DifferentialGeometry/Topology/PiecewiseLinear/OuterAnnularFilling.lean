@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
-@[expose] public section
+public section
 
 open Set Topology
 

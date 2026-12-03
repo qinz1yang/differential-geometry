@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleFacto
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
 public import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Maps.Proper.Basic
 public import DifferentialGeometry.Geometry.Bundle.RightInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Iterate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

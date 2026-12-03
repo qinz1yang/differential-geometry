@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Geometry.Fibration.StageNearest
 public import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

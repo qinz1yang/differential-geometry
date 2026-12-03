@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

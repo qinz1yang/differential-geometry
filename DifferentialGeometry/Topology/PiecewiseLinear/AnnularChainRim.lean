@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTrans
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTubePrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.IsTopologicalSphereImageSplitRim
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

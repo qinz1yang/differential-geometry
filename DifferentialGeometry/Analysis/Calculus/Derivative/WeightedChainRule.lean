@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology ContDiff

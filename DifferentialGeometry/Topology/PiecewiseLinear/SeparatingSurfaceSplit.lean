@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceSplit
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCappingInvariants
 
-@[expose] public section
+public section
 
 open Set Topology
 

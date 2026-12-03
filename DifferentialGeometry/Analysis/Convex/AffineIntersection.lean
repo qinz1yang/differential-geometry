@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

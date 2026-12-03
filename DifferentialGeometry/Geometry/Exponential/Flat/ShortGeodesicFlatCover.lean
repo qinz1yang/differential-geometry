@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

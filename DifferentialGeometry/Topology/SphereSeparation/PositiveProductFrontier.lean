@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

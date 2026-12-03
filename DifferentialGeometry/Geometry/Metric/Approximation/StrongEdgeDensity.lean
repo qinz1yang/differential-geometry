@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

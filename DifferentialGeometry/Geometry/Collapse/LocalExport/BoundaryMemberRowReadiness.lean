@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowThreshol
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

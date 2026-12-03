@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Topology.MetricSpace.BallPasting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

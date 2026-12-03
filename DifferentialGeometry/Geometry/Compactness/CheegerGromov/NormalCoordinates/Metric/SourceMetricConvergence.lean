@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.SourceConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.OpenCover
 
-@[expose] public section
+public section
 
 section
 

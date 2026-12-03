@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedOrCapWin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

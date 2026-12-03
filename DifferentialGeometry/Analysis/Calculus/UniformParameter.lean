@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

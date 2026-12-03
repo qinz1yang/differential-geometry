@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

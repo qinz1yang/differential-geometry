@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 public import DifferentialGeometry.Analysis.Integration.Measure.Gradient
 
-@[expose] public section
+public section
 
 section
 

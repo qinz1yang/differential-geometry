@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTo
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircles
 public import DifferentialGeometry.Topology.LocallyFinite.DisjointCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

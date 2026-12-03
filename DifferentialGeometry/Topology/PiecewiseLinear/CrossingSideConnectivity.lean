@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
 
-@[expose] public section
+public section
 
 open Set Topology
 

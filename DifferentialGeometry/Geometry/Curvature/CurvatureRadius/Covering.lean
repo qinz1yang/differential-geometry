@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergenc
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

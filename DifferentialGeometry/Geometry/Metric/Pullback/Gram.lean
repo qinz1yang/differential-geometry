@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 
-@[expose] public section
+public section
 
 noncomputable section
 

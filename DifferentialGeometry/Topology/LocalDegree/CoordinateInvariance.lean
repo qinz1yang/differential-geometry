@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
 public import DifferentialGeometry.Topology.LocalDegree.CoordinateChangeHomotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric Set

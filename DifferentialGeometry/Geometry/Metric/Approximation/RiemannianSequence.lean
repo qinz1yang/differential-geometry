@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric Filter

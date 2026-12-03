@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTraced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixCeilingContradiction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

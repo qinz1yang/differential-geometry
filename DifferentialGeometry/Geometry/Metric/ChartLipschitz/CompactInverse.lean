@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

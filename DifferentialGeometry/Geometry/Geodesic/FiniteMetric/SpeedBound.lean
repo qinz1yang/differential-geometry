@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 public import DifferentialGeometry.Geometry.Metric.Path.ConstantSpeed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

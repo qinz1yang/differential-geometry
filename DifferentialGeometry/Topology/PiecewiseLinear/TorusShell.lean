@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalShell
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCompression
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 public import DifferentialGeometry.Topology.Order.IntervalDistance
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

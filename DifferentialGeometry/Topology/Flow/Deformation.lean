@@ -6,7 +6,7 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.Morse.Strip.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

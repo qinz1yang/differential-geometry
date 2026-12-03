@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.LocalCurvatureInjectivity
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Regular
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

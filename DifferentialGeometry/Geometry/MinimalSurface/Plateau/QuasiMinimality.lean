@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipsch
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyExistenceReduction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

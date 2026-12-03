@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

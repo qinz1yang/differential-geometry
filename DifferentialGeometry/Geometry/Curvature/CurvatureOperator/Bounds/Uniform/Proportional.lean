@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.FrameEnergy
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq

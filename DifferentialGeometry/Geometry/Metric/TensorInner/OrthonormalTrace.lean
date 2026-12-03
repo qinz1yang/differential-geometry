@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
-@[expose] public section
+public section
 
 noncomputable section
 

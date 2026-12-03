@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativePieceNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

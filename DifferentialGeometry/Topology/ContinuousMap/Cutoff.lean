@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set
 

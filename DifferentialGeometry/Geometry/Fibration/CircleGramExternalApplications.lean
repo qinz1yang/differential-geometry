@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

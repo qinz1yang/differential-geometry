@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
 public import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

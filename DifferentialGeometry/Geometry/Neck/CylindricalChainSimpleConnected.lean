@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 public import DifferentialGeometry.Topology.VanKampen.SphericalBoundaryChain
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Topology Manifold

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialC
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

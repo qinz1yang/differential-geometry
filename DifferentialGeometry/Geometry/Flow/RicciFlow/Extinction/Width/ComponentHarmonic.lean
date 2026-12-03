@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comp
 public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 noncomputable section
 

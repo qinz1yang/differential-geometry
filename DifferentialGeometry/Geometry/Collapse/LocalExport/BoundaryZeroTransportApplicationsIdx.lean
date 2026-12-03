@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSu
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
 public import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
 
-@[expose] public section
+public section
 
 section
 open DifferentialGeometry.CheegerGromovCompactness

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

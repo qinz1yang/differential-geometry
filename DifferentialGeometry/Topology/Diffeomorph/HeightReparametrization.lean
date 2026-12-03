@@ -52,7 +52,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.IntermediateValue
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

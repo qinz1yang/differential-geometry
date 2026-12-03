@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
 import all DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

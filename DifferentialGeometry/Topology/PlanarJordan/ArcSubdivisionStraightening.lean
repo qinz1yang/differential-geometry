@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.ArcFamilyStraightening
 public import DifferentialGeometry.Topology.PlanarJordan.ArcNeighborhood
 public import DifferentialGeometry.Topology.PlanarJordan.LocalArcStraightening
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

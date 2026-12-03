@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesAtFrontier
 public import DifferentialGeometry.Topology.RelativeInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

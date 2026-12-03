@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.GaugeRescale
 public import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Topology

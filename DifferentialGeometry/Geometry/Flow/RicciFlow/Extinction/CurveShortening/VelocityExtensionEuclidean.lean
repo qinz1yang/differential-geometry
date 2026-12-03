@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtensio
 public import DifferentialGeometry.Geometry.Curve.LoopSlice
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

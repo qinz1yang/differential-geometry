@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedCutGeometry
 public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

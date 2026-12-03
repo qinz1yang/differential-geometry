@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFiel
 public import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral

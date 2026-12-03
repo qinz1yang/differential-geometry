@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryValuesCircleAndEdge
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

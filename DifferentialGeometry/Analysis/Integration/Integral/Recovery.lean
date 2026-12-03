@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Analysis.Normed.Group.Continuity
 
-@[expose] public section
+public section
 
 section
 

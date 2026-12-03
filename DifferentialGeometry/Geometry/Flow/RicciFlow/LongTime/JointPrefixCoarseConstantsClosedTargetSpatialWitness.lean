@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalSlabKernelContradictionSpatialCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCanonicalWitnessResidual
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

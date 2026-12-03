@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import DifferentialGeometry.Topology.PartialHomeomorph.CompactNeighborhood
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold

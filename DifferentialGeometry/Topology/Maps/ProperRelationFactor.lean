@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
 
-@[expose] public section
+public section
 
 noncomputable section
 

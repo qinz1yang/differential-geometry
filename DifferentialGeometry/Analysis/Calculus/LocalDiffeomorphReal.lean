@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
-@[expose] public section
+public section
 
 section
 

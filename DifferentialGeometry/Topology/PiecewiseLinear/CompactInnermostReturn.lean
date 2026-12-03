@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactReturnDiskDes
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactReturnDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskContainment
 
-@[expose] public section
+public section
 
 open Set Topology
 

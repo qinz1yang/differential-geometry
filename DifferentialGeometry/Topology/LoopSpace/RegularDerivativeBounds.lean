@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveLength
 public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-@[expose] public section
+public section
 
 noncomputable section
 

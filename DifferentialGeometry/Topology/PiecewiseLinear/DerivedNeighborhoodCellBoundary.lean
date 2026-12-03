@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeigh
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodEdge
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterEstima
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixStageBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.Margulis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

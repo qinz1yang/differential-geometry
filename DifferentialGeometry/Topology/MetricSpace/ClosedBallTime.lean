@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.UniformSpace.HeineCantor
 
-@[expose] public section
+public section
 
 noncomputable section
 

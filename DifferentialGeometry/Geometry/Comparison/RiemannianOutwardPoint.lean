@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

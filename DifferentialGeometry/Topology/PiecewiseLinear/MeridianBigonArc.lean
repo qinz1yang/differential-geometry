@@ -21,7 +21,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrizatio
 public import DifferentialGeometry.Topology.Circle.IntegerLevelArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
 
-@[expose] public section
+public section
 
 open Set Topology
 

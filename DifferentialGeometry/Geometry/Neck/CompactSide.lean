@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.Transport
 import all Mathlib.Data.Nat.Find
 public import DifferentialGeometry.Topology.MetricSpace.BoundedSeparated
 
-@[expose] public section
+public section
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 

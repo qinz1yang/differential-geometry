@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

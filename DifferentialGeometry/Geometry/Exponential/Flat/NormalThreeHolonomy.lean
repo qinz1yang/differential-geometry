@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

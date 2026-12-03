@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.PL
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTorusBicollar
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

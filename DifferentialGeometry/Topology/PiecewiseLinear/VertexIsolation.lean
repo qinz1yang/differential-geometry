@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubspace
 
-@[expose] public section
+public section
 
 open Set Topology
 

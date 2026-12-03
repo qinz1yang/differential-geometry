@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.RegularClosed
 
-@[expose] public section
+public section
 
 open Set
 

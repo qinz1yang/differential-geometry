@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

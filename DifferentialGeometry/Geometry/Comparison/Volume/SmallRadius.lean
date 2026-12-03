@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymp
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

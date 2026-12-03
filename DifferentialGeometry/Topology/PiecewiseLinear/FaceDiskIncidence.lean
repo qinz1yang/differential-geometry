@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnIntrinsicInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCarriers
 
-@[expose] public section
+public section
 
 open Set
 

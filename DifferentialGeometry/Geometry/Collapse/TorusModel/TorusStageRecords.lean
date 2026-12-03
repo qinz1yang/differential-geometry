@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
 public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
 public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

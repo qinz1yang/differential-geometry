@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Geodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

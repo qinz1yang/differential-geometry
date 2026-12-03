@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

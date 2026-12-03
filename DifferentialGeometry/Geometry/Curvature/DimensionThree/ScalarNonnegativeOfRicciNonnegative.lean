@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Exposed
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

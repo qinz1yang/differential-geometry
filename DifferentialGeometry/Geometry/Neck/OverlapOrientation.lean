@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Geometry.Neck.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 

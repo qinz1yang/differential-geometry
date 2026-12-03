@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.Compactness.ImageConvergence
 public import DifferentialGeometry.Topology.MetricSpace.DenseExtension
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

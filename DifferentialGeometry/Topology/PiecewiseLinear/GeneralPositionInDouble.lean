@@ -25,7 +25,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.WallGenericVertexMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallProductBlocksOfWallGenericity
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallProductBlocksStableOnFixedSubdivision
 
-@[expose] public section
+public section
 
 open Set Topology
 

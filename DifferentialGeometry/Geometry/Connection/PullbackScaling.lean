@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Pullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

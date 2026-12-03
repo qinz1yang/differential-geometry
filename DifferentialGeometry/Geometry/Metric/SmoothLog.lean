@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.MinimizingLog
 public import DifferentialGeometry.Topology.Compactness.DiagonalNeighborhood
 
-@[expose] public section
+public section
 
 noncomputable section
 

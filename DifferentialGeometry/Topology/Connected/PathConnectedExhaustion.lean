@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Sets.Opens
 
-@[expose] public section
+public section
 
 open Filter Set TopologicalSpace
 

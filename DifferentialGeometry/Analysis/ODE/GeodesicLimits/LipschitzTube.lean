@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 public import DifferentialGeometry.Analysis.ODE.Stability.Tube
 public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

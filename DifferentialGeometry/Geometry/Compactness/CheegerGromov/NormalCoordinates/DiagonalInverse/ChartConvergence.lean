@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.InverseConvergence
 public import DifferentialGeometry.Geometry.Metric.Construction.CompleteExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

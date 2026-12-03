@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Cutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

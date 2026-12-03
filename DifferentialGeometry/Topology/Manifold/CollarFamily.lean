@@ -4,7 +4,7 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Maps.Proper.Basic
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCellUnion
 public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 public import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
 
-@[expose] public section
+public section
 
 open Set Topology
 

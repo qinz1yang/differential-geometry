@@ -33,7 +33,7 @@ public import Mathlib.Topology.LocalAtTarget
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

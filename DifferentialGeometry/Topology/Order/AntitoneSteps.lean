@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Data.Set.Finite.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

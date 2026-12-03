@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.HalfSpaceFlo
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SmoothInverse
 
-@[expose] public section
+public section
 
 open Set Function Topology Filter Manifold
 open scoped ContDiff

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapW
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman
 

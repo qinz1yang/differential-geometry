@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalModelAtlas
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

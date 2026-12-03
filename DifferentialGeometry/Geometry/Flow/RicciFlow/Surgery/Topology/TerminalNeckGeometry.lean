@@ -61,7 +61,7 @@ public import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornChainBackwardTraces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCoreFrontierDistance
 
-@[expose] public section
+public section
 
 section TerminalHornCanonicalNeckSource
 

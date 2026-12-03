@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Cla
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
-@[expose] public section
+public section
 
 section
 

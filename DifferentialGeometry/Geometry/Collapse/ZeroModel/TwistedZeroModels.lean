@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

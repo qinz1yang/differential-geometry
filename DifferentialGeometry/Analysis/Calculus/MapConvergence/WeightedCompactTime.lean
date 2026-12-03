@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

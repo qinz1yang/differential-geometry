@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateSour
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

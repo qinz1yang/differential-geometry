@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multi
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
 public import DifferentialGeometry.Geometry.Metric.BundleAlternating
 
-@[expose] public section
+public section
 
 noncomputable section
 

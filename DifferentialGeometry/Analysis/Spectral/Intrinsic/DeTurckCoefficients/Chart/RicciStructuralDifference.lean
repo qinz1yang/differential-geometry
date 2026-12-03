@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

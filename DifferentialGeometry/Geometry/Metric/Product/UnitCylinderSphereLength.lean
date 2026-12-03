@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodalLength
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

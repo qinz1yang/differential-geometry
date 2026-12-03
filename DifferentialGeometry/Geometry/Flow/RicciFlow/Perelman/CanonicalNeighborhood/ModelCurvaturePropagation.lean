@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Ray
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

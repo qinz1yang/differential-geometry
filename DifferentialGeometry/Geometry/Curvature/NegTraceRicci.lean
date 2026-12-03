@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.ThreeDimensionalRicci
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

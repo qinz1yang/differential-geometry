@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alter
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
 public import DifferentialGeometry.Geometry.Metric.ExteriorPowerMusicalBundle
 
-@[expose] public section
+public section
 
 noncomputable section
 

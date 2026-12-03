@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalSc
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

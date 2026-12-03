@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellNestedShell
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-@[expose] public section
+public section
 
 open Set Manifold Filter
 open scoped Manifold ContDiff Topology

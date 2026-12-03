@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimCentreFibreClassification
 
-@[expose] public section
+public section
 
 noncomputable section
 

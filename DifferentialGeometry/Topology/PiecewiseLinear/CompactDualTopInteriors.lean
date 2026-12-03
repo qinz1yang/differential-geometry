@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCellInteriors
 
-@[expose] public section
+public section
 
 open Set Topology
 

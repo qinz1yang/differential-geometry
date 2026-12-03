@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedExhaustionRegularNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledVertexCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

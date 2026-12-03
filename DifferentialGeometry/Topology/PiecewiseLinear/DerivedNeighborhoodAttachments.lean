@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
 
-@[expose] public section
+public section
 
 open Set
 

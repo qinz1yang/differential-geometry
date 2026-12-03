@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand

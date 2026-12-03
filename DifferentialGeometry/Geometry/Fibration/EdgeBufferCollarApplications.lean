@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRe
 public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

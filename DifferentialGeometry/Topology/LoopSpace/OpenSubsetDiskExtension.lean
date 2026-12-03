@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

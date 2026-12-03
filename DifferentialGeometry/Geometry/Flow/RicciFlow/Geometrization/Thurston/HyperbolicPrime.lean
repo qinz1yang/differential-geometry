@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.PrimeOfIrreducible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

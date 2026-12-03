@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

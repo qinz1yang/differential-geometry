@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

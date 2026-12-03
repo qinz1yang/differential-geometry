@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homeomorph.SubsetImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideUpdate
 
-@[expose] public section
+public section
 
 open Set Topology
 

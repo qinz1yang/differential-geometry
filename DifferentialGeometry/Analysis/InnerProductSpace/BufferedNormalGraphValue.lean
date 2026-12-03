@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

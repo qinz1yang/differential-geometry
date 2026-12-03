@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

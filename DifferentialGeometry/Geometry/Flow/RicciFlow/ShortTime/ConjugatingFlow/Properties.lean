@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 import all DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

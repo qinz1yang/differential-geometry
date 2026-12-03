@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
 
-@[expose] public section
+public section
 
 noncomputable section
 

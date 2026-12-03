@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Convergence
 public import DifferentialGeometry.Analysis.Integration.Lp.FrechetKolmogorov
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDistortion
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory
 open scoped Topology

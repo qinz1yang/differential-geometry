@@ -27,7 +27,7 @@ import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.NhdsWithin
 
-@[expose] public section
+public section
 
 open scoped ContDiff Topology Manifold
 

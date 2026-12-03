@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Connected.OpenPartition
 public import DifferentialGeometry.Topology.Embedding.LocalSeparation
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 noncomputable section
 

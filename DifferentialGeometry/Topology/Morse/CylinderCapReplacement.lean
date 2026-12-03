@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.CylinderCap
 public import DifferentialGeometry.Topology.Morse.ExtremumIndex
 public import DifferentialGeometry.Topology.Morse.Naturality
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

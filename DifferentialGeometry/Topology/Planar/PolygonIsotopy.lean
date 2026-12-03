@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
 public import DifferentialGeometry.Topology.Planar.PolygonGraphCharts
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

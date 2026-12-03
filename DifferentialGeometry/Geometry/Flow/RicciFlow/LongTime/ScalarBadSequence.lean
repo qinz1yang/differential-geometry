@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Field
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedEarlyScalarBound
 
-@[expose] public section
+public section
 
 section
 

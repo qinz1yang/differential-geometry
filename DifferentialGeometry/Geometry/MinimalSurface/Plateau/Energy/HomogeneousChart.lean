@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Chart
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
-@[expose] public section
+public section
 
 section
 

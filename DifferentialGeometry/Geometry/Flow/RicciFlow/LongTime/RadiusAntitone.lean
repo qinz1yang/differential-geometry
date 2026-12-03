@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

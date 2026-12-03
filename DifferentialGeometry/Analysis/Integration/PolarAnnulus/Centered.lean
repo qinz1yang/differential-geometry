@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import Mathlib.MeasureTheory.Group.Measure
 public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
 
-@[expose] public section
+public section
 
 noncomputable section
 

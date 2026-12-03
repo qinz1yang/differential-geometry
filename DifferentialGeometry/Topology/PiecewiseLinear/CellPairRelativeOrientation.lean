@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphIntoInverse
 
-@[expose] public section
+public section
 
 section
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Connected.FinitePartition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

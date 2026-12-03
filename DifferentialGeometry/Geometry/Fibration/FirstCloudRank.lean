@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.SlimRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

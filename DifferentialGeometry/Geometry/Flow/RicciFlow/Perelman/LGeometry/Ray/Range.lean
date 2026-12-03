@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.DomainContinuation
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 noncomputable section
 

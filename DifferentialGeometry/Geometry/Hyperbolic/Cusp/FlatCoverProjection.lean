@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatUniversalCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

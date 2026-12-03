@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
-@[expose] public section
+public section
 section
 
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

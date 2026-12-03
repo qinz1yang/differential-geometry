@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.Chart
 
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 
-@[expose] public section
+public section
 
 noncomputable section
 

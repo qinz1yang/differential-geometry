@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFre
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimCircle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

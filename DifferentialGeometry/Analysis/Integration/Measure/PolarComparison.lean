@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

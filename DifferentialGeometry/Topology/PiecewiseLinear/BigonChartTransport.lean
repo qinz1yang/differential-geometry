@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

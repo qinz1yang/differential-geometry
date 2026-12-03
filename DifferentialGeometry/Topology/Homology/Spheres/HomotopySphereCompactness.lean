@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Local.Noncompact
 
-@[expose] public section
+public section
 
 universe u
 

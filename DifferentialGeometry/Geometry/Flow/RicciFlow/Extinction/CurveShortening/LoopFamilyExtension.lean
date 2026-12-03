@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 public import DifferentialGeometry.Topology.LoopSpace.Loops
 
-@[expose] public section
+public section
 
 noncomputable section
 

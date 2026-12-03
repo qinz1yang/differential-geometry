@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 
-@[expose] public section
+public section
 
 open Set
 

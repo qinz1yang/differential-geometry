@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
-@[expose] public section
+public section
 
 open Set
 

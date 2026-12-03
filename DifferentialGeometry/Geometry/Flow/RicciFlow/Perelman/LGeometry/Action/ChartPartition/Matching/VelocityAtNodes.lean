@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
 public import DifferentialGeometry.Topology.Manifold.CurveChart.InitialSegment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

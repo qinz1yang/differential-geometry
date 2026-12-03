@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContrac
 public import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
 public import DifferentialGeometry.Topology.SphereSeparation.HeightDisk
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

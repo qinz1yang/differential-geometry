@@ -4,7 +4,7 @@ public import Mathlib.Order.Interval.Set.Infinite
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BackwardBallCapture
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

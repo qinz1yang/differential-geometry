@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
 public import DifferentialGeometry.Analysis.Calculus.VectorNorm
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology InnerProductSpace ContDiff

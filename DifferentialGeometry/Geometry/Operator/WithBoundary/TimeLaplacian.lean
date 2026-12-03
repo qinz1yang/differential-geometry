@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
 public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
 
-@[expose] public section
+public section
 
 noncomputable section
 

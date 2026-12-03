@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.RadonNikodymDecomposition
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter Topology Metric Set
 open scoped ENNReal

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.PathConnected
 public import DifferentialGeometry.Topology.LoopSpace.Rotation
 
-@[expose] public section
+public section
 
 noncomputable section
 

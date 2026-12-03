@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import DifferentialGeometry.Topology.ThreeManifold.CapAttachingOrientation
 
-@[expose] public section
+public section
 
 noncomputable section
 

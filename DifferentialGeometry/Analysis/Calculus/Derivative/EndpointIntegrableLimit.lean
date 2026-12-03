@@ -8,7 +8,7 @@ public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

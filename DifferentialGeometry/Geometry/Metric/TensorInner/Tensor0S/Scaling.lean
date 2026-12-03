@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inve
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

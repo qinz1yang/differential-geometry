@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRank
 public import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

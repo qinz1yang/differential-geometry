@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.GradientPerturbation
 public import DifferentialGeometry.Geometry.Operator.JetComparison
 public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

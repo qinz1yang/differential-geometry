@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalWindow
 
-@[expose] public section
+public section
 
 section
 

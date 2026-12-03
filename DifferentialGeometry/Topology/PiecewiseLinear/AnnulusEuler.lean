@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
 
-@[expose] public section
+public section
 
 open Set
 

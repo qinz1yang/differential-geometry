@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTime
 public import DifferentialGeometry.Geometry.Metric.Distance.ScaledBallFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemannCurvatureFromScalar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

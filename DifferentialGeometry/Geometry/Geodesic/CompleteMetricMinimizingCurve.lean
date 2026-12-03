@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

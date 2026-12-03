@@ -4,7 +4,7 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-@[expose] public section
+public section
 
 section
 

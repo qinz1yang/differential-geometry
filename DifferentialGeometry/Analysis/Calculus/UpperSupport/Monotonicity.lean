@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.CompMul
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

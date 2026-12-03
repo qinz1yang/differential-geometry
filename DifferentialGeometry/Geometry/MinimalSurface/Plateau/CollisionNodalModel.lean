@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalChart
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

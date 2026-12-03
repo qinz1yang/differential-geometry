@@ -65,7 +65,7 @@ public import DifferentialGeometry.External.Schoenflies.Plane
 public import DifferentialGeometry.Topology.Diffeomorph.CylinderCapTranslation
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

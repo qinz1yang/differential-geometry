@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homotopy.CubePathExtension
 public import DifferentialGeometry.Topology.Homotopy.CubePrismDeformation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 public import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

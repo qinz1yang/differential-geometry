@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCarrierBandFi
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentSeamMarkedBandFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamFillingTraceMotion
 
-@[expose] public section
+public section
 
 open Set Topology
 

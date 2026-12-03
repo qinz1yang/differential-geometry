@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreviousDerivativeCases
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

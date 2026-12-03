@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 

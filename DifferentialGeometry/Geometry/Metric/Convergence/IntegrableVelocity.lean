@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

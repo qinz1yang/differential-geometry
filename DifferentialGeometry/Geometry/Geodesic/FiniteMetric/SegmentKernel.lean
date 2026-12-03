@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Asymptotics.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

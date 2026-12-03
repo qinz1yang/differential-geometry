@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

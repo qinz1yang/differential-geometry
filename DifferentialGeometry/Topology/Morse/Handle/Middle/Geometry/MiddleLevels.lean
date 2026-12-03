@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleH
 public import DifferentialGeometry.Analysis.ODE.Flow.IsotopyGenerator
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

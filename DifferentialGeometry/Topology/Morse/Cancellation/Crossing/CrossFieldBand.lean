@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldLift
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.TransverseAscent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

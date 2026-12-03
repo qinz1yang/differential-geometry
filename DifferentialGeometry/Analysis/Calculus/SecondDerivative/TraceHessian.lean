@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.PosDef
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 
-@[expose] public section
+public section
 
 section
 

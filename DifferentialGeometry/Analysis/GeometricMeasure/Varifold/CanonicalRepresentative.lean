@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.TangentSpa
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Density
 public import Mathlib.MeasureTheory.Covering.Vitali
 
-@[expose] public section
+public section
 
 section
 

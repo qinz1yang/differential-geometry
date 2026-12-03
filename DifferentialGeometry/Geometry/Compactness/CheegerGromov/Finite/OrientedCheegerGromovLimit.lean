@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Com
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

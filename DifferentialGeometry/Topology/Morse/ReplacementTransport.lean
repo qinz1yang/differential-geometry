@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.ConstantGerm
 public import DifferentialGeometry.Topology.Morse.EmbeddingNaturality
 public import DifferentialGeometry.Topology.Morse.Naturality
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

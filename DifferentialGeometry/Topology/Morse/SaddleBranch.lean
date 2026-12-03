@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Topology.Manifold.CompactCutoff
 public import DifferentialGeometry.Topology.Morse.CompactDescent
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

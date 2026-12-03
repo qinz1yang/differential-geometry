@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

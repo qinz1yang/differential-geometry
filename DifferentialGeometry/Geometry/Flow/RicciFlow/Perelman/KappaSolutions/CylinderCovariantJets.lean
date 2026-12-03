@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderCon
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

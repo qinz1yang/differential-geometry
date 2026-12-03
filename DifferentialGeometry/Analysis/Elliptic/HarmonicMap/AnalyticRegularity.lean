@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegular
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

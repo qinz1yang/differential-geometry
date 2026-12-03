@@ -10,7 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.Transversality
 
-@[expose] public section
+public section
 
 open Set Topology
 

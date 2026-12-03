@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 public import DifferentialGeometry.Geometry.Exponential.TransferField
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

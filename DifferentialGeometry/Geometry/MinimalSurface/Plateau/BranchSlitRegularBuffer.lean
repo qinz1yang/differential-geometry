@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Planar.SlitSeamCharts
 
-@[expose] public section
+public section
 
 noncomputable section
 set_option autoImplicit false

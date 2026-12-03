@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -55,7 +55,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 end
 end
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

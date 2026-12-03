@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.External.Schoenflies.ArcSquareChain
 
-@[expose] public section
+public section
 
 open Set Topology
 

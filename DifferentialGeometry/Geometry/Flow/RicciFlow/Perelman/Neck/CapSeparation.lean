@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 public import DifferentialGeometry.Geometry.Neck.CapSeparation
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
-@[expose] public section
+public section
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 

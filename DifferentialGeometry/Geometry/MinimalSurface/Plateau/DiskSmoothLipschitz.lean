@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 public import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

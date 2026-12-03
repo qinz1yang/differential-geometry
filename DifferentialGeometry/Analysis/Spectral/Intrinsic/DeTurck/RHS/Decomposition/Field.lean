@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDi
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
 
-@[expose] public section
+public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

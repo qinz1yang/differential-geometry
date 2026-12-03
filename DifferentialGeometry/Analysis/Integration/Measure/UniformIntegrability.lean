@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Regular
 
-@[expose] public section
+public section
 
 open Metric Set
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeAmbientExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerFrontier
 
-@[expose] public section
+public section
 
 open Set
 

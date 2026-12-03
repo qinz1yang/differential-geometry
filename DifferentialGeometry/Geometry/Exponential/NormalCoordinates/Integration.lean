@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

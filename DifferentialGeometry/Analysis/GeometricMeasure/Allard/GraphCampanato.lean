@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessHe
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.LpMonotonicity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.ApproximateTangent
 
-@[expose] public section
+public section
 
 noncomputable section
 

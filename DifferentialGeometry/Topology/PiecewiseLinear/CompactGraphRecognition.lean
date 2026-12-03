@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 
-@[expose] public section
+public section
 
 section
 

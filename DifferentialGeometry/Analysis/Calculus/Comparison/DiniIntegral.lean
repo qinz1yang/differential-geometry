@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-@[expose] public section
+public section
 
 section
 open Set MeasureTheory Filter intervalIntegral

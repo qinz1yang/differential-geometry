@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
 public import DifferentialGeometry.Geometry.Exponential.Flat.ThreeHolonomyComplement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 public import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
 
-@[expose] public section
+public section
 
 noncomputable section
 

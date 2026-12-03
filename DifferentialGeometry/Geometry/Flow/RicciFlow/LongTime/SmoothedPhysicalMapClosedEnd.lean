@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothin
 public import DifferentialGeometry.Geometry.Hyperbolic.SmoothFamilyPath
 
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

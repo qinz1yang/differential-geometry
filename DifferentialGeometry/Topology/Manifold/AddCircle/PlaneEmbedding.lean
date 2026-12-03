@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

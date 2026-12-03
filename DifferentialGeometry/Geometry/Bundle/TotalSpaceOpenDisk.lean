@@ -5,7 +5,7 @@ public import Mathlib.Dynamics.Flow
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

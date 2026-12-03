@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellat
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 
-@[expose] public section
+public section
 
 open Set
 

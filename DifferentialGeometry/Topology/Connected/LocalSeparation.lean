@@ -9,7 +9,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.NhdsWithin
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 
-@[expose] public section
+public section
 
 open Set Topology
 

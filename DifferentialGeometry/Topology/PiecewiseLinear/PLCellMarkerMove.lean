@@ -9,7 +9,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

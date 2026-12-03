@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Covering.BallImage
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff Bundle
 

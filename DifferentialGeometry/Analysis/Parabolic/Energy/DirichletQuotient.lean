@@ -10,7 +10,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyComparison
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped InnerProductSpace

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

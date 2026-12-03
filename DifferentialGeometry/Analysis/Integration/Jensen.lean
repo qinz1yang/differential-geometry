@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffInequality
 public import DifferentialGeometry.Geometry.Metric.Trace
 
-@[expose] public section
+public section
 
 noncomputable section
 

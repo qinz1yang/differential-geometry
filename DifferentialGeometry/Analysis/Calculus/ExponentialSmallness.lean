@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 
-@[expose] public section
+public section
 
 
 

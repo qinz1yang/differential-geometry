@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedPiercingSubdivision
 
-@[expose] public section
+public section
 
 open Set Topology
 

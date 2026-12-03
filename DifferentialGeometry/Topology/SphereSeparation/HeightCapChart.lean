@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 public import DifferentialGeometry.Topology.SphereSeparation.HeightCapRegion
 public import DifferentialGeometry.Topology.SphereSeparation.HeightCapSaddleIsotopy
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open Schoenflies (Plane)

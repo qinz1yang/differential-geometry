@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ClosedCover
 public import DifferentialGeometry.Topology.Homotopy.BallPrism
 
-@[expose] public section
+public section
 
 noncomputable section
 

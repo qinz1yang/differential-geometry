@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

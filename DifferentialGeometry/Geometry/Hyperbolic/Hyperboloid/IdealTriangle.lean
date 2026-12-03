@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConverge
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 
-@[expose] public section
+public section
 
 noncomputable section
 

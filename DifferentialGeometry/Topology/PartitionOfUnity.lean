@@ -4,7 +4,7 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Algebra.Module.BigOperators
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

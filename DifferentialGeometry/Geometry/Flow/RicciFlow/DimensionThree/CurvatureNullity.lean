@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Nullity
 public import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

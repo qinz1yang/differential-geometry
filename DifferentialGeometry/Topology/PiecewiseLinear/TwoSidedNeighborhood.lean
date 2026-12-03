@@ -23,7 +23,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSeparator
 
-@[expose] public section
+public section
 
 open Set Topology
 

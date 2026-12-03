@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

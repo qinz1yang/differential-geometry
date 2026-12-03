@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 
-@[expose] public section
+public section
 
 open Set
 

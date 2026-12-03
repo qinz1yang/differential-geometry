@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Metric.Path.Length
 
-@[expose] public section
+public section
 
 noncomputable section
 

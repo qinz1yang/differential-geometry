@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 public import DifferentialGeometry.Geometry.Connection.AlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Analysis.Calculus.DerivativeTest
 
-@[expose] public section
+public section
 
 section ConcurrentRicciEvolution
 

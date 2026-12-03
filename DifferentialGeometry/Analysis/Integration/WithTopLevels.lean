@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

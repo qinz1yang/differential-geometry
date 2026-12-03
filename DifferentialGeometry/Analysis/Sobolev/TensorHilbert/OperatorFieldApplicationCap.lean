@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameInterpolation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle

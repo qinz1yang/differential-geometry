@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.MinimizingFamily
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

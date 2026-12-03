@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
 public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold NNReal Topology

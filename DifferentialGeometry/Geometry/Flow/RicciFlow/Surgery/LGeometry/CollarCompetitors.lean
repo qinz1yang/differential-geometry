@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.Parabolic.PhysicalClock
 public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 
-@[expose] public section
+public section
 
 section CollarCompetitorsSource
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sta
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

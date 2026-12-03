@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric

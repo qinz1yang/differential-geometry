@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.DerivativeTest
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

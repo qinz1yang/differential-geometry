@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

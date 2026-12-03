@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 
-@[expose] public section
+public section
 
 noncomputable section
 

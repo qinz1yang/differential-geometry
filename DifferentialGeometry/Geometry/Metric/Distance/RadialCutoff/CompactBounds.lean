@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

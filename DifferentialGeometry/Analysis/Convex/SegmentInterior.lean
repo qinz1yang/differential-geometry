@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Topology
 
-@[expose] public section
+public section
 
 open Set
 

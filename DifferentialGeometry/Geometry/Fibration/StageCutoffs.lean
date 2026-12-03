@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

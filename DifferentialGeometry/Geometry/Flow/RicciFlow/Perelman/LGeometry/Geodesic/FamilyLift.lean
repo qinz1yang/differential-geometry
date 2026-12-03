@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curve.VelocityFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.PhaseFamily
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.FamilyLift
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set _root_.Bundle Filter

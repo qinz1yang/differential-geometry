@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 
-@[expose] public section
+public section
 
 section
 

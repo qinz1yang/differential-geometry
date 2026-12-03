@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RestrictedGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

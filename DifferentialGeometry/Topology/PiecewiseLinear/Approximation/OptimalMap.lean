@@ -10,7 +10,7 @@ public import Mathlib.Topology.LocallyFinite
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 public import DifferentialGeometry.Geometry.Affine.AffineSpan
 
-@[expose] public section
+public section
 
 section
 

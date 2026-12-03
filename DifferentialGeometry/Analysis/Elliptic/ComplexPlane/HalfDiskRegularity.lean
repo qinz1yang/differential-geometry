@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Metric InnerProductSpace

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInteriorClos
 public import DifferentialGeometry.Topology.PiecewiseLinear.ImageLocalFiniteness
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

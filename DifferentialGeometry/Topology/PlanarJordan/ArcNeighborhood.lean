@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.MatchedArc
 public import DifferentialGeometry.Topology.Path.Arc
 
-@[expose] public section
+public section
 
 open Set Topology
 

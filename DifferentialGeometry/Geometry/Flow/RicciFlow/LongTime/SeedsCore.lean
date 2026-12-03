@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

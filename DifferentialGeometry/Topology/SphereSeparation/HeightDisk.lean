@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Handle.Embedding
 public import DifferentialGeometry.Topology.PlanarJordan.InnermostSmoothDisk
 public import DifferentialGeometry.Topology.SphereSeparation.HeightSection
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

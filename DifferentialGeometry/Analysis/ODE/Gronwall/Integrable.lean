@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 
-@[expose] public section
+public section
 
 section
 

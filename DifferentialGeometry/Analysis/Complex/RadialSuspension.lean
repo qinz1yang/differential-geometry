@@ -9,7 +9,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 section
 

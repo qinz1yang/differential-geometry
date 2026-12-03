@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.FirstExit
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

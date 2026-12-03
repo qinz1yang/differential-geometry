@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-@[expose] public section
+public section
 
 section
 

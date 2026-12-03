@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasOfImmersion
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

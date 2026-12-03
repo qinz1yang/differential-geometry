@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCov
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceCompactness
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceMorse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

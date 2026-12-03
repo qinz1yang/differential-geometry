@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
 
-@[expose] public section
+public section
 
 open Set
 

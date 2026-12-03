@@ -24,7 +24,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
 public import DifferentialGeometry.Topology.Compactness.UniformTube
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
-@[expose] public section
+public section
 section
 
 open Set Topology

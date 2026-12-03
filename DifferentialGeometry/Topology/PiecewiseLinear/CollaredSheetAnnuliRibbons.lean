@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupers
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
 
-@[expose] public section
+public section
 
 section
 

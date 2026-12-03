@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceC
 public import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
 
-@[expose] public section
+public section
 
 noncomputable section
 

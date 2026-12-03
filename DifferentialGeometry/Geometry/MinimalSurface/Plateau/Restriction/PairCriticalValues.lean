@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.CriticalValues
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

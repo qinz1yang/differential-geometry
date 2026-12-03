@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PatchEnumeration
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatch
 
-@[expose] public section
+public section
 
 open Set Topology
 

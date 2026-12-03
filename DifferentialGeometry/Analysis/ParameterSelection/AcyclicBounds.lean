@@ -6,7 +6,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

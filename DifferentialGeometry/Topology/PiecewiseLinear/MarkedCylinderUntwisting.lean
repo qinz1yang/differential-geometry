@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
 
-@[expose] public section
+public section
 
 open Set
 

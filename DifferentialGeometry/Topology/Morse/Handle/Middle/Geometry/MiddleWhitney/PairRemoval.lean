@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyArcs
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

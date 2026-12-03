@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

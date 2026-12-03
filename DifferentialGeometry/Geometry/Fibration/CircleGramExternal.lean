@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramAdjoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

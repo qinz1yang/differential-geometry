@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.GroupAction.CompactLifting
 
-@[expose] public section
+public section
 
 namespace MulAction
 

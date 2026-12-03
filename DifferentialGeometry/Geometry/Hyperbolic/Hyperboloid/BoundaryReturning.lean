@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTopology
 
-@[expose] public section
+public section
 
 noncomputable section
 

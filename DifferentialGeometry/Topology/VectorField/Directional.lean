@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 public import DifferentialGeometry.Topology.VectorField.OpenPatch
 public import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
-@[expose] public section
+public section
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology

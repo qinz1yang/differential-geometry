@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
 public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 
-@[expose] public section
+public section
 
 noncomputable section
 

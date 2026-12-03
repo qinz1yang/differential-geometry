@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bo
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory

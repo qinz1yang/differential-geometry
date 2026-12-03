@@ -35,7 +35,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.Pseudo.Pi
 
-@[expose] public section
+public section
 
 open scoped Manifold Topology ContDiff
 

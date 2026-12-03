@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

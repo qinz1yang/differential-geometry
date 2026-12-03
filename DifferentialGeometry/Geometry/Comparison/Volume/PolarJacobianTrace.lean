@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

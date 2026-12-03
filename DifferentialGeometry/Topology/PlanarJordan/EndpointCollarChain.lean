@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
 public import DifferentialGeometry.Topology.PlanarJordan.ArcSubdivisionStraightening
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

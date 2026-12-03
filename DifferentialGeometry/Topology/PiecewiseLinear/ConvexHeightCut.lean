@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
 public import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 
-@[expose] public section
+public section
 
 open Set Topology
 

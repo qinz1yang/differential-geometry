@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.SphereOutwardOrientation
 public import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 
-@[expose] public section
+public section
 
 noncomputable section
 

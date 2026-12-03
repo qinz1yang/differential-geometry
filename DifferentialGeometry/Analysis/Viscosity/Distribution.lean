@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Convex.Distribution
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
 public import DifferentialGeometry.Analysis.Viscosity.SupConvolution
 
-@[expose] public section
+public section
 section
 
 noncomputable section

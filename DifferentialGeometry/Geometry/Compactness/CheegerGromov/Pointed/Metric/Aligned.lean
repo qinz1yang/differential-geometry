@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

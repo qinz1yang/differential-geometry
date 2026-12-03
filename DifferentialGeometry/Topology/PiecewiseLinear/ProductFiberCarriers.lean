@@ -3,9 +3,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingInTubeModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingLongitudes
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology
 

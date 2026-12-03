@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Metrizable.Uniformity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

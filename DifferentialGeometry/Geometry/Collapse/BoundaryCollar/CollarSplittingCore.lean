@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBall
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalExtension
 public import DifferentialGeometry.Topology.Manifold.ProductBoundaryExtension
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

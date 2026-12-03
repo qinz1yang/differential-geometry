@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

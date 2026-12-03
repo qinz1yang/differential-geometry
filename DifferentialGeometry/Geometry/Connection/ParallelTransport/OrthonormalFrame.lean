@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
 
-@[expose] public section
+public section
 
 noncomputable section
 

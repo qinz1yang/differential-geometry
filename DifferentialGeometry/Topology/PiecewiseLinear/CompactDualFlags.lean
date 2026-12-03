@@ -38,7 +38,7 @@ public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Logic.Relation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplexCombinatorics
 
-@[expose] public section
+public section
 
 section CompactDualPatchBoundary
 

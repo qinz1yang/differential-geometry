@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

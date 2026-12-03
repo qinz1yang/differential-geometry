@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

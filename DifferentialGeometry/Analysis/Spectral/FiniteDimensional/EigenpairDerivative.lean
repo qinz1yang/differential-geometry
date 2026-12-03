@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

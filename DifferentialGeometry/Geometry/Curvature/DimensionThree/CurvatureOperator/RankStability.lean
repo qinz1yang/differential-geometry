@@ -6,7 +6,7 @@ public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Order.Basic
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 
-@[expose] public section
+public section
 
 
 

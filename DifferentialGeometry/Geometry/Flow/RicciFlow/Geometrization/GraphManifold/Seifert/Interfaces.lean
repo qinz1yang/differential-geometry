@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ConnectedSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

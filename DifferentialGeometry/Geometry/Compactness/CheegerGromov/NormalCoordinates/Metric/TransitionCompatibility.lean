@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitI
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.PointedLimits
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.RayCoordinate
 public import DifferentialGeometry.Topology.MetricSpace.LineOrRayModel
 public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

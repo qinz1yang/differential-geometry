@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

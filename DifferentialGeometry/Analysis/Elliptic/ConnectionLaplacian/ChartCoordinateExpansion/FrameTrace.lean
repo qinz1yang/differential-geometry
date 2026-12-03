@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
 public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

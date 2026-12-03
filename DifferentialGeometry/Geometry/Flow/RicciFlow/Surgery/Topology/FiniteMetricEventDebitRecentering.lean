@@ -38,7 +38,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Real
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (output_curvature_of_metric_eq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (tube_system_eq_of_trace_heq volume_add_real_card_debit_le)

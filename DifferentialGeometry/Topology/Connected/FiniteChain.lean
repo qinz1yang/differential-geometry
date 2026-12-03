@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Data.Fin.SuccPredOrder
 
-@[expose] public section
+public section
 
 open Set
 

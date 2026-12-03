@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 public import DifferentialGeometry.Topology.VanKampen.CylindricalChain
 
-@[expose] public section
+public section
 
 noncomputable section
 

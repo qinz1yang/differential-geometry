@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.Contracting
 
-@[expose] public section
+public section
 
 open scoped NNReal
 

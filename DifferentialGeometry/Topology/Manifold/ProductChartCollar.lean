@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRes
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 
-@[expose] public section
+public section
 
 noncomputable section
 

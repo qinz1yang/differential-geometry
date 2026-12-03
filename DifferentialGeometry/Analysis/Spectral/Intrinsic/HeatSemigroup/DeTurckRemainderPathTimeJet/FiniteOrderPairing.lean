@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.JointSmoothness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

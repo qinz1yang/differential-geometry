@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import DifferentialGeometry.Topology.Homotopy.SquareBoundary
 
-@[expose] public section
+public section
 
 noncomputable section
 

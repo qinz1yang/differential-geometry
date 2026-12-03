@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowMain
 public import DifferentialGeometry.Topology.Order.IntervalSubgroupMonotonicity
 
-@[expose] public section
+public section
 
 section
 

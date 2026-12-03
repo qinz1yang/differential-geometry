@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

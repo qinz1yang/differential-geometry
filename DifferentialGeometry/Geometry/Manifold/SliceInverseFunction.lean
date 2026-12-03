@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Defs
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (abs_tensorInnerPointwise_le_mul

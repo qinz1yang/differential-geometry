@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

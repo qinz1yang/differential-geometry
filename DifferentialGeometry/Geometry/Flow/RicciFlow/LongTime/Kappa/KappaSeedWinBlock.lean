@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 public import DifferentialGeometry.Analysis.Asymptotics.GeometricBands
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

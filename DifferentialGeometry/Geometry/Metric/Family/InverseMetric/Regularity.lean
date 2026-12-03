@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

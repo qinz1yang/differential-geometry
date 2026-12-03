@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

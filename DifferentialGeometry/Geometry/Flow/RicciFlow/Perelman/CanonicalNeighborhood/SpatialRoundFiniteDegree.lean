@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
 public import DifferentialGeometry.Geometry.Curvature.SphericalCover
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 set_option autoImplicit false
 noncomputable section

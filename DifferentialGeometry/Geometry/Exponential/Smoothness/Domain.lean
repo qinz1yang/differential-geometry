@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Geometry.Exponential.Radial
 
-@[expose] public section
+public section
 
 noncomputable section
 

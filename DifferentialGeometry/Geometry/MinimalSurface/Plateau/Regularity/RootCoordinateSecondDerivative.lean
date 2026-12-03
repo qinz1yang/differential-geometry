@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

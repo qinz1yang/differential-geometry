@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

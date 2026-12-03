@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuad
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (modelInnerAt)

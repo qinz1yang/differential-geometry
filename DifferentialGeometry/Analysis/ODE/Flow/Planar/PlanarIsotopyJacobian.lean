@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-@[expose] public section
+public section
 
 section
 open Set

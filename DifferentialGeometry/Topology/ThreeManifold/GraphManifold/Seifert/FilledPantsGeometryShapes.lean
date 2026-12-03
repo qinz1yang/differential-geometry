@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
 public import Mathlib.Data.Rat.Star
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInteriorRegionStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
 
-@[expose] public section
+public section
 
 open Set
 

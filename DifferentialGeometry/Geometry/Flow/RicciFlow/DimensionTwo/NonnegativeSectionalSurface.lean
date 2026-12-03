@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

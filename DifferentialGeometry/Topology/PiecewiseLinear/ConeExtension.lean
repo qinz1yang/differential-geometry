@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
 
-@[expose] public section
+public section
 
 open Set Topology
 

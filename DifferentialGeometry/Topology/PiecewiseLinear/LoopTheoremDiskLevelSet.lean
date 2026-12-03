@@ -50,7 +50,7 @@ public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalDisks
 
-@[expose] public section
+public section
 
 open Set Topology
 

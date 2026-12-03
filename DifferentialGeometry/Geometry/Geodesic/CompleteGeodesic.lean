@@ -10,7 +10,7 @@ public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
 public import DifferentialGeometry.Geometry.Metric.Completeness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
 public import DifferentialGeometry.Analysis.Order.FirstExitWindow
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

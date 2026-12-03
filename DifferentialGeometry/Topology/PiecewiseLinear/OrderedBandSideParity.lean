@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandAlternation
 
-@[expose] public section
+public section
 
 open Set
 

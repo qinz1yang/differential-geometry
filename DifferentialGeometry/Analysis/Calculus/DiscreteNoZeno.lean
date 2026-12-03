@@ -6,7 +6,7 @@ public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

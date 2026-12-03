@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuali
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Mass
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

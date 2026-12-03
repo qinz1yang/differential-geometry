@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

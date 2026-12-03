@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

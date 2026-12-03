@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Weak
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

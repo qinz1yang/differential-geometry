@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ProductProjecti
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankExclusions
 public import DifferentialGeometry.Geometry.Metric.Approximation.ThinProductSplitting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

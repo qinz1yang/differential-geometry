@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapMargins
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FineMarginOfNeck
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

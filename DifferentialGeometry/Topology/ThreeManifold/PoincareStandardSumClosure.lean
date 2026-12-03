@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLi
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

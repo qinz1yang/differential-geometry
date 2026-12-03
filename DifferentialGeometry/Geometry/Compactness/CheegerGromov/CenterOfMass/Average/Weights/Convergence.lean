@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMa
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 public import DifferentialGeometry.Analysis.Convex.Weights
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

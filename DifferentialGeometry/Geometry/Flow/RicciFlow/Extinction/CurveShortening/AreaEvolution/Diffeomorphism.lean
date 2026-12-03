@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BackgroundBounds
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 
-@[expose] public section
+public section
 
 section
 

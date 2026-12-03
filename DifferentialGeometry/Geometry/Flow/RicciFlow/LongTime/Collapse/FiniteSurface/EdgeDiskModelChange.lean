@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ModelChange.ContinuousLinearEquiv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

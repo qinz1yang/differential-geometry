@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

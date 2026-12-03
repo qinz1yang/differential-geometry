@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.C
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

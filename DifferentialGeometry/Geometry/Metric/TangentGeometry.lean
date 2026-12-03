@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 public import DifferentialGeometry.Geometry.Metric.EuclideanConeComplete
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -13,7 +13,7 @@ import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Filter.AtTopBot.Basic
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

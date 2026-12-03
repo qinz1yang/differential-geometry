@@ -6,7 +6,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
-@[expose] public section
+public section
 
 open Set
 

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 
-@[expose] public section
+public section
 
 section BoundedSurfaceComponent
 

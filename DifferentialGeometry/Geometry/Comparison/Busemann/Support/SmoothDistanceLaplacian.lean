@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
 
-@[expose] public section
+public section
 
 section
 

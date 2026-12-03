@@ -5,7 +5,7 @@ public import Mathlib.Order.Preorder.Finite
 public import Mathlib.Tactic.Group
 public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 
-@[expose] public section
+public section
 
 namespace IsometryEquiv
 

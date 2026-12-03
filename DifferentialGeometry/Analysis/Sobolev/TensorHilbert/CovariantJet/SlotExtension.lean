@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.N
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
-@[expose] public section
+public section
 
 noncomputable section
 

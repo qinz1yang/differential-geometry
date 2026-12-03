@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanPre
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
 public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SkeletalStages
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

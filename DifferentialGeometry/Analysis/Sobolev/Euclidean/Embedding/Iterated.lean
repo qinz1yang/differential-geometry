@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 
-@[expose] public section
+public section
 
 noncomputable section
 

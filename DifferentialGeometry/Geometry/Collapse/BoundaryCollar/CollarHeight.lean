@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

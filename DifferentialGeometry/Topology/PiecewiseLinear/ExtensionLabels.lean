@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSi
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionBalls
 
-@[expose] public section
+public section
 
 open Set Topology
 

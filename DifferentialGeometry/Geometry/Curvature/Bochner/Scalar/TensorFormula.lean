@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateF
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

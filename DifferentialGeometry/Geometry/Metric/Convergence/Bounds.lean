@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

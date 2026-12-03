@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Fibration.StageSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

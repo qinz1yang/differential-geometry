@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Maps.Proper.Basic
 public import DifferentialGeometry.Topology.Quotient.SameFibers
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

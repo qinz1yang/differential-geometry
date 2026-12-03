@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
 
-@[expose] public section
+public section
 
 noncomputable section
 

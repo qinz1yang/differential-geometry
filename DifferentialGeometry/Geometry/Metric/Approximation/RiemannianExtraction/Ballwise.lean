@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianCovering.Arbitr
 public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry

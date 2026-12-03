@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.CollarRegularData
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

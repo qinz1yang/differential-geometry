@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
 
-@[expose] public section
+public section
 
 section
 

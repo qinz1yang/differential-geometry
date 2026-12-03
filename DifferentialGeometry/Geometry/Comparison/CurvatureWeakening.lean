@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
 public import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

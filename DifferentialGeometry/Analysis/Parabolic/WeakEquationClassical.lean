@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProd
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLi
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
 
-@[expose] public section
+public section
 
 noncomputable section
 

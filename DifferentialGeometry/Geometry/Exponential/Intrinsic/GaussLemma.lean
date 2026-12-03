@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.RadialLength
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

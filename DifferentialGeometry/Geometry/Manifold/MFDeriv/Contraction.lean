@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
-@[expose] public section
+public section
 
 noncomputable section
 

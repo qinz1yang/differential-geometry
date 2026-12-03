@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
 
-@[expose] public section
+public section
 section x_descaf_design_110_08
 
 set_option autoImplicit false

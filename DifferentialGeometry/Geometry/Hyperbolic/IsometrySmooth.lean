@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Covering.Smooth.Descent
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 
-@[expose] public section
+public section
 
 noncomputable section
 

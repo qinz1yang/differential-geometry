@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.C
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.UniformConnectionDifferenceDerivativeCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.TailFirstOrderBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

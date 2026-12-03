@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 
-@[expose] public section
+public section
 
 open Set
 

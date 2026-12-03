@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 open Set Topology
 

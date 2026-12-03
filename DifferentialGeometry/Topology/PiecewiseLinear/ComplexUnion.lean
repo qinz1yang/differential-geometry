@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
-@[expose] public section
+public section
 
 open Set
 

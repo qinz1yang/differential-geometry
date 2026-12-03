@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Equivalence
 
-@[expose] public section
+public section
 
 noncomputable section
 

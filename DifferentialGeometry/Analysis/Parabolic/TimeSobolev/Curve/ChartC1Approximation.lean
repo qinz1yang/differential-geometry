@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.Density
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

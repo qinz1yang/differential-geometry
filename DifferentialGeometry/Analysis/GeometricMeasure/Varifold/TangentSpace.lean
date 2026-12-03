@@ -21,7 +21,7 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
-@[expose] public section
+public section
 
 section PieceAreaVariation
 

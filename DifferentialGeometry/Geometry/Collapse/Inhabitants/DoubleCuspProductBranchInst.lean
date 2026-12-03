@@ -39,7 +39,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

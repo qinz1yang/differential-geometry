@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.ContMDiffOnProductIcc
 public import DifferentialGeometry.Topology.Manifold.LeftInverse
 public import DifferentialGeometry.Topology.Manifold.SpatialJets
 
-@[expose] public section
+public section
 
 section
 

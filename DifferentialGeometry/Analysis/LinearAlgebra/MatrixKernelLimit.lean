@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Matrix
 
-@[expose] public section
+public section
 
 open scoped Matrix _root_.Topology
 

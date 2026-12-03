@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Submanifold.CalculusGeometryFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContinuationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.GenericCurves
 
-@[expose] public section
+public section
 
 noncomputable section
 

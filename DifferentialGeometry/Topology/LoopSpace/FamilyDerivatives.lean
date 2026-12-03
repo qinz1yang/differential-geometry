@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 
-@[expose] public section
+public section
 
 noncomputable section
 

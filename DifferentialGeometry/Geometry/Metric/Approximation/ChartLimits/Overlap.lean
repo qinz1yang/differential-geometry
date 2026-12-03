@@ -11,7 +11,7 @@ public import Mathlib.Topology.Separation.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

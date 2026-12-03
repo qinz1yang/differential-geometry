@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCircleSurjectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLongitude
 
-@[expose] public section
+public section
 
 open Set Topology
 

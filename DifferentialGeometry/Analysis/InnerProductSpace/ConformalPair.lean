@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-@[expose] public section
+public section
 
 namespace LinearMap
 

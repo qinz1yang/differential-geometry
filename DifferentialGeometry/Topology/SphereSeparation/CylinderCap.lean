@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.CylinderCapChart
 public import DifferentialGeometry.Topology.SphereSeparation.SourceCylinderSides
 
-@[expose] public section
+public section
 
 open Set Metric Manifold TopologicalSpace
 open scoped ContDiff Manifold Topology

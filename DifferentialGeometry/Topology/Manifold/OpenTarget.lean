@@ -2,7 +2,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 open Manifold
 open scoped Manifold ContDiff

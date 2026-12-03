@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Connected.ComplementSides
 
-@[expose] public section
+public section
 
 noncomputable section
 

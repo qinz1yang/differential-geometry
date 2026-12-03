@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 
-@[expose] public section
+public section
 
 noncomputable section
 

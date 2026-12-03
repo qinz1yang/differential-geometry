@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointRimDiskFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 
-@[expose] public section
+public section
 
 open Set Topology
 

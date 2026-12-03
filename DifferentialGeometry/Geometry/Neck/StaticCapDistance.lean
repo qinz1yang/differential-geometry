@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.EndNeckCylindricalChart
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.LocalDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

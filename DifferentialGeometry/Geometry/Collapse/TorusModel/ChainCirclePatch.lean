@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChar
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

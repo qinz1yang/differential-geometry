@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandNoncrossing
 
-@[expose] public section
+public section
 
 open Set Topology
 

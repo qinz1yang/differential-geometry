@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalizatio
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

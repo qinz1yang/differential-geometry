@@ -20,7 +20,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

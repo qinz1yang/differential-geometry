@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

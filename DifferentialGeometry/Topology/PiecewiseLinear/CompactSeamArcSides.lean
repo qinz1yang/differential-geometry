@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostBoundaryDis
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSideConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

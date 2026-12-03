@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldFlowFamily
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

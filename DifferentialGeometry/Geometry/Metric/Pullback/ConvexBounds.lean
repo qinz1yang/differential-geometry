@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-@[expose] public section
+public section
 
 section
 

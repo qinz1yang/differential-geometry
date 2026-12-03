@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
 public import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
 public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
-@[expose] public section
+public section
 
 noncomputable section
 

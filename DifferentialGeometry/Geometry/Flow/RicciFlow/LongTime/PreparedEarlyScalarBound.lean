@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FiniteHistorySeedScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.CriticalFinite
 public import DifferentialGeometry.Topology.Morse.ExcellentFamily
 public import DifferentialGeometry.Topology.Order.FiniteSeparation
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

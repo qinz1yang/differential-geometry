@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Basic
 
-@[expose] public section
+public section
 
 open scoped ENNReal
 

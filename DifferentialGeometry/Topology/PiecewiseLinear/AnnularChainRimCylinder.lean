@@ -51,7 +51,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimIncidence
 
-@[expose] public section
+public section
 
 open Set Topology
 

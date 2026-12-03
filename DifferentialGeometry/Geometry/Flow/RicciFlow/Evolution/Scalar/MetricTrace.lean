@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

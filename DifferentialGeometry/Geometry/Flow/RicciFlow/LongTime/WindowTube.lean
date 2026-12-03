@@ -8,7 +8,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWind
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

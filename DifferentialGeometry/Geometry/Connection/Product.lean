@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.Product
 public import DifferentialGeometry.Geometry.VectorField.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtensi
 public import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 

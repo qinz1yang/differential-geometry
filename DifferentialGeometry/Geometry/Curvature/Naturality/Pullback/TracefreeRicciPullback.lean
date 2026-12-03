@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

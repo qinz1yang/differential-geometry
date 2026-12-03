@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import DifferentialGeometry.Topology.Covering.Basic
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree

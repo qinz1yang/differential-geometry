@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSplitDiskIntersection
 
-@[expose] public section
+public section
 
 open Set
 

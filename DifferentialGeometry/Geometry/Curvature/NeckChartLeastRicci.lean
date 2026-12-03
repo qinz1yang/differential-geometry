@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLea
 public import DifferentialGeometry.Geometry.Gradient.ScaledChart
 public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

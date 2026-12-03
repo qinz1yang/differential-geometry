@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSliceBandEstimates
 public import DifferentialGeometry.Geometry.Neck.ChartHeight
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

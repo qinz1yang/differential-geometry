@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
 public import DifferentialGeometry.Geometry.Metric.LocalCollapse
 
-@[expose] public section
+public section
 
 noncomputable section
 

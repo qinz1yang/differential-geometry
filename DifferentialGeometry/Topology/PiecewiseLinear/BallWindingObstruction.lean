@@ -10,7 +10,7 @@ public import Mathlib.Topology.Instances.ZMultiples
 public import Mathlib.Topology.UrysohnsLemma
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 
-@[expose] public section
+public section
 
 open Set Topology
 

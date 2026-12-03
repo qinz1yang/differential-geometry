@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonVariation
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
-@[expose] public section
+public section
 
 noncomputable section
 

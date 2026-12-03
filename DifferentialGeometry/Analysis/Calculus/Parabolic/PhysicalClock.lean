@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

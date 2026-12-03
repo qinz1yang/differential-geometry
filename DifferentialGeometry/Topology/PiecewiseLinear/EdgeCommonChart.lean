@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set
 

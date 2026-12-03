@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function Manifold

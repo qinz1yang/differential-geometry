@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.AreaEnergy
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
 
-@[expose] public section
+public section
 
 section
 

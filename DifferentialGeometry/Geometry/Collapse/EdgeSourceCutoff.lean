@@ -12,7 +12,7 @@ public import Mathlib.Topology.UniformSpace.Dini
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

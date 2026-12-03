@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexSupportedMoves
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedSurfaceGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology Function
 

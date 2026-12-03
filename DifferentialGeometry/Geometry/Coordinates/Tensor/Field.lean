@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

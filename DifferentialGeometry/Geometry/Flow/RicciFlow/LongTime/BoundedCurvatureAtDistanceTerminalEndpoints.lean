@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

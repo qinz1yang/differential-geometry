@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedScalarComparison
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

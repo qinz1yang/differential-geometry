@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

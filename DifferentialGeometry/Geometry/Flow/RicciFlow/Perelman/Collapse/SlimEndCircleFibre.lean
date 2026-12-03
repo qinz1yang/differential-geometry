@@ -64,7 +64,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
 public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
 
-@[expose] public section
+public section
 
 section
 

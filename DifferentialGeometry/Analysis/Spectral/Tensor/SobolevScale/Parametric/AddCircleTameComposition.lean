@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

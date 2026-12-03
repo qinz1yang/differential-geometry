@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Choose
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

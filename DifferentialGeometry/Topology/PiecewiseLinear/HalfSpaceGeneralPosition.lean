@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpacePerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

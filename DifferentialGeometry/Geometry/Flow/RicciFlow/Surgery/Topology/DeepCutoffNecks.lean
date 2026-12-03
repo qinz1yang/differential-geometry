@@ -13,7 +13,7 @@ public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_selected_neck_of_event_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck (lowerOrder_oriented_rotatedDatum)

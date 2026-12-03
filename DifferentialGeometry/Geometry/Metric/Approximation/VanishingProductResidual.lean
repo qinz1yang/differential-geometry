@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProdu
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
 public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

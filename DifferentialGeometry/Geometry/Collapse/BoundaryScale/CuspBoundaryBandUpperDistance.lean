@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

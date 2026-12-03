@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCommonChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeVertexSigns
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

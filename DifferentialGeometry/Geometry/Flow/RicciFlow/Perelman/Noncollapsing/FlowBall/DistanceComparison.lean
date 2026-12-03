@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Ca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

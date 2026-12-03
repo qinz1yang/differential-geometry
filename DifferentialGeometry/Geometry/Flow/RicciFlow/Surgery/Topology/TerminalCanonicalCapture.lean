@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Compactness.SublevelCapture
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessia
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Connection

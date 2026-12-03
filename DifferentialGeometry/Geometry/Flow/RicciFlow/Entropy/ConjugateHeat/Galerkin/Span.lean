@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Span
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Local
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral

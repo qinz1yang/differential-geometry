@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Topology.Order.IsLUB
 
-@[expose] public section
+public section
 
 section
 

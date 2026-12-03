@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.DistributionLocalization
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 
-@[expose] public section
+public section
 
 noncomputable section
 

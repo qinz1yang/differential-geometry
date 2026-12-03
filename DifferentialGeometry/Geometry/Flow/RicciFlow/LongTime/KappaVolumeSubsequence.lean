@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

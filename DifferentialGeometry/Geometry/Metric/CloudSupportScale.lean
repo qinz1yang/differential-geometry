@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

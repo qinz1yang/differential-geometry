@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

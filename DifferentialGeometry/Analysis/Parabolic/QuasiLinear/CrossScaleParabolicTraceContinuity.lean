@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceEnergy
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.DominatedConvergence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open Manifold MeasureTheory Set Filter

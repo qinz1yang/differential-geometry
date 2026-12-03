@@ -4,7 +4,7 @@ public import Mathlib.Data.Int.Star
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

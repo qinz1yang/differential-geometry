@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
 import all DifferentialGeometry.Analysis.InnerProductSpace.Complexification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

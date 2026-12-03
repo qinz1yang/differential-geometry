@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialF
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

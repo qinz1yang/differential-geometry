@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Module Set Topology
 open scoped ENNReal NNReal Topology ContDiff

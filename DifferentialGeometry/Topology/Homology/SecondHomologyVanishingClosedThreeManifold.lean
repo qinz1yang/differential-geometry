@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Homology.Product
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

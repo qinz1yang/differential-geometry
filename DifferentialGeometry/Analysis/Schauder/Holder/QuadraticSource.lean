@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
-@[expose] public section
+public section
 
 section
 open Set

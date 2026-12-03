@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TailFrameRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

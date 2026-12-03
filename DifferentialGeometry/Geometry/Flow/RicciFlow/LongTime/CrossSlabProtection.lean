@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

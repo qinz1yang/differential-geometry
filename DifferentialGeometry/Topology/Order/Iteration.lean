@@ -5,7 +5,7 @@ public import Mathlib.Dynamics.FixedPoints.Topology
 public import Mathlib.Order.Iterate
 public import Mathlib.Topology.ContinuousMap.Algebra
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Function

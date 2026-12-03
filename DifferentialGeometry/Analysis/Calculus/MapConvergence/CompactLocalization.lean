@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

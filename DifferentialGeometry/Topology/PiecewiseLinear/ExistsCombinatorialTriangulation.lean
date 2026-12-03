@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.Surface.Recognition.CombinatorialSurface
 
-@[expose] public section
+public section
 
 open Set Topology
 

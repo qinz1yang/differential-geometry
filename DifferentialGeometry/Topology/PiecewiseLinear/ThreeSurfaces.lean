@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriodFrontierWitnesses
 
-@[expose] public section
+public section
 
 section
 

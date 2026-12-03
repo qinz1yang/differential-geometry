@@ -13,7 +13,7 @@ public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Homology.FundamentalClassDegree
 
-@[expose] public section
+public section
 
 noncomputable section
 

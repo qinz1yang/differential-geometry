@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

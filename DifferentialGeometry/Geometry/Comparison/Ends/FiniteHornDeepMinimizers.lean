@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.MetricSpace.MinimizingHull
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

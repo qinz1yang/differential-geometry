@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Maps.Proper.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

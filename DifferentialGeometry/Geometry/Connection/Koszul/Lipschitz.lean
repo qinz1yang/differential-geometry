@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

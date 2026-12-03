@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
 public import DifferentialGeometry.Topology.Homeomorph.CompactGluing
 
-@[expose] public section
+public section
 
 open Set
 

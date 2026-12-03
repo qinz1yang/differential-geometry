@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

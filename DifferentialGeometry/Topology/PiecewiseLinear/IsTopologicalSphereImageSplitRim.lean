@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 
-@[expose] public section
+public section
 
 open Set Topology
 

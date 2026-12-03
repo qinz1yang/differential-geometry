@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
 import all DifferentialGeometry.Analysis.Integration.Lp.PiLp
 
-@[expose] public section
+public section
 
 noncomputable section
 

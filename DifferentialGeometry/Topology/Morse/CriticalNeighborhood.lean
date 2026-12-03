@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.RelativeApproximation
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductIntegralBounds
 public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

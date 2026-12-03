@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
-@[expose] public section
+public section
 
 noncomputable section
 

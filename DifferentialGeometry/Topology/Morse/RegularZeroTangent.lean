@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
 public import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
 public import DifferentialGeometry.Topology.Morse.RegularZeroCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 
-@[expose] public section
+public section
 
 open Set Topology
 

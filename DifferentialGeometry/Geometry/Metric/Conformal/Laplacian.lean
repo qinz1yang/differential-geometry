@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.Connection
 public import DifferentialGeometry.Geometry.Metric.Conformal.Operators
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

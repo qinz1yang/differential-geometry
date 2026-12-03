@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

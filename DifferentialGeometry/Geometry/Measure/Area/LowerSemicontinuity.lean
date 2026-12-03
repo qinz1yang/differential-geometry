@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.LiminfLimsup
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Analysis.Integration.Measure.LowerSemicontinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 open Bundle
 open scoped Manifold ContDiff

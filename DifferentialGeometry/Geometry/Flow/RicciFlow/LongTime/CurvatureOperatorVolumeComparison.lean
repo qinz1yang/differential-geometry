@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-@[expose] public section
+public section
 
 open Metric
 

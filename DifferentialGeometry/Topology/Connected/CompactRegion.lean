@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Topology.Connected.FrontierCover
 
-@[expose] public section
+public section
 
 open Set
 

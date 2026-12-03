@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

@@ -4,7 +4,7 @@ public import Mathlib.Topology.CompactOpen
 public import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 public import DifferentialGeometry.Topology.CompactOpen.Conjugation
 
-@[expose] public section
+public section
 
 noncomputable section
 

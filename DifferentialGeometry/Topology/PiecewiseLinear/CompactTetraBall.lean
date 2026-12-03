@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraHoles
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoBallPocket
 
-@[expose] public section
+public section
 
 open Set
 

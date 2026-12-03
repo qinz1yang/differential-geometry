@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Neck.CylindricalChainAnnulus
 public import DifferentialGeometry.Topology.Ehresmann.SphereAnnulus
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section AncientCover
 

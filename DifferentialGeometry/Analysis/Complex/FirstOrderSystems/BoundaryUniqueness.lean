@@ -16,7 +16,7 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 
-@[expose] public section
+public section
 
 section
 

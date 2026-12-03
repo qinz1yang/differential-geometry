@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpec
 public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
 public import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

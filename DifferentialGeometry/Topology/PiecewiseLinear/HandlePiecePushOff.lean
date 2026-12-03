@@ -49,7 +49,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellFlatChart
 
-@[expose] public section
+public section
 
 open Set Topology
 

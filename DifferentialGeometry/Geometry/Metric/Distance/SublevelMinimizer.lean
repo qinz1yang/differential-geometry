@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Exchange
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

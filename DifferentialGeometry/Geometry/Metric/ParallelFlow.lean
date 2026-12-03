@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Complete
 public import DifferentialGeometry.Geometry.Connection.Flow
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPo
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
 public import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEventSlabDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Analysis.Calculus.ChartEquation
 
-@[expose] public section
+public section
 
 section
 

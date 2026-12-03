@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 public import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

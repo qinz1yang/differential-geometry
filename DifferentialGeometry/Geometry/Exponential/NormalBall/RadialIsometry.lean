@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordin
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

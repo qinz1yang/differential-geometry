@@ -8,7 +8,7 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.MeasureTheory.Function.L2Space
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

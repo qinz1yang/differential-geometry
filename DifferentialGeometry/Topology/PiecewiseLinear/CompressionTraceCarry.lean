@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideInvariants
 
-@[expose] public section
+public section
 
 open Set Topology
 

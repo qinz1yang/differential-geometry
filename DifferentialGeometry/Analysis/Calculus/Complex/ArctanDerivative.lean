@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
 
-@[expose] public section
+public section
 
 section
 

@@ -34,7 +34,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

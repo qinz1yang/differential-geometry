@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalSupply
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 
-@[expose] public section
+public section
 
 noncomputable section
 

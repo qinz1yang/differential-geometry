@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
 
-@[expose] public section
+public section
 
 open Set Topology
 

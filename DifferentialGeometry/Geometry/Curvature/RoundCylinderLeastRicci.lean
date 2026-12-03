@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.LeastRicciDirection
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinderRicciGap
 public import DifferentialGeometry.Geometry.Curvature.RicciDualNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

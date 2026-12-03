@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Homology.Algebra.QuasiIsoMiddle
 public import DifferentialGeometry.Topology.SimplicialSet.CellAttachment
 public import DifferentialGeometry.Topology.SimplicialSet.RelativeRealization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

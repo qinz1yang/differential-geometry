@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.Flow
 public import DifferentialGeometry.Topology.Manifold.CompactCutoff
 public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

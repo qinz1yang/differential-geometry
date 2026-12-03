@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanat
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
 public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

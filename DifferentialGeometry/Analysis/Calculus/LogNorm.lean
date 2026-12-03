@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

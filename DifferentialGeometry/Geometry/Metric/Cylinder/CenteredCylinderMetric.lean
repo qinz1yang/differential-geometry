@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckRecentering
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

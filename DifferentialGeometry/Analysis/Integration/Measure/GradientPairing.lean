@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
 
-@[expose] public section
+public section
 
 noncomputable section
 

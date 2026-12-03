@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 

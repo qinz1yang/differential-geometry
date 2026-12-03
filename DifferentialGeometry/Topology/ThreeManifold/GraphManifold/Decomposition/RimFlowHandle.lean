@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreser
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

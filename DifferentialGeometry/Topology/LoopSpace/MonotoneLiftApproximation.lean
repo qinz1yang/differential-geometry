@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApprox
 public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
 public import DifferentialGeometry.Topology.LoopSpace.AffineLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.ByContra
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Histo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QualityExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventLocalWeightedTemporalSupportPort
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

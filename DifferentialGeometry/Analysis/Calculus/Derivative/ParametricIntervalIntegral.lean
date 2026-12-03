@@ -12,7 +12,7 @@ public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 
-@[expose] public section
+public section
 
 noncomputable section
 

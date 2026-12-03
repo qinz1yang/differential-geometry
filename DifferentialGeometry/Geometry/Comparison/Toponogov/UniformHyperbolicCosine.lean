@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter

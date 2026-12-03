@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

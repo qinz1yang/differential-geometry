@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Metric.Segment
 public import DifferentialGeometry.Geometry.Neck.PuncturedConeEnd
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

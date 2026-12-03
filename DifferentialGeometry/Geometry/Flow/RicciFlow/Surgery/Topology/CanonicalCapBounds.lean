@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.W
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.UniformBounds
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 
-@[expose] public section
+public section
 
 section CanonicalCapScalarSource
 

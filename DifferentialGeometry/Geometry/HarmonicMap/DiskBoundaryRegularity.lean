@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
 public import DifferentialGeometry.Geometry.HarmonicMap.BoundaryRegularity
 public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Metric Manifold

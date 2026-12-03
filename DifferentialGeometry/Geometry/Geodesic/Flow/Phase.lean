@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

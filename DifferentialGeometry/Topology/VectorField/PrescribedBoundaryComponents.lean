@@ -38,7 +38,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
 public import DifferentialGeometry.Topology.VectorField.BoundarySectionExtension
 public import DifferentialGeometry.Topology.VectorField.BoundarySplice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

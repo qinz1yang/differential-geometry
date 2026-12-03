@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Tactic.Choose
 public import Mathlib.Tactic.Monotonicity.Basic
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

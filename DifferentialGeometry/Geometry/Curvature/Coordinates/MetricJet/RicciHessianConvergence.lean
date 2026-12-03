@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Curvature

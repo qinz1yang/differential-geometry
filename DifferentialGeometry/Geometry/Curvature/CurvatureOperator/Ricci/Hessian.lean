@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorTrace
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

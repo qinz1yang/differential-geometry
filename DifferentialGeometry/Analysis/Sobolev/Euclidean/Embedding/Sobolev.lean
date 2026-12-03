@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

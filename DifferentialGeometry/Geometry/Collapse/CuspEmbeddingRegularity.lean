@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothT
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryDensity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

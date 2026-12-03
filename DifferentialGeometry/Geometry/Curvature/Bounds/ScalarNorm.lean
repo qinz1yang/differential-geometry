@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

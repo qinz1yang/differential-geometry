@@ -9,7 +9,7 @@ public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.ShrinkingLemma
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 open Set
 

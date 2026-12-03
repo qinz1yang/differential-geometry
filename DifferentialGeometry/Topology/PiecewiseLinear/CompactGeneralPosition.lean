@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheo
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceEnvelopes
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBalls
 
-@[expose] public section
+public section
 
 open Set Topology
 

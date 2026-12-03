@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBound
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

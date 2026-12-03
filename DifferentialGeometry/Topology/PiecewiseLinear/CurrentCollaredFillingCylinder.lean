@@ -30,7 +30,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollarExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarRibbonTraces
 
-@[expose] public section
+public section
 
 section
 

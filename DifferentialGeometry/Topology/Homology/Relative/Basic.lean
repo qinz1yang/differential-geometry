@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
 
-@[expose] public section
+public section
 
 noncomputable section
 

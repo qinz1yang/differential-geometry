@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

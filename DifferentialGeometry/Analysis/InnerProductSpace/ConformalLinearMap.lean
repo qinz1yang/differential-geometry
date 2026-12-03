@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-@[expose] public section
+public section
 
 section
 

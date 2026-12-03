@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Retraction
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold Filter

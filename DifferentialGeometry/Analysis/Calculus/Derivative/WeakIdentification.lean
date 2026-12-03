@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
 
-@[expose] public section
+public section
 
 section
 

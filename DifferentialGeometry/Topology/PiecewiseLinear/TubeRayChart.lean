@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodR
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
 public import DifferentialGeometry.Topology.Compactness.ContinuousCoordinates
 
-@[expose] public section
+public section
 
 open Set Topology
 

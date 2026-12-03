@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Sphere.SphereSuspension
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

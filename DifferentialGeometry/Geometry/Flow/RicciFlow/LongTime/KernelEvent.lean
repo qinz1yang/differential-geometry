@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundsAtDistanceWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

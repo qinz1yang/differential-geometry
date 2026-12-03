@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

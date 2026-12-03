@@ -25,7 +25,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

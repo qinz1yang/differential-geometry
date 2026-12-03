@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBa
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

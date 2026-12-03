@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPairModel
 
-@[expose] public section
+public section
 
 open Set Topology
 

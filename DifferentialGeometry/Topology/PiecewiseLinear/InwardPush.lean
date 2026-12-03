@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 
-@[expose] public section
+public section
 
 open Set Topology
 

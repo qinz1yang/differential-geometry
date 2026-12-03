@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

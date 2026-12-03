@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndi
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

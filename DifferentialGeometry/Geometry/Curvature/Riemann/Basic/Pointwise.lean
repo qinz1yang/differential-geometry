@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Duality
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise.Defs
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

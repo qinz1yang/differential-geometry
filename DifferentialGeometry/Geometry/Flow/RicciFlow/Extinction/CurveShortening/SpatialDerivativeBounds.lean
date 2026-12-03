@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.DerivativeBounds
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

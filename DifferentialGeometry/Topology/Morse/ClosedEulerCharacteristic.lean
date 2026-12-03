@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Excellent
 public import DifferentialGeometry.Topology.Morse.FiniteBandEuler
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
-@[expose] public section
+public section
 
 open Set Topology
 

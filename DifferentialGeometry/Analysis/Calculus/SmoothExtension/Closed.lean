@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

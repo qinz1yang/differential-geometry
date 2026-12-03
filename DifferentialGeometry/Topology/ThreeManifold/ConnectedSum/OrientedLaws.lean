@@ -28,7 +28,7 @@ import all Mathlib.Topology.GDelta.MetrizableSpace
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Separation.GDelta
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

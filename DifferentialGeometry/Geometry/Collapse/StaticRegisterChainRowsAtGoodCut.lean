@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfEx
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
 public import DifferentialGeometry.Topology.RelativeInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

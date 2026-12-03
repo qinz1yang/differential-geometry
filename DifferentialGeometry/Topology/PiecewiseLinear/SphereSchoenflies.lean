@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
-@[expose] public section
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

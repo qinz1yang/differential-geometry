@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Order.IsLUB
 
-@[expose] public section
+public section
 
 noncomputable section
 

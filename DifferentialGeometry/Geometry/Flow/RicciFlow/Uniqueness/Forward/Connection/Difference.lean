@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

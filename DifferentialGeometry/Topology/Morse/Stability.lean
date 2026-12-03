@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Topology.Morse.Naturality
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 public import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

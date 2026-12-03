@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
-@[expose] public section
+public section
 
 open Filter Function Set intervalIntegral
 open scoped ENNReal Topology InnerProductSpace

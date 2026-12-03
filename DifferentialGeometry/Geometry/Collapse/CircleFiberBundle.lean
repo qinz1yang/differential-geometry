@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

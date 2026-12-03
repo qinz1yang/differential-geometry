@@ -39,7 +39,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Quotient
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 

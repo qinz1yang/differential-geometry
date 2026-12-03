@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopology
 
-@[expose] public section
+public section
 
 section SingularLocalBody
 

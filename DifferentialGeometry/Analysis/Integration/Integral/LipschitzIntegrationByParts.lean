@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Topology.Compactness.LocallyCompact
 
-@[expose] public section
+public section
 
 noncomputable section
 

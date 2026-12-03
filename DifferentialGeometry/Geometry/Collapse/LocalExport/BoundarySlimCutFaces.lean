@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
 public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

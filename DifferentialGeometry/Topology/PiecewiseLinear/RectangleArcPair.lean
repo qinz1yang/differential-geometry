@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
-@[expose] public section
+public section
 
 open Set
 

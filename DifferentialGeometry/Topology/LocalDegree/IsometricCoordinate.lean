@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
 public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric Set

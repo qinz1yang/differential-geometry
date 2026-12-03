@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorField.ClosedCollarNormalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

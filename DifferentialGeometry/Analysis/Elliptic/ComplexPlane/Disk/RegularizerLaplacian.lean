@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarm
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

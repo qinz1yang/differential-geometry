@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualCoverLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCofaces
 
-@[expose] public section
+public section
 
 open Set Topology
 

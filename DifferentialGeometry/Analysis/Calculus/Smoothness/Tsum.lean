@@ -14,7 +14,7 @@ public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Algebra.EuclideanDomain.Basic
 public import Mathlib.Algebra.EuclideanDomain.Field
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff

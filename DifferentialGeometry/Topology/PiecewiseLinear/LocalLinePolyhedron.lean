@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 
-@[expose] public section
+public section
 
 section RadialEmbedding
 

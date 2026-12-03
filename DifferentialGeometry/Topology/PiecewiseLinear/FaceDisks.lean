@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TraceArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

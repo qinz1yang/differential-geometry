@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.PartitionDerivative
 public import DifferentialGeometry.Topology.Manifold.PartitionWeightEstimate
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

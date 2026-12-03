@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 public import DifferentialGeometry.Topology.LocalLipschitzVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold

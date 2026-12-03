@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Analysis.Real.Sqrt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

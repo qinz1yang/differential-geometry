@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.RealDeriv
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 

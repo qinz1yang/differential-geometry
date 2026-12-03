@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

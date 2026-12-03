@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.SubsetImage
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

@@ -4,7 +4,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
-@[expose] public section
+public section
 
 namespace Real
 

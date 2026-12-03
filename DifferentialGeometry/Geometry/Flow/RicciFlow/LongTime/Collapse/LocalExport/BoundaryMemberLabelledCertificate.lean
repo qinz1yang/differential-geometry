@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryProductLabels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

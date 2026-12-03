@@ -12,7 +12,7 @@ public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 section
 

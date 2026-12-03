@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskIntersection
 
-@[expose] public section
+public section
 
 open Set Topology
 

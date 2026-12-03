@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

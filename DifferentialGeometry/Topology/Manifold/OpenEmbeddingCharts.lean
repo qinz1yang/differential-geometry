@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

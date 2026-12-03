@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.SmoothDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreDiffeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

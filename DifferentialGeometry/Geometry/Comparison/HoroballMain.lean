@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Comparison
 

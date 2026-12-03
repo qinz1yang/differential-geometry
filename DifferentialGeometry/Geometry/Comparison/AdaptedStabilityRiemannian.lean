@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCo
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

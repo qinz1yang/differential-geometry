@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
 
-@[expose] public section
+public section
 
 noncomputable section
 

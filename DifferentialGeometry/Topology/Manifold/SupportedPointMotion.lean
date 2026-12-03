@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

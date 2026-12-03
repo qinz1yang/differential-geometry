@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.NegativeDirection
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

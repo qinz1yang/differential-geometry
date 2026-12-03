@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Naturality
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

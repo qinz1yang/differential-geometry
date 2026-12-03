@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetric
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessMonotoneLift
 public import DifferentialGeometry.Topology.Circle.Lift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

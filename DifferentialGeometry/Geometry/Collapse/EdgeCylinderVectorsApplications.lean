@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

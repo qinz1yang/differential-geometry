@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdo
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

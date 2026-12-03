@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Te
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 import all DifferentialGeometry.Analysis.Calculus.DiniComparison
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

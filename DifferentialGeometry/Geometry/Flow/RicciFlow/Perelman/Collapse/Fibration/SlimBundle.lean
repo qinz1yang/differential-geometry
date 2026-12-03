@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimLevelFibreTypes
 
-@[expose] public section
+public section
 
 section SlimWholeFibre
 

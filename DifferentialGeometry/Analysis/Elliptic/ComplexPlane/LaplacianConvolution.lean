@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
 
-@[expose] public section
+public section
 
 noncomputable section
 

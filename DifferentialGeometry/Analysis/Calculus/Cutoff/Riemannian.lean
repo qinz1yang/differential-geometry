@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Manifold.LipschitzApproximation
 public import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

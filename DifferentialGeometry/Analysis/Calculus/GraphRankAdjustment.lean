@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
 public import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
 
-@[expose] public section
+public section
 
 section
 

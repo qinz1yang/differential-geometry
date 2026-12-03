@@ -6,7 +6,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
 public import DifferentialGeometry.Analysis.Convex.CentroidMesh
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

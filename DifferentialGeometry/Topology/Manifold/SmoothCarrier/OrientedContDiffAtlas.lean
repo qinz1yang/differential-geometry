@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Orientation
 public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Orientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

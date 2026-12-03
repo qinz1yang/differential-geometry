@@ -4,9 +4,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensi
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionInitial
 public import DifferentialGeometry.Topology.Compactness.Tube
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set Topology
 

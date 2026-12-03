@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Rank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
 
-@[expose] public section
+public section
 
 noncomputable section
 

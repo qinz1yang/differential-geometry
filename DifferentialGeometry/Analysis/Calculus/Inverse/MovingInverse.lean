@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

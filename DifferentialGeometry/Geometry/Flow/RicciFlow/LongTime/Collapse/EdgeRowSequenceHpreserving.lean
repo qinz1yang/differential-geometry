@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Topology.Compactness.Sublevel
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

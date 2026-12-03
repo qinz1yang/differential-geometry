@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Sequences.UniformEventually
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 
-@[expose] public section
+public section
 
 section
 

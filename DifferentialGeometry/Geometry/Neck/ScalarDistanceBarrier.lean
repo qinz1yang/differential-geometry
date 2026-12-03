@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-@[expose] public section
+public section
 
 open Bundle
 open scoped Manifold ContDiff

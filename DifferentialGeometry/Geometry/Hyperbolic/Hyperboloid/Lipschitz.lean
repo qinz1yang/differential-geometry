@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
 public import DifferentialGeometry.Topology.MetricSpace.CoveringLipschitz
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicLipschitz
 
-@[expose] public section
+public section
 
 open scoped Topology NNReal
 

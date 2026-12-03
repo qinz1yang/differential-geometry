@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryAppr
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
 
-@[expose] public section
+public section
 
 noncomputable section
 

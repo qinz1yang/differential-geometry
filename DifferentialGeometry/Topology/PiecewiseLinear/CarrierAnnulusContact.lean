@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushCompositio
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
 
-@[expose] public section
+public section
 
 section
 

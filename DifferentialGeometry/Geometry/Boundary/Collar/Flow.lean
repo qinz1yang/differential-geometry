@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Boundary.LocalFlow
 public import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function Filter Topology Manifold TopologicalSpace

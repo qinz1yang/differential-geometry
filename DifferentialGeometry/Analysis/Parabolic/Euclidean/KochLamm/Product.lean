@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 
-@[expose] public section
+public section
 
 section
 

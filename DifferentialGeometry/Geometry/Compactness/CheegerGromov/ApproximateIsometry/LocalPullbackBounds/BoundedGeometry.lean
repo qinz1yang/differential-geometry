@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Cen
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DistanceComparison
 public import DifferentialGeometry.Topology.MetricSpace.BallPersistence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

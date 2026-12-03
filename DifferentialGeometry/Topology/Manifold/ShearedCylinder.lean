@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

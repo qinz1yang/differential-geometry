@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistanc
 public import DifferentialGeometry.Geometry.Metric.Convergence.NormalChartRealization
 public import DifferentialGeometry.Topology.Metric.SeparableCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

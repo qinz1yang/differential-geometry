@@ -3,7 +3,7 @@ module
 public import Mathlib.Logic.Relation
 public import Mathlib.Data.Set.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

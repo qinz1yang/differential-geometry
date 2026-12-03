@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Horospherical
 

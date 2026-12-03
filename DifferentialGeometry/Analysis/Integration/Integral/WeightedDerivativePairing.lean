@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 noncomputable section
 

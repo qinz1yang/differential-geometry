@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Topology.Manifold.LinearRechart
 
-@[expose] public section
+public section
 
 noncomputable section
 

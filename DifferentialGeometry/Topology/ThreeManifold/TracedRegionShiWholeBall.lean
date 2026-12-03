@@ -49,7 +49,7 @@ public import Mathlib.Topology.MetricSpace.Snowflaking
 public import Mathlib.Topology.Separation.Connected
 public import Mathlib.Topology.TietzeExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

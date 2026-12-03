@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BaseTimePosition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

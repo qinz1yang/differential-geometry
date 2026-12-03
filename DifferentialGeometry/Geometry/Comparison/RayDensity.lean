@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.RayChord
 public import DifferentialGeometry.Geometry.Metric.Ray
 public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

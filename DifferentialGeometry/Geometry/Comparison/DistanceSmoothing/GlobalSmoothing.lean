@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.CompletenessOfMetricNorm
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

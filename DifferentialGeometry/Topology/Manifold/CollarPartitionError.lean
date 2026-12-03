@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.CollarPartitionPatch
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

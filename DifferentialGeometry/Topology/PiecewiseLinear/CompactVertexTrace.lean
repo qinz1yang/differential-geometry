@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossin
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDiskLocalization
 
-@[expose] public section
+public section
 
 open Set Topology
 

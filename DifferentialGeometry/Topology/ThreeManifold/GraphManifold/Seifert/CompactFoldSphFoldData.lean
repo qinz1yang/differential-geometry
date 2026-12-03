@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

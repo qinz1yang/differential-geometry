@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Homotopy.Lifting
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Bundle.VelocityLift
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Data.Set.Prod
 
-@[expose] public section
+public section
 
 section
 

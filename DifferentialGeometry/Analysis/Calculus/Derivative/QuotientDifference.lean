@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

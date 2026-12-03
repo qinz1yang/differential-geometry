@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
 
-@[expose] public section
+public section
 
 noncomputable section
 

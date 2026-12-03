@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeOrH
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamiltonIveyEventSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabContradiction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

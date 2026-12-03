@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Maps.CompactEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostBoundaryDisk
 
-@[expose] public section
+public section
 
 section ModelCurveCrossingDiskInterior
 

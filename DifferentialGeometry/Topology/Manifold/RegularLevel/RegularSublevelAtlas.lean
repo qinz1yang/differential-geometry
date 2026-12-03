@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransf
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.CurvatureDerivativeNorm
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

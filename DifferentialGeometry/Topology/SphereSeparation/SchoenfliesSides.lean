@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.Schoenflies
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 public import DifferentialGeometry.Topology.SphereSeparation.Transport
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold

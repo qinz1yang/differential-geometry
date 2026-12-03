@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrameSlotSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 
-@[expose] public section
+public section
 section x_descaf_design_110_17
 
 open DifferentialGeometry.CheegerGromovCompactness

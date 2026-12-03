@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Homeomorph
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

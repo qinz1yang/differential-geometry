@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.EqualAreaFold
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.LargerBallAccuracyPort
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

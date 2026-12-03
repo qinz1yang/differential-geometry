@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.TransverseSpectralGap
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped InnerProductSpace

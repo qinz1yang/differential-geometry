@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.
 public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 public import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
 
-@[expose] public section
+public section
 
 noncomputable section
 

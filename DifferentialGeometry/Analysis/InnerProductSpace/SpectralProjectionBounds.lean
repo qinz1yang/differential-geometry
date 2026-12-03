@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSpectrum
 public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
 public import DifferentialGeometry.Analysis.Integration.Integral.Resolvent
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

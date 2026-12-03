@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 section
 open Module

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylind
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

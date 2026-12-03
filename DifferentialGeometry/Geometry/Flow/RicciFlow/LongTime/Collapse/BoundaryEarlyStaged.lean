@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

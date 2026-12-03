@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegularity
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

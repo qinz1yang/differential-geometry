@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDeri
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

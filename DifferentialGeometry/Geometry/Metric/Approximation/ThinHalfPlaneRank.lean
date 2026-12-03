@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclus
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductProjectionDistortion
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

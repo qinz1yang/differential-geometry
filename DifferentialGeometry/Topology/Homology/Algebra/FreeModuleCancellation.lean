@@ -8,7 +8,7 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

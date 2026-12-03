@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicExcessCrossingsReturn
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnOperations
 
-@[expose] public section
+public section
 
 open Set Topology
 

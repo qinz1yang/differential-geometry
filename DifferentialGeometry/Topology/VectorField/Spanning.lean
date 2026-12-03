@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Topology.Morse.RelativePerturbation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

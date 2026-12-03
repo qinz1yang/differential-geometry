@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.ODE.ExistUnique
 
-@[expose] public section
+public section
 
 section HalfSpaceDerivativeBody
 

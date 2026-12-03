@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

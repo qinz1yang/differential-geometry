@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

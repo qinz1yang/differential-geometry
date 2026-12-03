@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 
-@[expose] public section
+public section
 
 section
 

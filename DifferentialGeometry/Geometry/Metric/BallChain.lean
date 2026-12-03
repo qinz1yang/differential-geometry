@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.De
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reindex
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold

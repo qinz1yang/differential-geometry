@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

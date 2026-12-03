@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-@[expose] public section
+public section
 
 open Set Filter Function Topology Manifold
 open scoped ContDiff

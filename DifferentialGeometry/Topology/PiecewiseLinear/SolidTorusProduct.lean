@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassific
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

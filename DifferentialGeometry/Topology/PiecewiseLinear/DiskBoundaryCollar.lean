@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollarGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
 
-@[expose] public section
+public section
 
 open Set
 

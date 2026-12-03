@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

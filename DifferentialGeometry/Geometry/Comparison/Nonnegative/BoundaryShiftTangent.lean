@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

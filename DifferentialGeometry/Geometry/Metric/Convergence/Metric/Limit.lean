@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

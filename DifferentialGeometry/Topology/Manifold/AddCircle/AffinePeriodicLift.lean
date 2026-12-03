@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Covering.AddCircleLift
 public import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

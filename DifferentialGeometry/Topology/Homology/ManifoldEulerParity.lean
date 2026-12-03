@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Morse.Affine
 public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

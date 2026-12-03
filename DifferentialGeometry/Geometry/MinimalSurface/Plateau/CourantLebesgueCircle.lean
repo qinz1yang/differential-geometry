@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimit
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

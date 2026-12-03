@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

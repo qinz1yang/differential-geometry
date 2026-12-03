@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 
-@[expose] public section
+public section
 
 open Set
 

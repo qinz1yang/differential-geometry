@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

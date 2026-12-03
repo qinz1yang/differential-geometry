@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

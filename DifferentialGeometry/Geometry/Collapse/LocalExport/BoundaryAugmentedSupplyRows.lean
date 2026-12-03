@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
 public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
-@[expose] public section
+public section
 
 section ModelBinding
 

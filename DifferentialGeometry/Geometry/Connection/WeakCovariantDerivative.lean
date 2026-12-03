@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.CovariantDerivative
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.ChartRepresentation
 
-@[expose] public section
+public section
 
 noncomputable section
 

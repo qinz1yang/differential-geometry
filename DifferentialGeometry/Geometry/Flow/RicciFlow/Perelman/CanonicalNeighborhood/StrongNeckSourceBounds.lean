@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

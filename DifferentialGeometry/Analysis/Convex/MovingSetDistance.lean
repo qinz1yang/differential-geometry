@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Topology.MetricSpace.SetDistanceContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

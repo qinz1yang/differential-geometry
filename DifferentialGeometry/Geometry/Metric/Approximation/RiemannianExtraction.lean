@@ -4,7 +4,7 @@ public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
 public import DifferentialGeometry.Geometry.Metric.Approximation.CeilComparisonExtraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
 
-@[expose] public section
+public section
 
 section
 open Bundle Manifold MeasureTheory Set Filter

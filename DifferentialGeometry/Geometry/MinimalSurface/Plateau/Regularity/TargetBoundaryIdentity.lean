@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
 
-@[expose] public section
+public section
 
 section
 

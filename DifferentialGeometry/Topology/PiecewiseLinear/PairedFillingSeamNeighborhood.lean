@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedBandFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

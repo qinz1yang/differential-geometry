@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Oriente
 public import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OrientedContDiffAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

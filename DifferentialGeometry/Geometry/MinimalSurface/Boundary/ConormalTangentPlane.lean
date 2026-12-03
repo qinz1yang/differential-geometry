@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

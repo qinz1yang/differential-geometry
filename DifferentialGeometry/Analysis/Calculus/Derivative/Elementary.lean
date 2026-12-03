@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import DifferentialGeometry.Analysis.TimeInterval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

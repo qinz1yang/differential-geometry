@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

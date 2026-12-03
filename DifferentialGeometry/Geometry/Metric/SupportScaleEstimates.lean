@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 public import DifferentialGeometry.Geometry.Metric.SupportScalePacking
 public import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Geometry.Manifold.Notation
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

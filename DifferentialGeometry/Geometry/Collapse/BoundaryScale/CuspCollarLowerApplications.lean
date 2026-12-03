@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLo
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

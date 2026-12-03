@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import DifferentialGeometry.Analysis.Convex.HyperbolicSine
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

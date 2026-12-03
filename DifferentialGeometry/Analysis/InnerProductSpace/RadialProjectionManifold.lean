@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

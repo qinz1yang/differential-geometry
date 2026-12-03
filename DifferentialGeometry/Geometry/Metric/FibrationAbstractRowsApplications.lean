@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.FibrationCalculusRows
 public import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

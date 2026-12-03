@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Manifold

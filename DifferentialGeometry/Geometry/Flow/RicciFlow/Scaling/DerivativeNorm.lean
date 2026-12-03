@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

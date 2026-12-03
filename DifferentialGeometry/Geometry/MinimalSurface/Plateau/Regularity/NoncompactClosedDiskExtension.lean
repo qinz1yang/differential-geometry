@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedCompone
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundedProbeEnergy
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.TargetBoundaryIdentity
 
-@[expose] public section
+public section
 
 section
 

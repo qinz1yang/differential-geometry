@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 public import DifferentialGeometry.Topology.Compactness.ExtremaConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

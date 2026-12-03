@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Algebra.Order.Field.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

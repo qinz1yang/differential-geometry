@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Radon.Caratheodo
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
-@[expose] public section
+public section
 
 open CompactlySupportedContinuousMap MeasureTheory Set Filter
 open scoped CompactlySupported ENNReal NNReal Topology

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionCases
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionInside
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideTube
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAnchorParameters
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

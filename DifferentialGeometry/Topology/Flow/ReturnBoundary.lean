@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.DenselyOrdered
 public import DifferentialGeometry.Topology.Flow.ForwardInvariant
 
-@[expose] public section
+public section
 
 open Set
 

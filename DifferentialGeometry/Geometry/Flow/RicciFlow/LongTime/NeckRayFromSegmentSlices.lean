@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices.NeckRadiusRegime
 public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import Mathlib.Topology.Homotopy.Equiv
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 open scoped Topology
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

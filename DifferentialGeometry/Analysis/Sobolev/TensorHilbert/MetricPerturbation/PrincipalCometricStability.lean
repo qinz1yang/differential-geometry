@@ -30,7 +30,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

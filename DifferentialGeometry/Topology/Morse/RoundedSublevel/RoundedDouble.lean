@@ -9,7 +9,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

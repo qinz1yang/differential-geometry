@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfConformalBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.EventWindowTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

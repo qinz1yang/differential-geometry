@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesse
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndFrontier.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

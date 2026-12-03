@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Covering.RegionDescent
 public import DifferentialGeometry.Topology.Covering.SphereLifts
 public import DifferentialGeometry.Topology.SphereSeparation.InnermostBall
 
-@[expose] public section
+public section
 
 section
 

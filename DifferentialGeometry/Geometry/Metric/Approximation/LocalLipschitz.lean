@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

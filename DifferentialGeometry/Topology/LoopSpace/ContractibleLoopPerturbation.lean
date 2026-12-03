@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Topology.LoopSpace.ContractibleNearby
 
-@[expose] public section
+public section
 
 noncomputable section
 

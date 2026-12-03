@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldComponents
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricJointSmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

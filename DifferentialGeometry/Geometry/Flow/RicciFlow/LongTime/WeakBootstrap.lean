@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

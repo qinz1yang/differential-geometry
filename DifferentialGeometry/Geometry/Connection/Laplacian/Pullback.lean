@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 public import DifferentialGeometry.Geometry.Connection.Pullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

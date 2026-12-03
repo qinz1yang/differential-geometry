@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Mass
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

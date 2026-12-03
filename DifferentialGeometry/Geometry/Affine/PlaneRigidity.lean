@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Tactic.Module
 
-@[expose] public section
+public section
 
 noncomputable section
 

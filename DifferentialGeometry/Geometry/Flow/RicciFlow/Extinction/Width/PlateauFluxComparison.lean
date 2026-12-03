@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskSmoothness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 

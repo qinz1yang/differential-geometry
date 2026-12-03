@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLoca
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspCornerSupport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

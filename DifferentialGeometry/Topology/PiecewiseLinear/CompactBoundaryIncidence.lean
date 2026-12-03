@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraIncidence
 
-@[expose] public section
+public section
 
 open Set
 

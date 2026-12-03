@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Real
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory
 open scoped _root_.Topology Interval

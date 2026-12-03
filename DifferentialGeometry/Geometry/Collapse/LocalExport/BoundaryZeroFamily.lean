@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniform
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.HomeomorphismPullback
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

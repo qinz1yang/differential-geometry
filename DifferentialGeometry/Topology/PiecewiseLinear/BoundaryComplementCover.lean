@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
-@[expose] public section
+public section
 
 open Set
 

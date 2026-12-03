@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierFromWindows
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

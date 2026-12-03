@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

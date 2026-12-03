@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Morse.ExcellentFamily
 public import DifferentialGeometry.Topology.Morse.InteriorRestriction
 public import DifferentialGeometry.Topology.Order.FiniteSeparation
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology

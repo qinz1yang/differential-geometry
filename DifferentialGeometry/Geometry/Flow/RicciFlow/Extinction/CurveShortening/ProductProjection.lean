@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 public import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

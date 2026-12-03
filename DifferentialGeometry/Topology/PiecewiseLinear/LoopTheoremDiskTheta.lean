@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarGraphRegion
 
-@[expose] public section
+public section
 
 open Set Topology
 

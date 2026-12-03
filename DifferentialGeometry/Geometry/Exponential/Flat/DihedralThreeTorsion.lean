@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 public import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

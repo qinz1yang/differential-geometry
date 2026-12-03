@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 public import DifferentialGeometry.Geometry.MinimalSurface.ConformalCoefficient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

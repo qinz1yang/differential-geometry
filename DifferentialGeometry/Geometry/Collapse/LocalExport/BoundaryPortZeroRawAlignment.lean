@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.Comparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

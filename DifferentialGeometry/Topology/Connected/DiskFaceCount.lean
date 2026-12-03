@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Finset.Card
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

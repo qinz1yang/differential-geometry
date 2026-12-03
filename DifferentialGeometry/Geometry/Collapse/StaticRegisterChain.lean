@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
 public import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 public import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

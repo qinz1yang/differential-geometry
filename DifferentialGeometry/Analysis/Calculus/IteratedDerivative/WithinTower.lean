@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

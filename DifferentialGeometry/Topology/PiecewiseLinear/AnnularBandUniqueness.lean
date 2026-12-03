@@ -4,7 +4,7 @@ public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 public import Mathlib.GroupTheory.PushoutI
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
 
-@[expose] public section
+public section
 
 open Set
 

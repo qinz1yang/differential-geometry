@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryCompactSmoothing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

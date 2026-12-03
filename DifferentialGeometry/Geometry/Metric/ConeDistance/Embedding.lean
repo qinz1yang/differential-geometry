@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Defs
 public import DifferentialGeometry.Geometry.Metric.ConeDistance
 public import DifferentialGeometry.Topology.Compactness.MapLimits
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
-@[expose] public section
+public section
 
 open scoped ENNReal
 

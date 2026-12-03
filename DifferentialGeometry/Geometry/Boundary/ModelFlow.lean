@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 public import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
 public import DifferentialGeometry.Geometry.Boundary.ModelExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
 public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInvariance
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
 
-@[expose] public section
+public section
 
 open Set
 

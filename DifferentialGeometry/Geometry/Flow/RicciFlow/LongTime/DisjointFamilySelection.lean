@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ParameterSelection
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

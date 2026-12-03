@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 universe u uE uH
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

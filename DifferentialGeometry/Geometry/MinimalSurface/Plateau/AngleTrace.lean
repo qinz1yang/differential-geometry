@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.EndCountCkStability
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
 public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolume
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

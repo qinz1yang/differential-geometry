@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmoot
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

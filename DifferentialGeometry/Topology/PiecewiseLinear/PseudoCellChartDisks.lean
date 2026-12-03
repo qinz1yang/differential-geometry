@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

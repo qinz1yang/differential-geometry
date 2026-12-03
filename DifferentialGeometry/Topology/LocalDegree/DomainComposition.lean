@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.LocalDegree.CoordinateChangeHomotopy
 public import DifferentialGeometry.Topology.LocalDegree.LinearComposition
 public import DifferentialGeometry.Topology.LocalDegree.LinearDegree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric Set

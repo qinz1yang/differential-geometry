@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 
-@[expose] public section
+public section
 
 section
 

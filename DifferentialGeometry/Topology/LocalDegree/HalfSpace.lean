@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
 public import DifferentialGeometry.Topology.LocalDegree.Product.Negative
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped unitInterval

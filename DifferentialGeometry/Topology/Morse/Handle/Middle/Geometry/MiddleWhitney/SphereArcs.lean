@@ -31,7 +31,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import DifferentialGeometry.Topology.Homotopy.SphereFilling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

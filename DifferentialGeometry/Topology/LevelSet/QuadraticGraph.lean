@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
 
-@[expose] public section
+public section
 
 open Set Metric
 

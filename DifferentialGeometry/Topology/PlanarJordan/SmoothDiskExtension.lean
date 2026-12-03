@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
 public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -27,7 +27,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

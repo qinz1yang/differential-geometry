@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Combinatorics.StableUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
 
-@[expose] public section
+public section
 
 open Set Topology
 

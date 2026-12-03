@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 public import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

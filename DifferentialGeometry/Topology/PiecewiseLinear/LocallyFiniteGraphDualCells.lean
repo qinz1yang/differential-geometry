@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplitti
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 
-@[expose] public section
+public section
 
 open Set Topology
 

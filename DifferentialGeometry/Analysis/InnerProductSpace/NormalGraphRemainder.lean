@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

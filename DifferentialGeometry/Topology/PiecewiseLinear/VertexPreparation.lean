@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCores
 public import DifferentialGeometry.Topology.Metric.SeparationMargins
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskNeighborhoods
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

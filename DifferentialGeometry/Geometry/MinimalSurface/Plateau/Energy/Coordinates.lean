@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.WeightedLowerSemicontinuity
 
-@[expose] public section
+public section
 
 section
 

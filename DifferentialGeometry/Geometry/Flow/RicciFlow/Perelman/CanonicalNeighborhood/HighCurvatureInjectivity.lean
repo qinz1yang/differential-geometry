@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Injec
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabReduction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -62,7 +62,7 @@ public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
-@[expose] public section
+public section
 
 open Filter
 open Asymptotics

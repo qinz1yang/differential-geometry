@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

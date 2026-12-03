@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
 public import DifferentialGeometry.Geometry.Hyperbolic.ThickPart
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

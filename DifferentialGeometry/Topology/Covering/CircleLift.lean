@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.Covering.SmoothLift
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

@@ -16,7 +16,7 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 
-@[expose] public section
+public section
 
 open Set
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.Order.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.CompactBall
 public import DifferentialGeometry.Geometry.Exponential.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

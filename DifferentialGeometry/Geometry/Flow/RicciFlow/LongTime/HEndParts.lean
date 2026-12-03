@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Analysis.Asymptotics.Envelope
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Calculus.Displacement
 
-@[expose] public section
+public section
 
 open Set MeasureTheory
 open scoped InnerProductSpace

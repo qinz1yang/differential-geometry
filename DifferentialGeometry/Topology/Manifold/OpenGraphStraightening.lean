@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.OpenSubgraph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

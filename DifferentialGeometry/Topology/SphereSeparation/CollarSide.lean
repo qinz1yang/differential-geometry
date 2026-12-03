@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.LocalSides
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

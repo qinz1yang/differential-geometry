@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

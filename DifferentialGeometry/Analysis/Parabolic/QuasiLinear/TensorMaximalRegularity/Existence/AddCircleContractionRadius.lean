@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 
-@[expose] public section
+public section
 section
 
 noncomputable section

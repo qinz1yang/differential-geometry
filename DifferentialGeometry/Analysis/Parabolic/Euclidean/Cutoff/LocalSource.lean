@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.ClassicalSchauder
 
-@[expose] public section
+public section
 
 noncomputable section
 

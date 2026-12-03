@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace LinearMap
 

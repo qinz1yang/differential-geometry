@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

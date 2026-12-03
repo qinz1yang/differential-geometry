@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Naturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature

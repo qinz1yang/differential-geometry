@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Set

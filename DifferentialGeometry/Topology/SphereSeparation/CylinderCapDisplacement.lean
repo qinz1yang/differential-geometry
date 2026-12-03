@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.CylinderCapMorseTra
 public import DifferentialGeometry.Topology.SphereSeparation.CylinderCapTransport
 public import DifferentialGeometry.Topology.SphereSeparation.LevelComponents
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

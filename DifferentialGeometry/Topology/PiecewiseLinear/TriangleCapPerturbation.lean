@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparison
 
-@[expose] public section
+public section
 
 section TriangleCapPair
 

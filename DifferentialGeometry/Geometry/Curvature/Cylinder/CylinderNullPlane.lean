@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

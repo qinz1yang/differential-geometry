@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 public import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

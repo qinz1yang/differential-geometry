@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

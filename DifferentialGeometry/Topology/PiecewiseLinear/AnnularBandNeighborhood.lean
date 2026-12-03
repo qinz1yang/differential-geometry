@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
 
-@[expose] public section
+public section
 
 open Set Topology
 

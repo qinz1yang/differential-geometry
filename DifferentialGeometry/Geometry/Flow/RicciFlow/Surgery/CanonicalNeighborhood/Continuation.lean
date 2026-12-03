@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
 
-@[expose] public section
+public section
 section CapWindowContinuationLeafMoved
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

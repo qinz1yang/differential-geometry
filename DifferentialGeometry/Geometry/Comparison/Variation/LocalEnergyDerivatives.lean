@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
 public import DifferentialGeometry.Topology.Manifold.SmoothInterval
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace Metric
 

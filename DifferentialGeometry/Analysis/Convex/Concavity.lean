@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Deriv
 
-@[expose] public section
+public section
 
 open Set
 

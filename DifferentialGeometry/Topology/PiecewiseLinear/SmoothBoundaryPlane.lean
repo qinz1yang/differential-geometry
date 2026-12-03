@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Topology.Manifold.Boundary.PlaneChart
 
-@[expose] public section
+public section
 
 open Set Metric Topology Manifold
 open scoped Manifold ContDiff

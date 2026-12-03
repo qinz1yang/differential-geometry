@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
 
-@[expose] public section
+public section
 
 open Set Topology
 

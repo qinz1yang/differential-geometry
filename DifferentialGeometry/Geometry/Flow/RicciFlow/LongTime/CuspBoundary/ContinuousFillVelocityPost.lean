@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillVelocity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.VelocityPost
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

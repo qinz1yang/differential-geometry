@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

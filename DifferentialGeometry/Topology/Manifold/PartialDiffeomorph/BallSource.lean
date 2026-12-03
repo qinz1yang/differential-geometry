@@ -18,7 +18,7 @@ import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

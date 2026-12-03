@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.De
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

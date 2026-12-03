@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.Torsion
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
-@[expose] public section
+public section
 
 namespace MulAction
 

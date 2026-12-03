@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.Interval.Set.Monotone
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldC1Gluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

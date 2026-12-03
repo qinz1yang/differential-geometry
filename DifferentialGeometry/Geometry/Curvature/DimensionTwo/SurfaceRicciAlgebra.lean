@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 

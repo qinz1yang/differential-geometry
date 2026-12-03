@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticB
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

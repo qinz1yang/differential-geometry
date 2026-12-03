@@ -19,7 +19,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCirc
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellCapTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPageAlignment
 
-@[expose] public section
+public section
 
 open Set Topology
 

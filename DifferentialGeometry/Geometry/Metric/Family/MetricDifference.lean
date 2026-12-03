@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricJointSmoothness
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramInner
 
-@[expose] public section
+public section
 
 noncomputable section
 

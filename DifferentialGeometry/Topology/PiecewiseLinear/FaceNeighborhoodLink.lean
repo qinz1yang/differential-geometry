@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodBall
 
-@[expose] public section
+public section
 
 open Set
 

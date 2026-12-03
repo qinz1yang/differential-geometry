@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.F
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonLength
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 
-@[expose] public section
+public section
 
 noncomputable section
 

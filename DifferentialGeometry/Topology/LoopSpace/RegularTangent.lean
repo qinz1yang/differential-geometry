@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-@[expose] public section
+public section
 
 noncomputable section
 

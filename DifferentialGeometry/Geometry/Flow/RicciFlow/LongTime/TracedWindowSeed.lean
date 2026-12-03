@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTranspor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRestrictionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

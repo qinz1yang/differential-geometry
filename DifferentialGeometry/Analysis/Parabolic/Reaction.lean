@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

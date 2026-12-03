@@ -3,7 +3,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
-@[expose] public section
+public section
 
 open Set Topology
 

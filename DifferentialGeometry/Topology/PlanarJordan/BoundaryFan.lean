@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PlanarJordan.BoundaryArc
 public import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
 
-@[expose] public section
+public section
 
 open Set
 

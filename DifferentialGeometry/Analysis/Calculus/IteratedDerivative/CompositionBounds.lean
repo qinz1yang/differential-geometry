@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-@[expose] public section
+public section
 
 section CompositionBody
 

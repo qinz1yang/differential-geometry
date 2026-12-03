@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

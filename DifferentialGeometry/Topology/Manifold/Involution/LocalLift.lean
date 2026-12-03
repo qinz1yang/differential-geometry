@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

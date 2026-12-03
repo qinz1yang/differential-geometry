@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Data.Set.Card
 
-@[expose] public section
+public section
 
 open scoped Topology
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
 
-@[expose] public section
+public section
 
 section
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Analysis.Real.Sqrt
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

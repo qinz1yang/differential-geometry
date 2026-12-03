@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteL
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 
-@[expose] public section
+public section
 
 section LipschitzHittingTime
 

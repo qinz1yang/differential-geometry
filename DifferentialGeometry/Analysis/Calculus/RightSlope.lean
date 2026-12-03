@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section RightSlope
 

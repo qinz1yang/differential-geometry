@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 
-@[expose] public section
+public section
 
 noncomputable section
 

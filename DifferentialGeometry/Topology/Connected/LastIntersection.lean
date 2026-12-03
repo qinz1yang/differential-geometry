@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Connected.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

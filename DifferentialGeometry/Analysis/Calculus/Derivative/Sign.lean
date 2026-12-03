@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.DerivativeTest
 
-@[expose] public section
+public section
 
 section
 

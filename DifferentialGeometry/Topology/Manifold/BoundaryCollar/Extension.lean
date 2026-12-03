@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 
-@[expose] public section
+public section
 
 open Set Function Topology Filter
 open scoped ContDiff

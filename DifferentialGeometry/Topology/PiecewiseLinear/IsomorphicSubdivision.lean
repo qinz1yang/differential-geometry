@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
 
-@[expose] public section
+public section
 
 open Set
 

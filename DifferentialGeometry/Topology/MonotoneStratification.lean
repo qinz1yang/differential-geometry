@@ -7,7 +7,7 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

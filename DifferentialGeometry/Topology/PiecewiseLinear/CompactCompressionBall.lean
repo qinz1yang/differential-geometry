@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionReroute
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
 
-@[expose] public section
+public section
 
 open Set Topology
 

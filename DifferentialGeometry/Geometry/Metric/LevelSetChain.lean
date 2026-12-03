@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 public import DifferentialGeometry.Geometry.Metric.GradientPropagation
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

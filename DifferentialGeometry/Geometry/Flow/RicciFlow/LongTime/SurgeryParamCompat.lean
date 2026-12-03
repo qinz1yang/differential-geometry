@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckSc
 public import DifferentialGeometry.Analysis.Calculus.StepApproximation
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

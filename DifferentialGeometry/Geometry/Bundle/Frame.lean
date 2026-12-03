@@ -7,7 +7,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Geometry.Manifold.BumpFunction
 
-@[expose] public section
+public section
 
 open scoped Manifold Topology ContDiff
 open Bundle Filter

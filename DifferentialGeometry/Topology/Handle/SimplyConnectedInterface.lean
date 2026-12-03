@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Handle.SimplyConnected
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Handle
 

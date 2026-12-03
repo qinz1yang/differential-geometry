@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
 public import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

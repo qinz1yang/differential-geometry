@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 public import DifferentialGeometry.Topology.PlanarJordan.Regions
 public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
 
-@[expose] public section
+public section
 
 open Set Schoenflies
 open scoped ContDiff Manifold

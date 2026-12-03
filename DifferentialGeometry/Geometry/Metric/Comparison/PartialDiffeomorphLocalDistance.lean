@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 
-@[expose] public section
+public section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff ENNReal Topology

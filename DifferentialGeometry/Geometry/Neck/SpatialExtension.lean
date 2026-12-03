@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
 
-@[expose] public section
+public section
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 

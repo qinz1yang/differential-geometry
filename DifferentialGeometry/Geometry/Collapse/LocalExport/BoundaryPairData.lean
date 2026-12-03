@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.MetricAgreement
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannia
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
 
-@[expose] public section
+public section
 
 section
 

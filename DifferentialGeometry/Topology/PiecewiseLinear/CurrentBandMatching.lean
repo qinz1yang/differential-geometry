@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandAlternati
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandSide
 
-@[expose] public section
+public section
 
 section
 open Set Topology

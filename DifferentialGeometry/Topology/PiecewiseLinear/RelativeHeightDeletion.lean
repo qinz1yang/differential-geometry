@@ -40,7 +40,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleEdgeLink
 
-@[expose] public section
+public section
 
 section FaceLevelPolygons
 

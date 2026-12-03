@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFact
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

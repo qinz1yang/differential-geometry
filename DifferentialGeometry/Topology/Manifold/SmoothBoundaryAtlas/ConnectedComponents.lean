@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.RegularClosedComponents
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

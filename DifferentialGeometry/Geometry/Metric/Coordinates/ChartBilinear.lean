@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.CoordinateTensorInner
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

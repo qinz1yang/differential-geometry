@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.QuadraticComparis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformMetricTime
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

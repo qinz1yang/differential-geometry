@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
 
-@[expose] public section
+public section
 
 open Set
 

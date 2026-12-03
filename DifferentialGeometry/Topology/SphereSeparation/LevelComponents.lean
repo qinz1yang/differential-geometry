@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.Components
 public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

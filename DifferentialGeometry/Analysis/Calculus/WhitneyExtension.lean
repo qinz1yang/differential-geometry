@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Covering.Vitali
 
-@[expose] public section
+public section
 
 open Filter Metric Set Topology
 open scoped ENNReal NNReal

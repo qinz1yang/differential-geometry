@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDista
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

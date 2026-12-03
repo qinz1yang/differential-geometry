@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Analysis.Integration.Integral.Comparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

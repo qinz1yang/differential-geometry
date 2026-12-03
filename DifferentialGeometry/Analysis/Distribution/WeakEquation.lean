@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 section
 

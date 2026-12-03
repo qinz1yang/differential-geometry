@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Maps.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
 
-@[expose] public section
+public section
 
 open Set Function
 

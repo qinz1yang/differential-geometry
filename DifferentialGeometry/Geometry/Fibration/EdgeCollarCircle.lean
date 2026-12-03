@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

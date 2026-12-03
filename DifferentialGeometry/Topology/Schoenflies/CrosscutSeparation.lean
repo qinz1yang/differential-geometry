@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
-@[expose] public section
+public section
 
 open Set
 

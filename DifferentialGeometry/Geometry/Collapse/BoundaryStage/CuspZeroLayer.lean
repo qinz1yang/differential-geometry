@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.SmoothLayer2
 
-@[expose] public section
+public section
 
 noncomputable section
 

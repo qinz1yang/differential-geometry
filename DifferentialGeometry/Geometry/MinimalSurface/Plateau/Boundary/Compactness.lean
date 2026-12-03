@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Minimi
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -24,7 +24,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Lo
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

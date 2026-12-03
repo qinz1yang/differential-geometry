@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Hessian.Map
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorEndomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

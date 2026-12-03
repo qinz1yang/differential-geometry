@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.SpherePointIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereRadialChartSign
 public import DifferentialGeometry.Topology.Manifold.SphereRadialIsotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module

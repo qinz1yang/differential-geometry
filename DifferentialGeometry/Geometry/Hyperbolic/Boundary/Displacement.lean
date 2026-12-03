@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompacti
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

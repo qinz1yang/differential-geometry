@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
 public import DifferentialGeometry.Topology.FiberBundle.TotalSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Rademacher
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
 public import DifferentialGeometry.Topology.Planar.InscribedPolygon
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff NNReal

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 
-@[expose] public section
+public section
 
 noncomputable section
 

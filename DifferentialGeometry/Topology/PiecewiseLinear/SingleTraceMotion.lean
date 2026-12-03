@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierBandDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialSubfamilyMotion
 
-@[expose] public section
+public section
 
 open Set
 

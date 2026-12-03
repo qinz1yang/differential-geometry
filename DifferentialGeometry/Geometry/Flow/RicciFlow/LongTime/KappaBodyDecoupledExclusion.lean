@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedEventSlabContradictionCoarse
 public import DifferentialGeometry.Analysis.Calculus.EventualDomination
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

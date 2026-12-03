@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyDifference
 
-@[expose] public section
+public section
 
 open CategoryTheory CategoryTheory.Limits
 

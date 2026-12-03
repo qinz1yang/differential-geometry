@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicSeamArcSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.ReturnDiskBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

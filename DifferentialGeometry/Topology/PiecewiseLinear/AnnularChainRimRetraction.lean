@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalG
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Separation.Basic
 
-@[expose] public section
+public section
 
 open scoped ContinuousMap
 

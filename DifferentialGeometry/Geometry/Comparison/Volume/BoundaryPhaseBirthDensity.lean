@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobi
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
 
-@[expose] public section
+public section
 
 section
 

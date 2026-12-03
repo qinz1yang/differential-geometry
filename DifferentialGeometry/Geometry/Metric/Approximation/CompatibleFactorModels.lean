@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsom
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonslimFactorEndpoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedLowDimensionalModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

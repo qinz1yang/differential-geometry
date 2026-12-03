@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutChoiceGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.Flow
 public import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 
-@[expose] public section
+public section
 
 open Set Function
 open scoped ContDiff Manifold Topology

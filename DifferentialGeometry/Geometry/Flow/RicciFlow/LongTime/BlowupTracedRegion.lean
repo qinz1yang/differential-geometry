@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceEstimate
 
-@[expose] public section
+public section
 section x_descaf_design_110_02
 
 set_option autoImplicit false

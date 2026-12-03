@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 noncomputable section
 

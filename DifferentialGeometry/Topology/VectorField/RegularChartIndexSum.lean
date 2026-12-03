@@ -4,7 +4,7 @@ public import Mathlib.Order.Interval.Set.Infinite
 public import DifferentialGeometry.Topology.VectorField.ChartIndexHomotopy
 public import DifferentialGeometry.Topology.VectorField.RegularChartSplice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

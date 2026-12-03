@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegula
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
 public import DifferentialGeometry.Topology.VectorField.CollarExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

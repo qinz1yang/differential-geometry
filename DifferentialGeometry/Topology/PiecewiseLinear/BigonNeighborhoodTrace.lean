@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

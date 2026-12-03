@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
-@[expose] public section
+public section
 
 open Set Filter Manifold Topology
 open scoped ContDiff

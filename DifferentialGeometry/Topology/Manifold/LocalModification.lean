@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

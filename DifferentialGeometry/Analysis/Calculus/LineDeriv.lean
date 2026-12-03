@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 open scoped Topology
 

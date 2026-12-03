@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingOutsideDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceDeletionComponents
 
-@[expose] public section
+public section
 
 open Set Topology
 

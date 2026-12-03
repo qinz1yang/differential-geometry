@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 
-@[expose] public section
+public section
 
 noncomputable section
 

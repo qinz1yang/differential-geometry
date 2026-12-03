@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
-@[expose] public section
+public section
 
 noncomputable section
 

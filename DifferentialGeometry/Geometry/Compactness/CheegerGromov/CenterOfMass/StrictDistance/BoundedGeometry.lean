@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMa
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

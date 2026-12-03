@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.LocallyFinite
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

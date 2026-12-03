@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
 
-@[expose] public section
+public section
 
 open Set Topology
 

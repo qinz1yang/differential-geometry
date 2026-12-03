@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.PolynomialPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 

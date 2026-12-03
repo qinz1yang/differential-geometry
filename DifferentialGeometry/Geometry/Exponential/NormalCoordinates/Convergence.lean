@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Regularity.CInfinityConvergence
 public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

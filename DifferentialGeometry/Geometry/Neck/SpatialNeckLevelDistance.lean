@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

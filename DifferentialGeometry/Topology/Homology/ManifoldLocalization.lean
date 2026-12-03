@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Module

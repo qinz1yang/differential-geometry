@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Convergence
 public import DifferentialGeometry.Geometry.Metric.Distance.RestrictOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

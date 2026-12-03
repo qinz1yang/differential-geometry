@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.VectorField.DiffeomorphPatchGerm
 public import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
 public import DifferentialGeometry.Topology.VectorField.InwardCollarIndexGerm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

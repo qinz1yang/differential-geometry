@@ -6,7 +6,7 @@ public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold

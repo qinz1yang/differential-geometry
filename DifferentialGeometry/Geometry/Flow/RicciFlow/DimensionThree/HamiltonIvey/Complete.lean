@@ -70,7 +70,7 @@ import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set

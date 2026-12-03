@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

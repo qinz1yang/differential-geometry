@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorRegionTrapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingRimSides
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Topology.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

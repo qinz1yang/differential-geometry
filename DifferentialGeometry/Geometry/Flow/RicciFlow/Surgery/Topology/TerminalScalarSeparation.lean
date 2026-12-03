@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionOpen
 
-@[expose] public section
+public section
 
 section HornSeparationFrontierScalarSource
 

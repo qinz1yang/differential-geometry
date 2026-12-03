@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
-@[expose] public section
+public section
 
 section
 

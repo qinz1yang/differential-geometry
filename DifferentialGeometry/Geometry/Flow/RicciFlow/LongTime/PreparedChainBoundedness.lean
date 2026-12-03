@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRayNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSecondaryJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

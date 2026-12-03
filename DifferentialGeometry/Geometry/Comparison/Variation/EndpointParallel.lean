@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Constru
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

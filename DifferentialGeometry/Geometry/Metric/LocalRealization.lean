@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.Existence
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

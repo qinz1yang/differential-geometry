@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 public import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

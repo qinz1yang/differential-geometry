@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Components.Trace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

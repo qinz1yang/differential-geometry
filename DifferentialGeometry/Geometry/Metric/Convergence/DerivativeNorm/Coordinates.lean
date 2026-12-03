@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 
-@[expose] public section
+public section
 
 noncomputable section
 

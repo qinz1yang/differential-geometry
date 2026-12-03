@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

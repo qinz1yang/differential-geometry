@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invar
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

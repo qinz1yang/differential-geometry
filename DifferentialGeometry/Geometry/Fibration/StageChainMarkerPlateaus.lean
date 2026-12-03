@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainE
 public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

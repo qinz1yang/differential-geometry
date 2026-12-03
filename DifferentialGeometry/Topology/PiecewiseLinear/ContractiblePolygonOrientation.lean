@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNeighborhoodOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

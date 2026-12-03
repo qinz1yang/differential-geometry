@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Exter
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 section
 

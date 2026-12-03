@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDif
 public import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

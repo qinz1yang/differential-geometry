@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
 public import DifferentialGeometry.Topology.Manifold.RectangleFieldDeformation
 public import DifferentialGeometry.Topology.Manifold.SquareFlowIsotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

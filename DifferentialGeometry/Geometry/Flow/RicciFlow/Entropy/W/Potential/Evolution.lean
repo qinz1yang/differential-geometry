@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.G
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Smoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.First
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

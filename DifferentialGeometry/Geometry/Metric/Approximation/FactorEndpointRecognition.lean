@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FactorEndpointRecognition
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

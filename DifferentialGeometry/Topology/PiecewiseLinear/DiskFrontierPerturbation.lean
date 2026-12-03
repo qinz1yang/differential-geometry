@@ -8,9 +8,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

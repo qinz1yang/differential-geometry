@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.GroupTheory.IndexNormal
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

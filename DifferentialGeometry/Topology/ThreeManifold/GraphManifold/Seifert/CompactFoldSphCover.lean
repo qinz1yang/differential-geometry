@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
 public import DifferentialGeometry.Analysis.Complex.Circle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorT
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 noncomputable section
 

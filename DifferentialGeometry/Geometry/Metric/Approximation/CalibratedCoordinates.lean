@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.ProductBusemann
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

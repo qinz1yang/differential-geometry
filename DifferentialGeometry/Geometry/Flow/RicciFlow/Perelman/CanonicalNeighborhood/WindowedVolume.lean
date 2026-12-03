@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComponentVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

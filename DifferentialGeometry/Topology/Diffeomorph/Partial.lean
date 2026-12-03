@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDif
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomolog
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.VanishingBasis
 public import DifferentialGeometry.Topology.OpenBox
 
-@[expose] public section
+public section
 
 noncomputable section
 

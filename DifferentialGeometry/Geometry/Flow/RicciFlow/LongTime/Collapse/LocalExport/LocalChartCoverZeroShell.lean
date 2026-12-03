@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametriza
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanHomeomorphism
 public import DifferentialGeometry.Topology.LoopSpace.DiskBoundaryHomeomorphism
 
-@[expose] public section
+public section
 
 section
 

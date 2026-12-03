@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
 
-@[expose] public section
+public section
 
 open Set Function Topology Manifold
 open scoped ContDiff

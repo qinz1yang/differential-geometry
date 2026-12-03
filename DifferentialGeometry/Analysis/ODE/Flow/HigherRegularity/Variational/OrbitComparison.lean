@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
 
-@[expose] public section
+public section
 
 noncomputable section
 

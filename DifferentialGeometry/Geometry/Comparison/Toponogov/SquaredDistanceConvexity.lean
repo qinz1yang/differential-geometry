@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 public import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

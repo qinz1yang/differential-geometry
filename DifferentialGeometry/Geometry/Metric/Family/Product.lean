@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

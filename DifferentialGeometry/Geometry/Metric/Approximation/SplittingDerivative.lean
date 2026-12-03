@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamo
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

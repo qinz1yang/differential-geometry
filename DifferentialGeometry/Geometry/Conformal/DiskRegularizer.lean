@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.Regulariz
 public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
-@[expose] public section
+public section
 
 noncomputable section
 

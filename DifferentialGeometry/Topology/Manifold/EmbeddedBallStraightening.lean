@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 public import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

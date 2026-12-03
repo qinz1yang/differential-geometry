@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentif
 public import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
 public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

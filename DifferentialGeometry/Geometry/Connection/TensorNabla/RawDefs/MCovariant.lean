@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

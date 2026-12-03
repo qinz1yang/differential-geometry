@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
 public import DifferentialGeometry.Topology.PlanarJordan.FiniteFamily
 public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold

@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryInversion
 
-@[expose] public section
+public section
 
 noncomputable section
 

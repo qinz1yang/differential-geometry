@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhoo
 public import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

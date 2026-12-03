@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
 public import DifferentialGeometry.Analysis.ODE.Flow.Gluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

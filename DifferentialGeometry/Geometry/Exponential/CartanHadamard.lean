@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

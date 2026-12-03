@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
 
-@[expose] public section
+public section
 
 noncomputable section
 

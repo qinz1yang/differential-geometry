@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCom
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.UnitBufferedFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

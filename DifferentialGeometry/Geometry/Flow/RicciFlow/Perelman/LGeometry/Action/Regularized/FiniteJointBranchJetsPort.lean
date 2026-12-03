@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Hessian.FiniteScalarTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointFirstVariationPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointSecondVariationPort
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -36,7 +36,7 @@ public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Order.IsLUB
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

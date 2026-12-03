@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.GraphBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.OutwardGraphBand
 
-@[expose] public section
+public section
 
 noncomputable section
 

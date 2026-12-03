@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
 public import DifferentialGeometry.Analysis.Elliptic.Coercivity
 
-@[expose] public section
+public section
 
 noncomputable section
 

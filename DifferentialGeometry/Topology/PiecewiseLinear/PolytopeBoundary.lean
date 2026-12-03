@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
 
-@[expose] public section
+public section
 
 open Set Topology
 

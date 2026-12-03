@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
 public import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
 public import DifferentialGeometry.Geometry.Gradient.Normalized
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

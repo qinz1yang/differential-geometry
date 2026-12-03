@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 
-@[expose] public section
+public section
 
 namespace ContinuousMap
 

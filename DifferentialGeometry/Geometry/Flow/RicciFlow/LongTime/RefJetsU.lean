@@ -45,7 +45,7 @@ import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

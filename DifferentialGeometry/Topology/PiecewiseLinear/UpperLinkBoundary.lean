@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeigh
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
-@[expose] public section
+public section
 
 open Set Topology
 

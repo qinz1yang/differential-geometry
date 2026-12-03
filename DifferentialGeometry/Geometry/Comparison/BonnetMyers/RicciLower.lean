@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

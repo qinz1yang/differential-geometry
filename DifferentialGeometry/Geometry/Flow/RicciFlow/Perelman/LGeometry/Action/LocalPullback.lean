@@ -23,7 +23,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Geometry.Metric.Pullback.ActionNaturality
 
-@[expose] public section
+public section
 
 noncomputable section
 

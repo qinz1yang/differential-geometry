@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InitialScalarFromSlabBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

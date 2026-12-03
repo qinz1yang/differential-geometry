@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set

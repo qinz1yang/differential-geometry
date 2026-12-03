@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.HomBundle.General
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
 
-@[expose] public section
+public section
 
 noncomputable section
 

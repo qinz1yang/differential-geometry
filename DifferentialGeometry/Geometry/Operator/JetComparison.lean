@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Operator.MetricComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness

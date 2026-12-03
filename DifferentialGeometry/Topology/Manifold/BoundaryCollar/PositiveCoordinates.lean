@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
 public import DifferentialGeometry.Topology.Manifold.Interval.Interior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

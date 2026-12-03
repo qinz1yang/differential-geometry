@@ -4,7 +4,7 @@ public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Topology.Manifold.ChartPatch.CoordinateConvergence
 public import DifferentialGeometry.Topology.UniformConvergence.Chart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

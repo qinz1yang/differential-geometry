@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Operator.Pullback
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry.Operator
 

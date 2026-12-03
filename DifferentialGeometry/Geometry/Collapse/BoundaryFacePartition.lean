@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Ehresmann.CircleBaseCurveHalfChart
 public import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfHalfCharts
 public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

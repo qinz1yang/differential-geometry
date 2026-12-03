@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-@[expose] public section
+public section
 
 noncomputable section
 

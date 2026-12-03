@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.Convex.LevelSet
 
-@[expose] public section
+public section
 
 open Set
 

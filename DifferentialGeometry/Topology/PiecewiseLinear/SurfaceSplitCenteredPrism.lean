@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Deri
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Operator.Gradient.OperatorNorm
 
-@[expose] public section
+public section
 
 section
 noncomputable section

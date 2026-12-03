@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.EventualBounds
 
-@[expose] public section
+public section
 
 section
 

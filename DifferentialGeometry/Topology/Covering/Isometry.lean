@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.MetricSpace.CoveringLipschitz
 public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
 public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 open Set Function
 open scoped Topology NNReal ENNReal

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.LineSurfaceRows
 public import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

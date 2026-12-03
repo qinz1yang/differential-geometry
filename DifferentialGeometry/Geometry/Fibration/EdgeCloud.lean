@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

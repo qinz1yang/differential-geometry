@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialTimeDerivatives
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedTimeDerivatives
 
-@[expose] public section
+public section
 
 noncomputable section
 

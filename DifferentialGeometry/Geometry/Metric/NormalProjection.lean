@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
-@[expose] public section
+public section
 
 noncomputable section
 

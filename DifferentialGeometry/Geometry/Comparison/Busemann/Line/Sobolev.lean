@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
 public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

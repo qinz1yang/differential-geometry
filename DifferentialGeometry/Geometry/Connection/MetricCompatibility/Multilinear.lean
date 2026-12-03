@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.PullbackMetric
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
 public import DifferentialGeometry.Geometry.Metric.BundleMultilinear
 
-@[expose] public section
+public section
 
 noncomputable section
 

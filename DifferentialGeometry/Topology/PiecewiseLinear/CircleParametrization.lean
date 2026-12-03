@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 
-@[expose] public section
+public section
 
 open Set
 

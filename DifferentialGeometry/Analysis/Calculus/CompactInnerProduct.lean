@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
 
-@[expose] public section
+public section
 
 section
 

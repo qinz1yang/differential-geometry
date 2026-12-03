@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 public import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

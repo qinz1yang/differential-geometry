@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.ExtremumIndex
 public import DifferentialGeometry.Topology.Morse.QuadraticSublevel
 public import DifferentialGeometry.Topology.SphereSeparation.HeightExtremum
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

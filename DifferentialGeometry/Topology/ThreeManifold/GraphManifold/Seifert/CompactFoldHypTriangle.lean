@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

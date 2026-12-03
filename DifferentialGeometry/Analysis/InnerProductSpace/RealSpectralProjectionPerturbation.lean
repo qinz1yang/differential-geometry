@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
 public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionBounds
 import all DifferentialGeometry.Analysis.InnerProductSpace.Complexification
 
-@[expose] public section
+public section
 
 section
 

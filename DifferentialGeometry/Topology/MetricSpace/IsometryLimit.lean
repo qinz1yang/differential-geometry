@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Isometry
 public import DifferentialGeometry.Topology.Compactness.MapLimits
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.LocalIsometry
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ noncomputable section
 
 section MoveBoundarySelections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -189,7 +189,7 @@ end MoveBoundarySelections
 
 section MoveBoundaryTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Geodesic.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

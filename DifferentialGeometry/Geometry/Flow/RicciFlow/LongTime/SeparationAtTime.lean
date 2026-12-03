@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

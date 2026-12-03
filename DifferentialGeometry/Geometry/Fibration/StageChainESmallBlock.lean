@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Analysis.Normed.Lp.ProdLp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

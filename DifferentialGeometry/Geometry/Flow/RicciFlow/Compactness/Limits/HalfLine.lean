@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Cl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 
-@[expose] public section
+public section
 
 section
 

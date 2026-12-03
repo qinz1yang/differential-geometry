@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.FirstExit
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold TopologicalSpace

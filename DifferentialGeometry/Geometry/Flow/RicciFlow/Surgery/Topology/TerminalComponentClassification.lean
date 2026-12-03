@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Reta
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSli
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
-@[expose] public section
+public section
 
 section
 

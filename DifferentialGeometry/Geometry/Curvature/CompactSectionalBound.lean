@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-@[expose] public section
+public section
 
 noncomputable section
 

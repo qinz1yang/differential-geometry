@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

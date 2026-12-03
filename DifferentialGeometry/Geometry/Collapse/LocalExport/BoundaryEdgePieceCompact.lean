@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFro
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

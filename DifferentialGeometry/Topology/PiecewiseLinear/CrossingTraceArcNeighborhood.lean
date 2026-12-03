@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDe
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
-@[expose] public section
+public section
 
 section
 

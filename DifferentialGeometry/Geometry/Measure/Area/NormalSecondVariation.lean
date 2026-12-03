@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDe
 public import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

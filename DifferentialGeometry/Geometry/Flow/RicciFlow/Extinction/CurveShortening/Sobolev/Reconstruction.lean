@@ -16,7 +16,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet reference_shifted_coefficients_continuousOn)
 

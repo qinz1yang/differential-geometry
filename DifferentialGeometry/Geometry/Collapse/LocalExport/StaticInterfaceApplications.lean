@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.GraphManifold
 public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 
-@[expose] public section
+public section
 
 section StaticInterface
 

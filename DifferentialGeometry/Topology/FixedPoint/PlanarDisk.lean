@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import DifferentialGeometry.Topology.Circle.Logarithm
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric

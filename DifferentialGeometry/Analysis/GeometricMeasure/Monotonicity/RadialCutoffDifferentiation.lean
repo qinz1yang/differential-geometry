@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.RadialFirstVariation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure
 

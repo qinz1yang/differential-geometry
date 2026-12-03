@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Measure.BallMetricLocality
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

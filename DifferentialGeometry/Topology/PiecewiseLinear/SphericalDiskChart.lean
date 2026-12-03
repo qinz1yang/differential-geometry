@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskNeighbo
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskStraightening
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

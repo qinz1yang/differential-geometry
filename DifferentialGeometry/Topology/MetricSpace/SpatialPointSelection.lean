@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Topology.MetricSpace.PointSelection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

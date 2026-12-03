@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietori
 public import DifferentialGeometry.Topology.Homology.SmallRelativeRepresentatives
 public import DifferentialGeometry.Topology.Homology.TwoSetCoverSubdivision
 
-@[expose] public section
+public section
 
 noncomputable section
 

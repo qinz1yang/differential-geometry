@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

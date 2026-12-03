@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingCoordinateRegularity
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

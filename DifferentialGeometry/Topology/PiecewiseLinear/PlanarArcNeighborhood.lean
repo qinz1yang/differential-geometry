@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
 public import DifferentialGeometry.Topology.PlanarJordan.ArcDiskNeighborhood
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Analysis.Convex.NormalCone
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

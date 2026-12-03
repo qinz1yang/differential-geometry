@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 open Set
 

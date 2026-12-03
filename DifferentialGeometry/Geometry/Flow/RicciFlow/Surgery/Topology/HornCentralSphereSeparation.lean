@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
 public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

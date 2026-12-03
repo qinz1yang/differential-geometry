@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.VectorBundle.HomNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

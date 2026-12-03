@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
 
-@[expose] public section
+public section
 
 section SplittingDiskBoundaryTrace
 

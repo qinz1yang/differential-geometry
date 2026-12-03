@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Quotient.LatticeCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

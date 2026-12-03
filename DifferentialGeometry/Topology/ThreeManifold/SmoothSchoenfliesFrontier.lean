@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
 public import DifferentialGeometry.Topology.ThreeManifold.schoenflies
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

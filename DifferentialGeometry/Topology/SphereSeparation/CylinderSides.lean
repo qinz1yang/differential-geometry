@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
 public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 
-@[expose] public section
+public section
 
 open Set Metric TopologicalSpace
 

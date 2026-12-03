@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

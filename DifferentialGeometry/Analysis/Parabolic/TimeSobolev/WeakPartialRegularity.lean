@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialGraph
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
 
-@[expose] public section
+public section
 
 noncomputable section
 

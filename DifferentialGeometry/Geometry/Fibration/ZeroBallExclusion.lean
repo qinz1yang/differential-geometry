@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.Manifold.Boundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

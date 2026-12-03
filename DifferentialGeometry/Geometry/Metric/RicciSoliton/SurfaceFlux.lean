@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

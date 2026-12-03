@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

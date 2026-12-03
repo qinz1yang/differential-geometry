@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

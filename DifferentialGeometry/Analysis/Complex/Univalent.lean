@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import DifferentialGeometry.Analysis.Complex.LocalPower
 
-@[expose] public section
+public section
 
 section
 

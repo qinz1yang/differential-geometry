@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwo
 public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

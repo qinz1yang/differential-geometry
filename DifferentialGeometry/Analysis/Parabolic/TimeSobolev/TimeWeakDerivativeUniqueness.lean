@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Def
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter MeasureTheory Set

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.Trace
 public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Smoothness
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

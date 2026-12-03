@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

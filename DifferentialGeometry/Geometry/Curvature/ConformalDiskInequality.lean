@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNonconstant
 
-@[expose] public section
+public section
 
 noncomputable section
 

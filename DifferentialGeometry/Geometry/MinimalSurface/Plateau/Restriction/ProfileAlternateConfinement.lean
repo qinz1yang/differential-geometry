@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfin
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 public import DifferentialGeometry.Geometry.Operator.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

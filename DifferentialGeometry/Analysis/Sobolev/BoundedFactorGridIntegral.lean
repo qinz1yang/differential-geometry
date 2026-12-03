@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 
-@[expose] public section
+public section
 
 noncomputable section
 

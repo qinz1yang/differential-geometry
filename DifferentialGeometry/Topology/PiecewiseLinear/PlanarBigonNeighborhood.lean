@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskArcNeighborhood
 
-@[expose] public section
+public section
 
 section
 

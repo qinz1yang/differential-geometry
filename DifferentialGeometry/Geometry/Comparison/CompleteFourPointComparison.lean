@@ -4,7 +4,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

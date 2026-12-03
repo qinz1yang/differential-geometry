@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.Bo
 public import DifferentialGeometry.Geometry.Operator.Restriction
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

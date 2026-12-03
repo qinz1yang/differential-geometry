@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Semicontinuity.Infimum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 
-@[expose] public section
+public section
 
 section PhysicalWeightedSemicontinuityPortSource
 

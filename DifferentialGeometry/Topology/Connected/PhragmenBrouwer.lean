@@ -5,7 +5,7 @@ public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Topology.Connected.Separation
 public import DifferentialGeometry.Topology.VanKampen.CoverCycle
 
-@[expose] public section
+public section
 
 open Set
 

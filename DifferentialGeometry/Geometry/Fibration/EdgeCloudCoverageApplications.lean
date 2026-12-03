@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverage
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

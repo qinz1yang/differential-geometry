@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.FiberwiseHomeomorph
 public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 import all DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
 import all DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciPullbackDerivative
 public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
 
-@[expose] public section
+public section
 
 noncomputable section
 

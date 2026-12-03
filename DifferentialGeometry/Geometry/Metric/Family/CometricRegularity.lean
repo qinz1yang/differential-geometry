@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTra
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

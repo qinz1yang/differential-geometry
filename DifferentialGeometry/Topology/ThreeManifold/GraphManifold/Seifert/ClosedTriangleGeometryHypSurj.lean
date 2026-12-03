@@ -31,7 +31,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.Convex.CompactFrontier
 
-@[expose] public section
+public section
 
 open Set
 

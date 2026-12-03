@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureH
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

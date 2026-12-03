@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
 public import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
 public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Metric Manifold

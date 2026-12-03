@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.Defs
 
-@[expose] public section
+public section
 
 open Set Topology
 

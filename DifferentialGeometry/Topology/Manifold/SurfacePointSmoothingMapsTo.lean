@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SurfacePointSmoothing
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

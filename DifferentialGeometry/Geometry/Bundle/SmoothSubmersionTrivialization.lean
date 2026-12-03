@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 

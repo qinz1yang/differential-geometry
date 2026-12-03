@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 public import Mathlib.SetTheory.Cardinal.Finite
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

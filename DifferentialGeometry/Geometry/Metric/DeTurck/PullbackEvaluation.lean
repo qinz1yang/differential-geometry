@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Na
 public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

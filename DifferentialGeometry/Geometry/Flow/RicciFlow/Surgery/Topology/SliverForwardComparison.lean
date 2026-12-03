@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

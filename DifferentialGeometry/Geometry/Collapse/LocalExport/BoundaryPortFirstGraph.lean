@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

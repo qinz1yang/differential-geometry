@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
 
-@[expose] public section
+public section
 
 noncomputable section
 

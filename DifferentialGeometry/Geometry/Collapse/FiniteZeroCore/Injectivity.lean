@@ -24,7 +24,7 @@ public import DifferentialGeometry.Topology.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

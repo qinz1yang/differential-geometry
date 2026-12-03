@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 public import DifferentialGeometry.Topology.ClosedCover
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

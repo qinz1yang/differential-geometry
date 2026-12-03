@@ -9,9 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

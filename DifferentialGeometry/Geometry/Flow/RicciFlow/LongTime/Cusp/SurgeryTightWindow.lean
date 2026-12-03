@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Exterio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
 public import DifferentialGeometry.Topology.Order.FiniteRangeMonotone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

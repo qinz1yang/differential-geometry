@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

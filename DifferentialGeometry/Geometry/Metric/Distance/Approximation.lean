@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.LocalLipschitz
 public import DifferentialGeometry.Geometry.Metric.Distance.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.LipschitzApproximation
 
-@[expose] public section
+public section
 
 noncomputable section
 

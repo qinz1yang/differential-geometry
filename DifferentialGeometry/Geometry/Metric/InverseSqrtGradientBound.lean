@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-@[expose] public section
+public section
 
 noncomputable section
 

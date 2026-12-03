@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

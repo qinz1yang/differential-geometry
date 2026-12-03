@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 public import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

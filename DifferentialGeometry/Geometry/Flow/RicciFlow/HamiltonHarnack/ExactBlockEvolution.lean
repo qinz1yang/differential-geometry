@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PreSquareEvolution
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection
 

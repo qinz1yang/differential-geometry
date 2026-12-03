@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitnessOfCell
 public import DifferentialGeometry.Topology.Homotopy.PathReparametrization
 
-@[expose] public section
+public section
 
 open Set Topology
 open DifferentialGeometry.Topology

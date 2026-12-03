@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle TopologicalSpace

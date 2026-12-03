@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Homeomorph.UniformGluing
 public import DifferentialGeometry.Topology.Order.DiscreteRange
 public import DifferentialGeometry.Topology.PlanarJordan.VertexFan
 
-@[expose] public section
+public section
 
 open Set Topology
 

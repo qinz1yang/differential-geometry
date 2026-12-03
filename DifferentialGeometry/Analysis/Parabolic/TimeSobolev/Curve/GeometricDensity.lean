@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ChartC1Approximation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

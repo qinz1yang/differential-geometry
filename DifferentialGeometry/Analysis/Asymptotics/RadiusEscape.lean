@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Push
 public import DifferentialGeometry.Analysis.Calculus.EscapeRadius
 
-@[expose] public section
+public section
 
 noncomputable section
 

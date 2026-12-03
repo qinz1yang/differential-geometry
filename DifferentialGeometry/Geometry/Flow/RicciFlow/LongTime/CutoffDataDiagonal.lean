@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

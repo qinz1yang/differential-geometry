@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingMarkedC
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceCircleMembership
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
 
-@[expose] public section
+public section
 
 open Set
 

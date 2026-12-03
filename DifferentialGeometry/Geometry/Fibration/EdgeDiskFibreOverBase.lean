@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

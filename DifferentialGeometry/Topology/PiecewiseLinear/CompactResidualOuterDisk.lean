@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterEnumeration
 
-@[expose] public section
+public section
 
 open Set Topology
 

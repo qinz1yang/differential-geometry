@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
 
-@[expose] public section
+public section
 
 open Set Function Manifold
 open scoped ContDiff

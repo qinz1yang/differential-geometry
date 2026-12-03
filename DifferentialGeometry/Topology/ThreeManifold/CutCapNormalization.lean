@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRa
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
-@[expose] public section
+public section
 
 section CutCapDecomposition
 

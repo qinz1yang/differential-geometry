@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.RadialContraction
 public import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

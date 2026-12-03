@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 public import DifferentialGeometry.Topology.Embedding.ParaboloidComponent
 public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
 
-@[expose] public section
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

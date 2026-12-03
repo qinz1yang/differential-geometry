@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.CurvatureDerivative
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

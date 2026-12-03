@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

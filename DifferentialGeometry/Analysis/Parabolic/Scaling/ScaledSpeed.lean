@@ -5,7 +5,7 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
-@[expose] public section
+public section
 
 section
 

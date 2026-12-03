@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 section
 

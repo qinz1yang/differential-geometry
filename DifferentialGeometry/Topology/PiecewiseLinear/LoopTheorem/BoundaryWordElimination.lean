@@ -8,7 +8,7 @@ module
 public import Mathlib.Tactic.Group
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordElimination
 

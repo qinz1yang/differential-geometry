@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 public import DifferentialGeometry.Topology.Connected.FiniteClosedCover
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

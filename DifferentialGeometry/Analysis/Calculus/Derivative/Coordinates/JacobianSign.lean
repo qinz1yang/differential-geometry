@@ -39,7 +39,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

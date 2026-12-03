@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integ
 public import DifferentialGeometry.Analysis.Integration.Lp.BilinearPerturbation
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
 
-@[expose] public section
+public section
 
 noncomputable section
 

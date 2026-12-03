@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
-@[expose] public section
+public section
 
 noncomputable section
 

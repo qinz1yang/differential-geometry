@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.AffineInterval
 
-@[expose] public section
+public section
 
 open Set
 

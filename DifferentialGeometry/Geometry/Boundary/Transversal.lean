@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Embedding
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

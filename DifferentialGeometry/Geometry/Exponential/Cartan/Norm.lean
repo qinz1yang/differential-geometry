@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
 
-@[expose] public section
+public section
 
 open Bundle Manifold
 open scoped ContDiff

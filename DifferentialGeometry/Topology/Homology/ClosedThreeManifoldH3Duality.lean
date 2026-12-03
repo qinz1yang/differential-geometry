@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinima
 public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-@[expose] public section
+public section
 
 noncomputable section
 

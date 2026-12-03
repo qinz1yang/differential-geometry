@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomolog
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
 public import DifferentialGeometry.Topology.OpenCoverInduction
 
-@[expose] public section
+public section
 
 noncomputable section
 

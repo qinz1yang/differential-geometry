@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

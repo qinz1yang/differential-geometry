@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

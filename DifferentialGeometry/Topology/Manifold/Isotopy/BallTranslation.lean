@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtens
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

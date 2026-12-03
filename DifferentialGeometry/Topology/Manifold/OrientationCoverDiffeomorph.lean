@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.CoveringDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle Manifold

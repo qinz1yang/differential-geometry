@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesg
 public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

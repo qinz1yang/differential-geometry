@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

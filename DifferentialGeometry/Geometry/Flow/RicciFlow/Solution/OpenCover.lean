@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.OpenCover
 public import DifferentialGeometry.Geometry.Metric.Family.TimeGluing
 public import DifferentialGeometry.Topology.OpenCover.ProductContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

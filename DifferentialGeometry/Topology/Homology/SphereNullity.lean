@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.TriangleSphereFacePairing
 public import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
 public import DifferentialGeometry.Topology.Simplex.TetrahedronFill
 
-@[expose] public section
+public section
 
 noncomputable section
 

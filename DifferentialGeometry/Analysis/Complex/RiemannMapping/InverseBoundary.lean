@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import DifferentialGeometry.Analysis.Complex.HolomorphicBoundaryRegularity
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryHomeomorphism
 
-@[expose] public section
+public section
 
 section
 

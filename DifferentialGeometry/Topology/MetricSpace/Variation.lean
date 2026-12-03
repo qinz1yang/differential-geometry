@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

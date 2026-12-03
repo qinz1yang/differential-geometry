@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrap
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

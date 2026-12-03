@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Order.CompleteLattice.Finset
 public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 
-@[expose] public section
+public section
 
 open Set
 

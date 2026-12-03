@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

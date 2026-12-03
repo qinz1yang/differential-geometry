@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 public import DifferentialGeometry.Topology.Covering.DeckAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

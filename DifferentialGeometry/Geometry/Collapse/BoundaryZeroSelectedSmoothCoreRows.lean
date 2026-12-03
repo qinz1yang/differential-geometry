@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfS
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

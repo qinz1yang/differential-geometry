@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 section
 

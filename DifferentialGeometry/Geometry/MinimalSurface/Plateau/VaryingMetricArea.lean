@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

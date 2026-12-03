@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Topology.Manifold.BandGlobalization
 public import Mathlib.Geometry.Manifold.Instances.Icc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

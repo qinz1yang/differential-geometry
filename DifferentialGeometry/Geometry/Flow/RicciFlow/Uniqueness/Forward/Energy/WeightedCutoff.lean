@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.En
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
 public import DifferentialGeometry.Geometry.Operator.Gradient.ProductEstimate
 
-@[expose] public section
+public section
 
 noncomputable section
 

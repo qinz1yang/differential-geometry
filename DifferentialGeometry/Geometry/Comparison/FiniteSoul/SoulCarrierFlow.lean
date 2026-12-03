@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEul
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Basic
 
-@[expose] public section
+public section
 
 open Set
 

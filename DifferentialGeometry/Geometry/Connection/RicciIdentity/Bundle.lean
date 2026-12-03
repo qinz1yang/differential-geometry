@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Hessian
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 
-@[expose] public section
+public section
 
 noncomputable section
 

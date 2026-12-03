@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
 public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
 public import DifferentialGeometry.Analysis.Calculus.Barrier
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold

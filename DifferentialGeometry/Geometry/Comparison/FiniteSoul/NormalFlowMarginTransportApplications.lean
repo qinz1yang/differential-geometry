@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

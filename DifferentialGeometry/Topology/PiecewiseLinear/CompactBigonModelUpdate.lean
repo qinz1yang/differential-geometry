@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.VectorField.ChartPatchIndex
 public import DifferentialGeometry.Topology.VectorField.FiniteZeros
 public import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

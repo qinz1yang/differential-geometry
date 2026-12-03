@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Algebra.Ring.Parity
 
-@[expose] public section
+public section
 
 noncomputable section
 

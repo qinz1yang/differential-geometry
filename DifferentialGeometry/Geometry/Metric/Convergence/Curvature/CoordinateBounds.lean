@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.Absolut
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.InverseGram
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

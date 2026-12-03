@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

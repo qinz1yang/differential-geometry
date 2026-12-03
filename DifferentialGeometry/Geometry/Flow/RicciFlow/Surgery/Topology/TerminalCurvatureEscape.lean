@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 public import DifferentialGeometry.Analysis.Real.EscapeRadius
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Topology.Order.MonotoneEndpoint
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory Filter

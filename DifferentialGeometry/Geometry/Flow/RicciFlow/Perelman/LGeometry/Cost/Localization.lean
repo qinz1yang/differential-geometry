@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Minimizing
 
-@[expose] public section
+public section
 
 noncomputable section
 

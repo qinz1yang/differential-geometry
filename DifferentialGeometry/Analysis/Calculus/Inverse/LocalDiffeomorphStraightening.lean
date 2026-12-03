@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
-@[expose] public section
+public section
 
 section
 open Set Filter Topology Metric

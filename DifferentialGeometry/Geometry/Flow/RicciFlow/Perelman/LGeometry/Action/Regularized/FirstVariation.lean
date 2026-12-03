@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Finit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

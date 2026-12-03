@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollar
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirectionsSingleton
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

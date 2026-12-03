@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
-@[expose] public section
+public section
 
 noncomputable section
 

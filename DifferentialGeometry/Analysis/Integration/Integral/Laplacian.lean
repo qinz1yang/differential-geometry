@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set InnerProductSpace

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.C
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

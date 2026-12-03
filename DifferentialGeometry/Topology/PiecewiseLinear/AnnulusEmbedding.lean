@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
 
-@[expose] public section
+public section
 
 open Set Metric Topology
 

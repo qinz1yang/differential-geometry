@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology

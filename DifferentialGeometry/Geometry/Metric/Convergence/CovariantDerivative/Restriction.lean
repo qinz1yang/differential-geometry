@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ar
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

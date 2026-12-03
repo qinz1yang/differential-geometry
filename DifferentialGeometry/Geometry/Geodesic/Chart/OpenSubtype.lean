@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

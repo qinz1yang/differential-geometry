@@ -5,7 +5,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Bounds.Lattice
 
-@[expose] public section
+public section
 
 noncomputable section
 

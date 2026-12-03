@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.Analysis.Matrix.LDL
 
-@[expose] public section
+public section
 
 section SpectrumBody
 

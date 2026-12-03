@@ -2,7 +2,7 @@ module
 
 public import Mathlib.GroupTheory.Torsion
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Algebra.Group
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDom
 public import DifferentialGeometry.Topology.Ehresmann.ArcPointDatum
 public import DifferentialGeometry.Topology.Proper.SignedFunction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

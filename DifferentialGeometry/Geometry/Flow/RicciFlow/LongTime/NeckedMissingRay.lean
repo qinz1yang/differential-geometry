@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLimitPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRayNecks
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

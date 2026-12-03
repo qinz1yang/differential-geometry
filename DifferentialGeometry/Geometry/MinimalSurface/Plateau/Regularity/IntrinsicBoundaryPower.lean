@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryEnergy
 
-@[expose] public section
+public section
 
 section
 

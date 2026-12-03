@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

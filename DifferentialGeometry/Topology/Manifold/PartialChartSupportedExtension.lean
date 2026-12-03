@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology Manifold

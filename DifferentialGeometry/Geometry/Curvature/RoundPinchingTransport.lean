@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionClauses
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

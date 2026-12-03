@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.RadialCone
 public import DifferentialGeometry.Geometry.Metric.CurveLength
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
-@[expose] public section
+public section
 
 noncomputable section
 

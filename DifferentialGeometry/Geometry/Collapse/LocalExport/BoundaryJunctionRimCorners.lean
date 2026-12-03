@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimsOfPrimitives
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFun
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

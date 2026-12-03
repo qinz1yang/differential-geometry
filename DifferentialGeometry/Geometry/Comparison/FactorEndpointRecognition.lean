@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.MetricSpace.EndpointModel
 public import DifferentialGeometry.Topology.MetricSpace.HalfIntervalEndpoint
 public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

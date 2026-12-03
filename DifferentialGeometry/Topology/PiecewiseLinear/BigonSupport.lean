@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSi
 public import DifferentialGeometry.Topology.PiecewiseLinear.TerminalFaceBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 
-@[expose] public section
+public section
 
 open Set Topology
 

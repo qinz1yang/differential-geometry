@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveTrace
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

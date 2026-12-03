@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBound
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
-@[expose] public section
+public section
 
 open Manifold Set
 open DifferentialGeometry.Geometry.Curvature

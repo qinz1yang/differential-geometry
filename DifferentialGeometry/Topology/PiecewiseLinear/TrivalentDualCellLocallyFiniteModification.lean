@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteHomeomorphTower
 public import DifferentialGeometry.Topology.PiecewiseLinear.TrivalentDualCellSolidTorusNeighborhoods
 
-@[expose] public section
+public section
 
 open Set Topology Filter
 

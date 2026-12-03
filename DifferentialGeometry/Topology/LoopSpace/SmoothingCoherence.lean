@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.LoopSpace.RegularSmoothing
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
 public import DifferentialGeometry.Topology.Morse.NormalCharts
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

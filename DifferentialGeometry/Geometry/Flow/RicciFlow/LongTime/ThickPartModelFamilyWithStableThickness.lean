@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartMod
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSlack
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
-@[expose] public section
+public section
 
 section
 

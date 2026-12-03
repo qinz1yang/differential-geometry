@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 
-@[expose] public section
+public section
 
 noncomputable section
 

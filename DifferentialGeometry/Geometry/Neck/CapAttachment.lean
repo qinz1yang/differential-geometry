@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

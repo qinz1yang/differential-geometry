@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactn
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

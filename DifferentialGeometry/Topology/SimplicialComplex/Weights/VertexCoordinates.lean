@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
 public import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveSimplex
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

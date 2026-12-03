@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

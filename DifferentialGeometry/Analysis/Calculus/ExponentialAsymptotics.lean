@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

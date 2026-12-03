@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectedBadS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
 
-@[expose] public section
+public section
 section x_descaf_design_110_06
 
 open DifferentialGeometry.CheegerGromovCompactness

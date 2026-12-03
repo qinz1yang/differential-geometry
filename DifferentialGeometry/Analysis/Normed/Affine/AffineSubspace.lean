@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Filter Topology Set
 

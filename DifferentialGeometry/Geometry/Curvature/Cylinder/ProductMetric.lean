@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Line
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Metric.Cylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

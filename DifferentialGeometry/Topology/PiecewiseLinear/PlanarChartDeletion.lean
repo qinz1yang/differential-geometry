@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTranspo
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeSubcomplex
 
-@[expose] public section
+public section
 
 open Set
 

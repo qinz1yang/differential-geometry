@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CoefficientChart
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

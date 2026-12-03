@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonT
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralGeometry
 public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

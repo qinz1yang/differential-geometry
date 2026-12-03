@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
 
-@[expose] public section
+public section
 
 noncomputable section
 

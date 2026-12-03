@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

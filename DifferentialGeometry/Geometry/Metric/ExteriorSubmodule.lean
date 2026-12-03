@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import DifferentialGeometry.Geometry.Metric.ExteriorPower
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

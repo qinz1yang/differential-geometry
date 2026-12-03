@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

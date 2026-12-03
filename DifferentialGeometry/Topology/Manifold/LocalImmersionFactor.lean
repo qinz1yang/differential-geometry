@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

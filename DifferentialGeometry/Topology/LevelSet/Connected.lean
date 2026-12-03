@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 section
 

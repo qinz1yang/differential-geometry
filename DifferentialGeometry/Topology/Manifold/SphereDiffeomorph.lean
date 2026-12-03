@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SurfaceTriangulationSmoothing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereChartTriangulation
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

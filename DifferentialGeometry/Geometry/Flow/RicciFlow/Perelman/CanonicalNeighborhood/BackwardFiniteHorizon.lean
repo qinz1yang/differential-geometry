@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Di
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarMinimum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

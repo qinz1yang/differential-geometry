@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.Manifold.Coincidences
 
-@[expose] public section
+public section
 
 noncomputable section
 

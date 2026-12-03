@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-@[expose] public section
+public section
 
 section
 

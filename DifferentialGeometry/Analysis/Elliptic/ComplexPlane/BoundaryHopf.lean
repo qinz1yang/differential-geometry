@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.TotallySplit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

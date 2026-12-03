@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedS
 public import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 public import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

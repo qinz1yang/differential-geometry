@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

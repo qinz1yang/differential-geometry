@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Metr
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

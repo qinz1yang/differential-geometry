@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

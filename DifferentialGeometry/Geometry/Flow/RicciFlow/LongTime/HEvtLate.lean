@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

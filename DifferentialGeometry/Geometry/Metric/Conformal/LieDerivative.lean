@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
 public import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

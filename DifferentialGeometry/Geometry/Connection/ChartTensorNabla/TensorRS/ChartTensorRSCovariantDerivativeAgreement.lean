@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCurryFactor
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

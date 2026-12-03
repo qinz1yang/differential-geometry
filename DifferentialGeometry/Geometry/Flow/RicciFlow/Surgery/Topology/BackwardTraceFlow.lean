@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Pros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section BackwardTraceDistortionTerminalSource
 

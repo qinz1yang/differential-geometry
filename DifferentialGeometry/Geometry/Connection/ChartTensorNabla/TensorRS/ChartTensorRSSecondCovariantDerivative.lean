@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

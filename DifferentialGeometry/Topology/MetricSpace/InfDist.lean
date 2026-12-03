@@ -5,7 +5,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

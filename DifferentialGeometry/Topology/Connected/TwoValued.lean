@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Push
 
-@[expose] public section
+public section
 
 open Set
 

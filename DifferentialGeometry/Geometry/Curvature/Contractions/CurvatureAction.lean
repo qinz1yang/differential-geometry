@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

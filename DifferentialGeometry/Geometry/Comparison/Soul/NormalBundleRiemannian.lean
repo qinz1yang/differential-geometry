@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 public import DifferentialGeometry.Geometry.Metric.BundleInnerSelf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

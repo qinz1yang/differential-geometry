@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualForeignFace
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraFaces
 
-@[expose] public section
+public section
 
 open Set Topology
 

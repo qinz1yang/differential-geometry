@@ -4,7 +4,7 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 noncomputable section
 

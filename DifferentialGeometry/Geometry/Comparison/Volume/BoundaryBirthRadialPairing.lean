@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Natural
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-@[expose] public section
+public section
 
 section
 

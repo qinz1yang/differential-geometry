@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
 public import DifferentialGeometry.Topology.MetricSpace.ApproximationBallCapture
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

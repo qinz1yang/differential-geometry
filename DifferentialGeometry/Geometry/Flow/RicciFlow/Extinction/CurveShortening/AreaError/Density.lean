@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set MeasureTheory

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

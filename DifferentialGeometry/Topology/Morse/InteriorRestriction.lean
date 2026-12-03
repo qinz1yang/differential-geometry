@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

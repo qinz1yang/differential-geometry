@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

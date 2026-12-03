@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTraceCarr
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
 public import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

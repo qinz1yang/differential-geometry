@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 
-@[expose] public section
+public section
 
 section
 

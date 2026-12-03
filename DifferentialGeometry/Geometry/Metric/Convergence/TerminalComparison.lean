@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Lo
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

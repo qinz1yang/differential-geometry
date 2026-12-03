@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
 
-@[expose] public section
+public section
 
 open Set Filter
 

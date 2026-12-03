@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.RadialConeData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

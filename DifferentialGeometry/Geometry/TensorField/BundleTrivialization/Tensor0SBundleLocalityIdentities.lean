@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 

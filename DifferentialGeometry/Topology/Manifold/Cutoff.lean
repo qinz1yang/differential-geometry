@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 noncomputable section
 

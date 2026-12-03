@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryPair
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceAnalyti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalFromCapBounds
 public import DifferentialGeometry.Analysis.Calculus.UniformSeedWindowConstants
 
-@[expose] public section
+public section
 
 section LateSeedNeckScale
 

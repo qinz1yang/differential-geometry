@@ -9,7 +9,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
 public import DifferentialGeometry.Analysis.Calculus.Variation.WeightedLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

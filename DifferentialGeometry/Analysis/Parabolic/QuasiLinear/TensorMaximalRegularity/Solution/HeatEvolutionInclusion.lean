@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set Filter

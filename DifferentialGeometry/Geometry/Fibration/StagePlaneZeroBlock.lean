@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
 public import DifferentialGeometry.Geometry.Fibration.ZeroBlockIsolation
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

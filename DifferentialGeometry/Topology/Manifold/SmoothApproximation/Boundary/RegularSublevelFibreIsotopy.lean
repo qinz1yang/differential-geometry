@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

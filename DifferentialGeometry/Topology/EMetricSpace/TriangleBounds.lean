@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

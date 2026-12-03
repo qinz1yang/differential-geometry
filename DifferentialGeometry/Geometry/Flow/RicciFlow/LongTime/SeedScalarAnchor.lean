@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
 public import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Geodesic
 

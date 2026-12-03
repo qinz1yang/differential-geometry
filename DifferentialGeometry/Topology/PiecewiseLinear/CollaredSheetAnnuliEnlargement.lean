@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliRibbons
 
-@[expose] public section
+public section
 
 open Set
 

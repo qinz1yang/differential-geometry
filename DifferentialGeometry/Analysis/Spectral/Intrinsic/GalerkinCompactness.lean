@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

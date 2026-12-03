@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

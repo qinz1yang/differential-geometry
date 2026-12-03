@@ -34,7 +34,7 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureN
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

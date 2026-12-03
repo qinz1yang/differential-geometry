@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutativ
 public import DifferentialGeometry.Topology.ThreeManifold.Poincare
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

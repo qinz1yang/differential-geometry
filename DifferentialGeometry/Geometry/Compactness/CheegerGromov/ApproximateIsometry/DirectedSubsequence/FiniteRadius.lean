@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Tail
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

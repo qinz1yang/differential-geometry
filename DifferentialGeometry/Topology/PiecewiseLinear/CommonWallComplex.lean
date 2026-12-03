@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 open scoped Manifold

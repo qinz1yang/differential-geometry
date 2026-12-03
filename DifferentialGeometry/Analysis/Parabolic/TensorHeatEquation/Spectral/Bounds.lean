@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.HeatEquation
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 public import DifferentialGeometry.Topology.Manifold.GraphBandComplement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

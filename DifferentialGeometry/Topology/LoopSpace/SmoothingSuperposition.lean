@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 public import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 
-@[expose] public section
+public section
 
 noncomputable section
 

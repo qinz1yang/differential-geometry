@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Punctured
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.LocalExistence.Curve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

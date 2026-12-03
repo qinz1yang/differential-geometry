@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

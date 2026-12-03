@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.CubeBoundaryFaceChain
 public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
-@[expose] public section
+public section
 
 noncomputable section
 

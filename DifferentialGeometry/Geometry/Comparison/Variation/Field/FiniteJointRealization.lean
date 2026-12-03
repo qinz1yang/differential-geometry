@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

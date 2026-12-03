@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.ContentDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.HausdorffComparison
 
-@[expose] public section
+public section
 
 open Filter Metric Set
 open scoped ENNReal Topology

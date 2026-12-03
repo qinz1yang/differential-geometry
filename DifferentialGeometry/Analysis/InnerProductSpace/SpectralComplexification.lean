@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.Complexification
 
-@[expose] public section
+public section
 
 section
 

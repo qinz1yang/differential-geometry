@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceBoundedThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarRayWindow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

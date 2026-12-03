@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.ODE.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff Topology
 

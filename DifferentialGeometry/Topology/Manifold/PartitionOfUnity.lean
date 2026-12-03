@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Topology.PartitionOfUnity.FiniteSum
 
-@[expose] public section
+public section
 
 section
 

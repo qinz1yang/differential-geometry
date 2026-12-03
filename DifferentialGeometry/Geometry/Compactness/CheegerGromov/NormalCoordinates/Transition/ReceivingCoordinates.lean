@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set Filter

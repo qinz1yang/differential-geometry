@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

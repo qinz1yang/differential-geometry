@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

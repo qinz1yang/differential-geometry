@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

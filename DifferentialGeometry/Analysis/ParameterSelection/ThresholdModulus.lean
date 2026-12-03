@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

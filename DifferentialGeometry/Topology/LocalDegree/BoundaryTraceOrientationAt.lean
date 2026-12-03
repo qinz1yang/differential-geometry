@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.BoundaryTraceOrientation
 public import DifferentialGeometry.Topology.LocalDegree.HomeomorphConjugation
 
-@[expose] public section
+public section
 
 open Set
 

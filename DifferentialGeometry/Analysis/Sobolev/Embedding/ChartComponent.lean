@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
 
-@[expose] public section
+public section
 
 section
 

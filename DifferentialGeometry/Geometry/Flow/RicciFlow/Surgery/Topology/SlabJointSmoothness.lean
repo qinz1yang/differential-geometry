@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set Filter Manifold

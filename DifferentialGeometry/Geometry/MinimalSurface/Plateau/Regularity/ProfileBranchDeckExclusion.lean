@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.HarmonicMap.BranchedDeckGerms
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularValueNoCoincidentGerms
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

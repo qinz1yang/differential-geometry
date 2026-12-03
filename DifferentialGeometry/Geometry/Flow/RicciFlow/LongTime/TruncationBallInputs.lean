@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallMain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

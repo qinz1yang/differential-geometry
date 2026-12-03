@@ -92,7 +92,7 @@ public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.Manifold.BallCharts.Frontier
 
-@[expose] public section
+public section
 section x_descaf_design_111_10
 
 set_option autoImplicit false

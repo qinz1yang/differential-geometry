@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 public import DifferentialGeometry.Geometry.TensorField.Estimates
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
 public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalBasis
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

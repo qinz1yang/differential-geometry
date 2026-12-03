@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTopology
 public import DifferentialGeometry.Geometry.Exponential.Flat.SegmentShift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

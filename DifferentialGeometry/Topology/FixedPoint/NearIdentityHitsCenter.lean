@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FixedPoint.Brouwer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric

@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.LinearAlgebra.Kernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

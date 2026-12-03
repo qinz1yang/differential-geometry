@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarComparison
 public import DifferentialGeometry.Analysis.Estimates.LocalBoundRescale
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

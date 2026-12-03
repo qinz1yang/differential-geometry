@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 
-@[expose] public section
+public section
 
 noncomputable section
 

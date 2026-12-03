@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

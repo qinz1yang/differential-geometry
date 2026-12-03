@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTraceCircles
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

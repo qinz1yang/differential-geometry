@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

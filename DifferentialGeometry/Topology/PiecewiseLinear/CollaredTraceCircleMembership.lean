@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Finite
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
-@[expose] public section
+public section
 
 open Set
 

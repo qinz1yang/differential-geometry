@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
-@[expose] public section
+public section
 
 open Set
 

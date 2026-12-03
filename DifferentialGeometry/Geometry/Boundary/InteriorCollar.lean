@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

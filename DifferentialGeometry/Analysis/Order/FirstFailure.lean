@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

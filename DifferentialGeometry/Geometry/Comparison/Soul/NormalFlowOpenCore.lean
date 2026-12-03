@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

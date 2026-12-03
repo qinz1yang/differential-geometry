@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Linear
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

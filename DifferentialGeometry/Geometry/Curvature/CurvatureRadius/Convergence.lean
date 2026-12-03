@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.MetricSpace.Contracting
 
-@[expose] public section
+public section
 
 noncomputable section
 

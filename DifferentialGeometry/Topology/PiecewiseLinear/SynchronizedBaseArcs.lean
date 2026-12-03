@@ -26,7 +26,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 
-@[expose] public section
+public section
 
 open Set
 

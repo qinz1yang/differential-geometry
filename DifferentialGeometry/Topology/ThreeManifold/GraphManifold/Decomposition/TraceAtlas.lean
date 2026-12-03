@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
 public import DifferentialGeometry.Topology.Manifold.EndSliceEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

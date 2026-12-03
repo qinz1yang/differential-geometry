@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramExtensionality
 public import DifferentialGeometry.Geometry.Metric.Family.LeftLimit
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

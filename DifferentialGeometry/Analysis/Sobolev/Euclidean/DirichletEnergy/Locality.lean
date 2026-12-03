@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
 
-@[expose] public section
+public section
 
 section
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ClosedBallImage
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 
-@[expose] public section
+public section
 
 open Set Topology Metric Schoenflies
 

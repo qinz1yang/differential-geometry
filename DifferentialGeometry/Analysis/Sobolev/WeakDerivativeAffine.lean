@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Calculus.FDeriv.Affine
 public import DifferentialGeometry.Analysis.Integration.Measure.Affine
 
-@[expose] public section
+public section
 
 section
 

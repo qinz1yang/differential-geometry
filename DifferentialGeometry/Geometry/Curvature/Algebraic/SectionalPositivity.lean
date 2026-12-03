@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

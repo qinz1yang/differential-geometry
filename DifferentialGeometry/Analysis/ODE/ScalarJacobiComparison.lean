@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Topology.Order.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

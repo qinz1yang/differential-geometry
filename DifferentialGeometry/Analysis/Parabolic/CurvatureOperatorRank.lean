@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureRe
 public import DifferentialGeometry.Geometry.Metric.BundleContinuity
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

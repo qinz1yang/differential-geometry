@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

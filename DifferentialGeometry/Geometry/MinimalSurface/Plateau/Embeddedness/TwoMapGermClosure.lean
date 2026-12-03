@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 import all DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

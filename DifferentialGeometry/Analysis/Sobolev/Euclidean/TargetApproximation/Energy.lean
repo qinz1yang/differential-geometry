@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximatio
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
 
-@[expose] public section
+public section
 
 noncomputable section
 

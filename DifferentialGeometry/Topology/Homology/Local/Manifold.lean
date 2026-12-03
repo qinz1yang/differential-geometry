@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.Local.Euclidean
 public import DifferentialGeometry.Topology.Homology.Local.HalfSpace
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

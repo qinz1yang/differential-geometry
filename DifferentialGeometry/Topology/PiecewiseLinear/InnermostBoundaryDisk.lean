@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

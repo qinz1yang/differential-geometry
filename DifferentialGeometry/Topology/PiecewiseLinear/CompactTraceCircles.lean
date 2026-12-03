@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

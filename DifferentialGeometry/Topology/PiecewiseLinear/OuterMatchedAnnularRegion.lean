@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierAnnulusContact
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterAnnularFilling
 
-@[expose] public section
+public section
 
 open Set
 

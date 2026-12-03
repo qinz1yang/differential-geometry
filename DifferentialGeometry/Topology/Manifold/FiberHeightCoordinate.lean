@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

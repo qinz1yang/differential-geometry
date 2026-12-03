@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

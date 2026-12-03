@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCircleAdapted
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

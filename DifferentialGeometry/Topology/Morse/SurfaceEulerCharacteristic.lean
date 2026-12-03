@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.SphereEuler
 public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
 public import DifferentialGeometry.Topology.Morse.CriticalExtrema
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

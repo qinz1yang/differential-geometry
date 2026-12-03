@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.UniformCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

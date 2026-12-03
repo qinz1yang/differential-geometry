@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

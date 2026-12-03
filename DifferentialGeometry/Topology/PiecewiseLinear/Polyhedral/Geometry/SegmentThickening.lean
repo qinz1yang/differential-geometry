@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

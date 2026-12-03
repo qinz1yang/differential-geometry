@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 
-@[expose] public section
+public section
 
 open Set
 

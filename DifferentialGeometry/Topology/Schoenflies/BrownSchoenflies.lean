@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
 public import DifferentialGeometry.Topology.Schoenflies.CollaredSphereMap
 public import DifferentialGeometry.Topology.Sphere.SphereHemispheres
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

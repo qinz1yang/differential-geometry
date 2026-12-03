@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInteriorRegi
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
 public import DifferentialGeometry.Topology.MetricSpace.Thickening
 
-@[expose] public section
+public section
 
 open Set
 

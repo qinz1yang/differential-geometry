@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

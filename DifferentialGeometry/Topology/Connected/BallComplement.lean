@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexSubdivision
 
-@[expose] public section
+public section
 
 open Set Topology
 

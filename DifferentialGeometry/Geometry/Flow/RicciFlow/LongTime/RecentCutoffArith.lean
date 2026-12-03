@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Histo
 public import DifferentialGeometry.Analysis.Order.GeometricBands
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

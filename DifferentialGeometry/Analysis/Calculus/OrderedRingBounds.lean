@@ -21,7 +21,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Linarith.Frontend
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

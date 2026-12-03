@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 noncomputable section
 

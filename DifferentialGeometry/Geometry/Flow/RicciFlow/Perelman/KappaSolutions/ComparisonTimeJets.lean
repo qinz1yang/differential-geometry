@@ -26,7 +26,7 @@ import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.NhdsWithin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

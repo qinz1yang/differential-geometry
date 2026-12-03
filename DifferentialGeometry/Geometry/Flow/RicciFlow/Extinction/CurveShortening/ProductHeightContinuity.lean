@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCylinderTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedFamilies
 
-@[expose] public section
+public section
 
 noncomputable section
 

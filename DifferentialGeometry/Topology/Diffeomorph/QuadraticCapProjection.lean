@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
 public import DifferentialGeometry.Topology.Diffeomorph.HeightReparametrization
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

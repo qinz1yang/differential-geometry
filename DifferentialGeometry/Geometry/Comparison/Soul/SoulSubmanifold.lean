@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

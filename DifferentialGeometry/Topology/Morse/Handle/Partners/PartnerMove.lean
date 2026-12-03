@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfInde
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteTranslation
 public import DifferentialGeometry.Topology.Order.FinsetBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

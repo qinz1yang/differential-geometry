@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Tactic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-@[expose] public section
+public section
 
 noncomputable section
 

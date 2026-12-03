@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Handle.HalfBallRounding
 public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

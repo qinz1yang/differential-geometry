@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopol
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawHoles
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraFaceRuns
 
-@[expose] public section
+public section
 
 open Set
 

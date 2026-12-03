@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 public import DifferentialGeometry.Topology.MetricSpace.CountableNetLabels
 public import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Filter Set

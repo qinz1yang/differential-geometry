@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 
-@[expose] public section
+public section
 
 open Set
 

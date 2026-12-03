@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.MetricSpace.Cauchy
 
-@[expose] public section
+public section
 
 section
 

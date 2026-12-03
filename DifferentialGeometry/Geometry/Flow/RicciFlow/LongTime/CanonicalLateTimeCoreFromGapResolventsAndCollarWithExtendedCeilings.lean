@@ -24,7 +24,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorComp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

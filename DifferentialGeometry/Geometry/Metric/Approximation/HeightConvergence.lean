@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

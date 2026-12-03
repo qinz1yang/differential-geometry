@@ -4,7 +4,7 @@ public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 open Bundle Set
 open scoped Manifold ContDiff

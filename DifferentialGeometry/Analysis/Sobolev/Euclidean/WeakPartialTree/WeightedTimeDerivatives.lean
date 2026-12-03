@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SmoothFiniteSource
 
-@[expose] public section
+public section
 section
 
 noncomputable section

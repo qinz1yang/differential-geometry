@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.LocalFirstVaria
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter

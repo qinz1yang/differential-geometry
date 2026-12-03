@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitt
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleDifferential
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

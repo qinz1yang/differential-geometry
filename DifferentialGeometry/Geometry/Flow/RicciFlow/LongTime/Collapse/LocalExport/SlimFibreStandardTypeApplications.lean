@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismCompariso
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleReflection
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusSquareMap
 
-@[expose] public section
+public section
 
 open Set
 

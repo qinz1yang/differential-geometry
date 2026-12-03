@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Covering.ImmersionLift
 public import DifferentialGeometry.Topology.Covering.SmoothLift
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.HeightComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

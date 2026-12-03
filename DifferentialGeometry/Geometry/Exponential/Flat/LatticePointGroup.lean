@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Normed.Affine.MazurUlam
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

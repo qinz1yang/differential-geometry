@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.ChartJacobianClmSmoothness
 public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.ChartJacobianMatrixEntrySmoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

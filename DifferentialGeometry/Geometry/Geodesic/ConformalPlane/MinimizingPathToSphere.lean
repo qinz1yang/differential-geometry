@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.PositiveExte
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SegmentDistanceEstimate
 public import DifferentialGeometry.Topology.LevelSet.Connected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

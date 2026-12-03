@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSup
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
 public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
-@[expose] public section
+public section
 
 section
 

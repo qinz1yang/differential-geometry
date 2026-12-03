@@ -9,7 +9,7 @@ public import Mathlib.Topology.MetricSpace.HolderNorm
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
 
-@[expose] public section
+public section
 
 noncomputable section
 

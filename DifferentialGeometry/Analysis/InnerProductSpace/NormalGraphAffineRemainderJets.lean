@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

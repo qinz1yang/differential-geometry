@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Sc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

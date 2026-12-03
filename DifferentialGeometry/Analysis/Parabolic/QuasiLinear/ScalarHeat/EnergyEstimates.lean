@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 
-@[expose] public section
+public section
 
 section
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
 
-@[expose] public section
+public section
 
 noncomputable section
 

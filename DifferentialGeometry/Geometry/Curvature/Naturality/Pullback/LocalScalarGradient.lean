@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

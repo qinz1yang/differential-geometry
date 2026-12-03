@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Fr
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCoordinates
 public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 
-@[expose] public section
+public section
 
 
 noncomputable section

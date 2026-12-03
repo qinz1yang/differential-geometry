@@ -26,7 +26,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredCylinderFron
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 
-@[expose] public section
+public section
 
 section
 

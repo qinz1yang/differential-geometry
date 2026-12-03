@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeS
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

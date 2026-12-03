@@ -11,7 +11,7 @@ import all DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartitio
 import all DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryExponential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

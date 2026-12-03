@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
-@[expose] public section
+public section
 
 section
 

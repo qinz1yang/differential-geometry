@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.Nemytskii
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped ENNReal NNReal

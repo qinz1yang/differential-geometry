@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

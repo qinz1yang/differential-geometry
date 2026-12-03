@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturba
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarArcNeighborhood
 public import DifferentialGeometry.Topology.PlanarJordan.CrosscutFamily
 
-@[expose] public section
+public section
 
 open Set Topology
 

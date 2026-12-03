@@ -24,7 +24,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeO
 public import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
 public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

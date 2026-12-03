@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

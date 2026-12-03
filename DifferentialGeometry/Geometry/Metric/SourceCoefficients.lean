@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactB
 public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
-@[expose] public section
+public section
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

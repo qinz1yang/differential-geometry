@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.ArcGap
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 
-@[expose] public section
+public section
 
 open Set
 

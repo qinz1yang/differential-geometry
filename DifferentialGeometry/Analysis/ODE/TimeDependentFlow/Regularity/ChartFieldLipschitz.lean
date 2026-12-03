@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

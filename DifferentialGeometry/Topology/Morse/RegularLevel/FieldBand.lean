@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.BandGlobalization
 public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Band
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

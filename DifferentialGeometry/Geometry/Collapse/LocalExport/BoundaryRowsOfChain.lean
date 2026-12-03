@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreZeroBallInvariance
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

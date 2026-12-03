@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

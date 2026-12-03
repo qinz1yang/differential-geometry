@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

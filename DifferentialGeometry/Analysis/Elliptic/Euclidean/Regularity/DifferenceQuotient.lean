@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Ene
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
 
-@[expose] public section
+public section
 
 section
 

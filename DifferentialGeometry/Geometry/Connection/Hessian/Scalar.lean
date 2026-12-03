@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiabi
 public import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.Hessian
 
-@[expose] public section
+public section
 
 noncomputable section
 

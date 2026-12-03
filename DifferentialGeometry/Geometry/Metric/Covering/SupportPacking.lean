@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

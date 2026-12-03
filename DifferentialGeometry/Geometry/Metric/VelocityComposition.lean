@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Defs
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

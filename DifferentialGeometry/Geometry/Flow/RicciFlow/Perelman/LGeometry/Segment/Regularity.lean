@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

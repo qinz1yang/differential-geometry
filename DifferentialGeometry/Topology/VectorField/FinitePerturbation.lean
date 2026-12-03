@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.FinitePatch
 public import DifferentialGeometry.Topology.VectorField.ChartPerturbation
 public import DifferentialGeometry.Topology.VectorField.FiniteZeroCharts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

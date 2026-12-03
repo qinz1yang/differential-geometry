@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvar
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCrossingBlock
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 
-@[expose] public section
+public section
 
 section GluedEdgeSides
 

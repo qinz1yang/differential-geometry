@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

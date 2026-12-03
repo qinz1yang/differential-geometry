@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

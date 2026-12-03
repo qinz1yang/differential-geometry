@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.Locality
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

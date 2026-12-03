@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal

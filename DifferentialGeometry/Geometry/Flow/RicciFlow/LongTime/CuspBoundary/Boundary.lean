@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.BoundaryIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

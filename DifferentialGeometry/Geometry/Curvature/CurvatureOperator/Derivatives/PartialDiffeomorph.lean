@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

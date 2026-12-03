@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff Topology

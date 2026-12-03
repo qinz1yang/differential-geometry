@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

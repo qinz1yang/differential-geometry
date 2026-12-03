@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.Real
 public import DifferentialGeometry.Topology.VectorField.CollarExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Subtype
 
-@[expose] public section
+public section
 
 section FoundationBufferedCutoffsSource
 

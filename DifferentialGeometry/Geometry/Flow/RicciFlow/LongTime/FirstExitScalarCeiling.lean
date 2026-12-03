@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
 public import DifferentialGeometry.Analysis.Calculus.Asymptotics
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

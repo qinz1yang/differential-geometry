@@ -19,7 +19,7 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Order.LocalExtr
 
-@[expose] public section
+public section
 
 section CurveCrossingExtremaBody
 

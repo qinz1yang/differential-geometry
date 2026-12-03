@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
 
-@[expose] public section
+public section
 
 section
 

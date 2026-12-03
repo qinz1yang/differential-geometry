@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
-@[expose] public section
+public section
 
 section
 

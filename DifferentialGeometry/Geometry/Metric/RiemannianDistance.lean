@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

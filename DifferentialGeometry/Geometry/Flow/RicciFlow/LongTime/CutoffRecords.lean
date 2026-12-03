@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalJointPr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedKernelSelection
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

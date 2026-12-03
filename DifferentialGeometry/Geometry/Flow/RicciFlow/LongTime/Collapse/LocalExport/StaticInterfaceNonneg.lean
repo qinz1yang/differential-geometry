@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refineme
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.NonnegativeClassificationProof
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S
 public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

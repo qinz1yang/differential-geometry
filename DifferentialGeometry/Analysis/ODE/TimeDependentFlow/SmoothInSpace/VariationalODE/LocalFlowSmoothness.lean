@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOr
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

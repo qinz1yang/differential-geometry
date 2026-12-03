@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.GraphControlledRegion
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainGraphs
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

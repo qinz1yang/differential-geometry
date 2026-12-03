@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Busemann
 public import DifferentialGeometry.Geometry.Metric.Isometry.Conjugation
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Nilpotent
 
-@[expose] public section
+public section
 
 noncomputable section
 

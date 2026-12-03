@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
 public import DifferentialGeometry.Topology.PiecewiseLinear.MatchedAnnularRegion
 
-@[expose] public section
+public section
 
 open Set
 

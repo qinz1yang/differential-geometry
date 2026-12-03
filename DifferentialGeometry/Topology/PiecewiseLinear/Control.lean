@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordina
 public import DifferentialGeometry.Topology.MetricSpace.LocalDiameter
 public import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
-@[expose] public section
+public section
 
 section
 

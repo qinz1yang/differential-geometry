@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

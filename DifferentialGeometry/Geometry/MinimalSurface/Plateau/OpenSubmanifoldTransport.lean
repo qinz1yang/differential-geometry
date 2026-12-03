@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseT
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
 public import DifferentialGeometry.Geometry.Operator.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

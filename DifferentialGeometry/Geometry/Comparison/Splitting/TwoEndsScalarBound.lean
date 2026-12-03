@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegul
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 public import DifferentialGeometry.Topology.Ends.ProductLineEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

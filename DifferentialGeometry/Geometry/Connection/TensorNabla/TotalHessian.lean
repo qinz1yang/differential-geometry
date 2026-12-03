@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Hessian
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
 
-@[expose] public section
+public section
 
 noncomputable section
 

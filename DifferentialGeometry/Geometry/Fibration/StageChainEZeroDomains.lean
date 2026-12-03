@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainZeroBlock
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

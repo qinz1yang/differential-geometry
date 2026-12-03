@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

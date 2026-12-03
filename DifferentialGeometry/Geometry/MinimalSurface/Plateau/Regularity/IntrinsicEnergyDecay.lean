@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Asymptotics.AffineContraction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
 public import DifferentialGeometry.Geometry.Operator.Gradient.Log
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

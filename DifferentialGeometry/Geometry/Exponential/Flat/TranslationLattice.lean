@@ -5,7 +5,7 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 public import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

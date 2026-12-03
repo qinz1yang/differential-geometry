@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.DerivativeTest
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

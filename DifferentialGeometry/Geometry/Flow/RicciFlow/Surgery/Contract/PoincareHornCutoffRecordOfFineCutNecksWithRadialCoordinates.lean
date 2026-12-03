@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Unif
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

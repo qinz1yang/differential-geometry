@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
 
-@[expose] public section
+public section
 
 open Set
 

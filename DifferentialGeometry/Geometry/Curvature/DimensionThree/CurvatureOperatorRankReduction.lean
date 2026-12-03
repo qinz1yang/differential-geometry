@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

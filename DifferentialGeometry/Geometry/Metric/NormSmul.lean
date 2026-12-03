@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

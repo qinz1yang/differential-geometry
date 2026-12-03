@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Orthono
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

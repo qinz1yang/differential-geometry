@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Module Set
 open scoped CompactlySupported ENNReal NNReal Topology

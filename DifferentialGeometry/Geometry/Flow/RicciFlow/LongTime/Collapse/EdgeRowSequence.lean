@@ -29,7 +29,7 @@ public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import all DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
 
-@[expose] public section
+public section
 
 section
 

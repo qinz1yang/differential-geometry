@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

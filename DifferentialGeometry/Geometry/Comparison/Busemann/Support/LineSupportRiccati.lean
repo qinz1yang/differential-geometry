@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradien
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
 
-@[expose] public section
+public section
 
 section
 

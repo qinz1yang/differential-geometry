@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

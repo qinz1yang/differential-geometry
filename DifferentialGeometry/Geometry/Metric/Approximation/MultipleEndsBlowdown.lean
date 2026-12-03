@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

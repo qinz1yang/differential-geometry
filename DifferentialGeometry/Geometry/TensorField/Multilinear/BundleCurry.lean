@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
-@[expose] public section
+public section
 
 open Bundle Filter
 open scoped Manifold ContDiff Topology

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStation
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

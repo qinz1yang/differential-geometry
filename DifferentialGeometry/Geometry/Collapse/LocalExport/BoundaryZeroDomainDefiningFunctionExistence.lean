@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularSublevel
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

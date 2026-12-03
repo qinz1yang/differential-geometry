@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactor
 public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

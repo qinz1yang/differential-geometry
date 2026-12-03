@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 public import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

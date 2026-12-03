@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.SlotExtension
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

@@ -41,7 +41,7 @@ import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.UniformSpace.Pi
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

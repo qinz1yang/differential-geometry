@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

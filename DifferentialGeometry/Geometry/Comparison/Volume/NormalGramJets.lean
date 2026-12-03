@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Power
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartSmoothness
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialGramJets
 
-@[expose] public section
+public section
 
 noncomputable section
 

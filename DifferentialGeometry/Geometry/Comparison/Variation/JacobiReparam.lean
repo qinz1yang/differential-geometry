@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

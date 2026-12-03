@@ -14,7 +14,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
 
-@[expose] public section
+public section
 
 open Set Topology
 

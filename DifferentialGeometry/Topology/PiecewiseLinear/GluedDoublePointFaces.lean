@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

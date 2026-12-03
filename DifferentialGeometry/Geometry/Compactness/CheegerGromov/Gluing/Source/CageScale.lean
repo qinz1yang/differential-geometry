@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

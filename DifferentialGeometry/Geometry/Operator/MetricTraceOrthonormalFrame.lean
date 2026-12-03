@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 
-@[expose] public section
+public section
 
 noncomputable section
 

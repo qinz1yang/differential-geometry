@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 import all DifferentialGeometry.Geometry.Curvature.RicciAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

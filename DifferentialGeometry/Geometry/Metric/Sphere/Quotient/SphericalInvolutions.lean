@@ -3,7 +3,7 @@ module
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.OrthogonalCyclicPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.ThickUniformization
 public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolumeEstimate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

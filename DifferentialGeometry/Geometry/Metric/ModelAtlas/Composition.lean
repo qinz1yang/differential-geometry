@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry

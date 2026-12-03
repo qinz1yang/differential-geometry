@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskNeighborhood
 
-@[expose] public section
+public section
 
 section
 

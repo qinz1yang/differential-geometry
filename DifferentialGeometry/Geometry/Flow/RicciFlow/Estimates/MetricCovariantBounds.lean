@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricCovDerivNormRegularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

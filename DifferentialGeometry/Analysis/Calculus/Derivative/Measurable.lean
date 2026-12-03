@@ -5,7 +5,7 @@ public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

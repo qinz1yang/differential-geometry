@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
 public import DifferentialGeometry.Geometry.Metric.ConeGeodesicDirections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

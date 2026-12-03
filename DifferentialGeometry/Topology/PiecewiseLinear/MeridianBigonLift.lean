@@ -6,7 +6,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 public import DifferentialGeometry.Topology.Covering.CircleLift
 
-@[expose] public section
+public section
 
 open Set Topology
 

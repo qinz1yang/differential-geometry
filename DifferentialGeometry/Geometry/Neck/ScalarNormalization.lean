@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.ScalarControl
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

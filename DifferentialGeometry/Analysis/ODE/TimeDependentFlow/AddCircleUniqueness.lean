@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.
 public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
 
-@[expose] public section
+public section
 
 section
 

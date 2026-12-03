@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixH
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

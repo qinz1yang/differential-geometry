@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.Prod
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 noncomputable section
 

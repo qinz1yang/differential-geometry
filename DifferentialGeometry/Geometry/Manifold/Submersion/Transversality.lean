@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

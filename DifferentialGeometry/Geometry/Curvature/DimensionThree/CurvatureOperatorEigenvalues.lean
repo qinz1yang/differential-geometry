@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralRank
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import DifferentialGeometry.Topology.Manifold.Components
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

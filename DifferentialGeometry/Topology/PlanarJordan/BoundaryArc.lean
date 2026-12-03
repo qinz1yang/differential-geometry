@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
 public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
 
-@[expose] public section
+public section
 
 open Set
 

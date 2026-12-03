@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Topology.Connected.InteriorCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

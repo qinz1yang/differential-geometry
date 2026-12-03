@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-@[expose] public section
+public section
 
 noncomputable section
 

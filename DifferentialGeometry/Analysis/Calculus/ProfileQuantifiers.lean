@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.Order.Archimedean.Basic
 
-@[expose] public section
+public section
 
 
 

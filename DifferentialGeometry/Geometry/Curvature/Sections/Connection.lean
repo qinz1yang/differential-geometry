@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
 public import DifferentialGeometry.Geometry.Curvature.Sections.Connection.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

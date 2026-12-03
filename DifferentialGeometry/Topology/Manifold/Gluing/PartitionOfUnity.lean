@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Attachment.GluingSigmaCompactness
 public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.Concentrated
 
-@[expose] public section
+public section
 
 section
 

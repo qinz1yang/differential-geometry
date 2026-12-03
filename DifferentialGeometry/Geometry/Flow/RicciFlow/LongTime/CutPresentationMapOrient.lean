@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
 public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

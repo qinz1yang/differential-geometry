@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappaFromDepth
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

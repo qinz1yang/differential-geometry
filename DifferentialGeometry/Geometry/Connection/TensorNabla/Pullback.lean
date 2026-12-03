@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionForm
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
 
-@[expose] public section
+public section
 
 noncomputable section
 

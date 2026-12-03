@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

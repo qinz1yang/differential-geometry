@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

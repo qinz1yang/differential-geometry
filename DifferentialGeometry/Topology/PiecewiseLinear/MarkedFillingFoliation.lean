@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedMeridianDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProductFiberCarriers
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
-@[expose] public section
+public section
 
 open scoped Topology
 open Set Filter

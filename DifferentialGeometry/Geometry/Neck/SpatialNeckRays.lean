@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Normed.Module.Dual
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

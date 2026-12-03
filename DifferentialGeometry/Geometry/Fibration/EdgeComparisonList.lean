@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList.Defs
 public import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

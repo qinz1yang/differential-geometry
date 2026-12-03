@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Topology.Sublevel
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

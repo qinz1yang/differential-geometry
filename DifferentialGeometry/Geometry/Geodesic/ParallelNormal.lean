@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter Manifold Set

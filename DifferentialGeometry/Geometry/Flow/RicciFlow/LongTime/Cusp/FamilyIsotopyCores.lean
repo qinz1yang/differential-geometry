@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Exterio
 public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 import all Mathlib.Data.Nat.Find
 public import DifferentialGeometry.Analysis.Asymptotics.EventuallyBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

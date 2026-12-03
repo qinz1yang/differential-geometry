@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
 
-@[expose] public section
+public section
 
 noncomputable section
 

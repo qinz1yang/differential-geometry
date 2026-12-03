@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

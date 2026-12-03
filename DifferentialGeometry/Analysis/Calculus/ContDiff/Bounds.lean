@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

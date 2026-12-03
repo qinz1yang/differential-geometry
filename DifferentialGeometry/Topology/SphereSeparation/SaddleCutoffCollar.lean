@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
 public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

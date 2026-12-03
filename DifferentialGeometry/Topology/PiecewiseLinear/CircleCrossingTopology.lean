@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrderTransport
 
-@[expose] public section
+public section
 
 section CurveCrossingArcCharts
 

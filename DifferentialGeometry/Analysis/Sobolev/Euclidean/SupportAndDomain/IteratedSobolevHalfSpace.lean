@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpa
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace.Defs
 public import Mathlib.Geometry.Manifold.Instances.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

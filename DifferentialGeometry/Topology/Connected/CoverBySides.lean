@@ -5,7 +5,7 @@ public import Mathlib.Topology.Maps.Basic
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.Connected.Frontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

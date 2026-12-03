@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorField.IndexSumAddedZeros
 public import DifferentialGeometry.Topology.VectorField.InwardCollarIndexZeroDimensional
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

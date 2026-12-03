@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Com
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureSign
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartData
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -41,7 +41,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ParametricJetBound
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

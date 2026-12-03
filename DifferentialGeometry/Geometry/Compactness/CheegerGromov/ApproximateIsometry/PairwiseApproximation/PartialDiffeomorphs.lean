@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Basic
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Inverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

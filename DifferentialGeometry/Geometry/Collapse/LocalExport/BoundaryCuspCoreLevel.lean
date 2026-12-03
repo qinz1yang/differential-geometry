@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Geometry.Connection.Hessian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

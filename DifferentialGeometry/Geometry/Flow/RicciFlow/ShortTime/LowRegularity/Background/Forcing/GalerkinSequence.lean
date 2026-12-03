@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoint
 import all Mathlib.MeasureTheory.Function.L2Space
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.Monotone
 public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
 
-@[expose] public section
+public section
 
 section
 

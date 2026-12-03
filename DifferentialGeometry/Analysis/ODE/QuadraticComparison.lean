@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section
 

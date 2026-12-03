@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.CarrierAdjacentSegments
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

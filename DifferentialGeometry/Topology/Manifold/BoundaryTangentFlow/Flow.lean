@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.GlobalCurve
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.LocalFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

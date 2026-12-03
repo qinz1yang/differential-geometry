@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 
-@[expose] public section
+public section
 
 section
 

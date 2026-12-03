@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardPrimes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

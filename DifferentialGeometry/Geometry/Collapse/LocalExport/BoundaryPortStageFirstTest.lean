@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedStageData
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

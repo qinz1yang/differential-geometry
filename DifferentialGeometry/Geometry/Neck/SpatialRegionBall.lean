@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
-@[expose] public section
+public section
 
 open MeasureTheory Set Filter
 

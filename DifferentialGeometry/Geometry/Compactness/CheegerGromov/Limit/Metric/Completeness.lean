@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Dire
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Tail
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

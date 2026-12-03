@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTracedR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

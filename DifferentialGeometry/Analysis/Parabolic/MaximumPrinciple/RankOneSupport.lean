@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

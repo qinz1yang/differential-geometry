@@ -10,7 +10,7 @@ public import Mathlib.Topology.Instances.Int
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

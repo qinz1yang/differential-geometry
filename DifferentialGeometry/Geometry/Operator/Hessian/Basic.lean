@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Operator.Hessian.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

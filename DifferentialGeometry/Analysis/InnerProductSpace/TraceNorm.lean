@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Trace
 
-@[expose] public section
+public section
 
 section
 

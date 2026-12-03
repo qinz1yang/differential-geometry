@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Noninjective
 
-@[expose] public section
+public section
 
 open Function MeasureTheory Module Set Filter
 open scoped ENNReal NNReal Topology

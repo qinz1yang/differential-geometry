@@ -13,7 +13,7 @@ public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 public import DifferentialGeometry.Analysis.Integration.Jensen
 
-@[expose] public section
+public section
 
 noncomputable section
 

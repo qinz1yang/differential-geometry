@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampGlobalExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedRampFlow
 
-@[expose] public section
+public section
 
 noncomputable section
 

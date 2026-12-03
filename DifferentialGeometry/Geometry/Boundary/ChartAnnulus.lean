@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.TwoSphereAnnulus
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Topology Manifold

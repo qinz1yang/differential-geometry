@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.Fibe
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
 public import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedSum
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped BigOperators ContDiff Manifold

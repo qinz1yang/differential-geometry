@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingIntersectionConfinement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSurfacePatches
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

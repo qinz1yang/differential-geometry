@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientDerivativeBounds
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

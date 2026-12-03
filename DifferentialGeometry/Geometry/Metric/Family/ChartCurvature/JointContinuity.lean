@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Ch
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

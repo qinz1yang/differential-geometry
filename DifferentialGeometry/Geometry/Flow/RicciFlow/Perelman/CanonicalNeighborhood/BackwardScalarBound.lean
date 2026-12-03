@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Neck.UnboundedComponent
 public import DifferentialGeometry.Geometry.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

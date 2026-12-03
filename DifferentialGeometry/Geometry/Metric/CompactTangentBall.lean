@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 public import DifferentialGeometry.Geometry.Metric.TangentScaling
 
-@[expose] public section
+public section
 
 noncomputable section
 

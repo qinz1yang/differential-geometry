@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 import all Mathlib.Geometry.Manifold.Immersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

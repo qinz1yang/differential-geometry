@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornDeepMinimizers
 
-@[expose] public section
+public section
 
 section FiniteHornArmSubsequence
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

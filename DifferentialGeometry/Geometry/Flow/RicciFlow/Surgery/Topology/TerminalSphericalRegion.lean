@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Neck.DisjointBarrierRegion
 public import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar
 public import DifferentialGeometry.Geometry.Neck.BoundaryAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

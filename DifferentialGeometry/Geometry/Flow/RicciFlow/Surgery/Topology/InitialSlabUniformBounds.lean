@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeScalarGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

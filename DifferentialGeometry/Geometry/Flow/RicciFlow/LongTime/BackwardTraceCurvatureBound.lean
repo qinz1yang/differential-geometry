@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

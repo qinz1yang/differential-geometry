@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdg
 public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

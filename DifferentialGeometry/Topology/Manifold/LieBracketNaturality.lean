@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 public import DifferentialGeometry.Topology.Manifold.PrescribedDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle

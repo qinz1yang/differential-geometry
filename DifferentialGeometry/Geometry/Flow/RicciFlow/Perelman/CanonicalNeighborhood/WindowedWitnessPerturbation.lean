@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

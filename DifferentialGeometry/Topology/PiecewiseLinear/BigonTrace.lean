@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceArcNeig
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonCarrier
 
-@[expose] public section
+public section
 
 open Set Topology
 

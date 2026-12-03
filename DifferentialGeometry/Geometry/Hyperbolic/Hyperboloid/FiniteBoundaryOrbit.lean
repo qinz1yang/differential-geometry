@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Margulis
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Nilpotent
 
-@[expose] public section
+public section
 
 noncomputable section
 

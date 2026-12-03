@@ -6,7 +6,7 @@ public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Approximation.DiskApproximation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 

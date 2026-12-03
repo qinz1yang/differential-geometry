@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParalle
 public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-@[expose] public section
+public section
 
 section
 

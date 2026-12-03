@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 

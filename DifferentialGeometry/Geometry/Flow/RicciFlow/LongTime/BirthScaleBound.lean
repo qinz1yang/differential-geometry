@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

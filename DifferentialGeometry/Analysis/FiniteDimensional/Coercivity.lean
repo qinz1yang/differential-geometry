@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 open Set
 

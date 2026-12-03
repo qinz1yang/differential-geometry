@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 
-@[expose] public section
+public section
 
 section TransverseImmersion
 

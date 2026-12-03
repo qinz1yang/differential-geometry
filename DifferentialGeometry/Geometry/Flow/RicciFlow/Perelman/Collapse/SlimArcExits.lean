@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SlimArcExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

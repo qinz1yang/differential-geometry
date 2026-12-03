@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

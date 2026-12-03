@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

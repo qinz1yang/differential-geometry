@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

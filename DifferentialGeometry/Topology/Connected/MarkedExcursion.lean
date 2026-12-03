@@ -11,7 +11,7 @@ public import Mathlib.Topology.Order.Rolle
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
-@[expose] public section
+public section
 
 noncomputable section
 

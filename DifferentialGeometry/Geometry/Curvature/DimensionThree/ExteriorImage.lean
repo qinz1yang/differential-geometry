@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKer
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

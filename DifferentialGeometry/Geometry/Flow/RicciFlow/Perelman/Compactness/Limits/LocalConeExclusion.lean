@@ -53,7 +53,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
 noncomputable section
 

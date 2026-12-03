@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Complex.GradientRegularity
 public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set InnerProductSpace

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFam
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

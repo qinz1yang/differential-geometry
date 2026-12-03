@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCappingSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompression
 
-@[expose] public section
+public section
 
 open Set Topology
 

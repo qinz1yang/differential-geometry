@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
 public import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopolog
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
 
-@[expose] public section
+public section
 
 open Set
 

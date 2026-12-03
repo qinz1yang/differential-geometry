@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
 public import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
-@[expose] public section
+public section
 
 open Set Function
 open scoped Topology

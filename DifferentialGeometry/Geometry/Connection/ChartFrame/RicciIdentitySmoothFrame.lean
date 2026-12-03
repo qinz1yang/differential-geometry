@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

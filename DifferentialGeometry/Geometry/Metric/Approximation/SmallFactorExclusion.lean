@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Rank.LineThreePoints
 public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.MetricGeometry
 

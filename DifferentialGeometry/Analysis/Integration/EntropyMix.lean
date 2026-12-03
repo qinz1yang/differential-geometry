@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Integration
 

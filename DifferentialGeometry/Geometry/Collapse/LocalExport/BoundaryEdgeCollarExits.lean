@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
 
-@[expose] public section
+public section
 
 section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 public import DifferentialGeometry.Analysis.InnerProductSpace.MetricTraceComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

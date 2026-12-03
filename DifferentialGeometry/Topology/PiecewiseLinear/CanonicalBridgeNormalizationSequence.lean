@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalization
 
-@[expose] public section
+public section
 
 open Set Topology
 

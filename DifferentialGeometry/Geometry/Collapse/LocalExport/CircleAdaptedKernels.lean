@@ -30,7 +30,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualP
 public import DifferentialGeometry.Geometry.Metric.Scaling.Product
 public import DifferentialGeometry.Geometry.Metric.Scaling.ScaledDerivativeTests
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

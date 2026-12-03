@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

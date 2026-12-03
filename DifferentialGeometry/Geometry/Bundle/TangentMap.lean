@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.Manifold.Orientation
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set
 open scoped Bundle Manifold Topology

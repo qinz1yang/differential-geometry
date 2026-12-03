@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

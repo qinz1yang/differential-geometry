@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBou
 public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
 
-@[expose] public section
+public section
 
 section InverseLoewner
 

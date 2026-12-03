@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

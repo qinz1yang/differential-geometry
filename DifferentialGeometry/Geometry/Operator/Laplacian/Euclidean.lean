@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Eu
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

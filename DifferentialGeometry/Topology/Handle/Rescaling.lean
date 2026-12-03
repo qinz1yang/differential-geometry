@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Embedding.Stability
 public import DifferentialGeometry.Topology.Handle.Embedding
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

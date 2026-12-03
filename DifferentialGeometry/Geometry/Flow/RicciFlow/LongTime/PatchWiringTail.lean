@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurviv
 public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Analysis.Calculus

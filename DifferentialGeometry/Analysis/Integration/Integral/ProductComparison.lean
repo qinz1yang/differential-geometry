@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace MeasureTheory
 

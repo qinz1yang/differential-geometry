@@ -7,7 +7,7 @@ module
 public import Mathlib.MeasureTheory.Group.ModularCharacter
 public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

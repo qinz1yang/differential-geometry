@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplac
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.LineSplit
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.Formula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory Metric
 open scoped Topology ENNReal

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 
-@[expose] public section
+public section
 
 open Set Metric
 

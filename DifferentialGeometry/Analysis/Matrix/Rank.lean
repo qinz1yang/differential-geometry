@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

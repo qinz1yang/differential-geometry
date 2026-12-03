@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Topology.PartialHomeomorph.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

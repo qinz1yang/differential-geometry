@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.LocalFlowSmoothness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.ODE
 section

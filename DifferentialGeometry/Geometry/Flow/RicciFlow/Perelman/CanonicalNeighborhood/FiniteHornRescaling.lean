@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter Set

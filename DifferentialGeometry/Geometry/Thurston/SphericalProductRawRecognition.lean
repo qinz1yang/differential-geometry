@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Spheric
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereProductGraphPresentation
 import all Mathlib.Algebra.Field.ZMod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

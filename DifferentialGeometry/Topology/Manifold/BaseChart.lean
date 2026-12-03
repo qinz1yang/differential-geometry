@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

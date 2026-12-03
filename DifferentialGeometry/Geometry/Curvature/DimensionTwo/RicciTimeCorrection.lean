@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

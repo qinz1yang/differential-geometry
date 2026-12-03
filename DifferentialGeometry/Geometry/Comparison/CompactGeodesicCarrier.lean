@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FarPoint
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

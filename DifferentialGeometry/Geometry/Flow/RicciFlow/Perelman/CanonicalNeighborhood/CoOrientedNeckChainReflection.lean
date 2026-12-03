@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.AxialReflection
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

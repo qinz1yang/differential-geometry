@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
 
-@[expose] public section
+public section
 
 noncomputable section
 

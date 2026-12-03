@@ -5,7 +5,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MaximalSlab
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

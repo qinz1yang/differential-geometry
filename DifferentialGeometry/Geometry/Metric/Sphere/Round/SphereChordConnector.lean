@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChord
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

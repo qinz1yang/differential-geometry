@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Distance.Approximation
 public import DifferentialGeometry.Geometry.Operator.Gradient.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTop
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 
-@[expose] public section
+public section
 
 section
 

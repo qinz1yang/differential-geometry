@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

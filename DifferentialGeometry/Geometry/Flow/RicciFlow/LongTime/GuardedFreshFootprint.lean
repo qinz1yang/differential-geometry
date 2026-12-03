@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTermi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindowCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarGate
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

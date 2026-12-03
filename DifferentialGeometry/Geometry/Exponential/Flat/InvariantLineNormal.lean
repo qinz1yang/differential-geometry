@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 public import DifferentialGeometry.Geometry.Exponential.Flat.InvariantLineLattice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

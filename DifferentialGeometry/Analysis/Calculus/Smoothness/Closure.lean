@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
-@[expose] public section
+public section
 
 section
 open Set Filter Metric

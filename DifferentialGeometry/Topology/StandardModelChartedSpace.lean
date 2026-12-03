@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.StandardModel
 import all DifferentialGeometry.Topology.StandardModel
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

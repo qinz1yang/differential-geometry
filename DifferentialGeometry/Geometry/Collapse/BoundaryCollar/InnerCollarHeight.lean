@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelT
 public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
 public import DifferentialGeometry.Topology.Compactness.Tube
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

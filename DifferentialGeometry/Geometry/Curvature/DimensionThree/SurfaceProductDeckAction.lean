@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

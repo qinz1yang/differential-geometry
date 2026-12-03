@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

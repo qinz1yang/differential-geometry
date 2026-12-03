@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Algebra.Matrix.TriangleRepresentatio
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
 public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

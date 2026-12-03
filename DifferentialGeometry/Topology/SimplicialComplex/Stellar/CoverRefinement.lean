@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdiv
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.SimplicialComplex
 

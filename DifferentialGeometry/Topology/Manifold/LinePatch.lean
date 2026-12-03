@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Combinatorics.LineMultiplicity
 public import DifferentialGeometry.Topology.Manifold.BumpPartitionDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

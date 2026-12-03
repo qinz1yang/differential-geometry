@@ -6,7 +6,7 @@ public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

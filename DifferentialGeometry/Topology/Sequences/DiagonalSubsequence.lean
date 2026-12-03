@@ -4,7 +4,7 @@ public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Data.Set.Function
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

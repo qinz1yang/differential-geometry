@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
 
-@[expose] public section
+public section
 
 section
 

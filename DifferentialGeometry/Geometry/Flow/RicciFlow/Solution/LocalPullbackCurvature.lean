@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

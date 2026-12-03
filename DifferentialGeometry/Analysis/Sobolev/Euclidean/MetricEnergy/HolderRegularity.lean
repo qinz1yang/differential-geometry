@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Convex.CoordinateBox
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 
-@[expose] public section
+public section
 
 section
 

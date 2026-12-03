@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
 
-@[expose] public section
+public section
 
 open Set Topology
 

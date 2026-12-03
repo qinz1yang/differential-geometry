@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorR
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.TensorRSModelComponents
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

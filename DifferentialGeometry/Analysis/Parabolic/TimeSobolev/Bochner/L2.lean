@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 public import DifferentialGeometry.Analysis.Integration.Lp.DualRepresentative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

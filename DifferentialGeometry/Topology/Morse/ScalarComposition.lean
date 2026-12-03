@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderCompositi
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Scaling
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 open scoped Manifold
 

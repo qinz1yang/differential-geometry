@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 
-@[expose] public section
+public section
 
 open Set
 

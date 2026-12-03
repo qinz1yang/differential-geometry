@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

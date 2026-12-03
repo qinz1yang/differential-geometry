@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PositivePlanarGerm
 public import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

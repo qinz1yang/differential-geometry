@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
 
-@[expose] public section
+public section
 
 section
 

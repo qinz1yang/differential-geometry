@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridg
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.VectorBundle.Equiv.Smoothness
 
-@[expose] public section
+public section
 
 noncomputable section
 

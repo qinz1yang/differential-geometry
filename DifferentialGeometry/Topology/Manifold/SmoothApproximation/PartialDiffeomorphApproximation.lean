@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Mani
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

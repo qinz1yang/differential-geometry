@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BandGlobalization
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Topology.Manifold.RegularDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

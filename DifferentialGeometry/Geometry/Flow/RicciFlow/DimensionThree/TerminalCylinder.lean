@@ -36,7 +36,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

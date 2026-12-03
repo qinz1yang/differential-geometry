@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Analysis.Parabolic.Operator
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

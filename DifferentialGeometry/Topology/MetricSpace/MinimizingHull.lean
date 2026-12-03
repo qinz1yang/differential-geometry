@@ -5,7 +5,7 @@ public import Mathlib.Topology.UniformSpace.Compact
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

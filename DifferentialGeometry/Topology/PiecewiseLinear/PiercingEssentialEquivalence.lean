@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAnnularBand
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
 
-@[expose] public section
+public section
 
 open Set
 

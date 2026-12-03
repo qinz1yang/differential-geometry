@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Estimates.ProductBounds
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

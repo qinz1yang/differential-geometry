@@ -10,9 +10,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ScalarBlowup
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

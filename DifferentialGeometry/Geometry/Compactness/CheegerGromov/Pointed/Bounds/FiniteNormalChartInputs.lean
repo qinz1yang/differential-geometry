@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Volume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

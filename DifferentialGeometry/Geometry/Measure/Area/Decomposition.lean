@@ -21,7 +21,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Measure.Area.Manifold
 
-@[expose] public section
+public section
 
 noncomputable section
 

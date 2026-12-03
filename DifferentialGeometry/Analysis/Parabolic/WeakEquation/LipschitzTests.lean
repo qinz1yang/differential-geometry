@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEq
 public import DifferentialGeometry.Topology.LipschitzSupport
 public import Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 noncomputable section
 

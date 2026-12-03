@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

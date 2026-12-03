@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
-@[expose] public section
+public section
 
 open Set Manifold Filter Metric
 open scoped Manifold ContDiff Topology

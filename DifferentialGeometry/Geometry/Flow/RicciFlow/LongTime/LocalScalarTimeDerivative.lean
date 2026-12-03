@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 public import DifferentialGeometry.Topology.Manifold.WorldBridges
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

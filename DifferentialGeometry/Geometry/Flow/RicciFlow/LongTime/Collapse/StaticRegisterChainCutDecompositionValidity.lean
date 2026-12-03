@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCove
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

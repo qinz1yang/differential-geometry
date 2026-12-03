@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

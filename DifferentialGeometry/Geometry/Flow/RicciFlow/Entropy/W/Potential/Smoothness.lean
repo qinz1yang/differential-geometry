@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

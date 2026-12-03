@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.MetricSpace.Cauchy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

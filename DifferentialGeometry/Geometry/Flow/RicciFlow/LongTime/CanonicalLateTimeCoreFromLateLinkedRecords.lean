@@ -23,7 +23,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSee
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncanonicalAlternative
 
-@[expose] public section
+public section
 
 section
 

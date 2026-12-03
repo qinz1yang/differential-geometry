@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

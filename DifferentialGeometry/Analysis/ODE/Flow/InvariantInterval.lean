@@ -4,7 +4,7 @@ public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

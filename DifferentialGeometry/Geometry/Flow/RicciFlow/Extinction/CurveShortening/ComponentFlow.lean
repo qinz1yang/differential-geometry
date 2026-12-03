@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

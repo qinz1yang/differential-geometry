@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.Spatial
 
-@[expose] public section
+public section
 
 noncomputable section
 

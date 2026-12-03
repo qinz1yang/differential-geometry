@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChart
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
 
-@[expose] public section
+public section
 
 noncomputable section
 

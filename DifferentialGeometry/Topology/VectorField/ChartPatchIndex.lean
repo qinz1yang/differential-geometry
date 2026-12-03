@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorField.ChartPatch
 public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
 public import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

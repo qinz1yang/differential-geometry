@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 public import DifferentialGeometry.Topology.PlanarJordan.Regions
 
-@[expose] public section
+public section
 
 open Set Metric
 

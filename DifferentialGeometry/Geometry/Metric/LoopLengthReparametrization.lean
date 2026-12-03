@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveLengthReparametrization
 public import DifferentialGeometry.Geometry.Metric.LoopDistance
 public import DifferentialGeometry.Topology.LoopSpace.AffineLift
 
-@[expose] public section
+public section
 
 noncomputable section
 

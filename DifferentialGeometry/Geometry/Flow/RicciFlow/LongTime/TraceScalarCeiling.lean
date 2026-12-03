@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshold
 
-@[expose] public section
+public section
 
 section CeilingDifferentialInequality
 

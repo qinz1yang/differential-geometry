@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CarrierIntegrability
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierWeakConvergence
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

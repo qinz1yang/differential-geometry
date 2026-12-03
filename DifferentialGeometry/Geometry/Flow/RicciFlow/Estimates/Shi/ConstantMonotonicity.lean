@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
 public import DifferentialGeometry.Analysis.Estimates.PolynomialAbsorption
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

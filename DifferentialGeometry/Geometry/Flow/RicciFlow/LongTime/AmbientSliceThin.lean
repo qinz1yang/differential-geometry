@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmb
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesFinite
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

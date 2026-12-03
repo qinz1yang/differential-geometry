@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

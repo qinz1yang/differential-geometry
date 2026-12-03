@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompa
 public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 section
 
 noncomputable section

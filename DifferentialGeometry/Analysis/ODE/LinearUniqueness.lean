@@ -8,7 +8,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
-@[expose] public section
+public section
 
 section WronskianBody
 

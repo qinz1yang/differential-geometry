@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Topology.Morse.Perturbation
 public import DifferentialGeometry.Topology.Morse.Stability
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

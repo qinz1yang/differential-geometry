@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
 
-@[expose] public section
+public section
 
 noncomputable section
 

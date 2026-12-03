@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.LocallyConstant.Basic
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

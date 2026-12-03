@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.MetricSpace.Support
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

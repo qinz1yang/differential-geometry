@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 
-@[expose] public section
+public section
 
 section
 

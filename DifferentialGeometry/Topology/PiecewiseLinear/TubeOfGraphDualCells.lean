@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionO
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Morse.EuclideanModelReverse
 public import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

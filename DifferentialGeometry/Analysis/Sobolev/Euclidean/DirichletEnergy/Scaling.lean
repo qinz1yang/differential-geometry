@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.PlaneScaling
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
-@[expose] public section
+public section
 
 section
 

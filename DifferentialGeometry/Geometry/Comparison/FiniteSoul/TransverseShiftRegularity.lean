@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

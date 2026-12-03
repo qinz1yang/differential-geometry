@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

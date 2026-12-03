@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleInner
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

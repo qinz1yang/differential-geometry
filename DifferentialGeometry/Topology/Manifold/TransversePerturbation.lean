@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.Coincidences
 public import DifferentialGeometry.Topology.Manifold.MapPerturbation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-@[expose] public section
+public section
 
 noncomputable section
 

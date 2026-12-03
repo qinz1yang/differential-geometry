@@ -19,7 +19,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeGluing
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

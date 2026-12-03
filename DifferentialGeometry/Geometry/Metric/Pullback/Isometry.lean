@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

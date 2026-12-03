@@ -13,7 +13,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

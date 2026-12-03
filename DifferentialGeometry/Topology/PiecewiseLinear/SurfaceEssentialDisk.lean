@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutting
 
-@[expose] public section
+public section
 
 section
 

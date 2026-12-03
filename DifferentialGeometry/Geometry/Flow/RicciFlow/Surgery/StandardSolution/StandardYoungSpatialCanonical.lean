@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardYoungSpatialCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardSolution.StandardInitialSpatialCanonical
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

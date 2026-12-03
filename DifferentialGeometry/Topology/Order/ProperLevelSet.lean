@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

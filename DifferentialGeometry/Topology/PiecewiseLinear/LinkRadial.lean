@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopolog
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 
-@[expose] public section
+public section
 
 open Set
 

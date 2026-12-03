@@ -12,9 +12,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedRescaling
 public import DifferentialGeometry.Topology.MetricSpace.CompactBall
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -305,7 +305,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 end
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

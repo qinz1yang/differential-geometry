@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness.Transport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 public import DifferentialGeometry.Topology.StandardModelChartedSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

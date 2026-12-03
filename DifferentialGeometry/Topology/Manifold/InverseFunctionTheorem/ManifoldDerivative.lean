@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff
 

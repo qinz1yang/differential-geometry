@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

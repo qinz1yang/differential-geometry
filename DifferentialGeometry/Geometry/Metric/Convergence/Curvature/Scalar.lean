@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.DerivativeBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 
-@[expose] public section
+public section
 
 noncomputable section
 

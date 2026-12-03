@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter Metric Set
 open scoped Topology

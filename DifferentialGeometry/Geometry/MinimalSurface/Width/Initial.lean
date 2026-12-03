@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
 public import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 
-@[expose] public section
+public section
 
 noncomputable section
 

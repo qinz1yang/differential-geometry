@@ -17,7 +17,7 @@ import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

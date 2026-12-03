@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

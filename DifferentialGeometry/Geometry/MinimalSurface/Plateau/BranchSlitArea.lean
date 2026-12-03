@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.PiecewiseReparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFilling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

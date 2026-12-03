@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedPiercingRegularNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
 
-@[expose] public section
+public section
 
 open Set Topology
 

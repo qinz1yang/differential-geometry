@@ -6,7 +6,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Expone
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

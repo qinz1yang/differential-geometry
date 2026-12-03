@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparamet
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Topology.Disk.Diffeomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

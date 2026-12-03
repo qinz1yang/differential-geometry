@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

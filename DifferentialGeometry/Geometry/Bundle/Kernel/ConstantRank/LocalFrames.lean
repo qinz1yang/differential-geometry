@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 public import DifferentialGeometry.Analysis.LinearAlgebra.BlockKernelGraph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

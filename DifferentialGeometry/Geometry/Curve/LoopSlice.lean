@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

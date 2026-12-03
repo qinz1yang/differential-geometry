@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.AxisOperatorPerturbation
 public import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
 public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

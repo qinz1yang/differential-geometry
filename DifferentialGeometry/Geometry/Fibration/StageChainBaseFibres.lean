@@ -9,7 +9,7 @@ import all DifferentialGeometry.Geometry.Fibration.BaseImages
 import all DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 import all DifferentialGeometry.Geometry.Fibration.StageChain
 
-@[expose] public section
+public section
 
 noncomputable section
 

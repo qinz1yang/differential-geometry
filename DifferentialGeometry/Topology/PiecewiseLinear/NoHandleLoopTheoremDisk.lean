@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeHandle
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
 
-@[expose] public section
+public section
 
 open Set Topology
 

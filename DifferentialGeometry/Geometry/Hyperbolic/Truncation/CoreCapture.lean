@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
 import all DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

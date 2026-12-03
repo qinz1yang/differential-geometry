@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricG
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
 public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

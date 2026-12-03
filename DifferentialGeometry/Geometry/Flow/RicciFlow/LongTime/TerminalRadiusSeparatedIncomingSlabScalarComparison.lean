@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelT
 public import DifferentialGeometry.Analysis.Estimates.SeparationThreshold
 public import DifferentialGeometry.Topology.Filter.AtTop
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
 public import DifferentialGeometry.Geometry.Geodesic.PhaseField
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

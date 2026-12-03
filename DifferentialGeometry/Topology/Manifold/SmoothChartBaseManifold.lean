@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothChartEmbeddingPiece
 public import DifferentialGeometry.Topology.Manifold.SmoothChartSubmanifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

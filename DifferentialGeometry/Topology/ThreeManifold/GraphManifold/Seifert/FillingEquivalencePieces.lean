@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

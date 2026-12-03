@@ -16,8 +16,8 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
-@[expose] public section
-@[expose] public section
+public section
+public section
 
 set_option autoImplicit false
 noncomputable section

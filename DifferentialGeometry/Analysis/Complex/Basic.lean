@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Complex.Cayley
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 

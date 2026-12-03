@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

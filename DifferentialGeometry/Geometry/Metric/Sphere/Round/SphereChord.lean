@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

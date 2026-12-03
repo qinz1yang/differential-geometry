@@ -4,7 +4,7 @@ public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology ENNReal

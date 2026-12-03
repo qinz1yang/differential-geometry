@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

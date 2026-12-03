@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
 public import DifferentialGeometry.Topology.DoublePointSet
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition.Defs
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

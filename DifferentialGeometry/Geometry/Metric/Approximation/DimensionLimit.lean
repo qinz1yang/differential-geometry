@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfe
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
 public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped MeasureTheory

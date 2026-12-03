@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Homology.Local.OpenGenerator
 public import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
 public import DifferentialGeometry.Topology.LocalDegree.Relative
 
-@[expose] public section
+public section
 
 open CategoryTheory CategoryTheory.Limits Set Metric Filter
 open scoped Topology

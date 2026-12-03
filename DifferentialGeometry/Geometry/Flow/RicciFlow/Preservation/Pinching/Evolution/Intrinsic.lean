@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

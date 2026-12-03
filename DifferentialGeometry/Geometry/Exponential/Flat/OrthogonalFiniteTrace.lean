@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

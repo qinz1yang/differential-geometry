@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Manifold

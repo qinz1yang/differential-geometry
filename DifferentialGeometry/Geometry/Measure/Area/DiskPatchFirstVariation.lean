@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 public import DifferentialGeometry.Analysis.Integration.Measure.ReflectionSymmetry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

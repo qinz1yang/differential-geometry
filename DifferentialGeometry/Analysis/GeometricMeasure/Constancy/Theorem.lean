@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.TangentCon
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.Formula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.TangentSpace
 
-@[expose] public section
+public section
 open Set Filter MeasureTheory Metric
 open scoped Topology ENNReal CompactlySupported Pointwise
 

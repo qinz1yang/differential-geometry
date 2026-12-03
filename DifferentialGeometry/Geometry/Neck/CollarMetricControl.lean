@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set

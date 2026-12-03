@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
 
-@[expose] public section
+public section
 
 open Set Topology
 

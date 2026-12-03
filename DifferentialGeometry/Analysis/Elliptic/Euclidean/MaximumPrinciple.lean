@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 
-@[expose] public section
+public section
 
 open Filter Set InnerProductSpace
 open scoped Topology

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 
-@[expose] public section
+public section
 
 namespace Homeomorph
 

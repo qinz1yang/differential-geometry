@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
 public import DifferentialGeometry.Geometry.Metric.SupportScalePacking
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

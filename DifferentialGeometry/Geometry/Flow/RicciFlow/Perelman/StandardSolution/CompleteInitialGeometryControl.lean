@@ -43,7 +43,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

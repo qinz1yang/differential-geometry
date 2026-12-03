@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

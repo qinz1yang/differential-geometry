@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Order.FirstExitWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GoodSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

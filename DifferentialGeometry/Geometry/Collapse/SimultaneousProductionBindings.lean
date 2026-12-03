@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOne
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

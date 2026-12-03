@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSeparation
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

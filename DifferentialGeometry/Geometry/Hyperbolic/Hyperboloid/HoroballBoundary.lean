@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
 
-@[expose] public section
+public section
 
 open scoped Topology
 

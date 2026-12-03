@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleSolidTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalShell
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.DiscreteSubset
 
-@[expose] public section
+public section
 
 open Set Topology
 

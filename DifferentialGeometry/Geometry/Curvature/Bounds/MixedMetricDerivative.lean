@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relo
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

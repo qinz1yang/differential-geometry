@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

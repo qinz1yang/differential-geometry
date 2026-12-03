@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.CompactCapCover
 public import DifferentialGeometry.Geometry.Neck.CompactClassification
 public import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

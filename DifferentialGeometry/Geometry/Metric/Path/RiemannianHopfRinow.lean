@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Path.Variation
 public import DifferentialGeometry.Topology.MetricSpace.HopfRinow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Geometry.Metric.ConformalFactor
 public import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatTransition
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Coordinates
 

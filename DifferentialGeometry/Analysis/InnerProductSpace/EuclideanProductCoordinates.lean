@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
-@[expose] public section
+public section
 
 namespace EuclideanSpace
 

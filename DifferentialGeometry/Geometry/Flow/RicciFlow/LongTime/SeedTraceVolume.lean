@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.LocalProduct
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

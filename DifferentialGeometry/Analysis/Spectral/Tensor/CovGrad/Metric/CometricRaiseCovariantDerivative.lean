@@ -22,7 +22,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

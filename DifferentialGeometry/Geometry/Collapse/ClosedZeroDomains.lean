@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOriented
 public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

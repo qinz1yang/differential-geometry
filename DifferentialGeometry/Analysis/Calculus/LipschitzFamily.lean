@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 open scoped Topology NNReal
 

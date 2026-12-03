@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

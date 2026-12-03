@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ConnectionChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

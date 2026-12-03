@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

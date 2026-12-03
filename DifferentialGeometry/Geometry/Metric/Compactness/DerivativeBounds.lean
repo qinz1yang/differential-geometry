@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 
-@[expose] public section
+public section
 
 noncomputable section
 

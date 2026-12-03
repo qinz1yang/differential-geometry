@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNorma
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalNullSplitLocality
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSingleBridgeRows
 
-@[expose] public section
+public section
 
 open Set
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Existence.SecondOrderLinear
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 public import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

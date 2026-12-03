@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
 public import DifferentialGeometry.Topology.LoopSpace.CoherentSmoothing
 public import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
 
-@[expose] public section
+public section
 
 noncomputable section
 

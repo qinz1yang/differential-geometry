@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Diffeomorph.Translation
 public import DifferentialGeometry.Topology.Embedding.CylinderCap
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

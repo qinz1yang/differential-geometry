@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurveManifold
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Family
 public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
 
-@[expose] public section
+public section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology

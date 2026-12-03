@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleSolidTorusTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.TrivalentDualCellTransportedNeighborhoods
 
-@[expose] public section
+public section
 
 open Set Topology
 

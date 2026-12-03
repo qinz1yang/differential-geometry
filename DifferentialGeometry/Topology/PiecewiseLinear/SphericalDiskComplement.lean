@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 
-@[expose] public section
+public section
 
 open Set
 

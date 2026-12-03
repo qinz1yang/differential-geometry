@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateC
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 
-@[expose] public section
+public section
 
 noncomputable section
 

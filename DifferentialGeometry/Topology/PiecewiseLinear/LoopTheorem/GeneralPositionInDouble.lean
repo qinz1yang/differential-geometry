@@ -10,7 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Topology.LocalAtTarget
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Analysis.Calculus.UniformThreshold
 public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 
-@[expose] public section
+public section
 
 section
 

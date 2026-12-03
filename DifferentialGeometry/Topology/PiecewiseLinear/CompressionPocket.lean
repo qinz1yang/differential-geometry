@@ -18,7 +18,7 @@ public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.In
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 
-@[expose] public section
+public section
 
 section
 

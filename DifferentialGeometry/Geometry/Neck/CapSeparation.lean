@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 
-@[expose] public section
+public section
 
 noncomputable section
 open DifferentialGeometry.CheegerGromovCompactness

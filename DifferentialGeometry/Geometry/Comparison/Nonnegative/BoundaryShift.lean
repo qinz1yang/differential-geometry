@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

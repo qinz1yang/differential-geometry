@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
-@[expose] public section
+public section
 
 section
 

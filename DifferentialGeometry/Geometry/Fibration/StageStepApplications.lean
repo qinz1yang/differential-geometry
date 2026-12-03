@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

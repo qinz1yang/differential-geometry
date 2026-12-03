@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Analysis.ODE.DerivWithinScaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

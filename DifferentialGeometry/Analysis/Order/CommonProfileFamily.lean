@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.Order.CommonProfile
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Order
 

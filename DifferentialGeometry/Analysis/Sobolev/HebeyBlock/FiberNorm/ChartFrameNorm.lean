@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace Analysis

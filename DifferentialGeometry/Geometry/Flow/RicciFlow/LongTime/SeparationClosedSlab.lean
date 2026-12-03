@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
 
-@[expose] public section
+public section
 section RetainedSelectionClosedSlabSource
 
 open DifferentialGeometry.CheegerGromovCompactness

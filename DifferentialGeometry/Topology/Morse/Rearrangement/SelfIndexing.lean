@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

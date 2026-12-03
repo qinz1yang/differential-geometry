@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 

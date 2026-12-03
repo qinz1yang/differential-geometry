@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

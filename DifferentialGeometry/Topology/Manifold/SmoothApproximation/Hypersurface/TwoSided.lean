@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreApproximation
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreRoot
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

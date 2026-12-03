@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricError
 public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

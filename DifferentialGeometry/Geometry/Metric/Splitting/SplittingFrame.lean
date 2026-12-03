@@ -27,7 +27,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

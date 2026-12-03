@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDeriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WindowComparisonGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

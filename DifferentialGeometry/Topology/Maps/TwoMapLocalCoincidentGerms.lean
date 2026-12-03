@@ -5,7 +5,7 @@ public import Mathlib.Data.Sym.Sym2
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Topology.Covering.Quotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

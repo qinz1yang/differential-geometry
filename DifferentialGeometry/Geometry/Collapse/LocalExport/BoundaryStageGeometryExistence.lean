@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
 public import DifferentialGeometry.Topology.Connectedness.Components
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

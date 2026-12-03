@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Chain
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 public import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformInverse
 public import DifferentialGeometry.Topology.Manifold.ParameterizedInverse
 public import DifferentialGeometry.Topology.Manifold.StripExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

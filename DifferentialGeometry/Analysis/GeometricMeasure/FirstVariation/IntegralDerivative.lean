@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.JacobianBounds
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
-@[expose] public section
+public section
 open Set Filter MeasureTheory Function Metric
 open scoped Topology NNReal ENNReal
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

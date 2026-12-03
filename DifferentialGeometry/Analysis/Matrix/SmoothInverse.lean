@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

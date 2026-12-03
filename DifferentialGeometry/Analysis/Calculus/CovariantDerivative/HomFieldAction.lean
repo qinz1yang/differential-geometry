@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sum_le_card_mul)

@@ -19,9 +19,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplitti
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

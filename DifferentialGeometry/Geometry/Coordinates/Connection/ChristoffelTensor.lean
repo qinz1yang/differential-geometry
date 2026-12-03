@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -18,7 +18,7 @@ public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
-@[expose] public section
+public section
 
 open Set
 

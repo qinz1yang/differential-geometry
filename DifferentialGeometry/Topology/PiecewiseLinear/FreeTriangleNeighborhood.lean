@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleFaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedCellBase
 
-@[expose] public section
+public section
 
 open Set
 

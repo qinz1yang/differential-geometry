@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Termin
 public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 public import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

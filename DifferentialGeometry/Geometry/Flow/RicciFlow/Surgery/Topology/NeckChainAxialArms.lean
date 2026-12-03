@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 import all Mathlib.Data.Nat.Find
 
-@[expose] public section
+public section
 
 noncomputable section
 

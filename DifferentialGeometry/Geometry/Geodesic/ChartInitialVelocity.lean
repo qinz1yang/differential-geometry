@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 public import DifferentialGeometry.Geometry.Geodesic.Local
 
-@[expose] public section
+public section
 
 noncomputable section
 

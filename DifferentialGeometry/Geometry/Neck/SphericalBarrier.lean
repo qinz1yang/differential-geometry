@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.SliceEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

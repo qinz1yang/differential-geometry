@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import DifferentialGeometry.Analysis.Integration.Lp.CutoffMemLp
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
 public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 
-@[expose] public section
+public section
 
 noncomputable section
 

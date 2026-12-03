@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerOddSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionRange
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 public import DifferentialGeometry.Topology.SphereSeparation.Bicollar.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

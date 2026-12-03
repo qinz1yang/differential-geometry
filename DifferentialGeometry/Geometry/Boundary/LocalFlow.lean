@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Boundary.ModelFlow
 public import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 public import Mathlib.Geometry.Manifold.Instances.Icc
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

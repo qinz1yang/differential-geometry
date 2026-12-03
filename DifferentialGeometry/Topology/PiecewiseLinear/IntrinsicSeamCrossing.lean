@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
 
-@[expose] public section
+public section
 
 open Set Topology
 

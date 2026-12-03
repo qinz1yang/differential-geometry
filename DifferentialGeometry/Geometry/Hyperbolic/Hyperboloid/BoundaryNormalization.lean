@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IdealTriangle
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.MorseLine
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannGlobal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

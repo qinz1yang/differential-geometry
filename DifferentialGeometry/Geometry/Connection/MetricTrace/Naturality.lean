@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMultilinear
 open DifferentialGeometry.Analysis.Spectral

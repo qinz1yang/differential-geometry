@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section
 

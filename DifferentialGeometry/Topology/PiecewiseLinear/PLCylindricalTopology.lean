@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting
 
-@[expose] public section
+public section
 
 section CylindricalCurveLevels
 

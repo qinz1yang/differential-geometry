@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Family
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

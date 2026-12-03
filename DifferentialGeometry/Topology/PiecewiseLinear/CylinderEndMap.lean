@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 
-@[expose] public section
+public section
 
 section
 

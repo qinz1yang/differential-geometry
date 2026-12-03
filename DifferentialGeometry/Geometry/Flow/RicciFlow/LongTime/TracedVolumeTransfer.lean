@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

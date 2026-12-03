@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 
-@[expose] public section
+public section
 
 noncomputable section
 

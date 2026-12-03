@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximati
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

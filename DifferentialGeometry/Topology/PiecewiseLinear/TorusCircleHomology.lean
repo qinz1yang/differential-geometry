@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupers
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 
-@[expose] public section
+public section
 
 open Set Topology
 

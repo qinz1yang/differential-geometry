@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Metric Filter Topology

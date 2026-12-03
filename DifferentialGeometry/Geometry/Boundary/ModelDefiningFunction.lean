@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

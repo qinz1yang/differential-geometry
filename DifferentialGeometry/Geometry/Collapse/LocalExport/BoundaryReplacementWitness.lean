@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 public import DifferentialGeometry.Geometry.Collapse.EdgeChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

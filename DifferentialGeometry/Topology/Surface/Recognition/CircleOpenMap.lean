@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

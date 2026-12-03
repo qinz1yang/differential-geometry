@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEqu
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

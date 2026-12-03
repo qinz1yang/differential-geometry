@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.HeightReparametrization
 public import DifferentialGeometry.Topology.Morse.ScalarComposition
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

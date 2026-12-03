@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

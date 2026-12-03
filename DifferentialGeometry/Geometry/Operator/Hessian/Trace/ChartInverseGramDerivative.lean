@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

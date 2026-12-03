@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
 public import DifferentialGeometry.Topology.MetricSpace.ModelTypeUniqueness
 public import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

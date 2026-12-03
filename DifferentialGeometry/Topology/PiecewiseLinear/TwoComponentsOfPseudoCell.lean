@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.LocalConnectivity
 public import DifferentialGeometry.Topology.Simplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 
-@[expose] public section
+public section
 
 open Set Topology
 

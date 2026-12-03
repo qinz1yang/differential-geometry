@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentif
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

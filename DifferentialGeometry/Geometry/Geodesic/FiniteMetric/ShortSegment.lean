@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SegmentKernel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

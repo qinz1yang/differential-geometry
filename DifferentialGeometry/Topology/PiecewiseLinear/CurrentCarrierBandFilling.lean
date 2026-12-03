@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBoundaryCross
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentEmptyBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterFaceAlignedFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

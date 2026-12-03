@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

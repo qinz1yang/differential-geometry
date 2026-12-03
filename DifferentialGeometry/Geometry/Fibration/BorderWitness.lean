@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

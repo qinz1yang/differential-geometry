@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

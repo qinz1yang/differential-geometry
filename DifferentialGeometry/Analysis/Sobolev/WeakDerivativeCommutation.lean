@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
 
-@[expose] public section
+public section
 
 noncomputable section
 

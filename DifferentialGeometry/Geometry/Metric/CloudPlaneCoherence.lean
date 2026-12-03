@@ -4,7 +4,7 @@ public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 public import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

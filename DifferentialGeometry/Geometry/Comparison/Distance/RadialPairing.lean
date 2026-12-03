@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 
-@[expose] public section
+public section
 
 section
 

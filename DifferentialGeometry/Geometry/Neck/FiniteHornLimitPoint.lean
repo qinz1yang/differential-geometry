@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Geometry.Comparison.Ends.Rays
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

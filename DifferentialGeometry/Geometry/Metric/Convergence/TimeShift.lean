@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

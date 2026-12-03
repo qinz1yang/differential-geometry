@@ -13,7 +13,7 @@ import all DifferentialGeometry.Topology.Homology.SimplicialChain
 import all DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 import all DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

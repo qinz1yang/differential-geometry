@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

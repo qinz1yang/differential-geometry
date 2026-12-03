@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPieceMaps
 public import DifferentialGeometry.Analysis.Real.FiniteMin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanCentreVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

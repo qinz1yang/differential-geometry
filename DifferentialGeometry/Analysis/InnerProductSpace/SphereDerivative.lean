@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 
-@[expose] public section
+public section
 
 open Set Filter Metric
 open scoped Topology RealInnerProductSpace

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGramRegularity
 public import DifferentialGeometry.Topology.Compactness.Finite
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

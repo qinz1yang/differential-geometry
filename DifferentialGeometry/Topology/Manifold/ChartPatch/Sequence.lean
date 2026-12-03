@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
 public import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

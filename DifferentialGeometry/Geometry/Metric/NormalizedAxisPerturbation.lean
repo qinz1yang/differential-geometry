@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalizationStability
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

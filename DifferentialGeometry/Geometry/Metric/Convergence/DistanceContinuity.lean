@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bo
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
 
-@[expose] public section
+public section
 
 noncomputable section
 

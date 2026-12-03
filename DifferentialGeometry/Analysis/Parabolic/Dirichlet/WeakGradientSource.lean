@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDeriva
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 
-@[expose] public section
+public section
 section
 
 noncomputable section

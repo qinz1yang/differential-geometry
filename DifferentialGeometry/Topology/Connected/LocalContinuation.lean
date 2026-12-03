@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Set
 

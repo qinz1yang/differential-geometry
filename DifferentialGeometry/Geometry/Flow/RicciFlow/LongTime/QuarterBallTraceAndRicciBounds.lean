@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDista
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceVolumeTransfer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

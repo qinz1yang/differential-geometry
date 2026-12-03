@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.PathBound
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 
-@[expose] public section
+public section
 
 open Set Function Filter Bundle Manifold Metric MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal NNReal Uniformity

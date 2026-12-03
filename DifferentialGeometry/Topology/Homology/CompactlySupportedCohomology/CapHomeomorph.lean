@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerat
 public import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

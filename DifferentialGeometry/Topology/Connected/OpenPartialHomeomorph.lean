@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Hyper
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
-@[expose] public section
+public section
 
 section
 

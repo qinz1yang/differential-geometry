@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

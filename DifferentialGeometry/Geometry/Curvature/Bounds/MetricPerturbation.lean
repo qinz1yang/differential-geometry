@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

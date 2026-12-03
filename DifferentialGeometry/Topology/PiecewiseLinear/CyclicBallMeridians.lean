@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 
-@[expose] public section
+public section
 
 section
 

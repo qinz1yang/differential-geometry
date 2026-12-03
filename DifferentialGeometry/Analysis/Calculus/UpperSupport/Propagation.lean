@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

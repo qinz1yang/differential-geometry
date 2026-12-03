@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

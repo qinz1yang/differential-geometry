@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SIntrinsicChartRank0
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

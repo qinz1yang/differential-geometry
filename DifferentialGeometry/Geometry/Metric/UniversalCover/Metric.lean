@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
-@[expose] public section
+public section
 
 open Set Function Filter Bundle
 open scoped Topology ContDiff

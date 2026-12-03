@@ -3,7 +3,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Topology.Connected.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

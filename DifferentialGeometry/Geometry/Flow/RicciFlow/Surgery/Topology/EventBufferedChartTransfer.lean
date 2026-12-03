@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 
-@[expose] public section
+public section
 
 noncomputable section
 

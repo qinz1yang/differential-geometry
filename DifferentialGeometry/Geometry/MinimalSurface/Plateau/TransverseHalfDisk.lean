@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 public import DifferentialGeometry.Topology.Manifold.PairedHalfDiskCharts
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

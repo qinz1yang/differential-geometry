@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
 public import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
 
-@[expose] public section
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

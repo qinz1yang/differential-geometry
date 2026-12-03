@@ -30,7 +30,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 
-@[expose] public section
+public section
 
 section FourSpokeAbstract
 

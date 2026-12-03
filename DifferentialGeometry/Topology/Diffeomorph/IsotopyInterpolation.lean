@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Topology.Diffeomorph.SphereCollar
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

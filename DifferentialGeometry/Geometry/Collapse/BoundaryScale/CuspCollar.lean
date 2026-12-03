@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarPinching
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolumeApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

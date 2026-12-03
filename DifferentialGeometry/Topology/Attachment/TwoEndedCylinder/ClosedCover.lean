@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Logic.Function.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 
-@[expose] public section
+public section
 
 open Function
 

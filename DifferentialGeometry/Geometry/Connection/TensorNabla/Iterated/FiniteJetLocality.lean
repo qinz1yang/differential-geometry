@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Fini
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

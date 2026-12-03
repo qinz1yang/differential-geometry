@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 
-@[expose] public section
+public section
 
 noncomputable section
 

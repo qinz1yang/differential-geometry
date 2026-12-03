@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 

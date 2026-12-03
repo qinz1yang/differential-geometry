@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCircleSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSupportIsolation
 
-@[expose] public section
+public section
 
 open Set Topology
 

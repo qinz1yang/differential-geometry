@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.Hom
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Connection.PullbackMetric
 
-@[expose] public section
+public section
 
 
 noncomputable section

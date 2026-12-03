@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Morse.Generic
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 open scoped Topology Manifold ContDiff
 

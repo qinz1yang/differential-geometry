@@ -8,7 +8,7 @@ public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-@[expose] public section
+public section
 section
 
 section

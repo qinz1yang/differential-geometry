@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
 public import DifferentialGeometry.Topology.Order.IntervalInduction
 
-@[expose] public section
+public section
 section x_descaf_design_110_21
 
 open DifferentialGeometry.Analysis.Calculus

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cont
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapPoincareStandard
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
 
-@[expose] public section
+public section
 
 noncomputable section
 

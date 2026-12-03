@@ -34,7 +34,7 @@ public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

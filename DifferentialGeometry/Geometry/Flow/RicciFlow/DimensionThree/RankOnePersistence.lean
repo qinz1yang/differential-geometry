@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Ti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
 public import DifferentialGeometry.Topology.Order.IntervalContinuation
 
-@[expose] public section
+public section
 
 noncomputable section
 

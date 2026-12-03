@@ -30,7 +30,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 noncomputable section
 

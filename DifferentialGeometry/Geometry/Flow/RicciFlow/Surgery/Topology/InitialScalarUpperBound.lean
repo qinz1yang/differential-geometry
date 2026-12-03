@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 
-@[expose] public section
+public section
 
 noncomputable section
 

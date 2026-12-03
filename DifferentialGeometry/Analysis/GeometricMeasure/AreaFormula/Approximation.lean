@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Gram
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
-@[expose] public section
+public section
 
 open Function MeasureTheory Module Set Filter Metric
 open scoped ENNReal NNReal Topology

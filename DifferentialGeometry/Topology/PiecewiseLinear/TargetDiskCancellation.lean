@@ -38,7 +38,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedd
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCancellation
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 

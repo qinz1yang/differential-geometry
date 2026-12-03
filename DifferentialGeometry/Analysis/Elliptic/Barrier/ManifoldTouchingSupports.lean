@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

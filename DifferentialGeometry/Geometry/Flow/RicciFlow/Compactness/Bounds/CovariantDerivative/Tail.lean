@@ -17,7 +17,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

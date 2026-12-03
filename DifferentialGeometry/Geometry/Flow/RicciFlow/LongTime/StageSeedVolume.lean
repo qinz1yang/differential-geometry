@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEven
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixStageBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtensio
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

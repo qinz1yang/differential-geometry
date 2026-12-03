@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Subtype
 public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Geometry.Fibration.LocalCollarGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

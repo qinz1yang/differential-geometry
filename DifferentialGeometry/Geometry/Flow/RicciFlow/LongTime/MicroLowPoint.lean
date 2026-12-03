@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlmostEuclideanScalarBound
 public import DifferentialGeometry.Geometry.Metric.Ball
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

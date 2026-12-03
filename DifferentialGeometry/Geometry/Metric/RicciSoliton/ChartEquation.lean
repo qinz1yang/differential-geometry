@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Basis.Bilinear
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

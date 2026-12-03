@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoundCylinderOperatorPertu
 public import DifferentialGeometry.Geometry.Metric.JoinJets
 public import DifferentialGeometry.Geometry.Operator.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

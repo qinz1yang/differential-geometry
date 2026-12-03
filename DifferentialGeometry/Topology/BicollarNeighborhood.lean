@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.BicollaredComplement
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

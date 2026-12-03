@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Generic
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

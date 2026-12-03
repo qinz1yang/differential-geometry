@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Flat.HoroballFlat
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.HoroballTop
 
-@[expose] public section
+public section
 
 noncomputable section
 

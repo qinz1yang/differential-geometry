@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

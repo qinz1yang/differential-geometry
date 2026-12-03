@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.SphereNullity
 public import DifferentialGeometry.Topology.Simplex.Extension
 
-@[expose] public section
+public section
 
 noncomputable section
 

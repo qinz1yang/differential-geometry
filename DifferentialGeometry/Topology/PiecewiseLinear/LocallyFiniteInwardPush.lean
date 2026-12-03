@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLTopol
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
 
-@[expose] public section
+public section
 
 section LocallyFiniteBoundaryExhaustion
 open Set Topology

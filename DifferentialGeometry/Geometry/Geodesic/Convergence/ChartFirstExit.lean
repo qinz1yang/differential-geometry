@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
 public import DifferentialGeometry.Topology.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.Basic
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
-@[expose] public section
+public section
 
 noncomputable section
 

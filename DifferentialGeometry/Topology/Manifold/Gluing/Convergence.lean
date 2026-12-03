@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
 public import DifferentialGeometry.Topology.Manifold.Gluing.EventualAgreement
 public import DifferentialGeometry.Topology.Maps.OpenCoordinateAgreement
 
-@[expose] public section
+public section
 
 section
 

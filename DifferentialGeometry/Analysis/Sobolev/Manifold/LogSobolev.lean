@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.EntropyJensen
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Operator
 

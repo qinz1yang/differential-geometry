@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.LipschitzScaleSelectionFinite
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 public import DifferentialGeometry.Geometry.Metric.LipschitzScaleFiniteFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

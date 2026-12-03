@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

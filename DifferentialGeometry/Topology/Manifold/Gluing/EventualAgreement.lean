@@ -5,7 +5,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import DifferentialGeometry.Topology.Compactness.FiniteRefinement
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
-@[expose] public section
+public section
 
 section
 

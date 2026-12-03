@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

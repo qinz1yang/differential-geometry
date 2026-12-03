@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 
-@[expose] public section
+public section
 
 open Set Metric
 

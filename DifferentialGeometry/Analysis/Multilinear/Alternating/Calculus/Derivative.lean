@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 
-@[expose] public section
+public section
 
 namespace ContinuousAlternatingMap
 variable

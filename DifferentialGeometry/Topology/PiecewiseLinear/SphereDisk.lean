@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ConvexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskStraightening
 
-@[expose] public section
+public section
 
 open Set
 

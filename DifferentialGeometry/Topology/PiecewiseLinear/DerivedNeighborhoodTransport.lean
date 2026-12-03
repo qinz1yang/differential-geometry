@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
 
-@[expose] public section
+public section
 
 open Set
 

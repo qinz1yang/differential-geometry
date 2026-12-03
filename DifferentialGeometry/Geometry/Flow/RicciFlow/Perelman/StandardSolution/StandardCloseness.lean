@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarS
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Manifold.Background
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

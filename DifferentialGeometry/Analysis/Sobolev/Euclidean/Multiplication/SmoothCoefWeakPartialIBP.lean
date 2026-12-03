@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 
-@[expose] public section
+public section
 
 section
 

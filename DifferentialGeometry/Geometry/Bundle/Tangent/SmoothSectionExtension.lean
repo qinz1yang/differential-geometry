@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.Section
 public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 
-@[expose] public section
+public section
 
 noncomputable section
 

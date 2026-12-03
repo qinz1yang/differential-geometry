@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open Set Metric
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChainUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusTransport
 
-@[expose] public section
+public section
 
 open Set
 

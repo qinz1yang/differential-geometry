@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

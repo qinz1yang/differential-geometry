@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionStarInj
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingDoubleCrossing
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 open scoped Manifold

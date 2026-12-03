@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

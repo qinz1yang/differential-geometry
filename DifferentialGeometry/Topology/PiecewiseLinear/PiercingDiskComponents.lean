@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostAnnulusDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

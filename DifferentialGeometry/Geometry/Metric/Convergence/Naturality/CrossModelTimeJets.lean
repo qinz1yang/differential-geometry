@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.TimeTower
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-@[expose] public section
+public section
 
 noncomputable section
 

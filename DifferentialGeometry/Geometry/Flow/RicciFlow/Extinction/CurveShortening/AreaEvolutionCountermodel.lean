@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 
-@[expose] public section
+public section
 
 noncomputable section
 

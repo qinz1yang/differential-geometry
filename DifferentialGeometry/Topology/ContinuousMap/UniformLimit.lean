@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 open Filter Set
 

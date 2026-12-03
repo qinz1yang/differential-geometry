@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelType
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

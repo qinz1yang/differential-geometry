@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBa
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

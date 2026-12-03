@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.CompactEmbeddingComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 
-@[expose] public section
+public section
 
 open Set Topology
 

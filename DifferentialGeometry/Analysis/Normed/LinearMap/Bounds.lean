@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

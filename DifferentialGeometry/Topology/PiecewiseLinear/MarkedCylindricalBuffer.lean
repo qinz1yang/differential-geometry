@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

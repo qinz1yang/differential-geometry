@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBase
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
 public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
 
-@[expose] public section
+public section
 
 section
 

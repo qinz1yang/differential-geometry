@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

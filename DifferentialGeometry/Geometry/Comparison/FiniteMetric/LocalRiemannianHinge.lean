@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingAr
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
 
-@[expose] public section
+public section
 
 section HingeInnerLimit
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTr
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
-@[expose] public section
+public section
 
 section
 

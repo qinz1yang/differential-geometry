@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Representation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory Metric
 open scoped Topology ENNReal NNReal CompactlySupported Pointwise

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

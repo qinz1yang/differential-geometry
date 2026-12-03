@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.StagePackage
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 import all Mathlib.Geometry.Manifold.Submersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

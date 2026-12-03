@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Compactness.Finite
 public import DifferentialGeometry.Geometry.TensorField.Estimates
 public import DifferentialGeometry.Geometry.TensorField.SlabNormBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

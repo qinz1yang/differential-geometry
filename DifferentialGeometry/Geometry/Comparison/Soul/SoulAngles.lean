@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

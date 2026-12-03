@@ -6,7 +6,7 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 public import DifferentialGeometry.Analysis.ODE.Stability.Tube
 
-@[expose] public section
+public section
 
 open Bundle Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

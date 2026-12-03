@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Bundle.Section
 public import DifferentialGeometry.Topology.Manifold.PrescribedDifferential
 
-@[expose] public section
+public section
 
 noncomputable section
 

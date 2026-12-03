@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceLateSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

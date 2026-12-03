@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

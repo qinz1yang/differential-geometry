@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContracti
 public import DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
 public import DifferentialGeometry.Analysis.Integration.Integral.Prod
 
-@[expose] public section
+public section
 
 section LipschitzProduct
 

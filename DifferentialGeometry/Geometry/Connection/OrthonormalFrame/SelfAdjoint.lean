@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.Hom
 public import DifferentialGeometry.Geometry.LieGroup.Representation.SelfAdjoint
 
-@[expose] public section
+public section
 
 noncomputable section
 

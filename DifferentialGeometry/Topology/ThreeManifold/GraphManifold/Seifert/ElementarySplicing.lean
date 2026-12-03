@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
 public import DifferentialGeometry.Analysis.Real.FiniteMin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
-@[expose] public section
+public section
 
 noncomputable section
 

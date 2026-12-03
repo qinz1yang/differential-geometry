@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
-@[expose] public section
+public section
 
 section
 

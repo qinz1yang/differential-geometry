@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Manifol
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
 public import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold

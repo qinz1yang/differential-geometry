@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

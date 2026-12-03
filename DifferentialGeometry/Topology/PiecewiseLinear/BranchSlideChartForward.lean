@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideFwd
 
-@[expose] public section
+public section
 
 open Set Topology
 

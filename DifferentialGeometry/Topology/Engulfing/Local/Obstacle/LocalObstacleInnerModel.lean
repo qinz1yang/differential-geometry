@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstac
 public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

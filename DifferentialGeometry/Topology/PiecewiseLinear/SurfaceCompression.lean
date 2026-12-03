@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
 
-@[expose] public section
+public section
 
 open Set Topology
 

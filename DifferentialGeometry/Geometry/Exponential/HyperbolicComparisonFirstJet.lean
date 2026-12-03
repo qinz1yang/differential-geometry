@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

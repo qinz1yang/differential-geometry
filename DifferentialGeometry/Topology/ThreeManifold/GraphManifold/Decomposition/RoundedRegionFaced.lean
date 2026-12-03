@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

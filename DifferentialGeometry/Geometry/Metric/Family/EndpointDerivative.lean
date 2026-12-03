@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramMetricFamilySmoothOn
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

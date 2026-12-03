@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentSeamDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentSubsurfaceEmbedding
 
-@[expose] public section
+public section
 
 open Set
 

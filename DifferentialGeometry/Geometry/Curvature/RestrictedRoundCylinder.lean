@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinderPerturbation
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

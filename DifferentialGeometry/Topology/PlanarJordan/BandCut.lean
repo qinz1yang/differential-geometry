@@ -6,7 +6,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.External.Schoenflies.JordanClosed
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
-@[expose] public section
+public section
 
 open Set Bornology
 

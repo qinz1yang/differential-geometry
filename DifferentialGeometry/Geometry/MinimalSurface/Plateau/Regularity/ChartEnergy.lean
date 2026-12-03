@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.HarmonicComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

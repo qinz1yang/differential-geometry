@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProd
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 noncomputable section
 

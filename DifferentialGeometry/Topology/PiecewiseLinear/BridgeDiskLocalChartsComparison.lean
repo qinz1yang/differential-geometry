@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalHalfArcPair
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

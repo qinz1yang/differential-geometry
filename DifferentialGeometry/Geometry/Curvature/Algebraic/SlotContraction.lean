@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

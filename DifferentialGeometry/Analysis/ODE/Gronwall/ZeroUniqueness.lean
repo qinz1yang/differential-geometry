@@ -4,7 +4,7 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
 
-@[expose] public section
+public section
 
 open MeasureTheory Set intervalIntegral
 

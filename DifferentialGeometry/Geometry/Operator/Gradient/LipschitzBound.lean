@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Metric.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.LipschitzDerivative
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundsAtDistanceWindow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

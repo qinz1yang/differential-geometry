@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 
-@[expose] public section
+public section
 
 namespace QuadraticForm
 

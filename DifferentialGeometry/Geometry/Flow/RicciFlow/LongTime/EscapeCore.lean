@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

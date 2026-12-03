@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Curva
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

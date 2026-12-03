@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
 public import DifferentialGeometry.Topology.Simplex.Sphere
 public import DifferentialGeometry.Topology.Simplex.VertexContraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

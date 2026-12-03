@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

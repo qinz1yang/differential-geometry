@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import DifferentialGeometry.Topology.Manifold.Gluing.ChartFamily
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

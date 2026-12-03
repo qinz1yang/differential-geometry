@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

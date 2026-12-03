@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

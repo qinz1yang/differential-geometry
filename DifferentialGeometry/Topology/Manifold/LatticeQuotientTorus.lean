@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
 public import DifferentialGeometry.Topology.Quotient.LatticeCoordinates
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

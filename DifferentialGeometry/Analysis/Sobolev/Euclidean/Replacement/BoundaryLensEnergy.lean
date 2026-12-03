@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
 public import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

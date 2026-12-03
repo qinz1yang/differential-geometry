@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
 
-@[expose] public section
+public section
 
 noncomputable section
 

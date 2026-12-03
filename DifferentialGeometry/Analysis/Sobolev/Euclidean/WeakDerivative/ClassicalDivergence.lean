@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDiffer
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 public import Mathlib.Order.CompletePartialOrder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

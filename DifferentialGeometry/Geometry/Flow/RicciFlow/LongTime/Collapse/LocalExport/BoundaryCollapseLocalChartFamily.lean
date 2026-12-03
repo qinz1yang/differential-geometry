@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

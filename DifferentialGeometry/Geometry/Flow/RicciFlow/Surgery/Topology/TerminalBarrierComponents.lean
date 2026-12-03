@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrierFamily
 public import DifferentialGeometry.Topology.Connected.SublevelBarrierSelection
 
-@[expose] public section
+public section
 
 noncomputable section
 

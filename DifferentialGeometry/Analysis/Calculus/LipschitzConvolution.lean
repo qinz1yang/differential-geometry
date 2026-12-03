@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter Metric ContinuousLinearMap
 open scoped Topology ContDiff Convolution NNReal

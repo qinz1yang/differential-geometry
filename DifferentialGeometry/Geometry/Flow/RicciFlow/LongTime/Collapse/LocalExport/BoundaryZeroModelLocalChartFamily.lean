@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Metric.LocalIsometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

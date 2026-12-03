@@ -23,7 +23,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 section HalfSpaceChart
 

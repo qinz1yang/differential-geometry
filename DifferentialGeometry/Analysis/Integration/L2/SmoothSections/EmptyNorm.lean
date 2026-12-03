@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 
-@[expose] public section
+public section
 
 noncomputable section
 

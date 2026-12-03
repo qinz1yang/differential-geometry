@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
-@[expose] public section
+public section
 
 section
 

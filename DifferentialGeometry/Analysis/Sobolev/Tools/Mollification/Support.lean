@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 public import Mathlib.Analysis.Convolution
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 section
 

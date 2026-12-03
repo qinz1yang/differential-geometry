@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.AffineComparison
 public import DifferentialGeometry.Geometry.Geodesic.ChartAcceleration
 
-@[expose] public section
+public section
 
 noncomputable section
 

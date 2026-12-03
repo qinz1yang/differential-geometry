@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Horocycle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionErrorBall
 
-@[expose] public section
+public section
 
 section
 

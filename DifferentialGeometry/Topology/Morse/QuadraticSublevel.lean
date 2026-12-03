@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
 
-@[expose] public section
+public section
 
 open Set Metric
 

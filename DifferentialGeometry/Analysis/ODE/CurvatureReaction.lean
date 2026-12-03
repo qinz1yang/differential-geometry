@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
-@[expose] public section
+public section
 
 noncomputable section
 

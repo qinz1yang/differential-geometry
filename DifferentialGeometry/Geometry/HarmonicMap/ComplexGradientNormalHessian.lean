@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
 public import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -79,7 +79,7 @@ public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

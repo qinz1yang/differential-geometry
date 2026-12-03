@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import DifferentialGeometry.Topology.Homology.SmallChains
 public import DifferentialGeometry.Topology.Simplex.Coordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

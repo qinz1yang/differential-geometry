@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Isometry
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

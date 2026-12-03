@@ -26,7 +26,7 @@ public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
 
-@[expose] public section
+public section
 
 section NeighborhoodSolidTorusBody
 

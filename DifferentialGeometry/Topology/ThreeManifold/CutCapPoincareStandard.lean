@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.DisjointUnionComponent
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 
-@[expose] public section
+public section
 
 section CanonicalRegionBounds
 

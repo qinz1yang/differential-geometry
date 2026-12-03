@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysic
 public import DifferentialGeometry.Geometry.Curve.Reparametrization
 public import DifferentialGeometry.Topology.Manifold.SmoothInterval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

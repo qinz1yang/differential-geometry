@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Basic.Real.Basic
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

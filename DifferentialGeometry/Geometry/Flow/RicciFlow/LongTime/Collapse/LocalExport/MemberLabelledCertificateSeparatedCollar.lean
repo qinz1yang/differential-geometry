@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Bou
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithRimInterior
 public import DifferentialGeometry.Geometry.Collapse.BoundaryProductLabels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

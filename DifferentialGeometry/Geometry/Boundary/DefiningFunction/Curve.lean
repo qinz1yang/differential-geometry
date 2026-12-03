@@ -19,7 +19,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

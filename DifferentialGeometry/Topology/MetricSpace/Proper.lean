@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 noncomputable section
 

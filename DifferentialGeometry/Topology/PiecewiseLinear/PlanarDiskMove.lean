@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskFamilyMove
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainConnectedFibres
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

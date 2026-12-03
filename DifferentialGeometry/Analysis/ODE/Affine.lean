@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 open Set
 

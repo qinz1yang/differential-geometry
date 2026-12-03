@@ -5,7 +5,7 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection
 

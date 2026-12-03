@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
-@[expose] public section
+public section
 
 open Set
 

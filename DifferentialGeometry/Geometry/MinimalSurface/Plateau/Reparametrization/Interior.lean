@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.ConformalEnergy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

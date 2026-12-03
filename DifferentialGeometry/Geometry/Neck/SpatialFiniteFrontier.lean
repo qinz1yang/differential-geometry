@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.GraphBandComplement
 public import DifferentialGeometry.Topology.Manifold.FiniteGraphBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarReturn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

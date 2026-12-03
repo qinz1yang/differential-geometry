@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainFacesLabel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHprim
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
 
-@[expose] public section
+public section
 
 open Set
 

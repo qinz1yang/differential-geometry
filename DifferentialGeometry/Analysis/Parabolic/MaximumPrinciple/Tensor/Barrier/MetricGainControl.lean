@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Ba
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

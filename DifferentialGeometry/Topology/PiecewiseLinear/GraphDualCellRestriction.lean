@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarIntersection
 
-@[expose] public section
+public section
 
 open Set
 

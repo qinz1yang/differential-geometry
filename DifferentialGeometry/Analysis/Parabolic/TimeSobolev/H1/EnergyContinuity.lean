@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

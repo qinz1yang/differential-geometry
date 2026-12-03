@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Framed
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

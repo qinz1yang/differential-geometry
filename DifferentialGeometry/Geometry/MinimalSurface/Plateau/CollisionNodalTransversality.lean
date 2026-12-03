@@ -9,7 +9,7 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Geometry.Manifold.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

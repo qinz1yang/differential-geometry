@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalHessian
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 public import DifferentialGeometry.Geometry.Operator.MetricTraceOrthonormalFrame
 
-@[expose] public section
+public section
 
 noncomputable section
 

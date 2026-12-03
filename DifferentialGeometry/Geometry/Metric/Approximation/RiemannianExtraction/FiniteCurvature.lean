@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.Ballwise
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

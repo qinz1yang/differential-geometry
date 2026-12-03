@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Bundle.RightInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 public import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
 
-@[expose] public section
+public section
 
 noncomputable section
 

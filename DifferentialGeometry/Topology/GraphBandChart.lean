@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.OpensChartRegion
 public import DifferentialGeometry.Topology.GraphBand
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

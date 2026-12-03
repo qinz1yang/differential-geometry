@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

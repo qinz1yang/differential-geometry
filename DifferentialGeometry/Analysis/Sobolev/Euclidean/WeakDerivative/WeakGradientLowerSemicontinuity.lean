@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferVolume
 
-@[expose] public section
+public section
 
 section OuterCurvatureLow
 

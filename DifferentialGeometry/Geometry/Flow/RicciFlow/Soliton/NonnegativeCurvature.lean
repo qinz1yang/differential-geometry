@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

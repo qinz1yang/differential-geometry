@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homotopy.CubePrism
 
-@[expose] public section
+public section
 
 noncomputable section
 

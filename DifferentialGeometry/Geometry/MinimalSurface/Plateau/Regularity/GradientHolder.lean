@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ChartEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

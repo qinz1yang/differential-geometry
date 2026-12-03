@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 public import DifferentialGeometry.Geometry.Metric.Path.LengthComparison
 
-@[expose] public section
+public section
 
 section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
-@[expose] public section
+public section
 
 open Set
 

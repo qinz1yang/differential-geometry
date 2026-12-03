@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Affine.MazurUlam
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
 
-@[expose] public section
+public section
 
 noncomputable section
 

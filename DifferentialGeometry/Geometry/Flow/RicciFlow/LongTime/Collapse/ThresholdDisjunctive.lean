@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Refinement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.NonnegativeClassificationProof
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

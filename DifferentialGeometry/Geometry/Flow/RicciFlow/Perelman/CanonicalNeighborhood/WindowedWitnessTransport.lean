@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.MetricDifference
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

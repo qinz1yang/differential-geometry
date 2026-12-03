@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

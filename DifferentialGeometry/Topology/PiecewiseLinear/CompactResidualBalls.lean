@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Connected.RelativeSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualOuterDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

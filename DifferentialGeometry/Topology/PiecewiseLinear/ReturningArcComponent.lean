@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.GaugeRescale
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.Connected.ArcPartition
 
-@[expose] public section
+public section
 
 open Set
 

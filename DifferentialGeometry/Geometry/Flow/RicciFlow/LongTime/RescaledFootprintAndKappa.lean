@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

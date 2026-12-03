@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
 public import DifferentialGeometry.Geometry.Curvature.RicciAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ThreeQuadratic
 
-@[expose] public section
+public section
 
 noncomputable section
 

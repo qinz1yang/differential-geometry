@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

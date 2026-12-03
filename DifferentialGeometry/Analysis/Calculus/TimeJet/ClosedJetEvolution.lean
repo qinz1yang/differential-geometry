@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJet
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

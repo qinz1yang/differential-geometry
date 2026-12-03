@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curve.VelocityFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

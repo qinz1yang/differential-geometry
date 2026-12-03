@@ -10,7 +10,7 @@ import all Mathlib.Geometry.Convex.ConvexSpace.Defs
 import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

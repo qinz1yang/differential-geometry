@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fin
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

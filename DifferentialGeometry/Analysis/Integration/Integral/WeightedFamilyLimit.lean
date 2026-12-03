@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Integration.intervalIntegral
 

@@ -14,7 +14,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import Mathlib.Geometry.Manifold.Metrizable
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

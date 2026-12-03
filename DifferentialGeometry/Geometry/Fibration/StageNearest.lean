@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 import all Mathlib.Geometry.Manifold.Submersion
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

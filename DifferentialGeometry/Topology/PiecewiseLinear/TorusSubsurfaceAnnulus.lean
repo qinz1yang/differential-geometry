@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConn
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDecomposition
 
-@[expose] public section
+public section
 
 open Set Topology
 

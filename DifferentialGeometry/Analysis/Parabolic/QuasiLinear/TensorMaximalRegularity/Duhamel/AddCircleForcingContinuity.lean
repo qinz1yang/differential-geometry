@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 

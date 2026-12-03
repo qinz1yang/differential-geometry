@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.FunctionExtension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

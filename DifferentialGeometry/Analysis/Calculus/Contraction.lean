@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.MetricSpace.Contracting
 
-@[expose] public section
+public section
 
 noncomputable section
 

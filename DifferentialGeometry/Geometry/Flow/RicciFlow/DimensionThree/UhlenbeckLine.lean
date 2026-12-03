@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
 
-@[expose] public section
+public section
 
 noncomputable section
 

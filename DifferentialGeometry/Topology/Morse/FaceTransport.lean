@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Topology.Ehresmann.FaceTransportNeighborhoods
 public import DifferentialGeometry.Topology.FiberBundle.DiskFibre
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

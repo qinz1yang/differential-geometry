@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainPlacement
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

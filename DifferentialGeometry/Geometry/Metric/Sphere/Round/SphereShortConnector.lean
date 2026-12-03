@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChord
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

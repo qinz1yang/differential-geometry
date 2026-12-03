@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
 public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
 public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

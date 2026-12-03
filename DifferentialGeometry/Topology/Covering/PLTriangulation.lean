@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
 
-@[expose] public section
+public section
 
 open Set
 

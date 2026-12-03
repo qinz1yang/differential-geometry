@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutTubeObstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

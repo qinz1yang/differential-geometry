@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerCarrie
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCirclePair
 
-@[expose] public section
+public section
 
 open Set Topology
 

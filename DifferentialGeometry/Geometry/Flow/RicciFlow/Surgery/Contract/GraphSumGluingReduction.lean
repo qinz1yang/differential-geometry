@@ -18,7 +18,7 @@ public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

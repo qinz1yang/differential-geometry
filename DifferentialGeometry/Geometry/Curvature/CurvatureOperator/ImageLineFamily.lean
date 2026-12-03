@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 
-@[expose] public section
+public section
 
 noncomputable section
 

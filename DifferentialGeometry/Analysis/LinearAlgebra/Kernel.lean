@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.Submodule.Ker
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.Frame.ChangeOfBasis
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

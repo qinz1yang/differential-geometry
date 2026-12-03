@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Uniform
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 public import Mathlib.Topology.UniformSpace.Matrix
 
-@[expose] public section
+public section
 
 noncomputable section
 

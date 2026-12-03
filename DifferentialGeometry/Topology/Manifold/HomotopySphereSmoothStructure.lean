@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
 public import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

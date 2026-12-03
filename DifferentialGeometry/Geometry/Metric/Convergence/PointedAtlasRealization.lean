@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
 public import DifferentialGeometry.Geometry.Metric.OpenAtlasGluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

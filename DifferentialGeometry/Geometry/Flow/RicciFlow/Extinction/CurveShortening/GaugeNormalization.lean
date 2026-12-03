@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

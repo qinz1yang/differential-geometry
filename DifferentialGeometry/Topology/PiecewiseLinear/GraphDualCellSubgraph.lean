@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 public import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 
-@[expose] public section
+public section
 
 open Set
 

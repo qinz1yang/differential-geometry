@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
 
-@[expose] public section
+public section
 
 open Set Topology
 

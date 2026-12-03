@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorC
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

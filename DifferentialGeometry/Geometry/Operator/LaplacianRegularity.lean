@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
 
-@[expose] public section
+public section
 
 noncomputable section
 

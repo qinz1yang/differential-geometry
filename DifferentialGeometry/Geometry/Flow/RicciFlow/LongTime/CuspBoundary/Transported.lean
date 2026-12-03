@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Geodesic.ClosedLoop
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Metric.CurveLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

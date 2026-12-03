@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Segment
 
-@[expose] public section
+public section
 
 open Set
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleSeparation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

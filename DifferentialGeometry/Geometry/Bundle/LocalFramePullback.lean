@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-@[expose] public section
+public section
 
 open Bundle
 open scoped Manifold ContDiff

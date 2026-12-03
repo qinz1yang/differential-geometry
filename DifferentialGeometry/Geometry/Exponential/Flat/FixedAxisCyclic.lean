@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import DifferentialGeometry.Geometry.Exponential.Flat.FinitePlaneRotations
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

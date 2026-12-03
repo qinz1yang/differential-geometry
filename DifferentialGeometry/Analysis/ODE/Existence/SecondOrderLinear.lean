@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
 
-@[expose] public section
+public section
 
 open Set WithLp
 open scoped NNReal

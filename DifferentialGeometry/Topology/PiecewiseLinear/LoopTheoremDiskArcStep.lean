@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircl
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskTheta
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellArcDiskSides
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

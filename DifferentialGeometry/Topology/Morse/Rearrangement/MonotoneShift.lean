@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 public import DifferentialGeometry.Topology.Morse.ScalarComposition
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

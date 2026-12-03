@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScalin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

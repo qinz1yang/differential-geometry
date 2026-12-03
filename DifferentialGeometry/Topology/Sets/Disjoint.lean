@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Topology.Closure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

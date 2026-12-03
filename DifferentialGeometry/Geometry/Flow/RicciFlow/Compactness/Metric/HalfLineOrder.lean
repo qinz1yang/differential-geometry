@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
 
-@[expose] public section
+public section
 
 noncomputable section
 

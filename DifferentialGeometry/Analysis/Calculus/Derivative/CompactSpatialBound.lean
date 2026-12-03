@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
-@[expose] public section
+public section
 
 section
 

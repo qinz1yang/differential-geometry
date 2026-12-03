@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Neck (exists_compactDomain_of_cylinder_slab)
 

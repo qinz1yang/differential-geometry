@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.Curve
 
-@[expose] public section
+public section
 
 noncomputable section
 

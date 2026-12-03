@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

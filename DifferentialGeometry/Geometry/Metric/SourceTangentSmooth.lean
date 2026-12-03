@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
-@[expose] public section
+public section
 
 noncomputable section
 

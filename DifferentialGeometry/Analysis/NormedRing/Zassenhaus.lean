@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import DifferentialGeometry.Topology.Algebra.Group.Nilpotent
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
-@[expose] public section
+public section
 
 noncomputable section
 

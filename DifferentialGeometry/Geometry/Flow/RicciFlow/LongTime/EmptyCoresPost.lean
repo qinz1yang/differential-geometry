@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

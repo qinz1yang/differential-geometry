@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizon
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
 public import DifferentialGeometry.Topology.Manifold.SimultaneousIncrease
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

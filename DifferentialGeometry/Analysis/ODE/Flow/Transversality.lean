@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

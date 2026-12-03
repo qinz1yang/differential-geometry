@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Wea
 public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 
-@[expose] public section
+public section
 
 section
 

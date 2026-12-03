@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceShift
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
-@[expose] public section
+public section
 
 noncomputable section
 

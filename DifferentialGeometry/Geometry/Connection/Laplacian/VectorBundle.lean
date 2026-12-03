@@ -6,7 +6,7 @@ import all DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

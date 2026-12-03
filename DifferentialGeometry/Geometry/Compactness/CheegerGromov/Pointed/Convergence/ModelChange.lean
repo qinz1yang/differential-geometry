@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Mo
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 public import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
 
-@[expose] public section
+public section
 
 noncomputable section
 

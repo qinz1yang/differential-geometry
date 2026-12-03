@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Holder.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

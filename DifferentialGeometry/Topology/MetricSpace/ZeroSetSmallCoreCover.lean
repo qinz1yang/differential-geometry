@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

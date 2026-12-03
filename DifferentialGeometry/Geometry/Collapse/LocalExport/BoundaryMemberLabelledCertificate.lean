@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

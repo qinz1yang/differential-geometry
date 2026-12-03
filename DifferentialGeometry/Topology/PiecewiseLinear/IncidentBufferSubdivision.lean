@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocall
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology
 
-@[expose] public section
+public section
 
 section
 

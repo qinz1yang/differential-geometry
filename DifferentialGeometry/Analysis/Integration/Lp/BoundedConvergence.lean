@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-@[expose] public section
+public section
 
 namespace MeasureTheory.Lp
 

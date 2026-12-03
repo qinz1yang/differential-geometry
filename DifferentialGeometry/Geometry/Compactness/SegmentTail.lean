@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology NNReal

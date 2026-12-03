@@ -27,7 +27,7 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.EulerLagrangeC2Alpha
 
-@[expose] public section
+public section
 
 noncomputable section
 

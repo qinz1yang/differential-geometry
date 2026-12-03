@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Homotopy.Lifting
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Covering
 

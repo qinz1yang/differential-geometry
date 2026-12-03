@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.InverseTimeDerivative
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

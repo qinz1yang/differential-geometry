@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskCenter
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeOfGraphDualCells
 
-@[expose] public section
+public section
 
 open Set Topology
 

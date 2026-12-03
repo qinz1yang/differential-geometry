@@ -4,7 +4,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

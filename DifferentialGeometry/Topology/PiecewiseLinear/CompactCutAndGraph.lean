@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphNeighbor
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactRimNeighborhoods
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.Closure
 public import Mathlib.Data.Set.Image
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

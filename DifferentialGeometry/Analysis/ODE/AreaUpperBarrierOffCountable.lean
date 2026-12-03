@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

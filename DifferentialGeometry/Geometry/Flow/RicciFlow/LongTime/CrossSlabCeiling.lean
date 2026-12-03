@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Order.FirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

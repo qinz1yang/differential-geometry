@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

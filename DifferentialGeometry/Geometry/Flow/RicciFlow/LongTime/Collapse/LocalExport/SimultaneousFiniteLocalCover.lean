@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFibreInstances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SimultaneousInteriorChoice
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

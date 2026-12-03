@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
-@[expose] public section
+public section
 
 noncomputable section
 

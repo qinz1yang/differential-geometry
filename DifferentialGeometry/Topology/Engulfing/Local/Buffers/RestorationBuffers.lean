@@ -14,7 +14,7 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.Semicontinuity.Michael
 public import Mathlib.Topology.TietzeExtension
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

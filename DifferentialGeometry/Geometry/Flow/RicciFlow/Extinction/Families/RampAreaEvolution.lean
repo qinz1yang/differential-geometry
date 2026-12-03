@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -14,7 +14,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

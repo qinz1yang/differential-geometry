@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.Manifold.Collar.UniformWidth
 import all DifferentialGeometry.Topology.Diffeomorph.Collar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

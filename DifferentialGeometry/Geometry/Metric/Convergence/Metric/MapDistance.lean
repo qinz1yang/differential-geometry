@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

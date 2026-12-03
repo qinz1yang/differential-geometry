@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
 public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
-@[expose] public section
+public section
 
 noncomputable section
 

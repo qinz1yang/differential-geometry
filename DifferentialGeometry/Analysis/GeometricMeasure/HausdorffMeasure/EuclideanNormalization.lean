@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerSymmetry
 
-@[expose] public section
+public section
 
 open Metric Set MeasureTheory
 open scoped ENNReal

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

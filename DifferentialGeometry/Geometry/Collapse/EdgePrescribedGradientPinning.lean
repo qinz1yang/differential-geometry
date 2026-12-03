@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

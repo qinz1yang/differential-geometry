@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal ContDiff

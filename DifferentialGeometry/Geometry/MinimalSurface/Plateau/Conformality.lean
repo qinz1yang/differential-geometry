@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Recove
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
 public import DifferentialGeometry.Analysis.Complex.RadialMoments
 
-@[expose] public section
+public section
 
 section
 

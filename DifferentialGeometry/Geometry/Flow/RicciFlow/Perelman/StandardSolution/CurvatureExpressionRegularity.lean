@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle

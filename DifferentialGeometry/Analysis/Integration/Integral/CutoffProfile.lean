@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter MeasureTheory

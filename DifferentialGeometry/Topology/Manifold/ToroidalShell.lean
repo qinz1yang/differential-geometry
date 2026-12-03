@@ -6,7 +6,7 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Piecewise
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

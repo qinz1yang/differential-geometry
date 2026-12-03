@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleLimits
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 

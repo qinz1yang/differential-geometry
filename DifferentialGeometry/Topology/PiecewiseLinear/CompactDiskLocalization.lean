@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingTra
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusDiskLocalization
 
-@[expose] public section
+public section
 
 open Set Topology
 

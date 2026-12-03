@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 public import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
 
-@[expose] public section
+public section
 
 noncomputable section
 

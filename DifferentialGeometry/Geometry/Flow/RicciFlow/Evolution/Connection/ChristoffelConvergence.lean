@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Manifold.ChartNeighborhood
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

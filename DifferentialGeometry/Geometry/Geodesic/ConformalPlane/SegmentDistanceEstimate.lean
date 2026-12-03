@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Analysis.Calculus.CurveLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Divergence
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 noncomputable section
 

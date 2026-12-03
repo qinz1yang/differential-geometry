@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.LineSplitting
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 public import DifferentialGeometry.Geometry.Metric.TwoConeApices
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

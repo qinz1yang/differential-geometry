@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
-@[expose] public section
+public section
 
 section
 

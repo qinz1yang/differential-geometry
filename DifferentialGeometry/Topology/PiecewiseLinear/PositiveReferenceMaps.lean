@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ReferenceBallMaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeEdgeCharacter
 
-@[expose] public section
+public section
 
 open Set Topology
 

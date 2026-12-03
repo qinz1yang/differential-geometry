@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerivedNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.DefiningFunction
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldSmooth
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology

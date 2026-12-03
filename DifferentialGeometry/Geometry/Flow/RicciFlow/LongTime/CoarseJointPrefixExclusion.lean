@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaOnlyClo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

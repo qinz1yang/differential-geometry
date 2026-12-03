@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

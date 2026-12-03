@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 noncomputable section
 

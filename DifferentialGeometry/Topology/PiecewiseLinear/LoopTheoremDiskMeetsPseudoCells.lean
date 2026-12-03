@@ -47,7 +47,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 
-@[expose] public section
+public section
 
 open Set Topology
 

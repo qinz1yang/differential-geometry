@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CanonicalCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
 public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 
-@[expose] public section
+public section
 
 noncomputable section
 

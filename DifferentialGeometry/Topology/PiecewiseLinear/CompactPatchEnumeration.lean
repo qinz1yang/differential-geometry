@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualBall
 
-@[expose] public section
+public section
 
 open Set
 

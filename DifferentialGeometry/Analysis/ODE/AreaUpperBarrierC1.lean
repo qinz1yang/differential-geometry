@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

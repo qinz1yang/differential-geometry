@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.IntegerMult
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.MassBound
 public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.PolyhedralSkeleton
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Initial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SectionalFromCurvatureBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

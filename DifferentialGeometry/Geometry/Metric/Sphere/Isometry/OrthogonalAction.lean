@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

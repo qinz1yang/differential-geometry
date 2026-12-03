@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

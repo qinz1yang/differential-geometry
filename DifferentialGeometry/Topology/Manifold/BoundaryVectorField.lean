@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

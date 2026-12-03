@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.MeasureTheory.Measure.Map
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral
 
-@[expose] public section
+public section
 
 universe u v w
 

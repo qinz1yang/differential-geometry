@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoo
 public import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
 public import DifferentialGeometry.Topology.Manifold.NormalSectionSubmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

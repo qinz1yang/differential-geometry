@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.CompactSide
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

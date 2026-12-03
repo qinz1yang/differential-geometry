@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Embedding.Lift
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.Submersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

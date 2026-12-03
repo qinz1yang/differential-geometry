@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.RiccatiComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.Cone
 public import DifferentialGeometry.Topology.Simplex.VertexContraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

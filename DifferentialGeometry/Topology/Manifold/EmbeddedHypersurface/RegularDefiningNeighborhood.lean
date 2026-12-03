@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

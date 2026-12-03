@@ -6,7 +6,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Order.LiminfLimsup
 public import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

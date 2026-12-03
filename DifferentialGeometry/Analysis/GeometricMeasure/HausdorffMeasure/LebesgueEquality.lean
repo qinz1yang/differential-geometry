@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.EuclideanNormalization
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set
 open scoped ENNReal

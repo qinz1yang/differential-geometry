@@ -7,7 +7,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import DifferentialGeometry.Topology.CylinderBoundarySide
 
-@[expose] public section
+public section
 
 open Set
 open scoped Topology

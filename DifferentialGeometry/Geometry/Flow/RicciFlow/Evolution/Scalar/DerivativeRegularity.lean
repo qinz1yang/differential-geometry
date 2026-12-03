@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Join
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 
-@[expose] public section
+public section
 
 noncomputable section
 

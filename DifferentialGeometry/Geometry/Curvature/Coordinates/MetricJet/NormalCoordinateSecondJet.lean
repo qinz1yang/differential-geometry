@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
 
-@[expose] public section
+public section
 
 noncomputable section
 

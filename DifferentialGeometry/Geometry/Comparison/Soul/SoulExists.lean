@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShiftTangent
 public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

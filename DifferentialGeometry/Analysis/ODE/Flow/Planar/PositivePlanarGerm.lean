@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMa
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Filter Topology

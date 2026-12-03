@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Dimension.Free
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

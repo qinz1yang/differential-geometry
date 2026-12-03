@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integra
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
-@[expose] public section
+public section
 
 open Set Filter MeasureTheory Metric
 open scoped Topology ENNReal CompactlySupported Pointwise

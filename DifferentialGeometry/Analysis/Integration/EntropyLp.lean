@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

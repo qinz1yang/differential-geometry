@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
 
-@[expose] public section
+public section
 
 section
 

@@ -9,7 +9,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexScales
 public import DifferentialGeometry.Topology.EMetricSpace.ThickeningSeparation
 
-@[expose] public section
+public section
 
 open Set Metric
 

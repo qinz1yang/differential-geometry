@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Curve
 public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 
-@[expose] public section
+public section
 
 noncomputable section
 

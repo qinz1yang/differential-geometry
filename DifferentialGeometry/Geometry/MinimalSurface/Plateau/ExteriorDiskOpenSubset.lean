@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAttainment
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskPhase
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

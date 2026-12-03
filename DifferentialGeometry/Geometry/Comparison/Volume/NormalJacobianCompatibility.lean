@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCong
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
 public import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
 
-@[expose] public section
+public section
 
 noncomputable section
 

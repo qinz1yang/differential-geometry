@@ -7,7 +7,7 @@ public import Mathlib.Order.Filter.AtTopBot.Group
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Order.Filter.AtTopBot.Field
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

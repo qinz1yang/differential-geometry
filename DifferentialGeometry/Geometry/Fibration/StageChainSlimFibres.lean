@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.BaseImages
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
 
-@[expose] public section
+public section
 
 noncomputable section
 

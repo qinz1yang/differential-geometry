@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornApproximat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
 public import DifferentialGeometry.Geometry.Geodesic.Completion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

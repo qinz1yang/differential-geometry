@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.Convex.CompactFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 
-@[expose] public section
+public section
 
 open Set Topology
 

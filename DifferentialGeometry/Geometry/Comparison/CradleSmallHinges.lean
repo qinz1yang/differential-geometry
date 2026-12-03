@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
 public import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
 public import DifferentialGeometry.Topology.MetricSpace.CradleStep
 
-@[expose] public section
+public section
 
 section
 

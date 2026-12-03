@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Analysis.Normed.Module.Convex
 
-@[expose] public section
+public section
 
 section
 

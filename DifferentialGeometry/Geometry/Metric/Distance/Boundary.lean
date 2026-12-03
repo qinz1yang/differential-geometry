@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.MetricSpace.FirstExit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

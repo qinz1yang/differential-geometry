@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

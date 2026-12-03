@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

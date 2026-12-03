@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
 public import DifferentialGeometry.Topology.Manifold.Interval.ShorterStrip
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

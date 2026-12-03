@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Cu
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

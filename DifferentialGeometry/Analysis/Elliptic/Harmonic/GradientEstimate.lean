@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 
-@[expose] public section
+public section
 
 section
 

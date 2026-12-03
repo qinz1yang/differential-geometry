@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

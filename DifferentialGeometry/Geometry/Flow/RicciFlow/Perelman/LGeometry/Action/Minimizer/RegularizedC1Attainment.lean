@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

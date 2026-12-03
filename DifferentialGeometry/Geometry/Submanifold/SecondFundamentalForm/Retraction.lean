@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Retraction
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Product
 
-@[expose] public section
+public section
 
 noncomputable section
 

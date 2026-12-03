@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 section BasicBody
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.Ends.CylindricalCore
 
-@[expose] public section
+public section
 
 noncomputable section
 

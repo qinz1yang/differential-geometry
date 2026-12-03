@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantS
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.StageComparison
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Exhaustion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

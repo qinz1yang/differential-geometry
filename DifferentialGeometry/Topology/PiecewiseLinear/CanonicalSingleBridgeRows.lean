@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeWindowReduction
 
-@[expose] public section
+public section
 
 open Set
 

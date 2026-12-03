@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCarrier
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCollar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

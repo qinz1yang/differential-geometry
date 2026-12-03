@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
 public import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 

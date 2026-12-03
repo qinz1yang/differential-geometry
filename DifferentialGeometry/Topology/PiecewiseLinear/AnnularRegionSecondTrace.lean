@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Homology.Augment
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandTargetTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
 
-@[expose] public section
+public section
 
 open Set
 

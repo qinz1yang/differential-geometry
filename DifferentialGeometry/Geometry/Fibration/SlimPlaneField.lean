@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageSlimTest
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

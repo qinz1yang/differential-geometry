@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

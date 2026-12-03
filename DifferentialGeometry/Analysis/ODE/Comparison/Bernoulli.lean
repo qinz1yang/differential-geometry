@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperSupport
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 public import Mathlib.Analysis.ODE.Gronwall
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperato
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 
-@[expose] public section
+public section
 
 noncomputable section
 

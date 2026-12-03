@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Eucli
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
 public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

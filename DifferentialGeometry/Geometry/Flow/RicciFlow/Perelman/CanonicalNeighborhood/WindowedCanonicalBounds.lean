@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceCurvature
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

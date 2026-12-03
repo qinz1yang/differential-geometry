@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
-@[expose] public section
+public section
 
 section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
 public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
 
-@[expose] public section
+public section
 
 section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normal
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ClosedDiskExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

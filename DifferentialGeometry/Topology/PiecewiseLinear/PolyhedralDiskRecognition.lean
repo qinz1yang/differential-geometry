@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
 
-@[expose] public section
+public section
 
 section
 

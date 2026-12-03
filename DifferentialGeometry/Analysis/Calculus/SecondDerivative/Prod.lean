@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

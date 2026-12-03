@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Matrix
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

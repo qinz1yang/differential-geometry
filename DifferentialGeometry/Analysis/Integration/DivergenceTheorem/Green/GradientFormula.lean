@@ -37,7 +37,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
-@[expose] public section
+public section
 
 noncomputable section
 

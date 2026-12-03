@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.BoundaryEulerIndex
 public import DifferentialGeometry.Topology.ProjectiveSpace.EulerCharacteristic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

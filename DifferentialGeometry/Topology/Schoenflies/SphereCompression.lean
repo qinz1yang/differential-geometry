@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import DifferentialGeometry.Topology.ClosedBall.RadialCompression
 public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

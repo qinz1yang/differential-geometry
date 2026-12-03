@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.ExcellentFamily
 public import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
 public import DifferentialGeometry.Topology.Order.FiniteSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

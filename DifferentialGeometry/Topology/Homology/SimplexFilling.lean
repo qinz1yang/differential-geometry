@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homotopy.SphereClasses
 public import DifferentialGeometry.Topology.Homotopy.SphereFilling
 public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
 
-@[expose] public section
+public section
 
 noncomputable section
 

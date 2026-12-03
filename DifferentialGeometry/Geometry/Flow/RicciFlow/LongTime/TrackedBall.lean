@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

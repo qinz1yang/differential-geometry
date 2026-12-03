@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

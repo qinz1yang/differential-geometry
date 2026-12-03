@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.CheegerGromovCompactness

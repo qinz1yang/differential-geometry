@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.FlowComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

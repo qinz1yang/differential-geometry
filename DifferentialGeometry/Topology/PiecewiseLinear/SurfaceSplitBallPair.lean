@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 
-@[expose] public section
+public section
 
 open Set Topology
 

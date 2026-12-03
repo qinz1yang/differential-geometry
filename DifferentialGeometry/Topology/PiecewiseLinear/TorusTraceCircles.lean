@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
 public import DifferentialGeometry.Topology.Homology.CircleHomology
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

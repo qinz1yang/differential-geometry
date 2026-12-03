@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
-@[expose] public section
+public section
 
 noncomputable section
 

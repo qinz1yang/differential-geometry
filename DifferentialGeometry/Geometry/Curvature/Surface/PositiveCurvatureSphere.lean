@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiv
 public import DifferentialGeometry.Topology.Manifold.Orientation
 public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

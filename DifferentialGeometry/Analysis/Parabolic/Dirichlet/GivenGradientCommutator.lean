@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficient
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 
-@[expose] public section
+public section
 
 section
 

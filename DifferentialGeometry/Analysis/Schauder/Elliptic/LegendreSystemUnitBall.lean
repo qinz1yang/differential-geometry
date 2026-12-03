@@ -28,7 +28,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Holder.Derivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

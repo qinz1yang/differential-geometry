@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTrace
 
-@[expose] public section
+public section
 
 open Set Topology
 

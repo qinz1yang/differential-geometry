@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Order.WellFounded
 public import DifferentialGeometry.Topology.Simplex.Coordinates
 
-@[expose] public section
+public section
 
 namespace Convexity.StdSimplex
 

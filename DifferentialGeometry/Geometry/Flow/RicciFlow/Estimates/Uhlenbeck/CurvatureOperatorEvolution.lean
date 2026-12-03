@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpe
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Naturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.PulledCurvatureEvolution
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

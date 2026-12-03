@@ -4,7 +4,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 public import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

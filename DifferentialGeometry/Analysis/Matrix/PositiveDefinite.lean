@@ -4,7 +4,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlow
 public import DifferentialGeometry.Topology.FirstHit
 public import DifferentialGeometry.Topology.Flow.Lyapunov
 
-@[expose] public section
+public section
 
 open Set Filter
 

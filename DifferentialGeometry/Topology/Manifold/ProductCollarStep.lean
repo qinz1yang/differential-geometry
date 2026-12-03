@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.CollarSeparator
 public import DifferentialGeometry.Topology.Manifold.CollarStep
 public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

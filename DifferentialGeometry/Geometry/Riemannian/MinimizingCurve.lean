@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

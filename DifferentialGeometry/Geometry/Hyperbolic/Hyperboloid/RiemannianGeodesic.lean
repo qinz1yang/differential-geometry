@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
 
-@[expose] public section
+public section
 
 noncomputable section
 

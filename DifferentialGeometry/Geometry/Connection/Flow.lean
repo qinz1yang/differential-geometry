@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.FlowJacobian
 
-@[expose] public section
+public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold

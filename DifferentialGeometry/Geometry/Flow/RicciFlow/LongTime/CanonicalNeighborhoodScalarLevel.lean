@@ -38,7 +38,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

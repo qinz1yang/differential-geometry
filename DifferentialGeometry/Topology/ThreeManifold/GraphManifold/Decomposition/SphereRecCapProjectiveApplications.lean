@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

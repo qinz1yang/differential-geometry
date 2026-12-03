@@ -11,9 +11,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositio
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

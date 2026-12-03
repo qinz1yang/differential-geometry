@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleCapNormalF
 public import DifferentialGeometry.Topology.SphereSeparation.SaddleCapClosingArc
 public import DifferentialGeometry.Topology.SphereSeparation.SaddleCapTransport
 
-@[expose] public section
+public section
 
 open Set Metric Manifold Schoenflies
 open scoped ContDiff Manifold Topology

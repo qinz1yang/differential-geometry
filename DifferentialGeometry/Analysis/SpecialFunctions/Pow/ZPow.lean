@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

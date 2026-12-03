@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

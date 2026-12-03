@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardPrimes
 public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

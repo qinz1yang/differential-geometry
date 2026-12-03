@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

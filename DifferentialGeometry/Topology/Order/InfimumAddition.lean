@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Monoid.WithTop
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
-@[expose] public section
+public section
 
 namespace WithTop
 

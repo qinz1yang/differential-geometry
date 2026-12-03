@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSingleTraceRe
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingleTraceMotion
 
-@[expose] public section
+public section
 
 open Function Set Topology
 

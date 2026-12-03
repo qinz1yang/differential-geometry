@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 section
 

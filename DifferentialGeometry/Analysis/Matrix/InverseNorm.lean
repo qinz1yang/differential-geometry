@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

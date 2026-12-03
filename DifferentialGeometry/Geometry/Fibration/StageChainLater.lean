@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainLater.Defs
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import DifferentialGeometry.Geometry.Metric.UniformCutoff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

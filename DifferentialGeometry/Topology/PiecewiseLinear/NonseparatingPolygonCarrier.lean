@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBa
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 public import DifferentialGeometry.Topology.FundamentalGroup.Carrying
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped ContinuousMap

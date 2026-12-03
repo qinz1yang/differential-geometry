@@ -6,7 +6,7 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.LinearAlgebra.Basis.Bilinear
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-@[expose] public section
+public section
 
 section
 

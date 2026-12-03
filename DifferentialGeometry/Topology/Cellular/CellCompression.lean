@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Cellular.Cellular
 public import DifferentialGeometry.Topology.ClosedBall.RadialCompression
 public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

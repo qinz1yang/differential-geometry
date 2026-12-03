@@ -9,7 +9,7 @@ public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Topology.LocalDegree.ComplexPower
 public import DifferentialGeometry.Topology.LocalDegree.ComplexPowerCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

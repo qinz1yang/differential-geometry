@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CellPairBoundaryOrie
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrientationParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphIntoInverse
 
-@[expose] public section
+public section
 
 open Set
 

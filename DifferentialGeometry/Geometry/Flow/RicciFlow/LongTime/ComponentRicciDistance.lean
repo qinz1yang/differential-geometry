@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TimeSingularRicci
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

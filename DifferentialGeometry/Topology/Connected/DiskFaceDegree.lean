@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircl
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 public import DifferentialGeometry.Topology.Order.IntervalContinuation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

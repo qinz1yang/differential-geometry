@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalC
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
-@[expose] public section
+public section
 
 noncomputable section
 

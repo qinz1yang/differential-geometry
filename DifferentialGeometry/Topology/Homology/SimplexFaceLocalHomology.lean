@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.LocalGerm
 public import DifferentialGeometry.Topology.Simplex.FaceLocalHomeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
 
-@[expose] public section
+public section
 
 open scoped ContinuousMap
 

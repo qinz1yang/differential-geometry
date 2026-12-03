@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -32,7 +32,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

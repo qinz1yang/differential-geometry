@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
 
-@[expose] public section
+public section
 
 section
 

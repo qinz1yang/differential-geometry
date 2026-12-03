@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import DifferentialGeometry.Topology.PartitionOfUnity
 
-@[expose] public section
+public section
 
 section
 

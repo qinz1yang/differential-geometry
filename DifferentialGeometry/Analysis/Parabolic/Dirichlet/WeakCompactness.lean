@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSepar
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.MetricTransfer
 public import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzBufferCompleteness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

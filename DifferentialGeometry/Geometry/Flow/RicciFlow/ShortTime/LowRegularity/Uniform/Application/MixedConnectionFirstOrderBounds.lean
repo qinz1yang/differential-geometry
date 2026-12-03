@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBoun
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
 
-@[expose] public section
+public section
 
 open Metric Set Filter
 open scoped Topology

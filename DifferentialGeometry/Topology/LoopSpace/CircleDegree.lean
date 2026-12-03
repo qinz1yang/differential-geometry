@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

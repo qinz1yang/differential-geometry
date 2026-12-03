@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

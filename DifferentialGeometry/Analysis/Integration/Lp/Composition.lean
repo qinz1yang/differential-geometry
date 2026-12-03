@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
-@[expose] public section
+public section
 
 section
 

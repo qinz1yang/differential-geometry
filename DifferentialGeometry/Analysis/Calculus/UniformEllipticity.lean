@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Order.Floor
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 noncomputable section
 

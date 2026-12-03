@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

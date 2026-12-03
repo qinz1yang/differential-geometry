@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
-@[expose] public section
+public section
 
 noncomputable section
 

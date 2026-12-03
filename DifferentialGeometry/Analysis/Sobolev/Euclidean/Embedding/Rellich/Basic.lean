@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 public import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
 
-@[expose] public section
+public section
 
 noncomputable section
 

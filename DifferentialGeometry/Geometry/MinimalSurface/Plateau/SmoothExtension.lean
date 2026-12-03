@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
 public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

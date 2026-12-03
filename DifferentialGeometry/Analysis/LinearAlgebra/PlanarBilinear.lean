@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
 
-@[expose] public section
+public section
 
 section
 

@@ -9,7 +9,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Expone
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import DifferentialGeometry.Geometry.Curvature.PointPicking
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

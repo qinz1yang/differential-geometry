@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureCon
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

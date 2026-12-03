@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPropagation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PuncturedLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 
-@[expose] public section
+public section
 
 open Set
 

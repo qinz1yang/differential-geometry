@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Measure.Area.SmoothDensity
 
-@[expose] public section
+public section
 
 noncomputable section
 

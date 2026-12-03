@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainCentresEmpty
 public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroIsolationRow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

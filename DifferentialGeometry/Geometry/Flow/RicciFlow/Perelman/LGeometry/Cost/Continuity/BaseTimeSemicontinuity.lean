@@ -4,7 +4,7 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.BaseTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

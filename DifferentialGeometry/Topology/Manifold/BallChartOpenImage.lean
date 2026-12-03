@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

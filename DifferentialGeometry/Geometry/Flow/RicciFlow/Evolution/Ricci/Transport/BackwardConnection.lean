@@ -9,7 +9,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Conne
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-@[expose] public section
+public section
 
 section DeterminantBody
 

@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
-@[expose] public section
+public section
 
 noncomputable section
 

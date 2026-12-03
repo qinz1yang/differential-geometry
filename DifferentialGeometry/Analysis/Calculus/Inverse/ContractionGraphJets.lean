@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

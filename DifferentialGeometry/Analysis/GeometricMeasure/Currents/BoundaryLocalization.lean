@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Besicov
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.PolarRepresentation
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.VectorFunctionalEnvelope
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

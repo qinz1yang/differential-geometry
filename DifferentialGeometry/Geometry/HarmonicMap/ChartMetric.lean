@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 

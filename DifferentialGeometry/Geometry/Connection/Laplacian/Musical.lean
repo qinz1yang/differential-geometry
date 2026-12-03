@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.CotangentCovariantDerivat
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian

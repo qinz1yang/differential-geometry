@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Topology.Algebra.Group.IndexBound
 
-@[expose] public section
+public section
 
 namespace MulAction
 

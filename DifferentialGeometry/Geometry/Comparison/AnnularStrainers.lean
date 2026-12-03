@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStr
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
-@[expose] public section
+public section
 
 section
 

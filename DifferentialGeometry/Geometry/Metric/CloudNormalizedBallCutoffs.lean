@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

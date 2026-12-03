@@ -6,7 +6,7 @@ public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
 public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation.Split
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

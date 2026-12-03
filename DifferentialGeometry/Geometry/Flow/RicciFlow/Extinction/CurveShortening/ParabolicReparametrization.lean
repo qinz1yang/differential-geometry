@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

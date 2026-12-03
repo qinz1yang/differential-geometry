@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.InverseManifoldChain
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

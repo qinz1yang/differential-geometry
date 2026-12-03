@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.H0Defect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

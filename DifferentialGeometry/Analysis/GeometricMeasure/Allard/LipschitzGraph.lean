@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LipschitzApproximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessHeightEstimate
 
-@[expose] public section
+public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal

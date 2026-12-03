@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Isotopy
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

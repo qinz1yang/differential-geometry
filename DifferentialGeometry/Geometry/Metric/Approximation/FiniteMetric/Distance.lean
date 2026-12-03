@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

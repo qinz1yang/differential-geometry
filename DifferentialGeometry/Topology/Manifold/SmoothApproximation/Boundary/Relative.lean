@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeOpenness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

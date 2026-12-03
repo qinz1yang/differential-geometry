@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicSeamCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCrossing
 
-@[expose] public section
+public section
 
 open Set Topology
 

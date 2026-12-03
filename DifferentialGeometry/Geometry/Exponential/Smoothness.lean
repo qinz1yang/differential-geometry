@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

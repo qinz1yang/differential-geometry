@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 
-@[expose] public section
+public section
 
 open Set
 

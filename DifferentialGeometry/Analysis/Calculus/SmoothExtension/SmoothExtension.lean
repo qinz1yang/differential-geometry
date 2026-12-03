@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Topology.Separation.Basic
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff

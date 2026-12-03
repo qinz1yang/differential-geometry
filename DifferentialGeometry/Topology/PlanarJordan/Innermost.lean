@@ -10,7 +10,7 @@ public import Mathlib.Topology.Perfect
 public import DifferentialGeometry.External.Schoenflies.JordanClosed
 public import DifferentialGeometry.Topology.Connected.Loop
 
-@[expose] public section
+public section
 
 open Set
 

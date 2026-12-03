@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ChristoffelConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionEvaluation
 
-@[expose] public section
+public section
 
 noncomputable section
 

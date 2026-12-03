@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.TotallySplit
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuo
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 
-@[expose] public section
+public section
 
 noncomputable section
 

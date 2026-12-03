@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceEsse
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentSubsurfaceEmbedding
 
-@[expose] public section
+public section
 
 open Set Topology
 

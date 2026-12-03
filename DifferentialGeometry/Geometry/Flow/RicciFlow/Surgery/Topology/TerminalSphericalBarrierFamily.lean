@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import DifferentialGeometry.Topology.Order.ProperLevelSet
 
-@[expose] public section
+public section
 
 section
 

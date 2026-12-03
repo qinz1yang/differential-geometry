@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-@[expose] public section
+public section
 
 open Function MeasureTheory Module Set Filter
 open scoped ENNReal NNReal Bundle Manifold

@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

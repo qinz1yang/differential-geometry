@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 
-@[expose] public section
+public section
 
 section
 

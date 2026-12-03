@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 public import DifferentialGeometry.Geometry.Metric.Restriction
 public import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
 
-@[expose] public section
+public section
 
 noncomputable section
 

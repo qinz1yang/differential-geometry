@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

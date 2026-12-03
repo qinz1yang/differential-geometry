@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.HasGroupoid
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

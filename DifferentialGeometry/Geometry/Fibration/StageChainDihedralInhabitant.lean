@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowDihedralInhabitant
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

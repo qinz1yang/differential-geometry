@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

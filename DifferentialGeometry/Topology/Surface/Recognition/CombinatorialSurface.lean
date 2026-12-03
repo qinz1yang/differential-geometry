@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassific
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
-@[expose] public section
+public section
 
 open Set Topology
 

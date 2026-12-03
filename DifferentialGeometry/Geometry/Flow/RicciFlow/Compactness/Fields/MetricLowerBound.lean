@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

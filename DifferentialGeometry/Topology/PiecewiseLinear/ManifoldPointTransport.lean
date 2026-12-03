@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Homeomorph.Conjugate
 public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold

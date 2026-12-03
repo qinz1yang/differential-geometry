@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

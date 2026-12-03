@@ -7,7 +7,7 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

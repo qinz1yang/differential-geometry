@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
-@[expose] public section
+public section
 
 section
 

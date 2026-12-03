@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 
-@[expose] public section
+public section
 
 open Set
 

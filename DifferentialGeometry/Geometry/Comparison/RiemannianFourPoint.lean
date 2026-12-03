@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

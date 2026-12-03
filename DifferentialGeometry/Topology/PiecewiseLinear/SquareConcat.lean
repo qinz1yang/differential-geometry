@@ -39,7 +39,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
-@[expose] public section
+public section
 
 open Set
 

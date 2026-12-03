@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBallPair
 
-@[expose] public section
+public section
 
 open Set Topology
 

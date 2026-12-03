@@ -43,7 +43,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Topology.NhdsWithin
 
-@[expose] public section
+public section
 
 section LocalAncientFlowCompactness
 

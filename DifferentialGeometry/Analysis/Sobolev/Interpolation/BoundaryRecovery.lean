@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneSplin
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
 
-@[expose] public section
+public section
 
 section
 

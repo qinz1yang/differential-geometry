@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
 
-@[expose] public section
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

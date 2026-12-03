@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

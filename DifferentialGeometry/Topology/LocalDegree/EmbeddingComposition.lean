@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.OpenDomain
 
-@[expose] public section
+public section
 
 open CategoryTheory Set
 

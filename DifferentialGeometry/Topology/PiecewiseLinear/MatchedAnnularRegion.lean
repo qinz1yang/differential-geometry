@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularContactContro
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeRims
 public import DifferentialGeometry.Topology.PiecewiseLinear.MatchingAnnularBand
 
-@[expose] public section
+public section
 
 open Set
 

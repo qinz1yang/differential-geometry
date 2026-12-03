@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Connection.Associated
 public import DifferentialGeometry.Geometry.Metric.Associated
 
-@[expose] public section
+public section
 
 noncomputable section
 

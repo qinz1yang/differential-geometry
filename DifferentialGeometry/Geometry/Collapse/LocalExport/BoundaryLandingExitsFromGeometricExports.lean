@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimGlo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

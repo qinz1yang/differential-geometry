@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
-@[expose] public section
+public section
 
 open Set
 

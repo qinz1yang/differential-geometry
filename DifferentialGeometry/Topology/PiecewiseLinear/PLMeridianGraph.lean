@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMeridianClass
 
-@[expose] public section
+public section
 
 open Set DifferentialGeometry.Topology
 

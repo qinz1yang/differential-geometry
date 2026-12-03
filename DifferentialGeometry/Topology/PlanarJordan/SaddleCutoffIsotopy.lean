@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoff
 public import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
 
-@[expose] public section
+public section
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

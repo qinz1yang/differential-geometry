@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.RecenteringChart
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.NormalFrame
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

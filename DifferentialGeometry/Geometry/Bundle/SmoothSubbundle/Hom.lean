@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

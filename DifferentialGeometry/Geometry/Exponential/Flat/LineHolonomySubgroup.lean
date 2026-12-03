@@ -3,7 +3,7 @@ module
 public import Mathlib.GroupTheory.Index
 public import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

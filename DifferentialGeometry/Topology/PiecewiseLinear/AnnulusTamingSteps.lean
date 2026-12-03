@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialAnnulusSqueeze
 
-@[expose] public section
+public section
 
 open Set Metric Topology Manifold
 open scoped Manifold ContDiff

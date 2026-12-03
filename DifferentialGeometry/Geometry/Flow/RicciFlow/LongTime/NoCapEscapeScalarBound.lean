@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTrace
 
-@[expose] public section
+public section
 
 section
 

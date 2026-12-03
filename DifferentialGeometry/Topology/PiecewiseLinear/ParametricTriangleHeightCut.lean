@@ -9,11 +9,11 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleConvexification
 
-@[expose] public section
+public section
 
 section
 
-@[expose] public section
+public section
 
 open Set Topology
 

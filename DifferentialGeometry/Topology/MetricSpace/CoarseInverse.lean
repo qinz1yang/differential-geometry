@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace Metric
 

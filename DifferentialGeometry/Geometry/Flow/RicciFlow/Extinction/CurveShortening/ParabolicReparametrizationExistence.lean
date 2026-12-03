@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
 public import DifferentialGeometry.Geometry.Metric.Family.AddCircle
 
-@[expose] public section
+public section
 
 noncomputable section
 

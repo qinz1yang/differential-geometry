@@ -31,7 +31,7 @@ import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function Metric Manifold

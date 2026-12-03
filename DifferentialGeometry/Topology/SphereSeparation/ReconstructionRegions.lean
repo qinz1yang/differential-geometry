@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.SphereSeparation.SphereSides
 

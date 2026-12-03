@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Lean.Elab.Tactic.Omega
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

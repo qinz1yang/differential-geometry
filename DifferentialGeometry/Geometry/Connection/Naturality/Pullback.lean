@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

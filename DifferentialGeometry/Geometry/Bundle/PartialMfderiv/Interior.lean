@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

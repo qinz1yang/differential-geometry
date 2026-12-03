@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDeri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantTensorBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.TopDeviationBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

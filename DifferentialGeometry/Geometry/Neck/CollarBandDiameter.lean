@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Collar.CollarDiameter
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

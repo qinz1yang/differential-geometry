@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
 
-@[expose] public section
+public section
 
 open Filter Set InnerProductSpace
 open scoped Topology

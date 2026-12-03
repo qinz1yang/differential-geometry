@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-@[expose] public section
+public section
 
 noncomputable section
 

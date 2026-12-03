@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
 
-@[expose] public section
+public section
 
 section
 

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

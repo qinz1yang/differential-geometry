@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Cancellation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

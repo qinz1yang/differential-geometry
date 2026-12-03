@@ -54,7 +54,7 @@ public import Mathlib.Topology.Order.AtTopBotIxx
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTails
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 
-@[expose] public section
+public section
 
 open Set Topology
 

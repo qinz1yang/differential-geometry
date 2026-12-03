@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.TimeLift
 
-@[expose] public section
+public section
 
 section
 

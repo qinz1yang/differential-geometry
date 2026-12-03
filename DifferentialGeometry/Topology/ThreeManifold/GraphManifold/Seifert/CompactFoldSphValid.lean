@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

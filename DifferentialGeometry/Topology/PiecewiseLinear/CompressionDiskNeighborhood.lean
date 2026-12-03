@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

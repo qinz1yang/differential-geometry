@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskExtension
 
-@[expose] public section
+public section
 
 open Set
 

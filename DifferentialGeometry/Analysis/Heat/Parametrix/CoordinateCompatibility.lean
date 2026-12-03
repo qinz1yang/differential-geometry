@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Heat.Parametrix.Coefficient
 public import DifferentialGeometry.Analysis.Integration.RadialIntegral
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianCompatibility
 
-@[expose] public section
+public section
 
 section
 

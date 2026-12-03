@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

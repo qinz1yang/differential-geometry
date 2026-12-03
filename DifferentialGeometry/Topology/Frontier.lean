@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.Monotone
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

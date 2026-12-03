@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.LinearAlgebra.BilinearForm.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

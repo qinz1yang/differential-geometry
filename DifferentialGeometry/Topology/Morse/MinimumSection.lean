@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Morse.ConnectingOrbit
 public import DifferentialGeometry.Topology.Morse.SmoothNormalForm
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

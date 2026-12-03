@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Connected.RegularClosedComponents
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

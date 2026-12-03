@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.ExtremeValue
 public import DifferentialGeometry.Geometry.Curvature.RmNormBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

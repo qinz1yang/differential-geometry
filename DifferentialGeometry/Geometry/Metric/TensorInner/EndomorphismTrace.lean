@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Dual.Basis
 
-@[expose] public section
+public section
 
 noncomputable section
 

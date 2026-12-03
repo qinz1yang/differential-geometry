@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Christoffel
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

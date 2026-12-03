@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

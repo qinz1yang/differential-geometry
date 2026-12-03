@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Embedding.Extension
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold Topology

@@ -9,7 +9,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

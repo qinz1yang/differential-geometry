@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EmptyBoundaryManifol
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRelativeExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 
-@[expose] public section
+public section
 
 open Set Topology
 

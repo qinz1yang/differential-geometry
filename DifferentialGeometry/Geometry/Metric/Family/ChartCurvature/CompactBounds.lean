@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Pr
 public import DifferentialGeometry.Geometry.Metric.Product.ChartBounds
 public import DifferentialGeometry.Geometry.Metric.Compactness.BoundedGeometry
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff BigOperators

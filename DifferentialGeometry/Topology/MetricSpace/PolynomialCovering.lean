@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-@[expose] public section
+public section
 
 open scoped Topology ENNReal MeasureTheory
 open Set Filter Metric

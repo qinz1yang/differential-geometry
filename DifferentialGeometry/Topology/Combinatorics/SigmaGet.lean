@@ -4,7 +4,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.List.Nodup
 public import Mathlib.Logic.Pairwise
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Combinatorics
 

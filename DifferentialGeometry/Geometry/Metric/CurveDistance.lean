@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveLength
 public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
 public import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

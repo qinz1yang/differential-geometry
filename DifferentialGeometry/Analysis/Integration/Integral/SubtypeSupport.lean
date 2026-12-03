@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 

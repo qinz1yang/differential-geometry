@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
 
-@[expose] public section
+public section
 
 noncomputable section
 

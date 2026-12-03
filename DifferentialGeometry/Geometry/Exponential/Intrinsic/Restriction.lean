@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

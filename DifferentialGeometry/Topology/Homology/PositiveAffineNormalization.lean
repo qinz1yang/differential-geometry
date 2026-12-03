@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
 
-@[expose] public section
+public section
 
 noncomputable section
 

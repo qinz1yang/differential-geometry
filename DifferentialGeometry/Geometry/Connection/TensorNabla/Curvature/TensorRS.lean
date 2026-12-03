@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 public import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

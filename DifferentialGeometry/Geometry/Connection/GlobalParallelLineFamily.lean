@@ -5,7 +5,7 @@ public import Mathlib.Basic.Real.Sign
 public import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 noncomputable section
 

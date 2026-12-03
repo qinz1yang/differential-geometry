@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
-@[expose] public section
+public section
 
 section
 

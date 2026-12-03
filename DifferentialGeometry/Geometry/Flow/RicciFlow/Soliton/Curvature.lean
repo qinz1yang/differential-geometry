@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
 
-@[expose] public section
+public section
 
 noncomputable section
 

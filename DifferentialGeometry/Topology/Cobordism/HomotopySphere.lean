@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

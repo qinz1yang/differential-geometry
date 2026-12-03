@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
 public import DifferentialGeometry.Topology.Simplex.Sphere
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

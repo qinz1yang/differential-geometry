@@ -4,7 +4,7 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Geometry.Group.WordMetric
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
-@[expose] public section
+public section
 
 namespace Subgroup
 

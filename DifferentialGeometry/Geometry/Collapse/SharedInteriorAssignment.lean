@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

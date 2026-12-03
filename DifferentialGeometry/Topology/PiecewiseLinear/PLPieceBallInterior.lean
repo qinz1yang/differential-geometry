@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

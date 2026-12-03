@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Partia
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
 
-@[expose] public section
+public section
 
 
 set_option autoImplicit false

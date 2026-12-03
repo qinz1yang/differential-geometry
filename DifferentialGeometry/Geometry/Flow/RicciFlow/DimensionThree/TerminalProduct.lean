@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Line
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.TerminalRound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

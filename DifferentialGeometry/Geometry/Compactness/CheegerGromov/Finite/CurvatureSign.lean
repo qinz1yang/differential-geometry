@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

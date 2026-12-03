@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 
-@[expose] public section
+public section
 
 noncomputable section
 

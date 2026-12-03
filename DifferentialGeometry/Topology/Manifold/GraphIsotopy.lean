@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

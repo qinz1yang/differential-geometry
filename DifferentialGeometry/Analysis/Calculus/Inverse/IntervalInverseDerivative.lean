@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 section
 open Set

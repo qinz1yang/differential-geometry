@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Analysis.Normed.Module.Basic
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

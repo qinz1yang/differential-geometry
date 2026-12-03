@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAreaComparison
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

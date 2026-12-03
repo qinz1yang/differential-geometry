@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 
-@[expose] public section
+public section
 
 open Set
 

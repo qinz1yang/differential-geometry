@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric

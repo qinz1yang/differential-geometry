@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.PuncturedBoundaryAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 
-@[expose] public section
+public section
 
 noncomputable section
 

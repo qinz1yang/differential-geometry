@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
 public import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
-@[expose] public section
+public section
 
 noncomputable section
 

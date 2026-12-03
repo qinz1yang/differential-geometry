@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
 
-@[expose] public section
+public section
 
 open Set Topology
 

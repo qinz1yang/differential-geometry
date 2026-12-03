@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

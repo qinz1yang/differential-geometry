@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

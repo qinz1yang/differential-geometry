@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.KinkedBlockCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockTransfer
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

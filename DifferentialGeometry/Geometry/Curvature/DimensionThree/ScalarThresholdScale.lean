@@ -11,7 +11,7 @@ public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.ThresholdLocalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

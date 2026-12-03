@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.Christoffel
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

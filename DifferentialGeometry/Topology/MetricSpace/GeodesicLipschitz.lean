@@ -5,7 +5,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

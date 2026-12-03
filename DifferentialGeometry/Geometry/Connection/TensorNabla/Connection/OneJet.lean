@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 public import DifferentialGeometry.Analysis.Multilinear.Composition
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

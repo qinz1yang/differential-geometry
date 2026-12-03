@@ -9,7 +9,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Topology.Covering.SectionSplit
 
-@[expose] public section
+public section
 
 open Set unitInterval
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.WithTop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

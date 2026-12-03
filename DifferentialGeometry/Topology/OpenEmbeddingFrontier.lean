@@ -17,7 +17,7 @@ public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.FixedPoint.Brouwer
 
-@[expose] public section
+public section
 
 open Set
 

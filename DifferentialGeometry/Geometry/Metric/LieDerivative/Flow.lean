@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 import all DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 
-@[expose] public section
+public section
 
 noncomputable section
 

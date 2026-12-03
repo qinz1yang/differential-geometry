@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

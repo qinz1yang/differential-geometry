@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.ChainSupportCompact
 public import DifferentialGeometry.Topology.Homology.SpherePuncture
 public import DifferentialGeometry.Topology.Homology.Punctures.Euclidean
 
-@[expose] public section
+public section
 
 noncomputable section
 

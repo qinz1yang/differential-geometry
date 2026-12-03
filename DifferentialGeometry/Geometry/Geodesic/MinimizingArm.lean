@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

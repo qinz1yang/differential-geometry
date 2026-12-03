@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

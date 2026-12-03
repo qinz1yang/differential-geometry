@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

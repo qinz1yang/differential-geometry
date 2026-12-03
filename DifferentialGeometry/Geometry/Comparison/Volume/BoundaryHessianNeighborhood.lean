@@ -14,7 +14,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 
-@[expose] public section
+public section
 
 section BoundaryHessianCorrection
 

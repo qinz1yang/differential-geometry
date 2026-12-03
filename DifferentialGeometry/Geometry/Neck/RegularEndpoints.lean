@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.InwardCurve
 public import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

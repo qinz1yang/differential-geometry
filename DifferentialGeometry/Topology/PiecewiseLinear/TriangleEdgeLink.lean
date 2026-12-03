@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCapLink
 
-@[expose] public section
+public section
 
 section
 

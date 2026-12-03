@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ChartEquation
 public import DifferentialGeometry.Geometry.Metric.Pullback.ConvexBounds
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 
-@[expose] public section
+public section
 
 section
 

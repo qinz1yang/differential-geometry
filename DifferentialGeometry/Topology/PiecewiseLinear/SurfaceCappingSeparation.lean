@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.BoundaryReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalShell
 
-@[expose] public section
+public section
 
 open Set Topology
 

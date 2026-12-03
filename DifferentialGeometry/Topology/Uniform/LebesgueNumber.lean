@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Sets.Opens
 
-@[expose] public section
+public section
 
 open Set
 

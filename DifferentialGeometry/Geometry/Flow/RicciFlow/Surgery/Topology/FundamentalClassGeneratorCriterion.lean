@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassExiste
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 public import DifferentialGeometry.Topology.Homology.FundamentalClass
 
-@[expose] public section
+public section
 
 noncomputable section
 

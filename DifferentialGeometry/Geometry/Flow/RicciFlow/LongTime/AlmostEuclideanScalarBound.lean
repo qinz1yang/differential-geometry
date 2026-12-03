@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodVolumeDeficit
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

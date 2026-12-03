@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
 
-@[expose] public section
+public section
 
 noncomputable section
 

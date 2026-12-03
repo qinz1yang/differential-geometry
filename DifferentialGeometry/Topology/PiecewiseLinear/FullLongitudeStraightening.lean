@@ -38,7 +38,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
-@[expose] public section
+public section
 
 open Set
 

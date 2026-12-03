@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import Mathlib.Topology.Constructions
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Metric

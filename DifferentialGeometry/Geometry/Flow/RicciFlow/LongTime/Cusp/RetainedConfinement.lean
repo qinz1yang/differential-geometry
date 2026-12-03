@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
 public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
 
-@[expose] public section
+public section
 
 section SurvivorConfinementSource
 

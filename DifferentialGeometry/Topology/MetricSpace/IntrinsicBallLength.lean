@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallTopology
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

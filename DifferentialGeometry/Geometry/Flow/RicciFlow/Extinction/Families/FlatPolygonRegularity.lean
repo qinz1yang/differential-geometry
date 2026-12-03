@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.P
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
 public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 
-@[expose] public section
+public section
 
 section
 

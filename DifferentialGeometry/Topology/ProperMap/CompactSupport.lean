@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Maps.Proper.Basic
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

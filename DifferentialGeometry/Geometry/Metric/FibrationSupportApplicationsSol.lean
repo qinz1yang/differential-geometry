@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
 public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 public import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

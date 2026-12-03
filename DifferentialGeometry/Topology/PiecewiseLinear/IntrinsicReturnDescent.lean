@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceRimFiniteness
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDiskDescent
 
-@[expose] public section
+public section
 
 open Set Topology
 

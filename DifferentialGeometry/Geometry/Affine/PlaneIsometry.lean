@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Affine.MazurUlam
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 noncomputable section
 

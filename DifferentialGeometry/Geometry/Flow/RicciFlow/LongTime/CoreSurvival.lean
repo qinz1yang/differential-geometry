@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Crossi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
-@[expose] public section
+public section
 
 section
 

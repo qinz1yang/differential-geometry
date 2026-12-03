@@ -11,7 +11,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import DifferentialGeometry.Topology.Manifold.CornerRounding.RoundedMin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

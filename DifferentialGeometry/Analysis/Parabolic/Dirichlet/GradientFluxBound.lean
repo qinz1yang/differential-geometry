@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
 
-@[expose] public section
+public section
 
 noncomputable section
 

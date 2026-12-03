@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

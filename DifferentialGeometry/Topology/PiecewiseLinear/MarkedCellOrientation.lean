@@ -15,7 +15,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrientationParity
 public import Mathlib.Algebra.Field.ZMod
 
-@[expose] public section
+public section
 
 section
 open Set

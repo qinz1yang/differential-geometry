@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantD
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Elliptic

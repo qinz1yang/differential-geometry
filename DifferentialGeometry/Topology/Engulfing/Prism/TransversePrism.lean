@@ -4,7 +4,7 @@ public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Topology.Engulfing.Prism.Prism
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

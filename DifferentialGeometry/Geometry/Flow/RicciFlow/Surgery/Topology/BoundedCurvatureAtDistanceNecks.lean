@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

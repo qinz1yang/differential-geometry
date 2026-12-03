@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ExteriorPowerDuality
 public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

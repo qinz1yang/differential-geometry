@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskSplice
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.Relative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

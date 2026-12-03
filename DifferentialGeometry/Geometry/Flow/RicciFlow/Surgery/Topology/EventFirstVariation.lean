@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Manifold

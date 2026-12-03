@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

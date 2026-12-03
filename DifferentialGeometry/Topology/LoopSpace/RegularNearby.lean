@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
 
-@[expose] public section
+public section
 
 noncomputable section
 

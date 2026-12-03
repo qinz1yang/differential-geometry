@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.InverseTimeDerivative
 public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

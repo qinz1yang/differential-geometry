@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

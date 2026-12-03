@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRa
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

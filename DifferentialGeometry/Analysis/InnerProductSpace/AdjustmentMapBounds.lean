@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 
-@[expose] public section
+public section
 
 open Set
 

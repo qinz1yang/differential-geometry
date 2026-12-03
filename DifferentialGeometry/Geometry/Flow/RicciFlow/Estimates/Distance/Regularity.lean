@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
-@[expose] public section
+public section
 
 noncomputable section
 

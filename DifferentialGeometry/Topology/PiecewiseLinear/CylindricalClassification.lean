@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoun
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -34,7 +34,7 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Geometry.Connection.Koszul.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

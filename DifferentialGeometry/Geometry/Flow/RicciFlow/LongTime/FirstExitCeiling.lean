@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoreSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopScalarCeiling
 
-@[expose] public section
+public section
 section CeilingExtensionSource
 
 set_option autoImplicit false

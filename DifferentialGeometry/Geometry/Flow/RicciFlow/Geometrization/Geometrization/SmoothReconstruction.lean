@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.OrientedReconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

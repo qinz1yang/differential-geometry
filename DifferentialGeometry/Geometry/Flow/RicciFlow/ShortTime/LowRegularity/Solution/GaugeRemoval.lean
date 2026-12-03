@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.MovingMfderivContinuity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Pullback
 

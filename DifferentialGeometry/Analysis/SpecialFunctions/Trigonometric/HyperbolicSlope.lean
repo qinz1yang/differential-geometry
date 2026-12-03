@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Mul
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

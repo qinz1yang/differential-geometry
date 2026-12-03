@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 
-@[expose] public section
+public section
 
 open Set Function
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

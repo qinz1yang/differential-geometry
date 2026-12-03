@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
 public import DifferentialGeometry.Analysis.Sobolev.DifferenceQuotient.WeakDerivativeExistence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

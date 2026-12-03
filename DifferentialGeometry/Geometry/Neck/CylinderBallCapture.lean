@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 public import DifferentialGeometry.Geometry.Metric.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

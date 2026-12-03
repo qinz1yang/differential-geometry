@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.QuadraticConformalFactor
 
-@[expose] public section
+public section
 
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology

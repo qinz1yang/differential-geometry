@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinea
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspDef
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfPieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

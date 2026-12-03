@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.GraphBand
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

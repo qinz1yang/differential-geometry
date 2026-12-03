@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 public import DifferentialGeometry.Analysis.Calculus.LogGrowth
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
 

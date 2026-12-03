@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInv
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm.Defs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature

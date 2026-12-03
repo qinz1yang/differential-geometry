@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.ContinuousOn
 
-@[expose] public section
+public section
 
 section
 

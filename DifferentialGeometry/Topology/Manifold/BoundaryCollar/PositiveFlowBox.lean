@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Analysis.ODE.Flow.Box
 
-@[expose] public section
+public section
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff

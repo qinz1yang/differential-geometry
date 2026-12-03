@@ -42,7 +42,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ImmersionLiftReg
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
-@[expose] public section
+public section
 
 noncomputable section
 

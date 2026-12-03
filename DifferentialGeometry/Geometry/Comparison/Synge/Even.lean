@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
 public import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
 public import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
 
-@[expose] public section
+public section
 
 section
 noncomputable section

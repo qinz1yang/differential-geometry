@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
-@[expose] public section
+public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric

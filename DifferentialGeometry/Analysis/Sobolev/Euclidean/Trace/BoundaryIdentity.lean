@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
-@[expose] public section
+public section
 
 section
 

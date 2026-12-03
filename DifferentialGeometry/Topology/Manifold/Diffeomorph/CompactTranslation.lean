@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
-@[expose] public section
+public section
 
 open Set Function Manifold
 open scoped Topology ContDiff

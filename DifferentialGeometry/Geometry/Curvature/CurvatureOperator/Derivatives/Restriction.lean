@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

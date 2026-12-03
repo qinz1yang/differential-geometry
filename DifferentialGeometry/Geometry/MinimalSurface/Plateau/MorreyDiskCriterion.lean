@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLip
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

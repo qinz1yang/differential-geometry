@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowDiffeomo
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
 
-@[expose] public section
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

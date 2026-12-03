@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
 public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

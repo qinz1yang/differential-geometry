@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

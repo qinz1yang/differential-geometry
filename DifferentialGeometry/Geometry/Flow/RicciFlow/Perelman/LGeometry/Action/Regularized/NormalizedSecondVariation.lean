@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAcceler
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Manifold ContDiff Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Viscosity.ColeHopf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 open Filter

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 public import Mathlib.Algebra.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

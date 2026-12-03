@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
 public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle

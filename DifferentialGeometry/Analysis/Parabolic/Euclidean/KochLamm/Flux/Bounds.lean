@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Ne
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Scale
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Bounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

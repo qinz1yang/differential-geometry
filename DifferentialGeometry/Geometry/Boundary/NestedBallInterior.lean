@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.ParametrizationInterior
 public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
 public import DifferentialGeometry.Topology.Manifold.NestedBallShell
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Topology Manifold

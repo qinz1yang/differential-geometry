@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-@[expose] public section
+public section
 
 section
 

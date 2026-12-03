@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCove
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SurfaceSegmentSupport
 
-@[expose] public section
+public section
 
 open Set Filter Topology Metric
 open scoped ContDiff Manifold

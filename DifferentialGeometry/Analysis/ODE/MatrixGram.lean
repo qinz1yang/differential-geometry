@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.Topology.Instances.Matrix
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

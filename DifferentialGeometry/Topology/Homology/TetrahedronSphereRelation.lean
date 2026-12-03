@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Homology.FourSimplexTerminalFaces
 public import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
 public import DifferentialGeometry.Topology.Simplex.FourSimplexHomotopyRelation
 
-@[expose] public section
+public section
 
 noncomputable section
 

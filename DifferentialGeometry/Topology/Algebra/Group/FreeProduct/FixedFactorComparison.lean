@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteInde
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

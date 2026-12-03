@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Geometry.Curvature.UniversalCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

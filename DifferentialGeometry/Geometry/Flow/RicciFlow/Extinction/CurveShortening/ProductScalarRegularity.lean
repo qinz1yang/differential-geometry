@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
-@[expose] public section
+public section
 
 noncomputable section
 

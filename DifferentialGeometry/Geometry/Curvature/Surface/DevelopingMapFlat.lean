@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMap
 public import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
 public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

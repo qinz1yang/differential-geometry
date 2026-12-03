@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import Mathlib.Topology.Order.IntermediateValue
 import all DifferentialGeometry.Geometry.Neck.CompactDomain
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Neck (exists_compactDomain_of_cylinder_slab)
 

@@ -29,7 +29,7 @@ import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeC
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreInducedBoundaryOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OrientedFiniteCutCapGeometry
 
-@[expose] public section
+public section
 
 noncomputable section
 

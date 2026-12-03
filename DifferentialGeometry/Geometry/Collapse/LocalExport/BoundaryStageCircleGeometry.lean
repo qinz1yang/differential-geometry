@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCircleTrivialization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

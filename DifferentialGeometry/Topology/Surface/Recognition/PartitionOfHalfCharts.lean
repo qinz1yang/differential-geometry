@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponents
 public import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurve
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

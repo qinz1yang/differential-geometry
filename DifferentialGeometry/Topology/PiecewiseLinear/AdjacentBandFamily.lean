@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedOrderedBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity
 
-@[expose] public section
+public section
 
 open Set Topology
 

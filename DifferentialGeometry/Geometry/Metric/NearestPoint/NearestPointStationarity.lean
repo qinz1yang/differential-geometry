@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

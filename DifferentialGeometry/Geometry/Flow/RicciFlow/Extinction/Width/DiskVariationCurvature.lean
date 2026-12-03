@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 public import DifferentialGeometry.Geometry.Curvature.NegTraceRicci
 
-@[expose] public section
+public section
 
 noncomputable section
 

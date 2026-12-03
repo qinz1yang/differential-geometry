@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleL
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

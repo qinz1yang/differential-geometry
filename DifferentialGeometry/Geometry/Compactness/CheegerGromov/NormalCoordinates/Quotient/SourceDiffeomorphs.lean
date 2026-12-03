@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Compactness.EventualInjectivity
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Convergence
 
-@[expose] public section
+public section
 
 section
 

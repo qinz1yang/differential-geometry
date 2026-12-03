@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.S
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.Homothety
 
-@[expose] public section
+public section
 
 noncomputable section
 

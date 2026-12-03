@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfini
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankBounds
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

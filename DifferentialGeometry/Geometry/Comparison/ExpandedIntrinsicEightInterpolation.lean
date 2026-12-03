@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
 public import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
 
-@[expose] public section
+public section
 
 section
 

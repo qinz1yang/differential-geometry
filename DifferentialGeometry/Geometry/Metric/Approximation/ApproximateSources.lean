@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottAppr
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 public import DifferentialGeometry.Geometry.Measure.BallComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

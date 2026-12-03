@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

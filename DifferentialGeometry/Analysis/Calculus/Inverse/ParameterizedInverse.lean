@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.CompactModel
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

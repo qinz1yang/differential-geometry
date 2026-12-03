@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
 
-@[expose] public section
+public section
 
 noncomputable section
 

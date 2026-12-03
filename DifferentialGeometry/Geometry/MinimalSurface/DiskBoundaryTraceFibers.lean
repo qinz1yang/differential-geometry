@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.InducedDiskMetric
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnec
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

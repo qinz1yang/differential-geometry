@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BandGlobalization
 public import DifferentialGeometry.Topology.Diffeomorph.GraphLevelIsotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

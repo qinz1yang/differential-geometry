@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Smooth
 public import DifferentialGeometry.Topology.MetricSpace.ClosedBallRelativeDomain
 public import DifferentialGeometry.Topology.PlanarJordan.DiskAlternatingCross
 
-@[expose] public section
+public section
 
 section
 
@@ -153,7 +153,7 @@ end
 
 end
 
-@[expose] public section
+public section
 
 section
 

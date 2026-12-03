@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteProductPresentation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

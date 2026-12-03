@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Submersion
 public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

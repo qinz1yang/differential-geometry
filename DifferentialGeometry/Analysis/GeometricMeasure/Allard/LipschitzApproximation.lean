@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.AffineApproximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.LpMonotonicity
 
-@[expose] public section
+public section
 
 section
 

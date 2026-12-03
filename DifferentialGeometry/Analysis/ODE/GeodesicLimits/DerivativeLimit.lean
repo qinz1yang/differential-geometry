@@ -5,7 +5,7 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

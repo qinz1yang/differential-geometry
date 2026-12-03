@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 
-@[expose] public section
+public section
 
 open Set
 

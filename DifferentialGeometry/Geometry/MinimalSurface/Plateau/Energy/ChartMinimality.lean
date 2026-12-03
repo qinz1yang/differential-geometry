@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartC
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
 
-@[expose] public section
+public section
 
 section
 

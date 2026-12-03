@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients.Defs
 
-@[expose] public section
+public section
 
 section
 

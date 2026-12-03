@@ -11,7 +11,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.CategoryTheory.Map
 
-@[expose] public section
+public section
 
 open Set
 

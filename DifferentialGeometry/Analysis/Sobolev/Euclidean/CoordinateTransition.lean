@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 
-@[expose] public section
+public section
 
 section
 

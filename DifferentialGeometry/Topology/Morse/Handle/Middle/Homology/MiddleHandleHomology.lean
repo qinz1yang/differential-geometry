@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.ODE.HittingTime
 public import DifferentialGeometry.Topology.Flow.Deformation
 public import DifferentialGeometry.Topology.FiniteSet
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

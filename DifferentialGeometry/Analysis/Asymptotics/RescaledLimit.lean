@@ -6,7 +6,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
 
-@[expose] public section
+public section
 
 
 

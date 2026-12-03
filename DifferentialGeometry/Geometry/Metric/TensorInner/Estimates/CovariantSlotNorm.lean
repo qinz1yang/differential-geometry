@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
-@[expose] public section
+public section
 
 noncomputable section
 

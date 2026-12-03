@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-@[expose] public section
+public section
 
 noncomputable section
 

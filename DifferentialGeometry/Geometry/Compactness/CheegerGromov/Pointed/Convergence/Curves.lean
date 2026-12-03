@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Ray
 public import DifferentialGeometry.Geometry.Comparison.MinimizingRayBlowup
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

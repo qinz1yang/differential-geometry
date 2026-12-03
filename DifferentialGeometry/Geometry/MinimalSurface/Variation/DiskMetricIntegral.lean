@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.FamilyTimeBound
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
-@[expose] public section
+public section
 
 noncomputable section
 

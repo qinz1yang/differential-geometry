@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
 public import DifferentialGeometry.Topology.MetricSpace.ZeroSetSmallCoreCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

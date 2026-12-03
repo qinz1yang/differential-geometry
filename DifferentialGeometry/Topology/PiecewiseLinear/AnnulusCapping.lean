@@ -22,7 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnio
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 
-@[expose] public section
+public section
 
 section
 

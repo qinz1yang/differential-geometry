@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.Models
 public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

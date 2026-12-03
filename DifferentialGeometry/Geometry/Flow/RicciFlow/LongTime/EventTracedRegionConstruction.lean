@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalSurger
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -26,7 +26,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Algebra.Module.LocallyConvex
 import all Mathlib.Topology.MetricSpace.ProperSpace
 
-@[expose] public section
+public section
 
 section ChildCapGroupsMerge
 

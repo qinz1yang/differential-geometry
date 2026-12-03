@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

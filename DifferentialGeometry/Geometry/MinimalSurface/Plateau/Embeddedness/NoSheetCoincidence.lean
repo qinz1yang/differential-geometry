@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.ConformalHarmonicCoincidentGermClosure
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

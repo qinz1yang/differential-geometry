@@ -19,7 +19,7 @@ public import DifferentialGeometry.Analysis.Convex.CompactFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
 
-@[expose] public section
+public section
 
 section ConeFreeFace
 

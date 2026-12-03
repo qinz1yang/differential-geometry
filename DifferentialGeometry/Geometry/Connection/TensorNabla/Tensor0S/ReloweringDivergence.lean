@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -46,7 +46,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 noncomputable section
 

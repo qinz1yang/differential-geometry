@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Lipschitz
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Multiplicity
 
-@[expose] public section
+public section
 
 open Function MeasureTheory Module Set Filter
 open scoped ENNReal NNReal Topology

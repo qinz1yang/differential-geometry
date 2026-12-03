@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.OpenTarget
 
-@[expose] public section
+public section
 
 noncomputable section
 

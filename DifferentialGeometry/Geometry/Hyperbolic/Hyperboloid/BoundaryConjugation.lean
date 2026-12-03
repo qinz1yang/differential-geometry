@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
 
-@[expose] public section
+public section
 
 section
 

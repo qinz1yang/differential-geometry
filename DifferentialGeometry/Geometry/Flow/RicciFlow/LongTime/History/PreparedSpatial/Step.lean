@@ -29,7 +29,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRe
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

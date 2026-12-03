@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
 
-@[expose] public section
+public section
 
 section
 

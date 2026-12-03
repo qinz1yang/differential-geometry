@@ -11,7 +11,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Set
 
-@[expose] public section
+public section
 
 noncomputable section
 

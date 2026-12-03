@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapRegions
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapTransport
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

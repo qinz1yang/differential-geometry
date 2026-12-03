@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEqu
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
 public import Mathlib.Topology.UniformSpace.Uniformizable
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

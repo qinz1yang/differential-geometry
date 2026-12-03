@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingSpatia
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSeedFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedSpatialWindow
 
-@[expose] public section
+public section
 
 section
 

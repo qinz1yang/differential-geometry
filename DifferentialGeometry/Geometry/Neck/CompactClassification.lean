@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialClosedNeckTube
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

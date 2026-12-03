@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInd
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

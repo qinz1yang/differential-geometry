@@ -7,7 +7,7 @@ public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 
-@[expose] public section
+public section
 
 open Set
 

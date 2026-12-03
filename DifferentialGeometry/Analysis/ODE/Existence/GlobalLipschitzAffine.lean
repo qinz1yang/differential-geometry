@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 public import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

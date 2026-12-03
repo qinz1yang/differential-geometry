@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCompressi
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
 
-@[expose] public section
+public section
 
 section
 

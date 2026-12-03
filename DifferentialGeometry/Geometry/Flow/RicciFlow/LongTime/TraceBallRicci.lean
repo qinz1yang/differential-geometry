@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarDoubling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

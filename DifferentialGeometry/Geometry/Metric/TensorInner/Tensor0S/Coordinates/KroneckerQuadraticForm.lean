@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
-@[expose] public section
+public section
 
 namespace Matrix
 

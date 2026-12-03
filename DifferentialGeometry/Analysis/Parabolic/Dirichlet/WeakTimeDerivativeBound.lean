@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
 
-@[expose] public section
+public section
 
 noncomputable section
 

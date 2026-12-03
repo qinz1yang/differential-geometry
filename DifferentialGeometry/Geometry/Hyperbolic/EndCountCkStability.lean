@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.Stability
 import all DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

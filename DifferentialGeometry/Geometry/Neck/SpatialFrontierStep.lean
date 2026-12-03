@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialReturnAnnulus
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

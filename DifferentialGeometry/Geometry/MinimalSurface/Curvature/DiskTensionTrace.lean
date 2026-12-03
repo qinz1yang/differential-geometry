@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Basis.SMul
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

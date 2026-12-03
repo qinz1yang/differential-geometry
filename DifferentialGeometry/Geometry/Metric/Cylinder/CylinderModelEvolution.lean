@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.AffinePullback
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
-@[expose] public section
+public section
 
 open scoped EuclideanSpace
 

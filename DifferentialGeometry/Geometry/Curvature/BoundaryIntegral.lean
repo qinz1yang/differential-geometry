@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

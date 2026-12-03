@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

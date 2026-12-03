@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

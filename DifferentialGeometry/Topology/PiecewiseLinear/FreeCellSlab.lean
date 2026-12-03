@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFaceTransport
 
-@[expose] public section
+public section
 
 section
 

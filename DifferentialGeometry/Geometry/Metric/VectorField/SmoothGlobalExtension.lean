@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

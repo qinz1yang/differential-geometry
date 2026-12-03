@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal.RotationPlane
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

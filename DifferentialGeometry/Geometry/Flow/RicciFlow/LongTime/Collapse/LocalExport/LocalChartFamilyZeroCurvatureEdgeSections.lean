@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyAdaptedCircleCentresAndEdgeSections
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

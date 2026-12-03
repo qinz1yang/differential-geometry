@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanat
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
-@[expose] public section
+public section
 
 section
 

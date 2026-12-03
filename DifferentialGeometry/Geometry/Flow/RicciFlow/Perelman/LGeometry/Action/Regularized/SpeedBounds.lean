@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ge
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.Young
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

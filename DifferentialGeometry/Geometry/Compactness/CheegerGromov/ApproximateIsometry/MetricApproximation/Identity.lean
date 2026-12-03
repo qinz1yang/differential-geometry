@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

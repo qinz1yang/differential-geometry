@@ -11,7 +11,7 @@ public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
 
-@[expose] public section
+public section
 section AlmostIsometry
 
 set_option autoImplicit false

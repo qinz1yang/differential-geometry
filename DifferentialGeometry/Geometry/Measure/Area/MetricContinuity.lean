@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
 public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
 public import DifferentialGeometry.Geometry.Metric.FamilyComparison
 
-@[expose] public section
+public section
 
 noncomputable section
 

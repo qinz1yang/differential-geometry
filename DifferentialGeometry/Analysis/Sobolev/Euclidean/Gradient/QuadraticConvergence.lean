@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicon
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

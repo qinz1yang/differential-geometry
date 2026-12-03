@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Integration.Entropy.LogSobolev
 public import DifferentialGeometry.Analysis.Sobolev.L2Normalization
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

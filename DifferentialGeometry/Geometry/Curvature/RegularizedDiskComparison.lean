@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Conformal.DiskGauss
 public import DifferentialGeometry.Geometry.Conformal.RegularizedConformalDisk
 
-@[expose] public section
+public section
 
 noncomputable section
 

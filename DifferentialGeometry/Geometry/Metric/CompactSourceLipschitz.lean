@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 public import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
-@[expose] public section
+public section
 
 noncomputable section
 

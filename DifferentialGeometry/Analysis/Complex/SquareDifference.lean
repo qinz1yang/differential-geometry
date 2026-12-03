@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Ring.Basic
 public import Mathlib.Analysis.Complex.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

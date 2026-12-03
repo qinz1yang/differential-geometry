@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

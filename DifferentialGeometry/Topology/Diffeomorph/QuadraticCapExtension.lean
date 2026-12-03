@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothMax
 public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
 public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

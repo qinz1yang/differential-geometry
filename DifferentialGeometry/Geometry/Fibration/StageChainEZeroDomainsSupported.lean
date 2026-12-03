@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabita
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.FiniteMa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.VelocityAtNodes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.PiecewiseC1
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

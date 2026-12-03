@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Boundary.StrictExteriorBall
 public import DifferentialGeometry.Topology.MetricSpace.FrontierBall
 public import DifferentialGeometry.Analysis.Elliptic.Harmonic.GradientEstimate
 
-@[expose] public section
+public section
 
 section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCore
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

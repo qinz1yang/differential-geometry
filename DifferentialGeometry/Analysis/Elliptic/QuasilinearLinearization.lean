@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 public import DifferentialGeometry.Analysis.PDE.Quasilinear.Linearization
 
-@[expose] public section
+public section
 
 section
 

@@ -19,7 +19,7 @@ public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 
-@[expose] public section
+public section
 
 open Set Topology
 

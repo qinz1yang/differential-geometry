@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FiniteMassBoundary
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.ProductHomotopy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.TangentialDifferential
-@[expose] public section
+public section
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open MeasureTheory Filter Set Metric
 open scoped ENNReal NNReal _root_.Topology

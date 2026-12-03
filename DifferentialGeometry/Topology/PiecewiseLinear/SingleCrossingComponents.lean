@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
 
-@[expose] public section
+public section
 
 section
 

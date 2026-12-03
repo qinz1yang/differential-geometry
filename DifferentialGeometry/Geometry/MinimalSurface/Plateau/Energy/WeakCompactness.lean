@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-@[expose] public section
+public section
 
 noncomputable section
 

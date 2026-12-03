@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

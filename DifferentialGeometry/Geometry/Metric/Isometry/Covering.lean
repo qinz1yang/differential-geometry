@@ -5,7 +5,7 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 
-@[expose] public section
+public section
 
 namespace IsometryEquiv
 

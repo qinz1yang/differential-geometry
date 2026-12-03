@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EigenvectorAxisEst
 public import DifferentialGeometry.Analysis.InnerProductSpace.LeastEigenvalueGap
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace

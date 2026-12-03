@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 public import DifferentialGeometry.Topology.Order.Iteration
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

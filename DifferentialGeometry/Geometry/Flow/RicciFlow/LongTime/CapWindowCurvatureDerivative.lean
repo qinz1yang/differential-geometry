@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.DerivativeNormScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedCapWindowUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

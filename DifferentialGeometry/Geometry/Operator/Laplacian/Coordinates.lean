@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

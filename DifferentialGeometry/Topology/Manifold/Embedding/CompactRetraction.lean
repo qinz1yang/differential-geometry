@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.LocalCollapse
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 section
 

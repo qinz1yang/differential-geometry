@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleS
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Isotopy
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.PairRemoval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

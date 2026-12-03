@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import DifferentialGeometry.Geometry.Bundle.Section
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SurfaceSimplicialSkeleton
 public import DifferentialGeometry.Topology.Manifold.SurfaceTriangleReplacement
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold

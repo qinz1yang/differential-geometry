@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.JetBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

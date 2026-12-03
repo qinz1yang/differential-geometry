@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 public import DifferentialGeometry.Topology.Homology.SphereNullity
 public import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyInverse
 
-@[expose] public section
+public section
 
 noncomputable section
 

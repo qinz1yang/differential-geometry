@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

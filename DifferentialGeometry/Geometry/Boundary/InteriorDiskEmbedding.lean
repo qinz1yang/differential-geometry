@@ -26,7 +26,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
 public import DifferentialGeometry.Topology.Manifold.Embedding.CrossModel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

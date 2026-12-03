@@ -21,7 +21,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Connection.Hessian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

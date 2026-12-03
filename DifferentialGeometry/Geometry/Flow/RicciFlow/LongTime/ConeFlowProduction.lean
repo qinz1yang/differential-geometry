@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscape
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

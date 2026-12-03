@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnio
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

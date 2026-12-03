@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Bundle.OrthogonalRightInverse
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

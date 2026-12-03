@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import DifferentialGeometry.Topology.Homology.FieldHurewiczOne
 
-@[expose] public section
+public section
 
 open scoped IsMulCommutative
 

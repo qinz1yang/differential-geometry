@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariati
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

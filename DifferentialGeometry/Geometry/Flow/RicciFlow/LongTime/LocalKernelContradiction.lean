@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRerunKernel
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

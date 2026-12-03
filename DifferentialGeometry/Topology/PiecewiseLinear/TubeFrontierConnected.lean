@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighb
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
 public import DifferentialGeometry.Topology.Connected.TubeComplement
 
-@[expose] public section
+public section
 
 open Set Topology
 

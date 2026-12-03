@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

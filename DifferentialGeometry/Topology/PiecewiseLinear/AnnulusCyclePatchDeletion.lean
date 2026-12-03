@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegionInSolidTorus
 
-@[expose] public section
+public section
 
 open Set Topology
 

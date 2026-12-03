@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Geodesic.AffineUpperSupport
 public import DifferentialGeometry.Geometry.Geodesic.ChartInitialVelocity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartVelocityBound
 
-@[expose] public section
+public section
 
 noncomputable section
 

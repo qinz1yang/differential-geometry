@@ -9,7 +9,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

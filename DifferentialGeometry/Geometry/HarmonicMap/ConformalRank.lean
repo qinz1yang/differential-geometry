@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Complex.Module
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
 
-@[expose] public section
+public section
 
 noncomputable section
 

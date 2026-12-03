@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarPointSeparatingNeckFrontier
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

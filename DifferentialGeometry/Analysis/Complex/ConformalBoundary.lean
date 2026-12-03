@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 
-@[expose] public section
+public section
 
 section
 open Set Filter

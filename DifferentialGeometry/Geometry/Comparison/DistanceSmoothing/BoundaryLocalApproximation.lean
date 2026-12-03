@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormM
 public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
 public import DifferentialGeometry.Geometry.Metric.EuclideanChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

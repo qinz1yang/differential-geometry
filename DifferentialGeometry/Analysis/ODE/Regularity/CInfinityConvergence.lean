@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
 public import DifferentialGeometry.Analysis.ODE.Stability.Tube
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

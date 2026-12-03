@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 public import DifferentialGeometry.Topology.Manifold.Boundary
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

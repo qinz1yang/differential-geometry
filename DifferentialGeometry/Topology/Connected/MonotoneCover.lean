@@ -4,7 +4,7 @@ public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

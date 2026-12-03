@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlo
 public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

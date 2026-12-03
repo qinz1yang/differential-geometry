@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Ca
 public import DifferentialGeometry.Geometry.Metric.TerminalLocalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

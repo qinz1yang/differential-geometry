@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
 public import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
 public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCa
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
 public import DifferentialGeometry.Topology.Schoenflies.CrosscutSeparation
 
-@[expose] public section
+public section
 
 section
 

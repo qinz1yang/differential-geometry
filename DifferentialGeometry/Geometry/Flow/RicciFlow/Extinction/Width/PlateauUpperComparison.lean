@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

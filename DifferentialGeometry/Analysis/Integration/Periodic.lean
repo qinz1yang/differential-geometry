@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 
-@[expose] public section
+public section
 
 open Set MeasureTheory
 open scoped ContDiff Topology

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilingBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelLocalCanonicalCutoffSupplyFromWindowEstimates
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

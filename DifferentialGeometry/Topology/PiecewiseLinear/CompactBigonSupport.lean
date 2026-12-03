@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossin
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 
-@[expose] public section
+public section
 
 open Set Topology
 

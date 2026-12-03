@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBranchChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
-@[expose] public section
+public section
 
 section
 

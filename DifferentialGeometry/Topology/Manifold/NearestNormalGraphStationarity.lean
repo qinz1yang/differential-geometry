@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalGraphStationarity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

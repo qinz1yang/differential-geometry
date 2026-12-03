@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology ContDiff Manifold

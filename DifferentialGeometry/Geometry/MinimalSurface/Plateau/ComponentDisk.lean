@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDif
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
 public import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
 
-@[expose] public section
+public section
 
 noncomputable section
 

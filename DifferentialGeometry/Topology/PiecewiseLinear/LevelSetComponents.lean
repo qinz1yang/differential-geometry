@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

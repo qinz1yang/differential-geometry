@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Bounde
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyDecay
 
-@[expose] public section
+public section
 
 section
 

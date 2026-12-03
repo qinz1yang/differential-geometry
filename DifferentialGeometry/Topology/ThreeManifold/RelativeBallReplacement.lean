@@ -18,7 +18,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 
 open Set Metric Manifold

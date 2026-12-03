@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Topology.Manifold.TransverseFlow
 public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

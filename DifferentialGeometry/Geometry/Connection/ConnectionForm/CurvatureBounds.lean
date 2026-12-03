@@ -4,7 +4,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
 public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

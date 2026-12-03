@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Linear
 
-@[expose] public section
+public section
 
 open Function MeasureTheory Module Set
 open scoped ENNReal

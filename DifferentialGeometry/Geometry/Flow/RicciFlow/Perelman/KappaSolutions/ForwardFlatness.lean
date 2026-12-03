@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

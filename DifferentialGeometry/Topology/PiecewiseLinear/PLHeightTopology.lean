@@ -47,7 +47,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSectionDecompo
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeFreeDiskCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
 
-@[expose] public section
+public section
 
 section HeightCone
 

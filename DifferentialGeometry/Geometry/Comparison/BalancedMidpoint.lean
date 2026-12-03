@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Hyper
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 public import DifferentialGeometry.Topology.MetricSpace.BalancedMidpoint
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

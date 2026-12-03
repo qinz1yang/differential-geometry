@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
 
-@[expose] public section
+public section
 
 open Set Topology
 

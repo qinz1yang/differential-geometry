@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.LoopSpace.FiniteSelfIntersections
 public import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
 public import DifferentialGeometry.Topology.LoopSpace.TransversePerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 

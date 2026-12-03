@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.JacobiJets
 public import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
 
-@[expose] public section
+public section
 
 noncomputable section
 

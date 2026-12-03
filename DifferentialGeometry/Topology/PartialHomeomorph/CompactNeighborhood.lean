@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.PartialHomeomorph.Defs
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 namespace PartialHomeomorph
 

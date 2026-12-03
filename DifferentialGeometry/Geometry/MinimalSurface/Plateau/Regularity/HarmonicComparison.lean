@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HarmonicReplacement
 public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

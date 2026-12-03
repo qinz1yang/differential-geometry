@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SimplicialSet.EulerCharacteristic
 public import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

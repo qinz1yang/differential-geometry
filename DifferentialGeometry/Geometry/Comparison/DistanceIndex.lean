@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

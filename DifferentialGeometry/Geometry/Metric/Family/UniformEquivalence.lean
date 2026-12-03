@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
-@[expose] public section
+public section
 
 noncomputable section
 

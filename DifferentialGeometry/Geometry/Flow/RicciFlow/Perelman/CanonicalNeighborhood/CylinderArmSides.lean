@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

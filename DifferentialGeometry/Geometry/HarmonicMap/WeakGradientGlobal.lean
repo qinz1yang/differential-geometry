@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
 public import DifferentialGeometry.Analysis.Integration.Measure.RestrictLocally
 
-@[expose] public section
+public section
 
 noncomputable section
 

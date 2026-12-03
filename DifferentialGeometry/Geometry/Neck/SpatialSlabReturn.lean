@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarComponent
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

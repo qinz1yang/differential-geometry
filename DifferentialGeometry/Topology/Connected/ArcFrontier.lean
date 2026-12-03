@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.UnitInterval
 
-@[expose] public section
+public section
 
 open Set
 

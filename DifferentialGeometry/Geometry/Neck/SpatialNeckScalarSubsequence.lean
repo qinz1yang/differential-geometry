@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardComparison
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 

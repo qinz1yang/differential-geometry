@@ -12,9 +12,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiabi
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

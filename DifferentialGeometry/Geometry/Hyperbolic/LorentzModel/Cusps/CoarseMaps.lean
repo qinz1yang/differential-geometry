@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeomet
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.EquivariantGluing
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.InverseMaps
 
-@[expose] public section
+public section
 
 noncomputable section
 

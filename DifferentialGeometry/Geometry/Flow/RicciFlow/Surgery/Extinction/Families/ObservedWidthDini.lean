@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.O
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedComparisonRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

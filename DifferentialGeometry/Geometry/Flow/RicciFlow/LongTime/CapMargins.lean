@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckLevelDistance
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

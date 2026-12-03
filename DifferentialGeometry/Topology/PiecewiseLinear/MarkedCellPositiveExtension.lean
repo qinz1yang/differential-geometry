@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereBoundaryExtension
 
-@[expose] public section
+public section
 
 section
 open Set

@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
-@[expose] public section
+public section
 
 open Set
 

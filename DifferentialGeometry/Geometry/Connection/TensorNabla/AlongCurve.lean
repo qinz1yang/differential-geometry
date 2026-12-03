@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

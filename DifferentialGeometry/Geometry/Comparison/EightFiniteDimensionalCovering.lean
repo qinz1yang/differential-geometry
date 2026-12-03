@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
 public import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

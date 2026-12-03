@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 
-@[expose] public section
+public section
 
 noncomputable section
 

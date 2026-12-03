@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

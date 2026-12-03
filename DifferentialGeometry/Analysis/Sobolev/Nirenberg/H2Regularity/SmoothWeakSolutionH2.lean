@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

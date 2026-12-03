@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallTraceAndRicciBounds
 
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

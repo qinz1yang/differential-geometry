@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

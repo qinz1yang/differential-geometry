@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.PrecisionMonotonicity
 public import DifferentialGeometry.Topology.Exhaustion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

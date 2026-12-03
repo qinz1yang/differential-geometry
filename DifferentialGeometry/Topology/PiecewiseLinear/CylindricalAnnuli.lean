@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCylindricalTopolog
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 
-@[expose] public section
+public section
 
 open Set
 

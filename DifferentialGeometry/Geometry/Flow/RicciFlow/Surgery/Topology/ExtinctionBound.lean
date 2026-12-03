@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Fini
 public import DifferentialGeometry.Analysis.Estimates.Telescoping
 public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

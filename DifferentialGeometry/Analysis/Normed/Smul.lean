@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 section
 

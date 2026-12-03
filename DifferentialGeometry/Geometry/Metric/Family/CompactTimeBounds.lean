@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 

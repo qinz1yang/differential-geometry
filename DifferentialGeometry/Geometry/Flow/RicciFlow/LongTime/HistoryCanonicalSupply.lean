@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySuppl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
 public import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

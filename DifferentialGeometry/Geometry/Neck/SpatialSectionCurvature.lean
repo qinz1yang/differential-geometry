@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import Mathlib.Order.Zorn
 public import Mathlib.MeasureTheory.Covering.Vitali
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

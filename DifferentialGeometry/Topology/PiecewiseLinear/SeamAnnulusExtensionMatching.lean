@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 
-@[expose] public section
+public section
 
 open Set
 

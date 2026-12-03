@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 

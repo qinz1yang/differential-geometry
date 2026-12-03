@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Planar.CornerRounding
 public import DifferentialGeometry.Topology.Planar.PolygonVertexArcs
 public import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
 
-@[expose] public section
+public section
 
 open Set Metric Filter
 open scoped Topology

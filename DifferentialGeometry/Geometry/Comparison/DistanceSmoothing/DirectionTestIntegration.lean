@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDistanceDini
 public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

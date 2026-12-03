@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.DenselyOrdered
 public import DifferentialGeometry.Topology.Ends.CylindricalCore
 
-@[expose] public section
+public section
 
 noncomputable section
 

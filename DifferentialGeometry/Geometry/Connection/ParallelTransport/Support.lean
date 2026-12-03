@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
 public import DifferentialGeometry.Geometry.Metric.BundleSetDistance
 public import DifferentialGeometry.Analysis.Convex.DistanceSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 

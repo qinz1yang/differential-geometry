@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
 public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

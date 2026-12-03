@@ -12,7 +12,7 @@ public import Mathlib.GroupTheory.PushoutI
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
 
-@[expose] public section
+public section
 
 open Set Topology
 

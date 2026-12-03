@@ -32,7 +32,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Tactic.Ring.RingNF
 import all Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

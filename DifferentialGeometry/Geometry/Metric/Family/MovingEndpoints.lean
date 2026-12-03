@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
-@[expose] public section
+public section
 
 open Filter Manifold Set
 open scoped Manifold ContDiff Topology ENNReal

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Manifold ContDiff Topology

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLea
 public import DifferentialGeometry.Geometry.Curvature.SmoothRicciEigenpair
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

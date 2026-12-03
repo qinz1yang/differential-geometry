@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Topology.Sets.Opens
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

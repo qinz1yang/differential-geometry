@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

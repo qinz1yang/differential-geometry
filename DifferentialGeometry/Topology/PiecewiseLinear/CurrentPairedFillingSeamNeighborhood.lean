@@ -21,7 +21,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentFillingCrossingNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

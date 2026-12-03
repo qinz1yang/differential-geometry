@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.ENNRealComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
 public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricCurveDist
 
-@[expose] public section
+public section
 section
 
 open DifferentialGeometry.Analysis.Calculus

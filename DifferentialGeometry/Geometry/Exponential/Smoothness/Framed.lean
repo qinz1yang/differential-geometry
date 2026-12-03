@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
-@[expose] public section
+public section
 
 noncomputable section
 

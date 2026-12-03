@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Isoperimetric.Isope
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.RectifiabilityTheorem
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.Slicing
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology

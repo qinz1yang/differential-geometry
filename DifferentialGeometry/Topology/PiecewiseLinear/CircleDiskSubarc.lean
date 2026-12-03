@@ -11,9 +11,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleComplementaryA
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set
 

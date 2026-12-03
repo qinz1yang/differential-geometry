@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SIntrinsicChartCurryFactor
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

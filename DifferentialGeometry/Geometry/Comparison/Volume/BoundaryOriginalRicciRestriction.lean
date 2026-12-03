@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

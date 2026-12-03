@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold

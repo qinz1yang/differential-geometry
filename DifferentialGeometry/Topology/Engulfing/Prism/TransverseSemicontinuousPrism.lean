@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Engulfing.Prism.SemicontinuousPrism
 public import DifferentialGeometry.Topology.Engulfing.Prism.TransversePrism
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

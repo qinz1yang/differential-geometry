@@ -18,7 +18,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 
-@[expose] public section
+public section
 
 section
 

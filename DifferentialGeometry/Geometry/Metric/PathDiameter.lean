@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.CompactBall
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-@[expose] public section
+public section
 
 open Function
 open scoped Manifold ContDiff

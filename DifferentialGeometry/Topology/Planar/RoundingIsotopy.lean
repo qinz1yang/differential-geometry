@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
 public import DifferentialGeometry.Topology.Planar.CurveRounding
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

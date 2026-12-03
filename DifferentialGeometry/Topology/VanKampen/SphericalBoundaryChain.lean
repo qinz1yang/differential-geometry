@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VanKampen.CylindricalChainDomain
 public import DifferentialGeometry.Topology.VanKampen.SphereBoundaryInjection
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Ring.Commute
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section
 

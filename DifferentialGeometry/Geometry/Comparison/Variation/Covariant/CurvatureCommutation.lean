@@ -11,7 +11,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntervalIntegral
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

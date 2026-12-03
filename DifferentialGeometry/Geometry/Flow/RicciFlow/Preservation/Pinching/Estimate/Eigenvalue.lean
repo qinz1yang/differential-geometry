@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciPinching
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 

@@ -44,7 +44,7 @@ import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.Sequences
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff Topology
 

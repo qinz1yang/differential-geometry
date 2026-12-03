@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

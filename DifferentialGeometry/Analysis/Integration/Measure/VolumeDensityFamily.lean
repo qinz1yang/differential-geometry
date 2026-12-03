@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVari
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

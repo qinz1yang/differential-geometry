@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

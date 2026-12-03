@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
 public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridgeDisk
 
-@[expose] public section
+public section
 
 section CrossHalfPlaneChartsBody
 

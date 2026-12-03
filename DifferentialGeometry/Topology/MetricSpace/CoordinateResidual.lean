@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Normed.Lp.CoordinateCorrection
 public import DifferentialGeometry.Topology.MetricSpace.ResidualCorrection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

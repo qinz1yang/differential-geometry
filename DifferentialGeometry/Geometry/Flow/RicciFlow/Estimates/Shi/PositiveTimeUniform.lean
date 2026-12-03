@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Complet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

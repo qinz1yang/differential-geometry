@@ -42,7 +42,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold

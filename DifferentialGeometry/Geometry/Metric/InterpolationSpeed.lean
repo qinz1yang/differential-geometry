@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactDerivative
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.InterpolationBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

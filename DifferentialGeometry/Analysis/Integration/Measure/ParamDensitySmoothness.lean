@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Matrix.Normed
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Covering.SectionSplit
 public import DifferentialGeometry.Topology.FiberBundle.FiniteClosed
 public import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set

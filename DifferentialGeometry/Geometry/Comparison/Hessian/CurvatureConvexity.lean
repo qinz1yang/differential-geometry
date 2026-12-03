@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Metric
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
 
-@[expose] public section
+public section
 
 noncomputable section
 

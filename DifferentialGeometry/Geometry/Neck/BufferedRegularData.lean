@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.RegularEndpoints
 public import DifferentialGeometry.Geometry.Neck.ScaledPatch
 public import DifferentialGeometry.Topology.PartitionOfUnity.Locality
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

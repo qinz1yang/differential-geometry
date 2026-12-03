@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
 public import DifferentialGeometry.Analysis.Calculus.AffineShear
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

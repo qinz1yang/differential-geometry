@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

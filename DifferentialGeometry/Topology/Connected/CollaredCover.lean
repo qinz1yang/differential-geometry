@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.ClosedCover
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 
-@[expose] public section
+public section
 
 open Set
 

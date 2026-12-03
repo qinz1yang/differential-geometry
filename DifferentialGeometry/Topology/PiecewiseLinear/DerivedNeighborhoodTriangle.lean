@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodC
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodEdge
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSide
 
-@[expose] public section
+public section
 
 open Set
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

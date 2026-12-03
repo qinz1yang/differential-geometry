@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Linter.Style
 public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

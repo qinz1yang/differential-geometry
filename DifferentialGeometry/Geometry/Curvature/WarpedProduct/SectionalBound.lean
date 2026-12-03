@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Eu
 public import DifferentialGeometry.Topology.Manifold.ProductOrientation
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-@[expose] public section
+public section
 
 noncomputable section
 

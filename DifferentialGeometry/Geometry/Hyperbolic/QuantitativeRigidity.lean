@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
 import all DifferentialGeometry.Geometry.Hyperbolic.ThickPart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 public import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

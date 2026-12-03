@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalCollarReserve
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 section
 

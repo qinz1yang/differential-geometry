@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-@[expose] public section
+public section
 
 section
 

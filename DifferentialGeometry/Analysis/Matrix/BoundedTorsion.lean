@@ -9,7 +9,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 section
 

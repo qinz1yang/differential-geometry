@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.Matrix
 public import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
 public import DifferentialGeometry.Topology.UniformConvergence.Composition
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix.Norms.Elementwise
 

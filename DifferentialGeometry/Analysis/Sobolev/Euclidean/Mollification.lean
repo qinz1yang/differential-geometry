@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Localization
 
-@[expose] public section
+public section
 
 noncomputable section
 

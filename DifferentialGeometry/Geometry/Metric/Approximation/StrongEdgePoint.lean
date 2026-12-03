@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedIntervalTargetRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayTargetRescaling
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Metric

@@ -9,9 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteDerived
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphDualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 noncomputable section
 

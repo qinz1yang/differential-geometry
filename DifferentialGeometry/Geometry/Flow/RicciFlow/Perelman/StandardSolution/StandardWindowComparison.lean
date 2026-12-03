@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Filter Manifold TopologicalSpace DifferentialGeometry

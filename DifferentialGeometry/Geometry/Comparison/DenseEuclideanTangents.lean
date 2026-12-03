@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Comparison.TangentCone
 public import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

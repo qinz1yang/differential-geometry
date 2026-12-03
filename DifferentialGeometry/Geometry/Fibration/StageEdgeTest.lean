@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

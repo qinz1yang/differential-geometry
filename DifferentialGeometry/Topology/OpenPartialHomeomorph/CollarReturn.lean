@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.InteriorUnion
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 
-@[expose] public section
+public section
 
 open Set
 

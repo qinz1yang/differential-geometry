@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partitio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
 public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

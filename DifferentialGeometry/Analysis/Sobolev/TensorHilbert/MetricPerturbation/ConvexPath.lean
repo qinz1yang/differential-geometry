@@ -31,7 +31,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
-@[expose] public section
+public section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
 open DifferentialGeometry.Integral.L2

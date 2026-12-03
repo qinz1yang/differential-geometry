@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ZeroDerivative
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -10,7 +10,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 open Set Topology
 

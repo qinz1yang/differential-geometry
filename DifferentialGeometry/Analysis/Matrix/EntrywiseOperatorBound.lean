@@ -5,7 +5,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

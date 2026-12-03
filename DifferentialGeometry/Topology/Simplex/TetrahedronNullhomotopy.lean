@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
 public import DifferentialGeometry.Topology.Simplex.TetrahedronFill
 
-@[expose] public section
+public section
 
 noncomputable section
 

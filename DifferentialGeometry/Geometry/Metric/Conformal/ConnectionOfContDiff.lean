@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Di
 public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 public import DifferentialGeometry.Geometry.Metric.Evaluation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

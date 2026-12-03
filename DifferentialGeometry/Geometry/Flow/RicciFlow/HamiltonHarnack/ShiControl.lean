@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection
 

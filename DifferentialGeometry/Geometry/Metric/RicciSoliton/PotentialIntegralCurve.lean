@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.GradientFlow
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

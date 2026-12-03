@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
 public import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

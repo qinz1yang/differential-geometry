@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
 public import DifferentialGeometry.Geometry.Metric.WeightedLength
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

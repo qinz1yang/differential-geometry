@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborho
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCoverProjection
 
-@[expose] public section
+public section
 
 open Set Topology
 

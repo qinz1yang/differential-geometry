@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Topology.Embedding.CompactFrontier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

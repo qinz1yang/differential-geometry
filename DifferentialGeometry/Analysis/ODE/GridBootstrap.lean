@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

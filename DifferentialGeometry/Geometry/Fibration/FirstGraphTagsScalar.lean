@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

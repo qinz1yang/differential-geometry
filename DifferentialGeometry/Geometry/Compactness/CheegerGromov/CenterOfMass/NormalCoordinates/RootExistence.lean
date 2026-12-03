@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuratio
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseVelocityConvergence
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
 public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

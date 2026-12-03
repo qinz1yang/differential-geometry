@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.DefiningFunction
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
 
-@[expose] public section
+public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff

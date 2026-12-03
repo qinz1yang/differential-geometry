@@ -4,7 +4,7 @@ public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 
-@[expose] public section
+public section
 
 open Set Topology
 

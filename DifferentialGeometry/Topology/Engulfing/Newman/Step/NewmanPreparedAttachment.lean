@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstac
 public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerIteration
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanRefinementTransport
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

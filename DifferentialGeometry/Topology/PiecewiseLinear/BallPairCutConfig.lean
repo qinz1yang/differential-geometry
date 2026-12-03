@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.Star
 
-@[expose] public section
+public section
 
 section
 

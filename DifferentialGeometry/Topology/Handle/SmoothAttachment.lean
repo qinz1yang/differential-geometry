@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSepara
 public import DifferentialGeometry.Topology.Manifold.Gluing.ChartFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConcaveCornerChart
 
-@[expose] public section
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

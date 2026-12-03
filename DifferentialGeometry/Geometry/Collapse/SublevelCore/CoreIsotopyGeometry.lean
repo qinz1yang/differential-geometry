@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -22,7 +22,7 @@ noncomputable section
 
 section MovePointDistanceCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -169,7 +169,7 @@ end MovePointDistanceCore
 
 section MoveGradientBand
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -333,7 +333,7 @@ end MoveGradientBand
 
 section MoveFiniteCoreIsotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.CovariantJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Jets.CovariantDerivativeChartPeeling
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

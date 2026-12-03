@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.Calculus.MultilinearBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set

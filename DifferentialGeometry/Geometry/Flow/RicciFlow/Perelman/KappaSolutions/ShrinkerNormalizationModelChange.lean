@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization.Defs
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 
-@[expose] public section
+public section
 
 noncomputable section
 

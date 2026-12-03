@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-@[expose] public section
+public section
 
 noncomputable section
 

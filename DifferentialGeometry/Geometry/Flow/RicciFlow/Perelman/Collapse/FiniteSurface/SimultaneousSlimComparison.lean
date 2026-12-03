@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWith
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Topology.VectorBundle.Riemannian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

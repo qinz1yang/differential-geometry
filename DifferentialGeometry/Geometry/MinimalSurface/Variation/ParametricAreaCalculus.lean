@@ -8,7 +8,7 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

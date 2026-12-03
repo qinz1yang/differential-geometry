@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 
-@[expose] public section
+public section
 
 section
 set_option autoImplicit false

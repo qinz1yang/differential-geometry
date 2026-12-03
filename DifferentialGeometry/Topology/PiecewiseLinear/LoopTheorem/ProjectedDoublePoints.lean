@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

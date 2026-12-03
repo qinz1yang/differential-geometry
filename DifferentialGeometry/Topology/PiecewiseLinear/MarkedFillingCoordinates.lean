@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProd
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
 public import Mathlib.Algebra.Order.Ring.Star
 
-@[expose] public section
+public section
 
 open Set
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

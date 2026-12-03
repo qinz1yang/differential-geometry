@@ -5,7 +5,7 @@ public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

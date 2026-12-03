@@ -11,7 +11,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualFaceRestriction
 
-@[expose] public section
+public section
 
 open Set
 

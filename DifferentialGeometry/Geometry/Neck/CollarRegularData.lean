@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.ControlledCollarPatch
 public import DifferentialGeometry.Geometry.Neck.RegularEndpoints
 public import DifferentialGeometry.Topology.Ehresmann.BoundaryAnnulus
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoundCylinderPerturbation
 public import DifferentialGeometry.Geometry.Metric.AxisOperatorPerturbation
 public import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff

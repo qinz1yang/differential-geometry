@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.EuclideanBalls
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckWitnessExistence
 public import DifferentialGeometry.Geometry.Neck.UnboundedComponent
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

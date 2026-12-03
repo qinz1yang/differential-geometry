@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAr
 public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
-@[expose] public section
+public section
 
 noncomputable section
 

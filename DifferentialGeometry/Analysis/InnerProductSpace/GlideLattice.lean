@@ -6,7 +6,7 @@ public import Mathlib.GroupTheory.Archimedean
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Algebra.Module.ZLattice.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

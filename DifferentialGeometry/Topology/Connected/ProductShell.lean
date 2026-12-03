@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.Connected.Separation
 
-@[expose] public section
+public section
 
 open Set
 

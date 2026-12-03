@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.MetricSpace.Completion
 public import DifferentialGeometry.Topology.MetricSpace.VariationParametrization
 public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

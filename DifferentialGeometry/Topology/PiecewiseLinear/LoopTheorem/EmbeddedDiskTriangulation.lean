@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
 
-@[expose] public section
+public section
 
 open Set
 

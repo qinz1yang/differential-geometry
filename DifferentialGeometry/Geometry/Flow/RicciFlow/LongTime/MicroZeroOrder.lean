@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 public import DifferentialGeometry.Geometry.Curvature.ScalarLevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

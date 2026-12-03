@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPushO
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCircleDisk
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
-@[expose] public section
+public section
 
 section
 

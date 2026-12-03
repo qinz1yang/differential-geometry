@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 public import DifferentialGeometry.Analysis.Estimates.DivisionPerturbation
 
-@[expose] public section
+public section
 
 noncomputable section
 

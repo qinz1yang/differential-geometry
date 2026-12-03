@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeLow
 public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalScalarGapBallVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

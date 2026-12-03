@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCov
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

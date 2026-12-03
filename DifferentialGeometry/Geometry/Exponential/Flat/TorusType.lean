@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

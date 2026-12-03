@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coeffic
 public import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
 public import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
 
-@[expose] public section
+public section
 
 section
 

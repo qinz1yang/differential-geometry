@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 public import DifferentialGeometry.Topology.Connected.Component
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff

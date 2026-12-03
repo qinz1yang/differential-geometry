@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.NeckRotationCutCore
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold

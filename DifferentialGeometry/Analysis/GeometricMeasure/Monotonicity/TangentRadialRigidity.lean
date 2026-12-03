@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.StationaryMonotonicity
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure
 

@@ -32,7 +32,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceC
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

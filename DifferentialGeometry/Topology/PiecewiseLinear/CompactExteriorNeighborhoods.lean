@@ -21,7 +21,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupers
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceEnvelopes
 
-@[expose] public section
+public section
 
 section
 open Set

@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 namespace Finset
 

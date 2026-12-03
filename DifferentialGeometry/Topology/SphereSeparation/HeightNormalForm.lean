@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
 public import DifferentialGeometry.Topology.Morse.ModelTransport
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

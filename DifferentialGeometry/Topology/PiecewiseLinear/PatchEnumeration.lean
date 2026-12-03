@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TetraClaws
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraFaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraPaths
 
-@[expose] public section
+public section
 
 open Set
 

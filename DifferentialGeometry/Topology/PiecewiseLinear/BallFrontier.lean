@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 
-@[expose] public section
+public section
 
 open Set
 

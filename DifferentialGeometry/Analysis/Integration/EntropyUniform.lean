@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import DifferentialGeometry.Analysis.Integration.EntropyLp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

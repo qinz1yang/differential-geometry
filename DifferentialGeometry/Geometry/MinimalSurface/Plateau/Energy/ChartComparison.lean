@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
 
-@[expose] public section
+public section
 
 section
 

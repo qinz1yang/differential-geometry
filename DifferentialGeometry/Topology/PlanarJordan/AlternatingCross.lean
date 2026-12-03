@@ -6,7 +6,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.External.Schoenflies.JordanClosed
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
-@[expose] public section
+public section
 
 section
 

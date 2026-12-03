@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Normed.Module.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

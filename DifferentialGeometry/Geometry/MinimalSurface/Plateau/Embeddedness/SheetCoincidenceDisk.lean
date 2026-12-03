@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 public import DifferentialGeometry.Topology.Maps.SheetTransition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

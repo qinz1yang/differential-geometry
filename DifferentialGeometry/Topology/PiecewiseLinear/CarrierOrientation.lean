@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.LocalDegree.ChartParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConnectedCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentEdge
 
-@[expose] public section
+public section
 
 open Set Topology
 

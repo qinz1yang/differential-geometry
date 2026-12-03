@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Natural
 public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 public import Mathlib.Geometry.Manifold.Instances.Icc
 
-@[expose] public section
+public section
 
 noncomputable section
 

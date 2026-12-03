@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
 public import DifferentialGeometry.Topology.Quotient.Closed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

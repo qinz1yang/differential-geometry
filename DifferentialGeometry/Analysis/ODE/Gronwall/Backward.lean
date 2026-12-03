@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

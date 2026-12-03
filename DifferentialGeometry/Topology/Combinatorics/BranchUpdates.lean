@@ -4,7 +4,7 @@ public import Mathlib.Data.Nat.Nth
 public import Lean.Elab.Tactic.Omega
 public import Mathlib.Order.Monotone.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

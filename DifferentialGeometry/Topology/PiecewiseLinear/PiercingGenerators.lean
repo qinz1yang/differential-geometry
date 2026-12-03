@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.Metric.ProductSlice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

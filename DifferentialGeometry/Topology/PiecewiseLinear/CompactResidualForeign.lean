@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraHoles
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
 
-@[expose] public section
+public section
 
 open Set Topology
 

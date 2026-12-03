@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 
-@[expose] public section
+public section
 
 section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Derivatives.Local
 
-@[expose] public section
+public section
 
 
 namespace DifferentialGeometry.RicciFlow

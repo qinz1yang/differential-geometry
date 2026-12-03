@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
-@[expose] public section
+public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Set AlgebraicTopology

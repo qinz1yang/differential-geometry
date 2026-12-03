@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Analysis.Real.Sqrt
 
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped ENNReal

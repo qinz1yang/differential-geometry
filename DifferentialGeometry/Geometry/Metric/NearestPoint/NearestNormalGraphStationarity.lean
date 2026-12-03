@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoo
 public import DifferentialGeometry.Topology.Embedding.Lift
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

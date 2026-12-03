@@ -10,7 +10,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
-@[expose] public section
+public section
 
 noncomputable section
 

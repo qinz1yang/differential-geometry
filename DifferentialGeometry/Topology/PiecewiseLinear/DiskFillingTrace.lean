@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrient
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedDiskFilling
 
-@[expose] public section
+public section
 
 open Set Topology
 

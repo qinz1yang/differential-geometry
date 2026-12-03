@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresDiagonal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Calculus
 

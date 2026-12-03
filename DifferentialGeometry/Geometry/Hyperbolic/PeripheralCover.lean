@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 public import DifferentialGeometry.Geometry.Exponential.CartanHadamard
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTr
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

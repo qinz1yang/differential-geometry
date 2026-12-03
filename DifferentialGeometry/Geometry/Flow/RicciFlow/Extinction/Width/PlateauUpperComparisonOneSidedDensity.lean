@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 public import DifferentialGeometry.Topology.Order.LiminfSum
 
-@[expose] public section
+public section
 
 noncomputable section
 

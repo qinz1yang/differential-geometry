@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalInverti
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
 
-@[expose] public section
+public section
 
 section
 

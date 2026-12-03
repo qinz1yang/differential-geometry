@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 public import DifferentialGeometry.Geometry.Metric.BlockMap.DisjointSum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

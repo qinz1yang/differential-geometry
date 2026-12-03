@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

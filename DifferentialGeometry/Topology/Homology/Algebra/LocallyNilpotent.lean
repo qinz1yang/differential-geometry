@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Endomorphism
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

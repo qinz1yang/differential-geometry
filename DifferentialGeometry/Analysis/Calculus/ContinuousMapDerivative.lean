@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Topology.ContinuousMap.Compact
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

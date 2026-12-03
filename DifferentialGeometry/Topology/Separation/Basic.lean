@@ -4,7 +4,7 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Closure
 public import DifferentialGeometry.Topology.Closure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

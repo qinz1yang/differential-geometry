@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

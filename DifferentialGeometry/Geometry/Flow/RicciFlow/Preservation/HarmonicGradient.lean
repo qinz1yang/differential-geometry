@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Differentia
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
 public import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

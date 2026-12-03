@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 import all DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

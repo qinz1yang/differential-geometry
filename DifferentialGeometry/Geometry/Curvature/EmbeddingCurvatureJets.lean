@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

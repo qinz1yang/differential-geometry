@@ -5,7 +5,7 @@ public import Mathlib.Order.Hom.Set
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

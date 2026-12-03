@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Applications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

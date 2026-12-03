@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurve
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
 public import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

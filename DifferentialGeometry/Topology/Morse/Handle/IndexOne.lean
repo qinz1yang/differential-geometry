@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerIsolate
 public import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 
-@[expose] public section
+public section
 
 open Set Filter
 

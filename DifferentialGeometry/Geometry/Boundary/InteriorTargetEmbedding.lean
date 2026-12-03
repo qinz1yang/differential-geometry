@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

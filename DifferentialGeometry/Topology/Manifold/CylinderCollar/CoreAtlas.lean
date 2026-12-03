@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.CylinderCollar.AttachedSlab
 public import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

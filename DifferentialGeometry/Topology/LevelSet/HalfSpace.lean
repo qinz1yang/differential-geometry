@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.Ehresmann.ArcEndChart
 public import Mathlib.Topology.Order.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

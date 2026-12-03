@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

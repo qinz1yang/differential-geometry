@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ProductIsometry
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

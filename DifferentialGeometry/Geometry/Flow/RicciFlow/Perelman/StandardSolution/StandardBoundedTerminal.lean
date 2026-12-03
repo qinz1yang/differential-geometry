@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Metric.TerminalFamily
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

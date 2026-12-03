@@ -18,7 +18,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 
-@[expose] public section
+public section
 
 section
 

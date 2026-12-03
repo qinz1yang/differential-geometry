@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Matrix.Normed
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Group.Bounded
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff

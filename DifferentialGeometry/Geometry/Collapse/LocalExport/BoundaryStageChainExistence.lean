@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExist
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
 
-@[expose] public section
+public section
 
 section
 

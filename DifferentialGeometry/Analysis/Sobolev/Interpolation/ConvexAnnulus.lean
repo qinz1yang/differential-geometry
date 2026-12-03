@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
 
-@[expose] public section
+public section
 
 section
 

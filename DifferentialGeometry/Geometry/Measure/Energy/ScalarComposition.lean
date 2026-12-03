@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 
-@[expose] public section
+public section
 
 section
 

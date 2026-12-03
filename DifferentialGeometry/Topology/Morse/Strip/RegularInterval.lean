@@ -3,7 +3,7 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Manifold
 

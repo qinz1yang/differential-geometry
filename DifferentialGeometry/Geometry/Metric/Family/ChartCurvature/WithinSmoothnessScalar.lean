@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 
-@[expose] public section
+public section
 
 noncomputable section
 

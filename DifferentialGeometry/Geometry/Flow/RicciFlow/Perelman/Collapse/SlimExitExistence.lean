@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fib
 public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
 
-@[expose] public section
+public section
 
 section SlimArcExitWithSmoothEnds
 

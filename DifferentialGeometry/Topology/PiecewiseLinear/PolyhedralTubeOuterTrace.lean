@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 
-@[expose] public section
+public section
 
 open Set Topology
 

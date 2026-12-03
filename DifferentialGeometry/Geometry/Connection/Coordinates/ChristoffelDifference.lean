@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

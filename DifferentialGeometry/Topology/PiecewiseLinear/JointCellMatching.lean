@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPositiveEx
 public import DifferentialGeometry.Topology.PiecewiseLinear.PositiveReferenceMaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
 
-@[expose] public section
+public section
 
 open Set Topology
 

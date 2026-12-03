@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

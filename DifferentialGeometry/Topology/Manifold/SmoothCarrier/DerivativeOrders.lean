@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Sc
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 
-@[expose] public section
+public section
 
 section
 

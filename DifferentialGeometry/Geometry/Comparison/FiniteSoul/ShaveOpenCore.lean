@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteC
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
 public import DifferentialGeometry.Topology.MetricSpace.InfDist
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

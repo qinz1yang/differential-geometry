@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-@[expose] public section
+public section
 
 noncomputable section
 

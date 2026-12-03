@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter MeasureTheory

@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
 public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

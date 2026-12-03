@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
-@[expose] public section
+public section
 
 section
 

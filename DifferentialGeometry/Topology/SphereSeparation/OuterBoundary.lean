@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.SphereSeparation.CollarSide
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

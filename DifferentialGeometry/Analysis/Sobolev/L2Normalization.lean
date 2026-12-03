@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator

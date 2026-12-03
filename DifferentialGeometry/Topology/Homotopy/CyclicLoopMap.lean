@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 public import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

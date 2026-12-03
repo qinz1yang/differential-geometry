@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDi
 public import DifferentialGeometry.Geometry.Metric.UnitTangent.Compactness
 public import DifferentialGeometry.Topology.Metric.UniformMargin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

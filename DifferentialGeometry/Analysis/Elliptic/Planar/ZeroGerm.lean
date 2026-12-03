@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
-@[expose] public section
+public section
 
 section
 

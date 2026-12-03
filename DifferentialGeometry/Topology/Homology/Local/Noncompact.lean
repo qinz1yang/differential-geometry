@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Local.Injectivity
 public import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits
 open scoped ContinuousMap

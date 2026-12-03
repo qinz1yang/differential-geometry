@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

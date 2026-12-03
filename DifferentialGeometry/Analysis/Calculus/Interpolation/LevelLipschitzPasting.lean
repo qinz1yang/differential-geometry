@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Affine.Convex
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curve.TensorJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory Topology

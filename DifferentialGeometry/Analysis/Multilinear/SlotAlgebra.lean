@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

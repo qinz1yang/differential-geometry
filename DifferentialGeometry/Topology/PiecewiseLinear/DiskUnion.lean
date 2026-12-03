@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 
-@[expose] public section
+public section
 
 section PlanarDiskUnion
 

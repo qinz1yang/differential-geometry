@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
-@[expose] public section
+public section
 
 section
 

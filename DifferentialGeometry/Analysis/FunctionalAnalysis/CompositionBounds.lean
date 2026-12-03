@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 
-@[expose] public section
+public section
 
 noncomputable section
 

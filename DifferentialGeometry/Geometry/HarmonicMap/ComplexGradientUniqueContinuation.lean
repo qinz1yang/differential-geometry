@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientAnalyticG
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 public import DifferentialGeometry.Geometry.Manifold.ZeroDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

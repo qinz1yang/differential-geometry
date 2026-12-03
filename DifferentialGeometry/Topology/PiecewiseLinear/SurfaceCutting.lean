@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 
-@[expose] public section
+public section
 
 open Set Topology
 

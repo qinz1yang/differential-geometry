@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTrapping
 
-@[expose] public section
+public section
 
 open Set Topology
 

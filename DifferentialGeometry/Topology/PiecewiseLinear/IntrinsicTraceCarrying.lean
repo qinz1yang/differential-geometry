@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
 
-@[expose] public section
+public section
 
 open Set Topology
 

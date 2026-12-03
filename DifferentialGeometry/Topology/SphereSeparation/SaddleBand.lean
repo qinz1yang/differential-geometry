@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.HeightSection
 public import DifferentialGeometry.Topology.SphereSeparation.LevelSet
 import all DifferentialGeometry.Topology.Embedding.RegularLevelStraightening
 
-@[expose] public section
+public section
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology

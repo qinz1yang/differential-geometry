@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier.Defs
 public import DifferentialGeometry.Topology.StandardModel
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.TensorMetric

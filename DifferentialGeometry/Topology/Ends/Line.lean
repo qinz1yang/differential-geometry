@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ends.EscapingComponent
 public import DifferentialGeometry.Topology.Ends.FiniteEnds
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

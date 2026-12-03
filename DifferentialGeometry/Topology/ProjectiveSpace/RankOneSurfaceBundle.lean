@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

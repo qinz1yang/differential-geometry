@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Geometri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.StrongConvergence
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Analysis.Parabolic
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFam
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

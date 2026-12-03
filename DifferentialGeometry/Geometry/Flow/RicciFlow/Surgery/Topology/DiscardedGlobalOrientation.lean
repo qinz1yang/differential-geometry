@@ -18,7 +18,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.Ray
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold Bundle

@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold

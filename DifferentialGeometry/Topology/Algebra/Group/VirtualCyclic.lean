@@ -2,7 +2,7 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Tactic.Push
 
-@[expose] public section
+public section
 
 open Set
 

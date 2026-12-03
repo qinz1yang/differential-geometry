@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceStat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerNullSeamDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeamGenerators
 
-@[expose] public section
+public section
 
 open Set Topology
 

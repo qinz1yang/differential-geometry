@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.CapSupport
 public import DifferentialGeometry.Topology.Homology.MayerVietoris
 
-@[expose] public section
+public section
 
 noncomputable section
 

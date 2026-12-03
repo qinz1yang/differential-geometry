@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

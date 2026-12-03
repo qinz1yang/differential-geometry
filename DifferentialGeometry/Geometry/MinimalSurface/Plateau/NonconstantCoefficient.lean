@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.ConformalCoefficient
 
-@[expose] public section
+public section
 
 noncomputable section
 

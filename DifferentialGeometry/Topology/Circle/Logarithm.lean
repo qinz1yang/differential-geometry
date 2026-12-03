@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Circle
 

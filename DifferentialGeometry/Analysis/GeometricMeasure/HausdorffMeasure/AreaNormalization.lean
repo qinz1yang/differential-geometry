@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Weighted
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.EuclideanNormalization
 
-@[expose] public section
+public section
 
 open Function MeasureTheory Module Set
 open scoped ENNReal NNReal

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Attachment.Defs
 public import Mathlib.Analysis.Normed.Module.Connected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

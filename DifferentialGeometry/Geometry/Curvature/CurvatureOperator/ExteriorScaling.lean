@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-@[expose] public section
+public section
 
 noncomputable section
 

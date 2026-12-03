@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Algebra.Order.Star.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 section

@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

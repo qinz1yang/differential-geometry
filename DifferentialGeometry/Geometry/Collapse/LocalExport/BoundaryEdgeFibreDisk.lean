@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingSlice
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
 public import DifferentialGeometry.Topology.Fibration.Slice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

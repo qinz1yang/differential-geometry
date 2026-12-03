@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Topology.DiscreteSubset
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

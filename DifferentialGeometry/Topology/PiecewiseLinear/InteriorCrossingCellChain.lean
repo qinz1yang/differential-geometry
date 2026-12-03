@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaceLineC
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
 public import Mathlib.Topology.LocalAtTarget
 
-@[expose] public section
+public section
 
 section
 

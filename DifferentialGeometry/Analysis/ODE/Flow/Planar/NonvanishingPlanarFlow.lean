@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Compactness.UniformBounds
 public import Mathlib.Dynamics.Flow
 public import DifferentialGeometry.Topology.FixedPoint.PlanarDisk
 
-@[expose] public section
+public section
 
 open Set
 

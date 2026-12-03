@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.Fix
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

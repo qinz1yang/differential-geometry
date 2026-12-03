@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.FiniteDimensional.CompleteSpace
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

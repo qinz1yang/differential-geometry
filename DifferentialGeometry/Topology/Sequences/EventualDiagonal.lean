@@ -5,7 +5,7 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 namespace Filter
 

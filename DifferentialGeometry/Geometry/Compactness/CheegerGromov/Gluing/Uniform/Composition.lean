@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Identity
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-@[expose] public section
+public section
 
 noncomputable section
 

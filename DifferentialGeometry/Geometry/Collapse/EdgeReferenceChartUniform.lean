@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

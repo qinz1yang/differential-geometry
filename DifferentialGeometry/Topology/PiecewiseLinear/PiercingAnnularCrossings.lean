@@ -42,7 +42,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
 
-@[expose] public section
+public section
 
 open Set Topology
 

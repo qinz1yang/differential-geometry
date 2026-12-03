@@ -17,7 +17,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 
-@[expose] public section
+public section
 
 section
 

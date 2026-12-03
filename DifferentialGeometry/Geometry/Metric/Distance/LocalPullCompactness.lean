@@ -19,7 +19,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Order.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

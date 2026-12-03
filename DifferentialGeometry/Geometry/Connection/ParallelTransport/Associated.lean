@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexF
 public import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
 public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
 
-@[expose] public section
+public section
 
 noncomputable section
 

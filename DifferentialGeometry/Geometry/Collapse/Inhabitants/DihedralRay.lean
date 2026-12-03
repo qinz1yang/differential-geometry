@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

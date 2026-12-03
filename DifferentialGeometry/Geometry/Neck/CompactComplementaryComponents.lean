@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Manifold

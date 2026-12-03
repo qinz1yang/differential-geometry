@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSourc
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-@[expose] public section
+public section
 
 section
 

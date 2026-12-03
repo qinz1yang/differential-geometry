@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Covering.Quotient
 public import DifferentialGeometry.Topology.Covering.DeckMonodromy
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

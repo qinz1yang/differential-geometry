@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 
-@[expose] public section
+public section
 
 section CoreComponentBoundary
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Metric.VelocityComposition
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

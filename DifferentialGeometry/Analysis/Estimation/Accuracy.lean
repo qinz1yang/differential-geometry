@@ -5,7 +5,7 @@ public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

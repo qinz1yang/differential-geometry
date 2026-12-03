@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import DifferentialGeometry.Topology.Connected.Separation
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 

@@ -63,7 +63,7 @@ import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 section
 

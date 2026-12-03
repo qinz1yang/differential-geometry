@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 
-@[expose] public section
+public section
 
 noncomputable section
 

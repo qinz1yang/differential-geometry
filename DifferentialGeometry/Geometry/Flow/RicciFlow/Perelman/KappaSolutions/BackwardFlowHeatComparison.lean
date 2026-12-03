@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Viscosity.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChai
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceAnalyticFirstExit
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

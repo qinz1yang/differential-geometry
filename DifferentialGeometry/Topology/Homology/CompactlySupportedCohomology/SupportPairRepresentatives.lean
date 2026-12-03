@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
 
-@[expose] public section
+public section
 
 noncomputable section
 

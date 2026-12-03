@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTable
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

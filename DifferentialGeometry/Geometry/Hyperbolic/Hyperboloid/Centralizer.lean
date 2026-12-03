@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
 public import DifferentialGeometry.Topology.GroupAction.CompactLifting
 public import DifferentialGeometry.Geometry.Hyperbolic.Isometry.Axis
 
-@[expose] public section
+public section
 
 noncomputable section
 

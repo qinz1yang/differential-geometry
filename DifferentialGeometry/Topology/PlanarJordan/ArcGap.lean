@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.External.Schoenflies.Subarc
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 open Set
 

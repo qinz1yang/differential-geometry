@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.Corner
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

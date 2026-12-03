@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
 public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

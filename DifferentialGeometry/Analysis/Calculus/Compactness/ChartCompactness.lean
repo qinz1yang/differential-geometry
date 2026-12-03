@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

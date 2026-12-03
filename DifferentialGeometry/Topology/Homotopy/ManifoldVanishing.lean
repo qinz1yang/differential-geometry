@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Homotopy.Homeomorph
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
 public import DifferentialGeometry.Topology.Manifold.Small
 
-@[expose] public section
+public section
 
 noncomputable section
 

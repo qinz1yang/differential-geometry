@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapAbsorption
 public import DifferentialGeometry.Topology.SphereSeparation.FlatCapReconstruction
 
-@[expose] public section
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

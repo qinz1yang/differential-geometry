@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Basic
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Orientation
 
-@[expose] public section
+public section
 
 open Set Bundle Module DifferentialGeometry.ContinuousAlternatingMap
 open scoped Manifold ContDiff Topology

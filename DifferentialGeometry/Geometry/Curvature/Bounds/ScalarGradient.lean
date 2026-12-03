@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

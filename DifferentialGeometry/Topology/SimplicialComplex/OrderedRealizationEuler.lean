@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristi
 public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 public import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

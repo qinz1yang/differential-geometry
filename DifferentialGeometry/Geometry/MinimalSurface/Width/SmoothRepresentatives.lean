@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximati
 public import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 public import DifferentialGeometry.Topology.LoopSpace.RegularBounds
 
-@[expose] public section
+public section
 
 noncomputable section
 

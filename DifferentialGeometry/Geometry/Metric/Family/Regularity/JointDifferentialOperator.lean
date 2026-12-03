@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

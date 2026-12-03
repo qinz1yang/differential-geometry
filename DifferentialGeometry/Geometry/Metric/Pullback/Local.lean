@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.O
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

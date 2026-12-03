@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

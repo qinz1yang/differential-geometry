@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 

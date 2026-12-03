@@ -10,7 +10,7 @@ import all DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

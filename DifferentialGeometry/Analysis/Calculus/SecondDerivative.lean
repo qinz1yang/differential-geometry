@@ -3,7 +3,7 @@ module
 public import Batteries.Tactic.Alias
 public import Mathlib.Analysis.Calculus.DerivativeTest
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

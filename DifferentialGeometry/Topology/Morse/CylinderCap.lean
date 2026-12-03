@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.CylinderCap
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

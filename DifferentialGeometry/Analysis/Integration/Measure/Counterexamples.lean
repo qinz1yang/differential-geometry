@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

@@ -25,7 +25,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
 
-@[expose] public section
+public section
 
 open Set Topology
 

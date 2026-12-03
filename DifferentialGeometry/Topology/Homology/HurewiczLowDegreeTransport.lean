@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
 public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
 
-@[expose] public section
+public section
 
 noncomputable section
 

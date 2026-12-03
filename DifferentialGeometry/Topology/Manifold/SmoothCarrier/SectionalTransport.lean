@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Sect
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

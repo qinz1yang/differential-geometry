@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
 
-@[expose] public section
+public section
 
 section InteriorManifoldComplement
 

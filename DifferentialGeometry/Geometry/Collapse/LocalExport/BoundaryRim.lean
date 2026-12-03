@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalSection
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

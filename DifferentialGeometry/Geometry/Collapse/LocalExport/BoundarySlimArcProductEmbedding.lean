@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Fibration.Slice
 public import DifferentialGeometry.Topology.Manifold.ProductChartSlice
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
 public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
 
-@[expose] public section
+public section
 
 section SecondOrderUniquenessSource
 

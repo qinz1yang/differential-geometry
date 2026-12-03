@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Basic.ENNReal.Inv
 
-@[expose] public section
+public section
 
 noncomputable section
 

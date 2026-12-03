@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

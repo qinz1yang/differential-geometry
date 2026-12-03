@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.ScalarComparison
 
-@[expose] public section
+public section
 
 section
 

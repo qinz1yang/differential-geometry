@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorFrameEnergy
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.TensorMetric
   (coframeS

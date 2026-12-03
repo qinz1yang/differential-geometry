@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparati
 public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

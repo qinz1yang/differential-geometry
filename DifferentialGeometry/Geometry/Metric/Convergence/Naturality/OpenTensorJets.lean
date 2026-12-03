@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Covering.AddCircle
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

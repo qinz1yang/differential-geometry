@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

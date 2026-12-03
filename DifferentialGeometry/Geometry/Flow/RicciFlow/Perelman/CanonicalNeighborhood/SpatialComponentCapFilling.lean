@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapReset
 public import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold

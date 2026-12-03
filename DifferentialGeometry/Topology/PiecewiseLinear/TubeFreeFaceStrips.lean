@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighb
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareConcat
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
 
-@[expose] public section
+public section
 
 open Set
 

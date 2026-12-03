@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrien
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

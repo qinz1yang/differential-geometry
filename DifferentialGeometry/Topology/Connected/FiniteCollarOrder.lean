@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.Embedding.Frontier
 public import DifferentialGeometry.Topology.OrderedSeparatingCollars
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

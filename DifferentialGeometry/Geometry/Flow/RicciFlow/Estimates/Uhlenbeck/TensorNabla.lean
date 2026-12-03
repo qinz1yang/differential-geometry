@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.BundleEquivalence
 public import DifferentialGeometry.Geometry.Operator.MetricTracePullback
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
 public import DifferentialGeometry.Geometry.Metric.Gluing
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

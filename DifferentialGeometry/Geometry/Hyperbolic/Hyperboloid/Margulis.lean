@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 public import DifferentialGeometry.Geometry.Metric.Isometry.Margulis
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

@@ -27,7 +27,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Analysis.Calculus.UniformParameter
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

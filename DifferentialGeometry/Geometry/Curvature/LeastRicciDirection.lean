@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.EigenvectorAxisEstimate
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace

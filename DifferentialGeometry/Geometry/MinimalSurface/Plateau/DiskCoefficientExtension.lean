@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

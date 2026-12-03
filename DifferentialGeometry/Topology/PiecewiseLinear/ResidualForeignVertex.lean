@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualLocalSide
 
-@[expose] public section
+public section
 
 open Set Topology
 

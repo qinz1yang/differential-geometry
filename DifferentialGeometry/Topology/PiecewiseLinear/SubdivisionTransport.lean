@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 
-@[expose] public section
+public section
 
 open Set
 

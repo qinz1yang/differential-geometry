@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.KleinAutomorphismCy
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 public import DifferentialGeometry.Geometry.Exponential.Flat.TetrahedralTorsion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

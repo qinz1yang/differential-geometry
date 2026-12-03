@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LoopSpace.OpenSubsetDiskExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskWeakJordan
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

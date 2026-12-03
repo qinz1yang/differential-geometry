@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

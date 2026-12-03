@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signatur
 public import DifferentialGeometry.Topology.Morse.Defs
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

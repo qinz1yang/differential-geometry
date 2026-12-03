@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnio
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
 
-@[expose] public section
+public section
 
 section
 

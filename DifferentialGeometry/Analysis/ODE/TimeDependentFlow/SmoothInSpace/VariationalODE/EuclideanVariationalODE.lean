@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Analysis.ODE.Flow.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 

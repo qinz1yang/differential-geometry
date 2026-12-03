@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 open Set Metric
 

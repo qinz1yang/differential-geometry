@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ComponentBallTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSlabUniqueness
 
-@[expose] public section
+public section
 
 noncomputable section
 

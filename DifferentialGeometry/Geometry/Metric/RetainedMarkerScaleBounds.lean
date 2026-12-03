@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

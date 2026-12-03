@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainLocalPol
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 
-@[expose] public section
+public section
 
 open Set Topology
 

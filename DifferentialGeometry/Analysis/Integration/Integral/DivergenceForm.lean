@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 
-@[expose] public section
+public section
 
 noncomputable section
 

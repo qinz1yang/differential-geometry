@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeak
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakPartialRegularity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 section
 

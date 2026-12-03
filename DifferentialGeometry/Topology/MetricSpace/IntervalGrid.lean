@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Push
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteJointTracePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

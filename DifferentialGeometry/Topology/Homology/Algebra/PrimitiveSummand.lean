@@ -7,7 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.Prod
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 

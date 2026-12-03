@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.PositiveSemidefinite
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.FlowToBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-@[expose] public section
+public section
 
 noncomputable section
 

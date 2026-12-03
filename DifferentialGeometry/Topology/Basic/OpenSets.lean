@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

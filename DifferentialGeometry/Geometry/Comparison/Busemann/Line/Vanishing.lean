@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Laplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Sobolev
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 
-@[expose] public section
+public section
 
 noncomputable section
 

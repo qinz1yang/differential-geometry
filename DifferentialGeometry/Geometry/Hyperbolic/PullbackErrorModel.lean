@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Topology.Order.Interval
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

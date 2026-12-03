@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLo
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

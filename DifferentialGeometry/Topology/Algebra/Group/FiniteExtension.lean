@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.Schreier
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Finite
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped commutatorElement

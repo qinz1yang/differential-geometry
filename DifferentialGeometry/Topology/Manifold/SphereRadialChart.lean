@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SphereDirection
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Metric Manifold Module

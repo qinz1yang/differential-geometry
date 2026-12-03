@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.BentTetrahedraModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
-@[expose] public section
+public section
 
 open Set
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Topology.Connected.CompactFiniteComponents
 public import DifferentialGeometry.Topology.Connected.UnboundedComponent
 
-@[expose] public section
+public section
 
 noncomputable section
 

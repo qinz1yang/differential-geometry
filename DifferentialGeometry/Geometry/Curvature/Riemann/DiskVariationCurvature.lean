@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 public import DifferentialGeometry.Geometry.Curvature.Riemann.ThreeDimensionalRicci
 
-@[expose] public section
+public section
 
 noncomputable section
 

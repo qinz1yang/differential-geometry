@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
 public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 
-@[expose] public section
+public section
 
 noncomputable section
 

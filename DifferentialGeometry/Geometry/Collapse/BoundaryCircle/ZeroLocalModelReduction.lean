@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLoca
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 
-@[expose] public section
+public section
 
 noncomputable section
 

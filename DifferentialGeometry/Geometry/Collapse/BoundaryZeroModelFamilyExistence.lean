@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCertificates
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.CheegerGromovCompactness
 

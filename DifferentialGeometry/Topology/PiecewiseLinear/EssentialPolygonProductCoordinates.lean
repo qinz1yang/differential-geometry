@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialT
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
 
-@[expose] public section
+public section
 
 section SeparatingPolygonDisk
 

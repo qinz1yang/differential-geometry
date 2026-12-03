@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocal
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergInteriorTime
 
-@[expose] public section
+public section
 
 noncomputable section
 

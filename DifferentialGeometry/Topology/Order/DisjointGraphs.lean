@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

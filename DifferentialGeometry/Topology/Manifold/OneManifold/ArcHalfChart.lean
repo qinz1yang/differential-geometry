@@ -43,7 +43,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

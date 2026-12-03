@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
-@[expose] public section
+public section
 
 noncomputable section
 

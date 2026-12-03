@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Retraction
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coercivity
 
-@[expose] public section
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

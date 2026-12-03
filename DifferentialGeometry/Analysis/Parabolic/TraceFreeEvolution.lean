@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Analysis.TimeInterval
 
-@[expose] public section
+public section
 
 noncomputable section
 

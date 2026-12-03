@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
 public import DifferentialGeometry.Topology.Connected.LastIntersection
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.SegmentSide
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

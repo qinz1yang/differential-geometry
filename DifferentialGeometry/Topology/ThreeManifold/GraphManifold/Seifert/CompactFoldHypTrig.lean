@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 public import Mathlib.Analysis.Complex.Trigonometric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

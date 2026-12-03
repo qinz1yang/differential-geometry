@@ -7,7 +7,7 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.Ends.Count
 
-@[expose] public section
+public section
 
 noncomputable section
 

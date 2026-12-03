@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RestorationBuffers
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedStep
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CloudGateApplications
 public import DifferentialGeometry.Geometry.Metric.UniformCutoff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

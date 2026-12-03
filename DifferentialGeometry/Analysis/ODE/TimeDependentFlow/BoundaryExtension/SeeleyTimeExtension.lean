@@ -28,7 +28,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLi
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
-@[expose] public section
+public section
 
 
 open DifferentialGeometry.Geometry.Connection

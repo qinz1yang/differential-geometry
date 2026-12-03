@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped ENNReal BigOperators

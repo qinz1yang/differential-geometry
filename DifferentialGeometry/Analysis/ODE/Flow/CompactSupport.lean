@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
 public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
-@[expose] public section
+public section
 
 noncomputable section
 

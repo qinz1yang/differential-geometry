@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

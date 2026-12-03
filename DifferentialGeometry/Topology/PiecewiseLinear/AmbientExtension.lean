@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 
-@[expose] public section
+public section
 
 open Set Topology Metric
 

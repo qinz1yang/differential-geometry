@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Cap
 
-@[expose] public section
+public section
 
 open Set TopologicalSpace
 

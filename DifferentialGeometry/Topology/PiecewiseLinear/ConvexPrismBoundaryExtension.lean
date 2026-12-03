@@ -11,9 +11,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
-@[expose] public section
+public section
 
-@[expose] public section
+public section
 
 open Set Topology
 

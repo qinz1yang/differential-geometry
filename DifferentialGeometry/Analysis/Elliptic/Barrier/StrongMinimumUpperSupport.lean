@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

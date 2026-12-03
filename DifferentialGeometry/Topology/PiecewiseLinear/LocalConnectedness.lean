@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
 
-@[expose] public section
+public section
 
 open Set Topology
 

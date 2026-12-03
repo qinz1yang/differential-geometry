@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartCircleRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatchSides
 
-@[expose] public section
+public section
 
 open Set Topology
 

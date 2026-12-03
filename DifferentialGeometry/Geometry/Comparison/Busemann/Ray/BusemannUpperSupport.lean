@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

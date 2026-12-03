@@ -7,7 +7,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Data.Set.Card
 public import DifferentialGeometry.Topology.Quotient.Cardinality
 
-@[expose] public section
+public section
 
 noncomputable section
 

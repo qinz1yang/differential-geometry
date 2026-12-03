@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
-@[expose] public section
+public section
 
 open Set Topology
 

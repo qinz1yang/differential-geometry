@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Topology.Manifold.ImmersionDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

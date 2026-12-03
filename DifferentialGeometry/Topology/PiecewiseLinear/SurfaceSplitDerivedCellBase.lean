@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
 
-@[expose] public section
+public section
 
 open Set
 

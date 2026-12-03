@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningWindowReduction
 
-@[expose] public section
+public section
 
 open Set
 

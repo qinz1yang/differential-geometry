@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Group.Continuity
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

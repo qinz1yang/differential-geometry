@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.Covering.EmbeddedProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
-@[expose] public section
+public section
 
 open Set Topology
 

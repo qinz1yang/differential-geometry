@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 
-@[expose] public section
+public section
 
 noncomputable section
 

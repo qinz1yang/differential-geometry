@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

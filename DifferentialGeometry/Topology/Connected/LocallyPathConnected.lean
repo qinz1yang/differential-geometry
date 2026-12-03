@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Uniformity

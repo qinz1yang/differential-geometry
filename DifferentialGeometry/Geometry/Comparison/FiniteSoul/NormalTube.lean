@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeFoot
 public import DifferentialGeometry.Geometry.Exponential.NormalTube
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

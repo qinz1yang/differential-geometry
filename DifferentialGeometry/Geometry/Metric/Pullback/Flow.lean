@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

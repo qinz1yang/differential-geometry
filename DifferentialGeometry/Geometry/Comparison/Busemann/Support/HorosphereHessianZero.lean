@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.MonotoneEnergyDecay
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-@[expose] public section
+public section
 
 section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNon
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 
-@[expose] public section
+public section
 
 noncomputable section
 

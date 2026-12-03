@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

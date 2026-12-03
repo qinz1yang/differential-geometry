@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
-@[expose] public section
+public section
 
 noncomputable section
 

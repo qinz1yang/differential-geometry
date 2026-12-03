@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Car
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartTransport
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

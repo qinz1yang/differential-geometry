@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

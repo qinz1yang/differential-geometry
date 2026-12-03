@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.CompleteLattice.Finset
 public import Mathlib.Topology.Closure
 
-@[expose] public section
+public section
 
 open Set
 

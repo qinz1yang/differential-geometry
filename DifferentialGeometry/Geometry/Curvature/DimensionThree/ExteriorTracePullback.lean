@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.MetricCo
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTrace
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

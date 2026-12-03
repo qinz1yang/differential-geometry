@@ -8,7 +8,7 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 
-@[expose] public section
+public section
 
 section
 open Set Function Filter Bundle

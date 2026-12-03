@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCanonicalNeckChartAndDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

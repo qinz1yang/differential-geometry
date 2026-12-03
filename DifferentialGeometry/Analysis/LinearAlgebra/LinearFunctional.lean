@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Tactic
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 section PositiveCovectorBody
 

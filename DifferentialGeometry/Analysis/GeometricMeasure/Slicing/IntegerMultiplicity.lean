@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LipschitzP
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.SliceTriple
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal Topology

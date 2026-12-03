@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 
-@[expose] public section
+public section
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold

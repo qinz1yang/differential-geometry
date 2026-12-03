@@ -6,7 +6,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Analysis
 

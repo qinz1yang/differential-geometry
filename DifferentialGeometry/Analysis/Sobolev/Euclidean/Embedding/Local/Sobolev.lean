@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
-@[expose] public section
+public section
 
 section
 

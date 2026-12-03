@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.We
 public import DifferentialGeometry.External.DeGiorgi.StrongMinimum
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curve.Frenet
 
-@[expose] public section
+public section
 
 noncomputable section
 

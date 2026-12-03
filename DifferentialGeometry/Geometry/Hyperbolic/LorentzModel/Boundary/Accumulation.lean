@@ -7,7 +7,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
 
-@[expose] public section
+public section
 
 noncomputable section
 

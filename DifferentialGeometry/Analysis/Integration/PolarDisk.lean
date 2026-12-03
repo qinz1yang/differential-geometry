@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.MeasureTheory.Integral.Prod
 public import DifferentialGeometry.Analysis.Integration.Polar
 
-@[expose] public section
+public section
 
 noncomputable section
 

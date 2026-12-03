@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Complex.LocalPower
 public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.AngularCompression
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 
-@[expose] public section
+public section
 
 section
 
@@ -193,7 +193,7 @@ end
 
 end
 
-@[expose] public section
+public section
 
 section
 

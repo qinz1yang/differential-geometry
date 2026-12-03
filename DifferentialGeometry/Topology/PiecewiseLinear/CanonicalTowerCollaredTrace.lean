@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerFinite
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
 
-@[expose] public section
+public section
 
 open Set Topology
 

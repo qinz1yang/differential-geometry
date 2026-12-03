@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.N
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.CoefficientBounds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

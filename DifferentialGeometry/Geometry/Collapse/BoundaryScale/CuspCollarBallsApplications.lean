@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBou
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

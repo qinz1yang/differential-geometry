@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageCloudInputs
 public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

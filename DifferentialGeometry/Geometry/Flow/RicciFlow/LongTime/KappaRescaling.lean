@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

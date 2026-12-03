@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Iden
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

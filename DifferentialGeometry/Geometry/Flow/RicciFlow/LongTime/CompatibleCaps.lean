@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromChain
 public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

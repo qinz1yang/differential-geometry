@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
-@[expose] public section
+public section
 
 open Set Topology
 

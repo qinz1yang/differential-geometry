@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.SourceRootCompatibility
 public import DifferentialGeometry.Topology.Manifold.Gluing.Convergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

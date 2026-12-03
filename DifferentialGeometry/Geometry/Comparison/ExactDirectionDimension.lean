@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
 public import Mathlib.Analysis.SpecificLimits.Basic
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

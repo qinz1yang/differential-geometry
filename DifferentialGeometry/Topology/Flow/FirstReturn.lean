@@ -5,7 +5,7 @@ public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
-@[expose] public section
+public section
 
 open Set
 

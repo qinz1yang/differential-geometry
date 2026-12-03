@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

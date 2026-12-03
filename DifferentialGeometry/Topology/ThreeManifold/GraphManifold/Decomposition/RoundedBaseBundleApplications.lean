@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
 public import DifferentialGeometry.Topology.FiberBundle.Proper
 
-@[expose] public section
+public section
 
 section roundedBaseBundleDonor
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMet
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Topology.Homotopy.LoopFamily
 
-@[expose] public section
+public section
 
 noncomputable section
 

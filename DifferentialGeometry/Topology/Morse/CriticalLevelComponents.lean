@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.Components
 public import DifferentialGeometry.Topology.Morse.CriticalExtrema
 public import DifferentialGeometry.Topology.Order.LocalExtrema
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

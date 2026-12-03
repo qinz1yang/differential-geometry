@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.FullLongitudeStraightening
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedFillingFoliation
 
-@[expose] public section
+public section
 
 open Set
 

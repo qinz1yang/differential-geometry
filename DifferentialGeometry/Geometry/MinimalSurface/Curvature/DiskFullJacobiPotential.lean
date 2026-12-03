@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Calculus.Manifold.InverseGramBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

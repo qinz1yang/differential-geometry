@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
 public import DifferentialGeometry.Topology.Manifold.CompactBicollar
 public import DifferentialGeometry.Topology.Manifold.TransverseFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

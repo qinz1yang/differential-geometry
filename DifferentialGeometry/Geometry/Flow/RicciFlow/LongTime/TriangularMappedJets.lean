@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSecondaryJets
 
-@[expose] public section
+public section
 section
 
 set_option autoImplicit false

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Matrix.Order
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 
-@[expose] public section
+public section
 
 noncomputable section
 

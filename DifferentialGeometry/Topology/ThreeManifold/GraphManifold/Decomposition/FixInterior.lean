@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

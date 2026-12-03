@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 public import DifferentialGeometry.Geometry.Curve.Reparametrization
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set

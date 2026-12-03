@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampLength
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLengthPartition
 
-@[expose] public section
+public section
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 public import DifferentialGeometry.Topology.PiecewiseLinear.RimAnchoredTrapping
 
-@[expose] public section
+public section
 
 open Set Topology
 

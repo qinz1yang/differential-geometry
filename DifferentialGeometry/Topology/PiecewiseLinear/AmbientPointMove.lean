@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
 
-@[expose] public section
+public section
 
 open Set Topology
 

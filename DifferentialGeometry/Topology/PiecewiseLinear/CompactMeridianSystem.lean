@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallMeridians
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceSeams
 
-@[expose] public section
+public section
 
 open Set Topology
 

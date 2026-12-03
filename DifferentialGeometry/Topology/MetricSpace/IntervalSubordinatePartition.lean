@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Interval
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

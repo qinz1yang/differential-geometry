@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.ScalarPointPicking
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter

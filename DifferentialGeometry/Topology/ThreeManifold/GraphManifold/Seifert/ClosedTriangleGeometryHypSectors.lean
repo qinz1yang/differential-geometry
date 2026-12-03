@@ -117,7 +117,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

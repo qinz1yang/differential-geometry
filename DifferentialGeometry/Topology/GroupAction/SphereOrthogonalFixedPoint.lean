@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import DifferentialGeometry.Topology.GroupAction.OrthogonalSphere
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

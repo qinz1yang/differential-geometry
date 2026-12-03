@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningWi
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSeedDescentSequence
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedComponent
 
-@[expose] public section
+public section
 
 open Set Topology
 

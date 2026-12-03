@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualVertexBoundary
 
-@[expose] public section
+public section
 
 open Set Topology
 

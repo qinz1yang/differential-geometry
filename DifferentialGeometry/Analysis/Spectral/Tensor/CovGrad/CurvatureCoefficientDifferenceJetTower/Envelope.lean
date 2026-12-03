@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.AntidiagonalTupleGridIntegral
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 

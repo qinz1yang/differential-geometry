@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry
 
