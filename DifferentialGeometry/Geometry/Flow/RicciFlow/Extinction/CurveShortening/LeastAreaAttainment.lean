@@ -37,7 +37,7 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk
           Tendsto (fun j => DifferentialGeometry.Geometry.Measure.diskArea g (w j).map) atTop
             (𝓝 (DifferentialGeometry.Geometry.Measure.diskArea g v.1.map))) :
     DifferentialGeometry.Geometry.Measure.diskArea g u.map =
-      Geometry.Measure.Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+      Geometry.Measure.Area.FreeLoop.leastArea g γ.toContinuousLoop := by
   apply le_antisymm
   · apply le_csInf (Geometry.Measure.Area.FreeLoop.competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
     rintro _ ⟨v, rfl⟩
@@ -48,7 +48,7 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk
         γ.toContinuousLoop (σ.map θ) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := Width.zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := Geometry.Measure.Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Geometry.Measure.Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop v
     simpa only [hv, hulip] using hle
 
 theorem exists_diskCompetitor_diskArea_eq_leastArea_of_minimizingSmoothDisk
@@ -68,7 +68,7 @@ theorem exists_diskCompetitor_diskArea_eq_leastArea_of_minimizingSmoothDisk
             (𝓝 (DifferentialGeometry.Geometry.Measure.diskArea g v.1.map))) :
     ∃ w : DifferentialGeometry.Geometry.Measure.DiskCompetitor g γ.toContinuousLoop,
       DifferentialGeometry.Geometry.Measure.diskArea g w.1.map =
-        Geometry.Measure.Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+        Geometry.Measure.Area.FreeLoop.leastArea g γ.toContinuousLoop := by
   have hA := diskArea_eq_leastArea_of_minimizingSmoothDisk g γ hγ hctr u σ htrace hmin hdensity
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
   have htracelip : ∀ θ, ulip.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) =

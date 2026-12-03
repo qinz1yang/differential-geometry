@@ -430,9 +430,8 @@ theorem loopFamilyLeastArea_le_add_annulusArea
       obtain ⟨q, hq⟩ := hctr
       exact ⟨q, (loopFamily_homotopic_of_smoothOn γ hγ hs ht).symm.trans hq⟩
     let A := (curveOfLoopFamily γ).sweptAnnulus g hγ hs ht
-    refine Geometry.Measure.Area.FreeLoop.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr hctr'
-      ((regularLoopSlice γ hγ s hs).isLipschitz g)
-      ((regularLoopSlice γ hγ t htt).isLipschitz g) A ?_
+    refine Geometry.Measure.Area.FreeLoop.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr
+      ((regularLoopSlice γ hγ s hs).isLipschitz g) A ?_
     intro u
     refine DifferentialGeometry.Geometry.Measure.disk_annulus_gluing g (γ s) (γ t) u A ?_ ?_
     · intro θ

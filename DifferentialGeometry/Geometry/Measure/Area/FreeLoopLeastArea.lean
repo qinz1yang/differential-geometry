@@ -62,62 +62,60 @@ theorem competitorAreas_nonempty (g : SmoothRiemannianMetric I Q)
   obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip
   exact ⟨diskArea g u.1.map, u, rfl⟩
 
-def leastArea (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
-    (_hctr : IsContractibleLoop γ) (_hlip : IsLipschitzLoop g γ) : ℝ :=
+def leastArea (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) : ℝ :=
   sInf (competitorAreas g γ)
 
 theorem leastArea_nonneg (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    0 ≤ leastArea g γ hctr hlip := by
+    0 ≤ leastArea g γ := by
   apply le_csInf (competitorAreas_nonempty g γ hctr hlip)
   rintro _ ⟨u, rfl⟩
   exact diskArea_nonneg g u.1.map
 
 omit finiteDimensionalE boundarylessI t2Q compactQ in
 theorem leastArea_le_competitor (g : SmoothRiemannianMetric I Q)
-    (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
-    (u : DiskCompetitor g γ) : leastArea g γ hctr hlip ≤ diskArea g u.1.map :=
+    (γ : ContinuousFreeLoop Q)
+    (u : DiskCompetitor g γ) : leastArea g γ ≤ diskArea g u.1.map :=
   csInf_le (competitorAreas_bddBelow g γ) ⟨u, rfl⟩
 
 theorem exists_competitor_area_lt (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     {ε : ℝ} (hε : 0 < ε) :
-    ∃ u : DiskCompetitor g γ, diskArea g u.1.map < leastArea g γ hctr hlip + ε := by
+    ∃ u : DiskCompetitor g γ, diskArea g u.1.map < leastArea g γ + ε := by
   obtain ⟨a, ⟨u, rfl⟩, hu⟩ := exists_lt_of_csInf_lt
     (competitorAreas_nonempty g γ hctr hlip)
-    (show sInf (competitorAreas g γ) < leastArea g γ hctr hlip + ε by
+    (show sInf (competitorAreas g γ) < leastArea g γ + ε by
       exact lt_add_of_pos_right _ hε)
   exact ⟨u, hu⟩
 
 theorem leastArea_const (g : SmoothRiemannianMetric I Q) (q : Q) :
-    leastArea g (constantLoops q) (isContractibleLoop_constant q)
-      (isLipschitzLoop_constant g q) = 0 := by
+    leastArea g (constantLoops q) = 0 := by
   apply le_antisymm
-  · exact (leastArea_le_competitor g (constantLoops q) (isContractibleLoop_constant q)
-      (isLipschitzLoop_constant g q) (constantDiskCompetitor g q)).trans_eq (diskArea_const g q)
-  · exact leastArea_nonneg _ _ _ _
+  · exact (leastArea_le_competitor g (constantLoops q)
+      (constantDiskCompetitor g q)).trans_eq (diskArea_const g q)
+  · exact leastArea_nonneg _ _ (isContractibleLoop_constant q) (isLipschitzLoop_constant g q)
 
 def regularLeastArea (g : SmoothRiemannianMetric I Q)
     (γ : ContractibleRegularLoop (I := I) (Q := Q)) : ℝ :=
-  leastArea g γ.1.toContinuousLoop γ.2 (γ.1.isLipschitz g)
+  leastArea g γ.1.toContinuousLoop
 
 theorem regularLeastArea_nonneg (g : SmoothRiemannianMetric I Q)
     (γ : ContractibleRegularLoop (I := I) (Q := Q)) : 0 ≤ regularLeastArea g γ :=
-  leastArea_nonneg _ _ _ _
+  leastArea_nonneg _ _ γ.2 (γ.1.isLipschitz g)
 
 theorem leastArea_le_add_of_disk_attachment (g : SmoothRiemannianMetric I Q)
     (γ₀ γ₁ : ContinuousFreeLoop Q)
-    (hctr₀ : IsContractibleLoop γ₀) (hctr₁ : IsContractibleLoop γ₁)
-    (hlip₀ : IsLipschitzLoop g γ₀) (hlip₁ : IsLipschitzLoop g γ₁)
+    (hctr₀ : IsContractibleLoop γ₀)
+    (hlip₀ : IsLipschitzLoop g γ₀)
     (A : LipschitzAnnulus g)
     (hattach : ∀ u : DiskCompetitor g γ₀, ∃ v : DiskCompetitor g γ₁,
       diskArea g v.1.map = diskArea g u.1.map + annulusArea g A.map) :
-    leastArea g γ₁ hctr₁ hlip₁ ≤ leastArea g γ₀ hctr₀ hlip₀ + annulusArea g A.map := by
+    leastArea g γ₁ ≤ leastArea g γ₀ + annulusArea g A.map := by
   apply le_of_forall_pos_le_add
   intro ε hε
   obtain ⟨u, hu⟩ := exists_competitor_area_lt g γ₀ hctr₀ hlip₀ hε
   obtain ⟨v, hv⟩ := hattach u
-  have hvle := leastArea_le_competitor g γ₁ hctr₁ hlip₁ v
+  have hvle := leastArea_le_competitor g γ₁ v
   rw [hv] at hvle
   linarith
 
@@ -217,7 +215,7 @@ theorem leastArea_eq_leastSpanningArea
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    leastArea g γ hctr hlip =
+    leastArea g γ =
       Geometry.leastSpanningArea g (toLipschitzContractible g γ hctr hlip) := by
   rw [leastArea, Geometry.leastSpanningArea,
     competitorAreas_eq_spanningDiskAreas g γ hctr hlip]
@@ -239,7 +237,7 @@ private theorem leastArea_eq_leastSpanningArea_standardModelCopy
     (c : Geometry.Topology.StandardModelCopy I Q E)
     (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    leastArea g γ hctr hlip =
+    leastArea g γ =
       Geometry.leastSpanningArea (Diffeomorph.pullbackMetricCross g c.equiv.symm)
         (standardModelLoop c g γ hctr hlip) := by
   let Φc : C(Q, c.Q) := ⟨c.equiv, c.equiv.continuous⟩
@@ -293,26 +291,26 @@ variable [connectedQ : ConnectedSpace Q]
 
 theorem leastArea_nearby_upper_bound (g : SmoothRiemannianMetric I Q) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
-      ∀ (γ₀ γ₁ : ContinuousFreeLoop Q)
-        (hctr₀ : IsContractibleLoop γ₀) (hctr₁ : IsContractibleLoop γ₁)
-        (hlip₀ : IsLipschitzLoop g γ₀) (hlip₁ : IsLipschitzLoop g γ₁),
+      ∀ (γ₀ γ₁ : ContinuousFreeLoop Q),
+        IsContractibleLoop γ₀ → IsContractibleLoop γ₁ →
+        IsLipschitzLoop g γ₀ → IsLipschitzLoop g γ₁ →
         loopUniformDistance g γ₀ γ₁ < ρ →
-        leastArea g γ₁ hctr₁ hlip₁ ≤ leastArea g γ₀ hctr₀ hlip₀ +
+        leastArea g γ₁ ≤ leastArea g γ₀ +
           C * loopUniformDistance g γ₀ γ₁ * (loopLength g γ₀ + loopLength g γ₁) := by
   obtain ⟨ρ, C, hρ, hC, hA⟩ := rfs_nearby_loop_annulus g
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro γ₀ γ₁ hctr₀ hctr₁ hlip₀ hlip₁ hnear
   obtain ⟨A, _, _, _, harea, hattach⟩ := hA γ₀ γ₁ hlip₀ hlip₁ hnear
-  exact (leastArea_le_add_of_disk_attachment g γ₀ γ₁ hctr₀ hctr₁ hlip₀ hlip₁ A
+  exact (leastArea_le_add_of_disk_attachment g γ₀ γ₁ hctr₀ hlip₀ A
     hattach).trans (add_le_add le_rfl harea)
 
 theorem leastArea_nearby_abs_bound (g : SmoothRiemannianMetric I Q) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
-      ∀ (γ₀ γ₁ : ContinuousFreeLoop Q)
-        (hctr₀ : IsContractibleLoop γ₀) (hctr₁ : IsContractibleLoop γ₁)
-        (hlip₀ : IsLipschitzLoop g γ₀) (hlip₁ : IsLipschitzLoop g γ₁),
+      ∀ (γ₀ γ₁ : ContinuousFreeLoop Q),
+        IsContractibleLoop γ₀ → IsContractibleLoop γ₁ →
+        IsLipschitzLoop g γ₀ → IsLipschitzLoop g γ₁ →
         loopUniformDistance g γ₀ γ₁ < ρ →
-        |leastArea g γ₀ hctr₀ hlip₀ - leastArea g γ₁ hctr₁ hlip₁| ≤
+        |leastArea g γ₀ - leastArea g γ₁| ≤
           C * loopUniformDistance g γ₀ γ₁ * (loopLength g γ₀ + loopLength g γ₁) := by
   obtain ⟨ρ, C, hρ, hC, hbound⟩ := leastArea_nearby_upper_bound g
   refine ⟨ρ, C, hρ, hC, ?_⟩
@@ -502,7 +500,7 @@ theorem rfs_weak_boundary_trace (g : SmoothRiemannianMetric I Q)
     (hψ : IsWeaklyMonotoneCircleMap ψ)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     (hctr' : IsContractibleLoop (γ.comp ψ)) (hlip' : IsLipschitzLoop g (γ.comp ψ)) :
-    leastArea g (γ.comp ψ) hctr' hlip' = leastArea g γ hctr hlip := by
+    leastArea g (γ.comp ψ) = leastArea g γ := by
   classical
   let c : Geometry.Topology.StandardModelCopy I Q E :=
     Geometry.Topology.standardModelCopy (I := I) (M := Q)
@@ -521,7 +519,7 @@ theorem rfs_weak_boundary_trace (g : SmoothRiemannianMetric I Q)
 
 theorem leastArea_eq_weak_boundary_infimum (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    leastArea g γ hctr hlip =
+    leastArea g γ =
       sInf (Set.range (fun u : WeakDiskCompetitor g γ => diskArea g u.1.map)) := by
   let S := Set.range (fun u : WeakDiskCompetitor g γ => diskArea g u.1.map)
   have hS : S.Nonempty := by
@@ -541,7 +539,7 @@ theorem leastArea_eq_weak_boundary_infimum (g : SmoothRiemannianMetric I Q)
       exact ⟨q, hq.comp (ContinuousMap.Homotopic.refl ψ)⟩
     have hlip' := u.1.isLipschitz_trace g (γ.comp ψ) hu
     rw [← rfs_weak_boundary_trace g γ ψ hψ hctr hlip hctr' hlip']
-    exact leastArea_le_competitor g (γ.comp ψ) hctr' hlip' ⟨u.1, hu⟩
+    exact leastArea_le_competitor g (γ.comp ψ) ⟨u.1, hu⟩
   · apply le_csInf (competitorAreas_nonempty g γ hctr hlip)
     rintro _ ⟨u, rfl⟩
     exact csInf_le hb ⟨⟨u.1, ContinuousMap.id _, isWeaklyMonotoneCircleMap_id, u.2⟩, rfl⟩
@@ -552,7 +550,7 @@ theorem leastArea_circle_homeomorph (g : SmoothRiemannianMetric I Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     (hctr' : IsContractibleLoop (γ.comp ⟨ψ, ψ.continuous⟩))
     (hlip' : IsLipschitzLoop g (γ.comp ⟨ψ, ψ.continuous⟩)) :
-    leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip' = leastArea g γ hctr hlip := by
+    leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) = leastArea g γ := by
   classical
   let c : Geometry.Topology.StandardModelCopy I Q E :=
     Geometry.Topology.standardModelCopy (I := I) (M := Q)
@@ -576,8 +574,8 @@ theorem leastArea_metric_comparison (g h : SmoothRiemannianMetric I Q)
       a ^ 2 * g.inner q v v ≤ h.inner q v v ∧ h.inner q v v ≤ b ^ 2 * g.inner q v v)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ)
     (hlipg : IsLipschitzLoop g γ) (hliph : IsLipschitzLoop h γ) :
-    a ^ 2 * leastArea g γ hctr hlipg ≤ leastArea h γ hctr hliph ∧
-      leastArea h γ hctr hliph ≤ b ^ 2 * leastArea g γ hctr hlipg := by
+    a ^ 2 * leastArea g γ ≤ leastArea h γ ∧
+      leastArea h γ ≤ b ^ 2 * leastArea g γ := by
   classical
   let c : Geometry.Topology.StandardModelCopy I Q E :=
     Geometry.Topology.standardModelCopy (I := I) (M := Q)
@@ -667,9 +665,8 @@ theorem regularLeastArea_metric_comparison (g h : SmoothRiemannianMetric I Q)
 omit connectedQ in
 theorem leastArea_scale (g : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 < c)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    leastArea (scaleMetric c hc g) γ hctr
-      ((isLipschitzLoop_metric_iff g (scaleMetric c hc g) γ).mp hlip) =
-      c * leastArea g γ hctr hlip := by
+    leastArea (scaleMetric c hc g) γ =
+      c * leastArea g γ := by
   have hmetric : ∀ q (v : TangentSpace I q),
       (Real.sqrt c) ^ 2 * g.inner q v v ≤ (scaleMetric c hc g).inner q v v ∧
       (scaleMetric c hc g).inner q v v ≤ (Real.sqrt c) ^ 2 * g.inner q v v := by
@@ -766,24 +763,20 @@ theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
     (γ : ContinuousFreeLoop P) (hctr : IsContractibleLoop γ)
     (hlip : IsLipschitzLoop g γ) :
-    Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
-      (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
-        (L : ℝ) ^ 2 * Area.FreeLoop.leastArea g γ hctr hlip := by
+    Area.FreeLoop.leastArea h (f.comp γ) ≤
+        (L : ℝ) ^ 2 * Area.FreeLoop.leastArea g γ := by
   have hcomp (u : DiskCompetitor g γ) :
-      Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
-        (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
+      Area.FreeLoop.leastArea h (f.comp γ) ≤
           (L : ℝ) ^ 2 * diskArea g u.1.map := by
-    exact (Area.FreeLoop.leastArea_le_competitor h (f.comp γ) (hctr.postcompose f)
-      (IsLipschitzLoop.postcompose g h f L hf γ hlip)
+    exact (Area.FreeLoop.leastArea_le_competitor h (f.comp γ)
       (DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g h f L hf γ u)).trans
         (diskArea_lipschitz_comp g h f L hf u.1)
   by_cases hzero : (L : ℝ) = 0
   · obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip
     simpa only [hzero, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_mul] using hcomp u
   · have hpos : 0 < (L : ℝ) ^ 2 := sq_pos_of_ne_zero hzero
-    have hdiv : Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
-        (IsLipschitzLoop.postcompose g h f L hf γ hlip) / (L : ℝ) ^ 2 ≤
-          Area.FreeLoop.leastArea g γ hctr hlip := by
+    have hdiv : Area.FreeLoop.leastArea h (f.comp γ) / (L : ℝ) ^ 2 ≤
+          Area.FreeLoop.leastArea g γ := by
       apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ hctr hlip)
       rintro _ ⟨u, rfl⟩
       apply (div_le_iff₀ hpos).mpr

@@ -71,8 +71,7 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
       (hshort.trans_le hellsigma)
     have hsq : loopLength g γ.1.toContinuousLoop ^ 2 ≤ ell ^ 2 := by
       nlinarith [loopLength_nonneg g γ.1.toContinuousLoop]
-    exact (Geometry.Measure.Area.FreeLoop.leastArea_le_competitor g γ.1.toContinuousLoop γ.2
-      (γ.1.isLipschitz g) u).trans
+    exact (Geometry.Measure.Area.FreeLoop.leastArea_le_competitor g γ.1.toContinuousLoop u).trans
       (hu.trans (mul_le_mul_of_nonneg_left hsq hK))
 
 end DifferentialGeometry.Geometry.Measure.Area

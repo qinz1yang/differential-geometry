@@ -121,8 +121,7 @@ theorem transportedArea_at_base_eq_loopFamilyLeastArea
     congr 1
     funext z
     exact hid (u.map z)
-  rw [htrans, loopFamilyLeastArea_eq (W.family.metric) (fun v => (gamma v).toContinuousLoop) t₀
-    hctr (γt.isLipschitz (W.family.metric t₀))]
+  rw [htrans, loopFamilyLeastArea_eq (W.family.metric) (fun v => (gamma v).toContinuousLoop) t₀]
   exact hatt.symm
 
 omit hSigma in

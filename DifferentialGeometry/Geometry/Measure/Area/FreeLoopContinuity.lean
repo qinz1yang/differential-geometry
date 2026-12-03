@@ -60,7 +60,7 @@ theorem regularLeastArea_eq_geometry (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     regularLeastArea g γ =
       DifferentialGeometry.Geometry.regularLeastArea g (contractibleRegularLoopEquiv γ) := by
   rw [regularLeastArea, DifferentialGeometry.Geometry.regularLeastArea,
-    leastArea_eq_leastSpanningArea, toLipschitzContractible_regularLoop]
+    leastArea_eq_leastSpanningArea g _ γ.2 (γ.1.isLipschitz g), toLipschitzContractible_regularLoop]
 
 theorem continuous_regularLeastArea_of_topology (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (e : Q → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)

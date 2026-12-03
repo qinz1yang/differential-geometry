@@ -486,9 +486,8 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
 theorem loopFamilyLeastArea_eq (g : ℝ → SmoothRiemannianMetric I M)
-    (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) (hctr : IsContractibleLoop (γ t))
-    (hlip : Width.IsLipschitzLoop (g t) (γ t)) :
-    loopFamilyLeastArea g γ t = Geometry.Measure.Area.FreeLoop.leastArea (g t) (γ t) hctr hlip := rfl
+    (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) :
+    loopFamilyLeastArea g γ t = Geometry.Measure.Area.FreeLoop.leastArea (g t) (γ t) := rfl
 
 omit [CompleteSpace E] hNonempty in
 theorem loopFamilyLeastArea_nonneg (g : ℝ → SmoothRiemannianMetric I M)

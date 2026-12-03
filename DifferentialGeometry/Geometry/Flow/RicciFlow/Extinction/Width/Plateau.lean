@@ -1079,7 +1079,7 @@ theorem conformal_disk_attains_exact_area (g : SmoothRiemannianMetric I Q)
     (htrace : ∀ θ, u.map (diskBoundary θ) = γ (σ.map θ))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map) :
-    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop := by
   apply le_antisymm
   · apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
     rintro _ ⟨v, rfl⟩
@@ -1089,7 +1089,7 @@ theorem conformal_disk_attains_exact_area (g : SmoothRiemannianMetric I Q)
     have htracelip : ∀ θ, ulip.map (diskBoundary θ) = γ (σ.map θ) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop v
     simpa only [hv, hulip] using hle
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

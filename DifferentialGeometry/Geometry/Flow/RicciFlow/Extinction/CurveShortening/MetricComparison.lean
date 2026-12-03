@@ -70,9 +70,9 @@ theorem RicciBackground.leastArea_le_exp_mul_leastArea
     (γ : ContinuousFreeLoop M) (hctr : IsContractibleLoop γ)
     (hlip_s : Width.IsLipschitzLoop (B.family.metric s) γ)
     (hlip_t : Width.IsLipschitzLoop (B.family.metric t) γ) :
-    Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ hctr hlip_t ≤
+    Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * |t - s|) *
-        Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ hctr hlip_s := by
+        Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let d : ℝ := |t - s|
   let A : ℝ := Real.exp (2 * B.B₀ * d)
@@ -123,9 +123,9 @@ theorem RicciBackground.leastArea_le_exp_mul_leastArea_of_le
     (γ : ContinuousFreeLoop M) (hctr : IsContractibleLoop γ)
     (hlip_s : Width.IsLipschitzLoop (B.family.metric s) γ)
     (hlip_t : Width.IsLipschitzLoop (B.family.metric t) γ) :
-    Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ hctr hlip_t ≤
+    Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * (t - s)) *
-        Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ hctr hlip_s := by
+        Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ := by
   simpa only [abs_of_nonneg (sub_nonneg.mpr hst)] using
     B.leastArea_le_exp_mul_leastArea hs ht γ hctr hlip_s hlip_t
 

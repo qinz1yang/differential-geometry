@@ -324,8 +324,8 @@ theorem leastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
       |h.inner q v v - g.inner q v v| ≤ δ * g.inner q v v)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ)
     (hlipg : IsLipschitzLoop g γ) (hliph : IsLipschitzLoop h γ) :
-    |Area.FreeLoop.leastArea h γ hctr hliph - Area.FreeLoop.leastArea g γ hctr hlipg| ≤
-      δ * Area.FreeLoop.leastArea g γ hctr hlipg := by
+    |Area.FreeLoop.leastArea h γ - Area.FreeLoop.leastArea g γ| ≤
+      δ * Area.FreeLoop.leastArea g γ := by
   have hminus : 0 < 1 - δ := sub_pos.mpr hδone
   have hplus : 0 ≤ 1 + δ := by linarith
   have hquad : ∀ q (v : TangentSpace I q),
@@ -373,15 +373,14 @@ theorem continuousOn_leastArea_metricFamily
     (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn D g)
     (g₀ : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g₀ γ) :
-    ContinuousOn (fun t => Area.FreeLoop.leastArea (g t) γ hctr
-      ((isLipschitzLoop_metric_iff g₀ (g t) γ).mp hlip)) D.carrier := by
+    ContinuousOn (fun t => Area.FreeLoop.leastArea (g t) γ) D.carrier := by
   let hLip (t : ℝ) := (isLipschitzLoop_metric_iff g₀ (g t) γ).mp hlip
   apply continuousOn_iff_continuous_domRestrict.mpr
   rw [continuous_iff_continuousAt]
   intro t₀
   apply Metric.tendsto_nhds.mpr
   intro ε hε
-  let A := Area.FreeLoop.leastArea (g t₀) γ hctr (hLip t₀)
+  let A := Area.FreeLoop.leastArea (g t₀) γ
   have hA : 0 ≤ A := Area.FreeLoop.leastArea_nonneg (g t₀) γ hctr (hLip t₀)
   let δ := min (1 / 2 : ℝ) (ε / (A + 1))
   have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by positivity))

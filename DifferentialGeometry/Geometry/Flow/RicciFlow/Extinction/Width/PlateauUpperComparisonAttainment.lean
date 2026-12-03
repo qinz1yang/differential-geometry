@@ -79,7 +79,7 @@ theorem diskArea_eq_leastArea_of_minimizingDiskCompetitor
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (σ.map theta))
     (hmin : ∀ v : DiskCompetitor g γ.toContinuousLoop,
       diskArea g u.map ≤ diskArea g v.1.map) :
-    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop := by
   apply le_antisymm
   · apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
     rintro _ ⟨v, rfl⟩
@@ -88,7 +88,7 @@ theorem diskArea_eq_leastArea_of_minimizingDiskCompetitor
     have htracelip : ∀ theta, ulip.map (diskBoundary theta) = γ (σ.map theta) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop v
     simpa only [hv, hulip] using hle
 
 omit hSigma in
@@ -101,7 +101,7 @@ theorem exists_diskCompetitor_diskArea_eq_leastArea_of_minimizingDiskCompetitor
     (hmin : ∀ v : DiskCompetitor g γ.toContinuousLoop,
       diskArea g u.map ≤ diskArea g v.1.map) :
     ∃ w : DiskCompetitor g γ.toContinuousLoop,
-      diskArea g w.1.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+      diskArea g w.1.map = Area.FreeLoop.leastArea g γ.toContinuousLoop := by
   have hA := diskArea_eq_leastArea_of_minimizingDiskCompetitor g γ hγ hctr u σ htrace hmin
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
   have htracelip : ∀ theta, ulip.map (diskBoundary theta) = γ (σ.map theta) := by
@@ -123,7 +123,7 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_of_density
       ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = γ theta) ∧
           Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map))) :
-    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) :=
+    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop :=
   diskArea_eq_leastArea_of_minimizingDiskCompetitor g γ hγ hctr u σ htrace
     (diskArea_le_of_minimizingSmoothDisk_of_density g γ u hmin hdensity)
 
@@ -167,8 +167,7 @@ theorem transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetit
     congr 1
     funext z
     exact hid (u.map z)
-  rw [htrans, loopFamilyLeastArea_eq (W.family.metric) (fun v => (gamma v).toContinuousLoop) t₀
-    hctr (γt.isLipschitz (W.family.metric t₀))]
+  rw [htrans, loopFamilyLeastArea_eq (W.family.metric) (fun v => (gamma v).toContinuousLoop) t₀]
   exact hatt.symm
 
 omit hSigma in
