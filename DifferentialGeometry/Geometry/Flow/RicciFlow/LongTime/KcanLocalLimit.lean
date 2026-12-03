@@ -262,7 +262,6 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan
     let L := fun i => (A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount));
     ∀ (_hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount)),
-    (∀ i, (H i).horizon < time i) →
     ∀ (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ), (∀ i, 0 < q i) →
     (∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ),
@@ -348,7 +347,7 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan
             Tendsto (fun n => metricScalarAt (L (ind (f n))).metric (z (f n)) /
               (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
               atTop atTop := by
-  intro G L hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ htrace hfailure
+  intro G L hinit Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ htrace hfailure
     Phi hPhi hpinch hpinchFinal κ a₀ hκ ha₀ hvx
   have hQpos : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val :=
     fun i => zero_lt_one.trans_le (hQ i)

@@ -505,7 +505,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
     inv_pos.mpr (Real.sqrt_pos.mpr (zero_lt_one.trans_le Hp.C2_ge_one))
   refine exists_normalized_scalar_bound_of_chain_traces_kcan
     (fun i => sliceHistory F (s i)) (fun i => (s i).time) (fun i => sliceSlab F (s i))
-    (fun i => sliceSlab_initial F (s i)) (fun i => slice_preceding F (s i)) Ctime
+    (fun i => sliceSlab_initial F (s i)) Ctime
     ⟨Hp.C2, zero_le_one.trans Hp.C2_ge_one⟩ (fun i => (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹)
     (fun i => inv_pos.mpr (pow_pos (Hp.parameters.neckRadius_pos _ (s i).positive.le) 2))
     (fun i j w t ht hw => sliceHistory_eventSlabsDerivative Hp (s i) Ctime _ hP2 le_rfl j

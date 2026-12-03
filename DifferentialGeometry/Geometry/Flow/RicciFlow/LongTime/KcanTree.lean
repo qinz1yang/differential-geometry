@@ -324,7 +324,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
-    (hs : ∀ i, (H i).horizon < time i) (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
+    (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ),
         q i < ((H i).toHistory.event j).incoming.flow.scalar t y →
@@ -417,7 +417,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
   intro R hR
   by_contra hB
   have hL1 := exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan
-    H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ
+    H time A hinit Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ
     (RetainedCoreHistory.traced_buffer_of_chain_traces H time A x hQ hθ D hD htime htrace)
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ a₀ hκ ha₀ hvx
   dsimp only at hL1
