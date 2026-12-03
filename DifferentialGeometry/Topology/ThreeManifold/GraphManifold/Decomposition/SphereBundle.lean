@@ -4,7 +4,6 @@ public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplic
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleClassification
 

@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupply
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupplyAgreement
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink

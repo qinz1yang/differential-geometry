@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice.Defs
 
 @[expose] public section
 
