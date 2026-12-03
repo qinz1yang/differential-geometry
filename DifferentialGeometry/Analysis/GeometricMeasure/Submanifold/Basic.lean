@@ -41,7 +41,7 @@ def IsEuclideanSubmanifold (r : ℕ∞) (M : Set F) : Prop :=
     ∀ y ∈ M, ∃ (V : Set E) (W : Set F) (φ : E → F),
       y ∈ W ∧ IsLocalParametrization r M V W φ
 
-def classicalTangentSpace (M : Set F) (y : F) (_hy : y ∈ M) : Set F :=
+def classicalTangentSpace (M : Set F) (y : F) : Set F :=
   {v | ∃ γ : ℝ → F, ContDiffOn ℝ 1 γ (Ioo (-1) 1) ∧ MapsTo γ (Ioo (-1) 1) M ∧
     γ 0 = y ∧ HasDerivAt γ v 0}
 

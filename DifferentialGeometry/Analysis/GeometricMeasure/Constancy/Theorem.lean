@@ -22,8 +22,7 @@ theorem classicalTangentSpace_eq_range_fderiv {E F : Type*} [NormedAddCommGroup 
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {r : ℕ∞} {M : Set F} {V : Set E} {W : Set F} {φ : E → F}
     (hφ : Submanifold.IsLocalParametrization r M V W φ) (hr : 1 ≤ r) {a : E} (ha : a ∈ V) :
-    Submanifold.classicalTangentSpace M (φ a)
-        ((hφ.image_eq ▸ mem_image_of_mem φ ha).2) = Set.range (fderiv ℝ φ a) := by
+    Submanifold.classicalTangentSpace M (φ a) = Set.range (fderiv ℝ φ a) := by
   have hmem : φ a ∈ M := (hφ.image_eq ▸ mem_image_of_mem φ ha).2
   refine Subset.antisymm ?_ ?_
   · intro v hv
@@ -77,9 +76,9 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
       ∃ (c : ℝ≥0∞) (T : EuclideanSpace ℝ (Fin N) → Grassmannian n (EuclideanSpace ℝ (Fin N))), c ≠ ∞ ∧ Measurable T ∧
         V.toMeasure = (c • (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (M ∩ U)).map
           (fun x ↦ (x, T x)) ∧
-        (c ≠ 0 → ∀ x (hx : x ∈ M ∩ U),
+        (c ≠ 0 → ∀ x ∈ M ∩ U,
           ((T x).toSubmodule : Set (EuclideanSpace ℝ (Fin N))) =
-            Submanifold.classicalTangentSpace M x hx.1) := by
+            Submanifold.classicalTangentSpace M x) := by
   intro N n U V M hV hSM hM hconn hne
   have GCut : ∀ (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y]
       [NormedSpace ℝ Y] (k : ℕ∞) (χ : X → ℝ) (g : X → Y) (O : Set X), IsOpen O →
@@ -1284,9 +1283,9 @@ theorem eq_constant_smul_planeVarifoldMeasure_of_stationary_of_support_subset_su
           MeasurableSet A →
           V.toMeasure A = ENNReal.ofReal θ₀ *
             (μHE[n] : Measure (EuclideanSpace ℝ (Fin N)))
-              {x | x ∈ M ∩ U ∧ ∃ (hx : x ∈ M) (S : Grassmannian n (EuclideanSpace ℝ (Fin N))),
+              {x | x ∈ M ∩ U ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)),
                 (S.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) =
-                  Submanifold.classicalTangentSpace M x hx ∧ (x, S) ∈ A} := by
+                  Submanifold.classicalTangentSpace M x ∧ (x, S) ∈ A} := by
   intro N n U V M hV hM hsupp hconn
   rcases M.eq_empty_or_nonempty with rfl | hne
   · have hV0 : V.toMeasure = 0 := by
@@ -1305,8 +1304,8 @@ theorem eq_constant_smul_planeVarifoldMeasure_of_stationary_of_support_subset_su
   · rw [zero_mul, zero_mul]
   congr 2
   ext x
-  refine ⟨fun ⟨hxA, hx⟩ ↦ ⟨hx, hx.1, T x, hplane hc0 x hx, hxA⟩,
-    fun ⟨hx, hxM, S, hS, hxS⟩ ↦ ⟨?_, hx⟩⟩
+  refine ⟨fun ⟨hxA, hx⟩ ↦ ⟨hx, T x, hplane hc0 x hx, hxA⟩,
+    fun ⟨hx, S, hS, hxS⟩ ↦ ⟨?_, hx⟩⟩
   obtain rfl : S = T x :=
     Grassmannian.ext (SetLike.coe_injective (hS.trans (hplane hc0 x hx).symm))
   exact hxS

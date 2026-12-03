@@ -384,7 +384,7 @@ private theorem blowUp_gaussGreen_identity : ∀ (n : ℕ) (U E : Set (Euclidean
 private noncomputable def normalAverageTotal {N : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin N)))
     (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)) (x : EuclideanSpace ℝ (Fin N))
     (ρ : ℝ) : EuclideanSpace ℝ (Fin N) :=
-  if h : μ (Metric.ball x ρ) ≠ 0 ∧ μ (Metric.ball x ρ) ≠ ∞ then normalAverage μ ν x ρ h else 0
+  if μ (Metric.ball x ρ) ≠ 0 ∧ μ (Metric.ball x ρ) ≠ ∞ then normalAverage μ ν x ρ else 0
 
 private theorem tendsto_comap_subtype_iff {α β : Type*} [TopologicalSpace β] {l : Filter α}
     {P : α → Prop} (g : α → β) {v : β} (hP : ∀ᶠ x in l, P x) :
@@ -402,8 +402,8 @@ private theorem tendsto_comap_subtype_iff {α β : Type*} [TopologicalSpace β] 
 private theorem normalAverageTotal_eq_of_guard {N : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin N))}
     {ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)} {x : EuclideanSpace ℝ (Fin N)}
     {ρ : ℝ} (hρ : μ (Metric.ball x ρ) ≠ 0 ∧ μ (Metric.ball x ρ) ≠ ∞) :
-    normalAverageTotal μ ν x ρ = normalAverage μ ν x ρ hρ := by
-  rw [normalAverageTotal, dite_eq_left hρ]
+    normalAverageTotal μ ν x ρ = normalAverage μ ν x ρ := by
+  rw [normalAverageTotal, ite_eq_left hρ]
 
 private theorem reducedBoundary_basic : ∀ (N : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N))) (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)), ∀ (x : EuclideanSpace ℝ (Fin N)) (hx : x ∈ reducedBoundary U μ ν), x ∈ U ∧ ‖reducedNormal U μ ν x hx‖ = 1 ∧ Tendsto (normalAverageTotal μ ν x) (𝓝[>] 0) (𝓝 (reducedNormal U μ ν x hx)) ∧ ∀ ρ : ℝ, 0 < ρ → 0 < μ (Metric.ball x ρ) := by
   intro N U μ ν x hx

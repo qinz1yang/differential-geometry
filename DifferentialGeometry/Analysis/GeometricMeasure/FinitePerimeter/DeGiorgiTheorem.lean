@@ -397,7 +397,7 @@ private theorem tendsto_normalAverage_iff {N : ℕ} {μ : Measure (EuclideanSpac
     {ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)} {x v : EuclideanSpace ℝ (Fin N)}
     (hG : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), μ (Metric.ball x ρ) ≠ 0 ∧ μ (Metric.ball x ρ) ≠ ∞) :
     Tendsto (fun ρ : {ρ : ℝ // μ (Metric.ball x ρ) ≠ 0 ∧ μ (Metric.ball x ρ) ≠ ∞} =>
-        normalAverage μ ν x ρ.1 ρ.2) (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 v) ↔
+        normalAverage μ ν x ρ.1) (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 v) ↔
       Tendsto (fun ρ : ℝ ↦ (μ (Metric.ball x ρ)).toReal⁻¹ • ∫ y in Metric.ball x ρ, ν y ∂μ)
         (𝓝[>] 0) (𝓝 v) := by
   have hrange : Set.range (Subtype.val :
