@@ -24,6 +24,14 @@ open Classical in
 def partialDiffeomorphChartRadius (c : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E Y ∞) (y : Y) : ℝ :=
   if y ∈ c '' Metric.ball 0 2 then min ‖c.symm y‖ (3 / 2) else 3 / 2
 
+theorem partialDiffeomorphChartRadius_apply (hc : Metric.closedBall 0 2 ⊆ c.source) {v : E}
+    (hv : ‖v‖ < 2) :
+    partialDiffeomorphChartRadius c (c v) = min ‖v‖ (3 / 2) := by
+  have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr hv.le)
+  have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
+  unfold partialDiffeomorphChartRadius
+  rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr hv, rfl⟩, hl]
+
 theorem partialDiffeomorph_mem_image_iff
     (hc : Metric.closedBall 0 2 ⊆ c.source) {v : E} (hv : ‖v‖ ≤ 2)
     {s : Set E} (hs : s ⊆ Metric.closedBall 0 2) : c v ∈ c '' s ↔ v ∈ s := by

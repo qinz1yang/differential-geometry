@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
 @[expose] public section
 
@@ -53,8 +54,9 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace E³ X] (c : BallChart 3
 def outerSet : Set c.Punctured := {p | p.1 ∉ c.chart '' closedBall (0 : E³) 1}
 
 theorem chart_injOn :
-    InjOn c.chart (closedBall (0 : E³) 2) :=
-  c.chart.toPartialEquiv.injOn.mono c.closedBall_subset_source
+    InjOn c.chart (closedBall (0 : E³) 2) := fun _ hv _ hw h =>
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_injOn_closedBall
+    c.closedBall_subset_source (mem_closedBall_zero_iff.mp hv) (mem_closedBall_zero_iff.mp hw) h
 
 private theorem outerSet_nonempty : (outerSet c).Nonempty := by
   let v : E³ := EuclideanSpace.single 0 (3 / 2)
