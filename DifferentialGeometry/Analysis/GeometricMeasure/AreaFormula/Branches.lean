@@ -5,7 +5,6 @@ Authors: Zhengyang Zhang
 -/
 module
 
-public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Lipschitz
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Multiplicity
 
 public section

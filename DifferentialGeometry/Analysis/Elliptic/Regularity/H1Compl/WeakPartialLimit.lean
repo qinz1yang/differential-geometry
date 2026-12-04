@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitzBound
+public import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
 
 @[expose] public section
 
@@ -27,7 +28,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
   hiding chartTargetEuclid
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom
 open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge
 open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientLipschitz
 open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientLipschitzBound

@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Gram
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 
 public section
 

@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.MeasureTheory.Function.Jacobian
-public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 
 @[expose] public section
 

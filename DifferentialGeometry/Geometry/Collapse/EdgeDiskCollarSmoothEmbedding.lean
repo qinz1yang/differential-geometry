@@ -7,6 +7,9 @@ public import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.Submersion

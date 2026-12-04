@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
-public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball

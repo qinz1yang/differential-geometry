@@ -5,6 +5,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.Analysis.Integration.MeasureComparison
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartPushedGradient
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothH1Density
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
 
 @[expose] public section
 
@@ -32,7 +34,6 @@ open DifferentialGeometry.Analysis.Laplacian.MetricExtension
   hiding chartTargetEuclid
 open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearSmooth
 open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge
 open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge

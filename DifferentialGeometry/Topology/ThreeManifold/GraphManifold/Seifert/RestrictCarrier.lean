@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interio
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

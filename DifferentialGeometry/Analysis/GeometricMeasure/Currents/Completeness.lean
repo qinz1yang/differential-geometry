@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengyang Zhang
 -/
 module
-public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.WeakLimitPositiveDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassRepresentation

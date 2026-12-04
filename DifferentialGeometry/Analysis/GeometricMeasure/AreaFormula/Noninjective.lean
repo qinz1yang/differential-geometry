@@ -6,6 +6,7 @@ Authors: Zhengyang Zhang
 module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Branches
+public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Lipschitz
 
 public section
 

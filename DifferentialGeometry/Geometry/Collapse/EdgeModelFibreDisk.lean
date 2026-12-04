@@ -16,7 +16,6 @@ public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.Taylor

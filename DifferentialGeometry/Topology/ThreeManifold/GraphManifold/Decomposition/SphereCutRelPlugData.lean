@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

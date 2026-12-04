@@ -26,6 +26,7 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import Mathlib.Topology.Algebra.Module.Determinant
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 @[expose] public section
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal

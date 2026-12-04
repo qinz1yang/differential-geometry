@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
 public import DifferentialGeometry.Analysis.Integration.MeasureComparison
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
 
 @[expose] public section
 

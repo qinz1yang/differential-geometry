@@ -3,7 +3,6 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.Defs
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartWeightedMeasureLp
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
@@ -30,7 +29,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom
 open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
 
 private local instance : MeasurableSpace E := borel E

@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 public import DifferentialGeometry.Topology.Compactness.Sublevel
 public import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison

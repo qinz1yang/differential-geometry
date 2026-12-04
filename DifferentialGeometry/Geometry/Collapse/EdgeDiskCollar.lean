@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowHeight
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+public import DifferentialGeometry.Topology.Manifold.ProductSourceChart
 
 @[expose] public section
 
