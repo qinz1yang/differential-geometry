@@ -83,6 +83,13 @@ theorem scaleMetric_one
   ext v w
   simp [scaleMetric_inner]
 
+theorem scaleMetric_one_eq
+    (g : SmoothRiemannianMetric I M) :
+    scaleMetric (I := I) (1 : Real) zero_lt_one g = g := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [scaleMetric_inner, one_mul]
+
 theorem scaleMetric_scaleMetric
     (c d : Real) (hc : 0 < c) (hd : 0 < d)
     (g : SmoothRiemannianMetric I M) :

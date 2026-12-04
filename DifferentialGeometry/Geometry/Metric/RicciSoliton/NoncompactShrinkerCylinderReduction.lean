@@ -79,16 +79,6 @@ private theorem scaleMetric_prod {E₂ : Type*} [NormedAddCommGroup E₂] [Norme
   DifferentialGeometry.scaleMetric_prod c hc g h
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem scaleMetric_one {E' : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
-    {I' : ModelWithCorners ℝ E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
-    (g : SmoothRiemannianMetric I' M') :
-    scaleMetric 1 (by norm_num) g = g := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [scaleMetric_inner, one_mul]
-
 private theorem roundTwoSphereShrinkerMetric_eq (h2 : 0 < (2 : ℝ)) :
     roundTwoSphereShrinkerMetric = scaleMetric (2 : ℝ) h2 (gS) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -278,7 +268,7 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
       lineMul_pullback_euclidean, scaleMetric_prod, scaleMetric_scaleMetric,
       scaleMetric_scaleMetric] at h
     simp only [hcoef, hcoef2] at h
-    rw [scaleMetric_one,
+    rw [scaleMetric_one_eq,
       ← roundTwoSphereShrinkerMetric_eq (by norm_num : (0 : ℝ) < 2)] at h
     rw [roundThreeCylinderShrinkerMetric]
     exact h

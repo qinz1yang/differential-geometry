@@ -26,12 +26,6 @@ section Core
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem scaleMetric_one_eq {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M) :
-    scaleMetric 1 one_pos g = g :=
-  SmoothRiemannianMetric.ext_inner fun x v w => by rw [scaleMetric_one]
-
 theorem eventually_orientedWitness_of_strict_standard_witness
     {δ μ Θ D T₀ : ℝ} (hδ : 0 < δ) (hμ : 0 < μ) (hΘ : Θ < 1)
     {Q : ℕ → StandardSolution} {Q' : StandardSolution}
