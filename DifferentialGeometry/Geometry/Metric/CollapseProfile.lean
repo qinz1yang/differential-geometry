@@ -100,7 +100,6 @@ private theorem radius_tip_add_radius_lt (A : ℝ) :
       conformalRadius (joinHeight A) :=
   strictMono_conformalRadius (tip_add_radius_lt_join A)
 
-/-- The end of the linear germ of the collapse profile at its tip. -/
 def collapseGermEnd (A : ℝ) : ℝ :=
   collapseTip A + (conformalRadius (joinHeight A) +
     conformalRadius (collapseTip A + conformalRadius (joinHeight A))) / 2
@@ -132,10 +131,6 @@ private theorem collapseGap_nonneg (A : ℝ) {x : ℝ} (hx : collapseGermEnd A �
     linarith
   exact h0.trans (hmono hx)
 
-/-- The correction of the collapse profile comes from the general interpolation theorem
-`exists_contDiff_monotone_lipschitzWith_one_interpolating`: a smooth monotone 1-Lipschitz
-function with derivative in `[0, 1]`, zero up to `collapseGermEnd A` and equal to
-`z - collapseTip A - conformalRadius z` from the join height on. -/
 theorem exists_collapseCorrection (A : ℝ) :
     ∃ F : ℝ → ℝ, ContDiff ℝ ∞ F ∧ Monotone F ∧ LipschitzWith 1 F ∧
       (∀ x, x ≤ collapseGermEnd A → F x = 0) ∧
@@ -152,7 +147,6 @@ theorem exists_collapseCorrection (A : ℝ) :
       dsimp only [collapseGermEnd]
       linarith)
 
-/-- The smooth correction subtracted from the distance to the tip in the collapse profile. -/
 def collapseCorrection (A : ℝ) : ℝ → ℝ := Classical.choose (exists_collapseCorrection A)
 
 private theorem collapseCorrection_spec (A : ℝ) :
@@ -164,10 +158,8 @@ private theorem collapseCorrection_spec (A : ℝ) :
       (∀ x, 0 ≤ deriv (collapseCorrection A) x ∧ deriv (collapseCorrection A) x ≤ 1) :=
   Classical.choose_spec (exists_collapseCorrection A)
 
-/-- The collapse profile: the distance to the tip minus the correction `collapseCorrection A`. -/
 def collapseRadius (A z : ℝ) : ℝ := z - collapseTip A - collapseCorrection A z
 
-/-- The velocity of the collapse profile. -/
 def collapseVelocity (A z : ℝ) : ℝ := deriv (collapseRadius A) z
 
 private theorem hasDerivAt_collapseRadius (A z : ℝ) :
