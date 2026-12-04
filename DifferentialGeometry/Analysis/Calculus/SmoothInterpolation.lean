@@ -32,7 +32,7 @@ private lemma integral_one_sub_deriv {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
 
 private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
     (hmono : ∀ x, 0 ≤ deriv f x) (hlip : ∀ x, deriv f x ≤ 1)
-    (hpos : ∀ x, 0 ≤ f x) {a b : ℝ} (hab : a < b) (hfit : f b < b - a) :
+    {a b : ℝ} (hpos : ∀ x, a ≤ x → 0 ≤ f x) (hab : a < b) (hfit : f b < b - a) :
     ∃ δ : ℝ, 0 < δ ∧ 4 * δ < b - a ∧ ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧
       (∀ x, 0 ≤ g x ∧ g x ≤ 1) ∧
       (∀ x, x ≤ a + δ → g x = 0) ∧
@@ -190,7 +190,7 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
       linarith
     linarith
   have hDpos : 0 < D := by
-    have : 0 ≤ f a := hpos a
+    have : 0 ≤ f a := hpos a le_rfl
     have : C - 4 * δ > 0 := by linarith
     linarith
   let μ : ℝ := N / D
@@ -243,8 +243,8 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
     linarith
   have hNnonneg : 0 ≤ N := by
     dsimp only [N]
-    exact intervalIntegral.integral_nonneg_of_forall (le_of_lt hab) fun x =>
-      mul_nonneg (hψderiv_nonneg x) (hpos x)
+    exact intervalIntegral.integral_nonneg (le_of_lt hab) fun x hx =>
+      mul_nonneg (hψderiv_nonneg x) (hpos x hx.1)
   have hNltD : N < D := by
     linarith
   have hμnonneg : 0 ≤ μ := div_nonneg hNnonneg hDpos.le
@@ -319,7 +319,7 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
 
 theorem exists_contDiff_monotone_lipschitzWith_one_interpolating {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hmono : ∀ x, 0 ≤ deriv f x) (hlip : ∀ x, deriv f x ≤ 1)
-    {a b : ℝ} (hab : a < b) (hpos : ∀ x, 0 ≤ f x) (hfit : f b < b - a) :
+    {a b : ℝ} (hab : a < b) (hpos : ∀ x, a ≤ x → 0 ≤ f x) (hfit : f b < b - a) :
     ∃ F : ℝ → ℝ, ContDiff ℝ ∞ F ∧ Monotone F ∧ LipschitzWith 1 F ∧
       (∀ x, x ≤ a → F x = 0) ∧ (∀ x, b ≤ x → F x = f x) ∧
       (∀ x, 0 ≤ deriv F x ∧ deriv F x ≤ 1) := by

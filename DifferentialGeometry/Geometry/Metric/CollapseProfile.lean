@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
+public import DifferentialGeometry.Analysis.Calculus.SmoothInterpolation
 
 @[expose] public section
 
@@ -34,14 +35,6 @@ def rightVelocity (A z : ℝ) : ℝ :=
 private theorem smooth_rightVelocity (A : ℝ) : ContDiff ℝ ∞ (rightVelocity A) :=
   (Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)).mul
     smooth_radius_deriv
-
-private theorem rightVelocity_zero {A z : ℝ} (hz : z ≤ joinHeight A - 1) :
-    rightVelocity A z = 0 := by
-  rw [rightVelocity, Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul]
-
-private theorem rightVelocity_tail {A z : ℝ} (hz : joinHeight A ≤ z) :
-    rightVelocity A z = deriv conformalRadius z := by
-  rw [rightVelocity, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
 
 def rightMass (A : ℝ) : ℝ :=
   ∫ z in (joinHeight A - 1)..joinHeight A, rightVelocity A z
@@ -77,176 +70,119 @@ private theorem leftMass_bounds (A : ℝ) :
 def collapseTip (A : ℝ) : ℝ :=
   joinHeight A - 1 - 3 * leftMass A / 2 - (transitionEnd + 1)
 
-def leftVelocity (A z : ℝ) : ℝ :=
-  Real.smoothTransition (1 - (z - collapseTip A - leftMass A / 2) / leftMass A)
+private theorem rightMass_le_one (A : ℝ) : rightMass A ≤ 1 := by
+  have h := intervalIntegral.integral_mono_on (μ := volume) (g := fun _ => (1 : ℝ))
+    (show joinHeight A - 1 ≤ joinHeight A by linarith)
+    ((smooth_rightVelocity A).continuous.intervalIntegrable (μ := volume) _ _)
+    (continuous_const.intervalIntegrable (μ := volume) _ _)
+    (fun z _ => (mul_le_of_le_one_left (radius_speed z).1.le
+      (Real.smoothTransition.le_one _)).trans (radius_speed z).2)
+  simp only [intervalIntegral.integral_const, smul_eq_mul, mul_one, sub_sub_cancel] at h
+  exact h
 
-private theorem leftVelocity_bounds (A z : ℝ) :
-    0 ≤ leftVelocity A z ∧ leftVelocity A z ≤ 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
+private theorem hasDerivAt_collapseGap (A z : ℝ) :
+    HasDerivAt (fun z => z - collapseTip A - conformalRadius z)
+      (1 - deriv conformalRadius z) z :=
+  ((hasDerivAt_id' z).sub_const (collapseTip A)).sub
+    (contDiff_conformalRadius.differentiable (by simp) z).hasDerivAt
 
-private theorem leftVelocity_one {A z : ℝ}
-    (hz : z ≤ collapseTip A + leftMass A / 2) : leftVelocity A z = 1 := by
-  apply Real.smoothTransition.one_of_one_le
-  have hdiv : (z - collapseTip A - leftMass A / 2) / leftMass A ≤ 0 :=
-    div_nonpos_of_nonpos_of_nonneg (by linarith) (leftMass_bounds A).1.le
-  linarith
-
-private theorem leftVelocity_zero {A z : ℝ}
-    (hz : collapseTip A + 3 * leftMass A / 2 ≤ z) : leftVelocity A z = 0 := by
-  apply Real.smoothTransition.zero_of_nonpos
-  have hdiv : 1 ≤ (z - collapseTip A - leftMass A / 2) / leftMass A :=
-    (le_div_iff₀ (leftMass_bounds A).1).mpr (by linarith)
-  linarith
-
-private theorem left_end_lt_right_start (A : ℝ) :
-    collapseTip A + 3 * leftMass A / 2 < joinHeight A - 1 := by
-  unfold collapseTip
+private theorem tip_add_radius_lt_join (A : ℝ) :
+    collapseTip A + conformalRadius (joinHeight A) < joinHeight A := by
+  have hm := leftMass_bounds A
+  have hr := rightMass_le_one A
+  have hl : conformalRadius (joinHeight A) = leftMass A + rightMass A := by
+    dsimp [leftMass]; ring
+  dsimp [collapseTip]
   linarith [transitionEnd_pos]
 
-private theorem tip_lt_right_start (A : ℝ) : collapseTip A < joinHeight A - 1 := by
-  have he := left_end_lt_right_start A
-  linarith [(leftMass_bounds A).1]
+private theorem radius_tip_add_radius_lt (A : ℝ) :
+    conformalRadius (collapseTip A + conformalRadius (joinHeight A)) <
+      conformalRadius (joinHeight A) :=
+  strictMono_conformalRadius (tip_add_radius_lt_join A)
 
-def collapseVelocity (A z : ℝ) : ℝ := leftVelocity A z + rightVelocity A z
+/-- The end of the linear germ of the collapse profile at its tip. -/
+def collapseGermEnd (A : ℝ) : ℝ :=
+  collapseTip A + (conformalRadius (joinHeight A) +
+    conformalRadius (collapseTip A + conformalRadius (joinHeight A))) / 2
 
-private theorem smooth_collapseVelocity (A : ℝ) : ContDiff ℝ ∞ (collapseVelocity A) :=
-  ((Real.smoothTransition.contDiff.comp
-    (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _)) :
-      ContDiff ℝ ∞ (leftVelocity A))).add
-    (smooth_rightVelocity A)
-
-private theorem collapseVelocity_bounds (A z : ℝ) :
-    0 ≤ collapseVelocity A z ∧ collapseVelocity A z ≤ 1 := by
-  refine ⟨add_nonneg (leftVelocity_bounds A z).1
-    (mul_nonneg (Real.smoothTransition.nonneg _) (radius_speed z).1.le), ?_⟩
-  by_cases hz : z ≤ joinHeight A - 1
-  · rw [collapseVelocity, rightVelocity_zero hz, add_zero]
-    exact (leftVelocity_bounds A z).2
-  · rw [collapseVelocity, leftVelocity_zero ((left_end_lt_right_start A).le.trans
-      (not_le.mp hz).le), zero_add]
-    exact (mul_le_of_le_one_left (radius_speed z).1.le
-      (Real.smoothTransition.le_one _)).trans (radius_speed z).2
-
-private theorem collapseVelocity_initial {A z : ℝ}
-    (hz : z ≤ collapseTip A + leftMass A / 2) : collapseVelocity A z = 1 := by
-  have hright : z ≤ joinHeight A - 1 := by
-    have he := left_end_lt_right_start A
-    linarith [(leftMass_bounds A).1]
-  rw [collapseVelocity, leftVelocity_one hz, rightVelocity_zero hright, add_zero]
-
-private theorem collapseVelocity_tail {A z : ℝ} (hz : joinHeight A ≤ z) :
-    collapseVelocity A z = deriv conformalRadius z := by
-  rw [collapseVelocity, rightVelocity_tail hz, leftVelocity_zero, zero_add]
-  exact (left_end_lt_right_start A).le.trans (by linarith)
-
-private theorem integral_leftVelocity_transition (A : ℝ) :
-    (∫ z in (collapseTip A + leftMass A / 2)..(collapseTip A + 3 * leftMass A / 2),
-      leftVelocity A z) = leftMass A / 2 := by
-  let f : ℝ → ℝ := fun u => Real.smoothTransition (1 - u)
-  have hsub := intervalIntegral.integral_comp_sub_right
-    (fun u => f (u / leftMass A)) (collapseTip A + leftMass A / 2)
-    (a := collapseTip A + leftMass A / 2)
-    (b := collapseTip A + 3 * leftMass A / 2)
-  have harg : collapseTip A + 3 * leftMass A / 2 -
-      (collapseTip A + leftMass A / 2) = leftMass A := by ring
-  rw [sub_self, harg, intervalIntegral.integral_comp_div f (leftMass_bounds A).1.ne',
-    zero_div, div_self (leftMass_bounds A).1.ne'] at hsub
-  change (∫ z in (collapseTip A + leftMass A / 2)..(collapseTip A + 3 * leftMass A / 2),
-      f ((z - collapseTip A - leftMass A / 2) / leftMass A)) = _
-  simp_rw [sub_sub]
-  rw [hsub]
-  change leftMass A * (∫ u in (0 : ℝ)..1, Real.smoothTransition (1 - u)) = _
-  rw [DifferentialGeometry.Analysis.integral_smoothTransition_one_sub]
-  ring
-
-private theorem integral_leftVelocity_to_join (A : ℝ) :
-    (∫ z in (collapseTip A)..joinHeight A, leftVelocity A z) = leftMass A := by
-  have hleft : ContDiff ℝ ∞ (leftVelocity A) :=
-    Real.smoothTransition.contDiff.comp
-      (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
-  have hi (a b : ℝ) := hleft.continuous.intervalIntegrable (μ := volume) a b
-  have hfirst : (∫ z in (collapseTip A)..(collapseTip A + leftMass A / 2),
-      leftVelocity A z) = leftMass A / 2 := by
-    calc
-      _ = ∫ _ in (collapseTip A)..(collapseTip A + leftMass A / 2), (1 : ℝ) := by
-        apply intervalIntegral.integral_congr
-        intro z hz
-        rw [uIcc_of_le (by linarith [(leftMass_bounds A).1])] at hz
-        exact leftVelocity_one hz.2
-      _ = _ := by simp
-  have hlast : (∫ z in (collapseTip A + 3 * leftMass A / 2)..joinHeight A,
-      leftVelocity A z) = 0 := by
-    calc
-      _ = ∫ _ in (collapseTip A + 3 * leftMass A / 2)..joinHeight A, (0 : ℝ) := by
-        apply intervalIntegral.integral_congr
-        intro z hz
-        rw [uIcc_of_le (by linarith [left_end_lt_right_start A])] at hz
-        exact leftVelocity_zero hz.1
-      _ = 0 := by simp
-  have hsum := intervalIntegral.integral_add_adjacent_intervals (f := leftVelocity A)
-    (hi (collapseTip A) (collapseTip A + leftMass A / 2))
-    (hi (collapseTip A + leftMass A / 2) (collapseTip A + 3 * leftMass A / 2))
-  have hsum' := intervalIntegral.integral_add_adjacent_intervals (f := leftVelocity A)
-    (hi (collapseTip A) (collapseTip A + 3 * leftMass A / 2))
-    (hi (collapseTip A + 3 * leftMass A / 2) (joinHeight A))
-  rw [hfirst, integral_leftVelocity_transition] at hsum
-  rw [← hsum, hlast] at hsum'
+private theorem tip_lt_germEnd (A : ℝ) : collapseTip A < collapseGermEnd A := by
+  have h1 := conformalRadius_pos (joinHeight A)
+  have h2 := conformalRadius_pos (collapseTip A + conformalRadius (joinHeight A))
+  dsimp [collapseGermEnd]
   linarith
 
-private theorem integral_rightVelocity_to_join (A : ℝ) :
-    (∫ z in (collapseTip A)..joinHeight A, rightVelocity A z) = rightMass A := by
-  have hz : (∫ z in (collapseTip A)..(joinHeight A - 1), rightVelocity A z) = 0 := by
-    calc
-      _ = ∫ _ in (collapseTip A)..(joinHeight A - 1), (0 : ℝ) := by
-        apply intervalIntegral.integral_congr
-        intro z hz
-        rw [uIcc_of_le (tip_lt_right_start A).le] at hz
-        exact rightVelocity_zero hz.2
-      _ = 0 := by simp
-  have hsum := intervalIntegral.integral_add_adjacent_intervals
-    ((smooth_rightVelocity A).continuous.intervalIntegrable (μ := volume) (collapseTip A) (joinHeight A - 1))
-    ((smooth_rightVelocity A).continuous.intervalIntegrable (μ := volume) (joinHeight A - 1) (joinHeight A))
-  rw [hz, zero_add] at hsum
-  exact hsum.symm
+private theorem germEnd_lt_join (A : ℝ) : collapseGermEnd A < joinHeight A := by
+  have h := radius_tip_add_radius_lt A
+  have h' := tip_add_radius_lt_join A
+  dsimp [collapseGermEnd]
+  linarith
 
-private theorem integral_collapseVelocity_to_join (A : ℝ) :
-    (∫ z in (collapseTip A)..joinHeight A, collapseVelocity A z) =
-      conformalRadius (joinHeight A) := by
-  change (∫ z in (collapseTip A)..joinHeight A,
-    leftVelocity A z + rightVelocity A z) = _
-  have hleft : ContDiff ℝ ∞ (leftVelocity A) :=
-    Real.smoothTransition.contDiff.comp
-      (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
-  rw [intervalIntegral.integral_add (f := leftVelocity A) (g := rightVelocity A)
-    (hleft.continuous.intervalIntegrable (μ := volume) _ _)
-    ((smooth_rightVelocity A).continuous.intervalIntegrable (μ := volume) _ _),
-    integral_leftVelocity_to_join, integral_rightVelocity_to_join]
-  simp [leftMass]
+private theorem collapseGap_nonneg (A : ℝ) {x : ℝ} (hx : collapseGermEnd A ≤ x) :
+    0 ≤ x - collapseTip A - conformalRadius x := by
+  have hmono : Monotone (fun z => z - collapseTip A - conformalRadius z) :=
+    monotone_of_deriv_nonneg (fun z => (hasDerivAt_collapseGap A z).differentiableAt)
+      (fun z => by rw [(hasDerivAt_collapseGap A z).deriv]; linarith [(radius_speed z).2])
+  have hlt := radius_tip_add_radius_lt A
+  have hle : conformalRadius (collapseGermEnd A) ≤
+      conformalRadius (collapseTip A + conformalRadius (joinHeight A)) :=
+    strictMono_conformalRadius.monotone (by dsimp [collapseGermEnd]; linarith)
+  have h0 : 0 ≤ collapseGermEnd A - collapseTip A - conformalRadius (collapseGermEnd A) := by
+    have h := hle
+    dsimp [collapseGermEnd] at h ⊢
+    linarith
+  exact h0.trans (hmono hx)
 
-def collapseRadius (A z : ℝ) : ℝ := ∫ u in (collapseTip A)..z, collapseVelocity A u
+/-- The correction of the collapse profile comes from the general interpolation theorem
+`exists_contDiff_monotone_lipschitzWith_one_interpolating`: a smooth monotone 1-Lipschitz
+function with derivative in `[0, 1]`, zero up to `collapseGermEnd A` and equal to
+`z - collapseTip A - conformalRadius z` from the join height on. -/
+theorem exists_collapseCorrection (A : ℝ) :
+    ∃ F : ℝ → ℝ, ContDiff ℝ ∞ F ∧ Monotone F ∧ LipschitzWith 1 F ∧
+      (∀ x, x ≤ collapseGermEnd A → F x = 0) ∧
+      (∀ x, joinHeight A ≤ x → F x = x - collapseTip A - conformalRadius x) ∧
+      (∀ x, 0 ≤ deriv F x ∧ deriv F x ≤ 1) :=
+  DifferentialGeometry.Analysis.exists_contDiff_monotone_lipschitzWith_one_interpolating
+    (f := fun z => z - collapseTip A - conformalRadius z)
+    ((contDiff_id.sub contDiff_const).sub contDiff_conformalRadius)
+    (fun z => by rw [(hasDerivAt_collapseGap A z).deriv]; linarith [(radius_speed z).2])
+    (fun z => by rw [(hasDerivAt_collapseGap A z).deriv]; linarith [(radius_speed z).1])
+    (germEnd_lt_join A) (fun x hx => collapseGap_nonneg A hx)
+    (by
+      have h := radius_tip_add_radius_lt A
+      dsimp only [collapseGermEnd]
+      linarith)
+
+/-- The smooth correction subtracted from the distance to the tip in the collapse profile. -/
+def collapseCorrection (A : ℝ) : ℝ → ℝ := Classical.choose (exists_collapseCorrection A)
+
+private theorem collapseCorrection_spec (A : ℝ) :
+    ContDiff ℝ ∞ (collapseCorrection A) ∧ Monotone (collapseCorrection A) ∧
+      LipschitzWith 1 (collapseCorrection A) ∧
+      (∀ x, x ≤ collapseGermEnd A → collapseCorrection A x = 0) ∧
+      (∀ x, joinHeight A ≤ x →
+        collapseCorrection A x = x - collapseTip A - conformalRadius x) ∧
+      (∀ x, 0 ≤ deriv (collapseCorrection A) x ∧ deriv (collapseCorrection A) x ≤ 1) :=
+  Classical.choose_spec (exists_collapseCorrection A)
+
+/-- The collapse profile: the distance to the tip minus the correction `collapseCorrection A`. -/
+def collapseRadius (A z : ℝ) : ℝ := z - collapseTip A - collapseCorrection A z
+
+/-- The velocity of the collapse profile. -/
+def collapseVelocity (A z : ℝ) : ℝ := deriv (collapseRadius A) z
 
 private theorem hasDerivAt_collapseRadius (A z : ℝ) :
-    HasDerivAt (collapseRadius A) (collapseVelocity A z) z :=
-  intervalIntegral.integral_hasDerivAt_right
-    ((smooth_collapseVelocity A).continuous.intervalIntegrable (μ := volume) _ _)
-    (smooth_collapseVelocity A).continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
-    (smooth_collapseVelocity A).continuous.continuousAt
+    HasDerivAt (collapseRadius A) (1 - deriv (collapseCorrection A) z) z :=
+  ((hasDerivAt_id' z).sub_const (collapseTip A)).sub
+    ((collapseCorrection_spec A).1.differentiable (by simp) z).hasDerivAt
 
-private theorem deriv_collapseRadius (A z : ℝ) :
-    deriv (collapseRadius A) z = collapseVelocity A z :=
-  (hasDerivAt_collapseRadius A z).deriv
-
-theorem contDiff_collapseRadius (A : ℝ) : ContDiff ℝ ∞ (collapseRadius A) := by
-  apply contDiff_infty_iff_deriv.mpr
-  refine ⟨fun z => (hasDerivAt_collapseRadius A z).differentiableAt, ?_⟩
-  have h : deriv (collapseRadius A) = collapseVelocity A := funext (deriv_collapseRadius A)
-  rw [h]
-  exact smooth_collapseVelocity A
+theorem contDiff_collapseRadius (A : ℝ) : ContDiff ℝ ∞ (collapseRadius A) :=
+  (contDiff_id.sub contDiff_const).sub (collapseCorrection_spec A).1
 
 theorem deriv_collapseRadius_mem_Icc (A z : ℝ) :
     deriv (collapseRadius A) z ∈ Icc (0 : ℝ) 1 := by
-  rw [deriv_collapseRadius]
-  exact collapseVelocity_bounds A z
+  rw [(hasDerivAt_collapseRadius A z).deriv]
+  have h := (collapseCorrection_spec A).2.2.2.2.2 z
+  constructor <;> linarith [h.1, h.2]
 
 theorem monotone_collapseRadius (A : ℝ) : Monotone (collapseRadius A) :=
   monotone_of_deriv_nonneg (fun z => (hasDerivAt_collapseRadius A z).differentiableAt)
@@ -261,20 +197,15 @@ theorem lipschitzWith_collapseRadius (A : ℝ) : LipschitzWith 1 (collapseRadius
   exact (deriv_collapseRadius_mem_Icc A z).2
 
 @[simp] theorem collapseRadius_tip (A : ℝ) : collapseRadius A (collapseTip A) = 0 := by
-  simp [collapseRadius]
+  rw [collapseRadius, (collapseCorrection_spec A).2.2.2.1 _ (tip_lt_germEnd A).le]
+  ring
 
 theorem collapseRadius_linear_germ (A : ℝ) :
     ∃ σ : ℝ, 0 < σ ∧ ∀ z : ℝ, z ≤ collapseTip A + σ →
       collapseRadius A z = z - collapseTip A := by
-  refine ⟨leftMass A / 2, div_pos (leftMass_bounds A).1 (by norm_num), ?_⟩
+  refine ⟨collapseGermEnd A - collapseTip A, sub_pos.mpr (tip_lt_germEnd A), ?_⟩
   intro z hz
-  calc
-    _ = ∫ _ in (collapseTip A)..z, (1 : ℝ) := by
-      apply intervalIntegral.integral_congr
-      intro u hu
-      apply collapseVelocity_initial
-      exact hu.2.trans (max_le (by linarith [(leftMass_bounds A).1]) hz)
-    _ = _ := by simp
+  rw [collapseRadius, (collapseCorrection_spec A).2.2.2.1 z (by linarith), sub_zero]
 
 theorem collapseRadius_pos_iff {A z : ℝ} :
     0 < collapseRadius A z ↔ collapseTip A < z := by
@@ -298,23 +229,8 @@ theorem collapseRadius_pos_iff {A z : ℝ} :
 
 theorem collapseRadius_eq_conformalRadius {A z : ℝ} (hz : -2 * A ≤ z) :
     collapseRadius A z = conformalRadius z := by
-  have htail : (∫ u in (joinHeight A)..z, collapseVelocity A u) =
-      conformalRadius z - conformalRadius (joinHeight A) := by
-    calc
-      _ = ∫ u in (joinHeight A)..z, deriv conformalRadius u := by
-        apply intervalIntegral.integral_congr
-        intro u hu
-        rw [uIcc_of_le (show joinHeight A ≤ z from hz)] at hu
-        exact collapseVelocity_tail hu.1
-      _ = _ := intervalIntegral.integral_eq_sub_of_hasDerivAt
-        (fun u _ => (contDiff_conformalRadius.differentiable (by simp) u).hasDerivAt)
-        (smooth_radius_deriv.continuous.intervalIntegrable (μ := volume) _ _)
-  have hsum := intervalIntegral.integral_add_adjacent_intervals
-    ((smooth_collapseVelocity A).continuous.intervalIntegrable (μ := volume) (collapseTip A) (joinHeight A))
-    ((smooth_collapseVelocity A).continuous.intervalIntegrable (μ := volume) (joinHeight A) z)
-  rw [integral_collapseVelocity_to_join, htail] at hsum
-  dsimp [collapseRadius]
-  linarith
+  rw [collapseRadius, (collapseCorrection_spec A).2.2.2.2.1 z hz]
+  ring
 
 theorem collapseTip_lt (A : ℝ) : collapseTip A < -2 * A - transitionEnd := by
   dsimp [collapseTip, joinHeight]
