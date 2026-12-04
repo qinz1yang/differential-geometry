@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
 public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 

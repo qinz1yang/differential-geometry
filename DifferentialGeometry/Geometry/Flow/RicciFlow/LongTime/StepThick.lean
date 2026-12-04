@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 public section
 

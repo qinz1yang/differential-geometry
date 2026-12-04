@@ -59,6 +59,8 @@ import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.LeftRight
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 
 @[expose] public section
 

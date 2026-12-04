@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 public section
 

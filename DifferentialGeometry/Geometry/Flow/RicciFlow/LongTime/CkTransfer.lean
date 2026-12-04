@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
 public import DifferentialGeometry.Geometry.Metric.CkCloseness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
 
 public section
 

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
 public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 public section
 section

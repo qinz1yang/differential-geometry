@@ -50,6 +50,7 @@ import all Mathlib.Data.Nat.Basic
 import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Preprocessing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 
 @[expose] public section
 

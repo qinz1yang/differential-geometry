@@ -15,7 +15,6 @@ public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Flip
 public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 
