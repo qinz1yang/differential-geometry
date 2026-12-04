@@ -854,7 +854,7 @@ private lemma covGradEval_directionalDeriv
             (Fin.cons (A x) (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v) ![C x]))
         + Tensor0SSpace.eval (covGradUnitEvalSection (I := I) (M := M) g₀ S x)
             (Fin.cons (A x) (Fin.cons (B x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v]))
-      from by rw [hpeel]; ring; rfl]
+      from by rw [hpeel]; ring_nf; rfl]
   rw [hprin]
   rfl
 

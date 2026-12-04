@@ -81,7 +81,7 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
           metricTensorField (Q.base.metric s) y -
         metricRicci (Q.base.metric s) y
     rw [metricRicci_apply, div_eq_mul_inv, mul_comm]
-    ring
+    ring_nf
   change ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : StandardShiftedSupport.E3,
     Nonempty (ParabolicUpperSupportAt G τ (fun _ _ => 0) u t x)
   intro t ht hp x

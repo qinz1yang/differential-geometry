@@ -285,7 +285,7 @@ theorem reflA_eq_refl_two (z : ℂ) :
   unfold reflA discInvA discA CompactShape.discInv CompactShape.reflTwoAux CompactShape.disc
   rw [he, CompactShape.vertexTwo, conj_ofReal]
   push_cast
-  ring
+  ring_nf
 
 theorem one_add_vertexTwo_mul_vertexOne_re_pos :
     0 < (1 + (𝒦).σ.vertexTwo * (𝒦).σ.vertexOne).re := by

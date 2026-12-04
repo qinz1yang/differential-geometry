@@ -257,7 +257,7 @@ theorem hamiltonPerturbedBlockQuadratic_ge_of_unshifted_bounds
         mbarquad + (1 / (2 * tau)) * ricquad := by
     dsimp only [mbarquad, ricquad]
     simp only [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-    ring
+    ring_nf
   rw [hMsplit]
   change
     (∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * U c d) +

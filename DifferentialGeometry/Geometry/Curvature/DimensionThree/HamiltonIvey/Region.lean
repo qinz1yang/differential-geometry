@@ -926,7 +926,7 @@ theorem hamiltonIveyTangentLine_le_hamiltonIveyBarrier
   have hgen : a * y - Real.exp (a + 2) ≤ y * (Real.log y - 3) := by
     have h := mul_log_add_mul_le_tangent (-3) a y hy
     convert h using 2
-    all_goals ring
+    all_goals ring_nf
   have htan : hamiltonIveyTangentLine K τ a X =
       (K / D) * (a * y - Real.exp (a + 2)) := by
     unfold hamiltonIveyTangentLine
