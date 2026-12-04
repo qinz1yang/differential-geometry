@@ -75,7 +75,7 @@ private theorem capture_terminal_quarter
     have hnorm : Real.sqrt (normSq0S (S.base.metric s) z 4
         (metricRm04At (S.base.metric s) z)) ≤ (3 * r ^ 2)⁻¹ :=
       (Real.sqrt_le_iff).mpr ⟨by positivity, hRm s hs z⟩
-    have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_self_le_finrank_mul_sqrt_normSq (S.base.metric s) z w
+    have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_apply_le_finrank_mul_norm (S.base.metric s) z w
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     have hcoef : (3 : ℝ) * (3 * r ^ 2)⁻¹ = (r ^ 2)⁻¹ := by

@@ -40,7 +40,7 @@ theorem abs_ricci_le_of_normSq_rm_le
   have hnorm' : Tensor0SBundle.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x) ≤ C := by
     simpa only [hRm] using hnorm
-  have hbase := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
+  have hbase := abs_ricciTensor_apply_le_finrank_mul_norm
     (I := I) (M := M) (g := g) x v
   have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x)) ≤ Real.sqrt C :=

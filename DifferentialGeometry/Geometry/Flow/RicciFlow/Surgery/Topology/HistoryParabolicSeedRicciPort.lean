@@ -87,7 +87,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
-    have hraw := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
+    have hraw := abs_ricciTensor_apply_le_finrank_mul_norm
       (g := S.base.metric s) (x := x) z
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
@@ -200,7 +200,7 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
     rw [← hclock]
     exact hb
   have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr (normSq0S_nonneg g y 4 _) hRmY
-  have hraw := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
+  have hraw := abs_ricciTensor_apply_le_finrank_mul_norm
     (g := g) (x := y) w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim, Nat.cast_ofNat] at hraw

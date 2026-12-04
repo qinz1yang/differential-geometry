@@ -28,7 +28,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {x : M}
 
 theorem abs_ricciTensor_apply_le_finrank_mul_norm
-    [I.Boundaryless] [T2Space M] (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
+    [BoundarylessManifold I M] [T2Space M]
+    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
     |ricciTensor (I := I) g x w w| ≤
       (Module.finrank ℝ E : ℝ) *
         Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
