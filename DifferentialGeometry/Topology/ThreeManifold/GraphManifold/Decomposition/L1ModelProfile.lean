@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.VectorField.CollarExtension
 public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
 
 @[expose] public section
 
@@ -51,18 +52,14 @@ theorem capCos_le_capCos {s s' : ℝ} (hs : 0 ≤ s) (hss' : s ≤ s') : capCos 
 
 theorem capCos_lt_capCos_iff {s s' : ℝ} (hs : 0 ≤ s) (hs' : 0 ≤ s') :
     capCos s' < capCos s ↔ s < s' := by
-  constructor
-  · intro h
-    by_contra hle
-    exact absurd h (not_lt.mpr (capCos_le_capCos hs' (not_lt.mp hle)))
-  · exact capCos_lt_capCos hs
+  simpa only [capCos, add_comm (4 : ℝ)] using
+    DifferentialGeometry.Analysis.Real.stereoHeight_sq_lt_iff hs hs'
 
 theorem capCos_injOn {s s' : ℝ} (hs : 0 ≤ s) (hs' : 0 ≤ s') (h : capCos s = capCos s') :
     s = s' := by
-  rcases lt_trichotomy s s' with h1 | h1 | h1
-  · exact absurd h (capCos_lt_capCos hs h1).ne'
-  · exact h1
-  · exact absurd h (capCos_lt_capCos hs' h1).ne
+  refine DifferentialGeometry.Analysis.Real.stereoHeight_sq_injective hs hs' ?_
+  have e : ∀ u : ℝ, (u ^ 2 - 4) / (u ^ 2 + 4) = -capCos u := fun u => by unfold capCos; ring
+  rw [e, e, h]
 
 theorem hasDerivAt_capCos (s : ℝ) :
     HasDerivAt capCos (-(16 * s) / (4 + s ^ 2) ^ 2) s := by

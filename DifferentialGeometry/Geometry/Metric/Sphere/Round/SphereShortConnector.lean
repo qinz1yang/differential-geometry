@@ -25,17 +25,6 @@ theorem sphere2_exists_unit_orthogonal (p : SpatialNeckSphere) :
     ∃ v : EuclideanSpace ℝ (Fin 3), ‖v‖ = 1 ∧ ⟪(p : EuclideanSpace ℝ (Fin 3)), v⟫ = 0 :=
   DifferentialGeometry.Geometry.roundSphere_exists_unit_orthogonal p
 
-theorem sphere2_greatCircle_rescaled_speed
-    (p : SpatialNeckSphere) (v : EuclideanSpace ℝ (Fin 3))
-    (hv : ‖v‖ = 1) (hpv : ⟪(p : EuclideanSpace ℝ (Fin 3)), v⟫ = 0)
-    (L t : ℝ) :
-    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
-        (greatCircle p v hv hpv (L * t))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun s => greatCircle p v hv hpv (L * s)) t 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun s => greatCircle p v hv hpv (L * s)) t 1) =
-      L ^ 2 :=
-  DifferentialGeometry.Geometry.roundSphere_greatCircle_rescaled_speed p v hv hpv L t
-
 theorem sphere2_exists_short_constant_speed_curve (p q : SpatialNeckSphere) :
     ∃ (L : ℝ) (γ : ℝ → SpatialNeckSphere),
       L ∈ Icc 0 Real.pi ∧ ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ γ ∧

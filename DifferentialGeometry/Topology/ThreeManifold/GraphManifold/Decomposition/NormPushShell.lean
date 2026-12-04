@@ -36,17 +36,6 @@ abbrev radialPushProfile (η r : ℝ) : ℝ :=
 theorem contDiff_radialPushProfile (η : ℝ) : ContDiff ℝ ∞ (radialPushProfile η) :=
   DifferentialGeometry.Topology.Manifold.contDiff_radialPushProfile η
 
-theorem hasDerivAt_radialPushProfile (η r : ℝ) :
-    HasDerivAt (radialPushProfile η)
-      (1 - η * (deriv Real.smoothTransition (2 * (r - 1)) * 2)) r :=
-  DifferentialGeometry.Topology.Manifold.hasDerivAt_radialPushProfile η r
-
-
-theorem strictMono_radialPushProfile {B η : ℝ}
-    (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) :
-    StrictMono (radialPushProfile η) :=
-  DifferentialGeometry.Topology.Manifold.strictMono_radialPushProfile hB hη hηB
-
 theorem isLocalDiffeomorphAt_radialPushProfile {B η : ℝ}
     (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) (r : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (radialPushProfile η) r :=
@@ -54,25 +43,6 @@ theorem isLocalDiffeomorphAt_radialPushProfile {B η : ℝ}
 
 abbrev radialPush (η : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   DifferentialGeometry.Topology.Manifold.radialPush (n := 2) η v
-
-theorem radialPush_of_ge (η : ℝ) {v : EuclideanSpace ℝ (Fin 3)} (hv : 3 / 2 ≤ ‖v‖) :
-    radialPush η v = v :=
-  DifferentialGeometry.Topology.Manifold.radialPush_of_ge (n := 2) η hv
-
-theorem radialPush_eq_polar (η : ℝ) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-    {v : EuclideanSpace ℝ (Fin 3)} (hv : v ≠ 0) :
-    radialPush η v =
-      radialPushProfile η ‖v‖ • (DifferentialGeometry.Topology.Manifold.sphereDirection z v :
-        EuclideanSpace ℝ (Fin 3)) :=
-  DifferentialGeometry.Topology.Manifold.radialPush_eq_polar (n := 2) η z hv
-
-theorem norm_radialPush {η : ℝ} (hη : 0 ≤ η) {v : EuclideanSpace ℝ (Fin 3)} (hv : v ≠ 0) :
-    ‖radialPush η v‖ = radialPushProfile η ‖v‖ :=
-  DifferentialGeometry.Topology.Manifold.norm_radialPush (n := 2) hη hv
-
-theorem injOn_radialPush {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
-    (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) : InjOn (radialPush η) {0}ᶜ :=
-  DifferentialGeometry.Topology.Manifold.injOn_radialPush (n := 2) hB hη hηB
 
 theorem isLocalDiffeomorphAt_radialPush {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
     (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {v : EuclideanSpace ℝ (Fin 3)} (hv : v ≠ 0) :
@@ -84,10 +54,6 @@ theorem norm_radialPush_lt_two {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTrans
     (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {v : EuclideanSpace ℝ (Fin 3)} (hv0 : v ≠ 0)
     (hv : ‖v‖ < 2) : ‖radialPush η v‖ < 2 :=
   DifferentialGeometry.Topology.Manifold.norm_radialPush_lt_two (n := 2) hB hη hηB hv0 hv
-
-theorem radialPush_of_norm_eq_one (η : ℝ) {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ = 1) :
-    radialPush η v = (1 + η) • v :=
-  DifferentialGeometry.Topology.Manifold.radialPush_of_norm_eq_one (n := 2) η hv
 
 section ChartPush
 

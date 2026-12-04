@@ -986,19 +986,6 @@ variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.comparison_jets_eq_on_overlap
-    {h₁ h₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : N → M} {K : Set N}
-    {l a s b : ℝ} (hla : l ≤ a) (hsb : s ≤ b)
-    {order : ℕ} {eps : ℝ}
-    (C₁ : Geometry.Metric.Comparison.MetricComparisonOn h₁ g F K (Icc l s) order eps)
-    (C₂ : Geometry.Metric.Comparison.MetricComparisonOn h₂ g F K (Icc a b) order eps)
-    (heq : EqOn h₁ h₂ (Icc a s)) :
-    ∀ q t, t ∈ Ioo a s → ∀ y ∈ K, ∀ v,
-      C₁.jet q t y v = C₂.jet q t y v := by
-  exact Geometry.Metric.Comparison.MetricComparisonOn.jet_eq_on_overlap
-    hla hsb C₁ C₂ heq
-
 private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.nonempty_metricComparisonOn_glue
     {h₁ h₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : N → M} {K : Set N}
@@ -1011,15 +998,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.nonempty_
       g F K (Icc l b) order eps) := by
   exact Geometry.Metric.Comparison.MetricComparisonOn.glue
     hla hac hcs hsb C₁ C₂ heq
-
-private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.nonempty_metricComparisonOn_congr_reference
-    {h h' : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : N → M}
-    {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (C : Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps)
-    (heq : Set.EqOn h' h times) :
-    Nonempty (Geometry.Metric.Comparison.MetricComparisonOn h' g F U times order eps) := by
-  exact Geometry.Metric.Comparison.MetricComparisonOn.congr_reference C heq
 
 universe u
 
@@ -1103,7 +1081,7 @@ private theorem backwardExtension_of_overlapping_flow
       filter_upwards [hTconv K hK u v huv hsubT order eta heta] with i hi
       obtain ⟨Ci⟩ := hi.2.2
       exact ⟨hi.1, hi.2.1,
-        nonempty_metricComparisonOn_congr_reference Ci (fun t ht => hgT (hsubT ht))⟩
+        Geometry.Metric.Comparison.MetricComparisonOn.congr_reference Ci (fun t ht => hgT (hsubT ht))⟩
     · by_cases hcu : c ≤ u
       · have hsubB : Icc u v ⊆ Icc a 0 := fun t ht =>
           ⟨hac.le.trans (hcu.trans ht.1), (hsub ht).2⟩
@@ -1111,7 +1089,7 @@ private theorem backwardExtension_of_overlapping_flow
           (B.convergence K hK u v huv hsubB order eta heta)] with i hi
         obtain ⟨Ci⟩ := hi.2.2
         exact ⟨hi.1, hi.2.1,
-          nonempty_metricComparisonOn_congr_reference Ci (fun t ht => hgB (hsubB ht))⟩
+          Geometry.Metric.Comparison.MetricComparisonOn.congr_reference Ci (fun t ht => hgB (hsubB ht))⟩
       · have huc : u < c := lt_of_not_ge hcu
         have hcv : c < v := lt_of_not_ge hvs
         let a' := max a u
