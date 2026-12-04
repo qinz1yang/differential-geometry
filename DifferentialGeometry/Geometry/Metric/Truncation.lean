@@ -17,15 +17,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-theorem SmoothRiemannianMetric.metricTruncation_complete
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem SmoothRiemannianMetric.convexComb_inner_lower
     (g h : SmoothRiemannianMetric I M)
     (chi : M → ℝ) (hchi : ContMDiff I 𝓘(ℝ, ℝ) ∞ chi)
-    (hchi01 : ∀ x, chi x ∈ Set.Icc 0 1)
-    (hcomplete : RiemannianMetricComplete h) {eps : ℝ} (heps : 0 < eps)
-    (hlower : ∀ (x : M) (v : TangentSpace I x), eps * h.inner x v v ≤ g.inner x v v) :
-    RiemannianMetricComplete (g.convexComb h chi hchi hchi01) := by
-  apply RiemannianMetricComplete.of_lower hcomplete (lt_min heps zero_lt_one)
-  intro x v
+    (hchi01 : ∀ x, chi x ∈ Set.Icc 0 1) {eps : ℝ}
+    (hlower : ∀ (x : M) (v : TangentSpace I x), eps * h.inner x v v ≤ g.inner x v v)
+    (x : M) (v : TangentSpace I x) :
+    min eps 1 * h.inner x v v ≤ (g.convexComb h chi hchi hchi01).inner x v v := by
   have hnonneg : 0 ≤ h.inner x v v := metric_inner_self_nonneg h x v
   have hχ := hchi01 x
   have hleft : min eps 1 * h.inner x v v ≤ eps * h.inner x v v :=
@@ -48,6 +47,16 @@ theorem SmoothRiemannianMetric.metricTruncation_complete
         (mul_le_mul_of_nonneg_left (by simpa only [one_mul] using le_refl (h.inner x v v))
           (sub_nonneg.mpr hχ.2))
 
+theorem SmoothRiemannianMetric.metricTruncation_complete
+    (g h : SmoothRiemannianMetric I M)
+    (chi : M → ℝ) (hchi : ContMDiff I 𝓘(ℝ, ℝ) ∞ chi)
+    (hchi01 : ∀ x, chi x ∈ Set.Icc 0 1)
+    (hcomplete : RiemannianMetricComplete h) {eps : ℝ} (heps : 0 < eps)
+    (hlower : ∀ (x : M) (v : TangentSpace I x), eps * h.inner x v v ≤ g.inner x v v) :
+    RiemannianMetricComplete (g.convexComb h chi hchi hchi01) := by
+  apply RiemannianMetricComplete.of_lower hcomplete (lt_min heps zero_lt_one)
+  intro x v
+  exact SmoothRiemannianMetric.convexComb_inner_lower g h chi hchi hchi01 hlower x v
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -162,21 +171,9 @@ theorem metricTruncation_lower (g : SmoothRiemannianMetric (𝓡 3) Truncation.E
     (hlower : ∀ (x : Truncation.E3) (v : TangentSpace (𝓡 3) x),
       ell * metric.inner x v v ≤ g.inner x v v)
     (x : Truncation.E3) (v : TangentSpace (𝓡 3) x) :
-    min ell 1 * metric.inner x v v ≤ (metricTruncation g R hR).inner x v v := by
-  have hnonneg : 0 ≤ metric.inner x v v := by
-    by_cases hv : v = 0
-    · simp [hv]
-    · exact (metric.pos x v hv).le
-  have hleft := (mul_le_mul_of_nonneg_right (min_le_left ell 1) hnonneg).trans (hlower x v)
-  have hright : min ell 1 * metric.inner x v v ≤ metric.inner x v v := by
-    simpa only [one_mul] using mul_le_mul_of_nonneg_right (min_le_right ell 1) hnonneg
-  have hχ := truncationCutoff_mem R x
-  rw [metricTruncation_inner]
-  calc
-    _ = truncationCutoff R x * (min ell 1 * metric.inner x v v) +
-        (1 - truncationCutoff R x) * (min ell 1 * metric.inner x v v) := by ring
-    _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hleft hχ.1)
-      (mul_le_mul_of_nonneg_left hright (sub_nonneg.mpr hχ.2))
+    min ell 1 * metric.inner x v v ≤ (metricTruncation g R hR).inner x v v :=
+  DifferentialGeometry.SmoothRiemannianMetric.convexComb_inner_lower g metric (truncationCutoff R)
+    (truncationCutoff_contMDiff R hR) (truncationCutoff_mem R) hlower x v
 
 theorem metricTruncation_complete (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3)
     (R : ℝ) (hR : 2 < R) (ell : ℝ) (hell : 0 < ell)
