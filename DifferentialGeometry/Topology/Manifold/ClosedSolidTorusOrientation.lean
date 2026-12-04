@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 public import DifferentialGeometry.Topology.Manifold.ProductOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusCollar
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 
 @[expose] public section
 

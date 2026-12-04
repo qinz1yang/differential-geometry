@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 

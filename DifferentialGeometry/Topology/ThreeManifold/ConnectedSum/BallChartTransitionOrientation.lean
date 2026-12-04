@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 
 public section
 

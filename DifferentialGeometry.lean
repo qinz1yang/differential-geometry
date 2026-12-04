@@ -25150,7 +25150,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientT
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Reduction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamTransition
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFilling

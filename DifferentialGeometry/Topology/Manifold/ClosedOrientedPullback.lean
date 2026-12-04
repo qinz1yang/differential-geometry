@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs

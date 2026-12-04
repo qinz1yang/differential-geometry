@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 
 @[expose] public section
 

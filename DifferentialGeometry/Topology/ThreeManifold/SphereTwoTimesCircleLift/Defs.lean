@@ -7,7 +7,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
 public import DifferentialGeometry.Topology.StandardModel
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
