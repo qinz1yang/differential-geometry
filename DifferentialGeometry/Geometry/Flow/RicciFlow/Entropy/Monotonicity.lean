@@ -377,7 +377,7 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   exact hmule.trans (hleft_eq.trans_le
     ((EReal.coe_le_coe hWflow).trans_eq hright_eq))
 
-theorem exists_muSmooth_step_chain [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+private theorem exists_muSmooth_step_chain_aux [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
@@ -462,8 +462,18 @@ theorem muSmooth_monotone_of_ricci_flow [NeZero (Module.finrank ℝ E)] [I.Bound
     · rcases le_total x t2 with hx2 | hx2
       · exact hreg ⟨hx1, hx2⟩
       · exact hsl2 ⟨by linarith [hx2, ht2in.1], by linarith [hx.2, ht2in.2]⟩
-  exact exists_muSmooth_step_chain (I := I) (M := M) S hS ha₀a hsub
+  exact exists_muSmooth_step_chain_aux (I := I) (M := M) S hS ha₀a hsub
     ⟨le_rfl, hle⟩ ⟨hle, le_rfl⟩ hle htau
+
+theorem exists_muSmooth_step_chain [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+    [BoundarylessManifold I M] {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {a₀ a b : ℝ} (ha₀a : a₀ < a)
+    (hab : Set.Icc a₀ b ⊆ D.regular) {t1 t2 tau : ℝ}
+    (h1 : t1 ∈ Set.Icc a b) (h2 : t2 ∈ Set.Icc a b) (hle : t1 ≤ t2) (htau : 0 < tau) :
+    muSmooth (S.base.metric t1) (tau + t2 - t1) ≤ muSmooth (S.base.metric t2) tau :=
+  muSmooth_monotone_of_ricci_flow (I := I) (M := M) S hS hle
+    ((Set.Icc_subset_Icc (ha₀a.le.trans h1.1) h2.2).trans hab) htau
 end DifferentialGeometry.RicciFlow.Entropy
 
 end
