@@ -543,12 +543,11 @@ theorem isOpen_shellReflect_image_seam
       refine ⟨?_, ?_⟩
       · have hnorm := norm_shellReflect_of_mem a hx
         constructor <;> linarith [x'.2.1, x'.2.2]
-      · exact ⟨x', hxW', (shellReflect_symm_shellReflect a (by norm_num) hx).symm⟩
+      · exact ⟨x', hxW', (shellReflect_symm_shellReflect a hx).symm⟩
     · rintro ⟨hy, ⟨x, hxW, hxy⟩⟩
       refine ⟨(x : EuclideanSpace ℝ (Fin n)), ⟨x, hxW, rfl⟩, ?_⟩
       rw [hxy]
-      exact shellReflect_shellReflect_symm a (by norm_num)
-        (seamShell_subset_shell_two hy)
+      exact shellReflect_shellReflect_symm a (seamShell_subset_shell_two hy)
   rw [hset]
   exact hpre
 

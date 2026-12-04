@@ -583,12 +583,12 @@ theorem reflectMapInv_reflectMap
   have hx : (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 := by
     constructor <;> linarith [x.2.1, x.2.2]
   have hy : Geometry.shellReflect a 2 (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 :=
-    Geometry.shellReflect_mapsTo a (by norm_num) hx
+    Geometry.shellReflect_mapsTo a hx
   have hy0 : Geometry.shellReflect a 2 (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 :=
     norm_ne_zero_iff.mp (ne_of_gt hy.1)
   rw [reflectMap_eq_shellReflect_of_ne a (seam_ne_zero x),
     reflectMapInv_eq_shellReflect_of_ne a hy0]
-  exact Geometry.shellReflect_symm_shellReflect a (by norm_num) hx
+  exact Geometry.shellReflect_symm_shellReflect a hx
 
 theorem reflectMap_reflectMapInv
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ
@@ -598,12 +598,12 @@ theorem reflectMap_reflectMapInv
   have hx : (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 := by
     constructor <;> linarith [x.2.1, x.2.2]
   have hy : Geometry.shellReflect a.symm 2 (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 :=
-    Geometry.shellReflect_mapsTo a.symm (by norm_num) hx
+    Geometry.shellReflect_mapsTo a.symm hx
   have hy0 : Geometry.shellReflect a.symm 2 (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 :=
     norm_ne_zero_iff.mp (ne_of_gt hy.1)
   rw [reflectMapInv_eq_shellReflect_of_ne a (seam_ne_zero x),
     reflectMap_eq_shellReflect_of_ne a hy0]
-  exact Geometry.shellReflect_shellReflect_symm a (by norm_num) hx
+  exact Geometry.shellReflect_shellReflect_symm a hx
 
 theorem chart_mem_punctured (c : BallChart 3 I M) {x : EuclideanSpace ℝ (Fin 3)}
     (hx : x ∈ c.chart.source) (hx1 : 1 ≤ ‖x‖) :

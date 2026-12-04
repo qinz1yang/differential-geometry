@@ -160,7 +160,7 @@ theorem norm_shellReflect_of_mem
   ring
 
 theorem shellReflect_mapsTo
-    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ} (_hR : 0 < R) :
+    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ} :
     MapsTo (shellReflect a R) (shell R) (shell R) := by
   intro x hx
   constructor
@@ -185,11 +185,11 @@ theorem unitVector_shellReflect
   rw [mul_one, smul_smul, inv_mul_cancel₀ (by linarith [hx.2]), one_smul]
 
 theorem shellReflect_symm_shellReflect
-    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ} (hR : 0 < R)
+    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ}
     {x : E} (hx : x ∈ shell R) :
     shellReflect a.symm R (shellReflect a R x) = x := by
   have hx0 : x ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt hx.1)
-  have hy : shellReflect a R x ∈ shell R := shellReflect_mapsTo a hR hx
+  have hy : shellReflect a R x ∈ shell R := shellReflect_mapsTo a hx
   have hy0 : shellReflect a R x ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt hy.1)
   rw [shellReflect_of_ne a.symm R hy0, norm_shellReflect_of_mem a hx]
   rw [unitVector_shellReflect a hx]
@@ -198,11 +198,11 @@ theorem shellReflect_symm_shellReflect
   exact smul_unitVector x hx0
 
 theorem shellReflect_shellReflect_symm
-    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ} (hR : 0 < R)
+    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ}
     {x : E} (hx : x ∈ shell R) :
     shellReflect a R (shellReflect a.symm R x) = x := by
   have hx0 : x ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt hx.1)
-  have hy : shellReflect a.symm R x ∈ shell R := shellReflect_mapsTo a.symm hR hx
+  have hy : shellReflect a.symm R x ∈ shell R := shellReflect_mapsTo a.symm hx
   have hy0 : shellReflect a.symm R x ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt hy.1)
   rw [shellReflect_of_ne a R hy0, norm_shellReflect_of_mem a.symm hx]
   rw [unitVector_shellReflect a.symm hx]
@@ -243,7 +243,7 @@ theorem continuousOn_shellReflect
   rw [Set.domRestrict_apply, shellReflect_of_ne a R hx0, hs]
 
 theorem isOpen_shellReflect_image
-    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ} (hR : 0 < R)
+    (a : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) {R : ℝ}
     {W : Set (Shell R)} (hW : IsOpen W) :
     IsOpen (shellReflect a R '' (Subtype.val '' W)) := by
   have hWz : IsOpen (Subtype.val '' W) := (isOpen_shell R).isOpenMap_subtype_val W hW
@@ -256,12 +256,12 @@ theorem isOpen_shellReflect_image
     · rintro ⟨x, hxW, rfl⟩
       obtain ⟨x', hxW', rfl⟩ := hxW
       have hx : (x' : E) ∈ shell (E := E) R := x'.2
-      refine ⟨shellReflect_mapsTo a hR hx, ?_⟩
-      exact ⟨x', hxW', (shellReflect_symm_shellReflect a hR hx).symm⟩
+      refine ⟨shellReflect_mapsTo a hx, ?_⟩
+      exact ⟨x', hxW', (shellReflect_symm_shellReflect a hx).symm⟩
     · rintro ⟨hy, ⟨x, hxW, hxy⟩⟩
       refine ⟨(x : E), ⟨x, hxW, rfl⟩, ?_⟩
       rw [hxy]
-      exact shellReflect_shellReflect_symm a hR hy
+      exact shellReflect_shellReflect_symm a hy
   rw [hset]
   exact hpre
 
