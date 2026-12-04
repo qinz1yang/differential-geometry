@@ -24,7 +24,7 @@ private theorem measure_ker_eq_zero {E : Type*} [NormedAddCommGroup E]
   have hx : x ∈ LinearMap.ker ell.toLinearMap := ht.symm ▸ Submodule.mem_top
   exact hx
 
-theorem measure_ball_inter_positive_halfspace {E : Type*} [NormedAddCommGroup E]
+private theorem measure_ball_inter_positive_halfspace_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] (ell : E →L[ℝ] ℝ) (hell : ell ≠ 0) (r : ℝ) :
     μ (ball (0 : E) r ∩ {x | 0 < ell x}) = μ (ball (0 : E) r) / 2 := by
@@ -95,8 +95,14 @@ theorem measure_ball_inter_halfspace {E : Type*} [NormedAddCommGroup E] [NormedS
   calc
     μ A = μ ((fun z : E => x + z) ⁻¹' A) := (measure_preimage_add μ x A).symm
     _ = μ A₀ := by rw [hpre]
-    _ = μ (ball (0 : E) r) / 2 := measure_ball_inter_positive_halfspace μ ell hell r
+    _ = μ (ball (0 : E) r) / 2 := measure_ball_inter_positive_halfspace_zero μ ell hell r
     _ = μ (ball x r) / 2 := by rw [Measure.addHaar_ball_center μ x r]
+
+theorem measure_ball_inter_positive_halfspace {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (μ : Measure E) [μ.IsAddHaarMeasure] (ell : E →L[ℝ] ℝ) (hell : ell ≠ 0) (r : ℝ) :
+    μ (ball (0 : E) r ∩ {x | 0 < ell x}) = μ (ball (0 : E) r) / 2 := by
+  simpa only [sub_zero] using measure_ball_inter_halfspace μ ell hell 0 r
 
 theorem measure_ball_inter_nonnegative_halfspace {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
