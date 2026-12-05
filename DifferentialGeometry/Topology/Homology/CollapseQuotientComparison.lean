@@ -275,15 +275,8 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass_iff_isUnit :
     · exact Or.inl h
     · exact Or.inr h
 
-theorem hurewiczTwoMultiplicative_of_forall_exists_zsmul {Y : Type u} [TopologicalSpace Y]
-    (hx : ∀ z : integralRelativeHomology 2 (liftedSquareBoundary.{u} : Set (liftedSquare.{u})),
-      ∃ k : ℤ, z = k • liftedSquareRelativeFundamentalClass.{u})
-    (hgen : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u})
-    (hrel : ∃ φ : integralRelativeHomology 2 (liftedSquareBoundary.{u} :
-      Set (liftedSquare.{u})) →ₗ[ℤ] ℤ,
-      φ liftedSquareRelativeFundamentalClass.{u} = 1) :
+theorem hurewiczTwoMultiplicative_of_forall_exists_zsmul {Y : Type u} [TopologicalSpace Y] :
     HurewiczTwoMultiplicative Y :=
   hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective
-    (bijective_liftedSquareCollapse_of_forall_exists_zsmul hx hgen) hrel
 
 end DifferentialGeometry.Topology

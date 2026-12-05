@@ -56,7 +56,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem rfs_csf_family_dependence_of_uniformLocalDependence
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (hdep : CurveShorteningUniformLocalDependence (I := I) (M := M) B d)
-    (had : a < d) (hdb : d ≤ b)
+    (had : a < d)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc a d))
     {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
     letI := smoothImmersionTopology e
@@ -66,7 +66,6 @@ theorem rfs_csf_family_dependence_of_uniformLocalDependence
         (@Continuous U (CurveMap M) inferInstance (smoothCylinderTopology e (Icc a d)) solutions) ∧
         ∀ p : U, (solutions p).IsSolutionOn B.family.metric (Icc a d) ∧
           ∀ z, solutions p z a = p.1.map z := by
-  let _ := hdb
   exact hdep (SmoothImmersion.slice c hc.smooth hc.immersed a ⟨le_rfl, had.le⟩) N e
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in

@@ -835,10 +835,10 @@ theorem lCost_chart_lip
       hr.trans_le ((min_le_left (ρ / 2) _).trans (half_le_self hρ.le))
     have hqtar := hQtar (Metric.ball_subset_closedBall hqρ)
     have hrtar := hQtar (Metric.ball_subset_closedBall hrρ)
-    have hreachQ := exists_lC1_move (I := I) S hS T x b hb hreg p
+    have hreachQ := exists_lC1_move (I := I) S hS x b hb p
       (convex_ball q0 ρ) (fun z hz ↦ hQtar (Metric.ball_subset_closedBall hz))
       (Metric.mem_ball_self hρ) hqρ alpha halpha hstart hend
-    have hreachR := exists_lC1_move (I := I) S hS T x b hb hreg p
+    have hreachR := exists_lC1_move (I := I) S hS x b hb p
       (convex_ball q0 ρ) (fun z hz ↦ hQtar (Metric.ball_subset_closedBall hz))
       (Metric.mem_ball_self hρ) hrρ alpha halpha hstart hend
     obtain ⟨alphaQ, halphaQ, halphaQ0, halphaQb⟩ := hreachQ
@@ -1059,7 +1059,7 @@ theorem lCost_chart_lip
       linarith
     · simpa only [norm_sub_rev] using hrq
   · obtain ⟨ε, hε, hlip⟩ := lCost_zero_lip (I := I) S hS T x b hb
-      hreg p hq0 hreach
+      p hq0 hreach
     refine ⟨0, Metric.ball q0 ε,
       mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds q0 hε), ?_⟩
     change LipschitzOnWith 0

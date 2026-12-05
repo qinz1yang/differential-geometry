@@ -157,7 +157,7 @@ private theorem ae_local_divergence_source
     have he : (fun x => W i (t, x)) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
   have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
   obtain ⟨hA', hDA'⟩ := local_coefficient_memLp (hG := hG) (hreg := hreg)
     (t₀ := t₀) (t₁ := t₁) α hΩ₀ hΩ₀c hΩ₀s

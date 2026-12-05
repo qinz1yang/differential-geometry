@@ -33,7 +33,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
-    (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
+    (hkq : (D.chart q hq).k = ℓ + 1) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
     {ε c : ℝ} (hv : D.sardValid ε p hq hp) (hc₁ : f p + ε < c) (hc₂ : c < f q - ε)
     {w₁ w₂ : Fin (D.chart q hq).k → ℝ}
     (hw₁ : w₁ ∈ D.sardZeros p hq ε c hp) (hw₂ : w₂ ∈ D.sardZeros p hq ε c hp) (hne : w₁ ≠ w₂)
@@ -57,7 +57,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
       ∃ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ (∀ t ∈ Icc (-1 : ℝ) 1, mfderiv 𝓘(ℝ, ℝ) I γ t 1 ≠ 0) ∧
         InjOn γ (Icc (-1) 1) ∧ (∀ t, γ t ∈ S) ∧ (∀ t ∈ Icc (-1 : ℝ) 1, γ t ∈ T ↔ t = -1 ∨ t = 1) ∧
         γ (-1) = x₁ ∧ γ 1 = x₂ := by
-    clear hφ₁ hφ₂ hfin hne hw₁ hw₂ hc₁ hc₂ hv hkp hkq h6 hℓ hℓn hf
+    clear hφ₁ hφ₂ hfin hne hw₁ hw₂ hc₁ hc₂ hv hkp hkq hℓ hℓn hf
     intro N hN Φ G O S T F x₁ x₂ hΦ hΦS hO hSO hG hGΦ hΦG hx₁S hx₂S hx₁₂ hx₁T hx₂T hF hST
     classical
     have hImageS : ∀ z ∈ Φ '' Metric.sphere 0 1, z ∈ S := by
@@ -127,7 +127,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
         a ≠ 0 ∧ (∀ j, π j → a j = 0) ∧ 0 < δ ∧ 2 * δ ≤ ρ₁ ∧
         (∀ t, |t - t₀| < δ → (t - t₀) • a ∈ U ∧ γ' t = φ ((t - t₀) • a)) ∧
         (∀ t, ρ₁ ≤ |t - t₀| → γ' t = γ t) := by
-    clear hφ₁ hφ₂ hfin hne hw₁ hw₂ hc₁ hc₂ hv hkp hkq h6 hℓ hℓn hf arcGL
+    clear hφ₁ hφ₂ hfin hne hw₁ hw₂ hc₁ hc₂ hv hkp hkq hℓ hℓn hf arcGL
     intro m γ t₀ φ U Ψ O W π S T ρ₁ hU h0U hφ himm hinj hO hφO hΨ hΨφ hW hφW hWS hPS hQT hγ hγimm
       hγinj hγS hγT ht₀ hγt₀ hρ₁
     classical

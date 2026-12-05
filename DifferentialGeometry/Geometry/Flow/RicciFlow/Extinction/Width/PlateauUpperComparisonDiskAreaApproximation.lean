@@ -83,8 +83,6 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -128,8 +126,8 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
       (W.family.metric t₀)
       (regularLoopSlice (fun t => (gamma t).toContinuousLoop) hgamma t₀ ht₀Icc) u
       (fun v hv => hmin v hv) hdensity
-  exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma hemb
-    himm hctr u sigma htrace hconformal hharmonic hmin' Phi hPhi hid hboundary
+  exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma
+    hctr u sigma htrace hconformal hharmonic hmin' Phi hPhi hid hboundary
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation_of_openIsotopy
@@ -138,8 +136,6 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -185,7 +181,7 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
       (regularLoopSlice (fun t => (gamma t).toContinuousLoop) hgamma t₀ ht₀Icc) u
       (fun v hv => hmin v hv) hdensity
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy c W t₀ ht₀
-    gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin' Phi T hTopen hTsub
+    gamma hgamma hctr u sigma htrace hconformal hharmonic hmin' Phi T hTopen hTsub
     hPhi hid hboundary
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -33,7 +33,7 @@ include hT2 hCompact hConnected hBoundary
 omit [SigmaCompactSpace Q] hBoundary in
 theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
     (f : ℝ → ℝ) (Abar Cup mu error : ℝ)
-    (hAbar : 0 ≤ Abar) (hCup : 0 ≤ Cup) (hmu : 0 ≤ mu) (herror : 0 ≤ error)
+    (hCup : 0 ≤ Cup) (hmu : 0 ≤ mu) (herror : 0 ≤ error)
     (hcontinuous : ContinuousOn f (Icc a b))
     (hrange : ∀ t ∈ Icc a b, 0 ≤ f t ∧ f t ≤ Abar)
     (hup : ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, f t - f s ≤ Cup * (t - s))
@@ -47,7 +47,6 @@ theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
     f b ≤ affineComparison B.family a b (f a) +
       Real.exp (2 * scalarComparisonBound B.family a b * (b - a)) *
         (error * (b - a) + (Cup + scalarComparisonBound B.family a b * Abar + 2 * Real.pi) * mu) := by
-  let _ := hAbar
   obtain ⟨hrho, _, hM, hbound, _⟩ := rfs_width_flow_background B
   have hmain := DifferentialGeometry.Analysis.le_exp_integral_comparison_of_upperDini_on_good_windows
     (rho := halfScalarMinimum B.family) (A := Abar) (M := scalarComparisonBound B.family a b)

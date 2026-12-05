@@ -516,7 +516,7 @@ theorem tested_incomingFootprint_flow_rescaled_cone_exclusion
   apply source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     X S hS hθ Subset.rfl Subset.rfl (fun _ => rfl) hbaseOne C R hC hR hcompact
     (fun n t ht z _ => hcurv n t ht z) ha₀ hκ _ hPhi Q
-    (fun n => zero_lt_one.trans_le (hQ n)) hQtop hpinching
+    hQtop hpinching
     gW hWmetric cone x scale hscale hscaleTop Bmap hRcmp hlower hBsource hBbase hcapture hBconv hcenter
   intro a ha haa₀
   refine Eventually.of_forall fun n x hx => ?_

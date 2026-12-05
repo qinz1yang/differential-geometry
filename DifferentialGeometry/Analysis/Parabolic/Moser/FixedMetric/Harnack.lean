@@ -283,7 +283,7 @@ private theorem local_boundedness_of_subsolution_of_lt_two
       exact hy (sq_eq_zero_iff.mp (le_antisymm hmono (sq_nonneg _)))
     have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
       (I := I) (M := M) (spatialMoserCutoff (localizer k) 0) u
-      hu.continuous hpos hp (by linarith only [hp_two] : p ≤ 2) (hab (k + 1))
+      hu.continuous hpos hp (by linarith only [hp_two] : p ≤ 2)
       (hXpos (k + 1)) hnormBound
     have hnormMono : localizedSpacetimeRpowNorm (I := I) (M := M)
         (spatialMoserCutoff (localizer k) 0) u p (a (k + 1)) (b (k + 1)) ≤ N := by

@@ -184,7 +184,7 @@ theorem circleStrip_middle (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
 
 theorem exists_circleStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
-    (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
+    (hkq : (D.chart q hq).k = ℓ + 1)
     {ε c : ℝ} (hv : D.sardValid ε p hq hp) (hc₁ : f p + ε < c) (hc₂ : c < f q - ε)
     {x₁ x₂ : M} {U₁ U₂ : Set (Fin (n - 1) → ℝ)}
     {φ₁ φ₂ : (Fin (n - 1) → ℝ) → M} (hφ₁ : D.IsCornerChart c hp hq ε ℓ x₁ U₁ φ₁)
@@ -208,9 +208,6 @@ theorem exists_circleStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       ∀ O : Set M, IsOpen O → ∀ κ : ℝ, 0 < κ → (∀ t ∈ Icc κ (Real.pi - κ), γB t ∈ O) →
         ∃ r' > 0, ∀ y ∈ N, |1 - Real.sqrt (y 0 ^ 2 + y 1 ^ 2)| < r' → 2 * κ ≤ whitneyAngle y →
           whitneyAngle y ≤ Real.pi - 2 * κ → ψ y ∈ O := by
-  have _ := h6
-  have _ := hℓ
-  have _ := hℓn
   classical
   obtain ⟨hθsm, hθrefl, hθpos, hθpolar, hθinj, hθd⟩ := whitneyAngle_spec
   have hδ := harcs.hδ

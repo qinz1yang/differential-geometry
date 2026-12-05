@@ -110,7 +110,7 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
     DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
       (fun i => (S n (j i)).base.metric t)
       ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U)
-      hconvU hPhi (fun i => Q (j i + N n)) hqj hjq hpinchj ⟨x, hxn⟩
+      hconvU hPhi (fun i => Q (j i + N n)) hjq hpinchj ⟨x, hxn⟩
   exact (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
     (G t) U ⟨x, hxn⟩).mp hconeU
 

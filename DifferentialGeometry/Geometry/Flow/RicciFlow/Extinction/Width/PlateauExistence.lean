@@ -22,7 +22,7 @@ private theorem conformal_disk_producer_standard_model
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop 𝓘(ℝ, E) M)
+    (γ : RegularLoop 𝓘(ℝ, E) M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
     (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → M))
     (himm : ∀ t : ℝ, loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop t ≠ 0)
@@ -32,7 +32,7 @@ private theorem conformal_disk_producer_standard_model
       u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M),
         (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map := by
-  obtain ⟨q, τ, Q, hq⟩ := Geometry.exists_conformalMinimizingDisk_of_compact g hdim
+  obtain ⟨q, τ, Q, hq⟩ := Geometry.exists_conformalMinimizingDisk_of_compact g
     γ.toContinuousLoop (isSmoothEmbeddedLoop_of_regularLoop γ hγ hemb himm) hctr
   let u := smoothDiskOfSmoothDiskExtension hq.extension
   obtain ⟨ψ, hψ, hmono, hinc, hlift⟩ := hq.positiveTrace
@@ -59,7 +59,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [compactQ : CompactSpace Q]
 
 theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : SmoothRiemannianMetric I Q)
-    (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
+    (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
     (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
     (himm : ∀ t : ℝ, loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
@@ -87,7 +87,7 @@ theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : Smo
   have hctr' : Surgery.Topology.IsContractibleLoop γ'.toContinuousLoop :=
     hctr.postcompose ⟨Φ, Φ.continuous⟩
   obtain ⟨u, σ, htrace, hconf, hharm, hmin⟩ :=
-    conformal_disk_producer_standard_model g' hdim γ' hγ' hemb' himm' hctr'
+    conformal_disk_producer_standard_model g' γ' hγ' hemb' himm' hctr'
   let v := SmoothDisk.compDiffeomorph Φ.symm u
   refine ⟨v, σ, ?_, u.isConformal_comp_diffeomorph_symm Φ g hconf,
     u.isHarmonic_comp_diffeomorph_symm Φ g hharm, ?_⟩

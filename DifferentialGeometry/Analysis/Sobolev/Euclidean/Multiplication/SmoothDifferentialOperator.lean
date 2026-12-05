@@ -40,7 +40,7 @@ private theorem wkpNorm_iterWeakPartial_le
         _ = iteratedWeakSobolevNorm (d := d) (k + (j + 1)) p u Ω := rfl
 
 theorem wkpNorm_sum_smul_iterWeakPartial_le
-    [NeZero d] {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    [NeZero d] {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω) (m r : ℕ)
     {ι : Type*} [Fintype ι]
     (j : ι → ℕ) (hj : ∀ i, j i ≤ r)
@@ -63,7 +63,7 @@ theorem wkpNorm_sum_smul_iterWeakPartial_le
         iteratedWeakSobolevNorm (d := d) m p (fun x => a i x * v x) Ω ≤
           ENNReal.ofReal K * iteratedWeakSobolevNorm (d := d) m p v Ω := by
     intro i
-    exact wkpNorm_smul_smooth_bounded_le (d := d) m hp hp_top hΩ (ha i) (hA i)
+    exact wkpNorm_smul_smooth_bounded_le (d := d) m hp hΩ (ha i) (hA i)
       (fun l hl x hx => ha_bound i l hl x hx)
   choose K hK_pos hK_bound using h_per_i
   have hK_sum_nonneg : 0 ≤ ∑ i, K i :=
@@ -129,7 +129,7 @@ theorem wkpNorm_sum_smul_iterWeakPartial_le
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
 theorem wkpNorm_smoothCoefficient_differentialOperator_le
-    [NeZero d] {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    [NeZero d] {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω) (m r : ℕ)
     (L : (EuclideanSpace ℝ (Fin d) → ℝ) → EuclideanSpace ℝ (Fin d) → ℝ)
     {ι : Type*} [Fintype ι]
@@ -148,7 +148,7 @@ theorem wkpNorm_smoothCoefficient_differentialOperator_le
         ENNReal.ofReal C * iteratedWeakSobolevNorm (d := d) (m + r) p u Ω := by
   classical
   obtain ⟨C, hC_pos, h_sum⟩ :=
-    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hp_top hΩ m r j hj a ha A hA
+    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hΩ m r j hj a ha A hA
       ha_bound β
   refine ⟨C, hC_pos, ?_⟩
   intro u hu

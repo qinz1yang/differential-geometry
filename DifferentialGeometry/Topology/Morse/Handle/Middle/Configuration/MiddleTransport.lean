@@ -132,7 +132,7 @@ private theorem sardAgree_rescale_sphere : ∀ (k₁ k₂ : ℕ) (h : k₁ = k�
   rfl
 
 private theorem sardAgree_rescale_forward {f g : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
+    (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (D : GradientLikeStrip I f a b crit) (D' : GradientLikeStrip I g a b crit)
     {ε ε' : ℝ} (hε : 0 < ε) (hε' : 0 < ε') (hεε' : ε' ≤ ε) {p : M} (hp : p ∈ crit)
     (hkp : (D'.chart p hp).k = (D.chart p hp).k)
@@ -174,7 +174,7 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
       (D.chart p hp).hk y₀]
     rw [hu0, hsê]
   have hlt : Real.sqrt (2 * ε) < D.rm p hp := (Real.sqrt_lt' hrmp0).2 (by linarith only [hrmp, hε])
-  obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_stable D hf hp hê1
+  obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_stable D hp hê1
     (Real.sqrt_pos.2 (by linarith only [hε])) hlt).2 (Real.sqrt (2 * ε'))
     ⟨Real.sqrt_pos.2 (by linarith only [hε']), Real.sqrt_le_sqrt (by linarith only [hεε'])⟩
   set z' := recombine (D.chart p hp).hk 0 (Real.sqrt (2 * ε') • ê) with hz'
@@ -305,7 +305,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       intro r
       simp only [MorseNormalChart.sphereParam, hê, smul_smul, div_eq_mul_inv]
     have hlt : Real.sqrt (2 * ε) < D.rm q hq := (Real.sqrt_lt' hrmq0).2 (by linarith only [hrmq, hε])
-    obtain ⟨s, hs, hfl⟩ := (CrossField.flow_ray_unstable D hf hq hê1
+    obtain ⟨s, hs, hfl⟩ := (CrossField.flow_ray_unstable D hq hê1
       (Real.sqrt_pos.2 (by linarith only [hε])) hlt).2 (Real.sqrt (2 * ε'))
       ⟨Real.sqrt_pos.2 (by linarith only [hε']), Real.sqrt_le_sqrt (by linarith only [hεε'])⟩
     refine ⟨s, hs, ?_⟩
@@ -351,7 +351,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
         negPart (D.chart p hp).hk z' = 0 ∧ ‖posPart (D.chart p hp).hk z'‖ ^ 2 = 2 * ε' := by
     intro w hw hwL hJ
     rw [hL']
-    exact sardAgree_rescale_forward hf hg D D' hε hε' hεε' hp hkp hχp hrmp hrmp'
+    exact sardAgree_rescale_forward hg D D' hε hε' hεε' hp hkp hχp hrmp hrmp'
       hunitD' _ _ _ (hLf w hw) (by rw [← hL']; exact hLg w hw) (hOR w hw) hwL hJ
   have hU : IsOpen (D.sardDom p hq ε c ε hp) := isOpen_sardDom hε.le hRq2
   have hzero : ∀ w : Fin (D.chart q hq).k → ℝ,
@@ -576,7 +576,7 @@ theorem sardAgree_of_flow_agree {f : M → ℝ} (D D' : GradientLikeStrip I f a 
 omit [I.Boundaryless] in
 theorem exists_shrink_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {ε₁ ρ : ℝ} (hε₁ : 0 < ε₁) (hρ0 : 0 < ρ)
-    (hρ : 8 * ε₁ < ρ ^ 2) (hrm : ∀ x hx, 8 * ε₁ < D.rm x hx ^ 2) :
+    (hρ : 8 * ε₁ < ρ ^ 2) :
     ∃ D' : GradientLikeStrip I f a b crit, D'.isRescaleOf D ∧
       (∀ x hx, (D'.chart x hx).χ = (D.chart x hx).χ ∧ (D'.chart x hx).k = (D.chart x hx).k ∧
         (D'.chart x hx).R = (D.chart x hx).R ∧ (D'.chart x hx).R' = (D.chart x hx).R' ∧
@@ -585,7 +585,6 @@ theorem exists_shrink_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
       ∀ x, (∀ y hy, x ∉ (D.chart y hy).χ '' {z | morseNorm n z < (D.chart y hy).r₀}) →
         D'.V x = D.V x := by
   classical
-  have _ := hrm
   have key : ∀ S : Finset M, S ⊆ crit → ∃ D₁ : GradientLikeStrip I f a b crit,
       D₁.isRescaleOf D ∧
       (∀ x hx, (D₁.chart x hx).χ = (D.chart x hx).χ ∧ (D₁.chart x hx).k = (D.chart x hx).k ∧
@@ -856,11 +855,11 @@ theorem leftSphereMap_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
   have hsqpos' : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith only [hε'])
   have horbit : ∃ τ : ℝ, x₀' = D.flow τ x₀ := by
     rcases le_total ε' ε with hle | hle
-    · obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_unstable D hf hq (hnorm1 f d _ hw) hsqpos
+    · obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_unstable D hq (hnorm1 f d _ hw) hsqpos
         hsq).2 (Real.sqrt (2 * ε')) ⟨hsqpos', Real.sqrt_le_sqrt (by linarith only [hle])⟩
       refine ⟨-s, ?_⟩
       rw [hx₀, hx₀', hB f d, hB f d, hs]
-    · obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_unstable D' hg hq (hnorm1 g d' _ hw')
+    · obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_unstable D' hq (hnorm1 g d' _ hw')
         hsqpos' hsq').2 (Real.sqrt (2 * ε)) ⟨hsqpos, Real.sqrt_le_sqrt (by linarith only [hle])⟩
       rw [← hB g d', ← hB g d', hx₀'', hC, hχq] at hs
       obtain ⟨σ, -, -, hσs, hσ⟩ := exists_reparam D' D hφc hm hφb hV x₀'
@@ -1103,7 +1102,7 @@ theorem rightSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, 
   rw [charac g D' ε' hg hε' hrm' ht' hU' x, charac f D ε hf hε hrm ht hU x, hcap x, hlev x]
 
 theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) (D : GradientLikeStrip I f a b crit)
+    (D : GradientLikeStrip I f a b crit)
     (D' : GradientLikeStrip I g a b crit) (hresc : D'.isRescaleOf D)
     (hχ : ∀ x hx, (D'.chart x hx).χ = (D.chart x hx).χ ∧ (D'.chart x hx).k = (D.chart x hx).k)
     {q : M} (hq : q ∈ crit) {μ : ℕ} (hμ : (D.chart q hq).k = μ) {ε ε' t : ℝ} (hε : 0 < ε)
@@ -1228,7 +1227,7 @@ theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
     rcases lt_or_ge ε' ε with hlt | hle
     · have hsq : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith only [hε])
       have hsqrm : Real.sqrt (2 * ε) < D.rm q hq := (Real.sqrt_lt' hrmpos).2 hrm
-      obtain ⟨-, h2⟩ := CrossField.flow_ray_unstable D hf hq hu1 hsq hsqrm
+      obtain ⟨-, h2⟩ := CrossField.flow_ray_unstable D hq hu1 hsq hsqrm
       obtain ⟨s, hs0, hflow⟩ := h2 (Real.sqrt (2 * ε'))
         ⟨Real.sqrt_pos.2 (by linarith only [hε']), Real.sqrt_le_sqrt (by linarith only [hlt])⟩
       rw [← hsp, ← hsp, ← hx₀, ← hx₁] at hflow
@@ -1238,7 +1237,7 @@ theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
       linarith only [h3, htfx₀]
     · have hsq : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith only [hε'])
       have hsqrm : Real.sqrt (2 * ε') < D'.rm q hq := (Real.sqrt_lt' hrmpos').2 hrm'
-      obtain ⟨-, h2⟩ := CrossField.flow_ray_unstable D' hg hq hu1' hsq hsqrm
+      obtain ⟨-, h2⟩ := CrossField.flow_ray_unstable D' hq hu1' hsq hsqrm
       obtain ⟨s, hs0, hflow⟩ := h2 (Real.sqrt (2 * ε))
         ⟨Real.sqrt_pos.2 (by linarith only [hε]), Real.sqrt_le_sqrt (by linarith only [hle])⟩
       rw [← hsp', ← hsp', hstart, hstart, ← hx₀, ← hx₁] at hflow
@@ -1318,7 +1317,7 @@ theorem exists_shrink (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) {�
   have hrmB : ∀ x hx, 8 * ε₁ < B.D.rm x hx ^ 2 := fun x hx => by
     linarith only [B.hrm x hx, hε₁ε]
   obtain ⟨D', hresc, hch, hsm, hV⟩ :=
-    GradientLikeStrip.exists_shrink_field hff B.D hε₁ hρ0 hρ hrmB
+    GradientLikeStrip.exists_shrink_field hff B.D hε₁ hρ0 hρ
   have hrm' : ∀ x hx, 8 * ε₁ < D'.rm x hx ^ 2 := by
     intro x hx
     rw [(hsm x hx).2]
@@ -1662,7 +1661,6 @@ theorem exists_move_core {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) {
   obtain ⟨E, ⟨φ₁, hφ₁c, ⟨m₁, M₁, hm₁, hφ₁b⟩, hφ₁V⟩, hEc, hEr, -⟩ :=
     GradientLikeStrip.exists_shrink_field hfs D (ε₁ := ε₁) (ρ := Real.sqrt (2 * ε)) hε₁
       (Real.sqrt_pos.2 h2ε) (by rw [Real.sq_sqrt h2ε.le]; linarith only [hε₁8, hε])
-      (fun x hx => by linarith only [(hεr x hx).2, hε₁ε])
   have hEχ : ∀ x hx, (E.chart x hx).χ = (D.chart x hx).χ := fun x hx => (hEc x hx).1
   have hER : ∀ x hx, (E.chart x hx).R = (D.chart x hx).R := fun x hx => (hEc x hx).2.2.1
   have hEr₀ : ∀ x hx, (E.chart x hx).r₀ < ρ x hx / 8 := fun x hx => by
@@ -1889,7 +1887,6 @@ theorem exists_vertical_move {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a 
   have hρ8 : 8 * ε < ρ ^ 2 := by nlinarith only [hρ_def, hε]
   obtain ⟨D₁, hresc₁, hchart₁, hr₀₁, -⟩ := GradientLikeStrip.exists_shrink_field hf.smooth D
     (ε₁ := ε₂ / 2) (ρ := ρ) (by positivity) hρ0 (by linarith only [hε₂ε, hρ8, hε])
-    (fun x hx => by have := (hεr x hx).2; linarith only [this, hε₂ε, hε])
   have hεr₁ : ∀ x hx, (D₁.chart x hx).r₀ ^ 2 < 2 * ε₂ ∧ 8 * ε₂ < D₁.rm x hx ^ 2 := by
     intro x hx
     refine ⟨by have := (hr₀₁ x hx).1; linarith only [this, hε₂0], ?_⟩

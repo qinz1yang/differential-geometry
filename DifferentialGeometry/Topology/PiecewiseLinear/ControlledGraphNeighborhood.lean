@@ -83,7 +83,7 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
   obtain ⟨-, -, hsubs, -, hcpcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hnonadj, -⟩ := id hprep
   obtain ⟨Sp, Tp, cnt, Pg, G₁, hpack, hG₁dist⟩ :=
-    exists_piercingPackage h341 hU hh hframe hN hQsub hQlfU hprep
+    exists_piercingPackage h341 hh hframe hQlfU hprep
   obtain ⟨-, -, -, hSpdef, -, -, -, -, -, -, hGp₁, -⟩ := id hpack
   obtain ⟨hcore₁, hkdisj₁, -⟩ := markerConditions hprep hGp₁ hG₁dist
   have hSpK : ∀ w e, Disjoint (h '' Kcore w) (Sp e) := by
@@ -98,7 +98,7 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     core_of_eqOn_off_support G₂ hcpcell (fun w => (hsubs w).2.1) hGp₁ hGp₂ hcore₁
       hSpK hoff₂
   obtain ⟨Dv, DvBd, Dd, DdBd, hDvdef, hDv, hDd, hDmeet, hDdBd, hDmark, hDnbhd⟩ :=
-    exists_deletedBalls hU hh hframe hN hQlf hprep hpack₂ hone hcore₂
+    exists_deletedBalls hframe hprep hpack₂ hone hcore₂
   have hDvP : ∀ w, Dv w ⊆ G₂ w '' Cp w := by
     intro w
     rw [hDvdef w]
@@ -118,7 +118,7 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     exact (hLdisj₂ e d hne).mono (inter_subset_inter (hDvP _) (hDvP _))
       (inter_subset_inter (hDvP _) (hDvP _))
   obtain ⟨G, hG, hGD, hcompat, hmeet, hrim, hcert⟩ :=
-    exists_edgeMatching hU hh hframe hN hQsep hQlf htorus hprep hpack₂ Dv DvBd Dd
+    exists_edgeMatching hU hh hframe hQsep hQlf htorus hprep hpack₂ Dv DvBd Dd
       DdBd hDvdef hDv hDd hDmeet hDdBd hDadj hDddisj hDvQ hDnbhd
   have hGQ : ∀ w, G w '' src (Label.vertexBall w) ⊆ Q w := by
     intro w

@@ -794,7 +794,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
       funext q
       fin_cases q <;> rfl
     simpa only [hv] using h
-  have hreaction := hamiltonBlockJ_add_sigmaSquare_nonneg_of_harnack_nonneg S clock (hJD ht) x
+  have hreaction := hamiltonBlockJ_add_sigmaSquare_nonneg_of_harnack_nonneg S clock x
     B hB hnonneg (fun a b => U clock.time x (vec2 (B a) (B b)))
       (fun a => W clock.time x (fun _ : Fin 1 => B a)) hUc
   have hv2 (X Y : TangentSpace I x) : vec2 X Y = ![X, Y] := by

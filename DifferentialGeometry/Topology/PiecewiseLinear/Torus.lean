@@ -407,10 +407,9 @@ theorem subset_interior_of_nested_tori
     (hshell : IsToroidalShell (closure (S₂ \ S₁)) (frontier S₁) (frontier S₂))
     (hT : T ⊆ interior (closure (S₂ \ S₁))) (hsep : Separates T (frontier S₁) (frontier S₂))
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R.faces]
-    (hfront : frontier R.space = T) (hreg : closure (interior R.space) = R.space)
+    (hfront : frontier R.space = T)
     (hint : IsConnected (interior R.space)) (hext : IsConnected R.spaceᶜ) :
     S₁ ⊆ interior R.space ∧ R.space ⊆ interior S₂ := by
-  let _ := hreg
   have hRpoly : IsPolyhedron R.space := isPolyhedron_space R
   have hRcomp : IsCompact R.space := hRpoly.isCompact
   have hRclosed : IsClosed R.space := hRpoly.isClosed
@@ -653,7 +652,7 @@ theorem nested_solid_tori_contain_cylindrical_solid_torus_of_toroidal_shell (h30
     hL.exists_isCombinatorialManifoldWithBoundary_boundaryComplex L (by simp) hLc
   let _ : Finite R.faces := hRfin.to_subtype
   obtain ⟨h₁R, hR₂⟩ := subset_interior_of_nested_tori hS₁ hS₂ h₁₂ hshell hTshell hsep
-    R hfront hreg hint hext
+    R hfront hint hext
   have hS₂compact : IsCompact S₂ := by
     obtain ⟨e⟩ := hS₂
     let _ : CompactSpace S₂ := e.symm.compactSpace

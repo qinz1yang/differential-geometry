@@ -1423,7 +1423,7 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
   refine DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (fun i => (S n (ψ i - N n)).base.metric t) (g n t) (P.metric.restrictOpen (V n))
     ?_ hPhi (fun i => Q (ind (f (ψ i - N n + N n))))
-    (fun i => zero_lt_one.trans_le (hQ (ind (f (ψ i - N n + N n))))) hscale ?_
+    hscale ?_
   · intro K hK m ε hε
     obtain ⟨j, hj⟩ := hgconv n K hK m ε hε
     exact ⟨j, fun i hi => hj i hi t ht⟩

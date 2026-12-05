@@ -47,7 +47,7 @@ theorem exists_wkpNorm_nirenbergTestFunction_le
     exact hηc.comp_left (g := fun y : ℝ => y ^ 2) (by simp)
   obtain ⟨B, hB, hBd⟩ := exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hηsq hηsqc 1
   obtain ⟨K, hK, hKb⟩ := wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     isOpen_univ hηsq hB (fun j hj x _ => hBd x j hj)
   refine ⟨4 * K, by positivity, ?_⟩
   intro k h u hu
@@ -88,7 +88,7 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
     exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := r)) hΩ hηs
   obtain ⟨B, hB, hBd⟩ := exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ hχc 1
   obtain ⟨K, hK, hKb⟩ := wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     hΩ hχ hB (fun j hj x _ => hBd x j hj)
   obtain ⟨L, hL, hLb⟩ := exists_wkpNorm_nirenbergTestFunction_le hη hηc
   refine ⟨L * K, mul_nonneg hL hK.le, ?_⟩

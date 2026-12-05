@@ -106,7 +106,8 @@ def TensorRSModel (r s : ℕ) (𝕜 : Type*) (E : Type*) [NontriviallyNormedFiel
   (Tensor0SModel r 𝕜 E) →L[𝕜] (Tensor0SModel s 𝕜 E)
 
 def Tensor0SSpace (s : ℕ) (I : ModelWithCorners 𝕜 E H)
-    [IsManifold I 1 M] (x : M) : Type _ :=
+    [hMfd : IsManifold I 1 M] (x : M) : Type _ :=
+  let _ := hMfd
   Bundle.continuousMultilinearMap 𝕜 s E (TangentSpace I : M → Type _) x
 
 @[reducible]

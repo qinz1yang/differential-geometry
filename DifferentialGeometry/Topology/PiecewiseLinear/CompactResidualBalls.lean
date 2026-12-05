@@ -108,8 +108,6 @@ theorem exists_compactResidualBalls (hcut : CompactCutFrame C K K' src srcBd)
     (hinv : CompactFaceBallInvariants K K' h H
       (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (htrace : CompactTrace K K' (compactVertexBallImage src f₁)
-      (compactSplitDiskImage srcBd f₁) fblBd)
     {tgtD tgtDBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
     {tgtA tgtABd : CompactArcIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
     {tgtP : CompactMarkIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
@@ -125,7 +123,6 @@ theorem exists_compactResidualBalls (hcut : CompactCutFrame C K K' src srcBd)
         (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
         (compactSplitDiskImage srcBd f₁) tgtD tgtA tgtP tgtR tgtRBd tgtX tgtXBd
         tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd := by
-  let _ := htrace
   obtain ⟨-, hKfin, -⟩ := id hcut
   have _ := finite_compactSimplexIndex hKfin 4
   obtain ⟨-, hf₁, -, -, hcore, -, -, -, -, hHt, -⟩ := id hgraph

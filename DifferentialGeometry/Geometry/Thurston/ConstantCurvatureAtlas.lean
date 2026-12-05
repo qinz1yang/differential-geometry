@@ -831,10 +831,10 @@ theorem hasThurstonAtlas_euclidean_of_hasConstantSectionalCurvature [SigmaCompac
     (riemannOp_eq_smul_of_hasConstantSectionalCurvature
       euclideanModelMetric_hasConstantSectionalCurvature)
 
+omit [T2Space M] in
 theorem hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric I M)
     (hg : HasConstantSectionalCurvature g (-1)) : HasThurstonAtlas g .hyperbolic := by
-  have _ : RiemannianMetricComplete g := hcomplete
   exact hasThurstonAtlas_hyperbolic_of_curvature_neg_one g hg
 
 theorem hasThurstonAtlas_of_constantCurvature [SigmaCompactSpace M] {κ : ℝ}
@@ -848,7 +848,7 @@ theorem hasThurstonAtlas_of_constantCurvature [SigmaCompactSpace M] {κ : ℝ}
   · rw [constantCurvatureModel_zero]
     exact hasThurstonAtlas_euclidean_of_hasConstantSectionalCurvature g hcomplete hg
   · rw [constantCurvatureModel_neg_one]
-    exact hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature g hcomplete hg
+    exact hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature g hg
 
 theorem hasConstantSectionalCurvature_of_hasThurstonAtlas_spherical
     {g : SmoothRiemannianMetric I M} (hA : HasThurstonAtlas g .spherical) :

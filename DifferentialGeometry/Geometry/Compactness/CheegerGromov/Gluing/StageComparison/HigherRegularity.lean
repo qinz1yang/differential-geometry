@@ -131,7 +131,7 @@ theorem stage_root_tail
           (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))))
     (W : Set E) (PhiInf : E → E) (rootRho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rootRho Phi3 (chart := d.chart)) :
     HasStageRootChartEquation inp P L hr phi hphi C0 alpha Phi3
       (chart := d.chart) := by
@@ -192,10 +192,10 @@ theorem stage_root_tail
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
   let chiL := d.chart (Lphi.φ l)
     (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-  let mu := stageWeightSub inp P L hr phi hphi alpha k
+  let mu := stageWeightSub inp P L hr phi alpha k
     (chart := d.chart)
   let stagePoints := fun w gamma =>
-    chiL.hom (stagePointsSub inp P L phi hphi alpha k l w gamma
+    chiL.hom (stagePointsSub inp P L phi alpha k l w gamma
       (chart := d.chart))
   let qstar := chiL.hom
   let p := qstar z
@@ -281,7 +281,7 @@ theorem stage_root_tail
   have hzU : z ∈ U alpha :=
     hC1U (interior_subset (hC01 hz))
   have hxi : ∀ i, mu z i ≠ 0 →
-      xi i = stagePointsSub inp P L phi hphi alpha k l z i
+      xi i = stagePointsSub inp P L phi alpha k l z i
         (chart := d.chart) := by
     intro i hi
     have hdecode :=
@@ -291,25 +291,25 @@ theorem stage_root_tail
     simp only [centerAverage.activeFill, hi, ↓reduceIte]
     change chiL.inv
       (chiL.hom
-        (stagePointsSub inp P L phi hphi alpha k l z i
+        (stagePointsSub inp P L phi alpha k l z i
           (chart := d.chart))) =
-      stagePointsSub inp P L phi hphi alpha k l z i
+      stagePointsSub inp P L phi alpha k l z i
         (chart := d.chart)
     rw [hdecode.1]
     exact hdecode.2
   have hcanonPointsZero : invVelocitySum (e l) (mu z)
-      (stagePointsSub inp P L phi hphi alpha k l z
+      (stagePointsSub inp P L phi alpha k l z
         (chart := d.chart)) zc = 0 := by
     calc
       invVelocitySum (e l) (mu z)
-          (stagePointsSub inp P L phi hphi alpha k l z
+          (stagePointsSub inp P L phi alpha k l z
             (chart := d.chart)) zc =
           invVelocitySum (e l) (mu z) xi zc :=
         (invVelocitySum_congr_ne (e l) (mu z) xi
-          (stagePointsSub inp P L phi hphi alpha k l z
+          (stagePointsSub inp P L phi alpha k l z
             (chart := d.chart)) zc hxi).symm
       _ = 0 := hcanonXiZero
-  have hstageZero : stageInvVelocitySub inp P L hr phi hphi alpha e
+  have hstageZero : stageInvVelocitySub inp P L hr phi alpha e
       l k l (z, zc) (chart := d.chart) = 0 := by
     simpa only [stageInvVelocitySub, stageConfigurationSub, mu] using hcanonPointsZero
   have hzC1 : z ∈ C1 alpha := interior_subset (hC01 hz)
@@ -349,7 +349,7 @@ theorem stage_root_tail
     simpa only [Lphi, chiK,
       NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq,
       NormalChartFamily.hom] using
-        (stageWeightSub_eq (I := I) inp P L hr phi hphi alpha k z gamma
+        (stageWeightSub_eq (I := I) inp P L hr phi alpha k z gamma
           (chart := d.chart)).symm
   have hptsEq : centerAverage.activeFill muM
       (stageTarget inp P Lphi r k l (chart := d.chart))
@@ -435,7 +435,7 @@ theorem HasSupportedCenterMapConvergenceOn.stage_jet_of_root
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (W : Set E) (PhiInf : E → E) (rootRho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rootRho Phi3 (chart := chart))
     (hread : HasStageRootChartEquation inp P L hr phi hphi C0 alpha Phi3
       (chart := chart))
@@ -549,7 +549,7 @@ theorem HasSupportedCenterMapConvergenceOn.stage_jet_of_root
         (chiK.hom w) (chart := chart))) =ᶠ[nhds z] Phi3 l k l
     filter_upwards [isOpen_interior.mem_nhds hSz.1, hsource] with y hy hySource
     exact (hreadKL y (interior_subset hy) hySource).1
-  obtain ⟨N, hN⟩ := hroot.at_tail inp P L hr phi hphi C1 alpha e
+  obtain ⟨N, hN⟩ := hroot.at_tail inp P L hr phi C1 alpha e
     W PhiInf rootRho Phi3 hC0 hC01 Psi S hEq p eps heps
   refine ⟨max N Nread, ?_⟩
   intro k hk l hl z hz
@@ -611,7 +611,7 @@ theorem HasSupportedCenterMapConvergenceOn.stage_jet_tail
     (PhiInf : LiveSlot L inp.pack r → E → E)
     (rootRho : LiveSlot L inp.pack r → Real)
     (Phi3 : LiveSlot L inp.pack r → Nat → Nat → Nat → E → E)
-    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi hphi C1 alpha
+    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi C1 alpha
       (e alpha) (W alpha) (PhiInf alpha) (rootRho alpha) (Phi3 alpha)
       (chart := chart))
     (hread : ∀ alpha,
@@ -739,7 +739,7 @@ theorem stage_jet_tail
     (PhiInf : LiveSlot L inp.pack r → E → E)
     (rootRho : LiveSlot L inp.pack r → Real)
     (Phi3 : LiveSlot L inp.pack r → Nat → Nat → Nat → E → E)
-    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi hphi C1 alpha
+    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi C1 alpha
       (e alpha) (W alpha) (PhiInf alpha) (rootRho alpha) (Phi3 alpha)
       (chart := d.chart))
     (R : Real) (hRr : R < r)
@@ -1170,7 +1170,7 @@ theorem stage_jet_convergence_of_supported_center_maps_and_metrics
   have hcube : ∀ alpha : LiveSlot L inp.pack r,
       ∃ (W : Set E) (PhiInf : E → E) (rootRho : Real)
           (Phi3 : Nat → Nat → Nat → E → E),
-        HasStageRootCube inp P L hr phi hphi C1 alpha (e alpha)
+        HasStageRootCube inp P L hr phi C1 alpha (e alpha)
           W PhiInf rootRho Phi3 (chart := d.chart) := by
     intro alpha
     exact hdata.exists_stage_cube inp P L hr phi hphi d.chart

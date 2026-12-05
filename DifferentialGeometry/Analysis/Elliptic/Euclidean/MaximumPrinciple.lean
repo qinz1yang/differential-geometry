@@ -245,11 +245,10 @@ private theorem IsSubsolution.ae_le_zero_of_memH01_sub_of_ae_le
 theorem IsHomogeneousWeakSolution.ae_le_of_memH01_sub
     {Ω : Set E} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     {A : EllipticCoeff d Ω} {u h : E → ℝ} (hh : IsHomogeneousWeakSolution A h)
-    (hu : MemW1pWitness 2 u Ω) (hhu : MemW01p 2 (fun x => h x - u x) Ω)
+    (hhu : MemW01p 2 (fun x => h x - u x) Ω)
     {k : ℝ} (huk : ∀ᵐ x ∂volume.restrict Ω, u x ≤ k) : ∀ᵐ x ∂volume.restrict Ω, h x ≤ k := by
   let : IsFiniteMeasure (volume.restrict Ω) :=
     isFiniteMeasure_restrict.mpr hΩb.measure_lt_top.ne
-  let _ := hu
   let hwu := MemW1p.someWitness hh.1
   let hwk := hwu.subConst hΩ k
   have hsub : IsSubsolution A (fun x => h x - k) := by
@@ -278,13 +277,13 @@ theorem IsHomogeneousWeakSolution.smul
 theorem IsHomogeneousWeakSolution.ae_abs_le_of_memH01_sub
     {Ω : Set E} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     {A : EllipticCoeff d Ω} {u h : E → ℝ} (hh : IsHomogeneousWeakSolution A h)
-    (hu : MemW1pWitness 2 u Ω) (hhu : MemW01p 2 (fun x => h x - u x) Ω)
+    (hhu : MemW01p 2 (fun x => h x - u x) Ω)
     {k : ℝ} (huk : ∀ᵐ x ∂volume.restrict Ω, |u x| ≤ k) : ∀ᵐ x ∂volume.restrict Ω, |h x| ≤ k := by
-  have hup := hh.ae_le_of_memH01_sub hd hΩ hΩb hu hhu
+  have hup := hh.ae_le_of_memH01_sub hd hΩ hΩb hhu
     (huk.mono fun x hx => (le_abs_self _).trans hx)
   have hneg0 : MemW01p 2 (fun x => -1 * h x - -1 * u x) Ω := by
     simpa only [mul_sub] using hhu.smul (-1)
-  have hlo := (hh.smul hΩ (-1)).ae_le_of_memH01_sub hd hΩ hΩb (hu.smul (-1)) hneg0
+  have hlo := (hh.smul hΩ (-1)).ae_le_of_memH01_sub hd hΩ hΩb hneg0
     (huk.mono fun x hx => by have ha := (abs_le.mp hx).1; linarith)
   filter_upwards [hup, hlo] with x hx hy
   exact abs_le.mpr ⟨by linarith, hx⟩
@@ -316,14 +315,14 @@ theorem IsHomogeneousWeakSolution.subConst
 theorem IsHomogeneousWeakSolution.ae_abs_sub_le_of_memH01_sub
     {Ω : Set V} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     {A : EllipticCoeff d Ω} {u h : V → ℝ} (hh : IsHomogeneousWeakSolution A h)
-    (hu : MemW1pWitness 2 u Ω) (hhu : MemW01p 2 (fun x => h x - u x) Ω)
+    (hhu : MemW01p 2 (fun x => h x - u x) Ω)
     (c : ℝ) {k : ℝ} (huk : ∀ᵐ x ∂volume.restrict Ω, |u x - c| ≤ k) :
     ∀ᵐ x ∂volume.restrict Ω, |h x - c| ≤ k := by
   let : IsFiniteMeasure (volume.restrict Ω) :=
     isFiniteMeasure_restrict.mpr hΩb.measure_lt_top.ne
   have htrace : MemW01p 2 (fun x => (h x - c) - (u x - c)) Ω := by
     simpa only [sub_sub_sub_cancel_right] using hhu
-  exact (hh.subConst hΩ c).ae_abs_le_of_memH01_sub hd hΩ hΩb (hu.subConst hΩ c) htrace huk
+  exact (hh.subConst hΩ c).ae_abs_le_of_memH01_sub hd hΩ hΩb htrace huk
 
 end DeGiorgi
 

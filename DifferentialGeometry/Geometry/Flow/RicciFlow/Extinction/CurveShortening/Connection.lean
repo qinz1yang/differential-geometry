@@ -1393,7 +1393,7 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
         (deriv (fun y : ℝ => Φ (y, r)) x) (Z (x, r)) (Φ (x, r))) A2' J t := by
     rw [hA2'def]
     exact hasDerivWithinAt_chartChristoffelContraction
-      B.family.metric β _ _ _ _ _ _ huniqJ htJ hcl hRint hPc hQc hRc hjoint
+      B.family.metric β _ _ _ _ _ _ huniqJ htJ hRint hPc hQc hRc hjoint
   have hA2d : derivWithin (fun r : ℝ => chartChristoffelContraction (I := I) (B.family.metric r) β
         (deriv (fun y : ℝ => Φ (y, r)) x) (Z (x, r)) (Φ (x, r))) J t = A2' :=
     hA2.derivWithin huniqJt
@@ -1617,12 +1617,11 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 theorem pullback_torsion_free {D : RealTimeInterval} {a b s u : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (hsu : s < u)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
     (x t : ℝ) (ht : t ∈ Icc s u) :
     c.Dt B.family.metric (Icc s u) c.X x t =
       c.Dx B.family.metric (c.velocity (Icc s u)) x t := by
-  have _ := hwindow
   classical
   set J : Set ℝ := Icc s u with hJ
   have htJ : t ∈ J := ht

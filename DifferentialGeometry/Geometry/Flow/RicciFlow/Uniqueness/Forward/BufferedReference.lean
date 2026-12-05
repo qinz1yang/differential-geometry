@@ -61,7 +61,7 @@ private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_
     intro t ht x v
     exact ricci_quadratic_form_bound_of_solution_curvature_bound S₂ x v (hcurv₂ t ht x)
   have hcomplete₂a : RiemannianMetricComplete (I := I) (S₂.base.metric a) :=
-    complete_of_ricBound S₂ hS₂ hcarrier₂ hregular₂ (by positivity) hric₂ hcomplete₂
+    complete_of_ricBound S₂ hS₂ hcarrier₂ hregular₂ hric₂ hcomplete₂
       ⟨hbuffer.le, hab.le⟩
   have hcomplete₁ : RiemannianMetricComplete (I := I) (S₁.base.metric a) := by
     rw [hinit]

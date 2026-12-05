@@ -56,7 +56,6 @@ private theorem vecCurve_deriv
     (V : Real -> TangentSpace I x) (a : Idx -> Real)
     (Ric : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {s : Set Real} {t : Real}
-    (hcont : ContinuousWithinAt V s t)
     (hPDE : ∀ X Y : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x X Y)
         ((-2 : Real) * Ric (fun i : Fin 2 => if i = 0 then X else Y)) s t)
@@ -67,7 +66,6 @@ private theorem vecCurve_deriv
         (fun l : Idx => a l +
           2 * Ric (fun i : Fin 2 => if i = 0 then V t else basis l))) s t := by
   classical
-  let _ := hcont
   let h : TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
     (-2 : Real) • Geometry.Metric.Family.tensor0SCurryTwo Ric
   have hPDE' : ∀ X Y : TangentSpace I x,
@@ -107,10 +105,6 @@ private theorem rmVec_deriv
     (X Y Z : TangentSpace I x) (rhs : Idx -> Real)
     (Ric : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {s : Set Real} {t : Real}
-    (hcont : ContinuousWithinAt
-      (fun r : Real =>
-        DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) (g r)) x X Y Z)
-      s t)
     (hPDE : ∀ U W : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x U W)
         ((-2 : Real) * Ric (fun i : Fin 2 => if i = 0 then U else W)) s t)
@@ -128,7 +122,7 @@ private theorem rmVec_deriv
             DifferentialGeometry.Geometry.Curvature.riemannOp
               (metricCov (I := I) (g t)) x X Y Z
             else basis l))) s t := by
-  refine vecCurve_deriv (I := I) g basis _ rhs Ric hcont hPDE ?_
+  refine vecCurve_deriv (I := I) g basis _ rhs Ric hPDE ?_
   intro l
   have h := hev l
   simpa only [metricRm04At_inner (I := I)] using h
@@ -144,11 +138,6 @@ theorem rmVecComp_deriv
       Rm04 roughLapRm04 B ricciOneUp)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (i j k : Idx)
-    (hcont : ContinuousWithinAt
-      (fun r : Real =>
-        DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) (g r)) x
-          (basis i) (basis j) (basis k))
-      D.carrier (t : Real))
     (hPDE : ∀ U W : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x U W)
         ((-2 : Real) * Ric (fun q : Fin 2 => if q = 0 then U else W))
@@ -173,7 +162,7 @@ theorem rmVecComp_deriv
                 (metricCov (I := I) (g (t : Real))) x (basis i) (basis j) (basis k)
               else basis l)))
       D.carrier (t : Real) := by
-  refine rmVec_deriv (I := I) g basis (basis i) (basis j) (basis k) _ Ric hcont hPDE ?_
+  refine rmVec_deriv (I := I) g basis (basis i) (basis j) (basis k) _ Ric hPDE ?_
   intro l
   have h := hev t x i j k l
   have hfun : (fun r : Real => Rm04 r x i j k l) =
@@ -191,14 +180,6 @@ theorem rmDiffVec_deriv
     (X Y Z : TangentSpace I x) (rhs₁ rhs₂ : Idx -> Real)
     (Ric₁ Ric₂ : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {s : Set Real} {t : Real}
-    (hcont₁ : ContinuousWithinAt
-      (fun r : Real =>
-        DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) (g₁ r)) x X Y Z)
-      s t)
-    (hcont₂ : ContinuousWithinAt
-      (fun r : Real =>
-        DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) (g₂ r)) x X Y Z)
-      s t)
     (hPDE₁ : ∀ U W : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g₁ r).inner x U W)
         ((-2 : Real) * Ric₁ (fun q : Fin 2 => if q = 0 then U else W)) s t)
@@ -235,8 +216,8 @@ theorem rmDiffVec_deriv
           DifferentialGeometry.Geometry.Curvature.riemannOp
             (metricCov (I := I) (g₂ r)) x X Y Z) := rfl
   rw [hfun]
-  exact (rmVec_deriv (I := I) g₁ basis X Y Z rhs₁ Ric₁ hcont₁ hPDE₁ hev₁).sub
-    (rmVec_deriv (I := I) g₂ basis X Y Z rhs₂ Ric₂ hcont₂ hPDE₂ hev₂)
+  exact (rmVec_deriv (I := I) g₁ basis X Y Z rhs₁ Ric₁ hPDE₁ hev₁).sub
+    (rmVec_deriv (I := I) g₂ basis X Y Z rhs₂ Ric₂ hPDE₂ hev₂)
 
 end Curvature
 

@@ -76,7 +76,7 @@ theorem exists_localized_distance_smoothing_with_gradient_bound [CompleteSpace M
     have hFx : MDifferentiableAt I 𝓘(ℝ, ℝ) F x :=
       ((hFO.mono inter_subset_left).contMDiffAt ((hO.inter hU'o).mem_nhds hx)).mdifferentiableAt
         (by simp)
-    have h := abs_mfderiv_add_inner_le_of_lipschitz_finite g hr hnorm hY hYne hxY hFx
+    have h := abs_mfderiv_add_inner_le_of_lipschitz_finite g hr hnorm hY hxY hFx
       hε''pos.le (fun y => hdiff y x) hv w
     exact h.trans (mul_le_mul_of_nonneg_right hε''le (Real.sqrt_nonneg _))
 

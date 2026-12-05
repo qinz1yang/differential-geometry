@@ -45,11 +45,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem exists_piercingPackage [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
-    (h341 : PLBallEmbeddingApproximation) (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
+    (h341 : PLBallEmbeddingApproximation) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
-      (graphSkeletonSpace 𝒦) U)
-    (hQsub : ∀ w, Q w ⊆ h '' U)
     (hQlfU : LocallyFinite fun w => {y : h '' U | (y : M₂) ∈ Q w})
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
@@ -62,9 +59,6 @@ theorem exists_piercingPackage [T2Space M₁] [SecondCountableTopology M₁]
   let _ := (inferInstance : SecondCountableTopology M₁)
   let _ := (inferInstance : SecondCountableTopology M₂)
   let _ := (inferInstance : FiniteDimensional ℝ Ea)
-  let _ := hU
-  let _ := hN
-  let _ := hQsub
   obtain ⟨δs, hδs, hδsε, hsides⟩ := exists_auxiliary_scales_preserving_piercing_sides hh hprep
   obtain ⟨c, δc, hc, hδc, -, hcharts⟩ :=
     exists_vertex_chart_stability_scales hh hprep

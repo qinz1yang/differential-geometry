@@ -35,7 +35,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasWeakRiemannianGradLp_congr_ae
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u u' : M → ℝ} {G G' : M → E}
     (hu : u =ᵐ[riemannianVolumeMeasure I M g] u')
     (hG : G =ᵐ[riemannianVolumeMeasure I M g] G')
@@ -171,6 +170,7 @@ namespace MemH1Lp
 
 variable [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
+omit [I.Boundaryless] in
 theorem zero (g : SmoothRiemannianMetric I M) :
     MemH1Lp (I := I) (M := M) g (0 : Lp ℝ 2 (riemannianVolumeMeasure I M g)) := by
   refine ⟨(0 : Lp E 2 (riemannianVolumeMeasure I M g)), ?_, ?_, ?_⟩

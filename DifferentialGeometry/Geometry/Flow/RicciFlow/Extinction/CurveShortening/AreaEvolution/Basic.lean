@@ -555,21 +555,21 @@ theorem continuousOn_loopFamilyLeastArea_of_continuousRegularFamily
       simp only [Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea, loopFamilyLeastArea,
         hagree t ht]
 
+omit hNonempty in
 theorem rfs_csf_boundary_isotopy (γ : ℝ → ContinuousFreeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t))
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) (hab : a < b) :
+    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) :
     ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I M M ∞,
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : M × ℝ => Φ p.2 p.1)
         (univ ×ˢ (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
       (∀ p, Φ t₀ p = p) ∧
       ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z := by
   let _ : CompleteSpace E := inferInstance
-  let _ := hNonempty
   exact rfs_csf_boundary_isotopy_of_hasBoundaryIsotopyVelocityExtension (I := I) (M := M)
     (fun _ hγ hi hemb => loopFamilyVelocityExtension_of_smoothOn (I := I) hγ hi hemb)
-    γ hγ hi hemb t₀ ht₀ hab
+    γ hγ hi hemb t₀ ht₀
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_area_error (B : RicciBackground (I := I) (M := M) D a b)
@@ -622,9 +622,8 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
     (hJuniq : UniqueDiffOn ℝ J) (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (hi : c.ImmersedOn (I := I) J)
     (hκ : CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J)
-    (hab : a < b) (hJab : Icc a b ⊆ J) :
+    (hJab : Icc a b ⊆ J) :
     ContinuousOn (fun t => c.areaError g J t) (Icc a b) := by
-  have _ : a < b := hab
   have hv : CurveMap.Field.SmoothOn (I := I) (c.velocity (I := I) J) J :=
     CurveMap.Field.smoothOn_velocity c hc hJuniq
   have hW : CurveMap.Field.SmoothOn (I := I)
@@ -722,7 +721,7 @@ theorem continuousOn_loopFamily_areaError (B : RicciBackground (I := I) (M := M)
     CurveMap.Field.smoothOn_curvatureVector B.family.metric B.smooth B.regular
       (uniqueDiffOn_Icc B.lt) (curveOfLoopFamily γ) hγ hi
   exact continuousOn_areaError_of_smoothOn_curvatureVector B.family.metric B.smooth B.regular
-    (uniqueDiffOn_Icc B.lt) (curveOfLoopFamily γ) hγ hi hκ B.lt subset_rfl
+    (uniqueDiffOn_Icc B.lt) (curveOfLoopFamily γ) hγ hi hκ subset_rfl
 
 omit hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope

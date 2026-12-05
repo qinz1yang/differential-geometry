@@ -194,7 +194,7 @@ private theorem exists_wkpNorm_smul_smooth_le_on_precompact
       hΩ_compact_closure k
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := d) k
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       hΩ_open hη_smooth hC_nn hC_bound
   refine ⟨K, hK_pos.le, fun {u} hu => ⟨?_, hK_bound hu⟩⟩
   exact MemWkp.smul_smooth_bounded (d := d) k (by norm_num : (1 : ℝ≥0∞) ≤ 2)

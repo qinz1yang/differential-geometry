@@ -22,9 +22,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
+omit [IsContMDiffRiemannianBundle I 1 F V] in
 theorem trace_rawBundleEndomorphismConnLap_of_isMetricCompatible
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
-    (hcov : cov.IsMetricCompatible) (hsmooth : cov.ContMDiffCovariantDerivative ∞)
+    (hsmooth : cov.ContMDiffCovariantDerivative ∞)
     (A : ∀ y, V y →L[ℝ] V y)
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) 2
       (fun y => (⟨y, A y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))))
@@ -43,15 +44,16 @@ theorem trace_rawBundleEndomorphismConnLap_of_isMetricCompatible
         (fun y => (⟨y, B y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))))
       (y : M) (v : TangentSpace I y) :
       CovariantDerivative.trivial I M ℝ (fun z => φ z (B z)) y v = φ y (D B y v) := by
-    exact mvfderiv_trace_of_isMetricCompatible cov hcov ((hB y).mdifferentiableAt one_ne_zero) v
+    exact mvfderiv_trace_of_isMetricCompatible cov ((hB y).mdifferentiableAt one_ne_zero) v
   exact (CovariantDerivative.rawBundleConnLap_map D inferInstance
     (CovariantDerivative.trivial I M ℝ) φ hm g A hA x).symm
 
 open DifferentialGeometry.Geometry.Operator
 
+omit [IsContMDiffRiemannianBundle I 1 F V] in
 theorem trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
-    (hcov : cov.IsMetricCompatible) (hsmooth : cov.ContMDiffCovariantDerivative ∞)
+    (hsmooth : cov.ContMDiffCovariantDerivative ∞)
     (A : ∀ y, V y →L[ℝ] V y)
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) 2
       (fun y => (⟨y, A y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))))
@@ -59,7 +61,7 @@ theorem trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
     LinearMap.trace ℝ (V x) (rawBundleEndomorphismConnLap g cov A x).toLinearMap =
       laplacian (leviCivitaConnection g) g
         (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x := by
-  rw [trace_rawBundleEndomorphismConnLap_of_isMetricCompatible g cov hcov hsmooth A hA x]
+  rw [trace_rawBundleEndomorphismConnLap_of_isMetricCompatible g cov hsmooth A hA x]
   exact rawBundleConnLap_trivial_eq_laplacian g (contMDiffAt_linearMap_trace A (hA x))
 
 end DifferentialGeometry.Geometry.Connection

@@ -49,12 +49,12 @@ def TerminalCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
         (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1))
 
 theorem terminal_limit_global_bound_of_compactnessInput {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : TerminalCompactnessInput.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) :=
-  terminal_limit_global_bound_of_frontier hkappa hsigma hPhi h
+  terminal_limit_global_bound_of_frontier hPhi h
 
 def TerminalSlabInputShell (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

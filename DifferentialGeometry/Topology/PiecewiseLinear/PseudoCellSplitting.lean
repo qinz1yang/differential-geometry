@@ -50,7 +50,7 @@ theorem pseudo_cell_splits_dual_cells_of_nested_solid_tori (h307 : NestedSolidTo
     exists_compact_connected_to_freeFace ht hv he hcard
       (Finset.mem_insert_of_mem (Finset.mem_singleton_self v))
   obtain ⟨φ, Pt, Dp, Dpint, J, A, S, T, S'', T'', htw, hZ⟩ :=
-    exists_canonicalTower ht hu hv huv he hP' hW hWint hWsub hWfr hWK h307
+    exists_canonicalTower ht hu hv huv he hP' hWint hWfr h307
       (hBuc.isClosed.union hBvc.isClosed) (Disjoint.union_left hBuD hBvD)
   have havoid : ∀ i : ℤ, Disjoint (φ '' S i) ({h u, h v} : Set E3) := fun i =>
     (hZ i).mono_right (insert_subset_iff.mpr

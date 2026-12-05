@@ -165,7 +165,7 @@ theorem exists_local_fourth_weak_derivative_of_heat_timeH1
     filter_upwards [(hK i j k).filter_mono (ae_mono hμle), hK₀ i j k, hHeq i j,
       ((Lp.memLp (K i j k)).prodMk_left (by norm_num)).filter_mono (ae_mono hμle),
       (Lp.memLp (K₀ i j k)).prodMk_left (by norm_num)] with t ht ha he hm hm₀
-    have ht' := hasWeakPartialDeriv_congr_ae hΩ₀ k he
+    have ht' := hasWeakPartialDeriv_congr_ae k he
       (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub₀₁ ht)
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀ ht' ha
       ((hm.mono_measure (Measure.restrict_mono hsub₀₁ le_rfl)).locallyIntegrable (by norm_num))
@@ -173,6 +173,6 @@ theorem exists_local_fourth_weak_derivative_of_heat_timeH1
   refine ⟨L, ?_⟩
   intro i j k l
   filter_upwards [hL i j k l, halign i j k] with t ht he
-  exact hasWeakPartialDeriv_congr_ae hΩ₀ l he ht
+  exact hasWeakPartialDeriv_congr_ae l he ht
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

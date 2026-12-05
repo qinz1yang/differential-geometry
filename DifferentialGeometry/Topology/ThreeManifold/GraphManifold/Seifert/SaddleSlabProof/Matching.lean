@@ -866,7 +866,7 @@ theorem component_cases (D : GradientLikeStrip I f a b {p}) (hf : ContMDiff I �
   exact isPreconnected_connectedComponentIn
 
 theorem contMDiffWithinAt_branch (D : GradientLikeStrip I f a b {p})
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hrm : 8 * (ch D).r₀ ≤ rmD D) (hab : a < b)
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hrm : 8 * (ch D).r₀ ≤ rmD D)
     (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) {H'' : Type}
     [TopologicalSpace H''] {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H'' M'']
     {I'' : ModelWithCorners ℝ (MorseModel 2) H''} {ι : AddCircle (1 : ℝ) → M}
@@ -879,7 +879,7 @@ theorem contMDiffWithinAt_branch (D : GradientLikeStrip I f a b {p})
     ContMDiffWithinAt I I'' ∞ (fun y => F (D.π a y)) (f ⁻¹' Icc a b) x := by
   obtain ⟨V, hV, hVeq⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_open_inter_eq_connectedComponentIn_level
-      hf hab hreg hy₀
+      hf hreg hy₀
   rw [← hrange] at hVeq
   set W := lowDomain D ∩ D.π a ⁻¹' V with hW
   have hWo : IsOpen W := (isOpen_lowDomain D hf.continuous hrm).inter
@@ -1017,13 +1017,13 @@ theorem exists_levelMatching (D : GradientLikeStrip I f a b {p})
         invFun_eq (harc₂ t (h23 t ht))]
   · intro x hx hxS
     rcases hcov _ (f_π_of_lowDomain D hf hxS hx) with hz1 | hz2
-    · exact contMDiffWithinAt_branch D hf hrm hab hreg hκ₁ k₁ hinv₁ hf₁ hr₁ hh1 hx hz1
-    · exact contMDiffWithinAt_branch D hf hrm hab hreg hκ₂ k₂ hinv₂ hf₂ hr₂ hh2 hx hz2
+    · exact contMDiffWithinAt_branch D hf hrm hreg hκ₁ k₁ hinv₁ hf₁ hr₁ hh1 hx hz1
+    · exact contMDiffWithinAt_branch D hf hrm hreg hκ₂ k₂ hinv₂ hf₂ hr₂ hh2 hx hz2
   · intro x hx hxS
     rcases hcov' _ (f_π_of_lowDomain D' hf' hxS hx) with hz1 | hz2
-    · exact contMDiffWithinAt_branch D' hf' hrm' hab' hreg' hι₁ k₁.symm hinvκ₁ hf₁' hs₁ hh'1
+    · exact contMDiffWithinAt_branch D' hf' hrm' hreg' hι₁ k₁.symm hinvκ₁ hf₁' hs₁ hh'1
         hx hz1
-    · exact contMDiffWithinAt_branch D' hf' hrm' hab' hreg' hι₂ k₂.symm hinvκ₂ hf₂' hs₂ hh'2
+    · exact contMDiffWithinAt_branch D' hf' hrm' hreg' hι₂ k₂.symm hinvκ₂ hf₂' hs₂ hh'2
         hx hz2
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

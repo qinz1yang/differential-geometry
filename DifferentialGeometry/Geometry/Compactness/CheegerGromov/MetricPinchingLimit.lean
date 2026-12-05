@@ -24,13 +24,12 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_refer
     (G : ℕ → SmoothRiemannianMetric I M) (g r : SmoothRiemannianMetric I M)
     (hconv : MetricCInfConvergenceOnCompacts G g r)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (G i) x
       (metricAlgebraicCurvatureTensorAt (G i) x)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi (metricScalarAt (G i) x))) :
     ∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
-  have _ : ∀ i, 0 < Q i := hQpos
   exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
     G g (hconv.change_reference g) hPhi hQ hpinching
 

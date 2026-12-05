@@ -203,7 +203,7 @@ theorem shi_complete_global_of_solution
       have hb := ricci_quadratic_form_bound_of_solution_curvature_bound (I := I) S y v hcurv0
       rwa [Real.sqrt_sq hK.le] at hb
     have hcompleteτ : RiemannianMetricComplete (I := I) (S.base.metric (t - K⁻¹)) :=
-      complete_of_ricBound (I := I) S hS hslab hreg (by positivity) hric hcomplete
+      complete_of_ricBound (I := I) S hS hslab hreg hric hcomplete
         ⟨hτ0, le_rfl⟩
     have hshiftcomplete : RiemannianMetricComplete (I := I)
         ((timeShiftSolution (I := I) S (t - K⁻¹)).base.metric 0) := by

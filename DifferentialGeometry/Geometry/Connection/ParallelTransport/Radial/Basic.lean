@@ -177,7 +177,7 @@ theorem exists_parallel_transport_on_Ioo_contMDiffOn [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     {N : ℕ} (hN : 2 ≤ N) {U : Set ℝ} (hU_open : IsOpen U)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I (N : ℕ∞) γ U)
-    {a b t₀ : ℝ} (hab : a < b)
+    {a b t₀ : ℝ}
     (ht₀ : t₀ ∈ Set.Icc a b)
     (hIcc_sub_U : Set.Icc a b ⊆ U)
     (hsrc : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source)
@@ -227,7 +227,7 @@ theorem exists_parallel_transport_on_Ioo_contMDiffOn [I.Boundaryless]
   set y₀ : E := (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (γ t₀) v₀ with
     hy₀_def
   obtain ⟨Y, hY_deriv, hY_initial⟩ :=
-    parallel_local_existence_on_Icc (I := I) g α γ uPrime hab.le ht₀
+    parallel_local_existence_on_Icc (I := I) g α γ uPrime ht₀
       huPrimeCont hcurveCont hsrc y₀
   set V : ∀ t, TangentSpace I (γ t) := fun s =>
     (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Y s) with hV_def
@@ -414,7 +414,7 @@ theorem radialParallelTransportData (g : SmoothRiemannianMetric I M) (p : M)
     (fun s : ℝ => expMap (I := I) g p (s • v)) (N := 2) le_rfl
     (radialCurve_domain_isOpen (I := I) g p v)
     (radialCurve_contMDiffOn_two (I := I) g p v)
-    (by norm_num : (-1 : ℝ) < 2) (t₀ := 0) ⟨by norm_num, by norm_num⟩
+    (t₀ := 0) ⟨by norm_num, by norm_num⟩
     (fun t ht => norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hv ht)
     (fun t ht => radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hv ht)
     (by simpa using (radialCurve_zero (I := I) g p v).symm) η₀
@@ -625,7 +625,7 @@ theorem radialParallelTransportSection_rescale (g : SmoothRiemannianMetric I M) 
     rw [radialCurve_zero (I := I) g p v]
   have hEq01 : Set.EqOn Ycv (fun s => Yv (c • s)) (Set.Icc (0 : ℝ) 1) :=
     parallel_local_uniqueness_on_Icc (I := I) g p γcv
-      (fun τ => deriv (chartCurve (I := I) p γcv) τ) (by norm_num) ⟨le_rfl, by norm_num⟩
+      (fun τ => deriv (chartCurve (I := I) p γcv) τ) ⟨le_rfl, by norm_num⟩
       hu hγc hsrc01 hYcv_ode hY2_ode (hYcv0.trans hY2_0.symm)
   have hEq_t : Ycv t = Yv (c • t) := hEq01 ht
   have hchart : chartRepAt (I := I) γcv Pcv 0 t = chartRepAt (I := I) γv Pv 0 (c • t) := by

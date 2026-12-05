@@ -575,7 +575,7 @@ theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace
 include hT2 hCompact hNonempty hBoundary
 
 theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
+    (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (u₀ : ℝ) (hu₀ : 0 < u₀) (hinit : ∀ x, u₀ ≤ c.angle B.family.metric lambda x s)
     (K : RampAngleInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda s v) :
@@ -592,7 +592,6 @@ theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
       c.integral B.family.metric lambda (c.angle B.family.metric lambda) t = c.degree * lambda) ∧
     0 < c.degree ∧
     (c.degree = 1 → ∀ t ∈ Icc s v, Topology.IsEmbedding (fun z => c.map z t)) := by
-  let _ := hwindow
   have hpos : ∀ x t, t ∈ Icc s v → 0 < c.angle B.family.metric lambda x t := fun x t ht =>
     lt_of_lt_of_le (mul_pos hu₀ (Real.exp_pos _)) (K.comparison c u₀ hu₀ hc hinit x t ht)
   refine ⟨K.pde c u₀ hu₀ hc hinit, ?_, ?_, ?_, ?_⟩
@@ -607,26 +606,21 @@ theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
     exact ramp_slice_isEmbedding c B.family.metric lambda hlambda hc hpos hdeg ht
 
 theorem ramp_curvature_bound (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
-    (T : ℝ) (haT : a < T) (hTb : T ≤ b) (J : Set ℝ)
-    (hJ : J = Ico a T ∨ J = Icc a T) (c : ProductCurve M)
+    (lambda : ℝ)
+    (J : Set ℝ)
+    (c : ProductCurve M)
     (hc : c.IsSolutionOn B.family.metric lambda J)
     (hramp : c.IsRampOn B.family.metric lambda {a})
     (K : RampCurvatureInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda J) :
     0 < c.initialMinAngle B.family.metric lambda a ∧
       ∀ x t, t ∈ J → c.curvature B.family.metric lambda x t ≤
         c.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t := by
-  let _ := hlambda
-  let _ := hlambda_one
-  let _ := haT
-  let _ := hTb
-  let _ := hJ
   exact ⟨ramp_initialMinAngle_pos c B.family.metric lambda a
       (K.slice_continuous_at_start c hc hramp) hramp,
     K.curvature_envelope c hc hramp⟩
 
 theorem rfs_csf_ramp_existence (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
+    (lambda : ℝ)
     (c₀ : ProductCurve M) (hsmooth : c₀.SmoothOn (I := I) {a})
     (hramp : c₀.IsRampOn B.family.metric lambda {a})
     (K : RampExistenceInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda) :
@@ -639,14 +633,12 @@ theorem rfs_csf_ramp_existence (B : RicciBackground (I := I) (M := M) D a b)
       (∀ d : ProductCurve M, d.IsSolutionOn B.family.metric lambda (Icc a b) →
         (∀ z, d.map z a = c₀.map z a) →
         ∀ z t, t ∈ Icc a b → d.map z t = c.map z t) := by
-  let _ := hlambda
-  let _ := hlambda_one
   obtain ⟨c, hsol, hramp', hinit, hcurv⟩ := K.exists_solution c₀ hsmooth hramp
   exact ⟨c, hsol, hramp', hinit, hcurv,
     fun d hd hd0 z t ht => K.unique c₀ c d hsol hd hinit hd0 z t ht⟩
 
 theorem rfs_csf_ramp_family (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
+    (lambda : ℝ)
     {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] (initial : P → ProductCurve M)
     (hcontinuous : @Continuous P (ProductCurve M) inferInstance
@@ -664,8 +656,6 @@ theorem rfs_csf_ramp_family (B : RicciBackground (I := I) (M := M) D a b)
   letI instInit : TopologicalSpace (ProductCurve M) := smoothProductInitialTopology e a
   by
   classical
-  let _ := hlambda
-  let _ := hlambda_one
   have hdata : ∀ p : P, ∃ sol : (c : ProductCurve M) → c.SmoothOn (I := I) {a} →
         c.IsRampOn B.family.metric lambda {a} → ProductCurve M,
       @ContinuousAt

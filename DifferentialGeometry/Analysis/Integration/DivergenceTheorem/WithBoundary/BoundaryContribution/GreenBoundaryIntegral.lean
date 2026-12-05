@@ -250,23 +250,7 @@ theorem green_first_eq_boundary_surface_integral
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
     {f h : M → ℝ}
     (hf : ContMDiff (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) ∞ f)
-    (hh : ContMDiff (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) ∞ h)
-    (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := modelWithCornersEuclideanHalfSpace n) (M := M),
-      chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α (Geometry.Connection.sectionSmul (I := modelWithCornersEuclideanHalfSpace n) f hf
-              (gradFunSection (M := M) (n := n) g hh))
-        ((chartAtlasPOU (modelWithCornersEuclideanHalfSpace n) M) α : M → ℝ))
-    (h_int : Integrable
-      (fun b : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M =>
-        g.inner b.val
-          (outwardNormal
-              (I := modelWithCornersEuclideanHalfSpace n) (M := M) g b :
-            TangentSpace _ b.val)
-          ((Geometry.Connection.sectionSmul (I := modelWithCornersEuclideanHalfSpace n) f hf
-              (gradFunSection (M := M) (n := n) g hh)) b.val))
-      (surfaceMeasure
-        (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) :
+    (hh : ContMDiff (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) ∞ h) :
     ∫ x, g.inner x
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f x)
         (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h x)
@@ -285,8 +269,6 @@ theorem green_first_eq_boundary_surface_integral
         ∂(surfaceMeasure
           (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
   classical
-  let _ := h_chart_iden
-  let _ := h_int
   have hμ_fin : IsFiniteMeasure
       (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace

@@ -876,7 +876,7 @@ theorem tangent_lip_int [I.Boundaryless]
       (chartImageOfTsupport_subset_target (I := I) α hφ_support)
   have hsum_general :=
     DifferentialGeometry.Analysis.integrable_sum_density_coord_mul_lineDeriv_of_lipschitz
-      (μ := modelHaar (E := E)) hU hρ_pos hρ_smooth hφ_lip hφcE hφsE hXe_smooth
+      (μ := modelHaar (E := E)) hU hρ_smooth hφ_lip hφcE hφsE hXe_smooth
   have hsum_on : Integrable
       (fun y => ∑ i : Fin (Module.finrank ℝ E),
         vwIntegrandOnE (I := I) g α X i y *

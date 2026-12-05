@@ -99,7 +99,7 @@ theorem hasConformalMinimizingInteriorDisk_constLoops_of_analytic
     hharm,
     interiorSmoothDiskConst_isSignedWeaklyMonotoneTrace q,
     hfinite,
-    fun w hw => DifferentialGeometry.Geometry.diskArea_le_of_lipschitzDisk_of_constantLoops g q w hw,
+    fun w _hw => DifferentialGeometry.Geometry.diskArea_le_of_lipschitzDisk_of_constantLoops g q w,
     fun w hw => diskArea_le_of_smoothDisk_of_constantLoops g q w hw⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

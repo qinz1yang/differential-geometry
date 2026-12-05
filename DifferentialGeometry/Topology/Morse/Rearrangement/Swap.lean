@@ -119,7 +119,7 @@ protected theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip
       rcases hsub x hx hc with rfl | rfl
       · exact hpc
       · exact hqc
-  obtain ⟨D₀, -, hD₀rm, hD₀r₀⟩ := exists_gradientLikeStrip hf haa'.le hab' hb'b.le hreg crit hcrit
+  obtain ⟨D₀, -, hD₀rm, hD₀r₀⟩ := exists_gradientLikeStrip hf haa'.le hb'b.le hreg crit hcrit
     (R₀ := 1) one_pos
   have hRp : 0 < (D₀.chart p hpc).R := (D₀.chart p hpc).R_pos
   have hRq : 0 < (D₀.chart q hqc).R := (D₀.chart q hqc).R_pos

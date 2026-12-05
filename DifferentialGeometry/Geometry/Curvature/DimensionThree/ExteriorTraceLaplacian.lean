@@ -90,7 +90,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
   exact
     (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
       (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y)) g
-      (cov.exteriorPower 2) (hc.exteriorPower 2) (cov.exteriorPower_contMDiff 2) R
+      (cov.exteriorPower 2) (cov.exteriorPower_contMDiff 2) R
       hRsmooth x).trans
       (congrArg (fun f => laplacian (leviCivitaConnection g) g f x) (by
         funext y

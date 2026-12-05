@@ -21,7 +21,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 variable {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
 theorem exists_flowBox_of_levelChart (hf : MorseStrip I f a b)
-    (D : GradientLikeStrip I f a b crit) {x₀ : M} {c L ρ : ℝ} (hx₀ : f x₀ = c) (hL : 0 < L)
+    (D : GradientLikeStrip I f a b crit) {x₀ : M} {c L ρ : ℝ} (hL : 0 < L)
     (hρ : 0 < ρ) (hab : a < c - ρ ∧ c + L + ρ < b)
     (ψ₀ : OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin n)
     (hψ₀ : ContMDiffOn 𝓘(ℝ, Fin n → ℝ) I ∞ ψ₀ ψ₀.source)
@@ -30,7 +30,6 @@ theorem exists_flowBox_of_levelChart (hf : MorseStrip I f a b)
     (htube : ∀ y ∈ bottomFace i₀ ρ, ∀ s ∈ Icc (-(L + ρ)) ρ, ∀ p (hp : p ∈ crit),
       D.flow s (ψ₀ y) ∉ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R') :
     Nonempty (FlowBox D x₀ c L ρ) := by
-  have _ := hx₀
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   obtain ⟨e, he⟩ : ∃ e : Fin n → ℝ, e = Pi.single i₀ (1 : ℝ) := ⟨_, rfl⟩
   have he_i : e i₀ = 1 := by simp [he]
@@ -261,7 +260,7 @@ theorem exists_level_flow_box (hf : MorseStrip I f a b) (D : GradientLikeStrip I
     have hSmem : (s, ψ₀ y) ∈ S := huV ⟨hsu, hfV y hy⟩
     exact hSmem ⟨p, hp⟩ (subset_closure hmem)
   refine ⟨ρ, hρ, hρ1, hab'.1, hab'.2, ?_⟩
-  exact exists_flowBox_of_levelChart hf D hx₀ hL hρ hab' ψ₀ i₀ hψ₀ hψ₀s hψ₀0
+  exact exists_flowBox_of_levelChart hf D hL hρ hab' ψ₀ i₀ hψ₀ hψ₀s hψ₀0
     (fun y hy => by rw [hψ₀f y hy, hx₀]) hface htube
 
 end

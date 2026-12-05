@@ -240,7 +240,7 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) i u)
     filter_upwards [hH i k, Measure.ae_ae_of_ae_prod (hV₀ i), hVi] with t ht he hv
     change (fun z => V₀ i (t,z)) =ᵐ[volume.restrict Ω₀] (fun z => V i (t,z)) at he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ k
+    exact hasWeakPartialDeriv_congr_ae k
       (he.trans (hv.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)))).symm ht
   have hUweak (k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun z => V₀ k (t, z)) (fun z => U₀ (t, z)) Ω₀ := by
@@ -251,7 +251,7 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
     change (fun z => U₀ (t,z)) =ᵐ[volume.restrict Ω₀] (fun z => U (t,z)) at hu
     change (fun z => V₀ k (t,z)) =ᵐ[volume.restrict Ω₀] (fun z => V k (t,z)) at hv
     have ht' := DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub ht
-    have he := hasWeakPartialDeriv_congr_ae hΩ₀ k hu.symm ht'
+    have he := hasWeakPartialDeriv_congr_ae k hu.symm ht'
     intro φ hφ hφc hφs
     rw [he φ hφ hφc hφs]
     congr 1

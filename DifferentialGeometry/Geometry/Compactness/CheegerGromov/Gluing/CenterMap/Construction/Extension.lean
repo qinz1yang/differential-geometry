@@ -79,7 +79,7 @@ theorem centerConfigurationOn_eq
 
 section SmoothDomain
 
-variable [hRiemannianBundle : RiemannianBundle (fun x : M => TangentSpace I x)]
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -414,6 +414,7 @@ theorem exists_center_of_mass_equation_extension
 omit [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem chartCenterOn_cont
     (g : SmoothRiemannianMetric I M) (p : M) {ι : Type} [Fintype ι]
     (join : M -> M -> Real -> M) (r : Real)
@@ -430,7 +431,6 @@ theorem chartCenterOn_cont
         join p r (h params params.2) ∈
           (NormalCoordinates.normalChartAt (I := I) g p).source) :
     ContinuousOn (chartCenterOn (I := I) g p join r V h) V := by
-  let _ := hRiemannianBundle
   rw [continuousOn_iff_continuous_domRestrict]
   let H : ∀ params : V,
       CenterOfMassConditions (I := I) g params.1.1

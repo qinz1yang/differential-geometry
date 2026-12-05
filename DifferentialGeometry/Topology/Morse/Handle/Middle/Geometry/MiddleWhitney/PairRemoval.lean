@@ -34,7 +34,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {ℓ : ℕ}
 
-theorem exists_whitney_filling (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
+theorem exists_whitney_filling (h6 : 6 ≤ n) (B : BlockConfig I f a b ℓ)
     (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n) {p q : M} (hp : p ∈ B.lowerIndexCriticalPoints) (hq : q ∈ B.upperIndexCriticalPoints) {x₁ x₂ : M} {r : ℝ}
     (hr : 0 < r) (hr4 : r < 1 / 4) {N : Set (Fin 2 → ℝ)} {ψ₀ : (Fin 2 → ℝ) → M}
     (hN : whitneyBand r ⊆ N)
@@ -47,7 +47,6 @@ theorem exists_whitney_filling (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : Blo
       (ℓ = 2 → ∀ y ∈ whitneyHalf, y ∉ whitneyBand (r / 2) → F y ∉ B.rightSphere p) ∧
       (ℓ + 3 = n → ∀ y ∈ whitneyHalf, y ∉ whitneyBand (r / 2) → F y ∉ B.leftSphere q) := by
   classical
-  have _ := hf
   have hpc : p ∈ B.crit := (B.mem_lowerIndexCriticalPoints.1 hp).1
   have hqc : q ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq).1
   have hRS : B.rightSphere p = B.D.rightSphere p hpc B.ε B.c := by
@@ -345,16 +344,16 @@ theorem exists_whitneyDisc (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockCo
     have h3 := B.hrm x hx
     have h4 : B.D.rm x hx ^ 2 ≤ (B.D.chart x hx).R ^ 2 := pow_le_pow_left₀ h2.le h1 2
     linarith [B.hε]
-  obtain ⟨U₁, φ₁, hφ₁⟩ := GradientLikeStrip.exists_cornerChart hfs B.D hpc hqc hkp hkq h6 hℓ hℓn
+  obtain ⟨U₁, φ₁, hφ₁⟩ := GradientLikeStrip.exists_cornerChart hfs B.D hpc hqc hkp hkq h6 hℓn
     hv hc₁ hc₂ hw₁ htr'
-  obtain ⟨U₂, φ₂, hφ₂⟩ := GradientLikeStrip.exists_cornerChart hfs B.D hpc hqc hkp hkq h6 hℓ hℓn
+  obtain ⟨U₂, φ₂, hφ₂⟩ := GradientLikeStrip.exists_cornerChart hfs B.D hpc hqc hkp hkq h6 hℓn
     hv hc₁ hc₂ hw₂ htr'
   obtain ⟨γA, γB, a₁, a₂, b₁, b₂, δ, harcs⟩ := GradientLikeStrip.exists_whitney_arcs hfs B.D
-    hpc hqc hkp hkq h6 hℓ hℓn hv hc₁ hc₂ hw₁ hw₂ hne (sardZeros_finite hf B hp hq htr) hφ₁ hφ₂
+    hpc hqc hkp hkq hℓ hℓn hv hc₁ hc₂ hw₁ hw₂ hne (sardZeros_finite hf B hp hq htr) hφ₁ hφ₂
   obtain ⟨r, hr, hr4, N, ψ₀, hN, hcol⟩ := GradientLikeStrip.exists_whitneyCollar hfs B.D hpc hqc
     hkp hkq h6 hℓ hℓn hv hc₁ hc₂ hφ₁ hφ₂ harcs
   obtain ⟨F, hF, hFc, hFψ, hFR, hFL⟩ :=
-    exists_whitney_filling h6 hf B hℓ hℓn hp hq hr hr4 hN hcol hπ hπR hπL
+    exists_whitney_filling h6 B hℓ hℓn hp hq hr hr4 hN hcol hπ hπR hπL
   have hRS : B.rightSphere p = B.D.rightSphere p hpc B.ε B.c := by
     simp only [BlockConfig.rightSphere, hpc, ↓reduceDIte]
   have hLS : B.leftSphere q = B.D.leftSphere q hqc B.ε B.c := by
@@ -523,14 +522,13 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     (hH₁ : ∀ y ∈ whitneyA (n - 1) ℓ, y ∈ whitneyDom (n - 1) η → H₁ y ∉ whitneyB (n - 1) ℓ)
     {Z : (x : M) → TangentSpace I x} (hZ : Ch.realizes K H₁ Z)
     (E : GradientLikeStrip I f a b B.crit) (hE : ∀ x, E.V x = B.D.V x + Z x)
-    (hEchart : ∀ x hx, E.chart x hx = B.D.chart x hx) (hErm : ∀ x hx, E.rm x hx = B.D.rm x hx) :
+    (hEchart : ∀ x hx, E.chart x hx = B.D.chart x hx) :
     E.isSardTransverse p (B.mem_upperIndexCriticalPoints.1 hq).1 B.ε B.c (B.mem_lowerIndexCriticalPoints.1 hp).1 ∧
       E.sardCount p (B.mem_upperIndexCriticalPoints.1 hq).1 B.ε B.c (B.mem_lowerIndexCriticalPoints.1 hp).1 =
         B.D.sardCount p (B.mem_upperIndexCriticalPoints.1 hq).1 B.ε B.c (B.mem_lowerIndexCriticalPoints.1 hp).1 ∧
       (E.sardZeros p (B.mem_upperIndexCriticalPoints.1 hq).1 B.ε B.c (B.mem_lowerIndexCriticalPoints.1 hp).1).ncard + 2 =
         (B.D.sardZeros p (B.mem_upperIndexCriticalPoints.1 hq).1 B.ε B.c (B.mem_lowerIndexCriticalPoints.1 hp).1).ncard := by
   classical
-  have _ := hErm
   have hpc : p ∈ B.crit := (B.mem_lowerIndexCriticalPoints.1 hp).1
   have hqc : q ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq).1
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth

@@ -407,7 +407,7 @@ theorem wkpNorm_extend_zero
 section SupportPromotion
 
 theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω Ω' K : Set E} {u : E → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
     (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
@@ -431,7 +431,7 @@ theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport (d := d)
       hχ_smooth hχ_compact k
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bound⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := d) k hp hp_top hΩ'_open hχ_smooth hC_nn
+    wkpNorm_smul_smooth_bounded_le (d := d) k hp hΩ'_open hχ_smooth hC_nn
       (fun j hj x hx => hC_bound x j hj)
   refine ⟨K_prom, hK_prom_pos, ?_⟩
   have hv_memWkp_Ω' : MemWkp (d := d) k p v Ω' :=
@@ -469,7 +469,7 @@ theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact
           hK_prom_bound hu_precompact
 
 theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω Ω' K : Set E}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
     (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
@@ -493,7 +493,7 @@ theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport (d := d)
       hχ_smooth hχ_compact k
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bound⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := d) k hp hp_top hΩ'_open hχ_smooth hC_nn
+    wkpNorm_smul_smooth_bounded_le (d := d) k hp hΩ'_open hχ_smooth hC_nn
       (fun j hj x hx => hC_bound x j hj)
   refine ⟨K_prom, hK_prom_pos, fun u hu_ae_zero hu_precompact => ?_⟩
   set v : E → ℝ := fun x => χ x * u x with hv_def

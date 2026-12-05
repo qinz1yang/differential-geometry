@@ -234,12 +234,12 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
       (d := d) (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ) hχ_compact k
   obtain ⟨Kχ, hKχ_pos, hKχ_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := d) k (p := (2 : ℝ≥0∞))
-      (by norm_num) (by norm_num)
+      (by norm_num)
       hTβ_open (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ) hCχ_nn
       (fun j hj y _ => hCχ_bound y j hj)
   obtain ⟨Kc', hKc'_pos, hKc'_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := d) k (p := (2 : ℝ≥0∞))
-      (by norm_num) (by norm_num)
+      (by norm_num)
       hΩαβ_open hcE_smooth' hCcoeff_nn
       (fun j hj y _ => hCcoeff_bound y j hj)
   set Kcomp : ℝ := Φ.wkpCompositionConstant k 2 with hKcomp_def

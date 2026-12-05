@@ -343,12 +343,10 @@ omit [I.Boundaryless]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] in
 private lemma exists_chartGramQuad_lower_bound
     (g : SmoothRiemannianMetric I M) (y : M) {S : Set E}
-    (hS_compact : IsCompact S) (hS_sub : S ⊆ (extChartAt I y).target)
-    (hS_ne : S.Nonempty) :
+    (hS_compact : IsCompact S) (hS_sub : S ⊆ (extChartAt I y).target) :
     ∃ m : ℝ, 0 < m ∧ ∀ z ∈ S, ∀ V : E, m * ‖V‖ ^ 2 ≤ chartGramQuad (I := I) g y z V := by
   classical
   have _ : 0 < Module.finrank ℝ E := NeZero.pos _
-  have _ : S.Nonempty := hS_ne
   let A : E → E →L[ℝ] E →L[ℝ] ℝ := fun z =>
     ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
       chartGramOnE (I := I) g y i j z •
@@ -411,7 +409,7 @@ theorem chartVelocity_bound_near_limit
     rw [hS_def, Metric.mem_closedBall, dist_self]; linarith⟩
   obtain ⟨m, hm_pos, hm_bound⟩ :=
     exists_chartGramQuad_lower_bound (I := I) g y hS_compact
-      (hS_sub.trans interior_subset) hS_ne
+      (hS_sub.trans interior_subset)
   set K : ℝ := c / Real.sqrt m with hK_def
   have hu_lim : Tendsto (chartCurve (I := I) y γ) (𝓝[<] b) (𝓝 (extChartAt I y y)) := by
     have hcont_at : ContinuousAt (extChartAt I y) y :=

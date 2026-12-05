@@ -260,12 +260,12 @@ theorem terminal_compactnessInput_of_terminalLimit_exists {kappa sigma : ℝ} {P
     L.nested, ⟨L.orientation, L.orientation_preserved⟩, L.scalar_bound, L.noncollapse⟩
 
 theorem terminal_compactnessInput_iff_exists_terminalLimit {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     TerminalCompactnessInput.{u} kappa sigma Phi ↔
       (∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X)) :=
-  ⟨fun h => terminal_limit_global_bound_of_compactnessInput hkappa hsigma hPhi h,
+  ⟨fun h => terminal_limit_global_bound_of_compactnessInput hPhi h,
     terminal_compactnessInput_of_terminalLimit_exists⟩
 
 def TerminalLimitMetricCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
@@ -308,13 +308,13 @@ theorem terminal_compactnessInput_of_metricCompactnessInput {kappa sigma : ℝ} 
   exact ⟨P, hcanon, hconn, hcap, hpre, hcd, hnested, hor, hsb, hnc⟩
 
 theorem terminal_limit_global_bound_of_metricCompactnessInput {kappa sigma : ℝ}
-    {Phi : ℝ → ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
+    {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : TerminalLimitMetricCompactnessInput.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) :=
-  terminal_limit_global_bound_of_compactnessInput hkappa hsigma hPhi
+  terminal_limit_global_bound_of_compactnessInput hPhi
     (terminal_compactnessInput_of_metricCompactnessInput h)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

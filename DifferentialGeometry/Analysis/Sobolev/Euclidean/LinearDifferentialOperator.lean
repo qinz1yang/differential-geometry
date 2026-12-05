@@ -50,7 +50,7 @@ theorem weak_sobolev_norm_linear_differential_operator_le
   have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have hp_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
   obtain ⟨C₂, hC₂_pos, hC₂⟩ :=
-    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hp_top hΩ k 2
+    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hΩ k 2
       (fun _ : Fin d × Fin d => 2) (fun _ => le_rfl)
       (fun p : Fin d × Fin d => a p.1 p.2)
       (fun p => ha p.1 p.2) (A := fun _ => A) (fun _ => hA)
@@ -58,13 +58,13 @@ theorem weak_sobolev_norm_linear_differential_operator_le
       (fun p : Fin d × Fin d =>
         fun q : Fin 2 => if q = 0 then p.1 else p.2)
   obtain ⟨C₁, hC₁_pos, hC₁⟩ :=
-    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hp_top hΩ k 2
+    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hΩ k 2
       (fun _ : Fin d => 1) (fun _ => by omega)
       (fun i : Fin d => b i) hb (A := fun _ => A) (fun _ => hA)
       (fun i => hb_bound i)
       (fun i : Fin d => fun _ : Fin 1 => i)
   obtain ⟨C₀, hC₀_pos, hC₀⟩ :=
-    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hp_top hΩ k 2
+    wkpNorm_sum_smul_iterWeakPartial_le (d := d) hp hΩ k 2
       (fun _ : Unit => 0) (fun _ => Nat.zero_le 2)
       (fun _ : Unit => c) (fun _ => hc) (A := fun _ => A) (fun _ => hA)
       (fun _ => hc_bound)

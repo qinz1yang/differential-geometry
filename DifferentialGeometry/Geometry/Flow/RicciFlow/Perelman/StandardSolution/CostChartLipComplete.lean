@@ -519,7 +519,7 @@ theorem lCost_chart_lip_of_rm
       (continuousOn_extChartAt_symm (I := I) p q hq).preimage_mem_nhdsWithin (hU.mem_nhds hqU)
     rw [nhdsWithin_inter_of_mem' hn] at hV
     exact ⟨C, V, hV, hLip⟩
-  · obtain ⟨ε, hε, hlip⟩ := lCost_zero_lip S hS T x (Real.sqrt tau) hb hclock p hq hreach
+  · obtain ⟨ε, hε, hlip⟩ := lCost_zero_lip S hS T x (Real.sqrt tau) hb p hq hreach
     refine ⟨0, Metric.ball q ε, mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds q hε), ?_⟩
     simpa only [Real.sq_sqrt htau.le, Function.comp_def] using hlip
 

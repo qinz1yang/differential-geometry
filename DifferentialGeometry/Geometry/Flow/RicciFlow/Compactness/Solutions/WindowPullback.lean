@@ -165,8 +165,8 @@ theorem solutionRicField_pullback
 omit [I.Boundaryless] in
 theorem solutionEvolutionField_pullback
     [BoundarylessManifold I M] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold I 1 N]
     [T2Space N]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
     (t : ℝ) (y : M) (slots : Fin 2 → TangentSpace I y) :

@@ -269,7 +269,7 @@ private theorem exists_birth_profile {α' β' S : ℝ} (hαβ : α' < β') (hS :
     rw [hback, hback]
     nlinarith only [hval, hlam0]
 
-private theorem fderiv_taperedModel_eq_zero_iff (i₀ : Fin n) {κ : ℝ} (hκ : 0 < κ) {w : Fin n → ℝ}
+private theorem fderiv_taperedModel_eq_zero_iff (i₀ : Fin n) {κ : ℝ} {w : Fin n → ℝ}
     (hw : ∀ j, j ≠ i₀ → |w j| = κ) {s a b γ : ℝ → ℝ} (hs : ContDiff ℝ ∞ s)
     (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b) (hγ : ContDiff ℝ ∞ γ) {t₁ t₂ : ℝ}
     (hs' : ∀ x, deriv s x = -1 ↔ x = t₁ ∨ x = t₂) (ha0 : a 0 = 1)
@@ -281,7 +281,6 @@ private theorem fderiv_taperedModel_eq_zero_iff (i₀ : Fin n) {κ : ℝ} (hκ :
       y = t₁ • Pi.single i₀ (1 : ℝ) ∨ y = t₂ • Pi.single i₀ (1 : ℝ) := by
   intro y
   classical
-  have _ : 0 ≤ κ := hκ.le
   have hsq : ∀ (c : Fin n → ℝ) (z : Fin n → ℝ),
       HasFDerivAt (fun y : Fin n → ℝ => ∑ j, c j * y j ^ 2)
         (∑ j, (c j * (2 * z j)) • (ContinuousLinearMap.proj j : (Fin n → ℝ) →L[ℝ] ℝ)) z := by
@@ -737,7 +736,7 @@ theorem exists_two_critical_model_in_slab {l : ℕ} (hl : l < n) (i₀ : Fin n) 
     calc |deriv γ x| * (1 * t * |b t|) ≤ Cγ * (2 * T) :=
           mul_le_mul (hCγ x) htb (by positivity) hCγ0
       _ < 1 := by nlinarith only [hT1', hCγ0, hT]
-  have hcrit := fderiv_taperedModel_eq_zero_iff i₀ one_pos (w := w) (fun j _ => hwabs j) hsc hac
+  have hcrit := fderiv_taperedModel_eq_zero_iff i₀ (w := w) (fun j _ => hwabs j) hsc hac
     hbc hγc hs' (ha1 0 (by positivity)) hsa hba hγs hγb
   rw [← hFdef] at hcrit
   obtain ⟨K, hKdef⟩ : ∃ K : Set (Fin n → ℝ),

@@ -239,7 +239,7 @@ theorem portTable_small_block
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
   exact range_fderiv_augmented_le_ker_block (Kint (ref ⟨x, hx⟩)) hd
     (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨x, hx⟩) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) b) _
-    (fderiv_apply_block_eq_zero _ (hSB _ ha m hm) hd)
+    (fderiv_apply_block_eq_zero _ (hSB _ ha m hm))
 
 open Classical in
 theorem portTable_radius (x₀ : W.pieceInterior ⊤) (σ : ℝ)

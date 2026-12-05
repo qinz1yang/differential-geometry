@@ -768,7 +768,7 @@ theorem infDist_fiberHamiltonIveyRegion_eq_two_mul_matrixInfDist_of_orthonormal
     (g : SmoothRiemannianMetric I M) (x : M)
     (basisAt : ∀ y : M, Module.Basis (Fin 3) ℝ (TangentSpace I y))
     (horth : OrthonormalBasisAt (I := I) g x (basisAt x))
-    {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
+    {K τ : ℝ}
     (A : Tensor04At (I := I) (M := M) x)
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     letI : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) x) :=
@@ -784,8 +784,6 @@ theorem infDist_fiberHamiltonIveyRegion_eq_two_mul_matrixInfDist_of_orthonormal
         (matrixToEuclidean (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A))
         (hamiltonIveyConvexMatrixRegionEuclidean K τ) := by
   classical
-  have _ : 0 < K := hK
-  have _ : 0 ≤ τ := hτ
   let _ : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) x) :=
     (tensor0SMetricData (I := I) g x 4).toCore
   let _ : NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=

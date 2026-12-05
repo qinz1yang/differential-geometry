@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Analysis.ODE
 
 theorem exists_time_dependent_vector_field_of_isotopy
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {K : Set E} (hK : IsCompact K) (H : ℝ → E → E)
+    {K : Set E} (H : ℝ → E → E)
     (hH : ContDiff ℝ ∞ (fun p : ℝ × E => H p.1 p.2))
     (hbij : ∀ t, Function.Bijective (H t))
     (hdiff : ∀ t y, Function.Bijective (fderiv ℝ (H t) y))
@@ -26,7 +26,6 @@ theorem exists_time_dependent_vector_field_of_isotopy
       (∀ t y, (t ≤ 0 ∨ 1 ≤ t) → Y t y = 0) ∧
       ∀ t y, HasDerivAt (fun s => H s y) (Y t (H t y)) t := by
   classical
-  have _ := hK
   set F : ℝ × E → E := fun p => H p.1 p.2 with hFdef
   set Φ : ℝ × E → ℝ × E := fun p => (p.1, F p) with hΦdef
   have hΦsmooth : ContDiff ℝ ∞ Φ := contDiff_fst.prodMk hH

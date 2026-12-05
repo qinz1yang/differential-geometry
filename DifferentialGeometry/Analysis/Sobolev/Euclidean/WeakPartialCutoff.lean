@@ -55,7 +55,7 @@ theorem exists_iteratedWeakSobolevNorm_mul_le_of_contDiff
     · rw [norm_iteratedFDeriv_one]
       exact (hC₁ z (subset_closure hz)).trans hc1
   obtain ⟨K, hK, hmul⟩ := wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ hη hC hηb
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hη hC hηb
   refine ⟨K, hK, ?_⟩
   intro f hf
   refine ⟨MemWkp.smul_smooth_bounded 1 (by norm_num) hΩ hη hηb hf, ?_⟩

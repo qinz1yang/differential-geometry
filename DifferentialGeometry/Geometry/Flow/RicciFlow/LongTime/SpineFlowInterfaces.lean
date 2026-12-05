@@ -156,7 +156,7 @@ theorem exists_local_flow_at_cone_points
   intro X₂ f₂ hf₂ P₂ F₂ C₂ hcan₂ V hp _ hsource D S hS a b hab hslab hreg hterminal hcurv
     Phi hPhi Qs hQpos hQs hpinching
   exact exists_nonnegative_local_flow_with_end_comparison F₂ C₂ hcan₂ V hp hsource S hS hab
-    hslab hreg hterminal hcurv hPhi Qs hQpos hQs hpinching
+    hslab hreg hterminal hcurv hPhi Qs hQs hpinching
     (fun n => scaleMetric (q (f₂ n)) (hq (f₂ n)) (L.metric.restrictOpen W))
     (fun n => x (f₂ n)) (fun n => B (f₂ n)) hR (fun n => hsrc (f₂ n)) (fun _ => rfl)
     (fun n => hcap (f₂ n))

@@ -44,7 +44,7 @@ theorem affineFree_eight_subgroup_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   have ho : orderOf g.val.linearIsometryEquiv = 2 ∨
       orderOf g.val.linearIsometryEquiv = 3 ∨ orderOf g.val.linearIsometryEquiv = 4 ∨
       orderOf g.val.linearIsometryEquiv = 6 := by
-    rcases affineFree_linear_order_cases G b hb hfree g (hpos g) with h | h
+    rcases affineFree_linear_order_cases G b hb g (hpos g) with h | h
     · exact False.elim (hgn (orderOf_eq_one_iff.mp h))
     · exact h
   obtain ⟨p, q, hp, hfix⟩ := exists_affineAxis_point g.val

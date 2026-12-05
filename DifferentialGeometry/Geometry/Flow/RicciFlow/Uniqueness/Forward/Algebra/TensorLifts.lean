@@ -170,18 +170,6 @@ theorem rm_of_uhlenbeck
         metricRm04At (I := I) (g₂ r) y
           (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (basisAt y i) (basisAt y j) (basisAt y k) (basisAt y l)))
-    (hcont₁ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) (g₁ r)) y
-            (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
-    (hcont₂ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) (g₂ r)) y
-            (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
     (hPDE₁ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (U W : TangentSpace I y),
       HasDerivWithinAt (fun r : Real => (g₁ r).inner y U W)
         ((-2 : Real) * metricRicciAt (I := I) (g₁ t) y
@@ -209,10 +197,10 @@ theorem rm_of_uhlenbeck
   rw [hval]
   have h₁ := rmVecComp_deriv (I := I) (D := D) g₁ (basisAt y)
     Rm04₁ roughLapRm04₁ B₁ ricciOneUp₁ (metricRicciAt (I := I) (g₁ t) y) hev₁
-    ⟨t, hreg ht⟩ i j k (hcont₁ t ht y i j k) (hPDE₁ t ht y) (fun r l => hreal₁ r y i j k l)
+    ⟨t, hreg ht⟩ i j k (hPDE₁ t ht y) (fun r l => hreal₁ r y i j k l)
   have h₂ := rmVecComp_deriv (I := I) (D := D) g₂ (basisAt y)
     Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ (metricRicciAt (I := I) (g₂ t) y) hev₂
-    ⟨t, hreg ht⟩ i j k (hcont₂ t ht y i j k) (hPDE₂ t ht y) (fun r l => hreal₂ r y i j k l)
+    ⟨t, hreg ht⟩ i j k (hPDE₂ t ht y) (fun r l => hreal₂ r y i j k l)
   have hsub := (h₁.sub h₂).hasDerivAt hnhds
   exact hsub
 

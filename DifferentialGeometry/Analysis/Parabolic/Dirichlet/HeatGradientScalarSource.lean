@@ -219,7 +219,7 @@ theorem exists_timeH1_cutoff_gradient_scalar_source_of_heat_timeH1
         have he : (fun z => W (t, z)) =ᵐ[volume.restrict Ω₀]
             dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) :=
           Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-        exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+        exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
       have hexSource := exists_lp_scalar_source_of_cutoff_pairing q (G := G) hG isCompact_Icc
         (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s hμ.le hη hηs (hB k) hV (H k) hweak (ℓ + Lm) hβ
       let f' := Classical.choose hexSource

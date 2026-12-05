@@ -148,12 +148,11 @@ theorem iterWeakPartial_memLp_of_memWkp
       exact ih (h.chosenWeakPartial_mem (α 0)) (fun i : Fin j => α i.succ)
 
 theorem hasWeakPartialDeriv_congr_ae
-    {Ω : Set E} (hΩ : IsOpen Ω)
+    {Ω : Set E}
     (i : Fin d) {g u v : E → ℝ}
     (huv : u =ᵐ[volume.restrict Ω] v)
     (h : DeGiorgi.HasWeakPartialDeriv i g u Ω) :
     DeGiorgi.HasWeakPartialDeriv i g v Ω := by
-  let _ := hΩ
   intro φ hφ_smooth hφ_support hφ_sub
   have h_ae :
       (fun x : E => v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
@@ -165,7 +164,7 @@ theorem hasWeakPartialDeriv_congr_ae
   exact h φ hφ_smooth hφ_support hφ_sub
 
 theorem MemW1p_congr_ae
-    {p : ℝ≥0∞} {Ω : Set E} (hΩ : IsOpen Ω)
+    {p : ℝ≥0∞} {Ω : Set E}
     {u v : E → ℝ} (huv : u =ᵐ[volume.restrict Ω] v) :
     DeGiorgi.MemW1p p u Ω ↔ DeGiorgi.MemW1p p v Ω := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -173,12 +172,12 @@ theorem MemW1p_congr_ae
     · exact (memLp_congr_ae huv).mp h.1
     · intro i
       obtain ⟨g, hg_memLp, hg_weak⟩ := h.2 i
-      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae hΩ i huv hg_weak⟩
+      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae i huv hg_weak⟩
   · refine ⟨?_, ?_⟩
     · exact (memLp_congr_ae huv.symm).mp h.1
     · intro i
       obtain ⟨g, hg_memLp, hg_weak⟩ := h.2 i
-      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae hΩ i huv.symm hg_weak⟩
+      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae i huv.symm hg_weak⟩
 
 theorem chosenWeakPartialOrZero_ae_congr
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -187,17 +186,17 @@ theorem chosenWeakPartialOrZero_ae_congr
     chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict Ω] chosenWeakPartialOrZero p i v Ω := by
   classical
   by_cases hu : DeGiorgi.MemW1p p u Ω
-  · have hv : DeGiorgi.MemW1p p v Ω := (MemW1p_congr_ae hΩ huv).mp hu
+  · have hv : DeGiorgi.MemW1p p v Ω := (MemW1p_congr_ae huv).mp hu
     have hPu := chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
     have hPv := chosenWeakPartialOrZero_isWeakPartial_of_mem hv i
     have hPv_u : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i v Ω) u Ω :=
-      hasWeakPartialDeriv_congr_ae hΩ i huv.symm hPv
+      hasWeakPartialDeriv_congr_ae i huv.symm hPv
     have hLpu : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω) (volume.restrict Ω) :=
       (chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp
     have hLpv : LocallyIntegrable (chosenWeakPartialOrZero p i v Ω) (volume.restrict Ω) :=
       (chosenWeakPartialOrZero_memLp_of_mem hv i).locallyIntegrable hp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hPu hPv_u hLpu hLpv
-  · have hv : ¬ DeGiorgi.MemW1p p v Ω := fun hv => hu ((MemW1p_congr_ae hΩ huv).mpr hv)
+  · have hv : ¬ DeGiorgi.MemW1p p v Ω := fun hv => hu ((MemW1p_congr_ae huv).mpr hv)
     rw [chosenWeakPartialOrZero_of_not_mem hu, chosenWeakPartialOrZero_of_not_mem hv]
 
 theorem MemWkp_congr_ae
@@ -211,11 +210,11 @@ theorem MemWkp_congr_ae
   | succ k ih =>
       simp only [MemWkp_succ]
       refine ⟨fun h => ⟨?_, ?_⟩, fun h => ⟨?_, ?_⟩⟩
-      · exact (MemW1p_congr_ae hΩ huv).mp h.1
+      · exact (MemW1p_congr_ae huv).mp h.1
       · intro i
         have hae := chosenWeakPartialOrZero_ae_congr (d := d) hp hΩ huv i
         exact (ih hae).mp (h.2 i)
-      · exact (MemW1p_congr_ae hΩ huv).mpr h.1
+      · exact (MemW1p_congr_ae huv).mpr h.1
       · intro i
         have hae := chosenWeakPartialOrZero_ae_congr (d := d) hp hΩ huv.symm i
         exact (ih hae).mp (h.2 i)

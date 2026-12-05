@@ -111,9 +111,8 @@ theorem diskArea_le_of_lipschitzDisk_of_constantLoops
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     (g : SmoothRiemannianMetric I Q) (q : Q)
-    (w : LipschitzDisk g) (hw : ∀ theta, w.map (Measure.diskBoundary theta) = constantLoops q theta) :
+    (w : LipschitzDisk g) :
     diskArea g (fun _ : Disk => q) ≤ diskArea g w.map := by
-  let _ := hw
   rw [diskArea_const g q]
   exact diskArea_nonneg g w.map
 

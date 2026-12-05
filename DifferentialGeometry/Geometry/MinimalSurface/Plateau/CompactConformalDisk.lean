@@ -43,7 +43,7 @@ theorem selectedMorreyDisk_conformal_output_of_compact
   exact ⟨v, σ, U, hid, harea, hconf, hconf.area_eq_leastSpanningArea hγ.smooth⟩
 
 theorem exists_conformalMinimizingDisk_of_compact
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hd : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (hγ : IsSmoothEmbeddedLoop (E := E) γ) (hnull : γ.Nullhomotopic) :
     ∃ (u : C(closedDisk, M)) (σ : C(loopCircle, loopCircle)) (U : ℂ → M),
       IsConformalMinimizingDisk g γ u σ U := by
@@ -62,7 +62,7 @@ theorem exists_conformalMinimizingDisk_of_compact
   obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk
     (g.restrictOpen N) hγN q hq.smoothInterior hq.conformal hq.harmonic τ htrace
   obtain ⟨u, σ, U, _, _, hu⟩ := hq.exists_conformal_minimizing_disk
-    (g.restrictOpen N) hd hγN ⟨Q, hQ⟩
+    (g.restrictOpen N) hγN ⟨Q, hQ⟩
   exact ⟨_, σ, _, hu.component_inclusion g γ⟩
 
 end DifferentialGeometry.Geometry

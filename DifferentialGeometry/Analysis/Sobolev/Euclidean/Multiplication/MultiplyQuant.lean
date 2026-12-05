@@ -160,7 +160,7 @@ lemma natCast_one_add_d_mul_ofReal (d : ℕ) (C : ℝ) :
 
 theorem wkpNorm_smul_smooth_bounded_le_one
     (k : ℕ) (hk : k ≤ 1) {d : ℕ}
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ_open : IsOpen Ω)
     {η : EuclideanSpace ℝ (Fin d) → ℝ}
     (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
@@ -200,7 +200,6 @@ theorem wkpNorm_smul_smooth_bounded_le_one
       have h := hη_bound 1 (by omega) x hx
       rwa [norm_iteratedFDeriv_one] at h
     classical
-    let _ := hp_top
     set K : ℝ := ((1 + d : ℕ) : ℝ) * (max C 0 + 1) with hK_def
     have h_natpos : (0 : ℝ) < ((1 + d : ℕ) : ℝ) := by
       have h : (0 : ℕ) < 1 + d := Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_add_right _ _)

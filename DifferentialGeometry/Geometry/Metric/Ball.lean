@@ -44,10 +44,9 @@ theorem exists_ball_eq_univ_of_compact_metric
     {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace I x)]
     [CompactSpace N] [Nonempty N]
-    (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g) (n : N) (T : ℝ) :
+    (n : N) (T : ℝ) :
     ∃ R : ℝ, T < R ∧ 0 < R ∧ (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | dist n y / R ≤ ρ} = Set.univ) ∧
       ∀ ρ : ℝ, 1 / 5 ≤ ρ → Metric.ball n (ρ * R) = Set.univ := by
-  have _ := hNorm
   have hcont : Continuous (fun y : N => dist n y) := continuous_const.dist continuous_id
   obtain ⟨D, -, hD⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty) hcont.continuousOn
   have hmax : ∀ y : N, dist n y ≤ dist n D := fun y => hD (Set.mem_univ y)

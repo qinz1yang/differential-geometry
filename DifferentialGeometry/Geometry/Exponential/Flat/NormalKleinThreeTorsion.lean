@@ -66,7 +66,7 @@ private theorem four_cycle_average_trace (K : Type*) [instG : Group K]
     _ = 0 := he
 
 theorem affineFree_normalKlein_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)

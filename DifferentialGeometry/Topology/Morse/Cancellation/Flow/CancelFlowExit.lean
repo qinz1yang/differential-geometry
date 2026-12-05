@@ -321,10 +321,9 @@ theorem hasDerivAt_sheetAxialDefect_ζ_cancellationFlow (hk : k.Good) {x : M} {u
   rw [← (hk.hasFDerivAt_sheetAxialDefect hζ).fderiv, map_smul, smul_eq_mul] at h
   exact h
 
-theorem deriv_sheetAxialDefect_ζ_nonpos (hk : k.Good) {x : M} {u : ℝ} (hu : k.cancellationFlow u x ∈ c.orientedChartTube)
+theorem deriv_sheetAxialDefect_ζ_nonpos (hk : k.Good) {x : M} {u : ℝ}
     (hζ : ‖c.ζ (k.cancellationFlow u x)‖ < hk.δ'') :
     -(2 * (c.lam * k.βm' (k.cancellationFlow u x))) * fderiv ℝ c.sheetAxialDefect (c.ζ (k.cancellationFlow u x)) (c.ζ (k.cancellationFlow u x)) ≤ 0 := by
-  have _ := hu
   have h1 := hk.fderiv_sheetAxialDefect_self_nonneg hζ
   have h2 := k.βm'_nonneg (k.cancellationFlow u x)
   have h3 := c.lam_pos
@@ -351,7 +350,7 @@ theorem exists_right_le_lyapunovFunction_of_mem_middleTube (hk : k.Good) {x : M}
     antitoneOn_Icc_of_hasDerivAt_nonpos
       (fun u hu => k.hasDerivAt_sheetAxialDefect_ζ_cancellationFlow hk (k.middleTube_subset_orientedChartTube (hall u hu))
         (hall u hu).2.1 (hall u hu).2.2 (hζ u hu))
-      (fun u hu => k.deriv_sheetAxialDefect_ζ_nonpos hk (k.middleTube_subset_orientedChartTube (hall u hu)) (hζ u hu))
+      (fun u hu => k.deriv_sheetAxialDefect_ζ_nonpos hk (hζ u hu))
   have h1 : c.sheetAxialDefect (c.ζ (k.cancellationFlow s x)) ≤ c.sheetAxialDefect (c.ζ (k.cancellationFlow t x)) :=
     hanti (left_mem_Icc.2 hs.1) (right_mem_Icc.2 hs.1) hs.1
   rw [k.lyapunovFunction_eq_sheetAxialDefect_ζ_of_mem_middleTube hk (hall s (right_mem_Icc.2 hs.1)),

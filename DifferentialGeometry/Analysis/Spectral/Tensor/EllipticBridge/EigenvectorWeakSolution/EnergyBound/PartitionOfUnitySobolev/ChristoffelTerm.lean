@@ -159,7 +159,7 @@ private lemma wkpNorm_coef_mul_factor_le
       (fun j _hj y _hy => hC₀_bd y j _hj) hfactor_memWkp
   obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hχ_coef_smooth
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hχ_coef_smooth
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   set Cδ : Set EuclN := Metric.cthickening δ Kα with hCδ_def
   have hCδ_closed : IsClosed Cδ := Metric.isClosed_cthickening
@@ -277,7 +277,7 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
       (d := Module.finrank ℝ E) hχ_coef_smooth hχ_coef_cs K
   obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hχ_coef_smooth
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hχ_coef_smooth
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   refine ⟨Kc, le_of_lt hKc_pos, fun factor hfactor_memWkp hfactor_ae_zero => ?_⟩
   set Cδ : Set EuclN := Metric.cthickening δ Kα with hCδ_def

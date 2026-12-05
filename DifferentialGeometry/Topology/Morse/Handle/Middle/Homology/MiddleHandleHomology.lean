@@ -144,7 +144,7 @@ theorem nonempty_homeomorph_levels (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
 
 theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {c₁ τ c₂ : ℝ}
     (h₁ : a ≤ c₁) (h₁τ : c₁ < τ - ε) (hτ₂ : τ + ε < c₂) (h₂ : c₂ ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc c₁ c₂ → f x = τ)
@@ -152,7 +152,6 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     Nonempty (↥(f ⁻¹' {c₂} \ ⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.rightSphere x hx ε c₂) ≃ₜ
       ↥(f ⁻¹' {c₁} \ ⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.leftSphere x hx ε c₁)) := by
   classical
-  have _ := hcrit
   have hfc : Continuous f := hf.continuous
   have hunit : ∀ c, c ∈ Icc c₁ (τ - ε) ∪ Icc (τ + ε) c₂ → ∀ y, f y = c →
       dfV I f D.V y = -1 := by
@@ -176,7 +175,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hcls : ∀ p (hp : p ∈ crit) w, w ∈ D.closedSmallBall p hp →
       f w ∈ Icc (τ - ε) (τ + ε) → f p = τ := by
     intro p hp w hw hfw
-    clear hcrit hfc hunit huniq hc₁m hc₂m hτlm hτum htrU htrL
+    clear hfc hunit huniq hc₁m hc₂m hτlm hτum htrU htrL
     obtain ⟨y, hy, rfl⟩ := hw
     have hy' : morseNorm n y ≤ (D.chart p hp).r₀ := hy
     have hyR : morseNorm n y ≤ (D.chart p hp).R := hy'.trans (D.r₀_lt_R p hp).le
@@ -232,7 +231,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       z ∉ (D.chart r hr).χ '' (D.chart r hr).rightModelSphere ε) →
       ∃ t, f (D.flow t z) = τ - ε := by
     intro z hfz hz
-    clear hcrit hfc hunit hc₁m hc₂m hτlm htrU htrL hslab hU
+    clear hfc hunit hc₁m hc₂m hτlm htrU htrL hslab hU
     have hzab : f z ∈ Ioo a b := ⟨by linarith, by linarith⟩
     by_cases hΩ : z ∈ D.regularFlowDomain (τ - ε)
     · exact ⟨f z - (τ - ε), f_π hf ⟨by linarith, by linarith⟩ hΩ⟩
@@ -307,7 +306,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       z ∉ (D.chart r hr).χ '' (D.chart r hr).leftModelSphere ε) →
       ∃ t, f (D.flow t z) = τ + ε := by
     intro z hfz hz
-    clear hcrit hfc hunit hc₁m hc₂m hτum htrU htrL hslab hU
+    clear hfc hunit hc₁m hc₂m hτum htrU htrL hslab hU
     have hzab : f z ∈ Ioo a b := ⟨by linarith, by linarith⟩
     by_cases hΩ : z ∈ D.regularFlowDomain (τ + ε)
     · exact ⟨f z - (τ + ε), f_π hf ⟨by linarith, by linarith⟩ hΩ⟩
@@ -974,7 +973,7 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
     exact ⟨w₁, ⟨hw₁, hu₁⟩, hzw₁⟩
 
 theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
@@ -983,7 +982,6 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
     ∃ δ₀ > (0 : ℝ), ∀ δ : ℝ, 0 < δ → δ < δ₀ →
       ContinuousOn (D.tubeCoordE x hx ε μ) (f ⁻¹' Icc a t' ∩ D.tube x hx δ) ∧
       ∀ z ∈ f ⁻¹' Icc a t' ∩ D.tube x hx δ, (D.tubeCoordE x hx ε μ z = 0 ↔ z ∈ D.slabCap τ) := by
-  have _ := hcrit
   subst hxτ
   subst hμ
   obtain ⟨δ₁, hδ₁, hdisj⟩ := tube_disjoint hf D hε hεr (τ := f x)
@@ -1515,12 +1513,12 @@ private theorem tubeCoord_backward_in_modelBall
     exact ⟨w, hw, hwx, hcons.symm, hmono⟩
 
 theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
     (hU : ∀ y, f y ∈ Icc (τ + ε) t' → ∀ w hw, y ∉ D.smallBall w hw)
-    {x : M} (hx : x ∈ crit) (hxτ : f x = τ) {μ : ℕ} (hμ : (D.chart x hx).k = μ) (hμ1 : 1 ≤ μ) :
+    {x : M} (hx : x ∈ crit) (hxτ : f x = τ) {μ : ℕ} (hμ : (D.chart x hx).k = μ) :
     ∃ δ₀ > (0 : ℝ), ∀ δ : ℝ, 0 < δ → δ < δ₀ →
       IsOpen (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) :
         Set ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ)) ∧
@@ -1539,7 +1537,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
   let recomb : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin (n - k)) → (Fin n → ℝ) :=
     fun u v => recombine hk u v
   let T : M → EuclideanSpace ℝ (Fin k) := D.tubeCoordE x hx ε k
-  obtain ⟨δs, hδs, hspec⟩ := tubeCoord_spec hf D hcrit hε hεr ht htτ hτt' ht' hslab hU hx hxτ hμ
+  obtain ⟨δs, hδs, hspec⟩ := tubeCoord_spec hf D hε hεr ht htτ hτt' ht' hslab hU hx hxτ hμ
   subst hxτ
   subst hμ
   have hrm : 0 < D.rm x hx := D.rm_pos x hx
@@ -1603,7 +1601,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
         rw [sub_sub_cancel, uIcc_of_ge hy1] at hy'
         exact hU y' ⟨hy'.1, hy'.2.trans hy2⟩ p hp)
     exact h s (by rw [uIcc_of_le (sub_nonneg.2 hy1)]; exact ⟨hs0, hs1⟩)
-  clear hcrit hslab hU ht htτ hτt' ht' hεr hδs hspec hδlt hδs' hδ1 hμ1
+  clear hslab hU ht htτ hτt' ht' hεr hδs hspec hδlt hδs' hδ1
   set Xs := f ⁻¹' Icc a t' ∩ D.tube x hx δ with hXs
   have U1 : ∀ z ∈ Xs, ∀ s₀ : ℝ, 0 ≤ s₀ → ∀ w₀ : Fin n → ℝ, N w₀ < D.rm x hx →
       ‖neg w₀‖ < δ → D.flow s₀ z = χ w₀ →
@@ -2347,7 +2345,7 @@ theorem tubeCoord_smallDisc (D : GradientLikeStrip I f a b crit) {x : M} (hx : x
   simp [hu, hi, MorseNormalChart.toE, Handle.reidx]
 
 theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
@@ -2372,9 +2370,8 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   classical
   subst hμ
   have hk1x : 1 ≤ (D.chart x hx).k := hμ1
-  obtain ⟨d1, hd1, H1⟩ := isIso_tubeCoord hf D hcrit hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
-    hk1x
-  obtain ⟨d2, hd2, H2⟩ := tubeCoord_spec hf D hcrit hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
+  obtain ⟨d1, hd1, H1⟩ := isIso_tubeCoord hf D hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
+  obtain ⟨d2, hd2, H2⟩ := tubeCoord_spec hf D hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
   have hrm0 : 0 < D.rm x hx := D.rm_pos x hx
   have hrmR : D.rm x hx ≤ (D.chart x hx).R := (D.hrm x hx).2
   have hm0 : 0 < min (min d1 d2) (2 * D.rm x hx) := lt_min (lt_min hd1 hd2) (by linarith)
@@ -3014,7 +3011,7 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   exact step1.trans step2
 
 theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
@@ -3054,9 +3051,8 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
         (D.tubeCoordE x hx ε (D.chart x hx).k z = 0 ↔ z ∈ D.slabCap τ)) ∧
       δ / 2 < D.rm x hx := by
     intro x hx hxτ
-    obtain ⟨d1, hd1, H1⟩ := isIso_tubeCoord hf D hcrit hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
-      (hk1 x hx hxτ)
-    obtain ⟨d2, hd2, H2⟩ := tubeCoord_spec hf D hcrit hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
+    obtain ⟨d1, hd1, H1⟩ := isIso_tubeCoord hf D hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
+    obtain ⟨d2, hd2, H2⟩ := tubeCoord_spec hf D hε hεr ht htτ hτt' ht' hslab hU hx hxτ rfl
     refine ⟨min (min d1 d2) (2 * D.rm x hx),
       lt_min (lt_min hd1 hd2) (by linarith [D.rm_pos x hx]), fun δ hδ hδd => ?_⟩
     have h1 : δ < d1 := lt_of_lt_of_le hδd ((min_le_left _ _).trans (min_le_left _ _))
@@ -3239,7 +3235,7 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
       rw [← key, ← map_zsmul, hm, map_zero]
 
 theorem slab_hpair_vanishes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
@@ -3252,7 +3248,7 @@ theorem slab_hpair_vanishes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   have := hiso j
   refine CategoryTheory.Limits.IsZero.of_iso ?_
     (CategoryTheory.asIso (Handle.inclPair (subset_refl (f ⁻¹' Icc a t')) hsub j))
-  obtain ⟨δ₀, hδ₀, hT⟩ := tube_hpair hf D hcrit hε hεr ht htτ hτt' ht' hslab
+  obtain ⟨δ₀, hδ₀, hT⟩ := tube_hpair hf D hε hεr ht htτ hτt' ht' hslab
     (fun y hy w hw => hU y (Or.inr hy) w hw) hk1
   have hδ : 0 < δ₀ / 2 := half_pos hδ₀
   obtain ⟨hdisj, hloc⟩ := hT (δ₀ / 2) hδ (half_lt_self hδ₀)
@@ -3302,7 +3298,7 @@ theorem slab_hpair_vanishes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     exact (hloc i.1 i.2 hi').2.2.1 j (hj i.1 i.2 hi').symm
 
 theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
@@ -3332,7 +3328,7 @@ theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     · exact ⟨1, one_pos, fun x hx => (hE.false ⟨x, hx⟩).elim⟩
     · obtain ⟨p₀, hp₀⟩ := Finite.exists_min (fun p : {p // p ∈ crit} => D.rm p.1 p.2)
       exact ⟨D.rm p₀.1 p₀.2, D.rm_pos _ _, fun x hx => hp₀ ⟨x, hx⟩⟩
-  obtain ⟨δ₀, hδ₀, htube⟩ := D.tube_hpair hf hcrit hε hεr ht htτ hτt' ht' hslab hUup hk1
+  obtain ⟨δ₀, hδ₀, htube⟩ := D.tube_hpair hf hε hεr ht htτ hτt' ht' hslab hUup hk1
   obtain ⟨δ, hδ, hδδ₀, hδρ⟩ : ∃ δ, 0 < δ ∧ δ < δ₀ ∧ δ / 2 < ρ := by
     refine ⟨min (δ₀ / 2) ρ, lt_min (by linarith) hρ, (min_le_left _ _).trans_lt (by linarith), ?_⟩
     have := min_le_right (δ₀ / 2) ρ
@@ -3594,7 +3590,6 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
     obtain ⟨D', -, hch, hr, -⟩ := GradientLikeStrip.exists_shrink_field hsm D hε₁
       (ρ := 8 * ε₁ + 1) (by linarith only [hε₁]) (by nlinarith only [hε₁])
-      (fun x hx => by have := (hεr x hx).2; linarith only [this, hε₁ε])
     have hεr' : ∀ x hx, (D'.chart x hx).r₀ ^ 2 < 2 * ε₁ ∧ 8 * ε₁ < D'.rm x hx ^ 2 := by
       intro x hx
       obtain ⟨h1, h2⟩ := hr x hx
@@ -3634,7 +3629,7 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       intro x hx h
       rw [(hch x hx).2.1, ← (D.chart x hx).hkidx]
       exact ne_of_gt (hidx' x hx h)
-    exact slab_hpair_vanishes hsm D' hcrit hε₁ hεr' ht (by linarith only [hε₁t, htτ])
+    exact slab_hpair_vanishes hsm D' hε₁ hεr' ht (by linarith only [hε₁t, htτ])
       (by linarith only [hε₁t', hτt']) ht' hslab hU hk1 j hj
   have hbase : ∀ s : ℝ, c' < s → s ≤ b → (∀ x ∈ crit, f x ≠ s) →
       (∀ x ∈ crit, ¬ (c' < f x ∧ f x < s)) →
@@ -4679,7 +4674,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
           have hvt0 : ‖v‖ ≤ t0 := by
             refine Real.le_sqrt_of_sq_le ?_
             linarith only [hfz, hfle, hfL]
-          obtain ⟨s, hs0, hsW⟩ := (CrossField.flow_ray_stable B.D hfs hpc hne ht0pos ht0rm).2
+          obtain ⟨s, hs0, hsW⟩ := (CrossField.flow_ray_stable B.D hpc hne ht0pos ht0rm).2
             ‖v‖ ⟨hvpos, hvt0⟩
           have hve : ‖v‖ • e = v := by
             rw [he, smul_smul, mul_inv_cancel₀ hvpos.ne', one_smul]
@@ -5170,7 +5165,7 @@ theorem discClass_zero_eq_sign (hf : MorseStrip I f a b) (B : BlockConfig I f a 
       simp only [Function.comp, GradientLikeStrip.tubeCoordE]
       rw [hkey]
     exact (hGsm.congr_of_eventuallyEq hev).of_le (by exact_mod_cast le_top)
-  obtain ⟨r₀, hr₀, hloc⟩ := GradientLikeStrip.discClass_tube_local hsm B.D B.hcrit hε hεr
+  obtain ⟨r₀, hr₀, hloc⟩ := GradientLikeStrip.discClass_tube_local hsm B.D hε hεr
     (le_refl a) haα hαc hcb hslab hUup hpc hpα hkp hℓ F y hr₁'pos hFc hFX hzero hFcap hG hdet gD
   refine ⟨r₀, hr₀, fun r hr hrr => ?_⟩
   have hρ₁ : 0 < B.D.rm p hpc / 2 := half_pos (B.D.rm_pos p hpc)
@@ -5711,7 +5706,7 @@ theorem sphereClass_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a b �
     B.hαc hcb hslab
   rw [Set.Icc_self] at hex
   obtain ⟨hsub, hiso⟩ := hex
-  have hbas := GradientLikeStrip.slab_discClass_basis hf.smooth B.D B.hcrit B.hε hεr le_rfl haα
+  have hbas := GradientLikeStrip.slab_discClass_basis hf.smooth B.D B.hε hεr le_rfl haα
     B.hαc hcb hslab hU hμ hℓ gD hgD
   rw [Set.Icc_self] at hbas
   have hinj := (ModuleCat.mono_iff_injective
@@ -5859,7 +5854,7 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     obtain ⟨g, hg, -⟩ := Handle.exists_disc_generator.{u_2} k (by omega)
     exact ⟨g, hg⟩
   obtain ⟨gD, hgD⟩ := hgenD
-  have hPslab := GradientLikeStrip.slab_discClass_basis hf.smooth B'.D B'.hcrit B'.hε hεr
+  have hPslab := GradientLikeStrip.slab_discClass_basis hf.smooth B'.D B'.hε hεr
     (t := a) (τ := B'.α) (t' := B'.c) le_rfl haα' hαc hcb
     (by
       intro x hx hfx
@@ -5885,7 +5880,7 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
       · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1])
     hℓ1 gD hgD
   rw [Set.Icc_self a, hfilP] at hPslab
-  have hQslab := GradientLikeStrip.slab_discClass_basis hf.smooth B'.D B'.hcrit B'.hε hεr
+  have hQslab := GradientLikeStrip.slab_discClass_basis hf.smooth B'.D B'.hε hεr
     (t := B'.c) (τ := B'.β) (t' := c') hac hcβ hβc' hc'b
     (by
       intro x hx hfx

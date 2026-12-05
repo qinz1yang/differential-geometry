@@ -947,11 +947,10 @@ omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_symm
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
+    (clock : HarnackClock) (x : M)
     (A B : TangentSpace I x) :
     hamiltonMAt (I := I) clock (S.family.metric clock.time) x (vec2 A B) =
       hamiltonMAt (I := I) clock (S.family.metric clock.time) x (vec2 B A) := by
-  let _ := ht
   have hRic :
       metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 A B) =
         metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 B A) := by

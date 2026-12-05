@@ -439,7 +439,7 @@ theorem hasPLNormalDoubleCrossingAt_chart_of_isStableCrossingBlock [T2Space M]
 theorem hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock [T2Space M] (D : SingularTwoCell M)
     {BdM : Set M} (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ) (hec : ec ∈ (plGroupoid 3).maximalAtlas M)
-    (hℓ : ℓ ≠ 0) (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
+    (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
     {A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ} {r tlo : ℝ}
     {SA SB : Set (EuclideanSpace ℝ (Fin 2))} {a b : ℝ × ℝ → ℝ} {La Lb η : ℝ}
     (h : IsStableCrossingBlock (⇑D) D.domain ec ℓ BdM A r tlo SA SB a b La Lb η) {y : M}
@@ -448,7 +448,6 @@ theorem hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock [T2Space M] (D : Si
     ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
       HasPLNormalDoubleCrossingAt (⇑e ∘ ⇑D) (D.domain ∩ ⇑D ⁻¹' e.source)
         (⇑e '' (e.source ∩ BdM)) (e y) := by
-  let _ := hℓ
   exact exists_crossing_chart_mem_atlas
     (hasPLNormalDoubleCrossingAt_chart_of_isStableCrossingBlock D ec ℓ hBdchart h hy hyB)
     D.continuousOn hec hyB.1

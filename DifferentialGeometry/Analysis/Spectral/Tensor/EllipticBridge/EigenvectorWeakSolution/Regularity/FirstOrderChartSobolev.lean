@@ -277,7 +277,7 @@ theorem eigenvector_chartComponent_memWkp
         (h_dwp_weak_uChart_Ω'' j) h_chosen_local h_dwp_local
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
     exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open h_ae.symm).mp (h_wp_j_memW1p_Ω'' j)
+      h_ae.symm).mp (h_wp_j_memW1p_Ω'' j)
   exact h_uChart_memWkp_two_Ω''
 
 end TensorSpectral

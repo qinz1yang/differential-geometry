@@ -33,14 +33,13 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
-    (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
+    (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓn : ℓ + 3 ≤ n)
     {ε c : ℝ} (hv : D.sardValid ε p hq hp) (hc₁ : f p + ε < c) (hc₂ : c < f q - ε)
     {w : Fin (D.chart q hq).k → ℝ}
     (hw : w ∈ D.sardZeros p hq ε c hp) (htr : D.isSardTransverse p hq ε c hp) :
     ∃ U φ, D.IsCornerChart c hp hq ε ℓ
       (D.flow (f q - ε - c) ((D.chart q hq).χ ((D.chart q hq).sphereParam ε w))) U φ := by
   classical
-  have _ : 2 ≤ ℓ := hℓ
   obtain ⟨hε, -, -, hrmp, hrmq, hpq, hU⟩ := hv
   obtain ⟨⟨hw0, hland⟩, -, hSw⟩ := hw
   have hw0' : w ≠ 0 := hw0

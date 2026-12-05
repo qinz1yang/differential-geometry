@@ -66,7 +66,7 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
@@ -113,7 +113,7 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
         (fun n => (S n).base.metric t) R R
         (fun K hK m epsilon hepsilon =>
           let ⟨N, hN⟩ := hconv K hK m epsilon hepsilon
-          ⟨N, fun n hn => hN n hn t ht⟩) hPhi Q hQpos hQ (hpinching t ht)
+          ⟨N, fun n hn => hN n hn t ht⟩) hPhi Q hQ (hpinching t ht)
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   obtain ⟨rho, hrho, g, hgb, hsol, hconv⟩ :=
     exists_solution_subsequence_on_closed_interval_of_terminal_convergence
@@ -127,7 +127,7 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
     exact ⟨N, fun n hn => hN n hn t ht⟩
   exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (fun n => (S (rho n)).base.metric t) (g t) (P.metric.restrictOpen V) hslice hPhi
-    (fun n => Q (rho n)) (fun n => hQpos (rho n)) (hQ.comp hrho.tendsto_atTop)
+    (fun n => Q (rho n)) (hQ.comp hrho.tendsto_atTop)
     (hrho.tendsto_atTop.eventually (hpinching t ht))
 
 theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergence
@@ -143,7 +143,7 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) (F.partialDiffeomorph n x) ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
@@ -202,7 +202,7 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
   obtain ⟨rho, hrho, g, hgb, hsol, hnonneg, hconv⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback F C hcanonical V hsource
       L hL hab hslab hreg (fun n x v w => by simpa only [hterminal] using hmetric n b x v w)
-      hcurvL hPhi Q hQpos hQ hpinchL
+      hcurvL hPhi Q hQ hpinchL
   exact ⟨L, hL, hmetric, hterm, rho, hrho, g, hgb, hsol, hnonneg, hconv⟩
 
 end DifferentialGeometry.RicciFlow

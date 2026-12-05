@@ -543,8 +543,7 @@ theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
     (X : Type*) [TopologicalSpace X]
     [hsecond : SecondCountableTopology X] [hconnected : ConnectedSpace X]
     [hlocPath : LocallyPathConnectedSpace X]
-    [hsemilocally :
-      DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
+    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
     (x : X)
     (B : ℕ → Set X)
     (hBopen : ∀ n, IsOpen (B n))
@@ -559,7 +558,6 @@ theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
   let _ := hsecond
   let _ := hconnected
   let _ := hlocPath
-  let _ := hsemilocally
   have : Nonempty X := ⟨x⟩
   have : PathConnectedSpace X := PathConnectedSpace.of_locallyPathConnectedSpace
   have hBcov : (⋃ n, B n) = (Set.univ : Set X) := by

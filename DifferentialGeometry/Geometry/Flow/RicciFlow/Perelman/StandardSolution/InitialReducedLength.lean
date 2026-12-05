@@ -224,7 +224,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
       (I := I) S z v (hB t ht z)
   have hcompleteT : RiemannianMetricComplete (I := I) (S.base.metric T) :=
     complete_of_ricBound S hS hslab hregular
-      (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg B)) hRic hcomplete ⟨hT.le, le_rfl⟩
+      hRic hcomplete ⟨hT.le, le_rfl⟩
   have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
     intro t ht
     apply hregular

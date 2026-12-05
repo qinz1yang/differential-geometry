@@ -399,16 +399,8 @@ theorem isPathConnected_regular_level_on_ball_of_maximum_minimum_principle
     (hboundary : ∀ x ∈ sphere (0 : Plane) R, f x = x 0)
     (hreg : ContDiffOn ℝ 1 f (ball (0 : Plane) R))
     (hdf : ∀ p ∈ ball (0 : Plane) R, fderiv ℝ f p ≠ 0)
-    (hmax : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
-      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
-        (∀ x ∈ frontier Ω, f x ≤ c) → ∀ x ∈ Ω, f x ≤ c)
-    (hmin : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
-      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
-        (∀ x ∈ frontier Ω, c ≤ f x) → ∀ x ∈ Ω, c ≤ f x)
     {c : ℝ} (hc : -R < c ∧ c < R) :
     IsPathConnected (ball (0 : Plane) R ∩ {x | f x = c}) := by
-  have _ := hmax
-  have _ := hmin
   exact isPathConnected_level_of_noncritical_disk_coordinate hR hf hboundary hreg hdf hc
 
 theorem isConnected_level_of_noncritical_disk_coordinate

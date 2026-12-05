@@ -55,8 +55,9 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 def solutionOnRestrictOpen
     (S : SolutionOn (I := I) (M := M) D) (U : TopologicalSpace.Opens M)
-    [SigmaCompactSpace U] [T2Space U] :
+    [hSigma : SigmaCompactSpace U] [T2Space U] :
     SolutionOn (I := I) (M := U) D := by
+  let _ := hSigma
   exact { base := { metric := fun t => (S.base.metric t).restrictOpen (I := I) U } }
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
@@ -66,7 +67,7 @@ theorem frameCompSmooth_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U]
     {Idx : Type} [Finite Idx] (frame : Idx → (x : U) → TangentSpace I x) {u : Set U}
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u) (i j : Idx) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -121,7 +122,7 @@ omit [SigmaCompactSpace M] in
 theorem metricFamilySmoothOn_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (U : TopologicalSpace.Opens M)
-    [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
+    [SigmaCompactSpace U] [T2Space U]
     [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U] :
     MetricFamilySmoothOn (I := I) D (solutionOnRestrictOpen (I := I) S U).family.metric where
   coeff x X Y := hS.smoothMetric.coeff (x : M) X Y
@@ -150,7 +151,7 @@ theorem metricVariationEquation_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U] :
+    [IsManifold I 1 U] :
     MetricVariationEquationOn (I := I) (solutionOnRestrictOpen (I := I) S U) := by
   intro t x X Y
   have hric :
@@ -182,7 +183,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U]
     (t : ℝ) (x : U) :
     (solutionOnRestrictOpen (I := I) S U).scalar t x = S.scalar t (x : M) := by
   simp only [SolutionOn.scalar, SolutionFamily.scalar, solutionOnRestrictOpen]
@@ -194,7 +195,7 @@ theorem scalarCont_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [hManifoldTop : IsManifold I ((∞ : WithTop ℕ∞) + 1) U] :
+    [IsManifold I 1 U] :
     ContinuousOn (fun q : ℝ × U => (solutionOnRestrictOpen (I := I) S U).scalar q.1 q.2)
       (D.carrier ×ˢ (Set.univ : Set U)) := by
   have heq : (fun q : ℝ × U => (solutionOnRestrictOpen (I := I) S U).scalar q.1 q.2)
@@ -228,7 +229,7 @@ theorem ricciCont_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U] :
+    [IsManifold I 1 U] :
     tensor0SFamilyContinuousOnSet (I := I) (M := U) 2 D.carrier
       (fun t x => (solutionOnRestrictOpen (I := I) S U).ricci t x) := by
   apply tensor0SFamilyContinuousOnSet.congr
@@ -247,8 +248,8 @@ omit [SigmaCompactSpace M] in
 theorem rm04Cont_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (U : TopologicalSpace.Opens M)
-    [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U] :
+    [SigmaCompactSpace U] [T2Space U]
+    [IsManifold I 1 U] :
     tensor0SFamilyContinuousOnSet (I := I) (M := U) 4 D.carrier
       (fun t x => (solutionOnRestrictOpen (I := I) S U).base.rm04 t x) := by
   apply tensor0SFamilyContinuousOnSet.congr
@@ -266,7 +267,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNorm_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U]
     (t : ℝ) (x : U) :
     ricciNorm (I := I) (solutionOnRestrictOpen (I := I) S U) t x
       = ricciNorm (I := I) S t (x : M) := by

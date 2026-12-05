@@ -116,7 +116,7 @@ theorem IsWeakEvolutionSolution.exists_lp_divergence_coefficient_fderiv_localWea
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      hΩ₀ j he.symm ht
+      j he.symm ht
   obtain ⟨F, _, hF⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_lp_divergence_of_weakPartials
       (by norm_num) hΩ₀ W DV hA hDA hAsmooth hweak
@@ -327,7 +327,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_commutator
         (fun z => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) z) := by
       exact ae_restrict_of_ae_restrict_of_subset hsub hct
     rw [← hHsym i k]
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ k he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae k he.symm ht
   have hspace : ∀ ψ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
       (∫ p, U p * fderiv ℝ ψ p (0, EuclideanSpace.single k 1) ∂ν) =

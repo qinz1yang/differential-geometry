@@ -732,7 +732,7 @@ theorem exists_smooth_support
   let χs : C^∞⟮I, M; ℝ⟯ := ⟨χ, fun x => hχ.contMDiffAt⟩
   obtain ⟨Cm, hCm, hmul⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Chart.wkpNormChart_smooth_mul_le
-      (I := I) (M := M) 1 (p := (2 : ENNReal)) (by norm_num) (by norm_num) χs
+      (I := I) (M := M) 1 (p := (2 : ENNReal)) (by norm_num) χs
   let D : ℝ := (Cl2 + Cg) * Cm
   have hD : 0 ≤ D := mul_nonneg (add_nonneg hCl2 hCg) hCm.le
   have hD1 : 0 < D + 1 := by linarith

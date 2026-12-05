@@ -86,18 +86,14 @@ variable {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set
 open Classical in
 theorem exists_canonicalTower (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vertices)
     (hv : v ∈ K.vertices) (huv : u ≠ v) (he : ({u, v} : Finset E3) ∈ K.faces)
-    (hP' : P' = h (({u, v} : Finset E3).centroid ℝ id)) (hW : IsClosed W)
+    (hP' : P' = h (({u, v} : Finset E3).centroid ℝ id))
     (hWint : h '' (D {u, v} \ Dbd {u, v}) \ {P'} ⊆ interior W)
-    (hWsub : W ⊆ h '' C u ∪ h '' C v)
     (hWfr : W ∩ frontier (h '' C u ∪ h '' C v) = h '' Dbd {u, v})
-    (hWK : W ∩ h '' K.space = {P'}) (h307 : NestedSolidToriContainCylindricalSolidTorus) {Z : Set E3} (hZ : IsClosed Z)
+    (h307 : NestedSolidToriContainCylindricalSolidTorus) {Z : Set E3} (hZ : IsClosed Z)
     (hZD : Disjoint Z (h '' D {u, v})) :
     ∃ (φ : E3 → E3) (Pt : ℤ → E3) (Dp Dpint J A S T S'' T'' : ℤ → Set E3),
       IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' (h '' D {u, v}) (h '' Dbd {u, v}) W
         (interior (h '' C u ∪ h '' C v)) P' ∧ ∀ i, Disjoint (φ '' S i) Z := by
-  let _ := hW
-  let _ := hWsub
-  let _ := hWK
   obtain ⟨φ, hφc, hφi, hφY, hφD, hφR, hφ0⟩ :=
     ht.exists_unitSolidCylinder_coordinates hu hv huv he
   rw [← hP'] at hφ0

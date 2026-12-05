@@ -332,7 +332,7 @@ theorem unbounded_complement_frontier_of_three_surfaces : UnboundedComplementFro
     hpropagate l (by simpa only [I, hB l] using hzI) hzfront (hBS l hpB)
   obtain ⟨i, j, k, hij, hik, hjk, ⟨u, huI, hufront⟩, ⟨v, hvI, hvfront⟩, w, hwI, hwX⟩ :=
     exists_frontier_pair_witnesses_of_triod_chart (fun i => (M i).space) B
-      hinter hpair e hpB hpsource hep he htrace hx hpfront
+      hinter hpair e hpB hpsource hep htrace hx hpfront
   have hfrontPair : (M i).space ∪ (M j).space ⊆ frontier U :=
     union_subset (hpropagate i huI hufront) (hpropagate j hvI hvfront)
   have hIpair : I k ⊆ ((M i).space ∪ (M j).space)ᶜ := by

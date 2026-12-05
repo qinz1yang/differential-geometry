@@ -113,7 +113,7 @@ theorem IsWeakEvolutionSolution.given_lp_weak_gradient_commutator
           (fun z => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) z) := by
         exact ae_restrict_of_ae_restrict_of_subset hsub hct
       rw [← hHsym i k]
-      exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ k he.symm ht
+      exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae k he.symm ht
     have hspace : ∀ ψ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
         tsupport ψ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
         (∫ p, U p * fderiv ℝ ψ p (0, EuclideanSpace.single k 1) ∂ν) =

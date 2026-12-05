@@ -110,7 +110,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
 theorem _root_.DifferentialGeometry.Geometry.Riemannian.local_entropy_volume_of_doubling [I.Boundaryless]
-    (hdim : 2 ≤ Module.finrank ℝ E) {a b : ℝ} (hb : 0 ≤ b)
+    {a b : ℝ}
     (hdoubling : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
       (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ), 0 < r →
@@ -131,8 +131,8 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.local_entropy_volume_of_
   refine ⟨cutoffEntropyConstant (Module.finrank ℝ E)
     (localDoublingFactor (Module.finrank ℝ E) a) b, ?_⟩
   intro M _ _ _ _ _ g x r hr hRic hscalar
-  exact muSobolev_le_log_volume_add_of_doubling (I := I) (M := M) g hdim x hr
-    (one_le_localDoublingFactor (Module.finrank ℝ E) a) hb
+  exact muSobolev_le_log_volume_add_of_doubling (I := I) (M := M) g x hr
+    (one_le_localDoublingFactor (Module.finrank ℝ E) a)
     (hdoubling M g x r hr hRic) hscalar
 
 end LocalEntropy

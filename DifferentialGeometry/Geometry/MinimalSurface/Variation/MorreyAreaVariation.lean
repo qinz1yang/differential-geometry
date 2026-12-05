@@ -65,7 +65,7 @@ theorem IsMorreyDisk.exists_ambient_window_bound
           ∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity (Gfam t) (Subtype.val ∘ Q)
             (fun s : ℝ => ((γU (s : loopCircle) : Ω) : N)) φ θ := by
   obtain ⟨Q₀, hQ₀⟩ := hMor.exists_smooth_extension G hdim hsm
-  obtain ⟨v, σ, Q, hv, harea, hCMD⟩ := hMor.exists_conformal_minimizing_disk G hdim hsm ⟨Q₀, hQ₀⟩
+  obtain ⟨v, σ, Q, hv, harea, hCMD⟩ := hMor.exists_conformal_minimizing_disk G hsm ⟨Q₀, hQ₀⟩
   obtain ⟨φ, hφ, hm, hdeg, hl⟩ := hCMD.positiveTrace.exists_angle_parameter
   have htr := hCMD.extension.angle_trace hCMD.trace hl
   obtain ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩ := hCMD.extension

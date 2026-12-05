@@ -191,7 +191,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
     (hlambda : 0 < lambda)
     (f : ℝ → ℝ → ℝ) (hper : ∀ x t, f (x + 1) t = f x t)
     (hf : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => f p.1 p.2) (univ ×ˢ Icc s u))
-    (A : ℝ) (F y : ℝ → ℝ) (hF : ContinuousOn F (Icc s u))
+    (A : ℝ) (F y : ℝ → ℝ)
     (hy : ∀ t ∈ Icc s u, HasDerivWithinAt y (A * y t + F t) (Icc s u) t)
     (hpde : ∀ x t, t ∈ Icc s u →
       derivWithin (f x) (Icc s u) t ≤
@@ -199,7 +199,6 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
     (hinit : ∀ x, f x s ≤ y s) :
     ∀ x t, t ∈ Icc s u → f x t ≤ y t := by
   classical
-  let _ := hF
   have hyc : ContinuousOn y (Icc s u) := fun t ht => (hy t ht).continuousWithinAt
   suffices hkey : ∀ η : ℝ, 0 < η → ∀ x ∈ Icc 0 1, ∀ t ∈ Icc s u,
       Real.exp (-A * (t - s)) * (f x t - y t) ≤ η * (1 + (t - s)) by
@@ -580,7 +579,6 @@ theorem rampLocalUniqueness_of_differenceSubsolution
   have hcomp : ∀ x r, r ∈ Icc s T → ρ x r ≤ 0 :=
     c₁.scalar_maximum_principle B.family.metric lambda hsT hc₁'.smooth hc₁'.immersed
       hlambda ρ hper hsmooth drift (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ))
-      continuousOn_const
       (fun r _ => by simpa using (hasDerivWithinAt_const (x := r) (s := Icc s T) (c := (0 : ℝ))))
       (fun x r hr => by simpa using hineq x r hr)
       (fun x => by rw [hinit x])

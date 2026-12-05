@@ -17,8 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
+    (g : SmoothRiemannianMetric I M) (x : M) :
     let T : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ := metricRm04At g x
     let hT : IsAlgCurvForm (fun a b c d => T ![a, b, c, d]) := by
       exact mem_algebraicCurvatureTensorSubmodule.mp
@@ -34,7 +33,6 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
       (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap =
       metricScalarAt g x := by
   intro T hT
-  let _ := hdim
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let targetNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y

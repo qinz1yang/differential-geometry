@@ -1571,7 +1571,7 @@ theorem exists_gradientLike_allPairs [SigmaCompactSpace M] (hf : MorseStrip I f 
           D.flow t x ∉ (D.chart p hp).χ '' {y | morseNorm n y < r'}) := by
   classical
   obtain ⟨D, hR, hrm, -⟩ :=
-    exists_gradientLikeStrip hf le_rfl hf.lt le_rfl hf.regular crit hcrit hR₀
+    exists_gradientLikeStrip hf le_rfl le_rfl hf.regular crit hcrit hR₀
   have hfs := hf.smooth
   obtain ⟨ρa, hρa, hρaT⟩ := Finset.exists_pos_forall_le_of_pos crit (fun p => min (f p - a) (b - f p))
     fun p hp => lt_min (sub_pos.2 ((hcrit p).1 hp).1.1) (sub_pos.2 ((hcrit p).1 hp).1.2)

@@ -791,7 +791,7 @@ theorem exists_normalCrossing_of_hasWallProductBlocks [T2Space M] (D : SingularT
     {ec : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))}
     {ℓ : ι → (EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ)} {Eb : ι → Set M}
     {Q : Geometry.SimplicialComplex ℝ Ea} {ρ : M → Ea} {η : ℝ}
-    (hec : ∀ i, ec i ∈ (plGroupoid 3).maximalAtlas M) (hℓ : ∀ i, ℓ i ≠ 0)
+    (hec : ∀ i, ec i ∈ (plGroupoid 3).maximalAtlas M)
     (hBdchart : ∀ i, ∀ x ∈ (ec i).source, x ∈ BdM ↔ ℓ i (ec i x) = 0)
     (h : HasWallProductBlocks (⇑D) D.domain ec ℓ Eb BdM C Q ρ Z η) :
     ∃ O : Set M, IsOpen O ∧ Z ⊆ O ∧
@@ -803,7 +803,7 @@ theorem exists_normalCrossing_of_hasWallProductBlocks [T2Space M] (D : SingularT
   refine ⟨N, hN, hZN, fun y hy => ?_⟩
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov hy)
   exact hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock D (ec (j i)) (ℓ (j i))
-    (hec (j i)) (hℓ (j i)) (hBdchart (j i)) (hblk i).1 hy.1 hi
+    (hec (j i)) (hBdchart (j i)) (hblk i).1 hy.1 hi
 
 end Ambient
 
@@ -956,12 +956,12 @@ theorem generalPositionInDoubleBuffered : GeneralPositionInDoubleBufferedStateme
             cl.exists_cutOutPiece_of_closure_subset (V₀ := W k) (hVopen k) (hWV k)
           obtain ⟨Ok, hOkopen, hOkZ, hOkcross⟩ :=
             exists_normalCrossing_of_hasWallProductBlocks cl
-              (fun i : Fin n => hecf i.1 i.isLt) (fun i : Fin n => hℓf i.1 i.isLt)
+              (fun i : Fin n => hecf i.1 i.isLt)
               (fun i : Fin n => hBdf i.1 i.isLt) hwp
           obtain ⟨T, κ, δ, ε, hκ, hδ, hε, hTfin, hTspace, hTstar, hcert, hconv, hactive,
             hbdbuf⟩ :=
             exists_normalizationPreparation_on_prescribedRegion cl hclloc hclfib hclbuf
-              (hVopen k) (hWV k) (ecf k hk) hVec Rc Ac hRfin hAR hRdom hRV hAfree
+              (hVopen k) (ecf k hk) hVec Rc Ac hRfin hAR hRdom hRV hAfree
           have hchartbuf : ∀ x ∈ Rc.space, ∀ z : EuclideanSpace ℝ (Fin 3),
               dist z (ecf k hk (cl x)) < ε → z ∈ ⇑(ecf k hk) '' V k :=
             fun x hx z hz => (hconv x hx z hz).1
@@ -974,28 +974,28 @@ theorem generalPositionInDoubleBuffered : GeneralPositionInDoubleBufferedStateme
               ⟨k, hk⟩ ((hZclosed.inter isClosed_closure).isCompact) inter_subset_left
               fun x hx => hVEint ⟨k, hk⟩ (closure_mono Set.sdiff_subset hx.2)
           obtain ⟨R, τ₀, Kt, hτ₀, hsub, hRsfin, hlinear, hKcpt, hKV, hDKint, hcontrol⟩ :=
-            exists_protectedSubdivision_in_adaptedChart cl hclloc hclfib hclpr hclC
-              hOkcross hZclosed hOkopen hOkZ (ecf k hk) (ℓf k hk) (hecf k hk) (hℓf k hk)
-              (hVopen k) hVcl (hCf k hk) (hBdf k hk) Rc Lc Ac hRfin hRman hLR hAR hRdom
+            exists_protectedSubdivision_in_adaptedChart cl hclloc hclpr hclC
+              hZclosed (ecf k hk) (ℓf k hk) (hecf k hk)
+              (hVopen k) hVcl (hCf k hk) (hBdf k hk) Rc Lc Ac hRfin hAR hRdom
               hRV hLspace hΩ hΩR hNb hNbfr hNbA (hWV k) hAfree hstk T hTfin hTspace hTstar
               hκ hδ hε hcert hconv
           obtain ⟨τ, hτ, hτle, hstab⟩ :=
             wallProductBlocks_stable_on_fixedSubdivision cl
               (fun i : Fin n => ecf i.1 i.isLt) (fun i : Fin n => ℓf i.1 i.isLt) Eb Eb'
-              ⟨k, hk⟩ hsys hclloc hclfib hclpr hclC hZclosed (hVopen k) hVcl
-              (hWV k) (hVEint ⟨k, hk⟩) Rc Lc Ac R T hRfin hRdom hRV hLspace hΩ hΩcover
-              hΩR hNb hNbfr hNbA hsub hRsfin hκ hδ hε hτ₀ hlinear hcert hconv hactive
+              ⟨k, hk⟩ hsys hclloc hclpr hclC hZclosed hVcl
+              (hVEint ⟨k, hk⟩) Rc Lc Ac R T hRdom hRV hLspace hΩ
+              hΩR hNb hNbfr hNbA hsub hRsfin hκ hδ hτ₀ hlinear hcert hconv
               hKcpt hKV hDKint hwp
           obtain ⟨Bv, φ, hadm, hguard, hgenskel, hgenfold, hgencross⟩ :=
             exists_wallGenericVertexMap cl (fun i : Fin n => ecf i.1 i.isLt)
               (fun i : Fin n => ℓf i.1 i.isLt) Eb Eb' ⟨k, hk⟩ hsys hclpr hclC hVec
-              (hVEint ⟨k, hk⟩) Rc Lc Ac hLR hAR hRdom hRV hLspace R hsub hRsfin hlinear hτ
+              (hVEint ⟨k, hk⟩) Rc Lc Ac hRdom hRV hLspace R hsub hRsfin hlinear hτ
           obtain ⟨hpl, hsmall, hfrozen, hpnonneg, hpzero, hsep, hmaps, hgK, hstarG, -, -⟩ :=
             hcontrol Bv φ (hadm.mono hτle)
           obtain ⟨cl', hdom', hglue, hglueoff⟩ :=
-            exists_gluedCell_of_vertexMap_in_adaptedChart cl (hVopen k) (ecf k hk)
-              (hecf k hk) hVec Rc Ac hRfin hRman hAR hRdom hRV hΩ hΩR hNb hNbfr hNbA R φ
-              hsub hRsfin hfrozen hpl hmaps
+            exists_gluedCell_of_vertexMap_in_adaptedChart cl (ecf k hk)
+              (hecf k hk) hVec Rc Ac hRfin hRdom hRV hΩ hΩR hNb hNbfr hNbA R φ
+               hfrozen hpl hmaps
           have hbridge : ⇑cl' = regionGluedMap cl (ecf k hk) R φ Rc :=
             eq_regionGluedMap_of_eqOn hglue hglueoff
           have hclose : ∀ x ∈ cl.domain, dist (cl' x) (cl x) < δ := by
@@ -1016,8 +1016,8 @@ theorem generalPositionInDoubleBuffered : GeneralPositionInDoubleBufferedStateme
             exact hinjD'
           obtain ⟨hC', hfibV, hloc', hcard', hpr', H, hH0, hH1, hHtrack⟩ :=
             exists_globalInvariants_of_gluedCell cl cl' hclpr hclC hclbuf hκ hcert hclose
-              hstarcl (ecf k hk) (ℓf k hk) (hVopen k) hVec (hCf k hk) (hBdf k hk) Rc Lc Ac
-              hRfin hRman hRdom hRV hLspace hΩ hΩR hNb hNbfr hNbA R φ hsub hsmall hfrozen
+              hstarcl (ecf k hk) (ℓf k hk) hVec (hCf k hk) (hBdf k hk) Rc Lc Ac
+              hRfin hRV hLspace hΩ hΩR hNb hNbfr hNbA R φ hsmall hfrozen
               hpnonneg hpzero hchartbuf hbdbuf hdom' hglue hglueoff
           have hgcont : ContinuousOn (regionGluedMap cl (ecf k hk) R φ Rc) cl.domain := by
             rw [← hbridge, ← hdom']
@@ -1034,11 +1034,11 @@ theorem generalPositionInDoubleBuffered : GeneralPositionInDoubleBufferedStateme
               hΩcover hΩR hNbfr hNbA hsmall hactive hsep hmaps hy
           obtain ⟨ηw, hηw, hwpW⟩ :=
             wallProductBlocks_of_wallGenericity cl (fun i : Fin n => ecf i.1 i.isLt)
-              (fun i : Fin n => ℓf i.1 i.isLt) Eb Eb' ⟨k, hk⟩ hsys hclfib hclpr
-              hclC hκ (hVopen k) hVcl (hWV k)
+              (fun i : Fin n => ℓf i.1 i.isLt) Eb Eb' ⟨k, hk⟩ hsys
+              hclC hκ hVcl
               ((hWV k).trans (subset_closure.trans (hVEint ⟨k, hk⟩))) Rc Lc Ac R Bv φ
-              hRfin hRdom hRV hLspace hsub hRsfin hε hadm.2.1 hsmall hpnonneg hpzero
-              hfrozen hmaps hgK hKV hinjG hgcont hgfiber hguard hfree hgenskel hgenfold
+              hRdom hLspace hsub hRsfin hadm.2.1 hpnonneg hpzero
+              hmaps hinjG hgcont hgfiber hguard hfree hgenskel hgenfold
               hgencross
           have hwpNext : HasWallProductBlocks (⇑cl') cl'.domain
               (fun i : Fin n => ecf i.1 i.isLt) (fun i : Fin n => ℓf i.1 i.isLt)
@@ -1077,7 +1077,7 @@ theorem generalPositionInDoubleBuffered : GeneralPositionInDoubleBufferedStateme
     hbparam, hbavoid⟩ := key n
   obtain ⟨On, -, hOnZ, hAcross⟩ :=
     exists_normalCrossing_of_hasWallProductBlocks A (fun i : Fin n => hecf i.1 i.isLt)
-      (fun i : Fin n => hℓf i.1 i.isLt) (fun i : Fin n => hBdf i.1 i.isLt) hAwp
+      (fun i : Fin n => hBdf i.1 i.isLt) hAwp
   have hAcross' : ∀ y ∈ doublePointSet (⇑A) A.domain,
       ∃ e₃ ∈ atlas (EuclideanSpace ℝ (Fin 3)) (double 3 K).space, y ∈ e₃.source ∧
         HasPLNormalDoubleCrossingAt (e₃ ∘ ⇑A) (A.domain ∩ ⇑A ⁻¹' e₃.source)

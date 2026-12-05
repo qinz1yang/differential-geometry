@@ -304,7 +304,7 @@ theorem integrable_sum_density_coord_mul_lineDeriv_of_lipschitz
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     {U : Set E} (hU : IsOpen U)
-    {ρ : E → ℝ} (hρ : ∀ x ∈ U, 0 < ρ x) (hρ' : ContDiffOn ℝ 1 ρ U)
+    {ρ : E → ℝ} (hρ' : ContDiffOn ℝ 1 ρ U)
     {φ : E → ℝ} {Cφ : ℝ≥0} (hφ : LipschitzWith Cφ φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ U) {X : E → E}
     (hX : ContDiffOn ℝ 1 X U) :
@@ -312,7 +312,6 @@ theorem integrable_sum_density_coord_mul_lineDeriv_of_lipschitz
       (ρ x * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i (X x)) *
         lineDeriv ℝ φ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) μ := by
   classical
-  let _ := hρ
   let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
   let K : Set E := tsupport φ
   have hK : IsCompact K := hφc

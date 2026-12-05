@@ -456,7 +456,7 @@ theorem sphFold_bijOn
     have h2 := norm_sub_le_norm_sub_add_norm_sub (σ.rotTwo 0) (σ.rotTwo z) σ.sphCoreCenter
     have h3 : ‖σ.rotTwo 0 - σ.rotTwo z‖ = ‖σ.rotTwo z - σ.rotTwo 0‖ := norm_sub_rev _ _
     rw [hFE z (by linarith)]
-    exact sphPreFold_eq_outerGerm_of_mem hs hz (norm_pos_iff.1 hz0)
+    exact sphPreFold_eq_outerGerm_of_mem hs hz
       (lt_of_lt_of_le hzρ (min_le_right _ _))
   exact sphBijOn_of_local hs hU hTU hF (fun z hz h1 h2 => (hdet z hz h1 h2).ne') hreal hinj hmaps
     (by rw [hfar 2 _ (vertexOne_mem_triangle_sph hs) (wallSide_two_vertexOne_sph hs),

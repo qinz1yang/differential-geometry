@@ -173,7 +173,7 @@ theorem exists_coll_scale
     simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionOn.family_metric] using h
   obtain ⟨j, hjbase, hjdrop⟩ :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_dyadic_ball_volume_drop
-      mu p hr n (measure_ne_top mu (Metric.eball p (ENNReal.ofReal r)))
+      mu p hr n
       ⟨ε, hε, hlowW⟩
   have hrad : ∀ k : ℕ, (B.dyadic k).radius = r / (2 : ℝ) ^ k := by
     intro k

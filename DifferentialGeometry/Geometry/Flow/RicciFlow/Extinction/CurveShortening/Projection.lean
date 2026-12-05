@@ -739,6 +739,7 @@ variable {D : RealTimeInterval} {a b s v : ℝ}
 
 include hT2 hCompact hNonempty hBoundary
 
+omit hCompact hNonempty in
 theorem rfs_csf_projected_ramp (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
@@ -760,8 +761,6 @@ theorem rfs_csf_projected_ramp (B : RicciBackground (I := I) (M := M) D a b)
     (∀ t ∈ Icc s v,
       c.projection.areaError B.family.metric (Icc s v) t ≤
         eta ^ 2 / Real.sqrt (1 - eta ^ 2) * c.totalCurvature B.family.metric lambda t) := by
-  let _ := hCompact
-  let _ := hNonempty
   constructor
   · intro x t ht
     exact ⟨ProductCurve.horizontalSpeedFraction_pos c B.family.metric lambda hlambda hi x t ht,
@@ -983,8 +982,9 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
     exact add_le_add le_rfl hfinal
   exact hstep1.trans hstep2
 
+omit hCompact hNonempty in
 theorem rfs_csf_projected_ramp_pointwise (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
+    (lambda : ℝ) (hlambda : 0 < lambda)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (hi : c.projection.ImmersedOn (I := I) (Icc s v)) :
     ∀ x t, t ∈ Icc s v →
@@ -999,10 +999,6 @@ theorem rfs_csf_projected_ramp_pointwise (B : RicciBackground (I := I) (M := M) 
       c.horizontalSpeedFraction B.family.metric lambda x t ^ 2 *
           c.projection.curvature B.family.metric x t ≤ c.curvature B.family.metric lambda x t := by
   intro x t ht
-  let _ := hsv
-  let _ := hwindow
-  let _ := hCompact
-  let _ := hNonempty
   refine ⟨ProductCurve.horizontalSpeedFraction_pos c B.family.metric lambda hlambda hi x t ht,
     ProductCurve.unitTangent_fst_eq c B.family.metric lambda hlambda hi x t ht,
     ProductCurve.projection_speed_eq c B.family.metric lambda hlambda hi x t ht, ?_, ?_⟩
@@ -1010,14 +1006,15 @@ theorem rfs_csf_projected_ramp_pointwise (B : RicciBackground (I := I) (M := M) 
   · exact ProductCurve.horizontalSpeedFraction_sq_mul_projection_curvature_le c B.family.metric
       lambda hlambda hc hi x t ht
 
+omit hCompact hNonempty in
 theorem projected_normalVelocityError_norm (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
+    (lambda : ℝ) (hlambda : 0 < lambda)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (hi : c.projection.ImmersedOn (I := I) (Icc s v)) (x t : ℝ) (ht : t ∈ Icc s v) :
     Real.sqrt (c.projection.normSq B.family.metric
       (c.projection.normalVelocityError B.family.metric (Icc s v)) x t) =
         c.angle B.family.metric lambda x t ^ 2 * c.projection.curvature B.family.metric x t := by
-  have hz := (rfs_csf_projected_ramp_pointwise B lambda hlambda hsv hwindow c hc hi x t ht).2.2.2.1
+  have hz := (rfs_csf_projected_ramp_pointwise B lambda hlambda c hc hi x t ht).2.2.2.1
   have hn : c.projection.normSq B.family.metric
       (c.projection.normalVelocityError B.family.metric (Icc s v)) x t =
         (c.angle B.family.metric lambda x t ^ 2)^2 * c.projection.curvatureSq B.family.metric x t := by
@@ -1028,8 +1025,9 @@ theorem projected_normalVelocityError_norm (B : RicciBackground (I := I) (M := M
   rw [hn, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (sq_nonneg _)]
   rfl
 
+omit hCompact hNonempty in
 theorem projected_areaError_eq (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
+    (lambda : ℝ) (hlambda : 0 < lambda)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (hi : c.projection.ImmersedOn (I := I) (Icc s v)) (t : ℝ) (ht : t ∈ Icc s v) :
     c.projection.areaError B.family.metric (Icc s v) t =
@@ -1039,6 +1037,6 @@ theorem projected_areaError_eq (B : RicciBackground (I := I) (M := M) D a b)
   apply intervalIntegral.integral_congr
   intro x _
   dsimp only
-  rw [projected_normalVelocityError_norm B lambda hlambda hsv hwindow c hc hi x t ht]
+  rw [projected_normalVelocityError_norm B lambda hlambda c hc hi x t ht]
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

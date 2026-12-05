@@ -71,7 +71,7 @@ theorem lCost_locally_bddAbove_of_rm
       simpa only [(extChartAt I y).left_inv
         (mem_extChartAt_source (I := I) y)] using hreach
     obtain ⟨ε, hε, hnoBall⟩ :=
-      lNoCurve_nhds (I := I) S hS T x b hb hclock y
+      lNoCurve_nhds (I := I) S hS x b hb y
         (q0 := extChartAt I y y)
         (mem_extChartAt_target (I := I) y) hnoChart
     have hball : ∀ᶠ q in 𝓝 y,

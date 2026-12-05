@@ -290,7 +290,7 @@ theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
       ((Lp.memLp (K i j k)).prodMk_left (by norm_num)).filter_mono (ae_mono hμle),
       (Lp.memLp (K₀ i j k)).prodMk_left (by norm_num)] with t ht ht₀ he hm hm₀
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ k he
+      (hasWeakPartialDeriv_congr_ae k he
         (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub₀₁ ht)) ht₀
       ((hm.mono_measure (Measure.restrict_mono hsub₀₁ le_rfl)).locallyIntegrable (by norm_num))
       (hm₀.locallyIntegrable (by norm_num))
@@ -313,7 +313,7 @@ theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
   refine ⟨L, ?_⟩
   intro i j k l
   filter_upwards [hL i j k l, halign i j k, hKeq i j k] with t ht ha he
-  exact hasWeakPartialDeriv_congr_ae hΩ₀ l (ha.trans he) ht
+  exact hasWeakPartialDeriv_congr_ae l (ha.trans he) ht
 
 theorem IsWeakEvolutionSolution.ae_memWkp_four_and_memLp_wkpNorm_interior
     {q : SmoothRiemannianMetric I_hs M}

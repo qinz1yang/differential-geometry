@@ -1936,7 +1936,7 @@ private theorem hamiltonMOriginField_finAddFlip
   ext v
   rw [Tensor0SSpace.domDomCongr_apply]
   have hM := hamiltonMAt_symm
-    (I := I) S clock ht x (v 1) (v 0)
+    (I := I) S clock x (v 1) (v 0)
   have hfield := hamiltonMField_apply (I := I) S hS clock ht x
   change hamiltonMField (I := I) clock (S.base.metric clock.time) x
       (fun i => v ((finAddFlip (m := 1) (n := 1)) i)) =
@@ -3481,7 +3481,7 @@ theorem hamilton_harnack_block_exact_evolution_of_tensor_test_jet
           have hba := congrArg (fun T : Tensor0SSpace 2 I x =>
             T (vec2 (I := I) (basis b) (basis a))) hMfield
           exact hab.trans ((hamiltonMAt_symm
-            (I := I) S clock ht x (basis a) (basis b)).trans hba.symm)
+            (I := I) S clock x (basis a) (basis b)).trans hba.symm)
         have hU : ∀ a b, Uc a b = -Uc b a := by
           intro a b
           change U_tensor clock.time x
@@ -4039,7 +4039,7 @@ omit [SigmaCompactSpace M] in
 theorem hamiltonPerturbedMBlock_coordinates_symm
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
+    (clock : HarnackClock) (x : M)
     {A : Type*}
     (basis : Module.Basis A Real (TangentSpace I x)) (phi : Real) :
     forall a b,
@@ -4059,7 +4059,7 @@ theorem hamiltonPerturbedMBlock_coordinates_symm
       vec2 (I := I) (basis b) (basis a) := by
     funext i
     fin_cases i <;> rfl
-  have hM := hamiltonMAt_symm (I := I) S clock ht x (basis a) (basis b)
+  have hM := hamiltonMAt_symm (I := I) S clock x (basis a) (basis b)
   rw [← hab, ← hba] at hM
   change hamiltonMAt (I := I) clock (S.base.metric clock.time) x
       ![basis a, basis b] =
@@ -4137,7 +4137,7 @@ omit [SigmaCompactSpace M] in
 private theorem hamiltonPerturbedBlockJ_nonneg_of_harnack_nonneg_of_null
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    (clock : HarnackClock)
     (phi psi : Real) (x : M)
     {A : Type*} [Fintype A] [DecidableEq A]
     (basis : Module.Basis A Real (TangentSpace I x))
@@ -4180,7 +4180,7 @@ private theorem hamiltonPerturbedBlockJ_nonneg_of_harnack_nonneg_of_null
   have hP := hamiltonP_coordinates_skew
     (I := I) (S.base.metric clock.time) x basis
   have hM := hamiltonPerturbedMBlock_coordinates_symm
-    (I := I) S clock ht x basis phi
+    (I := I) S clock x basis phi
   have hPSD := hamiltonPerturbedBlockPosSemidef_of_harnack_nonneg
     (I := I) S clock phi psi x basis hinv hnonneg
   have hU : forall a b,
@@ -4209,7 +4209,7 @@ omit [SigmaCompactSpace M] in
 theorem hamiltonBlockJ_add_sigmaSquare_nonneg_of_harnack_nonneg
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
+    (clock : HarnackClock) (x : M)
     {A : Type*} [Fintype A] [DecidableEq A]
     (basis : Module.Basis A ℝ (TangentSpace I x))
     (horth : ∀ i j, (S.base.metric clock.time).inner x (basis i) (basis j) =
@@ -4231,7 +4231,7 @@ theorem hamiltonBlockJ_add_sigmaSquare_nonneg_of_harnack_nonneg
   have hK := hamiltonPerturbedCurvatureBlock_coordinates_symmetries
     (I := I) S clock x basis 0
   have hM := hamiltonPerturbedMBlock_coordinates_symm
-    (I := I) S clock ht x basis 0
+    (I := I) S clock x basis 0
   have hPSD := hamiltonPerturbedBlockPosSemidef_of_harnack_nonneg
     (I := I) S clock 0 0 x basis hinv (by
       simpa only [hamiltonPerturbedHarnackQuadraticAt, zero_div, zero_mul, add_zero]
@@ -4411,7 +4411,7 @@ theorem hamilton_perturbed_harnack_exact_rhs_pos_of_null
       hamiltonMField (I := I) clock (S.base.metric clock.time) x
         (vec2 (I := I) (basis b) (basis a))
     rw [hamiltonMField_apply (I := I) S hS clock ht x]
-    exact hamiltonMAt_symm (I := I) S clock ht x (basis a) (basis b)
+    exact hamiltonMAt_symm (I := I) S clock x (basis a) (basis b)
   have heq := hamiltonPerturbedBlock_heat_product_eq_j_add_sigma_square
     clock R Ric nablaR nablaRic nablaP (fun _ _ _ => 0)
       phi Lphi psi psi' Uc Wc
@@ -4453,7 +4453,7 @@ theorem hamilton_perturbed_harnack_exact_rhs_pos_of_null
     metricInverseInBasis_of_orthonormal (I := I)
       (S.base.metric clock.time) basis horth
   have hJ := hamiltonPerturbedBlockJ_nonneg_of_harnack_nonneg_of_null
-    (I := I) S clock ht phi psi x basis hinv hnonneg U W hzero
+    (I := I) S clock phi psi x basis hinv hnonneg U W hzero
   have hPAtcomp :
       (fun a b c => hamiltonPAt (I := I)
         (S.base.metric clock.time) x ![basis a, basis b, basis c]) =

@@ -66,7 +66,6 @@ private noncomputable def tensorPouSobolevNormSqSum_one
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorPouSobolevNorm_one_sq_eq
-    [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (T : SmoothCcTensor g r s) :
@@ -98,7 +97,7 @@ private lemma tensorPouSobolevNorm_one_sq_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorPouSobolevNormSqSum_one_eq_finsetSum
-    [CompactSpace M] [I.Boundaryless]
+    [CompactSpace M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (T : SmoothCcTensor g r s) :

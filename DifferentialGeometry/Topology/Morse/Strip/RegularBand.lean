@@ -33,7 +33,7 @@ theorem exists_regular_band_homeomorph {f : M → ℝ} (hf : ContMDiff I 𝓘(�
         · exact ⟨le_rfl, hab.le⟩
         · exact ⟨hab.le, le_rfl⟩
       nondegenerate := fun x hx hcrit => (hreg x ⟨hx.1.le, hx.2.le⟩ hcrit).elim }
-  obtain ⟨D, -, -, -⟩ := exists_gradientLikeStrip hM le_rfl hab le_rfl hM.regular
+  obtain ⟨D, -, -, -⟩ := exists_gradientLikeStrip hM le_rfl le_rfl hM.regular
     (∅ : Finset M) (by
       intro x
       simp only [Finset.notMem_empty, false_iff, not_and]

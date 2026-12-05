@@ -1166,7 +1166,7 @@ private theorem fiberRegionPropagationOn_of_flatSupport
       inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
   let : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
     fun x => inferInstance
-  rcases exists_pulledRm_norm_bound (I := I) (M := M) hT S hS hdim basisAt iota hiota0 hgram horth0 with
+  rcases exists_pulledRm_norm_bound (I := I) (M := M) hT S hS hdim basisAt iota hiota0 hgram with
     ⟨R, hRge, hbound⟩
   rcases regionSource_lipschitzOn_closedBall_uniform (I := I) (S.base.metric 0) basisAt horth0 hRge with
     ⟨L, hL⟩
@@ -1942,14 +1942,12 @@ private theorem fiberInner_compUhlenbeck_isometry_tensor
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (X Y : Tensor04At (I := I) (M := M) x) :
     inner0S (I := I) (S.base.metric 0) x 4
         (X.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))
         (Y.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)) =
       inner0S (I := I) (S.base.metric t) x 4 X Y := by
-  have _ := horth0
   let e : TangentSpace I x ≃L[Real] TangentSpace I x :=
     (uhlenbeckEndomorphismLinearEquivAt hT S basisAt iota hiota0 hgram ht x).toContinuousLinearEquiv
   have he : ∀ v w : TangentSpace I x,
@@ -3159,7 +3157,7 @@ private theorem fiber_region_heat_reaction_on
       unfold bundleInnerScalarization
       rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) y (u t y) (ν y)]
       have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) hT S basisAt iota hiota0 hgram
-        horth0 ht y (S.base.rm04 t y) (η y)
+        ht y (S.base.rm04 t y) (η y)
       have hu : u t y = (S.base.rm04 t y).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt y) iota t) := rfl
       rw [hu, hy]
@@ -3240,7 +3238,7 @@ private theorem fiber_region_heat_reaction_on
         unfold bundleInnerScalarization
         rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) y (u t y) (ν y)]
         have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) hT S basisAt iota hiota0 hgram
-          horth0 (D.regular_subset ht) y (S.base.rm04 t y) (η y)
+          (D.regular_subset ht) y (S.base.rm04 t y) (η y)
         have hu : u t y = (S.base.rm04 t y).compContinuousLinearMap
             (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt y) iota t) := rfl
         rw [hu, hy]
@@ -3333,7 +3331,7 @@ private theorem fiber_region_heat_reaction_on
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
         fiberRegion_compU_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) basisAt iota t x R hR
       have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) hT S basisAt iota hiota0 hgram
-        horth0 (D.regular_subset ht) x R (η x)
+        (D.regular_subset ht) x R (η x)
       have hνx : ν x = uhlenbeckPullbackTensorAt basisAt iota t x (η x) := by
         exact heqν.self_of_nhds
       have hscal := fiberRegion_pulledTensor_scalarization_eq (I := I) (M := M)
@@ -3486,7 +3484,6 @@ private theorem algebraicCurvatureTensorProjection_compUhlenbeck_commute
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (A : Tensor04At (I := I) (M := M) x) :
     (algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) x
@@ -3495,7 +3492,6 @@ private theorem algebraicCurvatureTensorProjection_compUhlenbeck_commute
       ContinuousMultilinearMap.compContinuousLinearMap
         (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x)
         (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) := by
-  have _ := horth0
   let e : TangentSpace I x ≃L[Real] TangentSpace I x :=
     (uhlenbeckEndomorphismLinearEquivAt hT S basisAt iota hiota0 hgram ht x).toContinuousLinearEquiv
   have he : ∀ v w : TangentSpace I x,
@@ -3529,7 +3525,6 @@ private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
         movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (A : Tensor04At (I := I) (M := M) x) :
     regionProjMatrix (I := I) (S.base.metric 0) (basisAt x)
@@ -3548,7 +3543,7 @@ private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
       (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
     compUhlenbeck_mem_algebraicCurvatureTensorSubmodule basisAt iota t pt⟩
   have hproj := algebraicCurvatureTensorProjection_compUhlenbeck_commute
-    (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x A
+    (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x A
   have hpu : p0 = u := by
     apply Subtype.ext
     simpa [p0, u, pt, uhlenbeckPullbackTensorAt] using hproj
@@ -3640,7 +3635,7 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
       radialTransportSectionTensor g p
         (A₀ : Tensor04At (I := I) (M := M) p) y := by
     exact algebraicCurvatureTensorProjection_radialTransport_commute (I := I) g p
-      (Module.finrank_eq_card_basis basis) η₀ y hy
+      η₀ y hy
   have hmatrixY : curvatureOperatorMatrixAt (I := I) y basisY AY =
       curvatureOperatorMatrixAt (I := I) p basis A₀ := by
     ext i j
@@ -3693,7 +3688,6 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
     {T : Real} (hT : 0 < T) [I.Boundaryless]
     [T2Space (TangentBundle I M)]
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     (iota : MatrixComp M (Fin 3))
@@ -3825,9 +3819,9 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
         radialTransportTensorExtension_regionProjMatrix_eq_conj
           (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW y hy basisY horthY
       have hpullY := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht y (η y)
+        (I := I) (M := M) hT S basisAt iota hiota0 hgram ht y (η y)
       have hcenter := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x₀ η₀
+        (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x₀ η₀
       have hcenterEq : regionProjMatrix (I := I) (S.base.metric t) basis η₀ =
           regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν' := by
         rw [← hpull]
@@ -3857,11 +3851,11 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
       simpa only [hmatrixTotal] using hmain
   · intro y
     have hisoY := fiberInner_compUhlenbeck_isometry_tensor
-      (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht y (η y) (η y)
+      (I := I) (M := M) hT S basisAt iota hiota0 hgram ht y (η y) (η y)
     have hrad := radialTransportTensorExtension_inner_self_le
-      (I := I) (S.base.metric t) x₀ (hdim x₀) basis horth η₀ χ W hsupport hW y
+      (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW y
     have hiso0 := fiberInner_compUhlenbeck_isometry_tensor
-      (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x₀ η₀ η₀
+      (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x₀ η₀ η₀
     have hinner : inner Real (ν y) (ν y) ≤ inner Real ν' ν' := by
       rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) y (ν y) (ν y)]
       rw [show inner0S (I := I) (S.base.metric 0) y 4 (ν y) (ν y) =
@@ -3896,9 +3890,9 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
         radialTransportTensorExtension_regionProjMatrix_eq_conj
           (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW y hy basisY horthY
       have hpullY := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht y (η y)
+        (I := I) (M := M) hT S basisAt iota hiota0 hgram ht y (η y)
       have hcenter := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x₀ η₀
+        (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x₀ η₀
       unfold fiberRegionSupport regionSupport
       rw [show regionProjMatrix (I := I) (S.base.metric 0) (basisAt y) (ν y) =
           regionProjMatrix (I := I) (S.base.metric t) basisY (η y) by
@@ -3957,7 +3951,7 @@ private theorem fiberRegionPropagationOn_of_bundleMaximumPrinciple
   apply fiberRegionPropagationOn_of_flatSupport
     (I := I) (M := M) hT S hS hdim basisAt horth0 iota hiota0 hgram hK hinit hsol
   exact fiberRegion_hasFlatSupportSectionsOn
-    (I := I) (M := M) hT S hdim basisAt horth0 iota hiota0 hgram K
+    (I := I) (M := M) hT S basisAt horth0 iota hiota0 hgram K
 
 end TensorTransport
 

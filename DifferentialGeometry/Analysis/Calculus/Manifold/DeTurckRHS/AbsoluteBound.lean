@@ -151,7 +151,7 @@ theorem chartLie_abs_le
     (g gBase : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) (y : E)
     {Q₀ Q₁ V DV : ℝ}
-    (hQ₀ : 0 ≤ Q₀) (hQ₁ : 0 ≤ Q₁) (hV : 0 ≤ V) (hDV : 0 ≤ DV)
+    (hQ₀ : 0 ≤ Q₀) (hV : 0 ≤ V)
     (hgram : ∀ a c : Fin (Module.finrank ℝ E),
       |chartGramOnE (I := I) g α a c y| ≤ Q₀)
     (hdgram : ∀ m a c : Fin (Module.finrank ℝ E),
@@ -162,8 +162,6 @@ theorem chartLie_abs_le
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g gBase α k) y| ≤ DV) :
     |chartLieDeTurckComp (I := I) g gBase α i j y| ≤
       (Module.finrank ℝ E : ℝ) * (V * Q₁ + 2 * Q₀ * DV) := by
-  have _ := hQ₁
-  have _ := hDV
   rw [chartLieDeTurckComp_def]
   simpa only [DifferentialGeometry.Geometry.Metric.chartLieComponentMatrix] using
     DifferentialGeometry.Geometry.Metric.chartLieComponentMatrix_abs_le_of_component_bounds
@@ -542,7 +540,7 @@ theorem chartRHS_pou_bnd
       |chartLieDeTurckComp (I := I) (gSeq k) gBase α i j (extChartAt I α b)| ≤ LieB := by
     simpa [LieB, n] using DeTurckCoefficients.chartLie_abs_le
       (I := I) (M := M) (gSeq k) gBase α i j (extChartAt I α b)
-      hQ₀_nn hQ₁_nn hV hDV (hQ₀ α hα k b hb)
+      hQ₀_nn hV (hQ₀ α hα k b hb)
       (hQ₁ α hα k b hb) hvf hdvf
   have hRHS := DeTurckCoefficients.chartRHS_abs_le
     (I := I) (M := M) gBase (gSeq k) α i j (extChartAt I α b) hRic hLie

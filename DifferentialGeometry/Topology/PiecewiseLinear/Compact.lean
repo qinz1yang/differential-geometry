@@ -191,13 +191,13 @@ theorem pl_ball_embedding_approximation_of_tube_extension (h331 : PLTubeApproxim
         exact ⟨g', gBd', hinv', hoff, compactFaceBallRank_lt_of_compression hc hp⟩)
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
-          exists_compactBigonSlide hcut hcar hgraph hg s hop
+          exists_compactBigonSlide hcut hgraph hg s hop
         exact ⟨g', gBd', hinv', hoff, compactFaceBallRank_lt_of_bigonSlide hc hp⟩)
   have htrace := compactTrace_of_noOperation hcut hgraph hinv hnc hnb
   obtain ⟨tgtD, tgtDBd, tgtA, tgtABd, tgtP, hdisk⟩ :=
     exists_compactFaceDisks hcut hgraph hinv htrace
   obtain ⟨tgtR, tgtRBd, tgtX, tgtXBd, tgtI, tgtIBd, tgtO, tgtOBd, tgtQ, tgtQBd, hres⟩ :=
-    exists_compactResidualBalls hcut hcar hgraph hinv htrace hdisk
+    exists_compactResidualBalls hcut hcar hgraph hinv hdisk
   have hface := compactSourceFace_iff_cutLe hcut
   set tc : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
     boundedCell (compactVertexBallImage src f₁) tgtR

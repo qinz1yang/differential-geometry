@@ -22,6 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     [SigmaCompactSpace M] {D : RealTimeInterval} {a b s u : ℝ}
 namespace CurveMap
 
+omit [I.Boundaryless] in
 private theorem scalar_linear_upper_bound (g : ℝ → SmoothRiemannianMetric I M)
     (hsu : s < u) (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
     (hi : c.ImmersedOn (I := I) (Icc s u)) (f : ℝ → ℝ → ℝ)
@@ -44,8 +45,7 @@ private theorem scalar_linear_upper_bound (g : ℝ → SmoothRiemannianMetric I 
   have hdt (x t : ℝ) (ht : t ∈ Icc s u) : derivWithin (fbar.lift x) (Icc s u) t =
       derivWithin (f x) (Icc s u) t := derivWithin_congr (fun r hr => heq x r hr) (heq x t ht)
   have hh := rfs_csf_maximum_principle g hsu c hc hi fbar (fun _ _ => 0) hfbar
-    (by change ContDiffOn ℝ ∞ (fun _ : ℝ × ℝ => (0 : ℝ)) _; exact contDiffOn_const)
-    0 (fun _ => F) (fun t => L + F * (t - s)) continuousOn_const (by
+    0 (fun _ => F) (fun t => L + F * (t - s)) (by
       intro t ht
       convert ((((hasDerivAt_id t).sub_const s).const_mul F).const_add L).hasDerivWithinAt using 1 <;> first | rfl | simp)
     (by
@@ -271,6 +271,7 @@ theorem curvatureDerivative_bernstein_bound_of_curvatureSq_le_div
   dsimp only [Λ, τ]
   ring
 
+omit [I.Boundaryless] in
 theorem bernstein_bound_of_coupled_scalar_inequalities
     (g : ℝ → SmoothRiemannianMetric I M) (hsu : s < u)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u)) (hi : c.ImmersedOn (I := I) (Icc s u))

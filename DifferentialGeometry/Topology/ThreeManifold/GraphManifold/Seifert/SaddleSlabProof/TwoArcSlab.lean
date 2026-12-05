@@ -442,7 +442,7 @@ variable {H' : Type} [TopologicalSpace H'] {M' : Type*} [TopologicalSpace M']
 theorem exists_levelMatching_connected (D : GradientLikeStrip I f a b {p})
     (D' : GradientLikeStrip I' f' a' b' {p'}) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hf' : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f') (hr : (ch D').r₀ = (ch D).r₀) (hrm : 8 * (ch D).r₀ ≤ rmD D)
-    (hrm' : 8 * (ch D').r₀ ≤ rmD D') (hab : a < b) (hab' : a' < b')
+    (hrm' : 8 * (ch D').r₀ ≤ rmD D')
     (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (hreg' : ∀ x, f' x = a' ∨ f' x = b' → mfderiv I' 𝓘(ℝ, ℝ) f' x ≠ 0)
     {ι : AddCircle (1 : ℝ) → M} {ι' : AddCircle (1 : ℝ) → M'} (hι : ContMDiff 𝓘(ℝ, ℝ) I ∞ ι)
@@ -540,11 +540,11 @@ theorem exists_levelMatching_connected (D : GradientLikeStrip I f a b {p})
         invFun_eq (harc (-1) (by norm_num) t (h23 t ht))]
   · intro x hx hxS
     have hz : D.π a x ∈ range ι := by rw [hra]; exact f_π_of_lowDomain D hf hxS hx
-    exact contMDiffWithinAt_branch D hf hrm hab hreg hι' k hinv hab₀ hrc
+    exact contMDiffWithinAt_branch D hf hrm hreg hι' k hinv hab₀ hrc
       (fun z _ => rfl) hx hz
   · intro x hx hxS
     have hz : D'.π a' x ∈ range ι' := by rw [hra']; exact f_π_of_lowDomain D' hf' hxS hx
-    exact contMDiffWithinAt_branch D' hf' hrm' hab' hreg' hι k.symm hinv' hab₀' hrc'
+    exact contMDiffWithinAt_branch D' hf' hrm' hreg' hι k.symm hinv' hab₀' hrc'
       (fun z _ => rfl) hx hz
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

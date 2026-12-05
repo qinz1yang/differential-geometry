@@ -63,7 +63,7 @@ theorem rfs_prepared_family_flow (B : RicciBackground (I := I) (M := Q) D a b)
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_ramp_uniform_bounds_of_product_bounds
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
+    (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
     (hproduct : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
@@ -114,7 +114,6 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
           loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) := by
   dsimp only [rampThetabar, rampAbar, rampCup]
-  let _ := hAinit
   intro lambda hlambda hlambda_one c hsol _hramp _hdeg γ hγ hctr hlen0 hcurv0 hAinit0
   have hC : 0 ≤ B.C + B.B₀ := by
     rw [RicciBackground.C]
@@ -330,7 +329,7 @@ theorem rfs_ramp_projected_length (B : RicciBackground (I := I) (M := Q) D a b) 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_ramp_uniform_bounds_of_frontier
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
+    (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
     (hproduct : RampProductBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
     (harea : RampAreaBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B Ainit) :
     let delta := b - a
@@ -357,7 +356,7 @@ theorem rfs_ramp_uniform_bounds_of_frontier
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
           loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) := by
-  refine rfs_ramp_uniform_bounds_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
+  refine rfs_ramp_uniform_bounds_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀
     (fun lambda hlambda hlambda_one c hsol hlen hcurv t ht => ?_)
     (fun lambda hlambda hlambda_one c hsol γ hγ hctr hlen hcurv hA => ?_)
   · obtain ⟨h₁, -, h₃, h₄⟩ := hproduct L₀ Theta₀ hL₀ hTheta₀ lambda hlambda hlambda_one c hsol
@@ -370,8 +369,7 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_prepared_family_flow_of_frontier (B : RicciBackground (I := I) (M := Q) D a b)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
-    (hsmooth : HasContinuousSmoothLoopJets e prepared)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
+    (lambda : ℝ)
     (hsolutions : RampFamilyFlowSolutions (I := I) (Q := Q) (D := D) (a := a) (b := b) B e prepared
       lambda)
     (hprojected : RampFamilyProjectedDeformation (I := I) (Q := Q) (D := D) (a := a) (b := b) B e
@@ -391,9 +389,6 @@ theorem rfs_prepared_family_flow_of_frontier (B : RicciBackground (I := I) (M :=
         ∀ t : Icc a b,
           FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (projected t)) =
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp prepared) := by
-  let _ := hsmooth
-  let _ := hlambda
-  let _ := hlambda_one
   obtain ⟨solutions, hcont, hdata⟩ := hsolutions
   obtain ⟨projected, hproj, hat, hjets, hclass⟩ := hprojected solutions hcont hdata
   exact ⟨solutions, projected, hcont, hdata, hproj, hat, hjets, hclass⟩
@@ -429,7 +424,7 @@ theorem rfs_ramp_uniform_bounds (B : RicciBackground (I := I) (M := Q) D a b)
     exact c.totalCurvature_add_length_le_exp B lambda hlambda
       (uniqueDiffOn_Icc B.lt) hc B.lt Subset.rfl Subset.rfl a t
       ⟨le_rfl, B.lt.le⟩ ht
-  refine rfs_ramp_uniform_bounds_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
+  refine rfs_ramp_uniform_bounds_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀
     (fun lambda hlambda _ c hsol hlen htot t ht => ?_)
     (fun lambda hlambda hlambda_one c hsol γ hγ hctr hlen htot hA => ?_)
   · have hbounds := (c.length_energy_bounds B lambda hlambda (uniqueDiffOn_Icc B.lt)

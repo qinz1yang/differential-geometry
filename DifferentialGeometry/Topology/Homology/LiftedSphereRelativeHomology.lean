@@ -113,17 +113,9 @@ theorem squareSphereFundamentalClass_isSphereHomologyGenerator_of_collapse_bijec
   rw [← hx, LinearMap.comp_apply, linearEquiv_symm_toLinearMap_apply, hφ]
 
 theorem hurewicz_two_mul_of_liftedSquareCollapse_bijective
-    (hT : Function.Bijective (integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
-      liftedSquareCollapse_mapsTo))
-    (hrel : ∃ φ : integralRelativeHomology 2 (liftedSquareBoundary.{u}) →ₗ[ℤ] ℤ,
-      φ liftedSquareRelativeFundamentalClass.{u} = 1)
-    (x : X) (c : integralSingularHomology 2 (liftedHomotopySphere.{u} 1))
-    (hc : IsSphereHomologyGenerator 1 c) :
+    (x : X) (c : integralSingularHomology 2 (liftedHomotopySphere.{u} 1)) :
     ∀ a b : HomotopyGroup (Fin 2) X x,
       sphereHurewicz 1 x c (a * b) = sphereHurewicz 1 x c a + sphereHurewicz 1 x c b := by
-  have _ := hT
-  have _ := hrel
-  have _ := hc
   exact sphereHurewicz_two_mul x c
 
 private noncomputable def piUnitIntervalHomeomorph (n : ℕ) :

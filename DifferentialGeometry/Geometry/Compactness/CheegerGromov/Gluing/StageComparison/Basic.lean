@@ -222,7 +222,7 @@ theorem HasSupportedCenterMapConvergence.points_target_tail
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N,
       ∀ (alpha : LiveSlot L inp.pack r) (z : E), z ∈ U alpha →
         ∀ gamma : Fin (inp.pack.A r),
-          stageWeightSub inp.toSeedWithDivisor P L hr phi hphi alpha k z gamma ≠ 0 →
+          stageWeightSub inp.toSeedWithDivisor P L hr phi alpha k z gamma ≠ 0 →
             let Lphi := L.subseq hphi
             let Yk := X.obj (Lphi.φ k)
             let Yl := X.obj (Lphi.φ l)
@@ -240,10 +240,10 @@ theorem HasSupportedCenterMapConvergence.points_target_tail
               (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
             let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
               (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-            chiL.symm (stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z gamma) =
+            chiL.symm (stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z gamma) =
                 stageTarget inp.toSeedWithDivisor P Lphi r k l (chiK.symm z) gamma ∧
               chiL (stageTarget inp.toSeedWithDivisor P Lphi r k l (chiK.symm z) gamma) =
-                stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z gamma := by
+                stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z gamma := by
   classical
   let Lphi := L.subseq hphi
   let (alpha : LiveSlot L inp.pack r) :
@@ -476,7 +476,7 @@ theorem HasSupportedCenterMapConvergence.points_target_dist
     (eps : Real) (heps : 0 < eps) :
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ z ∈ C0 alpha,
       ∀ gamma : Fin (inp.pack.A r),
-        stageWeightSub inp P L hr phi hphi alpha k z gamma ≠ 0 →
+        stageWeightSub inp P L hr phi alpha k z gamma ≠ 0 →
           let Lphi := L.subseq hphi
           let Yk := X.obj (Lphi.φ k)
           let Yl := X.obj (Lphi.φ l)
@@ -613,7 +613,7 @@ theorem HasSupportedCenterMapConvergence.cm_tail
           (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
         let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
           (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-        let mu := stageWeightSub inp P L hr phi hphi alpha k
+        let mu := stageWeightSub inp P L hr phi alpha k
         let stagePoints := fun w gamma =>
           stageTarget inp P Lphi r k l (chiK.symm w) gamma
         let qstar := fun w => chiL.symm w
@@ -717,7 +717,7 @@ theorem HasSupportedCenterMapConvergence.cm_tail
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
   let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
     (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-  let mu := stageWeightSub inp P L hr phi hphi alpha k
+  let mu := stageWeightSub inp P L hr phi alpha k
   let stagePoints := fun w gamma =>
     stageTarget inp P Lphi r k l (chiK.symm w) gamma
   let qstar := fun w => chiL.symm w
@@ -1349,7 +1349,7 @@ theorem weight_trans_mem
     (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
     (L : NetLimitData inp.decay inp.D P)
     {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (hcomplete : SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -1361,7 +1361,7 @@ theorem weight_trans_mem
       ⋃ gamma : Fin (inp.pack.A r),
         L.innerBall inp.decay inp.D P inp.pack r (phi k) gamma)
     (target : InterSlot L inp.pack r alpha)
-    (hweight : stageWeightSub inp P L hr phi hphi alpha k z target.1.1
+    (hweight : stageWeightSub inp P L hr phi alpha k z target.1.1
       (chart := d.chart) ≠ 0)
     (hradius : aMin * inp.decay.mu
         (L.rInf (target.1.1 : Nat) + 1) ≤
@@ -1425,7 +1425,7 @@ theorem weight_trans_mem
                (seqCenterD inp.decay P L (phi k) (alpha.1 : Nat))).hom z)
              target.1.1 ≠ 0) by
           simpa only using congrArg (fun value => value ≠ 0)
-            (stageWeightSub_eq (I := I) inp P L hr phi hphi alpha k z
+            (stageWeightSub_eq (I := I) inp P L hr phi alpha k z
               target.1.1 (chart := d.chart)) ▸ hweight)
   have hproper :
       (letI : MetricSpace Y.M := (P (L.φ (phi k))).ms
@@ -1534,7 +1534,7 @@ theorem points_target_tail
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N,
       ∀ (alpha : LiveSlot L inp.pack r) (z : E), z ∈ U alpha →
         ∀ gamma : Fin (inp.pack.A r),
-          stageWeightSub inp P L hr phi hphi alpha k z gamma
+          stageWeightSub inp P L hr phi alpha k z gamma
               (chart := d.chart) ≠ 0 →
             let Lphi := L.subseq hphi
             let Yk := X.obj (Lphi.φ k)
@@ -1553,7 +1553,7 @@ theorem points_target_tail
               Yl.t2TangentBundle
             (d.chart (Lphi.φ l)
                 (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))).hom
-                (stagePointsSub inp P L phi hphi alpha k l z gamma
+                (stagePointsSub inp P L phi alpha k l z gamma
                   (chart := d.chart)) =
               stageTarget inp P Lphi r k l
                 ((d.chart (Lphi.φ k)
@@ -1567,7 +1567,7 @@ theorem points_target_tail
                     (seqCenterD inp.decay P Lphi k
                       (alpha.1 : Nat))).hom z)
                   gamma (chart := d.chart)) =
-              stagePointsSub inp P L phi hphi alpha k l z gamma
+              stagePointsSub inp P L phi alpha k l z gamma
                 (chart := d.chart) := by
   classical
   let Lphi := L.subseq hphi
@@ -1704,7 +1704,7 @@ theorem points_target_tail
           (seqCenterD inp.decay P L (phi k) (target.1.1 : Nat)) / 4 := by
     with_unfolding_all exact hradiusPhi
   have hsmall :=
-    d.weight_trans_mem inp aMin hphys P L hr phi hphi
+    d.weight_trans_mem inp aMin hphys P L hr phi
       hcomplete hconn k alpha z hxGeom.2 target hweight hradius
   let w :=
     (d.chart (Lphi.φ k)
@@ -1750,7 +1750,7 @@ theorem points_target_tail
       Geometry.Riemannian.NormalCoordinates.NormalBallChart.inv] using
         htargetMem
   have hraw :=
-    stagePointsSub_eq_of_transition_mem_closedBall inp P L phi hphi alpha target k l z
+    stagePointsSub_eq_of_transition_mem_closedBall inp P L phi alpha target k l z
       (chart := d.chart) hsmallSub
   constructor
   · rw [hraw]
@@ -1867,10 +1867,10 @@ theorem cm_tail
           HopfRinow.riemMetricSpace (I := I) (M := Yl.M)
         let x0 := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
         let chiL := d.chart (Lphi.φ l) x0
-        let mu := stageWeightSub inp P L hr phi hphi alpha k
+        let mu := stageWeightSub inp P L hr phi alpha k
           (chart := d.chart)
         let stagePoints := fun w gamma =>
-          chiL.hom (stagePointsSub inp P L phi hphi alpha k l w gamma
+          chiL.hom (stagePointsSub inp P L phi alpha k l w gamma
             (chart := d.chart))
         let qstar := chiL.hom
         let join := minJoin (I := I) Yl.metric (normal_enorm (I := I) Yl)
@@ -1954,9 +1954,9 @@ theorem cm_tail
     HopfRinow.riemMetricSpace (I := I) (M := Yl.M)
   let x0 := seqCenterD inp.decay P L (phi l) (alpha.1 : Nat)
   let chiL := d.chart (L.φ (phi l)) x0
-  let mu := stageWeightSub inp P L hr phi hphi alpha k (chart := d.chart)
+  let mu := stageWeightSub inp P L hr phi alpha k (chart := d.chart)
   let stagePoints := fun w gamma =>
-    chiL.hom (stagePointsSub inp P L phi hphi alpha k l w gamma
+    chiL.hom (stagePointsSub inp P L phi alpha k l w gamma
       (chart := d.chart))
   let qstar := chiL.hom
   let join := minJoin (I := I) Yl.metric (normal_enorm (I := I) Yl)
@@ -2213,7 +2213,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat)) (q alpha) (e n))
     (W : Set E) (PhiInf : E → E) (rootRho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
-    (hroot : HasStageRootCube inp.toSeedWithDivisor P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp.toSeedWithDivisor P L hr phi C1 alpha e
       W PhiInf rootRho Phi3) :
     HasStageRootChartEquation inp.toSeedWithDivisor P L hr phi hphi C0 alpha Phi3 := by
   dsimp only [HasStageRootChartEquation]
@@ -2272,7 +2272,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
   let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
     (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-  let mu := stageWeightSub inp.toSeedWithDivisor P L hr phi hphi alpha k
+  let mu := stageWeightSub inp.toSeedWithDivisor P L hr phi alpha k
   let stagePoints := fun w gamma =>
     stageTarget inp.toSeedWithDivisor P Lphi r k l (chiK.symm w) gamma
   let qstar := fun w => chiL.symm w
@@ -2347,7 +2347,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
     hdata.core_on inp P L r hr U C0 C1 aInf Jinf Jbarinf alpha
   have hzU : z ∈ U alpha := hC1U (interior_subset (hC01 hz))
   have hxi : ∀ i, mu z i ≠ 0 →
-      xi i = stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z i := by
+      xi i = stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z i := by
     intro i hi
     have hdecode := htgtTail k hkTarget l hlTarget alpha z hzU i hi
     dsimp only at hdecode
@@ -2355,15 +2355,15 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
     simp only [centerAverage.activeFill, hi, ↓reduceIte]
     simpa only [stagePoints, chiL, chiK, Lphi, Yk, Yl] using hdecode.2
   have hcanonPointsZero : invVelocitySum (e l) (mu z)
-      (stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z) zc = 0 := by
+      (stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z) zc = 0 := by
     calc
       invVelocitySum (e l) (mu z)
-          (stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z) zc =
+          (stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z) zc =
           invVelocitySum (e l) (mu z) xi zc :=
         (invVelocitySum_congr_ne (e l) (mu z) xi
-          (stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z) zc hxi).symm
+          (stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z) zc hxi).symm
       _ = 0 := hcanonXiZero
-  have hstageZero : stageInvVelocitySub inp P L hr phi hphi alpha e
+  have hstageZero : stageInvVelocitySub inp P L hr phi alpha e
       l k l (z, zc) = 0 := by
     simpa only [stageInvVelocitySub, stageConfigurationSub, mu] using hcanonPointsZero
   have hzC1 : z ∈ C1 alpha := interior_subset (hC01 hz)
@@ -2433,7 +2433,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
   have hmu : muM x = mu z := by
     funext gamma
     change muM x gamma =
-      stageWeightSub inp.toSeedWithDivisor P L hr phi hphi alpha k z gamma
+      stageWeightSub inp.toSeedWithDivisor P L hr phi alpha k z gamma
     simp only [stageWeightSub, seqAtomOn, rawWeights, cutRaw,
       MetricCompactnessAssumptions.toSeedWithDivisor]
     rw [hchiK]
@@ -2535,7 +2535,7 @@ theorem HasSupportedCenterMapConvergence.stage_jet_of_root
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (W : Set E) (PhiInf : E → E) (rootRho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rootRho Phi3)
     (hread : HasStageRootChartEquation inp P L hr phi hphi C0 alpha Phi3)
     (R : Real) (hRr : R < r)
@@ -2654,7 +2654,7 @@ theorem HasSupportedCenterMapConvergence.stage_jet_of_root
         =ᶠ[nhds z] Phi3 l k l
     filter_upwards [isOpen_interior.mem_nhds hSz.1, hsource] with y hy hySource
     exact (hreadKL y (interior_subset hy) hySource).1
-  obtain ⟨N, hN⟩ := hroot.at_tail inp P L hr phi hphi C1 alpha e
+  obtain ⟨N, hN⟩ := hroot.at_tail inp P L hr phi C1 alpha e
     W PhiInf rootRho Phi3 hC0 hC01 Psi S hEq p eps heps
   refine ⟨max N Nread, ?_⟩
   intro k hk l hl z hz
@@ -2824,7 +2824,7 @@ theorem HasSupportedCenterMapConvergence.stage_jet_tail
     (PhiInf : LiveSlot L inp.pack r → E → E)
     (rootRho : LiveSlot L inp.pack r → Real)
     (Phi3 : LiveSlot L inp.pack r → Nat → Nat → Nat → E → E)
-    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi hphi C1 alpha
+    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi C1 alpha
       (e alpha) (W alpha) (PhiInf alpha) (rootRho alpha) (Phi3 alpha))
     (hread : ∀ alpha,
       HasStageRootChartEquation inp P L hr phi hphi C0 alpha (Phi3 alpha))
@@ -2970,7 +2970,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_tail
         (PhiInf : LiveSlot L inp.pack r → E → E)
         (rootRho : LiveSlot L inp.pack r → Real)
         (Phi3 : LiveSlot L inp.pack r → Nat → Nat → Nat → E → E),
-      (∀ alpha, HasStageRootCube inp P L hr phi hphi C1 alpha
+      (∀ alpha, HasStageRootCube inp P L hr phi C1 alpha
         (e alpha) (W alpha) (PhiInf alpha) (rootRho alpha) (Phi3 alpha)) ∧
       (∀ alpha,
         HasStageRootChartEquation inp P L hr phi hphi C0 alpha (Phi3 alpha)) ∧
@@ -2986,7 +2986,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_tail
   have hcube : ∀ alpha : LiveSlot L inp.pack r,
       ∃ (W : Set E) (PhiInf : E → E) (rootRho : Real)
           (Phi3 : Nat → Nat → Nat → E → E),
-        HasStageRootCube inp P L hr phi hphi C1 alpha (e alpha)
+        HasStageRootCube inp P L hr phi C1 alpha (e alpha)
           W PhiInf rootRho Phi3 := by
     intro alpha
     exact hdata.exists_stage_cube inp P L hr phi hphi U C0 C1 aInf

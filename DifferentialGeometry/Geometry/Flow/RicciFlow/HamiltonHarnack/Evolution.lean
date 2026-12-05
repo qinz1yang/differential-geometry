@@ -419,10 +419,6 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
         -∑ r : Fin q, mvfderiv (I := I) (F r) x (basis e) := by
     have hneg := mvfderiv_neg_at (I := I)
       (f := fun y : M => ∑ r : Fin q, F r y) (basis e)
-      (by
-        rw [hsumfun]
-        exact MDifferentiableAt.sum (t := (Finset.univ : Finset (Fin q))) (f := F)
-          (fun r _ => hFdiff r))
     rw [hneg, hsumfun]
     rw [mvfderiv_finset_sum_at (I := I) (Finset.univ : Finset (Fin q))
       F (basis e) (fun r _ => hFdiff r)]
@@ -6409,8 +6405,7 @@ private theorem tensor04At_hasDerivWithinAt_affine_slots
     (hbase : HasDerivWithinAt
       (fun s : Real => T s (vec4 (I := I) A B C D)) T' Dset t)
     (hDiff : forall X Y Z W, DifferentiableWithinAt Real
-      (fun s : Real => T s (vec4 (I := I) X Y Z W)) Dset t)
-    :
+      (fun s : Real => T s (vec4 (I := I) X Y Z W)) Dset t) :
     HasDerivWithinAt
       (fun s : Real => T s
         (vec4 (I := I) (A + (s - t) • RA) (B + (s - t) • RB)
@@ -13157,7 +13152,7 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
         (I := I) S hS clock ht x basis horth a b,
       hamiltonMComponent_eq_hamiltonMAt_orthonormal
         (I := I) S hS clock ht x basis horth b a]
-    exact hamiltonMAt_symm (I := I) S clock ht x (basis a) (basis b)
+    exact hamiltonMAt_symm (I := I) S clock x (basis a) (basis b)
   apply hamiltonPerturbedBlock_heat_product_ge clock R Ric nablaR nablaRic
     nablaP (fun _ _ _ => 0) phi Lphi psi psi' B S0 C U W
   · exact hamilton_rm_components_symm_of_solution

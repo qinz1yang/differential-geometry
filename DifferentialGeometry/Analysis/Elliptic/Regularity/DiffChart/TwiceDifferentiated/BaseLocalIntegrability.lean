@@ -115,7 +115,7 @@ private lemma base_weak_partial_memW1p
       h_chosen_memWkp_1
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
-  exact (MemW1p_congr_ae hΩ_open
+  exact (MemW1p_congr_ae
     (weakPartial_ae_eq_chartPushedChosenFirstPartial
       (I := I) (M := M) g α hu_h i)).mpr h_chosen
 

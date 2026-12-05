@@ -94,14 +94,10 @@ theorem convexHull_insert_inter_convexHull_insert_of_separating [DecidableEq E] 
 
 omit [FiniteDimensional ℝ E] in
 theorem convexHull_insert_union_convexHull_insert_of_midpoint [DecidableEq E] {F : Finset E}
-    {c d m : E} (hm : c + d = m + m) (hcF : c ∉ F) (hdF : d ∉ F) (hmF : m ∉ F) (hcm : c ≠ m)
-    (hdm : d ≠ m) (hcd : c ≠ d) :
+    {c d m : E} (hm : c + d = m + m) (hcF : c ∉ F) (hdF : d ∉ F) (hmF : m ∉ F) :
     convexHull ℝ ((insert c (insert m F) : Finset E) : Set E) ∪
         convexHull ℝ ((insert d (insert m F) : Finset E) : Set E) =
       convexHull ℝ ((insert c (insert d F) : Finset E) : Set E) := by
-  have _ : c ≠ m := hcm
-  have _ : d ≠ m := hdm
-  have _ : c ≠ d := hcd
   simpa only [Finset.coe_insert] using
     DifferentialGeometry.Analysis.Convex.convexHull_insert_union_convexHull_insert_of_midpoint
       (s := (F : Set E)) hm (by simpa using hcF) (by simpa using hdF) (by simpa using hmF)

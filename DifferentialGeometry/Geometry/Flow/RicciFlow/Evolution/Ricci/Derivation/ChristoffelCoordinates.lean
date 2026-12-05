@@ -365,7 +365,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
         (g := fun y : M => nablaRic (t : Real) y b a c)
         (hN_mdiff a b c).neg (hN_mdiff b a c)]
       rw [Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (v := frame d x₀)
-        (hN_mdiff a b c)]
+        ]
     have hgamma_eval :
         ∀ a b c : CoordinateIdx (𝕜 := Real) E,
           christoffelEvolutionRHSInFrame (M := M) gInv nablaRic

@@ -143,7 +143,7 @@ theorem punctCartan_match
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
-    (p q : sphere (0 : A) 1) (hpq : p ≠ q) (hqneg : q ≠ -p)
+    (p q : sphere (0 : A) 1) (hqneg : q ≠ -p)
     (p' : N)
     (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n))
@@ -198,7 +198,7 @@ theorem punctCartan_match
       exact isOpen_compl_singleton.inter isOpen_compl_singleton⟩
   have hUconn : IsPreconnected (U : Set (sphere (0 : A) 1)) := by
     change IsPreconnected {x : sphere (0 : A) 1 | x ≠ -p ∧ x ≠ -q}
-    exact sphere_compl_two_points_isPreconnected hn (-p) (-q) (neg_injective.ne hpq)
+    exact sphere_compl_two_points_isPreconnected hn (-p) (-q)
   let : PreconnectedSpace U :=
     Subtype.preconnectedSpace hUconn
   let : SigmaCompactSpace U :=
@@ -342,7 +342,7 @@ theorem sphere_diffeo_one
     exact hiData a b
   obtain ⟨j, hj, hmatch⟩ :=
     punctCartan_match hn hRound g hEnorm hR
-      p q hpq hqneg p' i hi
+      p q hqneg p' i hi
   let Fp : sphere (0 : A) 1 → N :=
     punctCartan g hEnorm p' i p
   let q' : N := Fp q

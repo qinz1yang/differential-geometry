@@ -734,7 +734,7 @@ theorem integral_weakGrad_sq_le_radius_ratio_sq_of_harmonic
     rw [closure_ball c hSpos.ne']
     exact Metric.closedBall_subset_ball hSR
   obtain ⟨f, hf, hueq⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    Metric.isOpen_ball hS hSc hSsub hu hEuler
+    Metric.isOpen_ball hSsub hu hEuler
   have hharm : HarmonicOnNhd f S := harmonicOnNhd_of_contDiffOn_ae_eq_weakly_harmonic
     hS (subset_closure.trans hSsub) hu (hf.of_le (by norm_cast)) hueq.symm hEuler
   have hhalfS : Metric.closedBall c (R / 2) ⊆ S := Metric.closedBall_subset_ball (by linarith)
@@ -810,7 +810,7 @@ theorem exists_integral_weakGrad_sub_sq_le_radius_ratio_pow_four_of_harmonic
     rw [closure_ball c hSpos.ne']
     exact Metric.closedBall_subset_ball hSR
   obtain ⟨f, hf, hueq⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    Metric.isOpen_ball hS hSc hSsub hu hEuler
+    Metric.isOpen_ball hSsub hu hEuler
   have hharm : HarmonicOnNhd f S := harmonicOnNhd_of_contDiffOn_ae_eq_weakly_harmonic
     hS (subset_closure.trans hSsub) hu (hf.of_le (by norm_cast)) hueq.symm hEuler
   have hhalfS : Metric.closedBall c (R / 2) ⊆ S := Metric.closedBall_subset_ball (by linarith)

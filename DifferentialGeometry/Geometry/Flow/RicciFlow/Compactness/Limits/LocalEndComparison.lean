@@ -58,7 +58,7 @@ theorem exists_nonnegative_local_flow_with_end_comparison
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
@@ -106,7 +106,7 @@ theorem exists_nonnegative_local_flow_with_end_comparison
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   obtain ⟨rho, hrho, g, hgb, hsol, hnonneg, hconv⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback F C hcanonical V hsource
-      S hS hab hslab hreg hterminal hcurv hPhi Q hQpos hQ hpinching
+      S hS hab hslab hreg hterminal hcurv hPhi Q hQ hpinching
   refine ⟨rho, hrho, g, hgb, hsol, hnonneg, hconv, ?_⟩
   have hA (n) (y : V) : y ∈ (A n).source := ⟨mem_univ _, hsource n y.property⟩
   have hbase (n) : A n ⟨P.basepoint, hp⟩ = (X.obj (f n)).basepoint := F.basepoint_map n

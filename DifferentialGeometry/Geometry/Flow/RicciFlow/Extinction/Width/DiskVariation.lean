@@ -207,7 +207,7 @@ private theorem diskBoundaryCurve_curvature_normal (F : ℂ → ℝ) (hF : ContD
   simpa only [conformalCircleNormal] using hdiv
 
 theorem geodesic_boundary_regularizer (kappa : ℂ → ℝ)
-    (hsmooth : ContDiff ℝ ∞ kappa) (hnonneg : ∀ z, 0 ≤ kappa z)
+    (hsmooth : ContDiff ℝ ∞ kappa)
     (hsupport : tsupport kappa ⊆ Metric.ball (0 : ℂ) 1)
     (hcompact : HasCompactSupport kappa)
     (hintegral : (∫ z in Metric.closedBall (0 : ℂ) 1, kappa z) = 2 * Real.pi) :
@@ -222,7 +222,6 @@ theorem geodesic_boundary_regularizer (kappa : ℂ → ℝ)
         h.inner z (diskBoundaryCurve.curvatureVector (fun _ => h) x 0)
           (-(Real.exp (-f z)) • z) * diskBoundaryCurve.speed (fun _ => h) x 0 = 0 := by
   have hmass : (∫ w : ℂ, kappa w) = 2 * Real.pi := by
-    let _ := hnonneg
     have hset := setIntegral_eq_integral_of_forall_compl_eq_zero
       (μ := volume) (s := Metric.closedBall (0 : ℂ) 1) (f := kappa) (fun w hw => by
         by_contra h

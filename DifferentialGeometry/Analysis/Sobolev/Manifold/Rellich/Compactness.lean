@@ -404,7 +404,7 @@ lemma memW1p_chartPushedRaw_pou_mul_of_memWkpChart
       h_chart_pushed
   have hopen := chartTargetEuclid_isOpen (I := I) (M := M) α
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (d := Module.finrank ℝ E) (p := p) hopen h_ae).mp h_chart_pushed_w1p
+    (d := Module.finrank ℝ E) (p := p) h_ae).mp h_chart_pushed_w1p
 
 lemma memW1p_chartPushedRaw_pou_mul_chartNeighborhood
     {p : ℝ≥0∞}
@@ -601,7 +601,7 @@ lemma rellich_chosenWeakGrad_ae_eq_chosenWeakPartial
             : C^∞⟮I, M; ℝ⟯) x * u x))
         (chartNeighborhood (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      (chartNeighborhood_isOpen (I := I) (M := M) α) i h_ae_chartNeighborhood
+      i h_ae_chartNeighborhood
       hChart_w1p_chosenWeakPartial_chartNeighborhood
   have hWit_isWeak := (Classical.choose h_mem.2).isWeakGrad i
   have hWit_local :=

@@ -437,9 +437,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 theorem exists_jointFDerivWithinAt_evalFormTwoVar
     (g_DT : ℝ → SmoothRiemannianMetric I M)
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
     (Cmet : (x : M) → (ℝ × ℝ) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ))
     (hclm : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M,
       HasFDerivWithinAt (fun p : ℝ × ℝ => (g_DT p.1).inner ((Φ_fam p.2 : M → M) x))
@@ -457,7 +454,6 @@ theorem exists_jointFDerivWithinAt_evalFormTwoVar
         HasFDerivWithinAt (evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
           ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t) := by
   intro t ht x v w
-  let _ := hΦ
   exact ⟨_, ((hclm t ht x).clm_apply (hpush_v t ht x v)).clm_apply (hpush_w t ht x w)⟩
 
 end Pullback

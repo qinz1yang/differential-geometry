@@ -24,7 +24,6 @@ variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
 theorem exists_compactBigonSlide (hcut : CompactCutFrame C K K' src srcBd)
-    (hcar : CompactCarrierControl K h ε H)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
     (hinv : CompactFaceBallInvariants K K' h H
@@ -42,7 +41,6 @@ theorem exists_compactBigonSlide (hcut : CompactCutFrame C K K' src srcBd)
         compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
       compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s + 2 =
         compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
-  let _ := hcar
   classical
   obtain ⟨w, v, e, B, B', Bb, Dj, Jd, O, k, hB, hBf, hBw, hBbe, hBsplit,
     hB', hB'e, hBB', hD, hDS, hJ, hclean, hwv, hewv, hwi, hvi, hei, hinter, hY,

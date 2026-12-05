@@ -30,7 +30,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 variable {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
 theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {x₀ : M} {c L ρ : ℝ}
+    {x₀ : M} {c L ρ : ℝ}
     (B : FlowBox D x₀ c L ρ) (hL : 0 < L) (hρ : 0 < ρ) (hab : a < c - ρ ∧ c + L + ρ < b)
     {l : ℕ} (hl : l < n) :
     ∃ (f₁ : M → ℝ) (q r : M) (K : Set (Fin n → ℝ)), IsCompact K ∧ K ⊆ innerBox B.i₀ ρ L ∧
@@ -41,7 +41,6 @@ theorem exists_critical_pair_in_flow_box (hf : MorseStrip I f a b) (D : Gradient
       morseIndex I f₁ q = l ∧ morseIndex I f₁ r = l + 1 ∧
       ∀ x, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → morseIndex I f₁ x = morseIndex I f x := by
   classical
-  have _ := hcrit
   obtain ⟨F, K, t₁, t₂, hFs, hK, hKsub, hFoff, hFK, ht12, ht₁K, ht₂K, hFlt, hcritF, hnd₁, hnd₂,
     hidx₁, hidx₂⟩ := exists_smooth_two_critical_model (α := L / 4) (β := 3 * L / 4) hl B.i₀ (half_pos hρ)
       (by linarith)
@@ -1044,7 +1043,7 @@ theorem exists_birth_pair_in_flow_box [SigmaCompactSpace M] [DecidableEq M] (h5 
         isLevelLoop I f₁ c (leftLoop D₁ q (Finset.mem_insert_self q _) hkq ε' c) := by
   have hl : 2 < n := by omega
   obtain ⟨f₁, q, r, K, hK, hKin, hf₁K, hlevK, hmod, hf₁, hqK, hrK, hqr, hcrit₁, hidxq, hidxr,
-    hidxold⟩ := exists_critical_pair_in_flow_box (l := 2) hf D hcrit B hL hρ hab hl
+    hidxold⟩ := exists_critical_pair_in_flow_box (l := 2) hf D B hL hρ hab hl
   have hinmid : innerBox B.i₀ ρ L ⊆ midBox B.i₀ ρ L := by
     intro y hy
     obtain ⟨h1, h2, h3⟩ := hy

@@ -400,12 +400,10 @@ theorem eq_of_neighbors_on_segment (K : Geometry.SimplicialComplex ℝ E) {a b c
 
 theorem IsSubdivision.exists_unique_neighbor_in_segment
     {K K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces] (hsub : IsSubdivision K' K)
-    {a b : E} (hab : a ≠ b) (he : ({a, b} : Finset E) ∈ K.faces)
-    (ha : ({a} : Finset E) ∈ K'.faces) :
+    {a b : E} (hab : a ≠ b) (he : ({a, b} : Finset E) ∈ K.faces) :
     ∃ c, c ≠ a ∧ ({a, c} : Finset E) ∈ K'.faces ∧ c ∈ segment ℝ a b ∧
       ∀ d, d ≠ a → ({a, d} : Finset E) ∈ K'.faces → d ∈ segment ℝ a b → d = c := by
   classical
-  have _ : ({a} : Finset E) ∈ K'.faces := ha
   obtain ⟨n, c, hn, hc0, hcn, hmono, -, hedge, -, -⟩ :=
     hsub.exists_path_of_edge (Set.toFinite K'.faces) hab he
   have h1n : 1 ≤ n := hn

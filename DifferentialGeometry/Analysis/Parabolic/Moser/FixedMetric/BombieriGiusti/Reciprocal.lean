@@ -387,7 +387,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalLateBombieriGiustiReverseCost
         (I := I) (M := M) g hdim localizer
           (bombieriGiustiSpatialCutoff rho lower upper k) u hu hpos
           hp hpp₀.le haOuterPivot hpivotbOuter haOuterInner.le hpivotInner
-          haInnerbInner hbInnerOuter
+          hbInnerOuter
           (one_lt_bombieriGiustiReciprocalLocalizer_of_ne_zero
             rho hlowerUpper k)
           (bombieriGiustiSpatialCutoff_le_reciprocalLocalizer

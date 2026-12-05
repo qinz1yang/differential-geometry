@@ -84,7 +84,6 @@ theorem boundedAtDistanceShell_of_terminalDerivativeBoundShell
 
 theorem finite_horn_construction_of_terminalDerivativeBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : TerminalDerivativeBoundShell.{u} kappa sigma Phi) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
@@ -92,7 +91,7 @@ theorem finite_horn_construction_of_terminalDerivativeBoundShell
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth :=
-  finite_horn_construction_of_boundedAtDistanceShell hkappa hsigma hPhi
+  finite_horn_construction_of_boundedAtDistanceShell
     (boundedAtDistanceShell_of_terminalDerivativeBoundShell h)
 
 theorem not_nonempty_finiteControlledRadius_of_boundedAtDistance

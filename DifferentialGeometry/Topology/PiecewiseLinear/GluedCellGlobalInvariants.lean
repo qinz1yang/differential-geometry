@@ -41,19 +41,18 @@ theorem exists_globalInvariants_of_gluedCell (D D' : SingularTwoCell M)
         ∀ y, (D.domain ∩ g ⁻¹' {y}).encard ≤ 2)
     (hclose : ∀ x ∈ D.domain, dist (D' x) (D x) < δ) (hstar : StarInj T (⇑D'))
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ) (hVopen : IsOpen V) (hVec : V ⊆ ec.source)
+    (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ) (hVec : V ⊆ ec.source)
     (hCchart : ∀ x ∈ ec.source, x ∈ C ↔ 0 ≤ ℓ (ec x))
     (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
     (Rc Lc Ac : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     {Ω Nb : Set (EuclideanSpace ℝ (Fin 2))}
-    (hRfin : Rc.faces.Finite) (hRman : IsCombinatorialManifoldWithBoundary 2 Rc)
-    (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
+    (hRfin : Rc.faces.Finite)
+    (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
     (hLspace : Lc.space = Rc.space ∩ frontier D.domain)
     (hΩ : IsOpen Ω) (hΩR : D.domain ∩ Ω ⊆ Rc.space) (hNb : IsOpen Nb)
     (hNbfr : Rc.space \ Ω ⊆ Nb) (hNbA : Rc.space ∩ Nb ⊆ Ac.space)
     (Rs : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     (φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3))
-    (hsub : IsSubdivision Rs Rc)
     (hsmall : ∀ x ∈ Rc.space, dist (simplicialMap Rs φ x) (ec (D x)) < ε)
     (hfrozen : EqOn (simplicialMap Rs φ) (fun x => ec (D x)) Ac.space)
     (hpnonneg : ∀ x ∈ Rc.space, 0 ≤ ℓ (simplicialMap Rs φ x))
@@ -74,10 +73,6 @@ theorem exists_globalInvariants_of_gluedCell (D D' : SingularTwoCell M)
         (∀ x : frontier D.domain, H (1, x) = D' x) ∧
         ∀ (t : unitInterval) (x : frontier D.domain),
           H (t, x) ∈ BdM ∧ B ∈ 𝓝[BdM] (H (t, x)) := by
-  let _ := hVopen
-  let _ := hRman
-  let _ := hRdom
-  let _ := hsub
   have hcert_eval := hcert (⇑D') hclose hstar
   have hinj : UniformInjectivityScale D.domain (⇑D') κ := hcert_eval.1
   have hfiber : ∀ y, (D.domain ∩ (⇑D') ⁻¹' {y}).encard ≤ 2 := hcert_eval.2

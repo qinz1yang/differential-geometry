@@ -93,7 +93,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsMan
 theorem hasDerivWithinAt_chartChristoffelContraction
     (g : ℝ → SmoothRiemannianMetric I M) (β : M) (P Q y : ℝ → E) (P' Q' y' : E)
     {J : Set ℝ} {t : ℝ}
-    (huniqJ : UniqueDiffOn ℝ J) (htJ : t ∈ J) (hcl : t ∈ closure (interior J))
+    (huniqJ : UniqueDiffOn ℝ J) (htJ : t ∈ J)
     (hy₀ : y t ∈ interior (extChartAt I β).target)
     (hP : HasDerivWithinAt P P' J t) (hQ : HasDerivWithinAt Q Q' J t)
     (hy : HasDerivWithinAt y y' J t)
@@ -110,7 +110,6 @@ theorem hasDerivWithinAt_chartChristoffelContraction
                 * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t))
             • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) J t := by
   classical
-  have _ := hcl
   have huniqJt : UniqueDiffWithinAt ℝ J t := huniqJ t htJ
   have hy₀' : y t ∈ interior (extChartAt I β).target := hy₀
   have hS : interior (extChartAt I β).target ∈ 𝓝 (y t) :=

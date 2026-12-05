@@ -235,7 +235,7 @@ theorem leftLoop_mem_bottomFace {f₁ : M → ℝ} {crit₁ : Finset M} (hf₁ :
     refine ⟨⟨?_, ?_⟩, fun p hp hsb => hfree s hs p hp (D₁.smallBall_subset_closedSmallBall p hp hsb)⟩
     · linarith [GradientLikeStrip.sub_le_f_flow (D := D₁) hfs x hs.1, hs.2, hab.1, hρ]
     · linarith [GradientLikeStrip.f_flow_le (D := D₁) hfs x hs.1, hxstrip.2]
-  have hlevT := GradientLikeStrip.f_flow_eq_sub (D := D₁) hfs hT.le hunit _
+  have hlevT := GradientLikeStrip.f_flow_eq_sub (D := D₁) hfs hunit _
     (right_mem_Icc.2 hT.le)
   obtain ⟨z, hzW, hzx⟩ := hstay _ (right_mem_Icc.2 hT.le)
   have hzbox := hK₀box (hW₀K₀ hzW)

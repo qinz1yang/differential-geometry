@@ -352,7 +352,7 @@ private lemma chosenInner_sdiff_memW1p
     have hae := chosenWeakPartial_chartPushedU_restrict_ae_eq
       (I := I) (M := M) g α hu_h k
     exact (MemW1p_congr_ae
-      (d := Module.finrank ℝ E) hV_open hae).mp h_inner_V
+      (d := Module.finrank ℝ E) hae).mp h_inner_V
   have hstep := h.chosenWeakPartial_mem i
   rw [MemWkp.one_iff_memW1p] at hstep
   exact hstep

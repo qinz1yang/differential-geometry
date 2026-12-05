@@ -127,7 +127,7 @@ theorem exists_normalizationPreparation_on_prescribedRegion [CompactSpace M]
     (hloc : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, InjOn (⇑D) U)
     (hfiber : ∀ y, (D.domain ∩ ⇑D ⁻¹' {y}).encard ≤ 2)
     (hbuffer : ∀ z ∈ Set.range D.boundary, B ∈ 𝓝[BdM] z)
-    (hVopen : IsOpen V) (hWV : closure W ⊆ V)
+    (hVopen : IsOpen V)
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))) (hVec : V ⊆ ec.source)
     (Rc Ac : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     (hRfin : Rc.faces.Finite) (hAR : Ac.faces ⊆ Rc.faces)
@@ -145,7 +145,6 @@ theorem exists_normalizationPreparation_on_prescribedRegion [CompactSpace M]
         ∀ x ∈ Rc.space ∩ frontier D.domain, ∀ z : EuclideanSpace ℝ (Fin 3),
           dist z (ec (D x)) < ε → ec.symm z ∈ BdM → B ∈ 𝓝[BdM] (ec.symm z) := by
   let _ := ‹CompactSpace M›
-  let _ := hWV
   obtain ⟨T₀, hT₀fin, hT₀sp⟩ := D.isPLBall_domain.isPolyhedron.exists_simplicialComplex
   have : Finite T₀.faces := hT₀fin.to_subtype
   have hloc₀ : IsLocallyInjective (T₀.space.domRestrict ⇑D) := by

@@ -115,7 +115,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
       (Lp.memLp (V i)).prodMk_left htwo_ne,
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left htwo_ne] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
+      (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable htwo_ge) (hkLp.locallyIntegrable htwo_ge)
   have hHV (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => V i (t, z)) Ω₀ :=

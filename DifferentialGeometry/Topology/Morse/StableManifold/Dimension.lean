@@ -23,7 +23,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
 theorem isThin_forall_flow_ne_level (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hc : c ∈ Ioo a b)
+    {c : ℝ} (hc : c ∈ Ioo a b)
     (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c)
     {kdn : ℕ} (hdn : ∀ x hx, f x < c → (D.chart x hx).k ≤ kdn) :
     isThin I kdn {x | f x ∈ Icc a c ∧ ∀ t, f (D.flow t x) ≠ c} := by
@@ -64,7 +64,7 @@ theorem isThin_forall_flow_ne_level (hf : MorseStrip I f a b) (D : GradientLikeS
         rw [D.flow_zero]; exact ⟨hxI.2, hlt.le⟩
       obtain ⟨s, -, hs⟩ := intermediate_value_Icc' ht hcont hmem
       exact hxc s hs
-    obtain ⟨r, hr, hfr, T, hT, hmem⟩ := exists_mem_stable_cell_of_forall_flow_le hf D hcrit hc.2 hxI.1 hbd
+    obtain ⟨r, hr, hfr, T, hT, hmem⟩ := exists_mem_stable_cell_of_forall_flow_le hf D hc.2 hxI.1 hbd
     have hfrc : f r ≠ c := hcU r hr r
       (D.smallBall_subset_closedSmallBall r hr (D.p_mem_smallBall r hr))
     have hk : (D.chart r hr).k ≤ kdn := hdn r hr (lt_of_le_of_ne hfr hfrc)

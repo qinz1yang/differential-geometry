@@ -70,7 +70,7 @@ theorem exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
       (fun z => K k (t, z)) (P t : EuStd → ℝ) Ω := by
     intro k
     filter_upwards [hweak k, hP] with t ht hp
-    exact hasWeakPartialDeriv_congr_ae hΩ k hp.symm ht
+    exact hasWeakPartialDeriv_congr_ae k hp.symm ht
   obtain ⟨v, hv⟩ := exists_Lp_H1_chartPullback_mul_of_weak_partials
     q α hΩ hΩc hΩs hη hηc hηs P K hw
   refine ⟨v, ?_⟩
@@ -165,7 +165,7 @@ theorem ae_dirichletLocalWeakPartialLp_eq_of_chartPullback_mul_eq_one
     filter_upwards [hc.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)),
       ae_restrict_mem hΩ₀.measurableSet] with z hz hzm
     simpa only [hηone z hzm, one_mul] using hz
-  have hd := hasWeakPartialDeriv_congr_ae hΩ₀ j heq
+  have hd := hasWeakPartialDeriv_congr_ae j heq
     (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j (v t)))
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀ hd hwt

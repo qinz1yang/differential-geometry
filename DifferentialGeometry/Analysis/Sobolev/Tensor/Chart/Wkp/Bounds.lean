@@ -103,7 +103,7 @@ theorem transCoeffE_apply
 
 theorem coeffMulJoint
     (r s : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (β α : M) (P Q : TensorCompIdx (E := E) r s) :
     ∃ K : ℝ, 0 < K ∧ ∀ {v : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) 2 p v
@@ -124,7 +124,7 @@ theorem coeffMulJoint
     DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_of_hasCompactSupport
       h_smooth h_compact 2
   obtain ⟨K, hK_pos, hK_bound⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) 2 hp hp_top
+    wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) 2 hp
       (chartTargetEuclid_isOpen (I := I) (M := M) β)
       h_smooth hC_nonneg (fun j hj y _ => hC_bound y j hj)
   refine ⟨K, hK_pos, fun {v} hv => ⟨?_, hK_bound hv⟩⟩
@@ -158,7 +158,7 @@ theorem secTermJoint
               (chartTargetEuclid (I := I) (M := M) β) := by
   classical
   obtain ⟨K_mul, hK_mul_pos, hK_mul⟩ :=
-    coeffMulJoint (I := I) (M := M) r s hp hp_top β α P Q
+    coeffMulJoint (I := I) (M := M) r s hp β α P Q
   obtain ⟨K_cross, hK_cross_pos, hK_cross⟩ :=
     crossChartJointK (I := I) (M := M) 2 hp hp_top α β
       (K_α := tsupport

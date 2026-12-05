@@ -79,7 +79,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem exists_compression_of_faceBallInvariants (hU : IsOpen U)
+theorem exists_compression_of_faceBallInvariants
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
@@ -98,7 +98,6 @@ theorem exists_compression_of_faceBallInvariants (hU : IsOpen U)
         traceCount (vertexBallImage src f₁) fblBd s ∧
       faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
         faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
-  let _ := hU
   classical
   obtain ⟨w, Dj, Jd, hDcell, hDw, hJdb, hDJ, hDE, hDo⟩ := hop
   obtain ⟨hfcell, -, hfV, -, -, -, -, -, -, hext⟩ := id hinv

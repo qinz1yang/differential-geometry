@@ -99,16 +99,13 @@ theorem exists_embedded_concentric_collar [T2Space M]
     (hsingle : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 →
       ∀ w : closedDisk, Q w = Q z → w = z)
     (hrank : ∀ z : ℂ, ‖z‖ = 1 →
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
-    (hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 →
-      ∀ θ : loopCircle, Q z ≠ Q (diskBoundary θ)) :
+      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :
     ∃ r₀ : ℝ, 0 ≤ r₀ ∧ r₀ < 1 ∧
       (∀ z : closedDisk, r₀ < ‖(z : ℂ)‖ →
         (∀ w : closedDisk, Q w = Q z → w = z) ∧
         Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) ∧
       (∀ x y : closedDisk, Q x = Q y → x ≠ y →
         ‖(x : ℂ)‖ ≤ r₀ ∧ ‖(y : ℂ)‖ ≤ r₀) := by
-  have _ := hsep
   let q : C(closedDisk, M) :=
     ⟨fun z => Q z, hQ.continuousOn.comp_continuous continuous_subtype_val
       (fun z => hDN z.property)⟩

@@ -3454,7 +3454,7 @@ theorem noCommon_after_slide {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) �
       Disjoint (D.leftSphere x hx ε c₂) (Ch.φ '' slideDom (n - 1) η))
     (hD : ∀ x (hx : x ∈ crit), g x = g q₁ → x ≠ q₁ →
       Disjoint (D.rightSphere q₂ hq₂ ε c₂) (D.leftSphere x hx ε c₂))
-    {K : Set (Fin (n - 1) → ℝ)} (hK : IsCompact K) (hKU : K ⊆ slideDom (n - 1) η)
+    {K : Set (Fin (n - 1) → ℝ)} (hKU : K ⊆ slideDom (n - 1) η)
     {H₁ : (Fin (n - 1) → ℝ) → (Fin (n - 1) → ℝ)} (hH₁K : ∀ y, y ∉ K → H₁ y = y)
     (hH₁bij : Function.Bijective H₁)
     (hH₁ : ∀ y ∈ slideA (n - 1) ℓ, y ∈ slideDom (n - 1) η → H₁ y ∉ slideB (n - 1) ℓ)
@@ -3463,7 +3463,6 @@ theorem noCommon_after_slide {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) �
     (hEchart : ∀ x hx, E.chart x hx = D.chart x hx) (hErm : ∀ x hx, E.rm x hx = D.rm x hx) :
     ∃ ρ > 0, ∀ x (hx : x ∈ crit), g x = g q₁ → x ≠ q₂ → E.noCommon q₂ hq₂ x hx ρ ρ := by
   classical
-  have _ := hK
   have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
     intro x hx
     have hrm0 := D.rm_pos x hx
@@ -5561,7 +5560,7 @@ theorem slide_tubeSign_twist {g : M → ℝ} (hg : MorseStrip I g a b)
       rw [ht_def, Real.sqrt_lt' (D.rm_pos q₂ hq₂)]
       exact hrmq q₂ hq₂
     have hvt : ‖v‖ ∈ Ioc 0 t := ⟨norm_pos_iff.2 hv0, by rw [← hmn]; exact hw1.le⟩
-    obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_stable D hf hq₂ he hsq htrm).2 ‖v‖ hvt
+    obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_stable D hq₂ he hsq htrm).2 ‖v‖ hvt
     have hve : ‖v‖ • e = v := by rw [he_def, smul_smul, mul_inv_cancel₀ hnv, one_smul]
     rw [hve, ← hw, hwZ] at hs
     set Q := d.χ (recombine d.hk 0 (t • e)) with hQdef
@@ -6262,7 +6261,7 @@ theorem slide_class_change_pair {g : M → ℝ} (hg : MorseStrip I g a b)
       constructor <;> linarith
     have hballA : ∀ r, r ≤ r₁ → Metric.closedBall z₀ r ⊆ Handle.annulus (ℓ + 1) :=
       fun r hr z hz => ⟨(hball r hr hz).1.le, (hball r hr hz).2.le⟩
-    obtain ⟨r₀, hr₀, hloc⟩ := D.discClass_tube_local hf hcrit hε hεr hac hcτ hτt' ht'b hslab'
+    obtain ⟨r₀, hr₀, hloc⟩ := D.discClass_tube_local hf hε hεr hac hcτ hτt' ht'b hslab'
       hUup hq₂ rfl hS.hk₂ (by omega) (D.slideAnnulus C Hs q₁ ℓ ε c) z₀ hr₁
       (hcont.mono (hballA r₁ le_rfl)) (hmaps.mono_left (hballA r₁ le_rfl)) hcap
       (fun y hy hyc => huniq y (hballA r₁ le_rfl hy) hyc) hdiff hdet gD'
@@ -6341,7 +6340,6 @@ theorem exists_slideSetup {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
     (hcq₂ : c < g q₂ - ε) (hq₂q₁ : g q₂ + ε < g q₁ - ε) (hq₁b : g q₁ < b)
     (hunit : ∀ y, g y ∈ Icc c (g q₂ - ε) ∪ Icc (g q₂ + ε) (g q₁ - ε) → ∀ x hx, y ∉ D.smallBall x hx)
     (hslab : ∀ x ∈ crit, g x ∈ Icc c (g q₁ - ε) → x = q₂)
-    (hidxL : ∀ x ∈ crit, g x = g q₁ → morseIndex I g x = ℓ + 1)
     (hidx : ∀ x ∈ crit, g x < g q₁ → 2 ≤ morseIndex I g x ∧ morseIndex I g x + 2 ≤ n)
     (hnoc : ∀ x (hx : x ∈ crit), g x = g q₁ → ∃ r > 0, D.noCommon x hx q₂ hq₂ r r)
     (hrmgap : ∀ x hx, D.rm x hx ^ 2 < g q₁ - g q₂ - 2 * ε)
@@ -6349,7 +6347,6 @@ theorem exists_slideSetup {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
     ∃ c₂ κ : ℝ, D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ ∧ PathConnectedSpace ↥(g ⁻¹' {c₂}) ∧
       ∀ x (hx : x ∈ crit), g x = g q₁ →
         Disjoint (D.leftSphere x hx ε c₂) (D.rightSphere q₂ hq₂ ε c₂) := by
-  have _ := hidxL
   have h8 : 8 * ε < D.rm q₁ hq₁ ^ 2 := (hεr q₁ hq₁).2
   have hgap₁ : D.rm q₁ hq₁ ^ 2 < g q₁ - g q₂ - 2 * ε := hrmgap q₁ hq₁
   have hgap : 10 * ε < g q₁ - g q₂ := by linarith
@@ -6526,7 +6523,7 @@ theorem exists_slide_realization {g : M → ℝ} (hg : MorseStrip I g a b)
 theorem slide_untouched {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientLikeStrip I g a b crit)
     {q₁ q₂ : M} (hq₁ : q₁ ∈ crit) (hq₂ : q₂ ∈ crit) {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
     (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (Ch : D.CollarChart c₂ κ) {η : ℝ}
-    (hCh : D.isSlideChart Ch hq₁ hq₂ ε η ℓ) {K : Set (Fin (n - 1) → ℝ)} (hK : IsCompact K)
+    (hCh : D.isSlideChart Ch hq₁ hq₂ ε η ℓ) {K : Set (Fin (n - 1) → ℝ)}
     (hKU : K ⊆ slideDom (n - 1) η) {H₁ : (Fin (n - 1) → ℝ) → (Fin (n - 1) → ℝ)}
     {Z : (x : M) → TangentSpace I x} (hZ : Ch.realizes K H₁ Z)
     (E : GradientLikeStrip I g a b crit) (hE : ∀ x, E.V x = D.V x + Z x)
@@ -6538,7 +6535,6 @@ theorem slide_untouched {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
           E.leftSphereHit x (ℓ + 1) ε c y = D.leftSphereHit x (ℓ + 1) ε c y) ∧
       ∀ y : EuclideanSpace ℝ (Fin (ℓ + 1)), y ≠ 0 →
         E.leftSphereMap q₂ (ℓ + 1) ε c y = D.leftSphereMap q₂ (ℓ + 1) ε c y := by
-  have _ := hK
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hg.smooth
   have hKCh : K ⊆ Ch.U := by rw [hCh.1]; exact hKU
   obtain ⟨hflowE, hflowTop⟩ := Ch.flow_of_realizes hf hZ hKCh E hE
@@ -6756,7 +6752,7 @@ theorem exists_slideField {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
         E.leftSphereMap q₂ (ℓ + 1) ε c y = D.leftSphereMap q₂ (ℓ + 1) ε c y) ∧
       ∃ ρ > 0, ∀ x (hx : x ∈ crit), g x = g q₁ → x ≠ q₂ → E.noCommon q₂ hq₂ x hx ρ ρ := by
   obtain ⟨c₂, κ, hS, hpc, hLR⟩ := exists_slideSetup hg D hcrit hε hεr hℓ hℓn hq₁ hq₂ hne hk₁ hk₂
-    hac hcq₂ hq₂q₁ hq₁b hunit hslab hidxL hidx hnoc hrmgap hV₀
+    hac hcq₂ hq₂q₁ hq₁b hunit hslab hidx hnoc hrmgap hV₀
   obtain ⟨η, hη, Ch, Ch₂, hCh, hCh₂, htw, hLdisj, K, Hs, hfin, Z, Z₂, hZ, hZ₂, E, E₂, hE, hE₂,
     hEchart, hErm, hE₂chart, hE₂rm⟩ := exists_slide_realization hg D hq₁ hq₂ hS hidxL hpc hLR
   obtain ⟨m, hm, hcl₁, hcl₂⟩ := slide_class_change_pair hg D hcrit hq₁ hq₂ hS Ch Ch₂ hCh hCh₂ htw
@@ -6791,34 +6787,34 @@ theorem exists_slideField {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
     fun x hx hxq _ => (hLR x hx hxq).symm
   rcases hm with hm | hm <;> rcases hδ with hδ | hδ
   · subst hm; subst hδ
-    obtain ⟨hVeq, hhit, hsph⟩ := slide_untouched hg D hq₁ hq₂ hS Ch hCh hK hKU hZ E hE hEchart
+    obtain ⟨hVeq, hhit, hsph⟩ := slide_untouched hg D hq₁ hq₂ hS Ch hCh hKU hZ E hE hEchart
     obtain ⟨ρ, hρ, hnc⟩ := noCommon_after_slide hg.smooth D hε hεr hq₁ hq₂ Ch hCh.1 hCh.2.1 hCh.2.2
-      hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).1) hD hK hKU hH₁K
+      hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).1) hD hKU hH₁K
       hH₁bij (hH₁ η hKU) hZ E hE hEchart hErm
     exact ⟨E, hEchart, hErm, ⟨c₂, κ, hS.hq₂c₂, hS.hc₂q₁, hVeq⟩, hcl₁,
       fun x hx h1 h2 => hhit x hx h1 (hLdisj x hx h1 h2).1, hsph, ρ, hρ, hnc⟩
   · subst hm; subst hδ
     obtain ⟨hVeq, hhit, hsph⟩ :=
-      slide_untouched hg D hq₁ hq₂ hS Ch₂ hCh₂ hK hKU₂ hZ₂ E₂ hE₂ hE₂chart
+      slide_untouched hg D hq₁ hq₂ hS Ch₂ hCh₂ hKU₂ hZ₂ E₂ hE₂ hE₂chart
     obtain ⟨ρ, hρ, hnc⟩ := noCommon_after_slide hg.smooth D hε hεr hq₁ hq₂ Ch₂ hCh₂.1 hCh₂.2.1
-      hCh₂.2.2 hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).2) hD hK
+      hCh₂.2.2 hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).2) hD
       hKU₂ hH₁K hH₁bij (hH₁ (η / 2) hKU₂) hZ₂ E₂ hE₂ hE₂chart hE₂rm
     refine ⟨E₂, hE₂chart, hE₂rm, ⟨c₂, κ, hS.hq₂c₂, hS.hc₂q₁, hVeq⟩, ?_,
       fun x hx h1 h2 => hhit x hx h1 (hLdisj x hx h1 h2).2, hsph, ρ, hρ, hnc⟩
     rw [hcl₂]; abel
   · subst hm; subst hδ
     obtain ⟨hVeq, hhit, hsph⟩ :=
-      slide_untouched hg D hq₁ hq₂ hS Ch₂ hCh₂ hK hKU₂ hZ₂ E₂ hE₂ hE₂chart
+      slide_untouched hg D hq₁ hq₂ hS Ch₂ hCh₂ hKU₂ hZ₂ E₂ hE₂ hE₂chart
     obtain ⟨ρ, hρ, hnc⟩ := noCommon_after_slide hg.smooth D hε hεr hq₁ hq₂ Ch₂ hCh₂.1 hCh₂.2.1
-      hCh₂.2.2 hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).2) hD hK
+      hCh₂.2.2 hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).2) hD
       hKU₂ hH₁K hH₁bij (hH₁ (η / 2) hKU₂) hZ₂ E₂ hE₂ hE₂chart hE₂rm
     refine ⟨E₂, hE₂chart, hE₂rm, ⟨c₂, κ, hS.hq₂c₂, hS.hc₂q₁, hVeq⟩, ?_,
       fun x hx h1 h2 => hhit x hx h1 (hLdisj x hx h1 h2).2, hsph, ρ, hρ, hnc⟩
     rw [hcl₂]; abel
   · subst hm; subst hδ
-    obtain ⟨hVeq, hhit, hsph⟩ := slide_untouched hg D hq₁ hq₂ hS Ch hCh hK hKU hZ E hE hEchart
+    obtain ⟨hVeq, hhit, hsph⟩ := slide_untouched hg D hq₁ hq₂ hS Ch hCh hKU hZ E hE hEchart
     obtain ⟨ρ, hρ, hnc⟩ := noCommon_after_slide hg.smooth D hε hεr hq₁ hq₂ Ch hCh.1 hCh.2.1 hCh.2.2
-      hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).1) hD hK hKU hH₁K
+      hS.hq₂c₂ hS.hc₂q₁ hunit' hS.hdisj (fun x hx h1 h2 => (hLdisj x hx h1 h2).1) hD hKU hH₁K
       hH₁bij (hH₁ η hKU) hZ E hE hEchart hErm
     exact ⟨E, hEchart, hErm, ⟨c₂, κ, hS.hq₂c₂, hS.hc₂q₁, hVeq⟩, hcl₁,
       fun x hx h1 h2 => hhit x hx h1 (hLdisj x hx h1 h2).1, hsph, ρ, hρ, hnc⟩

@@ -101,7 +101,7 @@ theorem preparedFamilyFlowConclusion_of_input
     (h : PreparedFamilyFlowInput (I := I) (Q := Q) (D := D) (a := a) (b := b) B e) :
     PreparedFamilyFlowConclusion (I := I) (Q := Q) (D := D) (a := a) (b := b) B e :=
   fun lambda hlambda hlambda_one prepared hsmooth =>
-    rfs_prepared_family_flow_of_frontier B e prepared hsmooth lambda hlambda hlambda_one
+    rfs_prepared_family_flow_of_frontier B e prepared lambda
       (h.1 lambda hlambda hlambda_one prepared hsmooth)
       (h.2 lambda hlambda hlambda_one prepared hsmooth)
 
@@ -119,7 +119,7 @@ theorem rampFamilyFlowSolutionsFrontier_of_ramp_fronts
       RampFamilyInput (I := I) (M := Q) (D := D) (a := a) (b := b) (N := d) B lambda e) :
     RampFamilyFlowSolutionsFrontier (I := I) (Q := Q) (D := D) (a := a) (b := b) B e :=
   fun lambda hlambda hlambda_one prepared hsmooth =>
-    rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda hlambda_one
+    rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda
       (hcontinuous lambda hlambda hlambda_one prepared hsmooth)
       (hexists lambda hlambda hlambda_one) (hfamily lambda hlambda hlambda_one)
 
@@ -172,8 +172,8 @@ theorem rfs_prepared_family_flow_of_projected_frontier
         ∀ t : Icc a b,
           FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (projected t)) =
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp prepared) :=
-  rfs_prepared_family_flow_of_frontier B e prepared hsmooth lambda hlambda hlambda_one
-    (rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda hlambda_one
+  rfs_prepared_family_flow_of_frontier B e prepared lambda
+    (rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda
       (hcontinuous lambda hlambda hlambda_one prepared hsmooth)
       (hexists lambda hlambda hlambda_one) (hfamily lambda hlambda hlambda_one))
     (hprojected lambda hlambda hlambda_one prepared hsmooth)

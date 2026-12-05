@@ -122,7 +122,7 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_gradient_chartPullback_mul
     fun i =>
       ((hW i).and hPae).mono fun t ht =>
         DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-          hΩ₀ i ((hgrad t).trans ht.2.symm) ht.1
+          i ((hgrad t).trans ht.2.symm) ht.1
   obtain ⟨v, hv⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_Lp_H1_chartPullback_mul_of_weak_partials
       q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ P W hweak

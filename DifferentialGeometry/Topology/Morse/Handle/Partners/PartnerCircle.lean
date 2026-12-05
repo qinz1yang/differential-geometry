@@ -208,7 +208,7 @@ theorem exists_ascending_rightPt (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     have h1 : 2 * ε < D.rm p hp ^ 2 := by linarith only [hε, hεp.2]
     exact h1.le.trans (pow_le_pow_left₀ hrmpos.le hrmR 2)
   obtain ⟨ι, hι, U, g, hU, hg, hTsub⟩ :=
-    Morse.isThin_forall_flow_ne_level hf D hcrit hc hcU (kdn := 2) hdn
+    Morse.isThin_forall_flow_ne_level hf D hc hcU (kdn := 2) hdn
   by_contra hne
   push Not at hne
   have hsub : ∀ y₀ ∈ (D.chart p hp).rightModelSphere ε,
@@ -312,10 +312,10 @@ theorem exists_ascending_rightPt (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
   omega
 
 theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
+    {p : M} (hp : p ∈ crit)
     (hkp : (D.chart p hp).k = 1) {ε c₂ : ℝ} (hε : 0 < ε)
-    (hεp : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2) (hpc : f p + ε < c₂)
-    (hc₂ : c₂ < b) (harms : (D.chart p hp).χ '' (D.chart p hp).leftModelSphere ε ⊆ D.bottom)
+    (hεp : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2)
+    (harms : (D.chart p hp).χ '' (D.chart p hp).leftModelSphere ε ⊆ D.bottom)
     {y₀ : Fin n → ℝ} (hy₀ : y₀ ∈ (D.chart p hp).rightModelSphere ε)
     (hasc : ∃ t, t ≤ 0 ∧ c₂ < f (D.flow t ((D.chart p hp).χ y₀))) :
     ∃ y : ℝ → (Fin n → ℝ), ContDiff ℝ ∞ y ∧ InjOn y (Icc (-1) 1) ∧
@@ -326,9 +326,6 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
       (∃ v, HasDerivAt (fun s => ModelField.scaledNegativePart (D.chart p hp).hk (y s)) v 0 ∧ v ≠ 0) ∧
       (∀ s ∈ Icc (-1 : ℝ) 1, ∃ t, t ≤ 0 ∧ c₂ < f (D.flow t ((D.chart p hp).χ (y s)))) ∧
       ∀ s ∈ Icc (-1 : ℝ) 1, s ≠ 0 → (D.chart p hp).χ (y s) ∈ D.bottom := by
-  have _ := hcrit
-  have _ := hpc
-  have _ := hc₂
   have hfs := hf.smooth
   set d := D.chart p hp with hd
   have hk0 : 0 < d.k := by rw [hkp]; exact Nat.one_pos
@@ -528,13 +525,13 @@ theorem exists_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
       ∀ s ∈ Icc (-1 : ℝ) 1, s ≠ 0 → (D.chart p hp).χ (y s) ∈ D.bottom := by
   obtain ⟨y₀, hy₀, hasc⟩ :=
     exists_ascending_rightPt h5 hf D hcrit hp hkp hε hεp hpc hc₂ hcU hdn
-  exact exists_arc_of_rightPt hf D hcrit hp hkp hε hεp hpc hc₂ harms hy₀ hasc
+  exact exists_arc_of_rightPt hf D hp hkp hε hεp harms hy₀ hasc
 
 theorem meetsRightOnce_of_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {p : M} (hp : p ∈ crit) {ε c : ℝ} (hε : 0 < ε)
     (hεp : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2) (hpc : f p + ε ≤ c)
     (hcb : c ≤ b) {γ : ℝ → M} (hper : Periodic γ 1) (hlev : ∀ t, f (γ t) = c)
-    (hfree : ∀ t, descendsFreely D (c - (f p + ε)) (γ t)) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 2)
+    (hfree : ∀ t, descendsFreely D (c - (f p + ε)) (γ t)) {δ : ℝ} (hδ : 0 < δ)
     {y : ℝ → (Fin n → ℝ)} (hy : ∀ s ∈ Icc (-1 : ℝ) 1, morseNorm n (y s) < D.rm p hp)
     (hy0 : negPart (D.chart p hp).hk (y 0) = 0)
     (hJ : ∃ v, HasDerivAt (fun s => ModelField.scaledNegativePart (D.chart p hp).hk (y s)) v 0 ∧ v ≠ 0)
@@ -542,7 +539,6 @@ theorem meetsRightOnce_of_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hbot : ∀ s ∈ Icc (-1 : ℝ) 1, s ≠ 0 → (D.chart p hp).χ (y s) ∈ D.bottom)
     (hrest : ∀ t ∈ Icc δ (1 - δ), γ t ∈ D.bottom) :
     meetsRightOnce D p hp ε c γ := by
-  have _ := hδ'
   have hT : 0 ≤ c - (f p + ε) := by linarith
   have hfp := D.f_mem_Ioo p hp
   have hrmR := (D.hrm p hp).2
@@ -745,7 +741,7 @@ theorem exists_level_arc_loop (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
       rw [hχ]; exact hKc
     exact (D'.continuous_flow (-T)).comp_continuousOn this
   obtain ⟨γ₀, hγ₀, hper, hlev, harc, hbot⟩ :=
-    DifferentialGeometry.Topology.Morse.exists_level_loop_through_arc h5 hf D' hcrit hc hcU' hdn' hV₀ hA hAc
+    DifferentialGeometry.Topology.Morse.exists_level_loop_through_arc h5 hf D' hc hcU' hdn' hV₀ hA hAc
       (hbotflow 1 (right_mem_Icc.2 (by norm_num)) one_ne_zero)
       (hbotflow (-1) (left_mem_Icc.2 (by norm_num)) (by norm_num))
   refine ⟨D', fun x hx => ⟨(hch x hx).1, (hch x hx).2.1, (hch x hx).2.2.1, (hch x hx).2.2.2.1,
@@ -1139,7 +1135,7 @@ theorem exists_loop_of_level_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (hbotiff _).2 (hγbot t ⟨ht.1, by linarith only [ht.2]⟩)
   have hmeet : meetsRightOnce D₂ p hp ε c₂ (fun θ => h' θ 0) :=
     meetsRightOnce_of_arc hfs D₂ hp hε hεp₂ hpc.le hc₂.le hγper hγlev hfree
-      (by norm_num : (0 : ℝ) < 1 / 32) (by norm_num) hy₂ hy0₂ hJ₂ harc₂ hbot₂ hrest₂
+      (by norm_num : (0 : ℝ) < 1 / 32) hy₂ hy0₂ hJ₂ harc₂ hbot₂ hrest₂
   refine ⟨D₂, fun x hx => ⟨(hch₂ x hx).1, (hch₂ x hx).2.1, (hch₂ x hx).2.2.1,
     (hch₂ x hx).2.2.2.1, (hch₂ x hx).2.2.2.2.1⟩, hrm₂, fun θ => h' θ 0, hloop, hfree, hmeet⟩
 
@@ -1199,12 +1195,9 @@ theorem exists_loop_config [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip
     (hidx : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x →
       0 < morseIndex I f x ∧ morseIndex I f x < n)
     (hV₀ : ConnectedSpace (f ⁻¹' {a})) {p : M}
-    (hp : f p ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p ∧ morseIndex I f p = 1)
-    (htop : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → morseIndex I f x = 1 → x ≠ p →
-      f x < f p) :
+    (hp : f p ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p ∧ morseIndex I f p = 1) :
     isLoopConfig I f a b p := by
   classical
-  have _ := htop
   set crit : Finset M := (hf.finite_critical.subset fun x hx =>
     ⟨Ioo_subset_Icc_self hx.1, hx.2⟩ :
       {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}.Finite).toFinset with hcritdef

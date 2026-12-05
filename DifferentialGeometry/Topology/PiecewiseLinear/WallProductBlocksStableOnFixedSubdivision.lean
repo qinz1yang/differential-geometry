@@ -258,20 +258,19 @@ theorem wallProductBlocks_stable_on_fixedSubdivision [CompactSpace M] (D : Singu
     {η κ δ ε τ₀ : ℝ} (i₀ : ι)
     (hsys : IsCommonWallSystem Q ρ Cf Bf BdM C ecf ℓf Eb Eb')
     (hloc : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, InjOn (⇑D) U)
-    (hfiber : ∀ y, (D.domain ∩ ⇑D ⁻¹' {y}).encard ≤ 2)
     (hproper : D.domain ∩ ⇑D ⁻¹' BdM = frontier D.domain)
     (hmapC : MapsTo (⇑D) D.domain C) (hZclosed : IsClosed Z)
-    (hVopen : IsOpen V) (hVec : closure V ⊆ (ecf i₀).source) (hWV : closure W ⊆ V)
+    (hVec : closure V ⊆ (ecf i₀).source)
     (hVE : closure V ⊆ interior (Eb i₀))
     (Rc Lc Ac R T : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     {Ω Nb : Set (EuclideanSpace ℝ (Fin 2))}
-    (hRfin : Rc.faces.Finite) (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
+    (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
     (hLspace : Lc.space = Rc.space ∩ frontier D.domain)
-    (hΩ : IsOpen Ω) (hΩcover : D.domain ∩ ⇑D ⁻¹' closure W ⊆ Ω)
+    (hΩ : IsOpen Ω)
     (hΩR : D.domain ∩ Ω ⊆ Rc.space) (hNb : IsOpen Nb) (hNbfr : Rc.space \ Ω ⊆ Nb)
     (hNbA : Rc.space ∩ Nb ⊆ Ac.space)
     (hsub : IsSubdivision R Rc) (hRsfin : R.faces.Finite)
-    (hκ : 0 < κ) (hδ : 0 < δ) (hε : 0 < ε) (hτ₀ : 0 < τ₀)
+    (hκ : 0 < κ) (hδ : 0 < δ) (hτ₀ : 0 < τ₀)
     (hlinear : ∀ s ∈ R.faces,
       ∃ A : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3),
         EqOn (fun x => ecf i₀ (D x)) A (convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin 2)))))
@@ -280,8 +279,6 @@ theorem wallProductBlocks_stable_on_fixedSubdivision [CompactSpace M] (D : Singu
         ∀ y, (D.domain ∩ g ⁻¹' {y}).encard ≤ 2)
     (hconv : ∀ x ∈ Rc.space, ∀ z : EuclideanSpace ℝ (Fin 3),
       dist z (ecf i₀ (D x)) < ε → z ∈ ⇑(ecf i₀) '' V ∧ dist ((ecf i₀).symm z) (D x) < δ)
-    (hactive : ∀ x ∈ Rc.space, ∀ z : EuclideanSpace ℝ (Fin 3),
-      dist z (ecf i₀ (D x)) < ε → (ecf i₀).symm z ∈ closure W → x ∈ Rc.space \ Ac.space)
     (hKcpt : IsCompact Kt) (hKV : Kt ⊆ V) (hDKt : ⇑D '' Rc.space ⊆ interior Kt)
     (hwp : HasWallProductBlocks (⇑D) D.domain ecf ℓf Eb BdM C Q ρ Z η) :
     ∃ τ : ℝ, 0 < τ ∧ τ ≤ τ₀ ∧
@@ -300,13 +297,6 @@ theorem wallProductBlocks_stable_on_fixedSubdivision [CompactSpace M] (D : Singu
         HasWallProductBlocks (regionGluedMap D (ecf i₀) R φ Rc) D.domain ecf ℓf Eb BdM C
           Q ρ Z (η / 2) := by
   classical
-  let _ := hfiber
-  let _ := hWV
-  let _ := hRfin
-  let _ := hΩcover
-  let _ := hε
-  let _ := hactive
-  let _ := hVopen
   obtain ⟨hη, N, m, j, A, r, tlo, SA, SB, a, b, La, Lb, hNo, hZN, hcov, hEb, hblk⟩ := hwp
   obtain ⟨N', hN'o, hZN', hclN'⟩ := normal_exists_closure_subset hZclosed hNo hZN
   have : Finite R.faces := hRsfin.to_subtype

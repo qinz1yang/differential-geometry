@@ -113,7 +113,6 @@ theorem restrictSubset_pull
     {U V : Opens M} (hVU : V ≤ U)
     [T2Space U]
     [T2Space V]
-    [SigmaCompactSpace (nestedOpen (M := M) (U := U) (V := V))]
     (g : SmoothRiemannianMetric I U) :
     g.restrictOpenOfSubset (I := I) hVU =
       Diffeomorph.pullbackMetric (I := I)

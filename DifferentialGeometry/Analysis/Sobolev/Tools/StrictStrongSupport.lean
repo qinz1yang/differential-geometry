@@ -451,7 +451,7 @@ theorem exists_strict_strong_support_approx
     · rw [norm_iteratedFDeriv_one]; exact hC_grad_on_Ωα y hy
   obtain ⟨K_leib, hK_leib_pos, hK_leib_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one
-      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hp_top hΩα_open hηE_smooth
+      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hΩα_open hηE_smooth
       hC_nonneg hηE_iter_bound
   refine ⟨K_α, hK_compact, hK_chart, h_tsupp_in_int_K, ?_⟩
   intro u hu ε_per hε_per

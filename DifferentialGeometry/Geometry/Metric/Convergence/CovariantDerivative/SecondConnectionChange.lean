@@ -56,7 +56,6 @@ private theorem covStepDiff2_opLeibniz
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem field1_eq_mcd1
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
     (g₁ g₂ : SmoothRiemannianMetric I M) :
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂)
@@ -139,7 +138,6 @@ private theorem nabla4_eq_mcd3
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem nabla2_eq_mcd1
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     (g₁ g₂ : SmoothRiemannianMetric I M)
     (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin 2 → TangentSpace I x) :
@@ -1388,7 +1386,7 @@ private theorem covStep2_diffStep_split
       simp only [Finset.sum_apply]
     rw [hneg,
       mvfderiv_neg_at (I := I) (U x)
-        (MDifferentiableAt.sum (t := Finset.univ) (fun a _ => hT1 a)),
+        ,
       mvfderiv_finset_sum_at (I := I) Finset.univ _ (U x) (fun a _ => hT1 a)]
   have e2 : mvfderiv (I := I)
         (fun y : M => ∑ a : Fin s, covStep (I := I) g₂ s S y

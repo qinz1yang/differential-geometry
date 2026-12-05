@@ -447,10 +447,9 @@ theorem f_flow_mem_uIcc_of_mem_uIcc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x :
     have := hanti h2
     simpa using this
 
-theorem f_flow_eq_sub (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} {T : ℝ} (hT : 0 ≤ T)
+theorem f_flow_eq_sub (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} {T : ℝ}
     (hstay : ∀ s ∈ Icc 0 T, D.flow s x ∈ D.unitRegion) :
     ∀ s ∈ Icc 0 T, f (D.flow s x) = f x - s := by
-  have _ := hT
   intro s hs
   have := f_eq_sub_of_integralCurve_on_set f hf D.V D.unitRegion
     (fun y hy => D.dfV_eq_neg_one_of_mem_unitRegion hy) (D.isMIntegralCurve_flow x) hs.1
@@ -465,7 +464,7 @@ theorem f_flow_eq_sub_neg (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} {T : �
     intro u hu
     rw [hy, flow_flow]
     exact hstay _ ⟨by linarith [hu.1], by linarith [hu.2]⟩
-  have h := f_flow_eq_sub hf hT hstay'
+  have h := f_flow_eq_sub hf hstay'
   have hT' := h T (right_mem_Icc.2 hT)
   rw [hy, flow_flow, neg_add_cancel, flow_zero] at hT'
   intro s hs
@@ -482,7 +481,7 @@ theorem f_flow_eq_sub_of_avoid_uIcc' (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x 
     ⟨uIcc_subset_Icc hx hs (f_flow_mem_uIcc_of_mem_uIcc hf x hu), havoid u hu⟩
   rcases le_or_gt 0 s with h0 | h0
   · rw [uIcc_of_le h0] at hstay ⊢
-    exact f_flow_eq_sub hf h0 hstay
+    exact f_flow_eq_sub hf hstay
   · rw [uIcc_of_ge h0.le] at hstay ⊢
     have := f_flow_eq_sub_neg hf (T := -s) (by linarith) (by rwa [neg_neg])
     rwa [neg_neg] at this
@@ -499,7 +498,7 @@ theorem f_flow_eq_sub_of_avoid_uIcc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x :
       · left; constructor <;> linarith) (f_flow_mem_uIcc hf x u)), havoid u hu⟩
   rcases le_or_gt 0 T with h0 | h0
   · rw [uIcc_of_le h0] at hstay ⊢
-    exact f_flow_eq_sub hf h0 hstay
+    exact f_flow_eq_sub hf hstay
   · rw [uIcc_of_ge h0.le] at hstay ⊢
     have := f_flow_eq_sub_neg hf (T := -T) (by linarith) (by rwa [neg_neg])
     rwa [neg_neg] at this

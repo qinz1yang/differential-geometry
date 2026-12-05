@@ -58,7 +58,7 @@ noncomputable def timeH1BlockTransport
 
 @[simp] theorem timeH1BlockTransport_initial
     {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y] {Tt : ℝ}
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
     (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
     (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖) (u : timeH1 X Tt) :
     (timeH1BlockTransport Li Ld hInitial hDeriv u).initial = Li u.initial := by
@@ -66,7 +66,7 @@ noncomputable def timeH1BlockTransport
 
 @[simp] theorem timeH1BlockTransport_deriv
     {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y] {Tt : ℝ}
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
     (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
     (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖) (u : timeH1 X Tt) :
     (timeH1BlockTransport Li Ld hInitial hDeriv u).deriv = Ld u.deriv := by

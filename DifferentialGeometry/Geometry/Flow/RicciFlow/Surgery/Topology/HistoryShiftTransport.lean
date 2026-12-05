@@ -194,12 +194,9 @@ def pullTrace {K J : ObservedHistory.{u}} {off : ℕ}
     · exact (castPoint_heq _ _).symm
     · exact (castPoint_heq _ _).symm
 
-def backwardPointTraceShiftEquiv {K J : ObservedHistory.{u}} {c : ℝ} {off : ℕ}
+def backwardPointTraceShiftEquiv {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount)
-    (htime : ∀ j : Fin (K.eventCount + 1), J.time (shiftIndex hcount j) = K.time j + c)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
-    (hmetric : ∀ (j : Fin (K.eventCount + 1)) (s : ℝ), s ∈ K.stageDomain j →
-      HEq (J.stageMetric (shiftIndex hcount j) (s + c)) (K.stageMetric j s))
     (hcross : ∀ (i : Fin K.eventCount)
       {p : (K.stage i.castSucc).Carrier} {q : (K.stage i.succ).Carrier}
       {p' : (J.stage (shiftEvent hcount i).castSucc).Carrier}
@@ -213,8 +210,6 @@ def backwardPointTraceShiftEquiv {K J : ObservedHistory.{u}} {c : ℝ} {off : �
       BackwardPointTrace J (shiftIndex hcount first) (shiftIndex hcount last)
         ((shiftIndex_le_iff hcount first last).mpr hle)
         ((hstage last).symm ▸ p : (J.stage (shiftIndex hcount last)).Carrier) := by
-  have _ := htime
-  have _ := hmetric
   exact
     { toFun := pushTrace hcount hstage hcross hle
       invFun := pullTrace hcount hstage hcross hle
@@ -357,12 +352,9 @@ theorem sliceMetric_shift_heq {K J : ObservedHistory.{u}} {c : ℝ} {off : ℕ}
   rw [activeStage_shift_eq hcount htime hhor t]
   exact hmetric (K.activeStage t) t (K.activeStage_mem t)
 
-theorem backwardPointTraceShiftEquiv_point_heq {K J : ObservedHistory.{u}} {c : ℝ} {off : ℕ}
+theorem backwardPointTraceShiftEquiv_point_heq {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount)
-    (htime : ∀ j : Fin (K.eventCount + 1), J.time (shiftIndex hcount j) = K.time j + c)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
-    (hmetric : ∀ (j : Fin (K.eventCount + 1)) (s : ℝ), s ∈ K.stageDomain j →
-      HEq (J.stageMetric (shiftIndex hcount j) (s + c)) (K.stageMetric j s))
     (hcross : ∀ (i : Fin K.eventCount)
       {p : (K.stage i.castSucc).Carrier} {q : (K.stage i.succ).Carrier}
       {p' : (J.stage (shiftEvent hcount i).castSucc).Carrier}
@@ -373,7 +365,7 @@ theorem backwardPointTraceShiftEquiv_point_heq {K J : ObservedHistory.{u}} {c : 
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K first last hle p)
     (j : Fin (K.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
-    HEq ((backwardPointTraceShiftEquiv hcount htime hstage hmetric hcross
+    HEq ((backwardPointTraceShiftEquiv hcount hstage hcross
         first last hle p B).point (shiftIndex hcount j)
         ((shiftIndex_le_iff hcount first j).mpr hf)
         ((shiftIndex_le_iff hcount j last).mpr hl)) (B.point j hf hl) :=
@@ -385,8 +377,6 @@ def backwardPointTraceShiftTimeEquiv {K J : ObservedHistory.{u}} {c : ℝ} {off 
     (hcount : J.eventCount = off + K.eventCount)
     (htime : ∀ j : Fin (K.eventCount + 1), J.time (shiftIndex hcount j) = K.time j + c)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
-    (hmetric : ∀ (j : Fin (K.eventCount + 1)) (s : ℝ), s ∈ K.stageDomain j →
-      HEq (J.stageMetric (shiftIndex hcount j) (s + c)) (K.stageMetric j s))
     (hcross : ∀ (i : Fin K.eventCount)
       {p : (K.stage i.castSucc).Carrier} {q : (K.stage i.succ).Carrier}
       {p' : (J.stage (shiftEvent hcount i).castSucc).Carrier}
@@ -402,7 +392,7 @@ def backwardPointTraceShiftTimeEquiv {K J : ObservedHistory.{u}} {c : ℝ} {off 
         (J.activeStage_mono ((shiftTime_le_iff hcount htime hhor a t).mpr hat))
         ((stageAt_shift_eq hcount htime hstage hhor t).symm ▸ p :
           (J.stageAt (shiftTime hcount htime hhor t)).Carrier) :=
-  (backwardPointTraceShiftEquiv hcount htime hstage hmetric hcross
+  (backwardPointTraceShiftEquiv hcount hstage hcross
       (K.activeStage a) (K.activeStage t) (K.activeStage_mono hat) p).trans
     (DifferentialGeometry.RicciFlow.Surgery.traceIndexEquiv (activeStage_shift_eq hcount htime hhor a)
       (activeStage_shift_eq hcount htime hhor t) _ _ _ _
@@ -413,8 +403,6 @@ theorem backwardPointTraceShiftTimeEquiv_point_heq {K J : ObservedHistory.{u}} {
     (hcount : J.eventCount = off + K.eventCount)
     (htime : ∀ j : Fin (K.eventCount + 1), J.time (shiftIndex hcount j) = K.time j + c)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
-    (hmetric : ∀ (j : Fin (K.eventCount + 1)) (s : ℝ), s ∈ K.stageDomain j →
-      HEq (J.stageMetric (shiftIndex hcount j) (s + c)) (K.stageMetric j s))
     (hcross : ∀ (i : Fin K.eventCount)
       {p : (K.stage i.castSucc).Carrier} {q : (K.stage i.succ).Carrier}
       {p' : (J.stage (shiftEvent hcount i).castSucc).Carrier}
@@ -427,7 +415,7 @@ theorem backwardPointTraceShiftTimeEquiv_point_heq {K J : ObservedHistory.{u}} {
     (B : BackwardPointTrace K (K.activeStage a) (K.activeStage t)
       (K.activeStage_mono hat) p)
     (s : Icc (0 : ℝ) K.horizon) (has : a ≤ s) (hst : s ≤ t) :
-    HEq ((backwardPointTraceShiftTimeEquiv hcount htime hstage hmetric hcross
+    HEq ((backwardPointTraceShiftTimeEquiv hcount htime hstage hcross
         hhor a t hat p B).point
       (J.activeStage (shiftTime hcount htime hhor s))
       (J.activeStage_mono ((shiftTime_le_iff hcount htime hhor a s).mpr has))
@@ -436,7 +424,7 @@ theorem backwardPointTraceShiftTimeEquiv_point_heq {K J : ObservedHistory.{u}} {
   unfold backwardPointTraceShiftTimeEquiv
   exact (traceIndexEquiv_point_heq _ _ _ _ _ _ _ _
     (activeStage_shift_eq hcount htime hhor s) _ _ _ _).trans
-    (backwardPointTraceShiftEquiv_point_heq hcount htime hstage hmetric hcross B _ _ _)
+    (backwardPointTraceShiftEquiv_point_heq hcount hstage hcross B _ _ _)
 
 theorem backwardPointTraceShiftTimeEquiv_isRmControlled {K J : ObservedHistory.{u}}
     {c : ℝ} {off : ℕ}
@@ -457,7 +445,7 @@ theorem backwardPointTraceShiftTimeEquiv_isRmControlled {K J : ObservedHistory.{
     (B : BackwardPointTrace K (K.activeStage a) (K.activeStage t)
       (K.activeStage_mono hat) p)
     (r : ℝ) (hB : B.isRmControlled (hat := hat) r) :
-    (backwardPointTraceShiftTimeEquiv hcount htime hstage hmetric hcross
+    (backwardPointTraceShiftTimeEquiv hcount htime hstage hcross
       hhor a t hat p B).isRmControlled
       (hat := (shiftTime_le_iff hcount htime hhor a t).mpr hat) r := by
   apply controlled_of_regular _ r
@@ -484,7 +472,7 @@ theorem backwardPointTraceShiftTimeEquiv_isRmControlled {K J : ObservedHistory.{
   have hn := normSq_eq_of_metric_heq (stageAt_shift_eq hcount htime hstage hhor v)
     (sliceMetric_shift_heq hcount htime hmetric hhor v)
     (backwardPointTraceShiftTimeEquiv_point_heq (hat := hat)
-      hcount htime hstage hmetric hcross hhor B v hav hvt)
+      hcount htime hstage hcross hhor B v hav hvt)
   have hb := hB.1 v hav hvt
   rw [← hn] at hb
   clear_value v
@@ -525,7 +513,7 @@ theorem isParabolicallyRmControlledBall_shift {K J : ObservedHistory.{u}} {c : �
     have he : ((stageAt_shift_eq hcount htime hstage hhor t).symm ▸ x :
         (J.stageAt (shiftTime hcount htime hhor t)).Carrier) = y :=
       eq_of_heq ((castPoint_heq _ x).trans (castPoint_heq _ y))
-    exact he ▸ ⟨backwardPointTraceShiftTimeEquiv hcount htime hstage hmetric hcross
+    exact he ▸ ⟨backwardPointTraceShiftTimeEquiv hcount htime hstage hcross
         hhor a t hat x B,
       backwardPointTraceShiftTimeEquiv_isRmControlled hcount htime hstage hmetric hcross
         hhor B r hB⟩

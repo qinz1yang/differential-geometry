@@ -122,7 +122,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
     have hc := ae_restrict_of_ae (s := Icc a b)
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
     filter_upwards [hH k i, hc] with t ht hct
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ i
+    exact hasWeakPartialDeriv_congr_ae i
       (Filter.EventuallyEq.symm (ae_restrict_of_ae_restrict_of_subset hsub hct)) ht
   have hspace (i) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →

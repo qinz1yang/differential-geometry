@@ -67,7 +67,7 @@ private lemma chartPushed_mul_eq_mul_chartPushed_of_eq_one_on_tsupport
 
 private lemma per_chart_mul_smooth_bound
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞)) (α : M)
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (α : M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     ∃ K_α : ℝ, 0 ≤ K_α ∧
       ∀ {v : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ v →
@@ -105,7 +105,7 @@ private lemma per_chart_mul_smooth_bound
     hCα_bound j hj y
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one
-      (d := Module.finrank ℝ E) (k := 1) (le_refl _) hp_one hp_top hΩ_open
+      (d := Module.finrank ℝ E) (k := 1) (le_refl _) hp_one hΩ_open
       hη_smooth_top hCα_nn hCα_on_Ω
   refine ⟨K, hK_pos.le, ?_⟩
   intro v hv
@@ -185,7 +185,7 @@ theorem wkpNormChart_one_mul_le_of_contMDiff
               (chartPushed (I := I) (M := M)
                 (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v)
               (chartTargetEuclid (I := I) (M := M) α) := fun α _ =>
-    per_chart_mul_smooth_bound (I := I) (M := M) hp_enn_one hp_enn_top α hu
+    per_chart_mul_smooth_bound (I := I) (M := M) hp_enn_one α hu
   set Kfun : M → ℝ := fun α =>
     if hα : α ∈ S then Classical.choose (h_per_α α hα) else 0 with hKfun_def
   have hKfun_eq_of_mem : ∀ α (hα : α ∈ S), Kfun α = Classical.choose (h_per_α α hα) := by

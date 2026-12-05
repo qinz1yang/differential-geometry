@@ -379,7 +379,6 @@ theorem pinchQuotient_initial_continuous
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (epsilon : Real)
@@ -410,7 +409,6 @@ theorem pinchQuotient_initial_bound
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (epsilon : Real)
@@ -595,7 +593,6 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     {omega T epsilon C : Real} (h0ω : 0 < omega)
@@ -993,10 +990,6 @@ theorem exists_pinching_estimate_of_smooth_solution
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (1 : WithTop ℕ∞) E
-      (TangentSpace I : M -> Type _) I]
-    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E
-      (TangentSpace I : M -> Type _) I]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     {omega : Real} (h0ω : 0 < omega)
@@ -1082,7 +1075,6 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless]
-    [IsManifold I 2 M] [IsManifold I 3 M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (1 : WithTop ℕ∞) E
       (TangentSpace I : M -> Type _) I]

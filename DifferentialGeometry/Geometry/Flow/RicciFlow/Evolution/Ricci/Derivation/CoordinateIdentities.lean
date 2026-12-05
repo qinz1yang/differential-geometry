@@ -274,14 +274,12 @@ omit [SigmaCompactSpace M] in
 theorem coordBianchiTr
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
     (x₀ : M) :
     ContractedBianchiTraceInFrameOnLocal
       (D := D) (M := M) (coordInv (I := I) S x₀)
       (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀))
       (coordinateFrameSet (I := I) x₀) := by
   classical
-  have _ := hS
   intro t x hx j
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x₀
   let basis := hframe.toBasisAt hx
@@ -323,7 +321,6 @@ omit [SigmaCompactSpace M] in
 theorem coordBianchiOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
     (x₀ : M) :
     DifferentiatedContractedBianchiInFrameOnLocal
       (D := D) (M := M) (coordInv (I := I) S x₀)
@@ -337,7 +334,7 @@ theorem coordBianchiOn
       ContractedBianchiTraceInFrameOnLocal
         (D := D) (M := M) gInv nablaRic u := by
     simpa [gInv, nablaRic, frame, u] using
-      coordBianchiTr (I := I) S hS x₀
+      coordBianchiTr (I := I) S x₀
   exact
     differentiatedContractedBianchiInFrameOnLocal_of_regular
       (I := I) S gInv frame
@@ -472,12 +469,10 @@ omit [SigmaCompactSpace M] in
 theorem coordHessOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
     (x₀ : M) :
     HessSymmLocal
       (D := D) (M := M) (coordInv (I := I) S x₀)
       (coordNab2Ric (I := I) S x₀) ({x₀} : Set M) := by
-  have _ := hS
   intro t x hx i j
   have hx' : x = x₀ := by simpa using hx
   subst x
@@ -487,7 +482,6 @@ omit [SigmaCompactSpace M] in
 theorem coordCommAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
     (x₀ : M) :
     RicciContractedCommutatorsInFrameOnLocal
       (I := I) S S.base.rm04 (coordInv (I := I) S x₀)
@@ -501,10 +495,10 @@ theorem coordCommAt
   have hbianchiOn :
       DifferentiatedContractedBianchiInFrameOnLocal
         (D := D) (M := M) gInv nabla2Ric u := by
-    simpa [gInv, nabla2Ric, u] using coordBianchiOn (I := I) S hS x₀
+    simpa [gInv, nabla2Ric, u] using coordBianchiOn (I := I) S x₀
   have hHessOn :
       HessSymmLocal (D := D) (M := M) gInv nabla2Ric ({x₀} : Set M) := by
-    simpa [gInv, nabla2Ric] using coordHessOn (I := I) S hS x₀
+    simpa [gInv, nabla2Ric] using coordHessOn (I := I) S x₀
   have hbianchi :
       DifferentiatedContractedBianchiInFrameOnLocal
         (D := D) (M := M) gInv nabla2Ric ({x₀} : Set M) := by
@@ -947,7 +941,7 @@ theorem coordRicciEvolution
       RicciContractedCommutatorsInFrameOnLocal
         (I := I) S S.base.rm04 gInv frame ({x₀} : Set M) nabla2Ric := by
     simpa [gInv, frame, nabla2Ric] using
-      coordCommAt (I := I) S hS x₀
+      coordCommAt (I := I) S x₀
   have hEvolution :
       RicciEvolutionEquationInFrameOnLocal
         (I := I) S S.base.rm04 gInv frame ({x₀} : Set M)

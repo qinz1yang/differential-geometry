@@ -326,7 +326,7 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
   have hregular : Icc a b ⊆ D.regular := fun t ht => hreg ⟨hbuffer.trans_le ht.1, ht.2⟩
   have hcomplete : RiemannianMetricComplete (S₁.base.metric a) :=
     complete_of_ricBound S₁ hS₁ hslab hreg
-      (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K₁) (by positivity)
+      (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K₁)
       (fun t ht x v => ricci_quadratic_form_bound_of_solution_curvature_bound S₁ x v (hcurv₁ t ht x))
       hcomplete₁ ⟨hbuffer.le, hab.le⟩
   let F : PointedFlowData (I := I) D := {

@@ -106,16 +106,15 @@ end General
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_annular_split_ball
-    (M C Δ D₁ D₂ Ω : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
-    (hM : IsOpen M) (hCM : C ⊆ M) (hC : IsClosed (((↑) : M → E3) ⁻¹' C))
-    (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ) (hΔC : Δ ⊆ C)
+    (C Δ D₁ D₂ Ω : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
+    (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ)
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
     (hmeet : D₁ ∩ D₂ = Δ) (hDC : D₁ ∪ D₂ ⊆ C)
     (hnear : D₁ ∪ D₂ ∈ 𝓝ˢ[C] Δ)
     (hΔ₁ : Δ ⊆ D₁ \ r₁ '' stdSimplexBoundary 2)
     (hΔ₂ : Δ ⊆ D₂ \ r₂ '' stdSimplexBoundary 2)
-    (hΩ : IsOpen Ω) (hΔΩ : Δ ⊆ Ω) (hΩM : Ω ⊆ M) :
+    (hΩ : IsOpen Ω) (hΔΩ : Δ ⊆ Ω) :
     ∃ (A₁ Δ₁ J₁ Q O J S : Set E3) (r' : (Fin 3 → ℝ) → E3) (ψ : E3 × ℝ → E3),
       IsPLAnnulusWithEnds A₁ (r '' stdSimplexBoundary 2) J₁ ∧
       A₁ ⊆ D₁ ∩ Ω ∧ A₁ ∩ Δ = r '' stdSimplexBoundary 2 ∧
@@ -127,11 +126,6 @@ theorem exists_annular_split_ball
       frontier Q \ ((C \ (A₁ \ (r '' stdSimplexBoundary 2 ∪ J₁))) ∪ Δ₁) =
         ψ '' (J ×ˢ Ioo (0 : ℝ) 1) ∧
       Disjoint (ψ '' (J ×ˢ Ioo (0 : ℝ) 1)) C := by
-  let _ := hM
-  let _ := hCM
-  let _ := hC
-  let _ := hΔC
-  let _ := hΩM
   have hD₁ball : IsPLBall 2 D₁ := ⟨r₁, hr₁⟩
   have hD₂ball : IsPLBall 2 D₂ := ⟨r₂, hr₂⟩
   have hΔball : IsPLBall 2 Δ := ⟨r, hr⟩

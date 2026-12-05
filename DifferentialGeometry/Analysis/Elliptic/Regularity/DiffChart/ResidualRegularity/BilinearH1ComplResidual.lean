@@ -338,7 +338,6 @@ theorem memW1p_fChartResidual_of_wkpNorm_cauchy_and_lim_eq
   classical
   obtain ⟨F_lim, h_F_lim_w1p, _h_F_lim_tendsto, h_F_lim_aeEq⟩ := h_lim_eq
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
     h_F_lim_aeEq).mp h_F_lim_w1p
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -389,7 +388,6 @@ theorem memW1p_fChartResidual_of_wkpNorm_cauchy_identification
     (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p).mp hF_lim_memWkp
   have hF_lim_aeEq := h_identification F_lim hF_lim_W1p hF_lim_tendsto
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
     hF_lim_aeEq).mp hF_lim_W1p
 
 private noncomputable def diffChartBilinearH1ComplDataOfSmoothResidualApproximation

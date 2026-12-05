@@ -192,7 +192,6 @@ theorem exists_lowered_stage (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
   have hρsq : ρ ^ 2 = d := Real.sq_sqrt hd0.le
   obtain ⟨D₁, hresc₁, hχ₁, hr₁, -⟩ := GradientLikeStrip.exists_shrink_field hg₁s D'
     hε₁0 hρ0 (by rw [hρsq]; linarith)
-    (fun x hx => by linarith [(hεr' x hx).2])
   have hχ₁B : ∀ x (hx : x ∈ B.crit), (D₁.chart x hx).χ = (B.D.chart x hx).χ ∧
       (D₁.chart x hx).k = (B.D.chart x hx).k := fun x hx =>
     ⟨(hχ₁ x hx).1.trans (hχ' x hx).1, (hχ₁ x hx).2.1.trans (hχ' x hx).2.1⟩
@@ -344,7 +343,7 @@ theorem exists_lowered_stage (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
           rw [uIcc_of_ge (by rw [hfq]; linarith)] at hy
           exact hU y hy) ⟨_, ⟨_, hmem, rfl⟩, rfl⟩
       exact le_of_eq hsub'
-    rw [GradientLikeStrip.leftSphereHit_eq_of_rescale hf.smooth hg₁s B.D D₁ hresc hχ₁B hqc hk hBε
+    rw [GradientLikeStrip.leftSphereHit_eq_of_rescale hf.smooth B.D D₁ hresc hχ₁B hqc hk hBε
       hε₁0 (by linarith [hεr₀ q hqc]) (by linarith [(hεr₁ q hqc).2]) (by rw [hfq]; linarith)
       (by rw [hg₁q]; linarith) hsub hreach y hy]
     exact GradientLikeStrip.leftSphereHit_eq_leftSphereMap hf.smooth B.D hqc hk hBε
@@ -535,7 +534,7 @@ theorem exists_merged_stage (B : BlockConfig I f a b ℓ) {q₂ : M} (hq₂ : q�
         exact hlev₀ y ⟨by linarith [hy.1], hy.2⟩
       rw [← GradientLikeStrip.leftSphereHit_eq_leftSphereMap hg.smooth D₀ hqc hμ₀ hε₀
         (by linarith [hrm₀ q hqc]) hac (by rw [hgq]; exact hcβ₀) hU₀ y hy]
-      refine (GradientLikeStrip.leftSphereHit_eq_of_rescale hg.smooth hg₁.smooth D₀ E hresc₂
+      refine (GradientLikeStrip.leftSphereHit_eq_of_rescale hg.smooth D₀ E hresc₂
         hχ₂ hqc hμ₀ hε₀ hε₁ (by linarith [hrm₀ q hqc]) (by linarith [(hεr q hqc).2])
         (by rw [hgq]; exact hcβ₀) (by rw [hqβ]; linarith) hsub ?_ y hy).symm
       intro w hw
@@ -915,7 +914,7 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
   have hcβ₀ := B₀.hcβ
   have hβb₀ := B₀.hβb
   have hε₀ := B₀.hε
-  obtain ⟨-, hind⟩ := GradientLikeStrip.slab_discClass_basis hf.smooth B₀.D B₀.hcrit B₀.hε
+  obtain ⟨-, hind⟩ := GradientLikeStrip.slab_discClass_basis hf.smooth B₀.D B₀.hε
     (fun x hx => ⟨B₀.hr₀ x hx, B₀.hrm x hx⟩) (t := a) (τ := B₀.α) (t' := B₀.c) le_rfl
     (by rw [hεB₀, hα₀]; exact hε₁a) hαc₀
     (by linarith only [hcβ₀, hβb₀, hε₀])
@@ -1031,7 +1030,7 @@ theorem simplyConnected_level (hf : MorseStrip I f a b) (B : BlockConfig I f a b
         refine ⟨by rw [hqα, hκ]; linarith, ?_⟩
         rw [← (B.D.chart q hq).hkidx, (B.mem_lowerIndexCriticalPoints.1 hqP).2]; omega)
       (fun p _ hp => absurd hp (Finset.notMem_empty p)) isOpen_univ hsc₁
-    obtain ⟨e₃⟩ := GradientLikeStrip.nonempty_homeomorph_level_diff hfs B.D B.hcrit B.hε hεr
+    obtain ⟨e₃⟩ := GradientLikeStrip.nonempty_homeomorph_level_diff hfs B.D B.hε hεr
       (c₁ := α') (τ := B.α) (c₂ := B.c) haα'.le hα'α B.hαc hcb
       (fun x hx hxI => by
         have := hcritc x hx hxI.2
@@ -1195,7 +1194,7 @@ theorem simplyConnected_level_diff_rightSphere (hf : MorseStrip I f a b)
     · rw [Set.inter_univ]; exact hSC1
   have hSC3 : SimplyConnectedSpace
       ↥(f ⁻¹' {B.c} \ ⋃ (x : M) (hx : x ∈ B.crit) (_ : f x = B.α), B.D.rightSphere x hx B.ε B.c) := by
-    obtain ⟨e⟩ := GradientLikeStrip.nonempty_homeomorph_level_diff hfs B.D B.hcrit B.hε hεr
+    obtain ⟨e⟩ := GradientLikeStrip.nonempty_homeomorph_level_diff hfs B.D B.hε hεr
       (c₁ := α') (τ := B.α) (c₂ := B.c) (by rw [hα']; linarith) (by rw [hα']; linarith)
       B.hαc (by linarith)
       (fun x hx hxI => by
@@ -1379,7 +1378,7 @@ theorem simplyConnected_level_diff_leftSphere (hf : MorseStrip I f a b)
   have hsc₃ : SimplyConnectedSpace ↥(f ⁻¹' {β'} \
       ⋃ (x : M) (hx : x ∈ B.crit) (_ : f x = B.β), B.D.rightSphere x hx B.ε β') :=
     (Homeomorph.setCongr h3).toHomotopyEquiv.simplyConnectedSpace
-  obtain ⟨e₂⟩ := GradientLikeStrip.nonempty_homeomorph_level_diff hfs B.D B.hcrit B.hε hεr
+  obtain ⟨e₂⟩ := GradientLikeStrip.nonempty_homeomorph_level_diff hfs B.D B.hε hεr
     (c₁ := B.c) (τ := B.β) (c₂ := β') (by linarith) hcβ (by rw [hβ']; linarith)
     (by rw [hβ']; linarith)
     (fun x hx hxI => by
@@ -1500,7 +1499,7 @@ theorem whitney_pair_removal (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : Block
     B₁.D.exists_addLevelField Z hZ.1 hZ.2.1 hZ.2.2.1 hZmodel
   obtain ⟨hTr, hCount, hCard⟩ :=
     B₁.whitney_removes_pair hf hp₁ hq₁ htr₁ hw₁ hw₂ hs₁ hs₂ hη Ch hU hA hB hx₁ hx₂ hK hKdom
-      (hsupp 1) (hbij 1) hfin hZ D' hD'V hD'chart hD'rm
+      (hsupp 1) (hbij 1) hfin hZ D' hD'V hD'chart
   let B₂ : BlockConfig I f a b ℓ :=
     { crit := B₁.crit
       hcrit := B₁.hcrit

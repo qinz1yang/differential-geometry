@@ -426,8 +426,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem chartPhaseErr_lt_ev
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {eps : NNReal} (heps : 0 < eps) :

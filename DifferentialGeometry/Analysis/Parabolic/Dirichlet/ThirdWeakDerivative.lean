@@ -143,13 +143,13 @@ theorem IsWeakEvolutionSolution.exists_local_third_weak_derivative
       (((Lp.memLp (H₀ i j)).prodMk_left (by norm_num)).mono
         (fun _ ht => ht.locallyIntegrable (by norm_num)))
     filter_upwards [hH₀ i j] with t ht
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j
+    exact hasWeakPartialDeriv_congr_ae j
       ((dirichletLocalWeakPartialLp_restrict_ae q α hΩ hΩc hΩs
         hΩ₁ hΩ₁c hΩ₁s hsub₁ i (u t)).filter_mono
           (ae_mono (Measure.restrict_mono hsub₀₁ le_rfl))) ht
   refine ⟨K, ?_⟩
   intro i j k
   filter_upwards [hK i j k, halign i j] with t ht he
-  exact hasWeakPartialDeriv_congr_ae hΩ₀ k he ht
+  exact hasWeakPartialDeriv_congr_ae k he ht
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

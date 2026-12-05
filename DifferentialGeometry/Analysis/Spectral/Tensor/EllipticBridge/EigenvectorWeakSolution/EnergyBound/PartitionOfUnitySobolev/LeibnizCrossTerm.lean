@@ -174,7 +174,7 @@ lemma covGradPouLeibnizCrossLimit_memWkp_and_wkpNorm_le
       β P K (fun β' Q => h_eigen_K β' Q)
   obtain ⟨Kmul, hKmul_pos, hKmul_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hmult_smooth'
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hmult_smooth'
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   have h_prod_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (covGradPouLeibnizCrossLimit (I := I) (M := M)
@@ -407,7 +407,7 @@ lemma covGradPouLeibnizCrossLimit_wkpNorm_le_uniform
       (d := Module.finrank ℝ E) hmult_smooth' hmult_cs K
   obtain ⟨Kmul, hKmul_pos, hKmul_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hmult_smooth'
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hmult_smooth'
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   obtain ⟨cutoffConstant, cutoffConstant_nonneg, cutoff_bound⟩ :=
     wkpNorm_tensorL2ChartComponentCutoff_le_of_pou_uniform (I := I) (M := M)

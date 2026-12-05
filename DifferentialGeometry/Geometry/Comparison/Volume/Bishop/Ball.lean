@@ -138,7 +138,6 @@ private noncomputable def optionFamily
 
 private theorem exists_scaled_basis
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    [FiniteDimensional Real E]
     [TopologicalSpace H] {I : ModelWithCorners Real E H}
     [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M]

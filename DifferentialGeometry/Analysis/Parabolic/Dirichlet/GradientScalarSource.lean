@@ -48,7 +48,7 @@ private theorem exists_source_of_time_packet
 private theorem hasWeakPartialDeriv_of_spacetime_representatives
     {d : ℕ} {μ : Measure ℝ}
     {Ω Ω₀ : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ₀ : IsOpen Ω₀) (hsub : Ω₀ ⊆ Ω) (j : Fin d)
+    (hsub : Ω₀ ⊆ Ω) (j : Fin d)
     {H W V : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
     {v : ℝ → EuclideanSpace ℝ (Fin d) → ℝ}
     (hH : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j (fun x => H (t, x)) (v t) Ω₀)
@@ -59,7 +59,7 @@ private theorem hasWeakPartialDeriv_of_spacetime_representatives
   filter_upwards [hH, Measure.ae_ae_of_ae_prod hW, hc] with t ht hwt hct
   have he : (fun x => W (t, x)) =ᵐ[volume.restrict Ω₀] v t :=
     Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-  exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+  exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
 
 theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
     {q : SmoothRiemannianMetric I_hs M}
@@ -191,7 +191,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
     (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
   have hweak (j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun x => H k j (t, x)) (fun x => W (t, x)) Ω₀ :=
-    hasWeakPartialDeriv_of_spacetime_representatives hΩ₀ hsub j (hH k j) hW hc
+    hasWeakPartialDeriv_of_spacetime_representatives hsub j (hH k j) hW hc
   have hscalar (β : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
       (hβ : ∀ (τ : Lp ℝ 2 μ) (z : H1ComplDirichlet q),
         (∫ t, τ t * β t z ∂μ) =

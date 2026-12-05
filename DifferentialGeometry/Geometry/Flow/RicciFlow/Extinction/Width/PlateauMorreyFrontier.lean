@@ -34,13 +34,9 @@ theorem rfs_plateau_upper_comparison_of_frontiers
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (V : TransportedAreaFirstVariation W t₀ ht₀ F.disk Phi hid) :
@@ -66,8 +62,8 @@ theorem rfs_plateau_upper_comparison_of_frontiers
     Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_boundaryFlux c W t₀ ht₀
-    gamma hgamma hemb himm hctr F.disk F.sigma F.trace F.conformal F.harmonic F.minimizing
-    Phi hPhi hid hboundary V.flux_integrable V.hasDerivWithinAt
+    gamma hgamma hctr F.disk F.sigma F.trace F.conformal F.minimizing
+    Phi hid hboundary V.flux_integrable V.hasDerivWithinAt
 
 omit hSigma in
 theorem plateau_upper_slope_bound_of_frontiers
@@ -76,13 +72,9 @@ theorem plateau_upper_slope_bound_of_frontiers
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (V : TransportedAreaFirstVariation W t₀ ht₀ F.disk Phi hid) {upper : ℝ}
@@ -95,8 +87,8 @@ theorem plateau_upper_slope_bound_of_frontiers
       (loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) (t₀ + h) -
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
           upper + epsilon := by
-  have hmain := rfs_plateau_upper_comparison_of_frontiers W t₀ ht₀ gamma hgamma hemb himm hctr
-    F Phi hPhi hid hboundary V
+  have hmain := rfs_plateau_upper_comparison_of_frontiers W t₀ ht₀ gamma hgamma hctr
+    F Phi hid hboundary V
   dsimp only at hmain
   exact DifferentialGeometry.Analysis.slope_le_add_of_upper_bound ht₀ hmain.2.2.2.2.1 hupper
     hmain.2.2.1 hmain.2.2.2.1
@@ -108,8 +100,6 @@ theorem rfs_plateau_upper_comparison_of_plateauSpanningFrontier
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -138,8 +128,8 @@ theorem rfs_plateau_upper_comparison_of_plateauSpanningFrontier
   let c : Topology.StandardModelCopy I Q E :=
     Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
-  exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma hemb
-    himm hctr F.disk F.sigma F.trace F.conformal F.harmonic F.minimizing Phi hPhi hid hboundary
+  exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma
+    hctr F.disk F.sigma F.trace F.conformal F.harmonic F.minimizing Phi hPhi hid hboundary
 
 omit hSigma in
 theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
@@ -148,8 +138,6 @@ theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
@@ -168,7 +156,7 @@ theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
           upper + epsilon := by
   have hmain := rfs_plateau_upper_comparison_of_plateauSpanningFrontier W t₀ ht₀ gamma hgamma
-    hemb himm hctr F Phi hPhi hid hboundary
+     hctr F Phi hPhi hid hboundary
   dsimp only at hmain
   exact DifferentialGeometry.Analysis.slope_le_add_of_upper_bound ⟨ht₀.1.le, ht₀.2⟩ hmain.2.2.2.2.1 hupper
     hmain.2.2.1 hmain.2.2.2.1

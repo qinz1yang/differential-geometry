@@ -47,8 +47,9 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
+omit [IsContMDiffRiemannianBundle I 1 F V] in
 theorem mvfderiv_trace_of_isMetricCompatible
-    (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible)
+    (cov : CovariantDerivative I F V)
     {A : ∀ y, V y →L[ℝ] V y} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(ℝ, F →L[ℝ] F))
       (fun y => (⟨y, A y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))) x)
@@ -56,7 +57,6 @@ theorem mvfderiv_trace_of_isMetricCompatible
     mvfderiv I (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x v =
       LinearMap.trace ℝ (V x)
         (homBundleCovariantDerivativeGen I M F V F V cov cov A x v).toLinearMap := by
-  let _ := hcov
   exact DifferentialGeometry.Geometry.Connection.mvfderiv_trace_eq_trace_covariantDerivative (I := I) cov hA v
 
 end DifferentialGeometry.HomConnectionGen

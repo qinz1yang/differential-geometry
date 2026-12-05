@@ -365,13 +365,12 @@ theorem dρ_affine {c : EuclideanModelSpace m} {r : ℝ} (hr : 0 < r) (hball : M
   rw [h1]
   exact hEq hzk
 
-theorem recipConfFactor_quadratic {c : EuclideanModelSpace m} {r : ℝ} (hr : 0 < r)
+theorem recipConfFactor_quadratic {c : EuclideanModelSpace m} {r : ℝ}
     (hball : Metric.ball c r ⊆ U) :
     ∃ A a₀ : ℝ, ∃ Bv : EuclideanModelSpace m,
       (∀ z ∈ Metric.ball c r, recipConfFactor hm F z = (A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ + a₀)
       ∧ (∀ z ∈ Metric.ball c r, ∀ j, dρ hm F j z = A * (z j) + ⟪Bv, stdBasis m j⟫_ℝ)
       ∧ (∀ z ∈ Metric.ball c r, ∀ j, ddρ hm F j z = A) := by
-  have _ : 0 < r := hr
   have hρcd : ContDiffOn ℝ 2 (recipConfFactor hm F) (Metric.ball c r) :=
     fun x hx => (contDiffAt_recipConfFactor (hm := hm) (F := F) (hF := hF) (hconf := hconf) (hx := hball hx)).contDiffWithinAt
   have hH : ∀ x ∈ Metric.ball c r, ∃ A : ℝ, ∀ v w : EuclideanModelSpace m,
@@ -495,7 +494,7 @@ theorem recipConfFactor_quadratic_full {c : EuclideanModelSpace m} (hc : c ∈ U
       ∧ (∀ z ∈ Metric.ball c r, ∀ j, dρ hm F j z = A * (z j) + ⟪Bv, stdBasis m j⟫_ℝ)
       ∧ (∀ z ∈ Metric.ball c r, ∀ j, ddρ hm F j z = A) := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU c hc
-  obtain ⟨A, a₀, Bv, hquad, hd, hdd⟩ := recipConfFactor_quadratic hm F hF hconf hU hr hball
+  obtain ⟨A, a₀, Bv, hquad, hd, hdd⟩ := recipConfFactor_quadratic hm F hF hconf hU hball
   refine ⟨r, hr, A, a₀, Bv, hball, hquad, ?_, hd, hdd⟩
   obtain ⟨a, b, hab⟩ : ∃ a b : Fin m, a ≠ b := by
     have h2 : 1 < (Finset.univ : Finset (Fin m)).card := by

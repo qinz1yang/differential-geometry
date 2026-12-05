@@ -25,7 +25,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 theorem MemWkpChart_smooth_mul_per_chart_quant
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)]
-    (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
+    (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M) :
     ∃ K : ℝ, 0 < K ∧ ∀ {u : M → ℝ},
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -71,7 +71,7 @@ theorem MemWkpChart_smooth_mul_per_chart_quant
     hC_bound j hj y
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le
-      (d := Module.finrank ℝ E) k hp_one hp_top hΩ_open hΛ_smooth_top hC_nn hΛ_bound
+      (d := Module.finrank ℝ E) k hp_one hΩ_open hΛ_smooth_top hC_nn hΛ_bound
   refine ⟨K, hK_pos, ?_⟩
   intro u hu
   have h_factorize :
@@ -109,7 +109,7 @@ theorem wkpNormChart_smooth_mul_le
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (k : ℕ) {p : ℝ≥0∞}
-    (hp_one : 1 ≤ p) (hp_top : p ≠ ⊤)
+    (hp_one : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 < C ∧ ∀ {u : M → ℝ}, MemWkpChart (I := I) (M := M) k p u →
       wkpNormChart (I := I) (M := M) k p (fun x => (φ : M → ℝ) x * u x)
@@ -135,7 +135,7 @@ theorem wkpNormChart_smooth_mul_le
             (chartPushed (I := I) (M := M)
               (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
             (chartTargetEuclid (I := I) (M := M) α) := fun α =>
-    MemWkpChart_smooth_mul_per_chart_quant (I := I) (M := M) k hp_one hp_top φ α
+    MemWkpChart_smooth_mul_per_chart_quant (I := I) (M := M) k hp_one φ α
   let Kα : M → ℝ := fun α => (h_per_α α).choose
   have hKα_pos : ∀ α : M, 0 < Kα α := fun α => (h_per_α α).choose_spec.1
   have hKα_bound : ∀ α : M, ∀ {u : M → ℝ},

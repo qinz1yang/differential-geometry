@@ -191,9 +191,8 @@ theorem radialGrid_surjOn :
   rw [show ‖u‖ / (‖u‖ / triGauge u * ‖u‖) * (‖u‖ / triGauge u) = 1 by field_simp,
     one_smul]
 
-theorem norm_radialGrid_sub_le_aux {z w : ℂ} (h : ‖w‖ ≤ ‖z‖) :
+theorem norm_radialGrid_sub_le_aux {z w : ℂ} :
     ‖radialGrid z - radialGrid w‖ ≤ 6 * ‖z - w‖ := by
-  have _ : ‖w‖ ≤ ‖z‖ := h
   have hmain := (DifferentialGeometry.Analysis.Convex.lipschitzWith_gaugeRescale (g := triGauge) (c := 2) (L := 2)
     triGauge_nonneg triGauge_le abs_triGauge_sub_le).dist_le_mul z w
   rw [dist_eq_norm, dist_eq_norm] at hmain
@@ -204,9 +203,9 @@ theorem norm_radialGrid_sub_le_aux {z w : ℂ} (h : ‖w‖ ≤ ‖z‖) :
 theorem norm_radialGrid_sub_le (z w : ℂ) :
     ‖radialGrid z - radialGrid w‖ ≤ 6 * ‖z - w‖ := by
   rcases le_total ‖w‖ ‖z‖ with h | h
-  · exact norm_radialGrid_sub_le_aux h
+  · exact norm_radialGrid_sub_le_aux
   · rw [norm_sub_rev, norm_sub_rev z w]
-    exact norm_radialGrid_sub_le_aux h
+    exact norm_radialGrid_sub_le_aux
 
 theorem radialGrid_lipschitz : LipschitzWith 6 radialGrid := by
   have h := DifferentialGeometry.Analysis.Convex.lipschitzWith_gaugeRescale (g := triGauge) (c := 2) (L := 2)
@@ -247,9 +246,8 @@ theorem injective_fderiv_sectorMap (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ} (hz : 0 <
   exact DifferentialGeometry.Analysis.injective_fderiv_sectorMap ℓ hz
 
 theorem mem_frontier_sublevel {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    {F : X → ℝ} (hF : Continuous F) (hhom : ∀ (t : ℝ) (x : X), 0 ≤ t → F (t • x) = t * F x)
+    {F : X → ℝ} (hhom : ∀ (t : ℝ) (x : X), 0 ≤ t → F (t • x) = t * F x)
     {x : X} (hx : F x = 1) : x ∈ frontier {y : X | F y ≤ 1} := by
-  have _ : Continuous F := hF
   exact mem_frontier_sublevel_of_positively_homogeneous hhom hx
 
 theorem affineIndependent_triple {E : Type*} [AddCommGroup E] [Module ℝ E] [DecidableEq E]
@@ -483,7 +481,7 @@ theorem radialGrid_continuous : Continuous radialGrid :=
 theorem frontier_triSet_eq :
     frontier {z : ℂ | triGauge z ≤ 1} = {z : ℂ | triGauge z = 1} :=
   Subset.antisymm (frontier_le_subset_eq continuous_triGauge continuous_const) fun _ hz =>
-    mem_frontier_sublevel continuous_triGauge (fun _ z ht => triGauge_smul ht z) hz
+    mem_frontier_sublevel (fun _ z ht => triGauge_smul ht z) hz
 
 theorem radialGrid_bdry :
     ∀ {z : ℂ}, z ∈ triComplex.space →

@@ -160,7 +160,6 @@ theorem metric_uniform_equivalent_on_window_of_solutions_of_interval_integrable
 
 omit [SigmaCompactSpace M] in
 theorem metric_uniform_equivalent_on_window_of_solutions
-    [SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i))

@@ -215,8 +215,7 @@ theorem canonicalCutMul_support
 theorem canonicalCut_joint
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr)
-    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
-    (hp_top : p ≠ (⊤ : ℝ≥0∞)) :
+    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     ∃ K : ℝ, 0 < K ∧ ∀ {u : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) k p u Set.univ →
       MemWkp (d := Module.finrank ℝ E) k p
@@ -232,7 +231,7 @@ theorem canonicalCut_joint
       (d := Module.finrank ℝ E) hsmooth hcpt k
   obtain ⟨K, hK, hKbound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E)
-      k hp hp_top isOpen_univ hsmooth hC
+      k hp isOpen_univ hsmooth hC
       (fun j hj y _ => hCbound y j hj)
   exact ⟨K, hK, fun {u} hu =>
     ⟨MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E)
@@ -512,7 +511,7 @@ theorem fineCoeff_joint
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ) (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr)
     (α : M) (P Q : TensorCompIdx (E := E) r s)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞)) :
+    {p : ℝ≥0∞} (hp : 1 ≤ p) :
     ∃ K : ℝ, 0 < K ∧ ∀ {v : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) k p v
           (chartTargetEuclid (I := I) (M := M)
@@ -543,7 +542,7 @@ theorem fineCoeff_joint
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
   obtain ⟨K, hK, hKbound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E)
-      k hp hp_top hopen hsmooth hC (fun j hj y _ => hCbound y j hj)
+      k hp hopen hsmooth hC (fun j hj y _ => hCbound y j hj)
   exact ⟨K, hK, fun {v} hv =>
     ⟨MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E)
       k hp hopen hsmooth (fun j hj y _ => hCbound y j hj) hv,
@@ -592,7 +591,7 @@ theorem fineTerm_joint
   classical
   obtain ⟨K_mul, hK_mul, hmul⟩ :=
     fineCoeff_joint (I := I) (M := M)
-      rFine hr r s k z α P Q hp hp_top
+      rFine hr r s k z α P Q hp
   obtain ⟨K_cross, hK_cross, hcross⟩ :=
     crossChartJointK (I := I) (M := M) k hp hp_top α
       (canonicalFlatBase (I := I) (M := M) rFine hr z)

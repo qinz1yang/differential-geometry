@@ -187,7 +187,7 @@ theorem exists_lp_spatial_weak_partials_of_ae_eq_finite_sum
   have hDfweak (k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun x => Df k (t, x)) (fun x => f (t, x)) Ω := by
     filter_upwards [hweak k, Measure.ae_ae_of_ae_prod ((hS k).trans hf.symm)] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ k he ht
+    exact hasWeakPartialDeriv_congr_ae k he ht
   have hWkp := ae_memWkp_one_and_memLp_wkpNorm_of_weak_partials hΩ
     (by norm_num) (by norm_num) (Lp.memLp f) (fun k => Lp.memLp (Df k)) hDfweak
   exact ⟨Df, hDfweak, hDf, hnorm, hWkp.1, hWkp.2⟩

@@ -195,8 +195,8 @@ theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorB
   exact hi t ht y (by simpa only [Geometry.Metric.metricDistance] using hzero_le)
 
 theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
-    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ}
+    (hK : 0 ≤ K)
     (hrm : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ →
         TerminalParabolicRmBallBoundAtSameTime X (-(modelDepth eps)) ρ)
@@ -214,7 +214,7 @@ theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth :=
-  finite_horn_construction_of_boundedAtDistance hkappa hsigma hPhi (by
+  finite_horn_construction_of_boundedAtDistance (by
     obtain ⟨e, he, h⟩ :=
       bounded_curvature_at_distance_of_rmBallBoundAtSameTime_and_ricciTensorBound hK hrm hric
     exact ⟨e, he, fun eps hp hle X => (h eps hp hle X).1⟩)
@@ -253,7 +253,7 @@ theorem terminalParabolicRmBallBoundAtSameTime_iff_scalarBallBoundAtSameTime
     terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime X hPhi start ρ hcarrier⟩
 
 theorem finite_horn_construction_of_scalarBallBoundAtSameTime_and_ricciTensorBound
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
     (hscl : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ →
@@ -272,8 +272,8 @@ theorem finite_horn_construction_of_scalarBallBoundAtSameTime_and_ricciTensorBou
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth := by
   obtain ⟨e, he, hscl⟩ := hscl
-  exact finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound hkappa hsigma
-    hPhi hK
+  exact finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
+    hK
     ⟨e, he, fun eps hp hle X ρ hρ =>
       terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime X hPhi
         (-(modelDepth eps)) ρ (fun i => (normalizedSequence_modelDepth_window X hp i).1)

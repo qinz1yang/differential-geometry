@@ -25,10 +25,8 @@ variable {n : ℕ} {X : Type u} [TopologicalSpace X] [T2Space X]
 
 theorem frontier_chart_symm_image_of_isPLBall
     (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin (n + 1))))
-    (he : e ∈ atlas (EuclideanSpace ℝ (Fin (n + 1))) X)
     {C : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hC : IsPLBall (n + 1) C) (hCe : C ⊆ e.target) :
     frontier (e.symm '' C) = e.symm '' frontier C := by
-  have _ : e ∈ atlas (EuclideanSpace ℝ (Fin (n + 1))) X := he
   have _ : HasGroupoid X (plGroupoid (n + 1)) := inferInstance
   have hCclosed : IsClosed C := hC.isPolyhedron.isClosed
   have hCcompact : IsCompact C := hC.isPolyhedron.isCompact
@@ -46,7 +44,7 @@ theorem IsPolyhedralBall.image_frontier_chart
     rintro _ ⟨x, hx, rfl⟩
     exact e.map_source (hCe hx)
   have hball := hC.isPLBall_chart_image e he hCe
-  have hfront := frontier_chart_symm_image_of_isPLBall e he hball hCt
+  have hfront := frontier_chart_symm_image_of_isPLBall e hball hCt
   have hback : e.symm '' (e '' C) = C := e.symm_image_image_of_subset_source hCe
   rw [hback] at hfront
   rw [hfront]
@@ -75,7 +73,7 @@ theorem exists_isPolyhedralBall_of_isPolyhedralSphere_in_chart
     (hS.isPLSphere_chart_image e he hSe).isSimplyEmbedded hconv e.open_target
     (fun _ ⟨x, hx, hxa⟩ => hxa ▸ e.map_source (hSe hx))
   exact ⟨e.symm '' B, isPolyhedralBall_chart_symm_image e he hB.1 hBt,
-    (frontier_chart_symm_image_of_isPLBall e he hB.1 hBt).trans
+    (frontier_chart_symm_image_of_isPLBall e hB.1 hBt).trans
       ((congrArg (fun t => e.symm '' t) hfront).trans (e.symm_image_image_of_subset_source hSe)),
     fun _ ⟨x, hx, hxa⟩ => hxa ▸ e.map_target (hBt hx)⟩
 

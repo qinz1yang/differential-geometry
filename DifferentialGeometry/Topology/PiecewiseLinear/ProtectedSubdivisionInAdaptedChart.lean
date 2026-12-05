@@ -318,25 +318,20 @@ theorem exists_pos_hasStableCrossingBlocks_regionGluedMap (D : SingularTwoCell M
 
 open Classical in
 theorem exists_protectedSubdivision_in_adaptedChart [CompactSpace M]
-    (D : SingularTwoCell M) {BdM C Z O W V : Set M} {η κ δ ε : ℝ}
+    (D : SingularTwoCell M) {BdM C Z W V : Set M} {η κ δ ε : ℝ}
     (hloc : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, InjOn (⇑D) U)
-    (hfiber : ∀ y, (D.domain ∩ ⇑D ⁻¹' {y}).encard ≤ 2)
     (hproper : D.domain ∩ ⇑D ⁻¹' BdM = frontier D.domain)
     (hmapC : MapsTo (⇑D) D.domain C)
-    (hnormal : ∀ y ∈ doublePointSet (⇑D) D.domain ∩ O,
-      ∃ e₀ ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e₀.source ∧
-        HasPLNormalDoubleCrossingAt (e₀ ∘ ⇑D) (D.domain ∩ ⇑D ⁻¹' e₀.source)
-          (e₀ '' (e₀.source ∩ BdM)) (e₀ y))
-    (hZclosed : IsClosed Z) (hOopen : IsOpen O) (hZO : Z ⊆ O)
+    (hZclosed : IsClosed Z)
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ) (hec : ec ∈ (plGroupoid 3).maximalAtlas M)
-    (hℓ : ℓ ≠ 0) (hVopen : IsOpen V) (hVec : closure V ⊆ ec.source)
+    (hVopen : IsOpen V) (hVec : closure V ⊆ ec.source)
     (hCchart : ∀ x ∈ ec.source, x ∈ C ↔ 0 ≤ ℓ (ec x))
     (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
     (Rc Lc Ac : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     {Ω Nb : Set (EuclideanSpace ℝ (Fin 2))}
-    (hRfin : Rc.faces.Finite) (hRman : IsCombinatorialManifoldWithBoundary 2 Rc)
-    (hLR : Lc.faces ⊆ Rc.faces) (hAR : Ac.faces ⊆ Rc.faces)
+    (hRfin : Rc.faces.Finite)
+    (hAR : Ac.faces ⊆ Rc.faces)
     (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
     (hLspace : Lc.space = Rc.space ∩ frontier D.domain)
     (hΩ : IsOpen Ω) (hΩR : D.domain ∩ Ω ⊆ Rc.space) (hNb : IsOpen Nb)
@@ -383,12 +378,6 @@ theorem exists_protectedSubdivision_in_adaptedChart [CompactSpace M]
                     (⇑e₁ '' (e₁.source ∩ BdM)) (e₁ y)) ∧
             HasStableCrossingBlocks (regionGluedMap D ec R φ Rc) D.domain ec ℓ BdM
               (Z ∩ closure (V \ closure W)) (η / 2) := by
-  let _ := hfiber
-  let _ := hnormal
-  let _ := hOopen
-  let _ := hZO
-  let _ := hRman
-  let _ := hLR
   have hVs : V ⊆ ec.source := subset_closure.trans hVec
   have hRsrc : Rc.space ⊆ ⇑D ⁻¹' ec.source := fun x hx => hVs (hRV hx)
   have : Finite Rc.faces := hRfin.to_subtype
@@ -479,7 +468,7 @@ theorem exists_protectedSubdivision_in_adaptedChart [CompactSpace M]
       toFun := regionGluedMap D ec R φ Rc
       isPLOn := isPLOn_regionGluedMap D hec hVs R Rc hRfin' hRsp hRdom φ c7 hΩ hΩR
         isClosed_closure hKcΩ hgK }
-  exact hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock D' ec ℓ hec hℓ hBdchart (hblk i)
+  exact hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock D' ec ℓ hec hBdchart (hblk i)
     hyDP hi
 
 end MetricAmbient

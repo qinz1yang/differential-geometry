@@ -57,7 +57,7 @@ theorem parallel_ode_chart_local
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_local_existence_uniqueness [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) {a b t₀ : ℝ} (hab : a ≤ b) (ht₀ : t₀ ∈ Set.Icc a b)
+    (uPrime : ℝ → E) {a b t₀ : ℝ} (ht₀ : t₀ ∈ Set.Icc a b)
     (huCont : ContinuousOn uPrime (Set.Icc a b))
     (huCurveCont : ContinuousOn (chartCurve (I := I) α γ) (Set.Icc a b))
     (hsource : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source)
@@ -74,11 +74,11 @@ theorem parallel_local_existence_uniqueness [I.Boundaryless]
           Y' t₀ = v₀) →
         Set.EqOn Y Y' (Set.Icc a b)) := by
   obtain ⟨Y, hY_deriv, hY_initial⟩ :=
-    parallel_local_existence_on_Icc (I := I) g α γ uPrime hab ht₀ huCont
+    parallel_local_existence_on_Icc (I := I) g α γ uPrime ht₀ huCont
       huCurveCont hsource v₀
   refine ⟨Y, ⟨hY_deriv, hY_initial⟩, ?_⟩
   rintro Y' ⟨hY'_deriv, hY'_initial⟩
-  exact parallel_local_uniqueness_on_Icc (I := I) g α γ uPrime hab ht₀ huCont
+  exact parallel_local_uniqueness_on_Icc (I := I) g α γ uPrime ht₀ huCont
     huCurveCont hsource hY_deriv hY'_deriv (hY_initial.trans hY'_initial.symm)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -226,7 +226,7 @@ theorem parallel_global_extension [I.Boundaryless]
         Set.EqOn V V' (Set.Ioo a b)) := by
   obtain ⟨Y, ⟨hY_deriv, hY_initial⟩, -⟩ :=
     parallel_local_existence_uniqueness (I := I) g α γ
-      (fun t => deriv (chartCurve (I := I) α γ) t) hab (Set.mem_Icc_of_Ioo ht₀)
+      (fun t => deriv (chartCurve (I := I) α γ) t) (Set.mem_Icc_of_Ioo ht₀)
       huCont huCurveCont hsource v₀
   have hIccNhds : ∀ t ∈ Set.Ioo a b, Set.Icc a b ∈ 𝓝 t := by
     intro t ht
@@ -502,7 +502,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_piece_parallel_section [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     {N : ℕ} (hN : 2 ≤ N) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (N : ℕ∞) γ)
-    {a b t₀ : ℝ} (hab : a < b)
+    {a b t₀ : ℝ}
     (ht₀ : t₀ ∈ Set.Icc a b)
     (hsrc : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source)
     (v₀ : TangentSpace I (γ t₀)) :
@@ -540,7 +540,7 @@ theorem exists_piece_parallel_section [I.Boundaryless]
   set y₀ : E := (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (γ t₀) v₀ with
     hy₀_def
   obtain ⟨Y, hY_deriv, hY_initial⟩ :=
-    parallel_local_existence_on_Icc (I := I) g α γ uPrime hab.le ht₀
+    parallel_local_existence_on_Icc (I := I) g α γ uPrime ht₀
       huPrimeCont hcurveCont hsrc y₀
   set V : ∀ t, TangentSpace I (γ t) := fun s =>
     (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Y s) with hV_def
@@ -883,7 +883,7 @@ theorem exists_global_parallel_transport_on_Ioo [I.Boundaryless]
     have hp_mem : p ∈ Set.Icc (p - step) (p + 2 * step) :=
       ⟨by linarith [hstep_pos], by linarith [hstep_pos]⟩
     obtain ⟨Vp, hVp_initial, hVp_diff, hVp_par⟩ :=
-      exists_piece_parallel_section (I := I) g α γ hN hγ hlt hp_mem hsrc' w
+      exists_piece_parallel_section (I := I) g α γ hN hγ hp_mem hsrc' w
     exact ⟨Vp, hVp_initial, hVp_diff, hVp_par⟩
   have hc0 : c 0 = 0 := by
     change min L ((0 : ℕ) * step) = 0

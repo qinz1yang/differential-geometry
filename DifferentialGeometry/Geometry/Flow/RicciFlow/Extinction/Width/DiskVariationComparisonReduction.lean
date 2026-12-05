@@ -51,21 +51,16 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
-    (hharmonic : u.IsHarmonic (W.family.metric t₀))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (hdensity : PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q)
       (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hvar : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
@@ -95,7 +90,7 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
     diskArea_le_of_minimizingSmoothDisk_of_plateauDiskDensityAreaUpperApproximation
       (W.family.metric t₀) (gamma t₀) u (fun v hv => hmin v hv) hdensity
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_boundaryFlux c W t₀ ht₀
-    gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin' Phi hPhi hid hboundary
+    gamma hgamma hctr u sigma htrace hconformal hmin' Phi hid hboundary
     hvar.flux_integrable hvar.hasDerivWithinAt
 
 omit hSigma in
@@ -105,21 +100,16 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensity_and_transportedAreaFi
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
-    (hharmonic : u.IsHarmonic (W.family.metric t₀))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (hdensity : PlateauDiskDensity (I := I) (Q := Q)
       (W.family.metric t₀) (gamma t₀).toContinuousLoop)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hvar : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
@@ -141,10 +131,10 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensity_and_transportedAreaFi
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon :=
   rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation_and_firstVariation
-    W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin
+    W t₀ ht₀ gamma hgamma hctr u sigma htrace hconformal hmin
     (plateauDiskDensityAreaUpperApproximation_of_plateauDiskDensity (W.family.metric t₀)
       (gamma t₀) hdensity)
-    Phi hPhi hid hboundary hvar
+    Phi hid hboundary hvar
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_plateauSmoothLoopDiskDensity_and_firstVariation
@@ -153,20 +143,15 @@ theorem rfs_plateau_upper_comparison_of_plateauSmoothLoopDiskDensity_and_firstVa
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
-    (hharmonic : u.IsHarmonic (W.family.metric t₀))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t₀ theta) →
         diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.map)
     (hdensity : PlateauSmoothLoopDiskDensity (I := I) (Q := Q) (W.family.metric t₀))
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hvar : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
@@ -193,7 +178,7 @@ theorem rfs_plateau_upper_comparison_of_plateauSmoothLoopDiskDensity_and_firstVa
       (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)) (Icc a b) hgamma t₀ ht₀Icc
     rwa [contMDiffOn_univ] at h
   exact rfs_plateau_upper_comparison_of_plateauDiskDensity_and_transportedAreaFirstVariation
-    W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin
-    (hdensity _ hγt) Phi hPhi hid hboundary hvar
+    W t₀ ht₀ gamma hgamma hctr u sigma htrace hconformal hmin
+    (hdensity _ hγt) Phi hid hboundary hvar
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

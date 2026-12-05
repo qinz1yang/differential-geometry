@@ -112,21 +112,17 @@ theorem branchCarrier_subset_or_disjoint_doublePointSet_sdiff_interior [T2Space 
 open Classical in
 theorem exists_descendingSurgery_of_adaptedCap [T2Space M]
     (hD : NormalSingularCellData D BdM B)
-    {c : hD.singularSet.Branch} (hc : ¬hD.singularSet.IsBoundaryBranch c)
+    {c : hD.singularSet.Branch}
     {J T Q E E' : Set (EuclideanSpace ℝ (Fin 2))}
-    {k : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
-    (hJ : IsPLSphere 1 J) (hT : IsPLSphere 1 T) (hJT : Disjoint J T)
     (hpre : hD.branchPreimage c = J ∪ T)
-    (hQ : IsPLBall 2 Q) (hQsub : Q ⊆ interior D.domain) (hfrontQ : frontier Q = J)
-    (hclean : doublePointPreimage (⇑D) D.domain ∩ Q = J) (hinj : InjOn (⇑D) Q)
+    (hQ : IsPLBall 2 Q) (hfrontQ : frontier Q = J)
+    (hinj : InjOn (⇑D) Q)
     (hE : IsPLBall 2 E) (hfrontE : frontier E = T)
-    (hk : IsPLHomeomorphOn k E Q) (hkT : k '' T = J) (hkcompat : EqOn (⇑D) (⇑D ∘ k) T)
-    (hdisjoint : Disjoint Q E)
     {C : Set M} (hside : IsPLBoundarySide D C BdM)
     (hbuffer : ∀ z ∈ Set.range D.boundary, B ∈ 𝓝[BdM] z)
     (Δ : SingularTwoCell M)
     (hE' : IsPLBall 2 E') (hEE' : E ⊆ interior E') (hE'int : E' ⊆ interior D.domain)
-    (hQE' : Disjoint Q E') (hE'clean : (E' \ E) ∩ doublePointPreimage (⇑D) D.domain = ∅)
+    (hE'clean : (E' \ E) ∩ doublePointPreimage (⇑D) D.domain = ∅)
     (hΔdom : Δ.domain = E') (hΔinj : InjOn (⇑Δ) E')
     (hΔside : ⇑Δ '' E' ⊆ interior (C \ BdM)) (hΔbd : EqOn (⇑Δ) (⇑D) (frontier E'))
     (hΔmeet : ⇑Δ '' E' ∩ ⇑D '' D.domain = ⇑D '' frontier E')
@@ -135,17 +131,6 @@ theorem exists_descendingSurgery_of_adaptedCap [T2Space M]
     ∃ Sg : hD.DescendingSurgery, MapsTo (⇑Sg.cell) Sg.cell.domain C ∧
       (∀ z ∈ Set.range Sg.cell.boundary, B ∈ 𝓝[BdM] z) ∧
         ∃ e' : Θ ≃ₜ frontier Sg.cell.domain, ∀ θ, ρ (⇑Sg.cell (e' θ)) = γ θ := by
-  let _ := hc
-  let _ := hJ
-  let _ := hT
-  let _ := hJT
-  let _ := hQsub
-  let _ := hclean
-  let _ := hk
-  let _ := hkT
-  let _ := hkcompat
-  let _ := hdisjoint
-  let _ := hQE'
   have hDclosed : IsClosed D.domain := D.isPLBall_domain.isPolyhedron.isCompact.isClosed
   have hQclosed : IsClosed Q := hQ.isPolyhedron.isCompact.isClosed
   have hEclosed : IsClosed E := hE.isPolyhedron.isCompact.isClosed

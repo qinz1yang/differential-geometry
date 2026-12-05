@@ -130,7 +130,7 @@ theorem exists_second_weak_time_derivative_of_heat_timeH1
     have hVi := ae_restrict_of_ae (s := Icc a b)
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) i u)
     filter_upwards [hH i j, hVi] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j
+    exact hasWeakPartialDeriv_congr_ae j
       (Filter.EventuallyEq.symm
         (he.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)))) ht
   have hVtime (i) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)

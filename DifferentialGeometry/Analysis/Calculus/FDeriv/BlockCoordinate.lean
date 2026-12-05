@@ -20,10 +20,9 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 theorem fderiv_apply_block_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {τ : Type*} [Finite τ] {Φ : E → BlockSpace (fun _ : τ => ℝ²)} (t : τ)
-    (h : ∀ u, Φ u t = 0) {z : E} (hΦ : DifferentiableAt ℝ Φ z) (v : E) :
+    (h : ∀ u, Φ u t = 0) {z : E} (v : E) :
     fderiv ℝ Φ z v t = 0 := by
   classical
-  have _ := hΦ
   have := Fintype.ofFinite τ
   have hfix : ∀ u, blockRestrict (Finset.univ.erase t) (Φ u) = Φ u := fun u =>
     PiLp.ext fun i => by

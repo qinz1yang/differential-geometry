@@ -42,16 +42,14 @@ theorem affineTranslationModule_map_linearIsometryEquiv_eq
     · exact γ.val.linearIsometryEquiv.apply_symm_apply v
 
 theorem affineFree_trace_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
-    (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (γ : G) (hpos : 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap) :
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = -1 ∨
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 0 ∨
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 1 ∨
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 2 ∨
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 3 := by
-  have _ := hfree
   exact DifferentialGeometry.Geometry.EuclideanAffine.trace_cases_of_lattice
     γ.val.linearIsometryEquiv b (affineTranslationModule_map_linearIsometryEquiv_eq G b hb γ) hpos
 

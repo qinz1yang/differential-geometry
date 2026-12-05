@@ -28,8 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem trace_of_noOperation (hU : IsOpen U)
-    (hh : Topology.IsEmbedding (U.domRestrict h))
+theorem trace_of_noOperation
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
@@ -42,8 +41,6 @@ theorem trace_of_noOperation (hU : IsOpen U)
       (splitDiskImage srcBd f₁) fblBd s) :
     Trace 𝒦 𝒦' (vertexBallImage src f₁)
       (splitDiskImage srcBd f₁) fblBd := by
-  let _ := hU
-  let _ := hh
   apply trace_of_intrinsic_operation_dichotomies
     (fun s => exists_positive_finite_trace_circles hcut hgraph hinv s) ?_ ?_ hnc hnb
   · intro s J hJ hJT e he

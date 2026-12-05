@@ -2504,7 +2504,6 @@ theorem exists_wallGenericVertexMap (D : SingularTwoCell M) {BdM C V : Set M} {�
     (hmapC : MapsTo (⇑D) D.domain C) (hVec : V ⊆ (ecf i₀).source)
     (hVE : closure V ⊆ interior (Eb i₀))
     (Rc Lc Ac : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
-    (hLR : Lc.faces ⊆ Rc.faces) (hAR : Ac.faces ⊆ Rc.faces)
     (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
     (hLspace : Lc.space = Rc.space ∩ frontier D.domain)
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
@@ -2541,8 +2540,6 @@ theorem exists_wallGenericVertexMap (D : SingularTwoCell M) {BdM C V : Set M} {�
                     wallSystemCellInt ρ cm).Nonempty ∧
                   (doublePointSet (regionGluedMap D (ecf i₀) R φ Rc) D.domain ∩ U ∩
                     wallSystemCellInt ρ cp).Nonempty := by
-  let _ := hLR
-  let _ := hAR
   set ec := ecf i₀ with hecdef
   set ℓ := ℓf i₀ with hℓdef
   have hℓ : ℓ ≠ 0 := hsys.normalNe i₀

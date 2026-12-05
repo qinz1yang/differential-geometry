@@ -648,7 +648,6 @@ theorem exists_nontrivial_boundary_loop_of_bicollar_complement
     (hρ : IsPLHomeomorphOn ρ (L.space ×ˢ Icc (-1 : ℝ) 1) W)
     (hρzero : ∀ y ∈ L.space, ρ (y, 0) = y)
     (hW : W ⊆ K.space \ (boundaryComplex 3 K).space)
-    (hWnhds : W ∈ 𝓝ˢ[K.space] L.space)
     (hRspace : R.space = closure (K.space \ W))
     (x : L.space) (g : FundamentalGroup L.space x) (hg : g ≠ 1)
     (hgin : FundamentalGroup.map
@@ -662,7 +661,6 @@ theorem exists_nontrivial_boundary_loop_of_bicollar_complement
           C((connectedComponentComplex (boundaryComplex 3 R) c).space, R.space)).comp γ) ∧
         ¬ IsNullHomotopic γ := by
   by_contra hno
-  let _ := hWnhds
   have hinj : ∀ c : ConnectedComponents (boundaryComplex 3 R).space,
       (connectedComponentComplex (boundaryComplex 3 R) c).space ⊆ W →
       ∀ hsub : (connectedComponentComplex (boundaryComplex 3 R) c).space ⊆ R.space,
@@ -759,7 +757,7 @@ theorem orientable_loop_theorem_unbuffered_of_orientable_loop_theorem (h252 : Or
   have hRo : IsOrientable 3 R := hKo.of_space_subset K R hRK hK hR
   obtain ⟨c, hcW, hsub, γ, hγR, hγ⟩ :=
     exists_nontrivial_boundary_loop_of_bicollar_complement K L R hK hL hLK hR
-      W ρ hρ hρzero hW hWnhds hRspace x g hg hgin
+      W ρ hρ hρzero hW hRspace x g hg hgin
   obtain ⟨D, r, hr, hDR, hDr, hb, hessential⟩ :=
     h252 R hRfin hR hRo c hsub γ hγR hγ
   obtain ⟨σ, hσ, hσzero, hσW, hσR, hσL, f, p, hf, hpf⟩ := hcollars c hcW

@@ -42,12 +42,11 @@ private theorem pulledRm_normSq_eq_rm_normSq
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M) :
     normSq0S (I := I) (S.base.metric 0) x 4 (uhlenbeckPulledRm04At S basisAt iota t x) =
       normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) := by
   have hinner := fiberInner_compUhlenbeck_isometry (I := I) (M := M) hT S basisAt iota hiota0
-    hgram horth0 ht x
+    hgram ht x
     ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric
       t) x⟩
     ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric
@@ -65,12 +64,11 @@ private theorem pulledRm_norm_eq_rm_norm
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M) :
     tensor04FiberNorm (S.base.metric 0) x (uhlenbeckPulledRm04At S basisAt iota t x) =
       tensor04FiberNorm (S.base.metric t) x (S.base.rm04 t x) := by
   unfold tensor04FiberNorm tensor0SFiberNorm
-  rw [pulledRm_normSq_eq_rm_normSq (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x]
+  rw [pulledRm_normSq_eq_rm_normSq (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x]
 
 variable [NeZero (Module.finrank ℝ E)]
 
@@ -399,8 +397,7 @@ theorem exists_pulledRm_norm_bound
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
-      movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x)) :
+      movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M,
       letI : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) x) :=
         (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
@@ -445,7 +442,7 @@ theorem exists_pulledRm_norm_bound
         (uhlenbeckPulledRm04At S basisAt iota t x)
       rw [← h1]
       dsimp [f]
-      exact pulledRm_norm_eq_rm_norm (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x
+      exact pulledRm_norm_eq_rm_norm (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x
     calc
       ‖uhlenbeckPulledRm04At S basisAt iota t x‖ = f (t, x) := heq
       _ ≤ R := hle
@@ -476,8 +473,7 @@ private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (K : ℝ) {q : ℝ × M}
     (hq : q ∈ Set.Icc 0 T ×ˢ (Set.univ : Set M))
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
-    (hK : 0 < K) :
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x)) :
     intrinsicFiberInfDist hT S basisAt iota K q.1 q.2 =
       2 * Metric.infDist (matrixToEuclidean (fun i j : Fin 3 =>
           tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
@@ -507,7 +503,7 @@ private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
     uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) S basisAt iota
       q.1 q.2
   exact infDist_fiberHamiltonIveyRegion_eq_two_mul_matrixInfDist_of_orthonormal (I := I) (M := M)
-    (S.base.metric 0) q.2 basisAt (horth0 q.2) hK hqτ
+    (S.base.metric 0) q.2 basisAt (horth0 q.2)
     (uhlenbeckPulledRm04At S basisAt iota q.1 q.2) hm
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
@@ -624,7 +620,7 @@ private theorem intrinsicFiberInfDist_eq_two_mul_flowFrameMatrixInfDist
           (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)))
         (hamiltonIveyConvexMatrixRegionEuclidean K q.1) := by
     have hdist := intrinsicFiberInfDist_eq_two_mul_matrixInfDist (I := I) (M := M)
-      hT S basisAt iota K (q := q) (by exact ⟨hq.1, trivial⟩) horth0 hK
+      hT S basisAt iota K (q := q) (by exact ⟨hq.1, trivial⟩) horth0
     have hmatrix : (fun i j =>
         tensor04StandardAt (I := I) (M := M)
           (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)

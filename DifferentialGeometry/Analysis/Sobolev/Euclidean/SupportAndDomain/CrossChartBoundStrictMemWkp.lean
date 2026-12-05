@@ -718,7 +718,7 @@ theorem cross_chart_bound_strict_strong_memWkp
     · rw [norm_iteratedFDeriv_one]; exact hCmax_combined_grad y
   obtain ⟨K_leib, hK_leib_pos, hK_leib_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one
-      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hp_top hΩγα_open hη_combined_smooth
+      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hΩγα_open hη_combined_smooth
       hCmax_combined_nonneg hη_combined_iter_bound
   have hCmax_η_α_nonneg : 0 ≤ Cmax_η_α :=
     le_trans zero_le_one (le_max_left _ _)
@@ -730,7 +730,7 @@ theorem cross_chart_bound_strict_strong_memWkp
     · rw [norm_iteratedFDeriv_one]; exact hCmax_η_α_grad y
   obtain ⟨K_leib_α, hK_leib_α_pos, hK_leib_α_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one
-      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hp_top hΩα_target_open hη_α_local_smooth
+      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hΩα_target_open hη_α_local_smooth
       hCmax_η_α_nonneg hη_α_local_iter_bound
   set K_chain : ℝ := Φ.wkpCompositionConstant 1 p with hK_chain_def
   have hK_chain_pos : 0 < K_chain := by

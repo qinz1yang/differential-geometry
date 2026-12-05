@@ -717,7 +717,7 @@ private lemma wkpNorm_chartPushedRaw_lapPiece_le_etaTimesV
       ‖iteratedFDeriv ℝ j Λ y‖ ≤ C := fun j hj y _ => hC_bound j hj y
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le
-      (d := Module.finrank ℝ E) 1 (p := 2) (by norm_num) (by norm_num)
+      (d := Module.finrank ℝ E) 1 (p := 2) (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
       hΛ_smooth hC_nn hΛ_bound
   refine ⟨K, hK_pos, ?_⟩
@@ -1309,7 +1309,7 @@ private lemma wkpNorm_chartPushedRaw_gradInnerPiece_le
   choose CΛ hCΛ_nn hCΛ_bound using h_per_i
   obtain ⟨C, hC_pos, hC⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smoothCoefficient_differentialOperator_le
-      (d := Module.finrank ℝ E) (p := 2) (by norm_num) (by norm_num)
+      (d := Module.finrank ℝ E) (p := 2) (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α) 1 1
       (L := fun u x => ∑ i : Fin (Module.finrank ℝ E),
         Λgrad (I := I) (M := M) g α i x *
@@ -1490,7 +1490,7 @@ private lemma wkpNorm_chartPushedRaw_lapPiece_le
     Sobolev.Chart.contDiff_smoothExtension (I := I) (M := M) α hbΔρα_smooth hbΔρα_support
   obtain ⟨C, hC_pos, hC⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smoothCoefficient_differentialOperator_le
-      (d := Module.finrank ℝ E) (p := 2) (by norm_num) (by norm_num)
+      (d := Module.finrank ℝ E) (p := 2) (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α) 1 1
       (L := fun u x => ∑ _ : Unit,
         Λ x * DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial

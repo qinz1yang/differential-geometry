@@ -1430,30 +1430,25 @@ variable {M : Type u} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3))
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 open Classical in
-theorem wallProductBlocks_of_wallGenericity (D : SingularTwoCell M) {BdM C W V Kt : Set M}
+theorem wallProductBlocks_of_wallGenericity (D : SingularTwoCell M) {BdM C W V : Set M}
     {ι : Type} (ecf : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (ℓf : ι → (EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ)) (Eb Eb' : ι → Set M)
     {Q : Geometry.SimplicialComplex ℝ Ea} {ρ : M → Ea} {Cf Bf : Set (Finset Ea)}
-    {ε κ : ℝ} (i₀ : ι)
+    {κ : ℝ} (i₀ : ι)
     (hsys : IsCommonWallSystem Q ρ Cf Bf BdM C ecf ℓf Eb Eb')
-    (hfiber : ∀ y, (D.domain ∩ ⇑D ⁻¹' {y}).encard ≤ 2)
-    (hproper : D.domain ∩ ⇑D ⁻¹' BdM = frontier D.domain)
     (hmapC : MapsTo (⇑D) D.domain C) (hκ : 0 < κ)
-    (hVopen : IsOpen V) (hVec : closure V ⊆ (ecf i₀).source) (hWV : closure W ⊆ V)
+    (hVec : closure V ⊆ (ecf i₀).source)
     (hWE : closure W ⊆ interior (Eb i₀))
     (Rc Lc Ac R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     (Bv : Finset (EuclideanSpace ℝ (Fin 2)))
     (φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3))
-    (hRfin : Rc.faces.Finite) (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
+    (hRdom : Rc.space ⊆ D.domain)
     (hLspace : Lc.space = Rc.space ∩ frontier D.domain)
-    (hsub : IsSubdivision R Rc) (hRsfin : R.faces.Finite) (hε : 0 < ε)
+    (hsub : IsSubdivision R Rc) (hRsfin : R.faces.Finite)
     (hBvL : ∀ v ∈ R.vertices, v ∈ Bv ↔ v ∈ Lc.space)
-    (hsmall : ∀ x ∈ Rc.space, dist (simplicialMap R φ x) (ecf i₀ (D x)) < ε)
     (hpnonneg : ∀ x ∈ Rc.space, 0 ≤ ℓf i₀ (simplicialMap R φ x))
     (hpzero : ∀ x ∈ Rc.space, ℓf i₀ (simplicialMap R φ x) = 0 ↔ x ∈ Lc.space)
-    (hfrozen : EqOn (simplicialMap R φ) (fun x => ecf i₀ (D x)) Ac.space)
     (hmaps : MapsTo (simplicialMap R φ) Rc.space (⇑(ecf i₀) '' V))
-    (hD'K : regionGluedMap D (ecf i₀) R φ Rc '' Rc.space ⊆ Kt) (hKV : Kt ⊆ V)
     (hinj' : UniformInjectivityScale D.domain (regionGluedMap D (ecf i₀) R φ Rc) κ)
     (hgcont : ContinuousOn (regionGluedMap D (ecf i₀) R φ Rc) D.domain)
     (hgfiber : ∀ y,
@@ -1488,17 +1483,6 @@ theorem wallProductBlocks_of_wallGenericity (D : SingularTwoCell M) {BdM C W V K
     ∃ η' : ℝ, 0 < η' ∧
       HasWallProductBlocks (regionGluedMap D (ecf i₀) R φ Rc) D.domain ecf ℓf Eb BdM C
         Q ρ (closure W) η' := by
-  let _ := hfiber
-  let _ := hproper
-  let _ := hVopen
-  let _ := hWV
-  let _ := hRfin
-  let _ := hRV
-  let _ := hε
-  let _ := hsmall
-  let _ := hfrozen
-  let _ := hD'K
-  let _ := hKV
   set g := regionGluedMap D (ecf i₀) R φ Rc with hgdef
   set S := D.domain with hSdef
   set ec := ecf i₀ with hecdef

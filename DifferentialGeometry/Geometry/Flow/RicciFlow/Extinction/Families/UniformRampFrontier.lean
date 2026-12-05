@@ -37,7 +37,7 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_ramp_uniform_bounds_of_input
     (B : RicciBackground (I := I) (M := Q) D a b)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
-    (hAinit : 0 ≤ Ainit) (h : RampUniformBoundsInput B Ainit) :
+    (h : RampUniformBoundsInput B Ainit) :
     let delta := b - a
     let Lbar := Real.exp (B.B₀ * delta) * L₀
     let Thetabar := (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * delta)
@@ -62,7 +62,7 @@ theorem rfs_ramp_uniform_bounds_of_input
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
           loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) :=
-  rfs_ramp_uniform_bounds_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit h.1 h.2
+  rfs_ramp_uniform_bounds_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ h.1 h.2
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 def PreparedFamilyFlowInput (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
@@ -99,7 +99,7 @@ theorem rfs_prepared_family_flow_of_input
         ∀ t : Icc a b,
           FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (projected t)) =
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp prepared) :=
-  rfs_prepared_family_flow_of_frontier B e prepared hsmooth lambda hlambda hlambda_one
+  rfs_prepared_family_flow_of_frontier B e prepared lambda
     (h.1 lambda hlambda hlambda_one prepared hsmooth)
     (h.2 lambda hlambda hlambda_one prepared hsmooth)
 
@@ -116,7 +116,6 @@ def UniformRampAlternativeInput (B : RicciBackground (I := I) (M := Q) D a b)
 omit [SigmaCompactSpace Q] hBoundary in
 theorem rfs_uniform_ramp_alternative_of_input
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (hdim : Module.finrank ℝ E = 3)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
     (hAinit : 0 ≤ Ainit) (ell epsilon : ℝ) (hell : 0 < ell)
     (hepsilon : 0 < epsilon) (h : UniformRampAlternativeInput B L₀ Theta₀ Ainit ell) :
@@ -134,7 +133,7 @@ theorem rfs_uniform_ramp_alternative_of_input
             loopFamilyLeastArea B.family.metric γ b ≤
               affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) +
                 epsilon :=
-  rfs_uniform_ramp_alternative_of_frontier B hdim L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
+  rfs_uniform_ramp_alternative_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     ell epsilon hell hepsilon h.1 h.2.1 h.2.2
 
 omit [SigmaCompactSpace Q] hBoundary in

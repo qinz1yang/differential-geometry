@@ -495,7 +495,7 @@ theorem chartPushed_memWkp_two_of_laplacianDomain
         (D.weakPartial i) D.uChart Ω'' :=
       DeGiorgi.HasWeakPartialDeriv.restrict hΩ''_open hΩ''_in_chart h_dwp_uChart
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      (d := Module.finrank ℝ E) hΩ''_open i h_uChart_ae_v_Ω'' h_dwp_uChart_Ω''
+      (d := Module.finrank ℝ E) i h_uChart_ae_v_Ω'' h_dwp_uChart_Ω''
   have h_dwp_memLp_Ω'' : ∀ i, MemLp (D.weakPartial i) 2 (volume.restrict Ω'') := by
     intro i
     have h := D.weak_partial_locally_memLp i (closure Ω'') hΩ''_compact_closure
@@ -536,7 +536,7 @@ theorem chartPushed_memWkp_two_of_laplacianDomain
       DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ''_open h_chosen_partial
         (h_dwp_weak_v_Ω'' i) h_chosen_local h_dwp_local
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
-    exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae hΩ''_open
+    exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
       h_ae.symm).mp (hwp_i_memW1p_Ω'' i)
   have hv_memWkp_two_chart :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp

@@ -1238,13 +1238,12 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     · exfalso
       linarith [hs.1, hs.2]
 
-theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β ≤ c.βmax) {K : Set M}
+theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) {K : Set M}
     (hK : IsCompact K) (hKs : K ⊆ f ⁻¹' Ioo a' b') (hKdom : K ⊆ c.qDom)
     (hKlev : ∀ x ∈ K, c.fb + β < f x)
     (hKarc : ∀ x ∈ K, -c.ρq ≤ c.qArc (c.qExtendedChart x) ∧ c.qArc (c.qExtendedChart x) ^ 2 < c.sqSum) :
     isLyapunovOn c.D c.arc K (c.blendedQuadraticFunction η β) (c.blendedArcCoordinate β) := by
   classical
-  have _ := hβm
   obtain ⟨hopen, hΨ⟩ := c.contMDiffOn_qExtendedChart
   have hfc : Continuous f := c.hf.smooth.continuous
   have hκ : ∀ x : M, c.fb + β < f x → c.κ β (f x) = 1 := fun x hx => by
@@ -1705,7 +1704,7 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     exact c.dq.χ.left_inv (c.dq.hball hyb)
   set B : Set M := c.dq.χ '' {y | morseNorm n y ≤ r} ∩ f ⁻¹' Ici (c.fb + 3 * β / 2) with hB
   have hK : isLyapunovOn c.D c.arc (B ∪ T) (c.blendedQuadraticFunction η β) (c.blendedArcCoordinate β) := by
-    refine c.lyapunovOn_q hη hβ hβm
+    refine c.lyapunovOn_q hη hβ
       (((c.dq.isCompact_image_le hrR').inter_right (isClosed_Ici.preimage hfc)).union hTc)
       ?_ ?_ ?_ ?_
     · rintro x (⟨⟨y, hy, rfl⟩, -⟩ | hx)

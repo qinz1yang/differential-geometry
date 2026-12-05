@@ -42,7 +42,7 @@ theorem exists_pos_rounding_of_mem_nhds
     (R : CircleRegion W) {b : R.Base} (hb : R.rounding b = 0) {N : Set R.Base}
     (hN : N ∈ 𝓝 b) : ∃ b' ∈ N, 0 < R.rounding b' :=
   (DifferentialGeometry.Topology.Manifold.exists_pos_and_neg_of_isRegularZero_of_isInteriorPoint
-    R.rounding_smooth.contMDiffAt BoundarylessManifold.isInteriorPoint hb
+    BoundarylessManifold.isInteriorPoint hb
     (R.rounding_regular b hb) hN).1
 
 end CircleRegion
@@ -209,8 +209,6 @@ theorem exists_pos_roundedFunction_of_mem_nhds {y : W.Carrier} (hyd : y ∈ D.ci
   have hyint : W.model.IsInteriorPoint y := D.circ.domain_interior hyd
   obtain ⟨z, hzN, hzpos⟩ :=
     (DifferentialGeometry.Topology.Manifold.exists_pos_and_neg_of_isRegularZero_of_isInteriorPoint
-      ((D.circ.contMDiffOn_roundedFunction y hyd).contMDiffAt
-        (D.circ.domain.isOpen.mem_nhds hyd))
       hyint hρ (D.circ.roundedFunction_regular y hyd hρ) hN').1
   exact ⟨z, hzN.1, hzN.2, hzpos⟩
 

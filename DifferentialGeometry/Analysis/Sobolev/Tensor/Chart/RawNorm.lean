@@ -265,7 +265,6 @@ theorem exists_per_chart_leibniz_multiplier_bound
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) (2 * k)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-      (ENNReal.ofNat_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
       hΩ_open hη_smooth hC_nn hη_bound_on_Ω
   exact ⟨K, hK_pos, fun {u} hu => hK_bound hu⟩
 

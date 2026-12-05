@@ -353,7 +353,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weakPartial_localLowerSource
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       ae_restrict_of_ae_restrict_of_subset hsub hct
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      hΩ₀ k he.symm ht
+      k he.symm ht
   have hUweak : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun x => V k (t, x)) (fun x => U (t, x)) Ω₀ := by
     have ht := ae_restrict_of_ae (s := Icc t₀ t₁)

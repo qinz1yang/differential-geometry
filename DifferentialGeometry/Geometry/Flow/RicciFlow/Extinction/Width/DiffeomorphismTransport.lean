@@ -248,7 +248,7 @@ theorem SmoothDisk.boundarySpeed_comp_diffeomorph [T2Space A]
 
 theorem disk_curvature_inequality_of_standardModelCopy
     [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
-    (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q))
     (γ : RegularLoop I Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (sigma.map theta))
@@ -271,7 +271,6 @@ theorem disk_curvature_inequality_of_standardModelCopy
       2 * Real.pi ≤
         (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension (u.sectionalDensity g) z) +
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g γ sigma htrace x := by
-  let _ := hdim
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := Diffeomorph.pullbackMetricCross g c.equiv.symm
   let u' : SmoothDisk (I := 𝓘(ℝ, E)) (Q := c.Q) := SmoothDisk.compDiffeomorph c.equiv u
   obtain ⟨hint1, hint2, hineq⟩ := SmoothDisk.curvature_inequality_standardModel g' u'
@@ -570,7 +569,7 @@ theorem loopVelocity_postcomposeDiffeomorph
 
 theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
     [hCompact : CompactSpace Q]
-    (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q))
     (hnonconstant : ¬ ∃ q : Q, ∀ z : Disk, u.map z = q)
     (hconformal : u.IsConformal g) (hharmonic : u.IsHarmonic g)
@@ -612,7 +611,7 @@ theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
     have h := hq z
     rw [SmoothDisk.comp_diffeomorph_map] at h
     rw [← h, c.equiv.symm_apply_apply]
-  exact disk_curvature_inequality_of_standardModelCopy g hdim u γ sigma htrace c
+  exact disk_curvature_inequality_of_standardModelCopy g u γ sigma htrace c
     (γ.postcomposeDiffeomorph c.equiv) hγ' himm' htrace' hnonconstant'
     (SmoothDisk.isConformal_comp_diffeomorph c.equiv g u hconformal)
     (SmoothDisk.isHarmonic_comp_diffeomorph c.equiv g u hharmonic)

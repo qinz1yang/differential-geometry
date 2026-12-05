@@ -710,13 +710,12 @@ end Construction
     (d.halve h).k = d.k := rfl
 
 theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab' : a' < b')
+    [SigmaCompactSpace M] (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a')
     (hb : b' ≤ b) (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) (crit : Finset M)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a' b' ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {R₀ : ℝ} (hR₀ : 0 < R₀) :
     ∃ D : GradientLikeStrip I f a' b' crit,
       (∀ p hp, (D.chart p hp).R ≤ R₀) ∧ (∀ p hp, D.rm p hp = (D.chart p hp).R) ∧
       ∀ p hp, 4 * (D.chart p hp).r₀ < (D.chart p hp).R := by
-  have _ := hab'
   obtain ⟨chart, hR, hr₀, hdisj, hstrip⟩ := exists_chart_family hf ha hb crit hcrit hR₀
   have hfc : Continuous f := hf.smooth.continuous
   have hcompStrip : IsCompact (f ⁻¹' Icc a' b') :=

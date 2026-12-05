@@ -604,7 +604,7 @@ theorem exists_lp_weak_gradient_commutator_of_heat_timeH1
         (fun z => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) z) := by
       exact ae_restrict_of_ae_restrict_of_subset hsub hct
     rw [← hHsym i k]
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ k he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae k he.symm ht
   have hspace : ∀ ψ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, U p * fderiv ℝ ψ p (0, EuclideanSpace.single k 1) ∂ν) =
@@ -772,7 +772,7 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
     have he : (fun z => V i (t, z)) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       ae_restrict_of_ae_restrict_of_subset hsub hct
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
   have hspace (i) : ∀ ψ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ S → (∫ p, U p * fderiv ℝ ψ p (0, EuclideanSpace.single i 1) ∂ν) =
         -∫ p, V i p * ψ p ∂ν := by

@@ -166,7 +166,7 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
     rw [hder]
     change _ + _ + Q - _ - _ = Q
     abel
-  have htrace := parabolicOperatorWithDrift_trace G cov hcov inferInstance hT ht A x X
+  have htrace := parabolicOperatorWithDrift_trace G cov inferInstance hT ht A x X
     hGconn hPDE.differentiableWithinAt
   rw [hres] at htrace
   have hunit' : ∀ᶠ y in 𝓝 x, inner ℝ (v y) (v y) = 1 := by

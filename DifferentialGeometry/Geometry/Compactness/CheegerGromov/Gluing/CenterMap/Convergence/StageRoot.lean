@@ -206,23 +206,23 @@ noncomputable def stageInvVelocitySub
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (n k l : Nat) (q : E × E)
     (chart : NormalChartFamily (I := I) X :=
       c2RadiusNormalChartFamily (I := I) X) : E :=
   invVelocitySum (e n)
-    (stageConfigurationSub inp P L hr phi hphi alpha k l q.1
+    (stageConfigurationSub inp P L hr phi alpha k l q.1
       (chart := chart)).1
-    (stageConfigurationSub inp P L hr phi hphi alpha k l q.1
+    (stageConfigurationSub inp P L hr phi alpha k l q.1
       (chart := chart)).2 q.2
 
 noncomputable def stageRootSub
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (PhiInf : E → E) (rho : Real) (n k l : Nat) (z : E)
@@ -230,7 +230,7 @@ noncomputable def stageRootSub
       c2RadiusNormalChartFamily (I := I) X) : E := by
   classical
   exact if h : ∃ x : E, dist x (PhiInf z) < rho ∧
-        stageInvVelocitySub inp P L hr phi hphi alpha e n k l (z, x)
+        stageInvVelocitySub inp P L hr phi alpha e n k l (z, x)
           (chart := chart) = 0
     then Classical.choose h
     else PhiInf z
@@ -239,19 +239,19 @@ theorem stageRootSub_eq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (PhiInf : E → E) (rho : Real) (n k l : Nat) (z x : E)
     {chart : NormalChartFamily (I := I) X}
     (hx : dist x (PhiInf z) < rho)
-    (hroot : stageInvVelocitySub inp P L hr phi hphi alpha e n k l
+    (hroot : stageInvVelocitySub inp P L hr phi alpha e n k l
       (z, x) (chart := chart) = 0)
     (huniq : ∀ y, dist y (PhiInf z) < rho →
-      (stageInvVelocitySub inp P L hr phi hphi alpha e n k l (z, y)
+      (stageInvVelocitySub inp P L hr phi alpha e n k l (z, y)
         (chart := chart) = 0 ↔
         y = x)) :
-    stageRootSub inp P L hr phi hphi alpha e PhiInf rho n k l z
+    stageRootSub inp P L hr phi alpha e PhiInf rho n k l z
       (chart := chart) = x := by
   rw [stageRootSub]
   split
@@ -264,7 +264,7 @@ def HasStageRootCube
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (C1 : LiveSlot L inp.pack r → Set E)
     (alpha : LiveSlot L inp.pack r)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
@@ -281,19 +281,19 @@ def HasStageRootCube
   ∃ N : Nat, ∀ n ≥ N, ∀ k ≥ N, ∀ l ≥ N,
     ContDiffOn Real ∞ (Phi3 n k l) W ∧ ∀ z ∈ closure W,
     dist (Phi3 n k l z) (PhiInf z) < rho / 2 ∧
-    stageInvVelocitySub inp P L hr phi hphi alpha e n k l
+    stageInvVelocitySub inp P L hr phi alpha e n k l
       (z, Phi3 n k l z) (chart := chart) = 0 ∧
     (Analysis.partialFDeriv₂
-      (stageInvVelocitySub inp P L hr phi hphi alpha e n k l
+      (stageInvVelocitySub inp P L hr phi alpha e n k l
         (chart := chart))
       z (Phi3 n k l z)).IsInvertible ∧
     (∀ gamma : Fin (inp.pack.A r),
       (Phi3 n k l z,
-        (stageConfigurationSub inp P L hr phi hphi alpha k l z
+        (stageConfigurationSub inp P L hr phi alpha k l z
           (chart := chart)).2 gamma) ∈
           (e n).target) ∧
     ∀ x, dist x (PhiInf z) < rho →
-      (stageInvVelocitySub inp P L hr phi hphi alpha e n k l (z, x)
+      (stageInvVelocitySub inp P L hr phi alpha e n k l (z, x)
         (chart := chart) = 0 ↔
         x = Phi3 n k l z)
 
@@ -330,7 +330,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
       ∀ (nn kn ln : Nat → Nat), Tendsto nn atTop atTop →
         Tendsto kn atTop atTop → Tendsto ln atTop atTop →
         let F : Nat → E × E → E := fun m q =>
-          stageInvVelocitySub inp P L hr phi hphi alpha e
+          stageInvVelocitySub inp P L hr phi alpha e
             (nn m) (kn m) (ln m) q (chart := chart)
         ∃ N : Nat, ∃ Phi : Nat → E → E,
           MapCInfConvergenceOnCompacts W Phi PhiInf ∧
@@ -341,7 +341,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
              (Analysis.partialFDeriv₂ (F m) z (Phi m z)).IsInvertible ∧
              ∀ gamma : Fin (inp.pack.A r),
                (Phi m z,
-                 (stageConfigurationSub inp P L hr phi hphi alpha
+                 (stageConfigurationSub inp P L hr phi alpha
                    (kn m) (ln m) z (chart := chart)).2 gamma) ∈
                      (e (nn m)).target) ∧
           ∀ m ≥ N, ∀ z ∈ closure W, ∀ x,
@@ -377,7 +377,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
   dsimp only at hcfgData
   obtain ⟨hcfgC, hcfgInfC, hcfg⟩ := hcfgData
   have hpts : MapCInfConvergenceOnCompacts (U alpha)
-      (fun m z => (stageConfigurationSub inp P L hr phi hphi alpha
+      (fun m z => (stageConfigurationSub inp P L hr phi alpha
         (kn m) (ln m) z (chart := chart)).2)
       (fun z => fun _ : Fin (inp.pack.A r) => z) := by
     simpa only using configuration_snd_convergence hU hcfgC hcfgInfC hcfg
@@ -391,7 +391,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
   have hmapC := configuration_pairs_tail hpts hDcpt hDfstC hV hlimPairs
   have hmap : ∀ᶠ m in atTop, ∀ q, q ∈ D →
       ∀ gamma : Fin (inp.pack.A r),
-        (q.2, (stageConfigurationSub inp P L hr phi hphi alpha
+        (q.2, (stageConfigurationSub inp P L hr phi alpha
           (kn m) (ln m) q.1 (chart := chart)).2 gamma) ∈ V := by
     filter_upwards [hmapC] with m hm
     intro q hq gamma
@@ -415,20 +415,20 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
     (hpair.2.2.2.2.2.2.2.2.2.2.1).mono fun z hz =>
       hVtarget (subset_closure hz)
   have hFconv : MapCInfConvergenceOnCompacts D
-      (fun m => stageInvVelocitySub inp P L hr phi hphi alpha e
+      (fun m => stageInvVelocitySub inp P L hr phi alpha e
         (nn m) (kn m) (ln m) (chart := chart)) FInf := by
     simpa only [stageInvVelocitySub, FInf] using
-      invVelocitySub_convergence_on inp P L hr phi hphi alpha kn ln
+      invVelocitySub_convergence_on inp P L hr phi alpha kn ln
         (chart := chart)
         hU mu hcfgC hcfgInfC hcfg (fun m => e (nn m)) eInf hV heC
         heInfC (hVconv.comp_tendsto_atTop hnn) T'.isOpen_domain
         hDfst hmap hmapInf
   have hFcd : ∀ᶠ m in atTop, ContDiffOn Real ∞
-      (stageInvVelocitySub inp P L hr phi hphi alpha e
+      (stageInvVelocitySub inp P L hr phi alpha e
         (nn m) (kn m) (ln m) (chart := chart)) D := by
     filter_upwards [heC, hmap] with m hem hmm
     have hcfgD : ContDiffOn Real (∞ : WithTop ℕ∞)
-        (fun q : E × E => stageConfigurationSub inp P L hr phi hphi alpha
+        (fun q : E × E => stageConfigurationSub inp P L hr phi alpha
           (kn m) (ln m) q.1 (chart := chart)) D :=
       (hcfgC m).comp contDiff_fst.contDiffOn hDfst
     simpa only [stageInvVelocitySub] using
@@ -494,7 +494,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_root
       ∀ (nn kn ln : Nat → Nat), Tendsto nn atTop atTop →
         Tendsto kn atTop atTop → Tendsto ln atTop atTop →
         let F : Nat → E × E → E := fun m q =>
-          stageInvVelocitySub inp P L hr phi hphi alpha e
+          stageInvVelocitySub inp P L hr phi alpha e
             (nn m) (kn m) (ln m) q
         ∃ N : Nat, ∃ Phi : Nat → E → E,
           MapCInfConvergenceOnCompacts W Phi PhiInf ∧
@@ -505,7 +505,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_root
              (Analysis.partialFDeriv₂ (F m) z (Phi m z)).IsInvertible ∧
              ∀ gamma : Fin (inp.pack.A r),
                (Phi m z,
-                 (stageConfigurationSub inp P L hr phi hphi alpha
+                 (stageConfigurationSub inp P L hr phi alpha
                    (kn m) (ln m) z).2 gamma) ∈ (e (nn m)).target) ∧
           ∀ m ≥ N, ∀ z ∈ closure W, ∀ x,
             dist x (PhiInf z) < rho →
@@ -544,14 +544,14 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_cube
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     ∃ (W : Set E) (PhiInf : E → E) (rho : Real)
         (Phi3 : Nat → Nat → Nat → E → E),
-      HasStageRootCube inp P L hr phi hphi C1 alpha e
+      HasStageRootCube inp P L hr phi C1 alpha e
         W PhiInf rho Phi3 (chart := chart) := by
   classical
   obtain ⟨W, PhiInf, rho, hW, hWcpt, hC1W, hrho, hPhiInf, hseq⟩ :=
     hdata.exists_stage_root inp P L hr phi hphi chart U C0 C1 aInf
       Jinf Jbarinf alpha hpair hC1q
   let Phi3 : Nat → Nat → Nat → E → E := fun n k l =>
-    stageRootSub inp P L hr phi hphi alpha e PhiInf rho n k l
+    stageRootSub inp P L hr phi alpha e PhiInf rho n k l
       (chart := chart)
   have htriple : ∀ (nn kn ln : Nat → Nat), Tendsto nn atTop atTop →
       Tendsto kn atTop atTop → Tendsto ln atTop atTop →
@@ -565,7 +565,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_cube
       intro z hz
       have hs := hspec m hm z (subset_closure hz)
       dsimp only [Phi3]
-      exact stageRootSub_eq inp P L hr phi hphi alpha e PhiInf rho
+      exact stageRootSub_eq inp P L hr phi alpha e PhiInf rho
         (nn m) (kn m) (ln m) z (Phi m z)
         (by linarith [hs.1, hrho]) hs.2.1
         (huniq m hm z (subset_closure hz)) (chart := chart)
@@ -574,19 +574,19 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_cube
   let Q : Nat → Nat → Nat → Prop := fun n k l =>
     ContDiffOn Real ∞ (Phi3 n k l) W ∧ ∀ z ∈ closure W,
       dist (Phi3 n k l z) (PhiInf z) < rho / 2 ∧
-      stageInvVelocitySub inp P L hr phi hphi alpha e n k l
+      stageInvVelocitySub inp P L hr phi alpha e n k l
         (z, Phi3 n k l z) (chart := chart) = 0 ∧
       (Analysis.partialFDeriv₂
-        (stageInvVelocitySub inp P L hr phi hphi alpha e n k l
+        (stageInvVelocitySub inp P L hr phi alpha e n k l
           (chart := chart))
         z (Phi3 n k l z)).IsInvertible ∧
       (∀ gamma : Fin (inp.pack.A r),
         (Phi3 n k l z,
-          (stageConfigurationSub inp P L hr phi hphi alpha k l z
+          (stageConfigurationSub inp P L hr phi alpha k l z
             (chart := chart)).2 gamma) ∈
             (e n).target) ∧
       ∀ x, dist x (PhiInf z) < rho →
-        (stageInvVelocitySub inp P L hr phi hphi alpha e n k l (z, x)
+        (stageInvVelocitySub inp P L hr phi alpha e n k l (z, x)
             (chart := chart) = 0 ↔
           x = Phi3 n k l z)
   have hQ : ∀ (nn kn ln : Nat → Nat), Tendsto nn atTop atTop →
@@ -601,7 +601,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_cube
       intro z hz
       have hs := hspec m hm z hz
       dsimp only [Phi3]
-      exact stageRootSub_eq inp P L hr phi hphi alpha e PhiInf rho
+      exact stageRootSub_eq inp P L hr phi alpha e PhiInf rho
         (nn m) (kn m) (ln m) z (Phi m z)
         (by linarith [hs.1, hrho]) hs.2.1
         (huniq m hm z hz) (chart := chart)
@@ -643,7 +643,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_cube
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     ∃ (W : Set E) (PhiInf : E → E) (rho : Real)
         (Phi3 : Nat → Nat → Nat → E → E),
-      HasStageRootCube inp P L hr phi hphi C1 alpha e
+      HasStageRootCube inp P L hr phi C1 alpha e
         W PhiInf rho Phi3 := by
   exact
     (hdata.to_on_c2_radius_normal_chart_family inp P L r hr U C0 C1 aInf Jinf Jbarinf).exists_stage_cube
@@ -654,14 +654,14 @@ theorem HasStageRootCube.map_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (C1 : LiveSlot L inp.pack r → Set E)
     (alpha : LiveSlot L inp.pack r)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (W : Set E) (PhiInf : E → E) (rho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
     {chart : NormalChartFamily (I := I) X}
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rho Phi3 (chart := chart))
     {K : Set E} (hK : IsCompact K) (hKC1 : K ⊆ interior (C1 alpha))
     (p : Nat) (eps : Real) (heps : 0 < eps) :
@@ -691,14 +691,14 @@ theorem HasStageRootCube.at_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (C1 : LiveSlot L inp.pack r → Set E)
     (alpha : LiveSlot L inp.pack r)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (W : Set E) (PhiInf : E → E) (rho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
     {chart : NormalChartFamily (I := I) X}
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rho Phi3 (chart := chart))
     {K : Set E} (hK : IsCompact K) (hKC1 : K ⊆ interior (C1 alpha))
     (Psi : Nat → Nat → E → E) (S : Nat → E → Prop)
@@ -708,7 +708,7 @@ theorem HasStageRootCube.at_tail
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ z ∈ K, S k z →
       ContDiffAt Real ∞ (Psi k l) z ∧
       ∀ j ≤ p, mapDerivNorm j (Psi k l) id z ≤ eps := by
-  obtain ⟨Nmap, hmap⟩ := hroot.map_tail inp P L hr phi hphi C1 alpha e
+  obtain ⟨Nmap, hmap⟩ := hroot.map_tail inp P L hr phi C1 alpha e
     W PhiInf rho Phi3 hK hKC1 p eps heps
   obtain ⟨Neq, hEqTail⟩ := hEq
   rcases hroot with
@@ -756,7 +756,7 @@ theorem HasStageRootCube.symm_dist_tail
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
     (W : Set E) (PhiInf : E → E) (rho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rho Phi3)
     (eps : Real) (heps : 0 < eps) :
     ∃ N : Nat, ∀ n ≥ N, ∀ k ≥ N, ∀ l ≥ N, ∀ z ∈ C0 alpha,
@@ -782,7 +782,7 @@ theorem HasStageRootCube.symm_dist_tail
   have hdelta : 0 < delta := by
     dsimp only [delta]
     exact lt_min heta (by positivity)
-  obtain ⟨N, hN⟩ := hroot.map_tail inp P L hr phi hphi C1 alpha e
+  obtain ⟨N, hN⟩ := hroot.map_tail inp P L hr phi C1 alpha e
     W PhiInf rho Phi3 hC0 hC01 0 delta hdelta
   refine ⟨N, ?_⟩
   intro n hn k hk l hl z hz
@@ -869,7 +869,7 @@ theorem HasSupportedCenterMapConvergence.points_dist_tail
               (I := I) Y.metric c).symm z)
             ((Geometry.Riemannian.NormalCoordinates.normalChartAt
               (I := I) Y.metric c).symm
-                (stagePointsSub inp P L phi hphi alpha k l z gamma)) < eps := by
+                (stagePointsSub inp P L phi alpha k l z gamma)) < eps := by
   obtain ⟨_hU, hC0, _hC1, hC01, hC1U⟩ :=
     hdata.core_on inp P L r hr U C0 C1 aInf Jinf Jbarinf alpha
   obtain ⟨eta, heta, hetaSub⟩ :=
@@ -879,7 +879,7 @@ theorem HasSupportedCenterMapConvergence.points_dist_tail
     dsimp only [delta]
     exact lt_min heta (by positivity)
   let PhiPoints : Nat → Nat → Nat → E → (Fin (inp.pack.A r) → E) :=
-    fun _ k l z => stagePointsSub inp P L phi hphi alpha k l z
+    fun _ k l z => stagePointsSub inp P L phi alpha k l z
   have hconv3 : ∀ an kn ln : Nat → Nat,
       Tendsto an atTop atTop → Tendsto kn atTop atTop →
         Tendsto ln atTop atTop →
@@ -909,10 +909,10 @@ theorem HasSupportedCenterMapConvergence.points_dist_tail
     with_unfolding_all
       exact gamma
   let diff : Fin (inp.toSeedWithDivisor.pack.A r) → E := fun gamma =>
-    stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z gamma - z
+    stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z gamma - z
   have hdiff : diff =
       (fun gamma : Fin (inp.toSeedWithDivisor.pack.A r) =>
-        stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z gamma) -
+        stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z gamma) -
         fun _ => z := by
     funext i
     rfl
@@ -922,16 +922,16 @@ theorem HasSupportedCenterMapConvergence.points_dist_tail
   have hcomp' : ‖diff gamma'‖ ≤ delta :=
     (norm_le_pi_norm diff gamma').trans htupleDiff
   have hcomp :
-      ‖stagePointsSub inp P L phi hphi alpha k l z gamma - z‖ ≤ delta := by
+      ‖stagePointsSub inp P L phi alpha k l z gamma - z‖ ≤ delta := by
     with_unfolding_all
       simpa only [diff, gamma'] using hcomp'
   have hcoord :
-      dist z (stagePointsSub inp P L phi hphi alpha k l z gamma) ≤ delta := by
+      dist z (stagePointsSub inp P L phi alpha k l z gamma) ≤ delta := by
     simpa only [dist_eq_norm, norm_sub_rev] using hcomp
   have hdeltaEta : delta ≤ eta := min_le_left _ _
   have hdeltaEps : delta ≤ eps / 4 := min_le_right _ _
   have hseg : segment Real z
-      (stagePointsSub inp P L phi hphi alpha k l z gamma) ⊆ U alpha := by
+      (stagePointsSub inp P L phi alpha k l z gamma) ⊆ U alpha := by
     refine (segment_subset_closedBall_left _ _).trans ?_
     refine (_root_.Metric.closedBall_subset_closedBall (hcoord.trans hdeltaEta)).trans ?_
     exact (Metric.closedBall_subset_cthickening hz eta).trans
@@ -960,10 +960,10 @@ theorem HasSupportedCenterMapConvergence.points_dist_tail
   have hsqrt : Real.sqrt 2 ≤ 2 := by
     linarith [Real.sqrt_two_lt_three_halves]
   have hscaled : Real.sqrt 2 *
-      dist z (stagePointsSub inp P L phi hphi alpha k l z gamma) < eps := by
+      dist z (stagePointsSub inp P L phi alpha k l z gamma) < eps := by
     calc
       Real.sqrt 2 * dist z
-          (stagePointsSub inp P L phi hphi alpha k l z gamma)
+          (stagePointsSub inp P L phi alpha k l z gamma)
           ≤ Real.sqrt 2 * delta :=
         mul_le_mul_of_nonneg_left hcoord (Real.sqrt_nonneg 2)
       _ ≤ 2 * delta := mul_le_mul_of_nonneg_right hsqrt hdelta.le
@@ -997,7 +997,7 @@ theorem BoundedGeometryNormalChartData.points_dist_tail
         letI : MetricSpace Y.M := (P (Lphi.φ l)).ms
         dist ((d.chart (Lphi.φ l) c).hom z)
           ((d.chart (Lphi.φ l) c).hom
-            (stagePointsSub inp P L phi hphi alpha k l z gamma
+            (stagePointsSub inp P L phi alpha k l z gamma
               (chart := d.chart))) < eps := by
   obtain ⟨_hU, hC0, _hC1, hC01, hC1U⟩ :=
     hdata.core_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf alpha
@@ -1021,7 +1021,7 @@ theorem BoundedGeometryNormalChartData.points_dist_tail
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : MetricSpace Y.M := (P (Lphi.φ l)).ms
   let target :=
-    stagePointsSub inp P L phi hphi alpha k l z gamma (chart := d.chart)
+    stagePointsSub inp P L phi alpha k l z gamma (chart := d.chart)
   have hcoord : dist z target < delta := by
     simpa only [target] using hpts k hk l hl z hz gamma
   have hdeltaEta : delta ≤ eta := min_le_left _ _

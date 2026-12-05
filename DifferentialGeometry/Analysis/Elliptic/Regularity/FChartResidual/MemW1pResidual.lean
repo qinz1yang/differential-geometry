@@ -706,7 +706,7 @@ theorem fChartResidual_memW1p_of_iteratedClosure
   have hΩ : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (d := Module.finrank ℝ E) (p := 2) hΩ h_residual_rewritten_vol.symm).mp h_diff
+    (d := Module.finrank ℝ E) (p := 2) h_residual_rewritten_vol.symm).mp h_diff
 
 end FChartResidualRegularity
 end

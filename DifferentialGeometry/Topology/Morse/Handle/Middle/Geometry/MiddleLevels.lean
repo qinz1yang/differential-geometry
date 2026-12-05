@@ -1211,7 +1211,6 @@ theorem pathConnectedSpace_level (hf : MorseStrip I f a b) (D : GradientLikeStri
     · filter_upwards [hsmall _ (abs_pos.2 (sub_ne_zero.2 hxy))] with e he _ using he
   obtain ⟨e, he0, heε, he1, he4, he5⟩ := (h1.and (h2.and (h3.and (h4.and h5)))).exists
   obtain ⟨E, -, -, hEr, -⟩ := D.exists_shrink_field hfs he0 one_pos (by norm_num; linarith)
-    (fun x hx => by linarith [(hεr x hx).2])
   have hEεr : ∀ x hx, (E.chart x hx).r₀ ^ 2 < 2 * e ∧ 8 * e < E.rm x hx ^ 2 := by
     intro x hx
     refine ⟨(hEr x hx).1, ?_⟩
@@ -1435,7 +1434,7 @@ theorem pathConnectedSpace_level (hf : MorseStrip I f a b) (D : GradientLikeStri
           exact ⟨i, hfi, hx, hz⟩
         · rintro ⟨i, hfi, hx, hz⟩
           exact ⟨i, ⟨hx, hfi⟩, hx, hz⟩
-      obtain ⟨φ⟩ := E.nonempty_homeomorph_level_diff hfs hcrit he0 hEεr (c₁ := τ - 3 * e)
+      obtain ⟨φ⟩ := E.nonempty_homeomorph_level_diff hfs he0 hEεr (c₁ := τ - 3 * e)
         (τ := τ) (c₂ := τ + 3 * e) (by linarith) (by linarith) (by linarith) (by linarith)
         (by
           intro x hx hxI
@@ -2249,7 +2248,7 @@ theorem CollarChart.exists_comp_diffeomorph {D : GradientLikeStrip I f a b crit}
 
 end GradientLikeStrip
 
-theorem exists_isotopy_generator {m : ℕ} {K : Set (Fin m → ℝ)} (hK : IsCompact K)
+theorem exists_isotopy_generator {m : ℕ} {K : Set (Fin m → ℝ)}
     (Hs : ℝ → (Fin m → ℝ) → (Fin m → ℝ))
     (hHs : ContDiff ℝ ∞ (fun p : ℝ × (Fin m → ℝ) => Hs p.1 p.2))
     (hbij : ∀ t, Function.Bijective (Hs t))
@@ -2260,7 +2259,7 @@ theorem exists_isotopy_generator {m : ℕ} {K : Set (Fin m → ℝ)} (hK : IsCom
       ContDiff ℝ ∞ (fun p : ℝ × (Fin m → ℝ) => Y p.1 p.2) ∧ (∀ t y, y ∉ K → Y t y = 0) ∧
       (∀ t y, (t ≤ 0 ∨ 1 ≤ t) → Y t y = 0) ∧
       ∀ t y, HasDerivAt (fun s => Hs s y) (Y t (Hs t y)) t :=
-  DifferentialGeometry.Analysis.ODE.exists_time_dependent_vector_field_of_isotopy hK Hs hHs hbij hdiff hsupp h0 h1
+  DifferentialGeometry.Analysis.ODE.exists_time_dependent_vector_field_of_isotopy Hs hHs hbij hdiff hsupp h0 h1
 
 namespace GradientLikeStrip
 
@@ -2272,7 +2271,7 @@ theorem CollarChart.exists_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {K : Set (Fin (n - 1) → ℝ)} (hK : IsCompact K) (hKU : K ⊆ Ch.U)
     (Y : ℝ → (Fin (n - 1) → ℝ) → (Fin (n - 1) → ℝ))
     (hY : ContDiff ℝ ∞ (fun p : ℝ × (Fin (n - 1) → ℝ) => Y p.1 p.2))
-    (hYK : ∀ t y, y ∉ K → Y t y = 0) (hY01 : ∀ t y, (t ≤ 0 ∨ 1 ≤ t) → Y t y = 0) :
+    (hYK : ∀ t y, y ∉ K → Y t y = 0) :
     ∃ lam : ℝ → ℝ, ContDiff ℝ ∞ lam ∧ (∀ s, s ≤ -κ / 2 → lam s = 0) ∧
       (∀ s, κ / 2 ≤ s → lam s = 1) ∧
       ∃ Z : (x : M) → TangentSpace I x,
@@ -2284,7 +2283,6 @@ theorem CollarChart.exists_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
             (fun p : (Fin (n - 1) → ℝ) × ℝ => D.flow p.2 (Ch.φ p.1)) (y, s)
             (deriv lam s • Y (lam s) y, 0) := by
   classical
-  have _ := hY01
   obtain ⟨hopen, inv, hinv, hinvl⟩ := Ch.exists_boxInverse hf
   have hκ := Ch.hκ
   set box : (Fin (n - 1) → ℝ) × ℝ → M := fun p => D.flow p.2 (Ch.φ p.1) with hboxdef
@@ -2478,9 +2476,7 @@ theorem CollarChart.realizes_of_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {K : Set (Fin (n - 1) → ℝ)} (hK : IsCompact K) (hKU : K ⊆ Ch.U)
     (Hs : ℝ → (Fin (n - 1) → ℝ) → (Fin (n - 1) → ℝ))
     (hsupp : ∀ t y, y ∉ K → Hs t y = y) (h0 : ∀ t, t ≤ 0 → ∀ y, Hs t y = y)
-    (h1 : ∀ t, 1 ≤ t → ∀ y, Hs t y = Hs 1 y)
     (Y : ℝ → (Fin (n - 1) → ℝ) → (Fin (n - 1) → ℝ))
-    (hY : ContDiff ℝ ∞ (fun p : ℝ × (Fin (n - 1) → ℝ) => Y p.1 p.2))
     (hYHs : ∀ t y, HasDerivAt (fun s => Hs s y) (Y t (Hs t y)) t)
     (lam : ℝ → ℝ) (hlam : ContDiff ℝ ∞ lam) (hlam0 : ∀ s, s ≤ -κ / 2 → lam s = 0)
     (hlam1 : ∀ s, κ / 2 ≤ s → lam s = 1) (Z : (x : M) → TangentSpace I x)
@@ -2493,8 +2489,6 @@ theorem CollarChart.realizes_of_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         (fun p : (Fin (n - 1) → ℝ) × ℝ => D.flow p.2 (Ch.φ p.1)) (y, s)
         (deriv lam s • Y (lam s) y, 0)) :
     Ch.realizes K (Hs 1) Z := by
-  have _ := h1
-  have _ := hY
   refine ⟨hZ, hZc, hZf, hZs, ?_⟩
   intro E hE y hy
   have hYoff : ∀ t z, z ∉ K → Y t z = 0 := by
@@ -2711,10 +2705,10 @@ theorem CollarChart.exists_realizes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (h1 : ∀ t, 1 ≤ t → ∀ y, Hs t y = Hs 1 y) :
     ∃ Z : (x : M) → TangentSpace I x, Ch.realizes K (Hs 1) Z := by
   obtain ⟨Y, hY, hYK, hY01, hYHs⟩ :=
-    exists_isotopy_generator hK Hs hHs hbij hdiff hsupp h0 h1
+    exists_isotopy_generator Hs hHs hbij hdiff hsupp h0 h1
   obtain ⟨lam, hlam, hlam0, hlam1, Z, hZ, hZc, hZf, hZs, hZbox⟩ :=
-    Ch.exists_boxField hf hK hKU Y hY hYK hY01
-  exact ⟨Z, Ch.realizes_of_boxField hf hK hKU Hs hsupp h0 h1 Y hY hYHs lam hlam hlam0 hlam1 Z
+    Ch.exists_boxField hf hK hKU Y hY hYK
+  exact ⟨Z, Ch.realizes_of_boxField hf hK hKU Hs hsupp h0 Y hYHs lam hlam hlam0 hlam1 Z
     hZ hZc hZf hZs hZbox⟩
 
 theorem CollarChart.flow_of_realizes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

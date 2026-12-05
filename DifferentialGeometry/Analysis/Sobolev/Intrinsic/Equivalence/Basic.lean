@@ -351,7 +351,7 @@ private theorem memW1p_chartPushed_of_contMDiff
     exact chartPushedExt_eq_chartPushed_on_target
       (I := I) (M := M) ρ α u hy
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (chartTargetEuclid_isOpen (I := I) (M := M) α) hae_eq).mp hExt_memW1p
+    hae_eq).mp hExt_memW1p
 
 theorem MemWkpChart_of_contMDiff
     [CompactSpace M] [I.Boundaryless]

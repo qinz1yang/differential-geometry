@@ -180,7 +180,7 @@ theorem exists_scalar_coll_scale
     simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionOn.family_metric] using h
   obtain ⟨j, hjbase, hjdrop⟩ :=
     DifferentialGeometry.Geometry.exists_dyadic_subball_volume_drop
-      mu p hr hε n (MeasureTheory.measure_ne_top mu (Metric.eball p (ENNReal.ofReal r))) hlowW
+      mu p hr hε n hlowW
   have hrad : ∀ k : ℕ, (B.dyadic k).radius = r / (2 : ℝ) ^ k := by
     intro k
     simp only [dyadic_radius, r, div_eq_mul_inv, one_mul, inv_pow, mul_comm]

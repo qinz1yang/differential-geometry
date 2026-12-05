@@ -439,13 +439,12 @@ theorem localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
     (u : ℝ → M → ℝ)
     (hu : Continuous (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p q a b C : ℝ} (hp : 0 < p) (hpq : p ≤ q) (hab : a ≤ b)
+    {p q a b C : ℝ} (hp : 0 < p) (hpq : p ≤ q)
     (hC : 0 < C)
     (hbound : ∀ t ∈ Icc a b, ∀ x, cutoff.toFun x ≠ 0 → u t x ≤ C) :
     localizedSpacetimeRpowNorm (I := I) (M := M) cutoff u q a b ≤
       localizedSpacetimeRpowNorm (I := I) (M := M) cutoff u p a b ^ (p / q) *
         C ^ (1 - p / q) := by
-  have _ : a ≤ b := hab
   have hsupp : ∀ᵐ x ∂cutoffWeightedMeasure (I := I) (M := M) cutoff,
       cutoff.toFun x ≠ 0 := by
     rw [cutoffWeightedMeasure, ae_withDensity_iff]

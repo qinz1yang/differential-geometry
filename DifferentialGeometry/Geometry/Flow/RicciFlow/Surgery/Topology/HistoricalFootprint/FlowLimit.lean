@@ -794,7 +794,7 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
     have scpos : ∀ n, 0 < sc n := fun n => (N (phi (rho n))).scale_pos
     refine DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
       Lm (g t) (gQ.restrictOpen V) ?_ hPhi
-      sc scpos
+      sc
       (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_
     · intro K hK m ε hε
       obtain ⟨N0, hN0⟩ := hconv K hK m ε hε

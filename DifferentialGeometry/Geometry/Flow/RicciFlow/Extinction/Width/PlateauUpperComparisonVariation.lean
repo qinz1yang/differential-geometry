@@ -309,8 +309,6 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -383,7 +381,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
         DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₂ ⟨z, hz⟩)]
     · rfl
   refine rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
-    W t₀ ht₀Ico gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin Phi hPhi hid
+    W t₀ ht₀Ico gamma hgamma hctr u sigma htrace hmin Phi hid
     hboundary (SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀Ico u hconformal)
     ?_ ?_
   · rw [hvel]

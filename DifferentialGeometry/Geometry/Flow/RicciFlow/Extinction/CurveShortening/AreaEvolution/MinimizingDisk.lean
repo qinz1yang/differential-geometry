@@ -167,7 +167,7 @@ private theorem leastArea_slope_le_of_minimizingDisk_and_boundaryIsotopy
       loopVelocity (I := 𝓘(ℝ, E)) (gamma s).toContinuousLoop x ≠ 0 :=
     fun s hs x => hi x s hs
   obtain ⟨_, hflux, _, hcontact, _, hslope⟩ := rfs_plateau_upper_comparison
-    B.toSmoothMetricWindow t ht gamma hgamma hemb himm hctr u sigma htrace
+    B.toSmoothMetricWindow t ht gamma hgamma hctr u sigma htrace
     hconformal hharmonic hmin Phi hPhi hid hboundary
   have harea : diskArea (B.family.metric t) u.map =
       loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t := by
@@ -237,7 +237,7 @@ private theorem leastArea_slope_le_of_minimizingDisk
   let : Nonempty Q := ⟨u.map diskCenter⟩
   have htcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
   obtain ⟨r, hr, Phi, hPhi, hid, hboundary⟩ := rfs_csf_boundary_isotopy
-    (fun s => (gamma s).toContinuousLoop) hgamma hi hemb t htcc B.lt
+    (fun s => (gamma s).toContinuousLoop) hgamma hi hemb t htcc
   let b' : ℝ := min b (t + r / 2)
   have htb' : t < b' := lt_min ht.2 (by linarith)
   have hb'b : b' ≤ b := min_le_left _ _

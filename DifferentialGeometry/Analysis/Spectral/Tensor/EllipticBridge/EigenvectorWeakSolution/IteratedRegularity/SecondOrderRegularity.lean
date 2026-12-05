@@ -339,7 +339,7 @@ theorem eigenvectorChartIteratedPartial_memWkp_two_two
         h_dwp_weak_uChart_Ω'' h_chosen_local h_dwp_local
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
     exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open h_ae.symm).mp (h_wp_memW1p j)
+      h_ae.symm).mp (h_wp_memW1p j)
   rw [hD_u_chart] at h_uChart_memWkp_two_Ω''
   have h_ae_zero : eigenvectorChartIteratedPartial (I := I) (M := M)
       g r s i α P₀ m D_m.directions

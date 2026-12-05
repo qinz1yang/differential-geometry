@@ -225,11 +225,9 @@ theorem SecondNablaRealizesAt.eval_smooth_slots
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_neg_at
-    {f : M → Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x) :
+    {f : M → Real} {x : M} (v : TangentSpace I x) :
     mvfderiv (I := I) (fun y : M => -f y) x v =
       -mvfderiv (I := I) f x v := by
-  let _ := hf
   have hneg := congr($(mvfderiv_neg (I := I) (g := f) (x := x)) v)
   change mvfderiv (I := I) (-f) x v = -mvfderiv (I := I) f x v
   simpa only [neg_apply] using hneg

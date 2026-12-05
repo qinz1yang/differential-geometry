@@ -609,7 +609,7 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
         hamiltonMAt (I := I) clock (S.base.metric clock.time) x
           (vec2 (I := I) (basis b) (basis a)) := by
       simpa only [SolutionOn.family] using
-        hamiltonMAt_symm (I := I) S clock ht x (basis a) (basis b)
+        hamiltonMAt_symm (I := I) S clock x (basis a) (basis b)
     rw [hMcomp]
     exact (hMAtOrigin (basis a) (basis b)).symm.trans
       (hsym.trans (hMAtOrigin (basis b) (basis a)))

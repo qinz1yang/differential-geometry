@@ -13862,8 +13862,7 @@ theorem contMDiffOn_morseCapRoundedLowerRound {m k : ℕ} (hk : k ≤ m + 1) (c 
     (data : MorseChart (m + 1) k hk c I f)
     (hε : 0 < ε) (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2)
     (hR0 : 0 ≤ R₀) (hR0lt1 : R₀ < R₁) (hR1R : R₁ ≤ data.R) (hR1R' : R₁ ≤ data.smoothRadius)
-    (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
-    :
+    (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2) :
     ContMDiffOn I I (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (morseCapRoundedLowerRound hk c ε r δ θ data) (sublevel f (c - ε)) := by
   let CB : Set M := data.χ '' {y : MorseModel (m + 1) | morseNorm (m + 1) y ≤ data.R}
@@ -18593,8 +18592,7 @@ noncomputable def morseHandleAdjunctionChartedSpace {m k : ℕ} (hk : k ≤ m + 
     (hR₁₂ : R₁' < R₁'') (hR₁₂R'' : R₁'' ≤ data.R) (hR₁₂R''' : R₁'' ≤ data.smoothRadius)
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
-    (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    :
+    (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x) :
     ChartedSpace (MorseHalfSpace m)
       (Handle.AdjunctionSpace k (m + 1 - k)
         (morseAttachingEmbedding hk c ε r data hε
@@ -19030,8 +19028,7 @@ theorem contMDiff_morseHandleAdjunctionLower {m k : ℕ} (hk : k ≤ m + 1)
     (hR₁₂ : R₁' < R₁'') (hR₁₂R'' : R₁'' ≤ data.R) (hR₁₂R''' : R₁'' ≤ data.smoothRadius)
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
-    (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    :
+    (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x) :
     @ContMDiff ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m)
       (SublevelSpace f (c - ε)) _ (manifoldSublevelChartedSpace I f (c - ε) hf hreg_f)
@@ -19894,10 +19891,12 @@ private theorem morseHandleAdjunctionEquivRoundedSublevelSharp_symm_rel_deep {m 
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    [NeZero k] [NeZero (m + 1 - k)] :
+    [hk0 : NeZero k] [hcomp0 : NeZero (m + 1 - k)] :
     ChartedSpace (MorseHalfSpace m)
       ({x : M // x ∈ morseCapRoundedLowerSublevel hk c ε r δ θ data ∪
         Set.range (handleRoundEmbedding hk c ε r δ θ data)}) := by
+  let _ := hk0
+  let _ := hcomp0
   let _ : ChartedSpace (MorseHalfSpace m)
       (Handle.AdjunctionSpace k (m + 1 - k)
         (morseAttachingEmbedding hk c ε r data hε
@@ -20098,8 +20097,7 @@ noncomputable def morseHandleAdjunctionDiffeomorphRoundedSublevel {m k : ℕ} (h
     (hR₁₂ : R₁' < R₁'') (hR₁₂R'' : R₁'' ≤ data.R) (hR₁₂R''' : R₁'' ≤ data.smoothRadius)
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
-    (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    :
+    (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x) :
     @Diffeomorph ℝ _ (MorseModel (m + 1)) _ _ (MorseModel (m + 1)) _ _
       (MorseHalfSpace m) _ (MorseHalfSpace m) _ (morseModelWithCornersHalfSpace m)
       (morseModelWithCornersHalfSpace m)

@@ -92,7 +92,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [ConnectedSpace M] in
 private theorem chartVelocityLift_isMIntegralCurveOn
-    [CompleteSpace E] [T2Space (TangentBundle I M)]
+    [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (α : M) {Γ : ℝ → M} {O : Set ℝ}
     (hO_open : IsOpen O)
     (hΓ_cont : ContinuousOn Γ O)

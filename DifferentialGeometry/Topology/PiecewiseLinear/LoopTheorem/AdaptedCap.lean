@@ -204,14 +204,13 @@ theorem exists_adaptedCap_of_disjoint_innermost_cleanDisk [T2Space M]
     (hE : IsPLBall 2 E) (hfrontE : frontier E = T)
     (hk : IsPLHomeomorphOn k E Q) (hkT : k '' T = J) (hkcompat : EqOn (⇑D) (⇑D ∘ k) T)
     (hdisjoint : Disjoint Q E)
-    {V : Set M} (hV : IsOpen V) (hQV : ⇑D '' Q ⊆ V) (hVBd : Disjoint V BdM) :
+    {V : Set M} (hV : IsOpen V) (hQV : ⇑D '' Q ⊆ V) :
     ∃ (E' : Set (EuclideanSpace ℝ (Fin 2))) (Δ : SingularTwoCell M),
       IsPLBall 2 E' ∧ E ⊆ interior E' ∧ E' ⊆ interior D.domain ∧ Disjoint Q E' ∧
         (E' \ E) ∩ doublePointPreimage (⇑D) D.domain = ∅ ∧
           Δ.domain = E' ∧ InjOn (⇑Δ) E' ∧ ⇑Δ '' E' ⊆ V ∧ EqOn (⇑Δ) (⇑D) (frontier E') ∧
             ⇑Δ '' E' ∩ ⇑D '' D.domain = ⇑D '' frontier E' := by
   classical
-  let _ := hVBd
   subst hfrontQ hfrontE
   set J := frontier Q with hJdef
   set T := frontier E with hTdef

@@ -92,7 +92,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
   intro u hu h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
   have h_each_pointwise := fun (i j : Fin d) (x : E) =>
-    translated_coeff_cutoff_gradient_pointwise_bound (d := d) B hu hη hη_range h_fderiv_eta
+    translated_coeff_cutoff_gradient_pointwise_bound (d := d) (u := u) B hη_range h_fderiv_eta
       hΛ i j k h_thick_in_Ω' hε'_pos x
   set S : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x, 2 *
         Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *

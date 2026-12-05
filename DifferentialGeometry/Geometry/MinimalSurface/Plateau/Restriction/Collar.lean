@@ -61,14 +61,6 @@ theorem morrey_exists_concentric_restrictions_surrounding_collisions
         intro z hz w hw
         exact hsingle z hz w (((hQ.1 w).symm.trans hw).trans (hQ.1 z)))
       (fun z hz => hrank z (by simpa only [Metric.mem_sphere, dist_zero_right] using hz))
-      (by
-        intro z hz θ hzθ
-        apply hseparate z hz (σ θ)
-        have hqb : q (diskBoundary θ) = Q (diskBoundary θ) := (hQ.1 (diskBoundary θ)).symm
-        have htraceθ : q (diskBoundary θ) = γ (σ θ) := by
-          have hh := congrArg (fun f : C(loopCircle, M) => f θ) htrace
-          simpa only [diskTrace, ContinuousMap.comp_apply] using hh
-        exact (hQ.1 z).symm |>.trans (hzθ.trans (hqb.symm.trans htraceθ)))
   let r₀ := max rOld rNew
   have hr₀ : 0 ≤ r₀ := le_trans hrOld (le_max_left _ _)
   have hr₀1 : r₀ < 1 := max_lt hrOld1 hrNew1

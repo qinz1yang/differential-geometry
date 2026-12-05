@@ -60,7 +60,7 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metric_pullback
   have hdimT : Module.finrank ℝ (TangentSpace I x) = 3 := by
     rw [← (ι x).toLinearEquiv.finrank_eq]
     exact hdim
-  have htrace := trace_traceNormalizedCurvatureEndomorphism_metricRm04At g x hdimT
+  have htrace := trace_traceNormalizedCurvatureEndomorphism_metricRm04At g x
   have hlin : Rbar.toLinearMap = F₂.symm.toLinearEquiv.conj Rg.toLinearMap :=
     congrArg (fun A => A.toLinearMap)
       (exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_eq_conjugate

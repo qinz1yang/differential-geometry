@@ -2445,9 +2445,8 @@ theorem exists_dB_neg_level : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ v : EuclideanSp
   rw [this]
   exact mul_pos (inv_pos.2 hρ) haxZ
 
-theorem flowedSheet_ζ {x : M} (hx : x ∈ c.orientedChartTube) (hv : ‖c.ζ x‖ ^ 2 < c.ε) :
+theorem flowedSheet_ζ {x : M} (hx : x ∈ c.orientedChartTube) :
     c.flowedSheet (c.ζ x) = c.D.flow (f x - c.c₁) x := by
-  have _ := hv
   unfold flowedSheet
   rw [← c.w_eq_sheet_ζ hx, c.chart_w hx.1]
   unfold GradientLikeStrip.π
@@ -2471,7 +2470,7 @@ theorem exists_dB_neg : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ y : Fin n → ℝ, mo
   set v := c.ζ (c.e.χ y) with hvdef
   have hv0 : v ≠ 0 := norm_pos_iff.1 hζ0
   obtain ⟨hvε, hH, hB⟩ := hmain v hv0 hζδ
-  have hHx : c.flowedSheet v = c.D.flow (f (c.e.χ y) - c.c₁) (c.e.χ y) := c.flowedSheet_ζ hx hvε
+  have hHx : c.flowedSheet v = c.D.flow (f (c.e.χ y) - c.c₁) (c.e.χ y) := c.flowedSheet_ζ hx
   set y' := c.pSheetCoordinates v with hy'def
   have hy' : c.e.χ y' = c.flowedSheet v := c.chart_pSheetCoordinates hH
   have hy'sq : morseNorm n y' ^ 2 < 3 * c.ε := c.pSheetCoordinates_sq_lt hH

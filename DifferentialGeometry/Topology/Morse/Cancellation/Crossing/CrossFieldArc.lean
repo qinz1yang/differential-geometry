@@ -176,8 +176,8 @@ theorem arc_eq : c.arc =
     rw [zero_smul, hrec0, c.dp.hχ0]
   have hqc : c.dq.χ (recombine c.dq.hk ((0 : ℝ) • c.u₀) 0) = q := by
     rw [zero_smul, hrec0, c.dq.hχ0]
-  have hstab := flow_ray_stable c.D hfs hpC he₁ hsq_pos hsqp
-  have hunst := flow_ray_unstable c.D hfs hqC hu₀ hsq_pos hsqq
+  have hstab := flow_ray_stable c.D hpC he₁ hsq_pos hsqp
+  have hunst := flow_ray_unstable c.D hqC hu₀ hsq_pos hsqq
   have hsqI : (0 : ℝ) ≤ Real.sqrt (2 * c.ε) := hsq_pos.le
   ext x
   constructor
@@ -507,7 +507,7 @@ theorem p_ray_mem_arc {t : ℝ} (ht : 0 < t) (ht' : t ^ 2 ≤ 3 * c.ε) :
     have h1 := c.D.rm_pos p (mem_pair_left p q)
     have h2 := c.hrmp
     nlinarith
-  obtain ⟨s, -, hs⟩ := (flow_ray_stable c.D hsmooth (mem_pair_left p q) he ht htr).2
+  obtain ⟨s, -, hs⟩ := (flow_ray_stable c.D (mem_pair_left p q) he ht htr).2
     (Real.sqrt (2 * c.ε)) ⟨hS0, htS.le⟩
   have hmem := c.flow_mem_arc (-s) (hseg _ ⟨hS0.le, le_rfl⟩)
   rw [← hs, GradientLikeStrip.flow_flow, add_neg_cancel, GradientLikeStrip.flow_zero] at hmem
@@ -536,7 +536,7 @@ theorem q_ray_mem_arc {t : ℝ} (ht : 0 < t) (ht' : t ^ 2 ≤ 3 * c.ε) :
       have h1 : t ^ 2 < c.D.rm q (mem_pair_right p q) ^ 2 := by linarith
       exact (pow_lt_pow_iff_left₀ ht.le hrm0.le two_ne_zero).1 h1
     have hsq : 0 < Real.sqrt (2 * c.ε) := Real.sqrt_pos.2 (by linarith)
-    obtain ⟨s, -, hs⟩ := (flow_ray_unstable c.D c.hf.smooth (mem_pair_right p q) hu₀ ht htr).2
+    obtain ⟨s, -, hs⟩ := (flow_ray_unstable c.D (mem_pair_right p q) hu₀ ht htr).2
       (Real.sqrt (2 * c.ε)) ⟨hsq, hle.le⟩
     have hmem := c.flow_mem_arc s (hseg _ hsq.le le_rfl)
     rw [← hs, c.D.flow_flow_neg] at hmem
@@ -588,10 +588,10 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   set z := c.dq.χ (c.dq.sphereParam c.ε w) with hzdef
   obtain ⟨σ, hσ⟩ : ∃ σ, x = c.D.flow σ z := by
     rcases le_or_gt ‖u‖ (Real.sqrt (2 * c.ε)) with h | h
-    · obtain ⟨s, -, hs⟩ := (flow_ray_unstable c.D hfs hq he hs2pos hs2q).2 ‖u‖ ⟨hupos, h⟩
+    · obtain ⟨s, -, hs⟩ := (flow_ray_unstable c.D hq he hs2pos hs2q).2 ‖u‖ ⟨hupos, h⟩
       refine ⟨-s + T, ?_⟩
       rw [hT, hyu, ← hue, ← hs, hzdef, hsp, c.D.flow_flow]
-    · obtain ⟨s, -, hs⟩ := (flow_ray_unstable c.D hfs hq he hupos hurm).2 (Real.sqrt (2 * c.ε))
+    · obtain ⟨s, -, hs⟩ := (flow_ray_unstable c.D hq he hupos hurm).2 (Real.sqrt (2 * c.ε))
         ⟨hs2pos, h.le⟩
       refine ⟨s + T, ?_⟩
       have hs' : c.dq.χ y = c.D.flow s z := by
@@ -626,11 +626,11 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   set L' := c.dp.χ (recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • e')) with hL'def
   obtain ⟨σ', hσ'⟩ : ∃ σ', c.D.flow σ' z = L' := by
     rcases le_or_gt (Real.sqrt (2 * c.ε)) ‖v1‖ with h | h
-    · obtain ⟨s, -, hs⟩ := (flow_ray_stable c.D hfs hp he' hv1pos hv1rm).2 (Real.sqrt (2 * c.ε))
+    · obtain ⟨s, -, hs⟩ := (flow_ray_stable c.D hp he' hv1pos hv1rm).2 (Real.sqrt (2 * c.ε))
         ⟨hs2pos, h⟩
       refine ⟨T1 + s, ?_⟩
       rw [← c.D.flow_flow, ← hy1, hy1eq, ← hve, hs]
-    · obtain ⟨s, -, hs⟩ := (flow_ray_stable c.D hfs hp he' hs2pos hs2p).2 ‖v1‖ ⟨hv1pos, h.le⟩
+    · obtain ⟨s, -, hs⟩ := (flow_ray_stable c.D hp he' hs2pos hs2p).2 ‖v1‖ ⟨hv1pos, h.le⟩
       refine ⟨T1 + -s, ?_⟩
       rw [← c.D.flow_flow, ← hy1, hy1eq, ← hve, ← hs, c.D.flow_neg_flow]
   have hL'mem : recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • e') ∈ c.dp.rightModelSphere c.ε := by

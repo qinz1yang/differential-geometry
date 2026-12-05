@@ -63,7 +63,7 @@ theorem crystallographic_lineReverse_involution (L : E3 ≃ₗᵢ[ℝ] E3)
     exact False.elim (hs (Or.inr ho2))
 
 theorem affineFree_lineReverse_involution (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (γ : G) (hpos : 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -79,6 +79,6 @@ theorem affineFree_lineReverse_involution (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     intro he
     exact hfree γ hγ p (by simpa only [he, add_zero] using hp)
   exact crystallographic_lineReverse_involution γ.val.linearIsometryEquiv
-    (affineFree_linear_order_cases G b hb hfree γ hpos) hpos r q hr0 hr hq hflip
+    (affineFree_linear_order_cases G b hb γ hpos) hpos r q hr0 hr hq hflip
 
 end DifferentialGeometry.Geometry.FlatSurface

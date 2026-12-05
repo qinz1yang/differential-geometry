@@ -372,7 +372,7 @@ private lemma exists_chart_rellich_subseq_aux_M
                 : C^∞⟮I, M; ℝ⟯) x * u (ψ n) x))
             (chartNeighborhoodM (I := I) (M := M) α) :=
         DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-          (chartNeighborhoodM_isOpen (I := I) (M := M) α) i h_ae_NeighborhoodM
+          i h_ae_NeighborhoodM
           hChart_chosen_isWeak_NeighborhoodM
       have hWit_isWeak := (Classical.choose (hv_mem n).2).isWeakGrad i
       have hWit_local :=

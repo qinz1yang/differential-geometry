@@ -1715,13 +1715,13 @@ private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannian
 
 end MaxPrincipleHelpers
 
+omit hBoundary in
 theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
     (hsu : s < u) (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
     (hi : c.ImmersedOn (I := I) (Icc s u))
     (f d : CurveMap ℝ)
     (hf : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => f.lift p.1 p.2) (univ ×ˢ Icc s u))
-    (hd : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => d.lift p.1 p.2) (univ ×ˢ Icc s u))
-    (A : ℝ) (F y : ℝ → ℝ) (hF : ContinuousOn F (Icc s u))
+    (A : ℝ) (F y : ℝ → ℝ)
     (hy : ∀ t ∈ Icc s u, HasDerivWithinAt y (A * y t + F t) (Icc s u) t)
     (hpde : ∀ x t, t ∈ Icc s u →
       derivWithin (f.lift x) (Icc s u) t ≤
@@ -1730,13 +1730,10 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
     (hinit : ∀ x, f.lift x s ≤ y s) :
     ∀ x t, t ∈ Icc s u → f.lift x t ≤ y t := by
   classical
-  have _ := hBoundary
   have _ : FiniteDimensional ℝ E := inferInstance
   have _ : CompleteSpace E := inferInstance
   have _ : SigmaCompactSpace M := inferInstance
   have _ : T2Space M := inferInstance
-  have _ := hd
-  have _ := hF
   have hyc : ContinuousOn y (Icc s u) := fun t ht => (hy t ht).continuousWithinAt
   have hliftper : ∀ (x t : ℝ), f.lift (x + 1) t = f.lift x t := by
     intro x t
@@ -1952,13 +1949,13 @@ private theorem ds_neg (g : ℝ → SmoothRiemannianMetric I M)
   funext x t
   simp only [CurveMap.ds, deriv.fun_neg, mul_neg]
 
+omit hBoundary in
 theorem scalar_lower_comparison (g : ℝ → SmoothRiemannianMetric I M)
     (hsu : s < u) (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
     (hi : c.ImmersedOn (I := I) (Icc s u))
     (f d : CurveMap ℝ)
     (hf : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => f.lift p.1 p.2) (univ ×ˢ Icc s u))
-    (hd : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => d.lift p.1 p.2) (univ ×ˢ Icc s u))
-    (A : ℝ) (F y : ℝ → ℝ) (hF : ContinuousOn F (Icc s u))
+    (A : ℝ) (F y : ℝ → ℝ)
     (hy : ∀ t ∈ Icc s u, HasDerivWithinAt y (A * y t + F t) (Icc s u) t)
     (hpde : ∀ x t, t ∈ Icc s u →
       c.ds g (c.ds g f.lift) x t + d.lift x t * c.ds g f.lift x t +
@@ -1983,8 +1980,8 @@ theorem scalar_lower_comparison (g : ℝ → SmoothRiemannianMetric I M)
         d.lift x t * c.ds g (fun z r => -f.lift z r) x t + A * (-f.lift x t) + (-F t)
     rw [derivWithin.fun_neg, ds_neg g c f.lift, ds_neg g c (c.ds g f.lift)]
     nlinarith
-  have hn := rfs_csf_maximum_principle g hsu c hc hi fn d hfn hd A
-    (fun r => -F r) (fun r => -y r) hF.neg hyn hpden (fun x => neg_le_neg (hinit x))
+  have hn := rfs_csf_maximum_principle g hsu c hc hi fn d hfn A
+    (fun r => -F r) (fun r => -y r) hyn hpden (fun x => neg_le_neg (hinit x))
   intro x t ht
   exact neg_le_neg_iff.mp (hn x t ht)
 

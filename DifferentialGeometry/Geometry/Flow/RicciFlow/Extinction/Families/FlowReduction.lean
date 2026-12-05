@@ -96,7 +96,7 @@ theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
+    (lambda : ℝ) (hlambda : 0 < lambda)
     (hinit : @Continuous (Sphere 2) (ProductCurve Q) inferInstance
       (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (K : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
@@ -126,7 +126,7 @@ theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
     simpa only [ProductCurve.angle, ProductCurve.unitTangent, ProductCurve.speed,
       ProductCurve.inner] using
       initialRamp_angle_pos (B.family.metric a) hlambda ((prepared p).1) x a
-  obtain ⟨solutions, hcont, hdata⟩ := rfs_csf_ramp_family B lambda hlambda hlambda_one e
+  obtain ⟨solutions, hcont, hdata⟩ := rfs_csf_ramp_family B lambda e
     (fun p : Sphere 2 => initialRamp ((prepared p).1)) hinit hsmooth_at hramp_at K L
   refine ⟨solutions, hcont, fun p => ⟨(hdata p).1, (hdata p).2.1, ?_, ?_⟩⟩
   · exact productCurve_degree_eq_one_of_map_eq_initialRamp (solutions p)

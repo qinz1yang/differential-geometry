@@ -574,7 +574,6 @@ theorem memW1p_fChartResidual_smoothToH1Compl
   have h_smooth_w1p :=
     memW1p_chartPushedRaw_fHLeibnizResidualSmoothRep (I := I) (M := M) g α v
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
     h_fChart_smooth_ae_vol.symm).mp h_smooth_w1p
 
 end DiffChartBilinearH1ComplResidualMemW1p

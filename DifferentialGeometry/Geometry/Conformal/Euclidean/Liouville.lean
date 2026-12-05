@@ -389,7 +389,7 @@ theorem ddρ_const_on_preconnected {F : EuclideanModelSpace m → EuclideanModel
     obtain ⟨hzU, hzA⟩ := hz
     obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU z hzU
     obtain ⟨A, a₀, Bv, hquad, hd, hdd⟩ :=
-      recipConfFactor_quadratic hm F hF hconf hU hr hball
+      recipConfFactor_quadratic hm F hF hconf hU hball
     have hAA : A = A₀ := by
       rw [← hdd z (Metric.mem_ball_self hr) ⟨0, by omega⟩]
       exact hzA ⟨0, by omega⟩
@@ -406,7 +406,7 @@ theorem ddρ_const_on_preconnected {F : EuclideanModelSpace m → EuclideanModel
     obtain ⟨j₀, hj₀⟩ := hzA'
     obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU z hzU
     obtain ⟨A, a₀, Bv, hquad, hd, hdd⟩ :=
-      recipConfFactor_quadratic hm F hF hconf hU hr hball
+      recipConfFactor_quadratic hm F hF hconf hU hball
     have hAA : A ≠ A₀ := by
       rw [← hdd z (Metric.mem_ball_self hr) j₀]
       exact hj₀

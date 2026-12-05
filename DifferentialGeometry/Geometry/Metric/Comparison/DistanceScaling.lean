@@ -66,7 +66,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_eq_riemannianEDist
     [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
     (x y : M) :
@@ -207,7 +206,7 @@ variable {M' : Type*} [MetricSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M
   [IsRiemannianManifold I' M']
   [IsContinuousRiemannianBundle E' (fun x : M' => TangentSpace I' x)]
 
-omit [FiniteDimensional ℝ E'] in
+omit [FiniteDimensional ℝ E'] [IsContinuousRiemannianBundle E' (fun x : M' => TangentSpace I' x)] in
 theorem simultaneousMetricAlignment
     (g : SmoothRiemannianMetric I' M')
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) :

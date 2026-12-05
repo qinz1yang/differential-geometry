@@ -28,6 +28,7 @@ variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
+omit hNonempty in
 theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
     (hdim : Module.finrank ℝ E = 3) (γ : ℝ → ContinuousFreeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
@@ -39,7 +40,6 @@ theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
           loopFamilyLeastArea B.family.metric γ t) / h ≤
         -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
-  let _ := hNonempty
   intro t ht
   have htcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
   let gamma : Width.RegularLoop I M := regularLoopSlice γ hγ t htcc
@@ -48,7 +48,7 @@ theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
   have himm : ∀ x, Width.loopVelocity (I := I) gamma.toContinuousLoop x ≠ 0 :=
     fun x => hi x t htcc
   obtain ⟨u, sigma, htrace, hconf, hharm, hmin⟩ := Width.exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop
-    (B.family.metric t) hdim gamma hslice (hemb t htcc) himm (hctr t htcc)
+    (B.family.metric t) gamma hslice (hemb t htcc) himm (hctr t htcc)
   exact leastArea_slope_le_of_conformal_minimizing_disk B hdim γ hγ hi hemb t ht
     (hctr t htcc) u sigma htrace hconf hharm hmin
 

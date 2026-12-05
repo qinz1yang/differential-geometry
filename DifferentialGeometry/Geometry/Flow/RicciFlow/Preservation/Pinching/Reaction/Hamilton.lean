@@ -436,10 +436,9 @@ def pinchEvolutionRHS
       pinchGradTerm scalar ricciNormSq gradScalarNormSq epsilon t x +
       pinchReactTerm scalar ricciNormSq Q epsilon t x
 
-omit [Module.Finite ℝ E] in
+omit [Module.Finite ℝ E] [IsManifold I 1 M] in
 theorem pinchDrift_exp
     [FiniteDimensional Real E]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar ricciNormSq gradScalarNormSq : Real -> M -> Real)
     (epsilon t : Real) (x : M)

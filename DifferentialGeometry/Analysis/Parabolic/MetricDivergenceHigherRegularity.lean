@@ -801,7 +801,7 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
     have hsecond (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
         (fun z => H i j (t, z)) (fun z => K₀ i (t, z)) Ω₀ := by
       filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hK₀ i)] with t ht hk
-      exact hasWeakPartialDeriv_congr_ae hΩ₀ j (Filter.EventuallyEq.symm hk) ht
+      exact hasWeakPartialDeriv_congr_ae j (Filter.EventuallyEq.symm hk) ht
     let P : ∀ m : ℕ, (Fin m → Fin (Module.finrank ℝ EuN)) → Lp ℝ 2 ν₀
       | 0, _ => U₀
       | 1, β => K₀ (β 0)
@@ -861,7 +861,7 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
           (Lp.memLp (P₁ 1 (Fin.cons i e))).prodMk_left (by norm_num),
           ((Lp.memLp (K i)).mono_measure hν₁le).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
         exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₁
-          (hasWeakPartialDeriv_congr_ae hΩ₁ i hu ht) (hk.restrict hΩ₁ hsub₁)
+          (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₁ hsub₁)
           (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
     have hHalign (i j) : P₁ 2 (Fin.cons j (Fin.cons i e)) = H i j := by
       as_aux_lemma =>
@@ -871,7 +871,7 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
           (Lp.memLp (P₁ 2 (Fin.cons j (Fin.cons i e)))).prodMk_left (by norm_num),
           (Lp.memLp (H i j)).prodMk_left (by norm_num)] with t ht hk hh hm hhm
         exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₁
-          (hasWeakPartialDeriv_congr_ae hΩ₁ j hk ht) hh
+          (hasWeakPartialDeriv_congr_ae j hk ht) hh
           (hm.locallyIntegrable (by norm_num)) (hhm.locallyIntegrable (by norm_num))
     have hmem : ∀ᵐ p ∂ν₁, p ∈ Ioo c₁ d₁ ×ˢ Ω₁ := by
       have htime : μ₁ = volume.restrict (Ioo c₁ d₁) :=
@@ -942,7 +942,7 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
     have hHK (k i) : ∀ᵐ t ∂μ₁, DeGiorgi.HasWeakPartialDeriv i
         (fun z => H k i (t, z)) (fun z => P₁ 1 (Fin.cons k e) (t, z)) Ω₁ := by
       filter_upwards [hH k i, Measure.ae_ae_of_ae_prod (hKalign k)] with t ht hk
-      exact hasWeakPartialDeriv_congr_ae hΩ₁ i (Filter.EventuallyEq.symm hk) ht
+      exact hasWeakPartialDeriv_congr_ae i (Filter.EventuallyEq.symm hk) ht
     have hbaseP (k) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
         (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c₁ d₁ ×ˢ Ω₁) :
         (∫ p, ρ p * P₁ 1 (Fin.cons k e) p * fderiv ℝ φ p (1, 0) ∂ν₁) =

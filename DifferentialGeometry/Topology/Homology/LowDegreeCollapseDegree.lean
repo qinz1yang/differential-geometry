@@ -134,18 +134,8 @@ theorem squareSphereFundamentalClass_ne_zero_of_surjective
     ((isSphereHomologyGenerator_squareSphereFundamentalClass_iff_surjective hx).mpr hsurj)
 
 theorem hurewiczTwoMultiplicative_of_surjective_liftedSquareCollapse {X : Type u}
-    [TopologicalSpace X]
-    (hx : ∀ z : integralRelativeHomology 2 (liftedSquareBoundary.{u} : Set (liftedSquare.{u})),
-      ∃ k : ℤ, z = k • liftedSquareRelativeFundamentalClass.{u})
-    (hrel : ∃ φ : integralRelativeHomology 2 (liftedSquareBoundary.{u} :
-      Set (liftedSquare.{u})) →ₗ[ℤ] ℤ,
-      φ liftedSquareRelativeFundamentalClass.{u} = 1)
-    (hsurj : Function.Surjective (integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
-      liftedSquareCollapse_mapsTo.{u})) :
+    [TopologicalSpace X] :
     HurewiczTwoMultiplicative X := by
-  have _ := hx
-  have _ := hrel
-  have _ := hsurj
   exact fun x c _ => sphereHurewicz_two_mul x c
 
 theorem liftedSquareFundamentalChain_boundary_segments :

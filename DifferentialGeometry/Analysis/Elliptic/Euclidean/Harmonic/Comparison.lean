@@ -165,8 +165,7 @@ theorem integral_weakGrad_difference_sq_le_of_harmonic_comparison
         (WithLp.toLp 2 (fun i => (hz i).weakGrad x j))) ≤
       ∑ j : Fin d, ∫ x in Ω, B (h x)
         (WithLp.toLp 2 (fun i => (hh i).weakGrad x j))
-        (WithLp.toLp 2 (fun i => (hh i).weakGrad x j)))
-:
+        (WithLp.toLp 2 (fun i => (hh i).weakGrad x j))) :
     (∑ i : ι, ∫ x in Ω, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
       (2 * ε / lam) * ∑ i : ι, ∫ x in Ω, ‖(hz i).weakGrad x‖ ^ 2 := by
   let diff := fun x => z x - h x
@@ -273,8 +272,7 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
     (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (Metric.ball b R) φ →
       (∫ x in Metric.ball b R, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0)
     (herror : (∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
-      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2)
-:
+      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2) :
     (∑ i : ι, ∫ x in Metric.ball b r, ‖(hz i).weakGrad x‖ ^ 2) ≤
       (256 * (1 + δ) * (r / R) ^ 2 + 2 * δ) *
         ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2 := by
@@ -366,7 +364,7 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
     exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _)
       (by simpa only [Metric.mem_ball, dist_eq_norm] using (Metric.mem_ball.mp hx).le) hα) hLz
   have hhBound := ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
-    (by norm_num : 2 ≤ 2) Metric.isOpen_ball Metric.isBounded_ball hz hh htrace hEuler (z b) hzBound
+    (by norm_num : 2 ≤ 2) Metric.isOpen_ball Metric.isBounded_ball hh htrace hEuler (z b) hzBound
   let ε := (L : ℝ) * (Fintype.card ι + 1) * Lz * R ^ α
   have hε : 0 ≤ ε := by dsimp only [ε]; positivity
   have hzClose : ∀ᵐ x ∂volume.restrict (Metric.ball b R), ‖B (z x) - B (z b)‖ ≤ ε := by

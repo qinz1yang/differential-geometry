@@ -85,7 +85,7 @@ theorem exists_local_mixed_weak_partial_trees_of_metric_divergence_equation
       (Lp.memLp (P 1 (Fin.cons i e))).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
+      (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
   have hSm (k m β) := (Lp.memLp (F k m β)).mono_measure hmeasure
   let S := fun k m β => (hSm k m β).toLp (F k m β)

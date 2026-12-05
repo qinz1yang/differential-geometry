@@ -194,29 +194,23 @@ universe u
 open Classical in
 theorem exists_gluedCell_of_vertexMap_in_adaptedChart {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (D : SingularTwoCell M)
-    {V : Set M} (hVopen : IsOpen V)
+    {V : Set M}
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (hec : ec ∈ (plGroupoid 3).maximalAtlas M) (hVec : V ⊆ ec.source)
     (Rc Ac : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     {Ω Nb : Set (EuclideanSpace ℝ (Fin 2))}
-    (hRfin : Rc.faces.Finite) (hRman : IsCombinatorialManifoldWithBoundary 2 Rc)
-    (hAR : Ac.faces ⊆ Rc.faces) (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
+    (hRfin : Rc.faces.Finite)
+    (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
     (hΩ : IsOpen Ω) (hΩR : D.domain ∩ Ω ⊆ Rc.space) (hNb : IsOpen Nb)
     (hNbfr : Rc.space \ Ω ⊆ Nb) (hNbA : Rc.space ∩ Nb ⊆ Ac.space)
     (Rs : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     (φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3))
-    (hsub : IsSubdivision Rs Rc) (hRsfin : Rs.faces.Finite)
     (hfrozen : EqOn (simplicialMap Rs φ) (fun x => ec (D x)) Ac.space)
     (hpl : IsPiecewiseAffineOn (simplicialMap Rs φ) Rc.space)
     (hmaps : MapsTo (simplicialMap Rs φ) Rc.space (⇑ec '' V)) :
     ∃ D' : SingularTwoCell M, D'.domain = D.domain ∧
       EqOn (⇑D') (fun x => ec.symm (simplicialMap Rs φ x)) Rc.space ∧
       EqOn (⇑D') (⇑D) Rc.spaceᶜ := by
-  let _ := hVopen
-  let _ := hRman
-  let _ := hAR
-  let _ := hsub
-  let _ := hRsfin
   let h := simplicialMap Rs φ
   let g : EuclideanSpace ℝ (Fin 2) → M :=
     fun x => if x ∈ Rc.space then ec.symm (h x) else D x

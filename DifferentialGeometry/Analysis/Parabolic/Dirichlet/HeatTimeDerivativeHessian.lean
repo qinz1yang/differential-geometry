@@ -128,7 +128,7 @@ theorem exists_second_spatial_weak_derivative_time_derivative_of_heat_timeH1
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) i u)
     filter_upwards [hH i k, Measure.ae_ae_of_ae_prod (hV₀ i), hVi] with t ht he hv
     change (fun z => V₀ i (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => V i (t, z)) at he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ k
+    exact hasWeakPartialDeriv_congr_ae k
       (Filter.EventuallyEq.symm
         (he.trans (hv.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))))) ht
   have hFweak (k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
@@ -372,7 +372,7 @@ theorem exists_timeH1_hessian_of_heat_timeH1
     have hVi := (dirichletLocalSpacetimeWeakPartialLp_coeFn q α
       hΩ hΩc hΩs (timeMeasure T) i u).filter_mono (ae_mono hμle)
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hV₀ i), hVi] with t ht hv he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j
+    exact hasWeakPartialDeriv_congr_ae j
       (Filter.EventuallyEq.symm
         (Filter.EventuallyEq.trans hv
         (he.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))))) ht

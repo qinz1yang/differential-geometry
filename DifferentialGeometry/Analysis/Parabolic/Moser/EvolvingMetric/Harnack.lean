@@ -1415,7 +1415,7 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
       (I := I) (M := M) g hdim localizer
         (bombieriGiustiSpatialCutoff rho lower upper k) u hu hpos
         hp hpp₀.le haOuterPivot hpivotbOuter haOuterInner.le hpivotInner
-        haInnerbInner hbInnerOuter hB hC
+        hbInnerOuter hB hC
         (evolvingBombieriGiustiReciprocalGradientCost_nonneg hG k) hg hgram
     · intro t ht
       exact hSobolev t ⟨hτaOuter.le.trans ht.1, ht.2.trans hbOuterD.le⟩
@@ -3251,7 +3251,7 @@ theorem evolving_local_boundedness_of_subsolution_of_lt_two_of_volume_le
       exact hy (sq_eq_zero_iff.mp (le_antisymm hmono (sq_nonneg _)))
     have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
       (I := I) (M := M) (spatialMoserCutoff (localizer k) 0) u
-      hu.continuous hpos hp (by linarith : p ≤ 2) (hab (k + 1))
+      hu.continuous hpos hp (by linarith : p ≤ 2)
       (hXpos (k + 1)) hnormBound
     have hnormMono : localizedSpacetimeRpowNorm (I := I) (M := M)
         (spatialMoserCutoff (localizer k) 0) u p aOuter bOuter ≤ N := by

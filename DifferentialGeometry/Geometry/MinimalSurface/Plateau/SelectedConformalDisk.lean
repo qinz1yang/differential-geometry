@@ -30,7 +30,7 @@ theorem selectedMorreyDisk_conformal_output (g : SmoothRiemannianMetric 𝓘(ℝ
         riemannianDiskArea g (selectedMorreyDisk g hcomplete hregular γ hγ hfinite) ∧
       IsConformalMinimizingDisk g γ v σ U := by
   have hu := selectedMorreyDisk_isMorrey g hcomplete hregular γ hγ hfinite
-  exact hu.exists_conformal_minimizing_disk g hd hγ
+  exact hu.exists_conformal_minimizing_disk g hγ
     (hu.exists_smooth_extension g hd hγ)
 
 theorem selectedMorreyDisk_area_eq_leastSpanningArea [CompactSpace M]

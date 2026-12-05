@@ -58,13 +58,12 @@ theorem ramp_uniform_bounds_of_extinction_frontiers
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
           loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
             Cup * (t - s) :=
-  rfs_ramp_uniform_bounds_of_input B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
+  rfs_ramp_uniform_bounds_of_input B L₀ Theta₀ Ainit hL₀ hTheta₀
     (rampUniformBoundsInput_of_extinction_frontiers B Ainit hAinit hev hcurv hslope)
 
 omit [SigmaCompactSpace Q] in
 theorem uniform_ramp_alternative_of_extinction_frontiers
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (hdim : Module.finrank ℝ E = 3)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
     (ell epsilon : ℝ) (hell : 0 < ell) (hepsilon : 0 < epsilon)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
@@ -87,7 +86,7 @@ theorem uniform_ramp_alternative_of_extinction_frontiers
           loopLength (B.family.metric b) (γ b) < ell ∨
             loopFamilyLeastArea B.family.metric γ b ≤
               affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon :=
-  rfs_uniform_ramp_alternative_of_input B hdim L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
+  rfs_uniform_ramp_alternative_of_input B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     ell epsilon hell hepsilon
     ⟨rfs_rampProductBounds_of_length_evolution B hev hcurv,
       rampAreaBounds_of_projection_frontiers B hslope hcurv Ainit hAinit, hwindow⟩
@@ -203,7 +202,7 @@ theorem prepared_family_flow_of_extinction_frontiers (B : RicciBackground (I := 
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
+    (lambda : ℝ) (hlambda : 0 < lambda)
     (hinit : @Continuous (Sphere 2) (ProductCurve Q) inferInstance
       (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
@@ -225,8 +224,8 @@ theorem prepared_family_flow_of_extinction_frontiers (B : RicciBackground (I := 
         ∀ t : Icc a b,
           FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (projected t)) =
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp prepared) :=
-  rfs_prepared_family_flow_of_frontier B e prepared hsmooth lambda hlambda hlambda_one
-    (rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda hlambda_one
+  rfs_prepared_family_flow_of_frontier B e prepared lambda
+    (rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda
       hinit hexists hfamily)
     hprojected
 

@@ -49,7 +49,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
     {p q a τ t₁ c d B C G s₀ : ℝ}
     (hp : 0 < p) (hpq : p ≤ q)
     (haτ : a < τ) (hτt₁ : τ ≤ t₁)
-    (hac : a ≤ c) (hτc : τ < c) (hcd : c ≤ d) (hdt₁ : d < t₁)
+    (hac : a ≤ c) (hτc : τ < c) (hdt₁ : d < t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
     (hg : MetricFamilyRegularAt (I := I) g s₀)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -209,7 +209,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
         mul_le_mul_of_nonneg_left hroot' (Real.rpow_nonneg hF.le _)
       _ = S := by rw [← mul_assoc, hfactor]
   have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
-    (I := I) (M := M) inner f hf.continuous hfpos hp hpq hcd hS hpoint
+    (I := I) (M := M) inner f hf.continuous hfpos hp hpq hS hpoint
   have hmono : localizedSpacetimeRpowNorm (I := I) (M := M)
       inner f p c d ≤ N := by
     simpa only [N, cutoff] using

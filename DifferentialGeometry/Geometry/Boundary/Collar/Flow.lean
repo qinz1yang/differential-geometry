@@ -184,7 +184,7 @@ theorem boundary_flow_injective
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
-    [HasSmoothBoundary E H I] [IsManifold I ∞ M] [T2Space M]
+    [IsManifold I ∞ M] [T2Space M]
     {V : (y : M) → TangentSpace I y}
     (hV : ContMDiff I I.tangent ∞
       (fun y => (⟨y, V y⟩ : TangentBundle I M)))
@@ -224,13 +224,11 @@ theorem exists_boundary_flow_rightInverse
         V p = boundaryInclusionMfderiv b w + c • inwardCoord b)
     {U : Set M} (hU : IsOpen U) (hpU : p ∈ U) {ε : ℝ} (hε : 0 < ε)
     {F : M × ℝ → M} (hzero : ∀ q ∈ U, F (q, 0) = q)
-    (hcurve : ∀ q ∈ U, IsMIntegralCurveOn (fun t => F (q, t)) V (Icc (0 : ℝ) ε))
-    (hi : ∀ q ∈ U, ∀ t ∈ Ioc (0 : ℝ) ε, I.IsInteriorPoint (F (q, t))) :
+    (hcurve : ∀ q ∈ U, IsMIntegralCurveOn (fun t => F (q, t)) V (Icc (0 : ℝ) ε)) :
     ∃ O : Opens M, p ∈ O ∧ ∃ R : M → M × ℝ,
       ContMDiffOn I (I.prod 𝓘(ℝ)) ∞ R O ∧
       ∀ y ∈ O, (R y).1 ∈ U ∧ I.IsBoundaryPoint (R y).1 ∧
         (R y).2 ∈ Ico (0 : ℝ) ε ∧ F (R y) = y := by
-  have _ := hi
   let x : BoundaryManifold I M := ⟨p, hp⟩
   obtain ⟨ε₀, hε₀, V₀, hV₀, hpV₀, Φ, hzeroΦ, hΦ, hcurveΦ, hiΦ⟩ :=
     exists_inward_localFlow hV x hinward

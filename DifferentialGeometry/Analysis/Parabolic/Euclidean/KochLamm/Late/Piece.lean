@@ -27,7 +27,8 @@ def kochLammTailRoot (t : ℝ) : ℝ :=
   (kochLammTailCore (V := V) t) ^ (1 / kochLammQDual V)
 
 def kochLammLateTailC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] : ℝ := by
+    [hFinite : FiniteDimensional ℝ V] : ℝ := by
+  let _ := hFinite
   exact kochLammTailRoot (V := V) 1
 
 omit [FiniteDimensional ℝ V] in

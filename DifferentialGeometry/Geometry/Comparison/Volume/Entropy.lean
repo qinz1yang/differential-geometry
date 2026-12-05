@@ -281,16 +281,14 @@ def cutoffEntropyConstant (n : ℕ) (D b : ℝ) : ℝ :=
   36 * D + b + D / Real.exp 1 - (n : ℝ) / 2 * Real.log (4 * Real.pi) - n
 
 theorem muSobolev_le_log_volume_add_of_doubling [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (hdim : 2 ≤ Module.finrank ℝ E)
-    (x : M) {r D b : ℝ} (hr : 0 < r) (hD : 1 ≤ D) (hb : 0 ≤ b)
+    (g : SmoothRiemannianMetric I M)
+    (x : M) {r D b : ℝ} (hr : 0 < r) (hD : 1 ≤ D)
     (hdoubling : (riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal ≤
       D * (riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x (r / 2))).toReal)
     (hscalar : ∀ y ∈ riemannianBallOf (I := I) g x r, metricScalarAt g y ≤ b * r⁻¹ ^ 2) :
     muSobolev g (r ^ 2) ≤
       ((Real.log ((riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal /
         r ^ Module.finrank ℝ E) + cutoffEntropyConstant (Module.finrank ℝ E) D b : ℝ) : EReal) := by
-  let _ := hdim
-  let _ := hb
   let μ := riemannianVolumeMeasure I M g
   let U : Set M := riemannianBallOf (I := I) g x r
   have hVpos : 0 < (μ U).toReal := by
@@ -353,7 +351,7 @@ open _root_.Bundle DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
-    (hdim : 2 ≤ Module.finrank ℝ E) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    (hdim : 2 ≤ Module.finrank ℝ E) {a b : ℝ} (ha : 0 ≤ a) :
     ∃ C : ℝ, ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
       (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ), 0 < r →
@@ -382,7 +380,7 @@ theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
   let : CompleteSpace M := (RiemannianMetricComplete.of_compact (I := I) g).complete
   have hEnorm : IsMetricNorm (I := I) (M := M) g :=
     fun y v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
-  refine muSobolev_le_log_volume_add_of_doubling (I := I) (M := M) g hdim x hr (le_max_left _ _) hb ?_ hscalar
+  refine muSobolev_le_log_volume_add_of_doubling (I := I) (M := M) g x hr (le_max_left _ _) ?_ hscalar
   have hballR : riemannianBallOf (I := I) g x r =
       {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal r} := by
     unfold riemannianBallOf

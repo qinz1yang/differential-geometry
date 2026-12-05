@@ -244,7 +244,7 @@ theorem closedFlowTube_subset_basin_of (k : c.CancelConsts)
   intro x hx
   have hT := k.mem_orientedChartTube_of_mem_closedFlowTube hx
   obtain ⟨hv2, hHm⟩ := hH _ (k.norm_ζ_le_of_mem_closedFlowTube hx)
-  have hHσ := c.flowedSheet_ζ hT hv2
+  have hHσ := c.flowedSheet_ζ hT
   rw [← flow_mem_basin_iff (D := c.D) c.hkp (f x - c.c₁), ← hHσ]
   exact ⟨0, le_rfl, by rw [c.D.flow_zero]; exact c.pBall'_subset_pBall hHm⟩
 

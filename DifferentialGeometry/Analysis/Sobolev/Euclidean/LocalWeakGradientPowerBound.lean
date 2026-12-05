@@ -16,16 +16,17 @@ variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "F" => EuclideanSpace ℝ ι
 
+omit [Fintype ι] in
 theorem exists_memW1pWitness_probe_power_bound_of_lipschitz_sequence
     {P : F → ℝ} (hP : Continuous P) {D : ℝ} (hD : ∀ p, ‖P p‖ ≤ D)
-    {K : ℝ≥0} (hPLip : ∀ p q, edist (P p) (P q) ≤ (K : ℝ≥0∞) * edist p q)
+    {K : ℝ≥0}
     {U : ℕ → V → F} {v : V → F}
     (hU : ∀ n, ∃ L : ℝ≥0, LipschitzWith L (P ∘ U n))
     (hae : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) 1),
       Tendsto (fun n => U n x) atTop (𝓝 (v x)))
     {B : ℝ} (hB : ∀ n, (∫ x in Metric.ball (0 : V) 1,
       ‖fderiv ℝ (P ∘ U n) x‖ ^ 2) ≤ B)
-    {A p δ : ℝ} (hp : 0 < p) (hA : 0 ≤ A) (hδ : 0 < δ)
+    {A p δ : ℝ}
     (hlim : ∀ c ∈ Metric.ball (0 : V) 1, ∀ s : ℝ, 0 < s → s ≤ δ →
       liminf (fun n => ∫ x in Metric.ball (0 : V) 1 ∩ Metric.ball c s,
         ‖fderiv ℝ (P ∘ U n) x‖ ^ 2) atTop ≤ 2 * (K : ℝ) ^ 2 * (A * s ^ p)) :
@@ -34,10 +35,6 @@ theorem exists_memW1pWitness_probe_power_bound_of_lipschitz_sequence
         (∫ x in Metric.ball (0 : V) 1 ∩ Metric.ball c s,
           ‖hw.weakGrad x‖ ^ 2) ≤ 2 * (K : ℝ) ^ 2 * (A * s ^ p) := by
   classical
-  have _ := hPLip
-  have _ := hp
-  have _ := hA
-  have _ := hδ
   let : IsFiniteMeasure (volume.restrict (Metric.ball (0 : V) 1)) :=
     isFiniteMeasure_restrict.mpr measure_ball_ne_top
   obtain ⟨_, _, hw, _, _, _, _, _⟩ :=
@@ -81,7 +78,7 @@ theorem exists_memW1pWitness_probe_power_bound
       Tendsto (fun n => u n x) atTop (𝓝 (v x)))
     {B : ℝ} (hB : ∀ n, (∫ x in Metric.ball (0 : V) 1,
       ‖fderiv ℝ (P ∘ u n) x‖ ^ 2) ≤ B)
-    {A p δ : ℝ} (hp : 0 < p) (hA : 0 ≤ A) (hδ : 0 < δ)
+    {A p δ : ℝ}
     (hlim : ∀ c ∈ Metric.closedBall (0 : V) 1, ∀ s : ℝ, 0 < s → s ≤ δ →
       liminf (fun n => ∫ x in Metric.ball (0 : V) 1 ∩ Metric.ball c s,
         ‖fderiv ℝ (P ∘ u n) x‖ ^ 2) atTop ≤ 2 * (K : ℝ) ^ 2 * (A * s ^ p)) :
@@ -90,9 +87,6 @@ theorem exists_memW1pWitness_probe_power_bound
         (∫ x in Metric.ball (0 : V) 1 ∩ Metric.ball c s,
           ‖hw.weakGrad x‖ ^ 2) ≤ 2 * (K : ℝ) ^ 2 * (A * s ^ p) := by
   classical
-  have _ := hp
-  have _ := hA
-  have _ := hδ
   have hU : ∀ n, ∃ L : ℝ≥0, LipschitzWith L (P ∘ u n) := by
     intro n
     obtain ⟨L, hL⟩ := hu n

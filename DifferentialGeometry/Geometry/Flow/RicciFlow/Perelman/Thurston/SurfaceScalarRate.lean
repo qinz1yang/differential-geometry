@@ -382,7 +382,7 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
     fun t _ x => tracelessHessField_apply _ _ x
   set t₀ := T / 2 with ht₀def
   have ht₀ : t₀ ∈ Ioo 0 T := ⟨by positivity, by linarith⟩
-  obtain ⟨C₀, hC₀⟩ := surfaceFlow_tracelessHess_decay hdim S hS hscal f hf hfeqI hft Mf hM hc
+  obtain ⟨C₀, hC₀⟩ := surfaceFlow_tracelessHess_decay hdim S hS hscal f hf hfeqI hft Mf hM
     hlowA ht₀
   have hdecayAll := hiii f hf hfeqI a hft Mf hM t₀ C₀ c ht₀ hc hC₀ (hshi t₀ ht₀)
   obtain ⟨ψ, hψ0, hψsm, hψc, -, hψd⟩ :=
@@ -425,7 +425,7 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
   have hτ₀ : 0 ≤ Bm * (flowExtinctionTime S - t₀) ^ β :=
     mul_nonneg hBm0 (Real.rpow_nonneg (by linarith) _)
   obtain ⟨C, hC⟩ := normalizedFlowMetric_scalar_rate_of_gauge hdim S hS hscal (t₀ := t₀) ψ
-    (lam := lam / 2) (B := Bf) (by positivity) hβ kInf
+    (lam := lam / 2) (B := Bf) (by positivity) kInf
     (fun t ht x v => le_trans (by
         have := (S.family.metric 0).pos x v
         by_cases hv : v = 0

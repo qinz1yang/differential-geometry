@@ -299,7 +299,7 @@ theorem isAlgCurvForm_nabla
         -mvfderiv (I := I) f x (U x) := by
       have hneg : mvfderiv (I := I) (fun p : M => -α p (fun a : Fin 4 => V a p)) x (U x) =
           -mvfderiv (I := I) f x (U x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x) hmdiff_f
+        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x)
       rw [← hfun01] at hneg
       simpa [f] using hneg
     have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ σ01) = 0 := by
@@ -370,7 +370,7 @@ theorem isAlgCurvForm_nabla
         -mvfderiv (I := I) f x (U x) := by
       have hneg : mvfderiv (I := I) (fun p : M => -α p (fun a : Fin 4 => V a p)) x (U x) =
           -mvfderiv (I := I) f x (U x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x) hmdiff_f
+        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x)
       rw [← hfun23] at hneg
       simpa [f] using hneg
     have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ σ23) = 0 := by

@@ -238,9 +238,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 theorem exists_jointFDerivWithinAt_evalForm_pullbackPart
     (g_DT : ℝ → SmoothRiemannianMetric I M)
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
     (Cgeom : (x : M) → (ℝ × ℝ) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ))
     (hclm : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M,
       HasFDerivWithinAt (fun p : ℝ × ℝ => (g_DT t).inner ((Φ_fam p.1 : M → M) x))
@@ -261,7 +258,6 @@ theorem exists_jointFDerivWithinAt_evalForm_pullbackPart
             (mfderiv I I (Φ_fam p.2 : M → M) x w)) R'
           ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t) := by
   intro t ht x v w
-  let _ := hΦ
   exact ⟨_, ((hclm t ht x).clm_apply (hpush_v t ht x v)).clm_apply (hpush_w t ht x w)⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -270,9 +266,6 @@ omit [SigmaCompactSpace M] in
 theorem evalForm_pullbackPart_hasDerivWithinAt_neg_lieDerivMetric_deTurckVF
     (g_DT : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M)
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
     (T'v P'v : (x : M) → TangentSpace I x → ℝ → (E →L[ℝ] E))
     (T'w P'w : (x : M) → TangentSpace I x → ℝ → (E →L[ℝ] E))
     (hv_flat : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
@@ -333,7 +326,7 @@ theorem evalForm_pullbackPart_hasDerivWithinAt_neg_lieDerivMetric_deTurckVF
   let R : ℝ × ℝ → ℝ := fun p : ℝ × ℝ => (g_DT t).inner ((Φ_fam p.1 : M → M) x)
       (mfderiv I I (Φ_fam p.2 : M → M) x v)
       (mfderiv I I (Φ_fam p.2 : M → M) x w)
-  obtain ⟨R', hR'⟩ := exists_jointFDerivWithinAt_evalForm_pullbackPart (I := I) g_DT T Φ_fam hΦ
+  obtain ⟨R', hR'⟩ := exists_jointFDerivWithinAt_evalForm_pullbackPart (I := I) g_DT T Φ_fam
     (Cgeom) hclm_geom (Vpush) hpush_v (Wpush) hpush_w t ht x v w
   have hdiag : HasDerivWithinAt (fun s : ℝ => R (s, s)) (R' (1, 0) + R' (0, 1))
       (Set.Ici (0 : ℝ)) t :=

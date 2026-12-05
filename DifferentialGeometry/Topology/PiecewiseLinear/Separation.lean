@@ -23,8 +23,8 @@ theorem separation_preserving_annular_split : SeparationPreservingAnnularSplit :
   let _ : LocallyPathConnectedSpace M := hM.locallyPathConnectedSpace
   obtain ⟨A₁, Δ₁, J₁, Q, O, J, S, r', ψ, hA, hAΩ, hAΔ, hr', hJ₁, hΔ₁Ω,
       hΔ₁C, hQ, hQΩ, hAQ, hΔ₁Q, hO, hCO, hJ, hψ, hfront, hsafe⟩ :=
-    exists_annular_split_ball M C Δ D₁ D₂ Ω r r₁ r₂ hM hCM hC hr hΔC hr₁ hr₂
-      hmeet hDC hnear hΔ₁ hΔ₂ hΩ hΔΩ hΩM
+    exists_annular_split_ball C Δ D₁ D₂ Ω r r₁ r₂ hr hr₁ hr₂
+      hmeet hDC hnear hΔ₁ hΔ₂ hΩ hΔΩ
   let R := A₁ \ (r '' stdSimplexBoundary 2 ∪ J₁)
   let C' := (C \ R) ∪ Δ₁
   have hremove : C \ R = C \ O := by

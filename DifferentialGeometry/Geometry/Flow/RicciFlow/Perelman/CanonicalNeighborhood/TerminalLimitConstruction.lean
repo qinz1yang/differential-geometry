@@ -99,7 +99,7 @@ theorem terminal_limit_of_metric_compact_limit {eps kappa sigma : ℝ} {Phi : �
     orientation orientation_preserved scalar_bound noncollapse hconnected⟩
 
 theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hcompactness : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X →
@@ -122,8 +122,6 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) := by
-  let _ := hkappa
-  let _ := hsigma
   exact hcompactness.elim fun epsStar hstar =>
     ⟨epsStar, hstar.1, fun eps heps hle X hb hd =>
       (hstar.2 eps heps hle X hb hd).elim fun P hP =>

@@ -449,38 +449,38 @@ theorem canonChi_weight
 noncomputable def canonicalFineQMap
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞)) :
+    {p : ℝ≥0∞} (hp : 1 ≤ p) :
     WkpTensorQuot (I := I) (M := M) r s k p hp →
       FineWkpArray (E := E)
         (CanonicalFineFlatIndex (I := I) (M := M) rFine hr) r s k p hp :=
-  fineExtractMap (I := I) (M := M) r s k hp hp_top
+  fineExtractMap (I := I) (M := M) r s k hp
     (canonicalFlatWeight (I := I) (M := M) rFine hr)
     (canonicalFlatBase (I := I) (M := M) rFine hr)
 
 theorem canonicalFineQ_add
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (a b : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top
+    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp
         (qadd (I := I) (M := M) r s k p hp a b) =
       fun z P => eadd k p hp Set.univ
-        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top a z P)
-        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top b z P) := by
-  exact fineExtract_add (I := I) (M := M) r s k hp hp_top
+        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp a z P)
+        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp b z P) := by
+  exact fineExtract_add (I := I) (M := M) r s k hp
     (canonicalFlatWeight (I := I) (M := M) rFine hr)
     (canonicalFlatBase (I := I) (M := M) rFine hr) a b
 
 theorem canonicalFineQ_smul
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (c : ℝ) (a : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top
+    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp
         (qsmul (I := I) (M := M) r s k p hp c a) =
       fun z P => esmul k p hp Set.univ c
-        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top a z P) := by
-  exact fineExtract_smul (I := I) (M := M) r s k hp hp_top
+        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp a z P) := by
+  exact fineExtract_smul (I := I) (M := M) r s k hp
     (canonicalFlatWeight (I := I) (M := M) rFine hr)
     (canonicalFlatBase (I := I) (M := M) rFine hr) c a
 

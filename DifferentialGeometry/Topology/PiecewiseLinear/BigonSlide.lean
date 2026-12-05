@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem exists_bigonSlide (hU : IsOpen U)
+theorem exists_bigonSlide
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
@@ -45,7 +45,6 @@ theorem exists_bigonSlide (hU : IsOpen U)
         traceCount (vertexBallImage src f₁) fblBd s ∧
       faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s + 2 =
         faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
-  let _ := hU
   classical
   obtain ⟨w, v, e, B, B', Bb, Dj, Jd, c, O, k, hB, hBf, hBw, hBbe, hBsplit,
     hB', hB'e, hBB', hD, hDS, hJ, hclean, hwv, hwi, hvi, hei, hinter, hc, hfc,

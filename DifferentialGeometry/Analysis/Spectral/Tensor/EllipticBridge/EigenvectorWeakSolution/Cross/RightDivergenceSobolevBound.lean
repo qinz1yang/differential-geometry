@@ -123,7 +123,7 @@ private lemma wkpNorm_offKernelSmoothCoef_mul_le
   refine ⟨h_memWkp, ?_⟩
   obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hcoef_smooth
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hcoef_smooth
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   exact ⟨Kc, le_of_lt hKc_pos, hKc_bd hfactor_memWkp⟩
 
@@ -226,7 +226,7 @@ private lemma wkpNorm_offKernelSmoothCoef_mul_le_uniform
       (d := Module.finrank ℝ E) hcoef_smooth hcoef_cs K
   obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hcoef_smooth
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hcoef_smooth
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   exact ⟨Kc, le_of_lt hKc_pos, fun factor hfactor => hKc_bd hfactor⟩
 

@@ -211,7 +211,6 @@ theorem rampFamilyInput_of_windowExtension
 
 theorem rfs_csf_ramp_family_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda omega : ℝ)
-    (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     {P : Type*} [TopologicalSpace P] (initial : P → ProductCurve Q)
     (hcontinuous : @Continuous P (ProductCurve Q) inferInstance
@@ -226,7 +225,7 @@ theorem rfs_csf_ramp_family_of_windowExtension
       ∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
         (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
         ∀ z, (solutions p).map z a = (initial p).map z a :=
-  rfs_csf_ramp_family B lambda hlambda hlambda_one e initial hcontinuous hsmooth hramp K
+  rfs_csf_ramp_family B lambda e initial hcontinuous hsmooth hramp K
     (rampFamilyInput_of_windowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b)
       B e lambda omega K H)
 
@@ -235,13 +234,13 @@ theorem rfs_rampFamilyFlowSolutions_of_windowExtension
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
-    (lambda omega : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1)
+    (lambda omega : ℝ) (hlambda : 0 < lambda)
     (hinit : @Continuous (Sphere 2) (ProductCurve Q) inferInstance
       (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (K : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (H : RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda omega) :
     RampFamilyFlowSolutions (I := I) (Q := Q) (D := D) (a := a) (b := b) B e prepared lambda :=
-  rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda hlambda_one
+  rfs_rampFamilyFlowSolutions_of_ramp_frontiers B e prepared hsmooth lambda hlambda
     hinit K (rampFamilyInput_of_windowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b)
       B e lambda omega K H)
 
@@ -277,7 +276,7 @@ theorem rfs_preparedFamilyFlowData_of_windowExtension
   rfs_preparedFamilyFlowData_of_frontier B e L₀ Theta₀ hinitial
     (fun lambda hlambda hlambda_one prepared hsmooth =>
       rfs_rampFamilyFlowSolutions_of_windowExtension B e prepared hsmooth lambda omega hlambda
-        hlambda_one (hrampcont lambda hlambda hlambda_one prepared hsmooth)
+        (hrampcont lambda hlambda hlambda_one prepared hsmooth)
         (hexists lambda hlambda hlambda_one prepared hsmooth)
         (hwindow lambda hlambda hlambda_one prepared hsmooth))
     hprojected

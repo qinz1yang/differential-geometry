@@ -791,9 +791,9 @@ theorem sum_indexIntegrand_eq_weighted_ricci
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [SigmaCompactSpace M] in
 theorem weighted_ricci_integral_le_of_minimising_geodesic
     (g : SmoothRiemannianMetric I M)
-    (hcomplete : RiemannianMetricComplete (I := I) g)
     (gamma : Real → M) {L : Real} (hL : 0 < L)
     (hgamma : ContMDiff 𝓘(Real, Real) I ∞ gamma)
     (hgeo : IsGeodesicOn (I := I) g gamma (Set.Icc 0 L))
@@ -814,7 +814,6 @@ theorem weighted_ricci_integral_le_of_minimising_geodesic
       (Module.finrank Real E - 1 : Real) *
         ∫ t in (0 : Real)..L, deriv phi t ^ 2 := by
   classical
-  have _ := hcomplete
   have _ : Module.finrank Real E ≠ 0 := NeZero.ne _
   have hphi1 : ContDiffOn Real 1 phi (Set.Icc 0 L) :=
     hphi.contDiffOn.of_le (by exact_mod_cast le_top)

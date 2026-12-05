@@ -49,7 +49,7 @@ theorem volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ
     (hτ : t₀ ≤ τ) (hτb : τ ≤ b) (hbs : b < s) (hK : 0 ≤ K)
     (hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
       Tensor0SBundle.normSq0S (G.flow.base.metric u) x 4 (G.flow.base.rm04 u x) ≤ K ^ 2)
-    (hKτ : 9 * K * (τ - t₀) ≤ 1) (p : P.Carrier) {ρ : ℝ} (hρ : 0 ≤ ρ) :
+    (hKτ : 9 * K * (τ - t₀) ≤ 1) (p : P.Carrier) {ρ : ℝ} :
     riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t₀)
         (riemannianBallOf (G.flow.base.metric t₀) p ρ) ≤
       ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure ThreeModel P.Carrier
@@ -59,7 +59,6 @@ theorem volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ
     fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
   have hreg : Ioo t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
     fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
-  have _ : 0 ≤ ρ := hρ
   have hlow (x : P.Carrier) (v : TangentSpace ThreeModel x) :
       (G.flow.base.metric t₀).inner x v v ≤
         Real.exp 2 * (G.flow.base.metric τ).inner x v v :=
@@ -171,7 +170,7 @@ theorem exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ :
       hRm hKgap B.center (r / Real.exp 1)
     rwa [hcancel] at h
   have hvol := G.volume_riemannianBallOf_le_exp_three_mul_of_normSq_le ht₀.le hτt.le hτb hbs
-    hK.le hRm hKgap B.center hre0.le
+    hK.le hRm hKgap B.center (ρ := r / Real.exp 1)
   rw [hcancel] at hvol
   let τ₀ : (RealTimeInterval.closedOpen a s G.lt).FlowTime := ⟨t₀, ⟨ht₀.le, ht₀s⟩⟩
   let B₀ : Perelman.FlowMetricBall G.flow τ₀ := ⟨B.center, r / Real.exp 1, hre0⟩

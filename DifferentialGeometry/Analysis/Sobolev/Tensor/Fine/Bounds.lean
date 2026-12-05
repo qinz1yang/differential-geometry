@@ -102,7 +102,7 @@ theorem fineBlock_comp_mem
       (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   let v := fun Q => canonicalCutMul (I := I) (M := M) rFine hr z (u Q)
-  have hv := fun Q => ((canonicalCut_joint (I := I) (M := M) rFine hr z k hp hp_top).choose_spec.2
+  have hv := fun Q => ((canonicalCut_joint (I := I) (M := M) rFine hr z k hp).choose_spec.2
       (hu Q)).1
   have hv_source := fun Q => MemWkp.mono_set (d := Module.finrank ℝ E) hp
       (Chart.chartTargetEuclid_isOpen (I := I) (M := M)
@@ -154,7 +154,7 @@ theorem fineBlock_bound
               iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p (u Q) Set.univ := by
   classical
   obtain ⟨Kc, hKc, hcut⟩ :=
-    canonicalCut_joint (I := I) (M := M) rFine hr z k hp hp_top
+    canonicalCut_joint (I := I) (M := M) rFine hr z k hp
   choose Kt hKt hterm using fun Q : TensorCompIdx (E := E) r s =>
     fineTerm_joint (I := I) (M := M) rFine hr r s k hp hp_top z α P Q
   refine ⟨fun Q => Kt Q * Kc, fun Q => mul_pos (hKt Q) hKc, ?_⟩

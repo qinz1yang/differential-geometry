@@ -625,9 +625,6 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
     (hcov : ∀ t, (cov t).IsMetricCompatible)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M ↦ V x →L[ℝ] V x)⟯)
     {a b : ℝ} (hab : a < b)
-    (hAspace : ContMDiffOnSpacetimeEndomorphism
-      (I := I) (F := F) (V := V) (n := ∞)
-      (fun t x ↦ A t x) (Ioo a b ×ˢ (Set.univ : Set M)))
     (q : ℕ) (hrange : ∀ t ∈ Ioc a b, ∀ x,
       Module.finrank ℝ (A t x).range = q)
     (hApos : ∀ t ∈ Ioc a b, ∀ x, (A t x).IsPositive)
@@ -643,7 +640,6 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
       (∀ x, K.fiber x = (A b x).ker) ∧
       IsCovariantlyInvariantSubmoduleFamily (cov b) K.fiber ∧
       ∀ x v, v ∈ K.fiber x → Q x (A b x) v = 0 := by
-  let _ := hAspace
   let _ : ∀ x, FiniteDimensional ℝ (V x) :=
     fun x => VectorBundle.finiteDimensional ℝ F V x
   let c := (a + b) / 2

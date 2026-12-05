@@ -177,7 +177,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
       (hR r hr y) (ι r y).toContinuousLinearMap
   obtain ⟨K, hK, hparallel, hQ⟩ :=
     DifferentialGeometry.Analysis.Parabolic.curvatureOperator_smooth_parallel_kernel_at_right_endpoint
-      S.family.metric cov hcovmetric A hab (hAspace.mono (Set.prod_mono hoo Set.Subset.rfl))
+      S.family.metric cov hcovmetric A hab
       q hArank hApos (fun _ _ => 0) (by
         intro r hr y
         simpa only [map_zero, add_zero] using (hevol0 r hr y).hasDerivWithinAt (s := Ioc a b))

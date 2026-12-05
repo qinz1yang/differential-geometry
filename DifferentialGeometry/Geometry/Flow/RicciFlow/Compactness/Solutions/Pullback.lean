@@ -183,10 +183,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-def solutionOnPullback [SigmaCompactSpace M] [T2Space M]
+def solutionOnPullback [hSigma : SigmaCompactSpace M] [T2Space M]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) :
     SolutionOn (I := I) (M := M) D := by
+  let _ := hSigma
   exact { base := { metric := fun t => Diffeomorph.pullbackMetric (I := I) (S.base.metric t) Φ } }
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -257,8 +258,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold I 1 N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) (t : ℝ) (x : M) :
     (solutionOnPullback (I := I) S Φ).scalar t x = S.scalar t (Φ x) := by
@@ -271,9 +272,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarCont_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M]
+    [IsManifold I 1 M]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N]
+    [IsManifold I 1 N]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
@@ -294,9 +295,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarTime_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M]
+    [IsManifold I 1 M]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N]
+    [IsManifold I 1 N]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
@@ -315,8 +316,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNorm_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold I 1 N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) (t : ℝ) (x : M) :
     ricciNorm (I := I) (solutionOnPullback (I := I) S Φ) t x = ricciNorm (I := I) S t (Φ x) := by
@@ -338,9 +339,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNormSpace_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M]
+    [IsManifold I 1 M]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N]
+    [IsManifold I 1 N]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
@@ -359,8 +360,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciCont_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold I 1 N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
     (Φ : M ≃ₘ⟮I, I⟯ N) :

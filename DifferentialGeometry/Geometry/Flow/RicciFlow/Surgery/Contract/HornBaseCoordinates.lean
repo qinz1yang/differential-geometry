@@ -116,9 +116,8 @@ theorem exists_neck_coordinates_in_horn_of_base_scalar_bound
 
 private theorem exists_pos_height_lower_on_neck_compact
     {δ : ℝ} (Θ : neckCentralOpen δ → positiveHornDomain)
-    (hΘ : Continuous Θ) {R : ℝ} (hR : 0 ≤ R) (hfit : R < δ⁻¹) :
+    (hΘ : Continuous Θ) {R : ℝ} (hfit : R < δ⁻¹) :
     ∃ m : ℝ, 0 < m ∧ ∀ q : neckCentralOpen δ, |q.val.2| ≤ R → m ≤ (Θ q).val.2 := by
-  have _ : 0 ≤ R := hR
   let S : Set NeckCylinder := univ ×ˢ Icc (-R) R
   have hS : IsCompact S := isCompact_univ.prod isCompact_Icc
   have hsub : S ⊆ neckCentralOpen δ := by
@@ -155,7 +154,7 @@ theorem exists_neck_coordinates_with_positive_height_of_base_scalar_bound
   have hinc : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ inc :=
     Geometry.Neck.isSmoothEmbedding_opens_inclusion hsub
   obtain ⟨m,hm,hheight⟩ := exists_pos_height_lower_on_neck_compact Θ hΘ.contMDiff.continuous
-    (inv_nonneg.mpr hβpos.le) hfit
+    hfit
   refine ⟨Θ ∘ inc,hΘ.comp hinc (by simp),?_,m,hm,?_⟩
   · intro q
     exact hmap (inc q)

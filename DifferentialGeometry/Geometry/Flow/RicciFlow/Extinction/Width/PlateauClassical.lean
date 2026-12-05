@@ -366,8 +366,7 @@ theorem plateau_component_topology
 
 theorem plateau_component_disk_geometry
     [I.Boundaryless] [T2Space Q]
-    (g : SmoothRiemannianMetric I Q) (U : TopologicalSpace.Opens Q)
-    (hclosed : IsClosed (U : Set Q)) (hconnected : IsConnected (U : Set Q)) :
+    (g : SmoothRiemannianMetric I Q) (U : TopologicalSpace.Opens Q) :
     letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
     (∀ v : C(DifferentialGeometry.Geometry.Measure.Disk, U),
       ((∃ u : Width.SmoothDisk (I := I) (Q := U), u.map = v) ↔
@@ -381,8 +380,6 @@ theorem plateau_component_disk_geometry
       (v.IsConformal (g.restrictOpen U) ↔ u.IsConformal g) ∧
       (v.IsHarmonic (g.restrictOpen U) ↔ u.IsHarmonic g) := by
   let _ := (inferInstance : CompleteSpace E)
-  let _ := hclosed
-  let _ := hconnected
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
   refine ⟨?_, ?_, ?_⟩
   · intro v

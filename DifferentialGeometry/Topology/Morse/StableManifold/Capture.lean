@@ -148,7 +148,7 @@ theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       exact key
 
 theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hcb : c < b) {x : M}
+    {c : ℝ} (hcb : c < b) {x : M}
     (hx : a ≤ f x) (hbd : ∀ t, t ≤ 0 → f (D.flow t x) ≤ c) :
     ∃ r, ∃ hr : r ∈ crit, f r ≤ c ∧ ∃ T, T ≤ 0 ∧ D.flow T x ∈ (D.chart r hr).χ ''
       {y | morseNorm n y < D.rm r hr ∧ posPart (D.chart r hr).hk y = 0} := by
@@ -308,7 +308,6 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
         have hlt := Finset.card_lt_card hss
         rw [hN] at hlt
         exact hPshift z _ hst (ih _ hlt _ hz' hbd' rfl)
-  have _ := hcrit
   have hxc : f x ≤ c := by simpa only [D.flow_zero] using hbd 0 le_rfl
   rcases hx.lt_or_eq with hlt | heq
   · exact key _ x hlt hbd rfl

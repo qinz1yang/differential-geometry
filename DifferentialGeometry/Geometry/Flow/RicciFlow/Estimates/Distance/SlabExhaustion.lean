@@ -163,7 +163,7 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
           (I := I) S x v (hcurv t ht x)
       have hcompleteAlpha :
           RiemannianMetricComplete (I := I) (S.base.metric alpha) :=
-        complete_of_ricBound (I := I) S hS hslab hreg hK hric hcomplete
+        complete_of_ricBound (I := I) S hS hslab hreg hric hcomplete
           ⟨hbuffer.le, halphaB.le⟩
       obtain ⟨h, hcont, hproper, hh, C0, hC0, hsupport⟩ :=
         DifferentialGeometry.exists_proper_distance_exhaustion_with_hessian_bound

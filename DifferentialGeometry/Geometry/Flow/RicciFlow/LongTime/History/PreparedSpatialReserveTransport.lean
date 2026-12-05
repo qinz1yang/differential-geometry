@@ -36,7 +36,7 @@ private theorem traceEquiv_eq_backwardPointTraceShiftEquiv
     {p : (K.stage last).Carrier} :
     A.traceEquiv first last hle p =
       DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftEquiv
-        A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i)
+        A.count_eq A.stage_eq (fun i => A.crossing_iff i)
         first last hle p := by
   apply Equiv.ext
   intro B
@@ -47,7 +47,7 @@ private theorem timeTraceEquiv_eq_backwardPointTraceShiftTimeEquiv
     (a t : Icc (0 : ℝ) K.horizon) (hat : a ≤ t) (p : (K.stageAt t).Carrier) :
     A.timeTraceEquiv hhor a t hat p =
       DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftTimeEquiv
-        A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i)
+        A.count_eq A.time_eq A.stage_eq (fun i => A.crossing_iff i)
         hhor a t hat p := by
   apply Equiv.ext
   intro B
@@ -62,7 +62,7 @@ private theorem traceEquiv_point_heq {first last : Fin (K.eventCount + 1)} {hle 
   rw [A.traceEquiv_eq_backwardPointTraceShiftEquiv]
   exact
     DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftEquiv_point_heq
-      A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) B j hf hl
+      A.count_eq A.stage_eq (fun i => A.crossing_iff i) B j hf hl
 
 private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
     {a t : Icc (0 : ℝ) K.horizon} {hat : a ≤ t} {p : (K.stageAt t).Carrier}
@@ -78,7 +78,7 @@ private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
   rw [A.timeTraceEquiv_eq_backwardPointTraceShiftTimeEquiv]
   exact
     DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftTimeEquiv_point_heq
-      A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor B s has hst
+      A.count_eq A.time_eq A.stage_eq (fun i => A.crossing_iff i) hhor B s has hst
 
 private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
     {a t : Icc (0 : ℝ) K.horizon} {hat : a ≤ t} {p : (K.stageAt t).Carrier}

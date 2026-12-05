@@ -364,7 +364,7 @@ theorem exists_cutModel_data [FiniteDimensional ℝ E] (hn : Module.finrank ℝ 
   have hcut : convexHull ℝ ((({c, m, A, B} : Finset E)) : Set E) ∪
       convexHull ℝ ((({d, m, A, B} : Finset E)) : Set E) =
       convexHull ℝ ((({c, d, A, B} : Finset E)) : Set E) :=
-    convexHull_cut_union hcdF hdF hcmF hdmF hmF hm
+    convexHull_cut_union hcdF hdF hmF hm
   have hinter : convexHull ℝ ((({c, m, A, B} : Finset E)) : Set E) ∩
       convexHull ℝ ((({d, m, A, B} : Finset E)) : Set E) =
       convexHull ℝ ((({m, A, B} : Finset E)) : Set E) :=

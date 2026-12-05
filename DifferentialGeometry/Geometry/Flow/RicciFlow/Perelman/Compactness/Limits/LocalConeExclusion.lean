@@ -92,7 +92,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
     (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).base.metric 0)
       (X.obj (f n)).basepoint (F.partialDiffeomorph n z) ≤ ENNReal.ofReal (r/4))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
@@ -133,7 +133,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
       Nat.cast_ofNat,show (3:ℝ)^2=9 by norm_num,zero_sub,neg_neg] using hh
   apply pointed_source_flow_rescaled_cone_exclusion_of_local_comparison F C hcanonical V hp hsource
     S hS (tau := tau/2) (half_pos htau) (Icc_subset_Icc (by linarith) le_rfl |>.trans hslab)
-    (fun t ht => hreg ⟨by linarith [ht.1],ht.2⟩) hterminal hbaseOne _ hPhi Q hQpos hQ
+    (fun t ht => hreg ⟨by linarith [ht.1],ht.2⟩) hterminal hbaseOne _ hPhi Q hQ
     (fun t ht => hpinching t ⟨by linarith [ht.1],ht.2⟩) gW hWmetric cone x scale hscale hscaleTop
     Bmap hR hlower hBsource hBbase hcapture hBconv hcenter
   intro L hL m
@@ -165,7 +165,7 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
     (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).base.metric 0)
       (X.obj (f n)).basepoint (F.partialDiffeomorph n z) ≤ ENNReal.ofReal (r/4))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
@@ -245,7 +245,7 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
       le_trans hc.2 (mul_le_mul_of_nonneg_right hgt hpos)⟩
   exact pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound F C hcanonical V hp hsource
     S hS htau hslab hreg hterminal hbaseOne K r hK hr hcompact hflowBound himage
-    hPhi Q hQpos hQ hpinching gW hWmetric cone x scale hscale hscaleTop Dmap
+    hPhi Q hQ hpinching gW hWmetric cone x scale hscale hscaleTop Dmap
     (div_pos hR (by norm_num)) hlower hDsource hDbase
     (by simpa only [show R/4/4 = R/16 by ring] using hDcapture) hDcmp hcenter
 
@@ -265,7 +265,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
       ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
         curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop,
       ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
         curvatureOperatorLowerBoundAt ((S n).base.metric t) z
@@ -323,7 +323,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
     (fun n => S (shift n)) (fun n => hS (shift n)) htau hslab hreg
     (fun n => hterminal (shift n)) (fun n => hbaseOne (shift n)) K r hK hr
     (fun n => hcompact (shift n)) (fun n => hflowBound (shift n)) himage
-    hPhi (Q ∘ shift) (fun n => hQpos (shift n)) (hQ.comp hshift.tendsto_atTop) _
+    hPhi (Q ∘ shift) (hQ.comp hshift.tendsto_atTop) _
     gW hWmetric cone (x ∘ shift) (scale ∘ shift) (fun n => hscale (shift n))
     (hscaleTop.comp hshift.tendsto_atTop) (fun n => Bmap (shift n)) hR hlower
     (fun n => hBsource (shift n)) (fun n => hBbase (shift n)) (fun n => hcapture (shift n))
@@ -354,7 +354,7 @@ theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
           Integral.Measure.riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric z a))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop,
       ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj n).basepoint r,
         curvatureOperatorLowerBoundAt ((S n).base.metric t) z
@@ -396,7 +396,7 @@ theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     (fun n => S (f n)) (fun n => hS (f n)) htau hslab hreg
     (fun n => hterminal (f n)) (fun n => hbaseOne (f n)) K r hK hr
     (fun n => hcompact (f n)) (fun n => hflowBound (f n)) hPhi (Q ∘ f)
-    (fun n => hQpos (f n)) (hQ.comp hf.tendsto_atTop)
+    (hQ.comp hf.tendsto_atTop)
     (fun t ht => hf.tendsto_atTop.eventually (hpinching t ht)) gW hWmetric cone (x ∘ f)
     (scale ∘ f) (fun n => hscale (f n)) (hscaleTop.comp hf.tendsto_atTop)
     (fun n => Bmap (f n)) hR hlower (fun n => hBsource (f n)) (fun n => hBbase (f n))

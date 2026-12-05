@@ -128,7 +128,7 @@ theorem parallel_lipschitz_bound_on_compact [I.Boundaryless]
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_local_existence_on_Icc [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) {a b t₀ : ℝ} (hab : a ≤ b) (ht₀ : t₀ ∈ Set.Icc a b)
+    (uPrime : ℝ → E) {a b t₀ : ℝ} (ht₀ : t₀ ∈ Set.Icc a b)
     (hu : ContinuousOn uPrime (Set.Icc a b))
     (hγ : ContinuousOn (chartCurve (I := I) α γ) (Set.Icc a b))
     (hsource : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source)
@@ -139,7 +139,6 @@ theorem parallel_local_existence_on_Icc [I.Boundaryless]
             (chartCurve (I := I) α γ t)) (Set.Icc a b) t) ∧
       Y t₀ = v₀  := by
   classical
-  have _ : a ≤ b := hab
   let A : ℝ → E →L[ℝ] E := fun t =>
     - chartChristoffelContractionRightCLM (I := I) g α (uPrime t)
         (chartCurve (I := I) α γ t)
@@ -154,7 +153,7 @@ theorem parallel_local_existence_on_Icc [I.Boundaryless]
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_local_uniqueness_on_Icc [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) {a b t₀ : ℝ} (hab : a ≤ b) (ht₀ : t₀ ∈ Set.Icc a b)
+    (uPrime : ℝ → E) {a b t₀ : ℝ} (ht₀ : t₀ ∈ Set.Icc a b)
     (hu : ContinuousOn uPrime (Set.Icc a b))
     (hγ : ContinuousOn (chartCurve (I := I) α γ) (Set.Icc a b))
     (hsource : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source)
@@ -168,7 +167,6 @@ theorem parallel_local_uniqueness_on_Icc [I.Boundaryless]
     (h_eq : Y₁ t₀ = Y₂ t₀) :
     Set.EqOn Y₁ Y₂ (Set.Icc a b)  := by
   classical
-  have _ : a ≤ b := hab
   let A : ℝ → E →L[ℝ] E := fun t =>
     - chartChristoffelContractionRightCLM (I := I) g α (uPrime t)
         (chartCurve (I := I) α γ t)

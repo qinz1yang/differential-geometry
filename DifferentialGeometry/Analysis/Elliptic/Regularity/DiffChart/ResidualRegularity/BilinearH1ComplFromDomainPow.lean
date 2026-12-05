@@ -375,7 +375,7 @@ theorem hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
          ) : EuclN → ℝ))
         Ω' :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      hΩ'_open k h_ae.symm h_chosenSecond_isWeakPartial_inner_Ω'
+      k h_ae.symm h_chosenSecond_isWeakPartial_inner_Ω'
   have h_identity := h_chosenSecond_isWeakPartial_chartPushed_Ω'
     ψ hψ_smooth hψ_cs h_tsupport_in_Ω'
   set f := ((chartPushedWeakPartialLp (I := I) (M := M) g α i
@@ -959,7 +959,7 @@ lemma base_f_chart_memW1p_from_residual_memW1p
         (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α
-  exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae hΩ
+  exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
     h_decomp.symm).mp h_sum_memW1p
 
 noncomputable def diffChartBilinearH1ComplDataOfLaplacianDomainPowTwoOfResidualMemW1p

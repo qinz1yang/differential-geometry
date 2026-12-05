@@ -25,7 +25,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem finite_horn_construction_of_boundedAtDistance {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbd : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, BoundedAtDistance X) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
@@ -34,9 +33,6 @@ theorem finite_horn_construction_of_boundedAtDistance {kappa sigma : ℝ} {Phi :
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth := by
-  let _ := hkappa
-  let _ := hsigma
-  let _ := hPhi
   obtain ⟨epsStar, hepsStar, hb⟩ := hbd
   refine ⟨1 / 20, 1, by norm_num, by norm_num, one_pos, ?_⟩
   intro alpha halpha halphaMax collar hcollar
@@ -44,8 +40,8 @@ theorem finite_horn_construction_of_boundedAtDistance {kappa sigma : ℝ} {Phi :
     (finiteControlledRadius_false_of_boundedAtDistance X (hb eps heps hle X) hradius).elim⟩
 
 theorem finite_horn_construction_of_rmBallBound_and_ricciTensorBound
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
-    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ}
+    (hK : 0 ≤ K)
     (hrm : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ →
         TerminalParabolicRmBallBound X (-(modelDepth eps)) ρ)
@@ -62,7 +58,7 @@ theorem finite_horn_construction_of_rmBallBound_and_ricciTensorBound
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth :=
-  finite_horn_construction_of_boundedAtDistance hkappa hsigma hPhi (by
+  finite_horn_construction_of_boundedAtDistance (by
     obtain ⟨epsStar, hepsStar, h⟩ :=
       bounded_curvature_at_distance_of_rmBallBound_and_ricciTensorBound hK hrm hric
     exact ⟨epsStar, hepsStar, fun eps heps hle X => (h eps heps hle X).1⟩)

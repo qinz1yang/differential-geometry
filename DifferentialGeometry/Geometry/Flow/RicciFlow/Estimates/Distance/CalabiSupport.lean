@@ -818,7 +818,7 @@ private theorem scaledDist_support
     complete_of_ricBound
       (I := I) (D := D) (a := 0) (b := T)
         (K := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K)
-        (s := t) S hS hslab hreg hΛ hricQuad hcomplete ht
+        (s := t) S hS hslab hreg hricQuad hcomplete ht
   exact exists_scaled_distance_support_of_ricci_bound
     (I := I) (D := D) (T := T) (t := t)
       (Λ := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K)

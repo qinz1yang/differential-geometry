@@ -456,7 +456,7 @@ private theorem exists_local_spatial_weak_jet
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) i u)
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hV₀ i), hVi] with t ht he hv
     change (fun z => V₀ i (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => V i (t, z)) at he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j
+    exact hasWeakPartialDeriv_congr_ae j
       (he.trans (hv.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)))).symm ht
   have hUweak (j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun z => V₀ j (t, z)) (fun z => U₀ (t, z)) Ω₀ := by
@@ -466,7 +466,7 @@ private theorem exists_local_spatial_weak_jet
       Measure.ae_ae_of_ae_prod (hV₀ j)] with t ht hu hv
     change (fun z => U₀ (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => U (t, z)) at hu
     change (fun z => V₀ j (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => V j (t, z)) at hv
-    have he := hasWeakPartialDeriv_congr_ae hΩ₀ j hu.symm (ht.restrict hΩ₀ hsub)
+    have he := hasWeakPartialDeriv_congr_ae j hu.symm (ht.restrict hΩ₀ hsub)
     intro φ hφ hφc hφs
     rw [he φ hφ hφc hφs]
     congr 1

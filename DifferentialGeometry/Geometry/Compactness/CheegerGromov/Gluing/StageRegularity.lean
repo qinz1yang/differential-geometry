@@ -663,7 +663,7 @@ theorem stage_root_tail
           (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))))
     (W : Set E) (PhiInf : E → E) (rootRho : Real)
     (Phi3 : Nat → Nat → Nat → E → E)
-    (hroot : HasStageRootCube inp P L hr phi hphi C1 alpha e
+    (hroot : HasStageRootCube inp P L hr phi C1 alpha e
       W PhiInf rootRho Phi3 (chart := d.chart)) :
     HasStageRootChartEquation inp P L hr phi hphi C0 alpha Phi3
       (chart := d.chart) := by
@@ -784,7 +784,7 @@ theorem stage_jet_tail
     (PhiInf : LiveSlot L inp.pack r → E → E)
     (rootRho : LiveSlot L inp.pack r → Real)
     (Phi3 : LiveSlot L inp.pack r → Nat → Nat → Nat → E → E)
-    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi hphi C1 alpha
+    (hroot : ∀ alpha, HasStageRootCube inp P L hr phi C1 alpha
       (e alpha) (W alpha) (PhiInf alpha) (rootRho alpha) (Phi3 alpha)
       (chart := d.chart))
     (R : Real) (hRr : R < r)
@@ -927,7 +927,7 @@ theorem points_target_tail
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N,
       ∀ (alpha : LiveSlot L inp.pack r) (z : E), z ∈ U alpha →
         ∀ gamma : Fin (inp.pack.A r),
-          stageWeightSub inp P L hr phi hphi alpha k z gamma
+          stageWeightSub inp P L hr phi alpha k z gamma
               (chart := d.chart) ≠ 0 →
             let Lphi := L.subseq hphi
             let Yk := X.obj (Lphi.φ k)
@@ -946,7 +946,7 @@ theorem points_target_tail
               Yl.t2TangentBundle
             (d.chart (Lphi.φ l)
                 (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))).hom
-                (stagePointsSub inp P L phi hphi alpha k l z gamma
+                (stagePointsSub inp P L phi alpha k l z gamma
                   (chart := d.chart)) =
               stageTarget inp P Lphi r k l
                 ((d.chart (Lphi.φ k)
@@ -960,7 +960,7 @@ theorem points_target_tail
                     (seqCenterD inp.decay P Lphi k
                       (alpha.1 : Nat))).hom z)
                   gamma (chart := d.chart)) =
-              stagePointsSub inp P L phi hphi alpha k l z gamma
+              stagePointsSub inp P L phi alpha k l z gamma
                 (chart := d.chart) := by
   exact BoundedGeometryNormalChartData.points_target_tail inp
     (d.toBoundedGeometryNormalChartData CB hCB hunif)
@@ -1084,10 +1084,10 @@ theorem cm_tail
           HopfRinow.riemMetricSpace (I := I) (M := Yl.M)
         let x0 := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
         let chiL := d.chart (Lphi.φ l) x0
-        let mu := stageWeightSub inp P L hr phi hphi alpha k
+        let mu := stageWeightSub inp P L hr phi alpha k
           (chart := d.chart)
         let stagePoints := fun w gamma =>
-          chiL.hom (stagePointsSub inp P L phi hphi alpha k l w gamma
+          chiL.hom (stagePointsSub inp P L phi alpha k l w gamma
             (chart := d.chart))
         let qstar := chiL.hom
         let join := minJoin (I := I) Yl.metric (normal_enorm (I := I) Yl)

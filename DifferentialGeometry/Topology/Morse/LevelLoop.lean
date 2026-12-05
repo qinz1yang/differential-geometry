@@ -30,7 +30,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 theorem exists_level_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ IsCriticalPointAt I f x) {c₂ : ℝ} (hc : c₂ ∈ Ioo a b)
+    {c₂ : ℝ} (hc : c₂ ∈ Ioo a b)
     (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c₂)
     (hdn : ∀ x hx, f x < c₂ → (D.chart x hx).k ≤ 2) (hV₀ : ConnectedSpace (f ⁻¹' {a}))
     {A : ℝ → M} (hA : ContinuousOn A (Icc (-1) 1)) (hAc : ∀ s ∈ Icc (-1 : ℝ) 1, f (A s) = c₂)
@@ -52,7 +52,7 @@ theorem exists_level_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     rw [hUeq] at hxR
     exact hxR.1
   have hthin : isThin I 2 Z := by
-    obtain ⟨ι, hι, U', g, h1, h2, h3⟩ := isThin_forall_flow_ne_level hf D hcrit hc hcU hdn
+    obtain ⟨ι, hι, U', g, h1, h2, h3⟩ := isThin_forall_flow_ne_level hf D hc hcU hdn
     exact ⟨ι, hι, U', g, h1, h2, hZsub.trans h3⟩
   have hpc : IsPathConnected (f ⁻¹' {a} \ Z) :=
     isPathConnected_level_diff_thin hfs (fun x hx => hf.regular x (Or.inl hx))

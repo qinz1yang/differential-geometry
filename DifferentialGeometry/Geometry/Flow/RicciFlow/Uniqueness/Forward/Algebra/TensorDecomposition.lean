@@ -321,11 +321,6 @@ theorem uhlRm2_deriv
       Rm04 r y i j k l =
         metricRm04At (I := I) (g r) y
           (vec4 (I := I) (basisAt y i) (basisAt y j) (basisAt y k) (basisAt y l)))
-    (hcont : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          riemannOp (metricCov (I := I) (g r)) y (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
     (hPDE : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (U W : TangentSpace I y),
       HasDerivWithinAt (fun r : Real => (g r).inner y U W)
         ((-2 : Real) * metricRicciAt (I := I) (g t) y
@@ -347,7 +342,7 @@ theorem uhlRm2_deriv
   rw [hval]
   have h := rmVecComp_deriv (I := I) (D := D) g (basisAt y)
     Rm04 roughLapRm04 B ricciOneUp (metricRicciAt (I := I) (g t) y) hev
-    ⟨t, hreg ht⟩ i j k (hcont t ht y i j k) (hPDE t ht y) (fun r l => hreal r y i j k l)
+    ⟨t, hreg ht⟩ i j k (hPDE t ht y) (fun r l => hreal r y i j k l)
   exact h.hasDerivAt hnhds
 
 end Rm2Speed
@@ -403,16 +398,6 @@ private theorem sdec_core
       Rm04₂ r y i j k l =
         metricRm04At (I := I) (g₂ r) y
           (vec4 (I := I) (basisAt y i) (basisAt y j) (basisAt y k) (basisAt y l)))
-    (hcont₁ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          riemannOp (metricCov (I := I) (g₁ r)) y (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
-    (hcont₂ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          riemannOp (metricCov (I := I) (g₂ r)) y (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
     (hPDE₁ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (U W : TangentSpace I y),
       HasDerivWithinAt (fun r : Real => (g₁ r).inner y U W)
         ((-2 : Real) * metricRicciAt (I := I) (g₁ t) y
@@ -491,7 +476,7 @@ private theorem sdec_core
     fun X Y => (hPDE₂ t ht x X Y).hasDerivAt hnhds
   have hrm := rm_of_uhlenbeck (I := I) (D := D) g₁ g₂ basisAt
     Rm04₁ roughLapRm04₁ B₁ ricciOneUp₁ Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂
-    hreg hev₁ hev₂ hreal₁ hreal₂ hcont₁ hcont₂ hPDE₁ hPDE₂ t ht x
+    hreg hev₁ hev₂ hreal₁ hreal₂ hPDE₁ hPDE₂ t ht x
   have hS := rmDiffLow_hasDerivAt (I := I) g₁ g₂
     (uhlRmDiffSpeed (I := I) g₁ g₂ basisAt Rm04₁ roughLapRm04₁ B₁ ricciOneUp₁
       Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t) hPDE₁' hrm v
@@ -511,7 +496,7 @@ private theorem sdec_core
       HasDerivAt (fun r : Real => riemannOp (metricCov (I := I) (g₂ r)) x X Y Z)
         (((uhlRm2Vec (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t x X) Y) Z) t :=
     fun X Y Z => uhlRm2_deriv (I := I) (D := D) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂
-      hreg hev₂ hreal₂ hcont₂ hPDE₂ ht x X Y Z
+      hreg hev₂ hreal₂ hPDE₂ ht x X Y Z
   have hG := gap_deriv (I := I) g₁ g₂
     (uhlRm2Vec (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t x)
     hPDE₁' hPDE₂' hRm2 v
@@ -689,16 +674,6 @@ theorem sdec_of_uhlenbeck
       Rm04₂ r y i j k l =
         metricRm04At (I := I) (g₂ r) y
           (vec4 (I := I) (basisAt y i) (basisAt y j) (basisAt y k) (basisAt y l)))
-    (hcont₁ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          riemannOp (metricCov (I := I) (g₁ r)) y (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
-    (hcont₂ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (i j k : Idx),
-      ContinuousWithinAt
-        (fun r : Real =>
-          riemannOp (metricCov (I := I) (g₂ r)) y (basisAt y i) (basisAt y j) (basisAt y k))
-        D.carrier t)
     (hPDE₁ : ∀ t ∈ Set.Ioo a b, ∀ (y : M) (U W : TangentSpace I y),
       HasDerivWithinAt (fun r : Real => (g₁ r).inner y U W)
         ((-2 : Real) * metricRicciAt (I := I) (g₁ t) y
@@ -729,7 +704,7 @@ theorem sdec_of_uhlenbeck
             Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ Tf₁ Tf₂ Sfield t x :=
   sdec_core (I := I) (D := D) g₁ g₂ basisAt Rm04₁ roughLapRm04₁ B₁ ricciOneUp₁
     Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ Tf₁ Tf₂ Sfield hreg hev₁ hev₂ hreal₁ hreal₂
-    hcont₁ hcont₂ hPDE₁ hPDE₂ hT₁ hT₂ hcar hL₁ hL₂
+     hPDE₁ hPDE₂ hT₁ hT₂ hcar hL₁ hL₂
 
 end Bundle
 

@@ -86,7 +86,6 @@ theorem fiberInner_compUhlenbeck_isometry
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
         movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (X Y : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     inner0S (I := I) (S.base.metric 0) x 4
@@ -97,7 +96,6 @@ theorem fiberInner_compUhlenbeck_isometry
       inner0S (I := I) (S.base.metric t) x 4
         (X : Tensor04At (I := I) (M := M) x)
         (Y : Tensor04At (I := I) (M := M) x) := by
-  have _ := horth0
   let e : TangentSpace I x ≃L[Real] TangentSpace I x :=
     (uhlenbeckEndomorphismLinearEquivAt hT S basisAt iota hiota0 hgram ht x).toContinuousLinearEquiv
   have he : ∀ v w : TangentSpace I x,

@@ -94,7 +94,7 @@ theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
     have he : (fun x => W i (t, x)) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
   obtain ⟨F, hFval, hF⟩ := Sobolev.Euclidean.exists_lp_divergence_of_weakPartials
     (by norm_num) hΩ₀ W H hA hDA hAsmooth hweak
   refine ⟨F, ?_, ?_⟩

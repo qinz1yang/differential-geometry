@@ -71,15 +71,13 @@ theorem memWkp_of_integral_inner_weakGrad_smoothGrad_eq_zero
       (rho := 1) one_ne_zero (by intros; simp only [laplaceCoeff, laplaceForm, one_mul])
 
 theorem exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    {Ω V : Set E} (hΩ : IsOpen Ω) (hV : IsOpen V)
-    (hV_compact : IsCompact (closure V)) (hV_sub : closure V ⊆ Ω)
+    {Ω V : Set E} (hΩ : IsOpen Ω)
+    (hV_sub : closure V ⊆ Ω)
     {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω)
     (hweak : ∀ (φ : E → ℝ), DeGiorgi.IsSmoothTestOn Ω φ →
       (∫ x in Ω, inner ℝ (hu.weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0) :
     ∃ v : E → ℝ, ContDiffOn ℝ (∞ : WithTop ℕ∞) v V ∧
       u =ᵐ[volume.restrict V] v := by
-  have _ : IsOpen V := hV
-  have _ : IsCompact (closure V) := hV_compact
   have hVΩ : V ⊆ Ω := subset_closure.trans hV_sub
   have hsol : DeGiorgi.IsSolution (laplaceCoeff Ω) u :=
     isSolution_laplaceCoeff_of_integral_inner_weakGrad_smoothGrad_eq_zero hΩ hu hweak
@@ -108,7 +106,6 @@ theorem exists_weakly_harmonic_dirichlet_minimizer_with_component_representative
     (hΩb : Bornology.IsBounded Ω) {ι : Type*} [Fintype ι]
     {b : E → EuclideanSpace ℝ ι}
     (hb : ∀ i, DeGiorgi.MemW1p 2 (fun x => b x i) Ω)
-    (hV : IsOpen V) (hV_compact : IsCompact (closure V))
     (hV_sub : closure V ⊆ Ω) :
     ∃ (u : E → EuclideanSpace ℝ ι),
       (∀ i, DeGiorgi.MemW01p 2 (fun x => u x i - b x i) Ω) ∧
@@ -129,6 +126,6 @@ theorem exists_weakly_harmonic_dirichlet_minimizer_with_component_representative
     exists_weakly_harmonic_dirichlet_minimizer hd hΩ hΩb hb
   refine ⟨u, hu0, hu, hmin, hEuler, fun i => ?_⟩
   exact exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    hΩ hV hV_compact hV_sub (hu i) (hEuler i)
+    hΩ hV_sub (hu i) (hEuler i)
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

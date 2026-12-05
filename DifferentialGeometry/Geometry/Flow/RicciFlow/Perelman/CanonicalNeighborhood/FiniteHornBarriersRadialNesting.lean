@@ -32,7 +32,6 @@ def BoundedAtDistanceShell (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, BoundedAtDistance X
 
 theorem finite_horn_construction_of_boundedAtDistanceShell {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : BoundedAtDistanceShell.{u} kappa sigma Phi) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
@@ -40,9 +39,6 @@ theorem finite_horn_construction_of_boundedAtDistanceShell {kappa sigma : ℝ} {
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth := by
-  let _ := hkappa
-  let _ := hsigma
-  let _ := hPhi
   obtain ⟨e₀, he₀, hb⟩ := h
   refine ⟨1 / 20, 1, by norm_num, by norm_num, by norm_num, ?_⟩
   intro alpha ha halp collar hcollar

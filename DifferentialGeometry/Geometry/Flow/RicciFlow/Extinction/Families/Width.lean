@@ -80,14 +80,11 @@ theorem component_covDerivAlong (g : P.Metric) (c : ConnectedComponents P.Carrie
     (gamma : ℝ → (P.component c).Carrier)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ gamma)
     (V : (r : ℝ) → TangentSpace ThreeModel (gamma r))
-    (hV : ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun r => (⟨gamma r, V r⟩ : TangentBundle ThreeModel (P.component c).Carrier)))
     (r : ℝ) :
     (show TangentSpace ThreeModel (gamma r).1 from
       covDerivAlong (P.componentMetric g c) gamma V r) =
       covDerivAlong g (fun s => (gamma s).1)
         (fun s => (show TangentSpace ThreeModel (gamma s).1 from V s)) r := by
-  let _ := hV
   exact covDerivAlong_restrictOpen g (P.componentOpen c) gamma V r hgamma.continuous.continuousAt
 
 theorem componentHalfScalar_continuousOn {D : RealTimeInterval}

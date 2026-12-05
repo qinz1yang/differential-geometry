@@ -79,7 +79,7 @@ theorem exists_radialExtension_algebraicCurvatureTensor
     rw [← metricTrace0S2TensorInBasis_apply]
     exact congrArg (fun F => F tail) htrace
   · intro y
-    exact radialTransportTensorExtension_inner_self_le (I := I) g p hdim basis horth
+    exact radialTransportTensorExtension_inner_self_le (I := I) g p basis horth
       (A : Tensor04At (I := I) (M := M) p) χ W hsupport hW y
 
 end DifferentialGeometry.Geometry.Curvature

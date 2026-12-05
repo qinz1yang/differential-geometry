@@ -66,7 +66,7 @@ theorem exists_memLp_hasWeakPartialDeriv_weakGrad
     (Metric.cthickening_subset_of_subset R₀ hV_tsupp).trans hK_Omega
   obtain ⟨G, hG_l2, hG_weak, _hG_norm⟩ :=
     hasWeakPartialDeriv_of_diffQuot_uniform_bound_local
-      (d := d) hOmega hV_open hV_compact hR₀ hroom
+      (d := d) hOmega hV_open hR₀ hroom
       (hu.weakGrad_component_memLp i) k hM
       (fun h _ hle => hbound h hle)
   exact ⟨G, hG_l2, hG_weak⟩

@@ -210,7 +210,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 theorem exists_closed_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder ≤ K)
-    (A : ℝ → ℝ) (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) :
+    (A : ℝ → ℝ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
@@ -218,7 +218,6 @@ theorem exists_closed_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder
           Nonempty (RawGraphPresentation W) ∨
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  have _ := hA
   exact exists_closed_graph_threshold_disj_of_finite_scales_disj
     (a02_closed_univ.{u} K hK A)
 
@@ -232,7 +231,7 @@ theorem exists_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder ≤ K)
             (W.model.boundary W.Carrier = ∅ ∧
               ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  exists_graph_threshold_disj_of_closed_disj (exists_closed_graph_threshold_disj K hK A hA)
+  exists_graph_threshold_disj_of_closed_disj (exists_closed_graph_threshold_disj K hK A)
     (a01_boundary_univ.{u} K hK A hA)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -162,7 +162,7 @@ theorem exists_slabDiffeo_of_sameType {E H : Type} {N : Type uN} [NormedAddCommG
       hreg' x hx ((isCriticalPointAt_transContinuousLinearEquiv_iff I' (modelL hdim') f' x).mp hc)
   have hε' : eps D' = eps D := eps_eq D D' hr₀
   obtain ⟨h, h', hL, hL', hh, hh', hH, hH', hsm, hsm'⟩ := exists_levelMatching_connected D D' hfJ
-    hfJ' hr₀ hrm hrm' hab hab' hregJ hregJ' hι hι' hιi hιi' hrc hrc' hra hra' hinv hinv' harc
+    hfJ' hr₀ hrm hrm' hregJ hregJ' hι hι' hιi hιi' hrc hrc' hra hra' hinv hinv' harc
     harc' hs htype htype'
   exact exists_slabDiffeo_of_matching hdim hdim' hf hf' hab hab' hreg hreg' D D' hk hk' hr₀ hrm
     hrm' ha hb (by rw [← hε']; exact ha') (by rw [← hε']; exact hb') hL hL' hh hh' hH hH' hsm

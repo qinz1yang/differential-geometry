@@ -304,7 +304,7 @@ theorem MorseStrip.connectedSpace_substrip [T2Space M] [I.Boundaryless] [SigmaCo
     exact Iff.rfl
   obtain ⟨g, hg, hgap⟩ := exists_critical_gap I hcrit hcol
   have hR₀ : 0 < min 1 g := lt_min one_pos hg
-  obtain ⟨D, hR, -, -⟩ := exists_gradientLikeStrip hf le_rfl hf.lt le_rfl hf.regular crit hcrit hR₀
+  obtain ⟨D, hR, -, -⟩ := exists_gradientLikeStrip hf le_rfl le_rfl hf.regular crit hcrit hR₀
   have hsmall : ∀ p hp, ∀ y ∈ D.smallBall p hp, |f y - f p| < g := by
     intro p hp y hy
     have h1 := GradientLikeStrip.abs_f_sub_lt_of_mem_smallBall hp hy

@@ -24,7 +24,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 theorem wkpNorm_smul_smooth_le_of_ae_zero_off_compact
-    (k : ℕ) {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hptop : p ≠ ⊤)
+    (k : ℕ) {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     {g : E → ℝ} (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) :
@@ -58,7 +58,7 @@ theorem wkpNorm_smul_smooth_le_of_ae_zero_off_compact
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
       (d := d) hχ_g_smooth hχ_g_cs k
   obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := d) k hp1 hptop hΩ hχ_g_smooth
+    wkpNorm_smul_smooth_bounded_le (d := d) k hp1 hΩ hχ_g_smooth
       hC₀_nn (fun j hj y _hy => hC₀_bd y j hj)
   set Cδ : Set E := Metric.cthickening δ K with hCδ_def
   have hCδ_closed : IsClosed Cδ := Metric.isClosed_cthickening
@@ -189,7 +189,7 @@ lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le
   obtain ⟨C, hC, hbound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_le_of_ae_zero_off_compact
       (d := Module.finrank ℝ E) (k := K) (p := 2)
-      (by norm_num) (by norm_num)
+      (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
       hKkern_compact hKkern_in hcoef_chart
   exact ⟨(hbound factor hfactor_memWkp hfactor_ae_zero).1, C, hC,
@@ -226,7 +226,7 @@ lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le_uniform
   obtain ⟨C, hC, hbound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_le_of_ae_zero_off_compact
       (d := Module.finrank ℝ E) (k := K) (p := 2)
-      (by norm_num) (by norm_num)
+      (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
       hKkern_compact hKkern_in hcoef_chart
   exact ⟨C, hC, hbound⟩

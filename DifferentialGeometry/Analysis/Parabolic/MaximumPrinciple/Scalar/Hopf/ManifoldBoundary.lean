@@ -78,7 +78,7 @@ theorem strict_barrier_on_compact_manifold_with_boundary
     ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ w t x := by
   apply strict_barrier_on_compact_manifold_interior_region
     (I := I) G T X w (I.interior M)
-    (I.isOpen_interior (M := M) (n := ∞) (by simp)) Set.Subset.rfl
+    Set.Subset.rfl
     hw_cont hw0
   · intro t ht x hx
     rcases I.isInteriorPoint_or_isBoundaryPoint x with hxint | hxbdy

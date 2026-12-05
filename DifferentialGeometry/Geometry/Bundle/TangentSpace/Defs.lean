@@ -56,9 +56,10 @@ noncomputable def modelLinearMapToTangent
     (A.comp (tangentSpaceModelContinuousLinearEquiv
       (I := 𝓘(𝕜, E)) x).toContinuousLinearMap)
 
-noncomputable def tangentBilinearFormToModel [IsManifold I 1 M] (x : M)
+noncomputable def tangentBilinearFormToModel [hI : IsManifold I 1 M] (x : M)
     (A : TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] 𝕜) :
     E →L[𝕜] E →L[𝕜] 𝕜 := by
+  let _ := hI
   letI : NormedAddCommGroup (TangentSpace I x) :=
     inferInstanceAs (NormedAddCommGroup E)
   letI : NormedSpace 𝕜 (TangentSpace I x) := ‹NormedSpace 𝕜 E›

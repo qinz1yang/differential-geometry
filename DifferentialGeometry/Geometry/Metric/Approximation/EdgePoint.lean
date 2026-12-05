@@ -77,14 +77,12 @@ theorem isEdgePoint_of_lipschitz_scale {Y : Type v} [MetricSpace Y]
   exact isEdgePoint_of_recentered_interval hC F G a (inv_pos.mpr hρa)
     (by linarith) hσ' (by linarith) hlength hcontraction hFerror hFdomain hGdomain hGerror
 
-theorem abs_sub_le_of_sq {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hd : 0 ≤ d) (he : 0 ≤ e)
+theorem abs_sub_le_of_sq {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q)
     (hP2 : P ^ 2 = A ^ 2 + d ^ 2) (hQ2 : Q ^ 2 = A ^ 2 + e ^ 2) : |P - Q| ≤ |d - e| := by
   have hP' : P = Real.sqrt (A ^ 2 + d ^ 2) := by
     rw [← hP2, Real.sqrt_sq hP]
   have hQ' : Q = Real.sqrt (A ^ 2 + e ^ 2) := by
     rw [← hQ2, Real.sqrt_sq hQ]
-  have _ : 0 ≤ d := hd
-  have _ : 0 ≤ e := he
   rw [hP', hQ']
   exact Real.abs_sqrt_sq_add_sq_sub_le_of_abs A d e
 
@@ -150,7 +148,7 @@ theorem exists_halfPlane_map_of_isEdgePoint {X : Type u} [MetricSpace X] {p : X}
   have hd0 : 0 ≤ d := hdd ▸ dist_nonneg
   have hP := abs_sub_le_of_sq (P := dist (F.toFun x) (F.toFun y))
     (Q := ‖π x - π y‖) (A := (F.toFun x).fst - (F.toFun y).fst) (d := d) (e := |g₁ - g₂|)
-    dist_nonneg (norm_nonneg _) hd0 (abs_nonneg _) (by rw [hsq, hd1]) (by rw [hnorm, sq_abs])
+    dist_nonneg (norm_nonneg _) (by rw [hsq, hd1]) (by rw [hnorm, sq_abs])
   have hGd' : |(d - |g₁ - g₂|)| ≤ s := by
     rw [abs_sub_comm]
     exact hGd
@@ -269,7 +267,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X
     have hd0 : 0 ≤ d := hdd ▸ dist_nonneg
     have hP := abs_sub_le_of_sq (P := dist (F.toFun x) (F.toFun y))
       (Q := ‖π x - π y‖) (A := (F.toFun x).fst - (F.toFun y).fst) (d := d) (e := |g₁ - g₂|)
-      dist_nonneg (norm_nonneg _) hd0 (abs_nonneg _) (by rw [hsq, hd1]) (by rw [hnorm, sq_abs])
+      dist_nonneg (norm_nonneg _) (by rw [hsq, hd1]) (by rw [hnorm, sq_abs])
     have hGd' : |(d - |g₁ - g₂|)| ≤ s := by
       rw [abs_sub_comm]
       exact hGd
@@ -344,7 +342,7 @@ theorem not_isEdgePoint_of_thin_line {X : Type u} [mX : MetricSpace X] {p : X}
       (Q := √(((F.toFun x).fst - (F.toFun y).fst) ^ 2 + (g x - g y) ^ 2))
       (A := (F.toFun x).fst - (F.toFun y).fst)
       (d := dist (F.toFun x).snd (F.toFun y).snd) (e := |g x - g y|)
-      dist_nonneg (Real.sqrt_nonneg _) dist_nonneg (abs_nonneg _) (by rw [hsq, hd1])
+      dist_nonneg (Real.sqrt_nonneg _) (by rw [hsq, hd1])
       (by rw [Real.sq_sqrt hQ0, sq_abs])
     have hGd' : |(dist (F.toFun x).snd (F.toFun y).snd - |g x - g y|)| ≤ s := by
       rw [abs_sub_comm]

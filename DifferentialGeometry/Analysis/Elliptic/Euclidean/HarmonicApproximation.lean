@@ -134,7 +134,7 @@ theorem exists_harmonicOnNhd_unitBall_ae_eq_of_weakly_harmonic [NeZero d] {w : E
       exact closedBall_subset_ball (by linarith)
     obtain ⟨f, hf, hueq⟩ :=
       Analysis.Sobolev.Euclidean.exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-        isOpen_ball isOpen_ball hSc hSsub hw hEuler
+        isOpen_ball hSsub hw hEuler
     refine ⟨f, Analysis.Sobolev.Euclidean.harmonicOnNhd_of_contDiffOn_ae_eq_weakly_harmonic
       isOpen_ball (subset_closure.trans hSsub) hw (hf.of_le (by norm_cast)) hueq.symm hEuler, ?_⟩
     exact ae_restrict_of_ae_restrict_of_subset (ball_subset_ball (by linarith)) hueq.symm

@@ -112,7 +112,7 @@ theorem normGradSqFun_height_eq_one_of_initial_cylinder
   have hsub : Icc a b ⊆ Icc a₀ b := fun t ht => ⟨hbuffer.le.trans ht.1, ht.2⟩
   have hcompleteA : RiemannianMetricComplete (S.base.metric a) :=
     complete_of_ricBound S hS hslab hreg
-      (K := (Module.finrank ℝ (E × ℝ) : ℝ) ^ 2 * Real.sqrt K) (by positivity)
+      (K := (Module.finrank ℝ (E × ℝ) : ℝ) ^ 2 * Real.sqrt K)
       (fun t ht x v => ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hcurv t ht x))
       hcomplete ⟨hbuffer.le, hab.le⟩
   apply normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative S hS hab.le

@@ -32,7 +32,7 @@ variable {Nc : Type v} [TopologicalSpace Nc] [ChartedSpace ThreeSpace Nc]
 theorem exists_local_flow_endComparison_of_unit_windows
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
     (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Lambda : ℕ → ℝ) (hLambdaPos : ∀ n, 0 < Lambda n)
+    (Lambda : ℕ → ℝ)
     (hLambdaTop : Tendsto Lambda atTop atTop)
     (J : ℕ → ℝ) (hJ : ∀ m, 1 ≤ J m)
     (hdata : ∀ n : ℕ,
@@ -223,7 +223,7 @@ theorem exists_local_flow_endComparison_of_unit_windows
       (fun s hs => ⟨(neg_le_neg (half_le_self hθ.le)).trans hs.1, hs.2⟩)
       (fun s hs => ⟨(neg_lt_neg (half_lt_self hθ)).trans_le hs.1, hs.2⟩)
       hterminal hcurv hPhi (fun n => Lambda (f (shift n)))
-      (fun n => hLambdaPos (f (shift n))) hLambdaSub hpinching
+      hLambdaSub hpinching
       (fun n => Hc (n + N)) (fun n => xc (n + N)) (fun n => Bc (n + N)) hR₀
       (fun n => hBsource (n + N)) (fun n => hBbase (n + N)) (fun n => hcapture (n + N))
       (fun eta heta => hshift.tendsto_atTop.eventually (hBconv eta heta))
@@ -341,7 +341,7 @@ theorem guard_stageLocalFlow_endComparison
       _pU, _hpU, _hinner, hambient⟩ := hw
     exact ⟨U, hUnorm, B, hB, hzero, fun s hs x => (hcontrol s hs x).2, hambient⟩
   exact exists_local_flow_endComparison_of_unit_windows _ θ hθ Phi hPhi
-    (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaPos hLambdaTop J hJ hdata
+    (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaTop J hJ hdata
     f hf Pl maps M hcanonical Hn x B hR₀ hBsource hBbase hcapture hBconv
 
 end DifferentialGeometry.RicciFlow.LongTime

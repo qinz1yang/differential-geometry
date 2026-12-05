@@ -329,24 +329,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
       g.inner x.val
         (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0)
-    (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := BoundaryCondition.halfSpaceModel n) (M := M),
-      chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α
-        (Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-          (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ))
-    (h_int : Integrable
-      (fun b : BoundaryManifold (BoundaryCondition.halfSpaceModel n) M =>
-        g.inner b.val
-          (outwardNormal
-              (I := BoundaryCondition.halfSpaceModel n) (M := M) g b :
-            TangentSpace _ b.val)
-          ((Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-              (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
-      (surfaceMeasure
-        (I := BoundaryCondition.halfSpaceModel n) (M := M) g)) :
+        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     unrestrictedSmoothScalarH1Inner u v =
       ∫ x, (u.toFun x -
               ΔGClassical (M := M) (n := n) g u.smooth x) *
@@ -399,7 +382,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
           ∂(riemannianVolumeMeasure (I := BoundaryCondition.halfSpaceModel n) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall h_symm)
   rw [h_int_symm] at h_green
-  have h_green' := h_green h_chart_iden h_int
+  have h_green' := h_green
   have h_grad_eq :
       ∫ x, g.inner x (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x)
             (gradFun (I := BoundaryCondition.halfSpaceModel n) g v.toFun x)
@@ -467,28 +450,11 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
       g.inner x.val
         (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0)
-    (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := BoundaryCondition.halfSpaceModel n) (M := M),
-      chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α
-        (Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-          (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ))
-    (h_int : Integrable
-      (fun b : BoundaryManifold (BoundaryCondition.halfSpaceModel n) M =>
-        g.inner b.val
-          (outwardNormal
-              (I := BoundaryCondition.halfSpaceModel n) (M := M) g b :
-            TangentSpace _ b.val)
-          ((Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-              (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
-      (surfaceMeasure
-        (I := BoundaryCondition.halfSpaceModel n) (M := M) g)) :
+        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     unrestrictedSmoothScalarH1Inner u v =
       ⟪u.oneSubLapClassicalLp, smoothToLpUnrestricted g v⟫_ℝ := by
   rw [unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neumann
-    (u := u) (v := v) h_neumann h_chart_iden h_int]
+    (u := u) (v := v) h_neumann]
   rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)]
   have hae_lhs := u.oneSubLapClassicalLp_ae_oneSubLap
   have hae_rhs : (smoothToLpUnrestricted g v :
@@ -518,24 +484,7 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
       g.inner x.val
         (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0)
-    (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := BoundaryCondition.halfSpaceModel n) (M := M),
-      chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α
-        (Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-          (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ))
-    (h_int : Integrable
-      (fun b : BoundaryManifold (BoundaryCondition.halfSpaceModel n) M =>
-        g.inner b.val
-          (outwardNormal
-              (I := BoundaryCondition.halfSpaceModel n) (M := M) g b :
-            TangentSpace _ b.val)
-          ((Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-              (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
-      (surfaceMeasure
-        (I := BoundaryCondition.halfSpaceModel n) (M := M) g)) :
+        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     unrestrictedH1ComplBilin g
         (smoothToUnrestrictedH1Compl g u)
         (smoothToUnrestrictedH1Compl g v) =
@@ -543,7 +492,7 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
         (smoothToUnrestrictedH1Compl g v) := by
   rw [unrestrictedH1ComplBilin_smoothToUnrestrictedH1Compl_smoothToUnrestrictedH1Compl,
     unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
-      (u := u) (v := v) h_neumann h_chart_iden h_int]
+      (u := u) (v := v) h_neumann]
   rw [lpFunctionalCLMUnrestricted_apply,
     unrestrictedH1ComplToLp_smoothToUnrestrictedH1Compl]
   exact real_inner_comm _ _
@@ -556,24 +505,6 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
         (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
         (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0)
-    (h_chart_iden : ∀ (v : UnrestrictedSmoothScalar g),
-      ∀ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.halfSpaceModel n) (M := M),
-      chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α
-        (Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-          (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ))
-    (h_int : ∀ (v : UnrestrictedSmoothScalar g),
-      Integrable
-        (fun b : BoundaryManifold (BoundaryCondition.halfSpaceModel n) M =>
-          g.inner b.val
-            (outwardNormal
-                (I := BoundaryCondition.halfSpaceModel n) (M := M) g b :
-              TangentSpace _ b.val)
-            ((Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-                (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
-        (surfaceMeasure
-          (I := BoundaryCondition.halfSpaceModel n) (M := M) g))
     (w : UnrestrictedH1Compl g) :
     unrestrictedH1ComplBilin g (smoothToUnrestrictedH1Compl g u) w =
       lpFunctionalCLMUnrestricted g u.oneSubLapClassicalLp w := by
@@ -590,7 +521,7 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
       L ∘ (smoothToUnrestrictedH1Compl g) = R ∘ (smoothToUnrestrictedH1Compl g) := by
     funext v
     exact unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
-      u v h_neumann (h_chart_iden v) (h_int v)
+      u v h_neumann
   exact congrFun
     ((denseRange_smoothToUnrestrictedH1Compl g).equalizer hL_cont hR_cont
       hLR_smooth) w
@@ -602,25 +533,7 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_ne
       g.inner x.val
         (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0)
-    (h_chart_iden : ∀ (v : UnrestrictedSmoothScalar g),
-      ∀ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.halfSpaceModel n) (M := M),
-      chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α
-        (Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-          (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ))
-    (h_int : ∀ (v : UnrestrictedSmoothScalar g),
-      Integrable
-        (fun b : BoundaryManifold (BoundaryCondition.halfSpaceModel n) M =>
-          g.inner b.val
-            (outwardNormal
-                (I := BoundaryCondition.halfSpaceModel n) (M := M) g b :
-              TangentSpace _ b.val)
-            ((Geometry.Connection.sectionSmul (I := BoundaryCondition.halfSpaceModel n) v.toFun v.smooth
-                (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
-        (surfaceMeasure
-          (I := BoundaryCondition.halfSpaceModel n) (M := M) g)) :
+        (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     smoothToUnrestrictedH1Compl g u =
       unrestrictedNeumannResolvent g u.oneSubLapClassicalLp := by
   apply ext_inner_right ℝ
@@ -628,7 +541,7 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_ne
   rw [show ⟪smoothToUnrestrictedH1Compl g u, w⟫_ℝ =
         unrestrictedH1ComplBilin g (smoothToUnrestrictedH1Compl g u) w from rfl]
   rw [smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
-    u h_neumann h_chart_iden h_int w]
+    u h_neumann w]
   rw [unrestrictedNeumannResolvent_inner_eq_lpFunctional]
   rw [lpFunctionalCLMUnrestricted_apply]
 

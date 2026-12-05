@@ -225,7 +225,6 @@ theorem complete_of_ricBound
     {a b K : Real}
     (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioc a b ⊆ D.regular)
-    (hK : 0 ≤ K)
     (hric : ∀ t ∈ Set.Icc a b, ∀ x : M,
       ∀ v : TangentSpace I x,
         |ricciTensor (I := I) (S.base.metric t) x v v| ≤
@@ -233,7 +232,6 @@ theorem complete_of_ricBound
     (ha : RiemannianMetricComplete (I := I) (S.base.metric a))
     {s : Real} (hs : s ∈ Set.Icc a b) :
     RiemannianMetricComplete (I := I) (S.base.metric s) := by
-  have _ : 0 ≤ K := hK
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hpde := metricPDE_Icc (I := I) S hS hslab (fun r hr => hreg ⟨hr.1, hr.2.le⟩)
   have hpde' : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v w : TangentSpace I x,

@@ -23,10 +23,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
+omit [IsContMDiffRiemannianBundle I 1 F V] in
 theorem parabolicOperatorWithDrift_trace
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
-    (hcov : cov.IsMetricCompatible) (hsmooth : ContMDiffCovariantDerivative cov ∞)
+    (hsmooth : ContMDiffCovariantDerivative cov ∞)
     {T : ℝ} (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc 0 T)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (X : ℝ → (y : M) → TangentSpace I y)
@@ -60,7 +61,7 @@ theorem parabolicOperatorWithDrift_trace
     unfold laplacianAt
     rw [hGconn]
     exact (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
-      (G.metric t) cov hcov hsmooth (fun y => A t y) hAspace x).symm
+      (G.metric t) cov hsmooth (fun y => A t y) hAspace x).symm
   have hdrift : driftTerm (I := I) G t (X t)
       (fun y => LinearMap.trace ℝ (V y) (A t y).toLinearMap) x =
       LinearMap.trace ℝ (V x)
@@ -68,7 +69,7 @@ theorem parabolicOperatorWithDrift_trace
           (fun y => A t y) x (X t x)).toLinearMap := by
     unfold driftTerm gradientAt
     rw [(G.metric t).symm, inner_gradientFun]
-    exact HomConnectionGen.mvfderiv_trace_of_isMetricCompatible cov hcov
+    exact HomConnectionGen.mvfderiv_trace_of_isMetricCompatible cov
       ((A t).contMDiff.mdifferentiableAt (by simp)) (X t x)
   unfold parabolicOperatorWithDrift heatOperatorWithDrift
   rw [htime, hlap, hdrift]

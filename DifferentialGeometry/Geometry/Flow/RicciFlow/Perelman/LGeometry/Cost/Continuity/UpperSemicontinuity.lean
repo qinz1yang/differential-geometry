@@ -74,7 +74,7 @@ theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧ alpha 0 = x ∧
           alpha b = (extChartAt I y).symm (extChartAt I y y) := by
       simpa only [extChartAt_to_inv] using hreach
-    obtain ⟨ε, hε, hnoBall⟩ := lNoCurve_nhds S hS T x b hb hregSq y
+    obtain ⟨ε, hε, hnoBall⟩ := lNoCurve_nhds S hS x b hb y
       (mem_extChartAt_target y) hno
     have hyCost : lCost S T x y tau = 0 := by
       rw [← hb2]

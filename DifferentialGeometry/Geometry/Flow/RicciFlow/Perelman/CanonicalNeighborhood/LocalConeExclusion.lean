@@ -77,7 +77,7 @@ theorem pointed_local_flow_rescaled_cone_exclusion
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
@@ -109,7 +109,7 @@ theorem pointed_local_flow_rescaled_cone_exclusion
     (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel V.isOpen)
   obtain ⟨_, _, g, hzero, hsol, hnonneg, _⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback F C hcanonical V hsource
-      S hS (neg_lt_zero.mpr htau) hslab hreg hterminal hcurv hPhi Q hQpos hQ hpinching
+      S hS (neg_lt_zero.mpr htau) hslab hreg hterminal hcurv hPhi Q hQ hpinching
   let T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)) := {base.metric := g}
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (T.base.metric t) 0 univ := by
@@ -215,7 +215,7 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
     dsimp only [rho]
     rw [one_div, div_inv_eq_mul, mul_comm]
   apply pointed_local_flow_rescaled_cone_exclusion F C hcanonical V hsource S hS htau
-    hslab hreg hterminal hcurv hPhi Q hQpos hQ hpinching hV p hscalar cone
+    hslab hreg hterminal hcurv hPhi Q hQ hpinching hV p hscalar cone
     (fun n => x (f n)) (fun n z => F.partialDiffeomorph n z) rho hrho hrho0 hbase
     hr hlower hcompact
   · simpa only [rho, one_div, div_inv_eq_mul] using hcenter
@@ -242,7 +242,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) (F.partialDiffeomorph n x) ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
@@ -306,7 +306,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   let compare := fun n => (inc.trans (F.partialDiffeomorph n)).trans (Bmap n).symm
   obtain ⟨ψ,hψ,g,hg0,hg,hcone,_,r,hr,hKr,hbase,hcap,hdist⟩ :=
     exists_nonnegative_local_flow_with_end_comparison F C hcanonical V hp hsource L hL
-      (neg_lt_zero.mpr htau) hslab hreg hterm hjets hPhi Q hQpos hQ hpin
+      (neg_lt_zero.mpr htau) hslab hreg hterm hjets hPhi Q hQ hpin
       (fun n => scaleMetric (scale n) (hscale n) gW) x Bmap hR hBsource hBbase hcapture hBconv
   let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V

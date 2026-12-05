@@ -350,7 +350,7 @@ theorem MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryle
       (memLp_one_iff_integrable.mp (hv.mono_exponent hp))
       (memLp_one_iff_integrable.mp (hVn.mono_exponent hp)) α i
   apply Euclidean.MemWkp.one_iff_memW1p.mpr
-  apply (Euclidean.MemW1p_congr_ae (Chart.chartTargetEuclid_isOpen (I := I) (α := α)) ?_).mp hraw
+  apply (Euclidean.MemW1p_congr_ae ?_).mp hraw
   filter_upwards [ae_restrict_mem (Chart.chartTargetEuclid_measurableSet (I := I) α)] with y hy
   rw [Chart.chartPushedRaw_apply_of_mem α v hy]
   rfl

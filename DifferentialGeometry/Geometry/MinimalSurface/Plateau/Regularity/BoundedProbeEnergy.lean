@@ -200,7 +200,7 @@ theorem exists_bounded_probe_truncated_ball_power_bound
     exact hlow.trans (hfac.trans (mul_le_mul_of_nonneg_left (hablim.trans hbdec) (by positivity)))
   obtain ⟨hw, hbound⟩ :=
     DifferentialGeometry.Analysis.exists_memW1pWitness_probe_power_bound
-      (X := M) hP hD hprobeLip haeV hBderiv hp hA hδ hlim
+      (X := M) hP hD hprobeLip haeV hBderiv hlim
   refine ⟨hw, ?_⟩
   intro c hc s hs hsδ
   exact hbound c hc s hs hsδ

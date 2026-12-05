@@ -106,7 +106,7 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
       (Lp.memLp (V i)).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
+      (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
   have hHV (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => V i (t, z)) Ω₀ :=
@@ -216,7 +216,7 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
     exact hQweak 0 (by omega) e i
   · intro i j
     filter_upwards [hHV i j, aeAE (hV i)] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j he ht
+    exact hasWeakPartialDeriv_congr_ae j he ht
   · filter_upwards [hC, ae_all_iff.mpr hV] with p hp hv
     simpa only [hv] using hp
   · intro φ hφ hφc hφs
@@ -348,7 +348,7 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       (Lp.memLp (P 1 (Fin.cons i e))).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
+      (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
   have hHalign (i j) : P 2 (Fin.cons j (Fin.cons i e)) = H i j := by
     apply extCurry
@@ -357,7 +357,7 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       (Lp.memLp (P 2 (Fin.cons j (Fin.cons i e)))).prodMk_left (by norm_num),
       (Lp.memLp (H i j)).prodMk_left (by norm_num)] with t ht hk hh hm hhm
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ j hk ht) hh
+      (hasWeakPartialDeriv_congr_ae j hk ht) hh
       (hm.locallyIntegrable (by norm_num)) (hhm.locallyIntegrable (by norm_num))
   have hmem : ∀ᵐ p ∂ν₀, p ∈ Ioo c d ×ˢ Ω₀ := by
     have htime : μ₀ = volume.restrict (Ioo c d) := by

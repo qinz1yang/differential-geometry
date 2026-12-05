@@ -64,7 +64,7 @@ theorem crystallographic_normalizer_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)
     exact ha
 
 theorem exists_crystallographic_normalizerDeck_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -84,7 +84,7 @@ theorem exists_crystallographic_normalizerDeck_axis (G : Subgroup (E3 ≃ᵃⁱ[
   have ho : orderOf g.val.linearIsometryEquiv = 2 ∨
       orderOf g.val.linearIsometryEquiv = 3 ∨ orderOf g.val.linearIsometryEquiv = 4 ∨
       orderOf g.val.linearIsometryEquiv = 6 := by
-    rcases affineFree_linear_order_cases G b hb hfree g (hpos g) with h | h
+    rcases affineFree_linear_order_cases G b hb g (hpos g) with h | h
     · exact False.elim (hne (orderOf_eq_one_iff.mp h))
     · exact h
   obtain ⟨p, q, hpoint, hfixed⟩ := exists_affineAxis_point g.val

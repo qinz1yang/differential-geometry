@@ -174,7 +174,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem exists_local_flow_of_unit_windows
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
     (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (Lambda : ℕ → ℝ) (hLambdaPos : ∀ n, 0 < Lambda n)
+    (Lambda : ℕ → ℝ)
     (hLambdaTop : Tendsto Lambda atTop atTop)
     (J : ℕ → ℝ) (hJ : ∀ m, 1 ≤ J m)
     (hdata : ∀ n : ℕ,
@@ -319,7 +319,7 @@ theorem exists_local_flow_of_unit_windows
       (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
       (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
       hterminal hcurv hPhi (fun n => Lambda (f (shift n)))
-      (fun n => hLambdaPos (f (shift n))) hLambdaSub hpinching
+      hLambdaSub hpinching
   exact ⟨V, hp, hpath, hcompact, N, fun n => (hN' n).1,
     G, hGzero, hGsol, hGnonnegative⟩
 
@@ -400,7 +400,7 @@ theorem guard_stageLocalFlow
       _pU, _hpU, _hinner, hambient⟩ := hw
     exact ⟨U, hUnorm, B, hB, hzero, fun s hs x => (hcontrol s hs x).2, hambient⟩
   exact exists_local_flow_of_unit_windows _ θ hθ Phi hPhi
-    (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaPos hLambdaTop J hJ hdata
+    (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaTop J hJ hdata
     f hf Pl maps M hcanonical
 
 end DifferentialGeometry.RicciFlow.LongTime

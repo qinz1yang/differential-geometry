@@ -85,10 +85,9 @@ theorem mfderiv_subtype_val_ne_zero_of_pair_surjective {m : ℕ} {H : Type*}
 theorem exists_open_inter_eq_connectedComponentIn_level {H : Type} [TopologicalSpace H]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] [I.Boundaryless]
-    {f : M → ℝ} {a b : ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    {f : M → ℝ} {a b : ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) {y : M} (hy : f y = a) :
     ∃ V : Set M, IsOpen V ∧ V ∩ f ⁻¹' {a} = connectedComponentIn (f ⁻¹' {a}) y := by
-  let _ := hab
   let _ := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace (m := 1) I hf
     (fun x hx => hreg x (Or.inl hx))
   let : LocallyConnectedSpace (f ⁻¹' {a}) :=

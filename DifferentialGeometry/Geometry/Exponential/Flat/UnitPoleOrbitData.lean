@@ -69,7 +69,7 @@ theorem affineFree_unitPole_orbit_data (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   refine ⟨k, hk, e, ?_, ?_⟩
   · rw [hsumFin, ← hburn, hkn]
   · intro i
-    have hd := affineFree_unitPole_stabilizer_order_cases G b hb hfree hpos (e i).out
+    have hd := affineFree_unitPole_stabilizer_order_cases G b hb hpos (e i).out
     let instOrbit : Fintype (MulAction.orbit H (e i).out) := Fintype.ofFinite _
     let instStabilizer : Fintype (MulAction.stabilizer H (e i).out) := Fintype.ofFinite _
     have hprod : Nat.card (MulAction.orbit H (e i).out) *

@@ -127,7 +127,7 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
   have hHV (i j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun x => H i j (t, x)) (fun x => V i (t, x)) Ω₀ := by
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hV i)] with t ht hVt
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j (Filter.EventuallyEq.symm hVt) ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j (Filter.EventuallyEq.symm hVt) ht
   let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=

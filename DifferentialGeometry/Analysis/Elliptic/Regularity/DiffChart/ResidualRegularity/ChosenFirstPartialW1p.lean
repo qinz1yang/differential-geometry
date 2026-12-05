@@ -333,7 +333,7 @@ theorem diffChartBilinearH1Compl_u_chart_deriv_memW1p
   have h_ae := chartPushedWeakPartialLp_ae_eq_chosenFirstPartial_on_chartTarget
     (I := I) (M := M) g α hu_h l₁
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (chartTargetEuclid_isOpen (I := I) (M := M) α) h_ae.symm).mp
+    h_ae.symm).mp
     h_chosenFirst_memW1p
 
 theorem diffChartBilinearH1Compl_f_chart_deriv_memW1p

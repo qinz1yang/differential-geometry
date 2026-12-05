@@ -575,7 +575,7 @@ theorem dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul_localWeakPartial
       (fun z => η z * H z + fderiv ℝ η z (EuclideanSpace.single j 1) *
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k u z) := by
   have hgrad := dirichletLocalWeakPartialLp_restrict_ae q α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s hsub k u
-  have hw := hasWeakPartialDeriv_congr_ae hΩ₀ j hgrad hweak
+  have hw := hasWeakPartialDeriv_congr_ae j hgrad hweak
   have heq := dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul q α hΩ₀ hΩ₀c hΩ₀s v hv
     (Lp.memLp _) hH j hw hη hηc
   apply heq.trans

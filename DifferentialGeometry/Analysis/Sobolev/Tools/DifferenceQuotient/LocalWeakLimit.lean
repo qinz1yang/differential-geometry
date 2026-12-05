@@ -69,7 +69,6 @@ omit [NeZero d] in
 theorem hasWeakPartialDeriv_of_diffQuot_uniform_bound_local
     {Ω : Set E} (hΩ_open : IsOpen Ω)
     {Ω'' : Set E} (hΩ''_open : IsOpen Ω'')
-    (hΩ''_compact_closure : IsCompact (closure Ω''))
     {h₀ : ℝ} (hh₀ : 0 < h₀)
     (h_room : Metric.cthickening h₀ (closure Ω'') ⊆ Ω)
     {w : E → ℝ}
@@ -82,7 +81,6 @@ theorem hasWeakPartialDeriv_of_diffQuot_uniform_bound_local
       MemLp g 2 ((volume : Measure E).restrict Ω'') ∧
       DeGiorgi.HasWeakPartialDeriv (d := d) k g w Ω'' ∧
       eLpNorm g 2 ((volume : Measure E).restrict Ω'') ≤ ENNReal.ofReal M := by
-  let _ := hΩ''_compact_closure
   exact exists_memLp_hasWeakPartialDeriv_of_uniform_diffQuot_bound
     hΩ_open hΩ''_open hh₀ h_room hw_l2 k hM_nn h_bdd
 

@@ -121,7 +121,7 @@ theorem exists_local_second_weak_derivative_of_metric_divergence_equation
   have hH₀ (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => K i (t, z)) Ω₀ := by
     filter_upwards [hH i j, halign i] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j he ht
+    exact hasWeakPartialDeriv_congr_ae j he ht
   have hKreg (i) := ae_memWkp_one_and_memLp_wkpNorm_of_weak_partials
     hΩ₀ (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num)
     ((Lp.memLp (K i)).mono_measure hmeasure) (fun j => Lp.memLp (H i j)) (hH₀ i)
@@ -169,7 +169,7 @@ theorem exists_local_weak_time_deriv_of_metric_divergence_equation
   have hHV (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => V i (t, z)) Ω₀ := by
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hV i)] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j (Filter.EventuallyEq.symm he) ht
+    exact hasWeakPartialDeriv_congr_ae j (Filter.EventuallyEq.symm he) ht
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)

@@ -183,8 +183,8 @@ lemma two_abs_mul_le_eps_sq_add (a b ε : ℝ) (hε : 0 < ε) :
 
 theorem translated_coeff_cutoff_gradient_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    {u : E → ℝ}
+    {η : E → ℝ}
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
     {N : ℝ} (h_fderiv_eta : ∀ x : E, ‖fderiv ℝ η x‖ ≤ N)
     {Ω' : Set E} {Λ : ℝ}
@@ -201,8 +201,6 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
       (1/ε) * Λ^2 * N^2 *
         (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
         (diffQuot k h u x)^2 := by
-  let _ := hu
-  let _ := hη
   by_cases hx : x ∈ tsupport η
   · have h_shift_in : x + h • EuclideanSpace.single k 1 ∈ closure Ω' := by
       have h_shift_in_Ω' : x + h • EuclideanSpace.single k 1 ∈ Ω' :=

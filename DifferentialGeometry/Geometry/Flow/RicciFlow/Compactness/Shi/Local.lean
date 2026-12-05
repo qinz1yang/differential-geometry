@@ -894,7 +894,6 @@ theorem movingRm_of_bound
       (a := alpha) (b := t0) (K := A)
       (hslab := fun s hs => hslab ⟨hs.1, hs.2.trans ht0mem.2⟩)
       (hreg := fun s hs => hreg ⟨hs.1, hs.2.trans ht0mem.2⟩)
-      (hK := hA)
       (hric := fun s hs x v => hquad s ⟨hs.1, hs.2.trans ht0mem.2⟩ x v)
       hRiemannAlpha (s := t0) ⟨halphaT0.le, le_rfl⟩
     simpa [S0, SShift, Sco, SolutionOn.timeRestrict, SolutionOn.timeShift,

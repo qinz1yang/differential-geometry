@@ -344,14 +344,14 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     intro j hj y _; exact hC_combined_α_bound y j hj
   obtain ⟨K_leib_α, hK_leib_α_pos, hK_leib_α_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le
-      k hp_one hp_top hΩα_open hη_combined_α_smooth hC_combined_α_nn
+      k hp_one hΩα_open hη_combined_α_smooth hC_combined_α_nn
       hη_combined_α_iter_bound
   have hη_γ_local_iter_bound :
       ∀ j ≤ k, ∀ y ∈ Ωγ_target, ‖iteratedFDeriv ℝ j η_γ_local y‖ ≤ C_η_γ_local := by
     intro j hj y _; exact hC_η_γ_local_bound y j hj
   obtain ⟨K_leib_γ, hK_leib_γ_pos, hK_leib_γ_bound⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le
-      k hp_one hp_top hΩγ_target_open hη_γ_local_smooth hC_η_γ_local_nn
+      k hp_one hΩγ_target_open hη_γ_local_smooth hC_η_γ_local_nn
       hη_γ_local_iter_bound
   set K_chain : ℝ := Φ.wkpCompositionConstant k p with hK_chain_def
   have hK_chain_pos : 0 < K_chain := by

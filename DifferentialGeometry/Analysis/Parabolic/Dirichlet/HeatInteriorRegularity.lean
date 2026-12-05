@@ -226,7 +226,7 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
     filter_upwards [hdv k i, hPae, hH] with t ht hp hHt
     exact DeGiorgi.HasWeakPartialDeriv.congr_ae
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-        hΩ₀ i ((hgrad t).trans hp.symm) ht) hHt.symm Filter.EventuallyEq.rfl
+        i ((hgrad t).trans hp.symm) ht) hHt.symm Filter.EventuallyEq.rfl
   obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
     q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ H W hweak
   refine ⟨v, ?_⟩

@@ -1279,8 +1279,6 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_c
     (hd2uHolder : HolderWith X alpha
       (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hd2usupport : ∀ x, x ∉ s → d2u x = 0)
-    (hX : (X : ENNReal) ≤
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : EuclideanSpace ℝ n → F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
@@ -1292,7 +1290,6 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_c
           (fun i j ↦ a i j x0) hA alpha
             (∑ i, ∑ j, (omega i j + Ka i j))
             (∑ i, ∑ j, omega i j)) : NNReal) := by
-  have _ := hX
   exact variable_coefficient_schauder_estimate_of_small_oscillation_on
     halpha0 halpha1 s a x0 hA u du d2u hu hdu hfBound hfHolder
     Ka omega ha homega hd2unorm hd2uHolder hd2usupport hsmall
@@ -1317,8 +1314,6 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_c
     (hd2unorm : ∀ x, ‖d2u x‖ ≤ X)
     (hd2uHolder : HolderWith X alpha
       (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
-    (hX : (X : ENNReal) ≤
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : EuclideanSpace ℝ n → F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
@@ -1338,7 +1333,6 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_c
   · exact hd2unorm
   · exact hd2uHolder
   · simp
-  · exact hX
   · exact hsmall
 
 theorem variable_coefficient_schauder_estimate_of_small_oscillation

@@ -152,16 +152,13 @@ theorem isPLBallPair_cut_face
     inter_arc_of_subset_hyperplane hFmplane hzFm hzs (hFmplane hzFm) hℓp hℓc hℓd⟩
 
 omit [FiniteDimensional ℝ E] in
-include hcdF hdF hcmF hdmF hmF hm in
+include hcdF hdF hmF hm in
 theorem convexHull_cut_union :
     convexHull ℝ ((insert c (insert m F) : Finset E) : Set E) ∪
         convexHull ℝ ((insert d (insert m F) : Finset E) : Set E) =
       convexHull ℝ ((insert c (insert d F) : Finset E) : Set E) :=
   convexHull_insert_union_convexHull_insert_of_midpoint hm
     (fun h => hcdF (Finset.mem_insert_of_mem h)) hdF hmF
-    (fun h => hcmF (h ▸ Finset.mem_insert_self c _))
-    (fun h => hdmF (h ▸ Finset.mem_insert_self d _))
-    (fun h => hcdF (h ▸ Finset.mem_insert_self c _))
 
 omit [FiniteDimensional ℝ E] in
 include hℓ hℓc hℓd in

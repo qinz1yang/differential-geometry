@@ -42,7 +42,6 @@ theorem finitePositive_unitPole_stabilizer_isCyclic (H : Subgroup (E3 ≃ₗᵢ[
 theorem affineFree_unitPole_stabilizer_order_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
-    (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
     (x : unitPoleSet (affineLinearHom.comp G.subtype).range) :
     Nat.card (MulAction.stabilizer (affineLinearHom.comp G.subtype).range x) = 2 ∨
@@ -72,7 +71,7 @@ theorem affineFree_unitPole_stabilizer_order_cases (G : Subgroup (E3 ≃ᵃⁱ[�
   have horder : orderOf γ.val.linearIsometryEquiv = Nat.card S := by
     rw [hγ]
     exact (orderOf_injective f hfinj s).trans hs
-  have hc := affineFree_linear_order_cases G b hb hfree γ (hpos γ)
+  have hc := affineFree_linear_order_cases G b hb γ (hpos γ)
   rw [horder] at hc
   rcases hc with h | h
   · omega

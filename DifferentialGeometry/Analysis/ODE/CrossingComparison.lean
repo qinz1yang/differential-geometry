@@ -10,7 +10,7 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.ODE
 
-theorem le_pow_mul_of_finset_jumps {d : ℝ → ℝ≥0∞} {a t : ℝ} (hat : a ≤ t)
+theorem le_pow_mul_of_finset_jumps {d : ℝ → ℝ≥0∞} {a t : ℝ}
     {Λ : ℝ} (hΛ : 0 ≤ Λ) {C : ℝ≥0∞} (hC : 1 ≤ C) (n : ℕ) (S J : Finset ℝ)
     (_hJS : J ⊆ S) (hcard : J.card ≤ n)
     (hslab : ∀ v w, a ≤ v → v ≤ w → w ≤ t →
@@ -25,7 +25,6 @@ theorem le_pow_mul_of_finset_jumps {d : ℝ → ℝ≥0∞} {a t : ℝ} (hat : a
     ∀ v, a ≤ v → v ≤ t →
       d v ≤ C ^ n * (d t + ENNReal.ofReal (Λ * (t - v))) := by
   classical
-  have _ : a ≤ t := hat
   have key : ∀ (m : ℕ) (w : ℝ), a ≤ w → w ≤ t →
       (S.filter (fun s => w < s ∧ s ≤ t)).card = m →
       d w ≤ C ^ (J.filter (fun s => w < s ∧ s ≤ t)).card *

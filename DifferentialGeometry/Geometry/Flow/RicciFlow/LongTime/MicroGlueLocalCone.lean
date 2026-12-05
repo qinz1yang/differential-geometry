@@ -351,7 +351,7 @@ theorem exists_nonnegative_local_flow_with_comparison_of_local_volume_test
     DifferentialGeometry.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
       F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith only [hθ])
       (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩) (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
-      hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
+      hterm hcurv' hPhi (fun j => Q (f₂ (j + N)))
       (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
       (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR
       (fun j => hBsource _) (fun j => hBbase _) (fun j => hcapture _) hBconv'

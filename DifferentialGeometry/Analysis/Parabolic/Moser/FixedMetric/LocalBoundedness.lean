@@ -1040,7 +1040,7 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     {p q a τ t₁ c d : ℝ}
     (hp : 0 < p) (hpq : p ≤ q)
     (haτ : a < τ) (hτt₁ : τ ≤ t₁)
-    (hac : a ≤ c) (hτc : τ < c) (hcd : c ≤ d) (hdt₁ : d < t₁)
+    (hac : a ≤ c) (hτc : τ < c) (hdt₁ : d < t₁)
     (hinner : ∀ x, inner.toFun x ≠ 0 → 1 < rho.toFun x)
     (hcutoff : ∀ x,
       inner.toFun x ^ 2 ≤ (spatialMoserCutoff rho 0).toFun x ^ 2)
@@ -1097,7 +1097,7 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
             t htInterior x (hinner x hx)
       _ = S := congrArg (fun r : ℝ => B ^ (2 / p) * r) hDroot
   have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
-    (I := I) (M := M) inner f hf hfpos hp hpq hcd hS hpoint
+    (I := I) (M := M) inner f hf hfpos hp hpq hS hpoint
   have hmono : localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ≤ N :=
     localizedSpacetimeRpowNorm_mono_measure
       (I := I) (M := M) f hf hfpos hp hac hdt₁.le hcutoff

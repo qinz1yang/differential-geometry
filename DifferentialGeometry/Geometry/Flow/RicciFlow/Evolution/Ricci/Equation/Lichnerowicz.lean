@@ -545,7 +545,6 @@ theorem ricciLichnerowiczEquationInFrame_of_ricciEvolution_lc
 
 omit [SigmaCompactSpace M] in
 theorem evolution_ricci_lichnerowicz_coordFrameAt_of_christoffelEvolution_nabla2_commutators
-    [IsManifold I (∞ + 1) M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)

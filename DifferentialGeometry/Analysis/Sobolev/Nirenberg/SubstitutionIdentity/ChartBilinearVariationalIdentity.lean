@@ -823,8 +823,8 @@ theorem variational_identity_at_v_h_of_compact_support
           (Metric.cthickening |h| K_0))) atTop (𝓝 0) := by
     intro j
     exact nirenbergTestFunction_seq_grad_tendsto_eLpNorm (I := I) (M := M) D
-      hχ_smooth hχ_cs hχ_support hη hη_support hK_0_compact hχ_one hχ_dx_zero
-      hη_support_in_K_0 k hh hu_seq_smooth hu_seq_cs hu_seq_l2
+      hχ_smooth hχ_cs hχ_support hη hη_support hχ_one hχ_dx_zero
+      hη_support_in_K_0 k hh hu_seq_smooth hu_seq_l2
       hu_seq_grad_l2 j
   set wpv : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun j y =>
     DifferentialGeometry.Analysis.Sobolev.diffQuot

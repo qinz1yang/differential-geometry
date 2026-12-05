@@ -65,7 +65,7 @@ theorem metricScalarAt_normalizedFlowMetric
 theorem normalizedFlowMetric_scalar_rate_of_gauge [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    {lam B β : ℝ} (hlam : 0 < lam) (hβ : 0 < β) (kInf : SmoothRiemannianMetric I M)
+    {lam B β : ℝ} (hlam : 0 < lam) (kInf : SmoothRiemannianMetric I M)
     (hlow : ∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
       (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v)
     (hlowInf : ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
@@ -80,7 +80,6 @@ theorem normalizedFlowMetric_scalar_rate_of_gauge [ConnectedSpace M] (hdim : Mod
     ∃ C : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
       |S.scalar t x * (2 * (flowExtinctionTime S - t)) - 2| ≤
         C * (flowExtinctionTime S - t) ^ β := by
-  have _ := hβ
   have hTT : T ≤ flowExtinctionTime S := surfaceFlow_le_extinctionTime hT S hS hdim hscal
   obtain ⟨C, hC0, hC⟩ :=
     exists_abs_metricScalarAt_sub_le (S.family.metric 0) isCompact_univ lam B hlam

@@ -99,13 +99,12 @@ theorem collar_crossing_length_lower (C : CylinderReference)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
     (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
-    (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hzero : 0 ∈ times)
+    (heps : 0 ≤ eps) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder} {a b : ℝ} (hab : a ≤ b)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc a b))
     (hU : ∀ s ∈ Icc a b, gamma s ∈ U) :
     ENNReal.ofReal (Real.sqrt (1 - eps) * |(gamma a).2 - (gamma b).2|) ≤
       metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) a b := by
-  have _ : eps ≤ 1 := heps1
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
   exact (mul_le_mul' le_rfl ((C.height_edist_le (gamma a) (gamma b)).trans
     (edistOf_le_metricPathELength (C.metric 0) hab hgamma))).trans
@@ -127,7 +126,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.collar_return_length_lower (C 
     {U : Set Geometry.Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder}
     (cmp : Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
-    (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hzero : 0 ∈ times)
+    (heps : 0 ≤ eps) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Geometry.Neck.Cylinder}
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) Geometry.Neck.CylinderModel 1 gamma (Icc (0 : ℝ) 1))
     (hU : ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ U)
@@ -135,10 +134,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.collar_return_length_lower (C 
     {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     ENNReal.ofReal (2 * Real.sqrt (1 - eps) * |(gamma s).2|) ≤
       metricPathELength (g 0) ((F : Geometry.Neck.Cylinder → M) ∘ gamma) 0 1 := by
-  have hleft := Geometry.Neck.collar_crossing_length_lower C g F cmp hmetric heps heps1 hzero hsource hs.1
+  have hleft := Geometry.Neck.collar_crossing_length_lower C g F cmp hmetric heps hzero hsource hs.1
     (hgamma.mono (Icc_subset_Icc le_rfl hs.2))
     (fun t ht => hU t ⟨ht.1, ht.2.trans hs.2⟩)
-  have hright := Geometry.Neck.collar_crossing_length_lower C g F cmp hmetric heps heps1 hzero hsource hs.2
+  have hright := Geometry.Neck.collar_crossing_length_lower C g F cmp hmetric heps hzero hsource hs.2
     (hgamma.mono (Icc_subset_Icc hs.1 le_rfl))
     (fun t ht => hU t ⟨hs.1.trans ht.1, ht.2⟩)
   simp only [hstart, zero_sub, abs_neg] at hleft
@@ -194,6 +193,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_fixed_collar_shortening
     _ < ENNReal.ofReal (D + 1) := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 (by linarith)
     _ ≤ ENNReal.ofReal (2 * Real.sqrt (1 - eps) * |(gamma s).2|) :=
       ENNReal.ofReal_le_ofReal hcost
-    _ ≤ _ := DifferentialGeometry.Geometry.Neck.collar_return_length_lower C g F cmp hmetric heps heps1 hzero hsource hgamma hU hstart hend hs
+    _ ≤ _ := DifferentialGeometry.Geometry.Neck.collar_return_length_lower C g F cmp hmetric heps hzero hsource hgamma hU hstart hend hs
 
 end DifferentialGeometry.Geometry.Neck

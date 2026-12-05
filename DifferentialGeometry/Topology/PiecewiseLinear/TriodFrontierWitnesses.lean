@@ -902,7 +902,6 @@ theorem exists_frontier_pair_witnesses_of_triod_chart
         K.space = S i ∪ S j)
     (e : OpenPartialHomeomorph E3 E3) {p x : E3}
     (hp : p ∈ B) (hpsource : p ∈ e.source) (hep : e p = 0)
-    (he : IsPLHomeomorphOn e e.source e.target)
     (htrace : ∀ i, ∀ z ∈ e.source, z ∈ S i ↔
       e z ∈ (![{w : E3 | w 1 = 0 ∧ 0 ≤ w 0},
         {w : E3 | w 1 = 0 ∧ w 0 ≤ 0},
@@ -913,7 +912,6 @@ theorem exists_frontier_pair_witnesses_of_triod_chart
       (∃ u ∈ S i \ B, u ∈ frontier (connectedComponentIn (⋃ l, S l)ᶜ x)) ∧
       (∃ v ∈ S j \ B, v ∈ frontier (connectedComponentIn (⋃ l, S l)ᶜ x)) ∧
       ∃ w ∈ S k \ B, w ∉ connectedComponentIn (S i ∪ S j)ᶜ x := by
-  let _ := he
   obtain ⟨r, hr, hrsub⟩ := Metric.isOpen_iff.mp e.open_target 0 (hep ▸ e.map_source hpsource)
   have hV_open : IsOpen (e.source ∩ e ⁻¹' (Metric.ball (0 : E3) r)) :=
     e.isOpen_inter_preimage isOpen_ball

@@ -63,13 +63,12 @@ theorem surfaceFlow_tracelessHess_decay [CompactSpace M]
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
-    {c : ℝ} (hc : 0 < c)
+    {c : ℝ}
     (hlow : ∀ t ∈ Ico 0 T, ∀ x, c ≤ S.scalar t x * (2 * (flowExtinctionTime S - t)))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
     ∃ C : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
       (flowExtinctionTime S - t) ^ 2 * normSq0S (S.family.metric t) x 2 (Mf t x) ≤
         C * (flowExtinctionTime S - t) ^ c := by
-  have _ := hc
   have hTT : T ≤ flowExtinctionTime S := surfaceFlow_le_extinctionTime hT S hS hdim hscal
   refine DifferentialGeometry.Analysis.Parabolic.le_rpow_of_heat_subsolution
     (I := I) (M := M) (DifferentialGeometry.RicciFlow.flowG S) hTT

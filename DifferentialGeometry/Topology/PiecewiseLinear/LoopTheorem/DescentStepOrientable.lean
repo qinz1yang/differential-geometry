@@ -64,9 +64,8 @@ theorem exists_descendingSurgery_of_disjoint_innermost_cleanDisk [T2Space M]
   obtain ⟨E', Δ, hE', hEE', hE'int, hQE', hE'clean, hΔdom, hΔinj, hΔside, hΔbd, hΔmeet⟩ :=
     hD.exists_adaptedCap_of_disjoint_innermost_cleanDisk hc hJ hT hJT hpre hQ hQsub
       hfrontQ hclean hinj hE hfrontE hk hkT hkcompat hdisjoint isOpen_interior hQV
-      (Set.disjoint_left.mpr fun _ hz hzBd => (interior_subset hz).2 hzBd)
-  exact hD.exists_descendingSurgery_of_adaptedCap hc hJ hT hJT hpre hQ hQsub hfrontQ
-    hclean hinj hE hfrontE hk hkT hkcompat hdisjoint hside hbuffer Δ hE' hEE' hE'int hQE'
+  exact hD.exists_descendingSurgery_of_adaptedCap hpre hQ hfrontQ
+    hinj hE hfrontE hside hbuffer Δ hE' hEE' hE'int
     hE'clean hΔdom hΔinj hΔside hΔbd hΔmeet e hloop
 
 end NormalSingularCellData

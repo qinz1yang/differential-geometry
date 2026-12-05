@@ -579,7 +579,6 @@ theorem strict_barrier_on_compact_manifold_interior_region
     (X : Real → (x : M) → TangentSpace I x)
     (w : Real → M → Real)
     (U : Set M)
-    (hUopen : IsOpen U)
     (hUint : U ⊆ I.interior M)
     (hw_cont : ContinuousOn (fun p : Real × M => w p.1 p.2)
       (Set.Icc 0 T ×ˢ Set.univ))
@@ -596,7 +595,6 @@ theorem strict_barrier_on_compact_manifold_interior_region
       w t x < 0 →
         0 ≤ parabolicOperatorWithDrift (I := I) G T X w t x) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ w t x := by
-  have _ := hUopen
   by_cases hM : Nonempty M
   · have hnotU : ∀ t ∈ Set.Icc 0 T, ∀ x : M, x ∉ U → w t x < 0 → False := by
       intro t ht x hxU hxneg
@@ -1484,7 +1482,7 @@ theorem scalar_strong_maximum_principle_of_barrier_interior_region
     dsimp [w]
     linarith [hu_nonneg t ht x]
   have hw_nonneg := strict_barrier_on_compact_manifold_interior_region (I := I)
-    G T X w U hUopen hUint hw_cont hw0 hw_outside
+    G T X w U hUint hw_cont hw0 hw_outside
     hw_time hw_mdiff hw_grad hnegative
     T ⟨hT.le, le_rfl⟩ y
   have hphaseT : strongBarrierPhase rho kappa T T y = rho y := by

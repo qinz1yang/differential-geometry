@@ -227,7 +227,7 @@ theorem radialParallelTransportSection_add [I.Boundaryless]
     simpa [Puv, Pu, Pw, radialParallelTransportSection_initial] using h1
   have hEq01 : Set.EqOn Y₁ Y₂ (Set.Icc (0 : ℝ) 1) :=
     parallel_local_uniqueness_on_Icc (I := I) g p γ
-      (fun τ => deriv (chartCurve (I := I) p γ) τ) (by norm_num) ⟨le_rfl, by norm_num⟩
+      (fun τ => deriv (chartCurve (I := I) p γ) τ) ⟨le_rfl, by norm_num⟩
       hu hγ hsrc hY₁ hY₂ h0eq
   have hEq_t : Y₁ t = Y₂ t := hEq01 ht
   have hchart : chartRepAt (I := I) γ Puv 0 t = chartRepAt (I := I) γ Pu 0 t + chartRepAt (I := I) γ Pw 0 t := by
@@ -326,7 +326,7 @@ theorem radialParallelTransportSection_smul [I.Boundaryless]
       ((trivializationAt E (TangentSpace I) (γ 0)).continuousLinearMapAt ℝ (γ 0)) c u
   have hEq01 : Set.EqOn Y₁ Y₂ (Set.Icc (0 : ℝ) 1) :=
     parallel_local_uniqueness_on_Icc (I := I) g p γ
-      (fun τ => deriv (chartCurve (I := I) p γ) τ) (by norm_num) ⟨le_rfl, by norm_num⟩
+      (fun τ => deriv (chartCurve (I := I) p γ) τ) ⟨le_rfl, by norm_num⟩
       hu hγ hsrc hY₁ hY₂ h0eq
   have hchart : chartRepAt (I := I) γ Pcu 0 t = c • chartRepAt (I := I) γ Pu 0 t :=
     hEq01 ht
@@ -1106,13 +1106,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialTransportSectionTensor_inner_eq
     (g : SmoothRiemannianMetric I M) (p : M)
-    (hdim : Module.finrank Real (TangentSpace I p) = 3)
     (A B : Tensor04At (I := I) (M := M) p) (y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
     inner0S (I := I) g y 4 (radialTransportSectionTensor g p A y)
         (radialTransportSectionTensor g p B y) =
       inner0S (I := I) g p 4 A B := by
-  have _ := hdim
   let e : TangentSpace I p ≃L[Real] TangentSpace I y :=
     radialTransportEquiv (I := I) g p y hy
   have he : ∀ v w : TangentSpace I p,
@@ -1129,13 +1127,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialTransportSectionTensor_isometry
     (g : SmoothRiemannianMetric I M) (p : M)
-    (hdim : Module.finrank Real (TangentSpace I p) = 3)
     (η₀ : Tensor04At (I := I) (M := M) p) (y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
     inner0S (I := I) g y 4 (radialTransportSectionTensor g p η₀ y)
         (radialTransportSectionTensor g p η₀ y) =
       inner0S (I := I) g p 4 η₀ η₀ :=
-  radialTransportSectionTensor_inner_eq (I := I) g p hdim η₀ η₀ y hy
+  radialTransportSectionTensor_inner_eq (I := I) g p η₀ η₀ y hy
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
   [I.Boundaryless] in
@@ -1143,14 +1140,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicCurvatureTensorProjection_radialTransport_commute
     (g : SmoothRiemannianMetric I M) (p : M)
     [hboundaryless : I.Boundaryless]
-    (hdim : Module.finrank Real (TangentSpace I p) = 3)
     (A : Tensor04At (I := I) (M := M) p) (y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
     (algebraicCurvatureTensorProjection (I := I) g y (radialTransportSectionTensor g p A y) :
         Tensor04At (I := I) (M := M) y) =
       radialTransportSectionTensor g p
         (algebraicCurvatureTensorProjection (I := I) g p A : Tensor04At (I := I) (M := M) p) y := by
-  have _ := hdim
   let e : TangentSpace I p ≃L[Real] TangentSpace I y :=
     radialTransportEquiv (I := I) g p y hy
   have he : ∀ v w : TangentSpace I p,
@@ -1168,7 +1163,6 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialTransportTensorExtension_inner_self_le
     (g : SmoothRiemannianMetric I M) (p : M)
-    (hdim : Module.finrank ℝ (TangentSpace I p) = 3)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I p))
     (horth : OrthonormalBasisAt (I := I) g p basis)
     (η₀ : Tensor04At (I := I) (M := M) p)
@@ -1200,7 +1194,7 @@ theorem radialTransportTensorExtension_inner_self_le
       simp [map_smul, smul_eq_mul]
       ring
     rw [show (χ y) ^ 4 = c by rfl, hscale,
-      radialTransportSectionTensor_isometry (I := I) g p hdim η₀ y hy]
+      radialTransportSectionTensor_isometry (I := I) g p η₀ y hy]
     have hc0 : 0 ≤ c := pow_nonneg (χ.nonneg : 0 ≤ χ y) 4
     have hc1 : c ≤ 1 := by
       dsimp [c]
@@ -1544,7 +1538,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) hG]
     rw [DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at
-      (I := I) (x := p) (X p) hsumqmd]
+      (I := I) (x := p) (X p)]
     change -mvfderiv (I := I) (Finset.univ.sum q) p (X p) = 0
     rw [DifferentialGeometry.mvfderiv_finset_sum_at
       (I := I) Finset.univ q (X p) (fun j _ =>
@@ -2020,7 +2014,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) hG]
     rw [DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at
-      (I := I) (x := p) (X p) hsumqmd]
+      (I := I) (x := p) (X p)]
     rw [hqsum]
     rw [DifferentialGeometry.mvfderiv_finset_sum_at
       (I := I) Finset.univ q (X p) (fun j _ =>

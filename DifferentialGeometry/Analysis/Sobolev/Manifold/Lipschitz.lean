@@ -526,7 +526,7 @@ theorem exists_chartPushedRaw_memW1p_on_ball_of_lipschitz
       rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α u hy']
   exact
     (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      Metric.isOpen_ball hcut_eq).mp hcut_mem
+      hcut_eq).mp hcut_mem
 
 omit [FiniteDimensional ℝ E] in
 private theorem mdiff_of_chart_pull

@@ -75,18 +75,13 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_boundaryFlu
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
-    (hharmonic : u.IsHarmonic (W.family.metric t₀))
     (hmin : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
       diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.1.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hintFlux : IntervalIntegrable
@@ -116,7 +111,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_boundaryFlu
           loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon :=
   rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
-    W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin Phi hPhi hid
+    W t₀ ht₀ gamma hgamma hctr u sigma htrace hmin Phi hid
     hboundary (SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀ u hconformal)
     hintFlux hderiv
 

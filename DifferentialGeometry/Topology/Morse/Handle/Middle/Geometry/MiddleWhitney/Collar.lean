@@ -166,8 +166,8 @@ theorem glue_whitneyCollars (D : GradientLikeStrip I f a b crit) {p q : M} (hp :
 
 theorem whitneyStrips_separated (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) {ℓ : ℕ} {ε c : ℝ} {x₁ x₂ : M} {U₁ U₂ : Set (Fin (n - 1) → ℝ)}
-    {φ₁ φ₂ : (Fin (n - 1) → ℝ) → M} (hφ₁ : D.IsCornerChart c hp hq ε ℓ x₁ U₁ φ₁)
-    (hφ₂ : D.IsCornerChart c hp hq ε ℓ x₂ U₂ φ₂) {γA γB : ℝ → M} {a₁ a₂ b₁ b₂ : Fin (n - 1) → ℝ}
+    {φ₁ φ₂ : (Fin (n - 1) → ℝ) → M}
+    {γA γB : ℝ → M} {a₁ a₂ b₁ b₂ : Fin (n - 1) → ℝ}
     {δ : ℝ} (harcs : D.IsWhitneyArcs c hp hq ε ℓ φ₁ φ₂ U₁ U₂ γA γB a₁ a₂ b₁ b₂ δ)
     {ρ r₁ r₂ : ℝ} (hρ : 0 < ρ) (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) (hr₂1 : r₂ ≤ 1)
     {NA NB : Set (Fin 2 → ℝ)} {ψA ψB : (Fin 2 → ℝ) → M}
@@ -198,8 +198,6 @@ theorem whitneyStrips_separated (D : GradientLikeStrip I f a b crit) {p q : M} (
         ∀ y' ∈ whitneyBand r ∩ (NB ∩ {y | (1 - 2 * r) ^ 2 < y 0 ^ 2 + y 1 ^ 2 ∧
           y 0 ^ 2 + y 1 ^ 2 < (1 + 2 * r) ^ 2 ∧ -(2 * r) < y 1}),
           ψA y = ψB y' → y = y' := by
-  have _ := hφ₁.zero_mem
-  have _ := hφ₂.zero_mem
   set κ : ℝ := min (min r₁ r₂) (min ρ 1) / 4 with hκdef
   have hκ : 0 < κ := by
     have : 0 < min (min r₁ r₂) (min ρ 1) :=
@@ -632,7 +630,7 @@ theorem exists_whitneyCollar (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     (fun z hz => (hXW₁ _ (interior_subset hz.2.2)).trans (hXb₁ z hz.1))
     (fun z hz => (hXW₂ _ (interior_subset hz.2.2)).trans (hXb₂ z hz.1)) hXtr
   obtain ⟨ρB, r₂, hρB, hr₂, hr₂1, NB, ψB, hNB, hB, hB₁, hB₂, hBloc⟩ := D.exists_circleStrip hf hp hq
-    hkp hkq h6 hℓ hℓn hv hc₁ hc₂ hφ₁ hφ₂ harcs X'
+    hkp hkq hv hc₁ hc₂ hφ₁ hφ₂ harcs X'
     (V₁ := Va₁ ∩ (U₁ ∩ φ₁ ⁻¹' interior W₂')) (V₂ := Va₂ ∩ (U₂ ∩ φ₂ ⁻¹' interior W₁'))
     (hVa₁o.inter (hφ₁c.isOpen_inter_preimage hφ₁.isOpen_U isOpen_interior))
     (hVa₂o.inter (hφ₂c.isOpen_inter_preimage hφ₂.isOpen_U isOpen_interior))
@@ -641,7 +639,7 @@ theorem exists_whitneyCollar (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     (fun z hz => (hX'W₂ _ (interior_subset hz.2.2)).trans (hXa₁ z hz.1))
     (fun z hz => (hX'W₁ _ (interior_subset hz.2.2)).trans (hXa₂ z hz.1)) hX'tr
   have hρ : 0 < min ρA ρB := lt_min hρA hρB
-  obtain ⟨r, hr, hr4, hcov, hEq, hsep⟩ := D.whitneyStrips_separated hp hq hφ₁ hφ₂ harcs hρ hr₁ hr₂
+  obtain ⟨r, hr, hr4, hcov, hEq, hsep⟩ := D.whitneyStrips_separated hp hq harcs hρ hr₁ hr₂
     hr₂1 hNA hA (fun y hy hd => hA₁ y hy (hd.trans_le (min_le_left _ _)))
     (fun y hy hd => hA₂ y hy (hd.trans_le (min_le_left _ _))) hAloc hNB hB
     (fun y hy hd => hB₁ y hy (hd.trans_le (min_le_right _ _)))

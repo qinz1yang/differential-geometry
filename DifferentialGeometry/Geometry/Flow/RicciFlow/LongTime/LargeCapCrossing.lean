@@ -217,7 +217,7 @@ theorem pairEDist_le_pow_mul_of_crossings
     · rw [show d' x = 0 by simp [d', hxv]]
       exact zero_le
   have hmain := DifferentialGeometry.Analysis.ODE.le_pow_mul_of_finset_jumps
-    (d := d') (a := (a : ℝ)) (t := (t : ℝ)) (hat := hat) (Λ := Λ) hΛ (C := C) hC n S J
+    (d := d') (a := (a : ℝ)) (t := (t : ℝ)) (Λ := Λ) hΛ (C := C) hC n S J
     hJS hcard hslab' hjumpC hjump1'
   have hmain' := hmain v hav hvt
   have hdv : d' v = d v := by simp [d']

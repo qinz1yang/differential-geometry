@@ -45,9 +45,9 @@ theorem gap_interval_union_eq (starts : Finset ℝ) (d : ℝ) :
 omit [SigmaCompactSpace Q] hBoundary in
 theorem rfs_uniform_ramp_alternative_of_window_data
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
-    (Abar Cup eta threshold : ℝ) (hAbar : 0 ≤ Abar) (hCup : 0 ≤ Cup)
-    (hthreshold : 0 < threshold) (heta : 0 < eta)
+    (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀)
+    (Abar Cup eta threshold : ℝ) (hCup : 0 ≤ Cup)
+    (hthreshold : 0 < threshold)
     (ell l epsilon : ℝ)
     (d : ℝ) (hdpos : 0 < d)
     (lambda₀ : ℝ) (ThetaBar : ℝ) (hThetaBar : 0 ≤ ThetaBar)
@@ -121,8 +121,6 @@ theorem rfs_uniform_ramp_alternative_of_window_data
             affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
   intro lambda hlambda hlambda_one c hsol hramp hdeg γ hγ hctr hlen0 hcurv0 hAinit
   let _ := hL₀
-  let _ := hTheta₀
-  let _ := heta
   by_cases hshort : loopLength (B.family.metric b) (γ b) < ell
   · exact Or.inl hshort
   right
@@ -168,7 +166,7 @@ theorem rfs_uniform_ramp_alternative_of_window_data
         le_trans hvu (hwsub ⟨w, hw, ⟨by linarith [hdpos], le_refl _⟩⟩).2.le
       exact hdd' h hh hb'⟩
   have hmain := rfs_width_gap_comparison B (loopFamilyLeastArea B.family.metric γ) Abar Cup mu err
-    hAbar hCup hmu_nn herr_nn hcont hrange hup
+    hCup hmu_nn herr_nn hcont hrange hup
     (starts.image (fun w => (w + 5 * d / 8, w + 7 * d / 8)))
     hgap hDini'
   linarith [hmain, herror]
@@ -499,7 +497,7 @@ omit [SigmaCompactSpace Q] hBoundary in
 theorem rfs_uniform_ramp_alternative_of_product_bounds
     (B : RicciBackground (I := I) (M := Q) D a b)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
-    (ell epsilon : ℝ) (hell : 0 < ell) (hepsilon : 0 < epsilon)
+    (ell epsilon : ℝ) (hell : 0 < ell)
     (hproduct : ∀ (L Theta : ℝ), 0 ≤ L → 0 ≤ Theta →
       ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
@@ -531,7 +529,7 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
           (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
             loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
               rampRate B.B₀ B.C L Theta Ainit a b * (t - s)))
-    (eta threshold : ℝ) (heta : 0 < eta) (hthreshold : 0 < threshold)
+    (eta threshold : ℝ) (hthreshold : 0 < threshold)
     (d : ℝ) (hdpos : 0 < d)
     (lambda₀ : ℝ) (hl₀ : 0 < lambda₀) (hl₀_one : lambda₀ ≤ 1)
     (hwindows : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
@@ -582,7 +580,6 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
           loopLength (B.family.metric b) (γ b) < ell ∨
             loopFamilyLeastArea B.family.metric γ b ≤
               affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
-  let _ := hepsilon
   have hThetaBar : 0 ≤ rampCurv B.B₀ B.C L₀ Theta₀ a b :=
     mul_nonneg (by linarith) (Real.exp_nonneg _)
   have hAbar : 0 ≤ rampArea B.B₀ B.C L₀ Theta₀ Ainit a b :=
@@ -635,9 +632,9 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
       γ hγ hctr hA
   refine ⟨lambda₀, hl₀, hl₀_one, ?_⟩
   intro lambda hlambda hlambda_one c hsol hramp hdeg γ hγ hctr hlen0 hcurv0 hAinit0
-  exact rfs_uniform_ramp_alternative_of_window_data B L₀ Theta₀ Ainit hL₀ hTheta₀
+  exact rfs_uniform_ramp_alternative_of_window_data B L₀ Theta₀ Ainit hL₀
     (rampArea B.B₀ B.C L₀ Theta₀ Ainit a b) (rampRate B.B₀ B.C L₀ Theta₀ Ainit a b)
-    eta threshold hAbar hCup hthreshold heta ell (Real.exp (-(B.B₀ * (b - a))) * ell) epsilon
+    eta threshold hCup hthreshold ell (Real.exp (-(B.B₀ * (b - a))) * ell) epsilon
     d hdpos lambda₀
     (rampCurv B.B₀ B.C L₀ Theta₀ a b) hThetaBar
     hlength hwindows hcontinuous hDini herror
@@ -681,7 +678,6 @@ def RampWindowInput (B : RicciBackground (I := I) (M := Q) D a b)
 omit [SigmaCompactSpace Q] hBoundary in
 theorem rfs_uniform_ramp_alternative_of_frontier
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (hdim : Module.finrank ℝ E = 3)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
     (ell epsilon : ℝ) (hell : 0 < ell) (hepsilon : 0 < epsilon)
     (hproduct : RampProductBounds B) (harea : RampAreaBounds B Ainit)
@@ -701,7 +697,6 @@ theorem rfs_uniform_ramp_alternative_of_frontier
           loopLength (B.family.metric b) (γ b) < ell ∨
             loopFamilyLeastArea B.family.metric γ b ≤
               affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
-  let _ := hdim
   have hΔ : 0 ≤ b - a := sub_nonneg.mpr B.lt.le
   have hM : 0 ≤ scalarComparisonBound B.family a b := (rfs_width_flow_background B).2.2.1
   have hΘbar0 : 0 ≤ rampCurv B.B₀ B.C L₀ Theta₀ a b :=
@@ -825,8 +820,8 @@ theorem rfs_uniform_ramp_alternative_of_frontier
           (d + Real.exp (B.B₀ * (b - a)) * L₀ / threshold)) ≤ epsilon := by
     simpa only [hT2, hE, hΘbar, hAbar, hCup, hS] using hkey
   refine rfs_uniform_ramp_alternative_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
-    ell epsilon hell hepsilon ?_ (rfs_ramp_projected_length B) ?_ eta
-    threshold heta_pos hthreshold_pos d hdpos lambda₀ hl₀ hl₀_one hwindows hDini herror
+    ell epsilon hell ?_ (rfs_ramp_projected_length B) ?_ eta
+    threshold hthreshold_pos d hdpos lambda₀ hl₀ hl₀_one hwindows hDini herror
   · intro L Theta hL hT lambda hlambda hlambda_one c hsol hlen hcurv t ht
     simpa only [rampLen, rampCurv, mul_comm] using
       hproduct L Theta hL hT lambda hlambda hlambda_one c hsol hlen hcurv t ht
@@ -941,7 +936,7 @@ theorem rfs_uniform_ramp_alternative (B : RicciBackground (I := I) (M := Q) D a 
           loopLength (B.family.metric b) (γ b) < ell ∨
             loopFamilyLeastArea B.family.metric γ b ≤
               affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
-  apply rfs_uniform_ramp_alternative_of_frontier B hdim L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
+  apply rfs_uniform_ramp_alternative_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     ell epsilon hell hepsilon
   · intro L Theta hL hTheta lambda hlambda _ c hc hlen hcurv t ht
     have hlenbounds := (c.length_energy_bounds B lambda hlambda (uniqueDiffOn_Icc B.lt)

@@ -131,12 +131,10 @@ private theorem contDiffAt_of_lipschitz_of_ae_cauchy_riemann
     rw [closure_ball x (by positivity : R / 2 ≠ 0)]
     exact Metric.closedBall_subset_ball (by linarith)
   obtain ⟨u', hu', huu'⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    Metric.isOpen_ball Metric.isOpen_ball
-    (by rw [closure_ball x (by positivity : R / 2 ≠ 0)]; exact isCompact_closedBall _ _)
+    Metric.isOpen_ball
     hsmall wu hweakU
   obtain ⟨v', hv', hvv'⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    Metric.isOpen_ball Metric.isOpen_ball
-    (by rw [closure_ball x (by positivity : R / 2 ≠ 0)]; exact isCompact_closedBall _ _)
+    Metric.isOpen_ball
     hsmall wv hweakV
   have heu : EqOn u u' (Metric.ball x (R / 2)) :=
     Measure.eqOn_open_of_ae_eq huu' Metric.isOpen_ball

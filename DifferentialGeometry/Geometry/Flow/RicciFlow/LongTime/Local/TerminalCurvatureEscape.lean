@@ -160,7 +160,7 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
     (hp : ∀ n, metricScalarAt (L n).metric (p n) ≤ Q n)
     (hfinite : ∀ n, riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (p n) (z n) ≠ ⊤)
-    {R : ℝ} (hR : 0 < R)
+    {R : ℝ}
     (hdist : Tendsto (fun n => (riemannianEDistOf
       (scaleMetric (Q n) (hQ n) (L n).metric) (p n) (z n)).toReal) atTop (𝓝 R))
     (hhigh : Tendsto (fun n => metricScalarAt (L n).metric (z n) / Q n) atTop atTop)
@@ -188,7 +188,6 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_
         ∀ n, ∀ t ∈ Icc 0 (ell n), ∀ u ∈ Icc 0 (ell n),
           riemannianEDistOf (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric)
             (gamma n t) (gamma n u) = ENNReal.ofReal |t - u| := by
-  have _ : 0 < R := hR
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hhigh.eventually_ge_atTop 2)
   let ind : ℕ → ℕ := fun n => n + N
   have hind : StrictMono ind := fun _ _ h => Nat.add_lt_add_right h N

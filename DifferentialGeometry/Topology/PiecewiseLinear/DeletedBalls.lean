@@ -38,11 +38,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem exists_deletedBalls [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
-    (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
-      (graphSkeletonSpace 𝒦) U)
-    (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀
@@ -60,10 +56,6 @@ theorem exists_deletedBalls [T2Space M₁] [SecondCountableTopology M₁]
         (∀ e, Dd e ⊆ DvBd (ends e).1 ∩ DvBd (ends e).2) ∧
         (∀ w, h '' simplexBody 𝒦' w.1 ⊆ interior (Dv w)) ∧
         (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) := by
-  let _ := hU
-  let _ := hh
-  let _ := hN
-  let _ := hQlf
   let _ : T2Space M₁ := inferInstance
   let _ : SecondCountableTopology M₁ := inferInstance
   let _ : SecondCountableTopology M₂ := inferInstance

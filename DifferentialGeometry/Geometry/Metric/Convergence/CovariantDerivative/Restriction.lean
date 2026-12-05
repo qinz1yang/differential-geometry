@@ -222,7 +222,7 @@ theorem ricciSection_restrictOpen
     [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U]
     (x : U) (slots : Fin 2 → TangentSpace I x) :
     CovariantDerivative.ricciSection (I := I)
         (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))

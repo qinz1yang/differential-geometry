@@ -408,7 +408,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_local
       (fun n => P (σ n)) (fun n => a (σ n)) (fun n => s (σ n))
       (fun n => G (σ n)) (fun n => L (σ n)) (fun n => basepoint (σ n)) z
       (fun n => Q (σ n)) (fun n => hQ (σ n))
-      (fun n => hbaseScalar (σ n)) hfinite hrho hdist hhigh hinner
+      (fun n => hbaseScalar (σ n)) hfinite hdist hhigh hinner
   let maps' := maps.compSubseq κ hκ
   have hcanonical' (n : ℕ) : (Mconv.compSubseq κ hκ).domain n =
       CanonicalMetricCompactness.canonicalSourceData maps' n := by

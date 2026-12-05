@@ -188,7 +188,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     {χ : EuclN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_cs : HasCompactSupport χ)
     (hχ_support_in : tsupport χ ⊆ chartTargetEuclid (I := I) (M := M) α)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
+    {K_0 : Set EuclN}
     {h : ℝ}
     (hχ_one : ∀ x ∈ Metric.cthickening |h| K_0, χ x = 1)
     (hχ_dx_zero : ∀ x ∈ Metric.cthickening |h| K_0, ∀ i,
@@ -198,7 +198,6 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     (hh : h ≠ 0)
     {uSeq : ℕ → EuclN → ℝ}
     (hu_seq_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (uSeq n))
-    (hu_seq_cs : ∀ n, HasCompactSupport (uSeq n))
     (hu_seq_l2 : Tendsto (fun n =>
       eLpNorm (fun x => uSeq n x - χ x * D.uChart x) 2
         (volume : Measure EuclN)) atTop (𝓝 0))
@@ -225,8 +224,6 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
       ((volume : Measure EuclN).restrict
         (Metric.cthickening |h| K_0))) atTop (𝓝 0) := by
   classical
-  let _ := hu_seq_cs
-  let _ := hK_0_compact
   set F_n : ℕ → EuclN → ℝ := fun n z =>
     2 * η z * ((fderiv ℝ η z) (EuclideanSpace.single j 1)) *
       DifferentialGeometry.Analysis.Sobolev.diffQuot

@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 theorem exists_dyadic_ball_volume_drop {X : Type*} [PseudoEMetricSpace X]
     [MeasurableSpace X] (mu : Measure X) (p : X) {r : ℝ} (hr : 0 < r) (n : ℕ)
-    (hV0 : mu (Metric.eball p (ENNReal.ofReal r)) ≠ ⊤)
     (hlower : ∃ ε > 0, ∀ᶠ j in Filter.atTop,
       ε * (r / (2 : ℝ) ^ j) ^ n ≤
         (mu (Metric.eball p (ENNReal.ofReal (r / (2 : ℝ) ^ j)))).toReal) :
@@ -27,7 +26,6 @@ theorem exists_dyadic_ball_volume_drop {X : Type*} [PseudoEMetricSpace X]
       (mu (Metric.eball p (ENNReal.ofReal (r / (2 : ℝ) ^ j)))).toReal <
         2 ^ (n + 1) *
           (mu (Metric.eball p (ENNReal.ofReal (r / (2 : ℝ) ^ (j + 1))))).toReal := by
-  have _ : mu (Metric.eball p (ENNReal.ofReal r)) ≠ ⊤ := hV0
   let a : ℕ → ℝ := fun j => r / (2 : ℝ) ^ j
   let V : ℕ → ℝ := fun j =>
     (mu (Metric.eball p (ENNReal.ofReal (a j)))).toReal

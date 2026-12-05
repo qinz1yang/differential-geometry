@@ -393,7 +393,7 @@ theorem exists_local_lp_third_weak_derivative_of_weighted_weak_equation
   have hVweak (i k) : ∀ᵐ t ∂μ₁, DeGiorgi.HasWeakPartialDeriv i
       (fun x => H₁ i k (t, x)) (fun x => V k (t, x)) Ω₁ :=
     ((hHcomm i k).and (Measure.ae_ae_of_ae_prod (hV k))).mono fun t ht =>
-      Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₁ i
+      Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae i
         (Filter.EventuallyEq.symm ht.2) ht.1
   have hVeq (k) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c₁ d₁ ×ˢ Ω₁) :
@@ -430,7 +430,7 @@ theorem exists_local_lp_third_weak_derivative_of_weighted_weak_equation
   have hJ (i j k) : ∀ᵐ t ∂volume.restrict (Icc c d), DeGiorgi.HasWeakPartialDeriv k
       (fun x => J i j k (t, x)) (fun x => H i j (t, x)) Ω₀ :=
     ((hJ₁ j i k).and (Measure.ae_ae_of_ae_prod (hHrep i j))).mono fun t ht =>
-      Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ k
+      Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae k
         (Filter.EventuallyEq.symm ht.2) ht.1
   have hV₀ (k) : V k =ᵐ[ν] K k := (hV k).filter_mono (ae_mono hν₀)
   have hKtwo (k) : ∀ᵐ t ∂volume.restrict (Icc c d),

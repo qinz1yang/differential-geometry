@@ -1387,7 +1387,7 @@ theorem exists_partner_of_loop [SigmaCompactSpace M] (h5 : 5 ≤ n)
     · linarith only [h1.2, h2, hyc, hδ]
     · linarith only [h1.1, h2, hyc, hc₂₃, hδ]
   obtain ⟨Hm, hH⟩ :=
-    exists_level_nullhomotopy h5 hf D hcrit hW ⟨hac₂, hc₂₃.trans hc₃b⟩ hcU hdn hup hγ
+    exists_level_nullhomotopy h5 hf D hW ⟨hac₂, hc₂₃.trans hc₃b⟩ hcU hdn hup hγ
   have hband : ∀ y, f y ∈ Icc c₂ c₃ → ∀ x (hx : x ∈ crit),
       y ∉ closure ((D.chart x hx).χ '' Metric.ball 0 (D.chart x hx).R') := by
     intro y hy x hx hcl
@@ -1557,16 +1557,14 @@ theorem exists_partner_config [SigmaCompactSpace M] (h5 : 5 ≤ n)
     (hidx : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x →
       0 < morseIndex I f x ∧ morseIndex I f x < n)
     (hW : SimplyConnectedSpace (f ⁻¹' Icc a b)) (hV₀ : ConnectedSpace (f ⁻¹' {a})) {p : M}
-    (hp : f p ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p ∧ morseIndex I f p = 1)
-    (htop : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → morseIndex I f x = 1 → x ≠ p →
-      f x < f p) :
+    (hp : f p ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p ∧ morseIndex I f p = 1) :
     ∃ f₂ : M → ℝ, ∃ q r : M, ModifiedWithin f a b f₂ ∧ isPartnerConfig I f₂ a b p q ∧
       (∀ x, f₂ x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₂ x →
         (f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) ∨ x = q ∨ x = r) ∧
       (∀ x, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₂ x ∧ morseIndex I f₂ x = morseIndex I f x) ∧
       morseIndex I f₂ r = 3 := by
   classical
-  exact exists_partner_of_loop h5 hW (exists_loop_config h5 hf hsi hinj hidx hV₀ hp htop)
+  exact exists_partner_of_loop h5 hW (exists_loop_config h5 hf hsi hinj hidx hV₀ hp)
 
 end Isolation
 
@@ -1599,7 +1597,7 @@ theorem partner_target (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryl
   have hp₁ : g₁ p ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ p ∧ morseIndex I g₁ p = 1 :=
     ⟨(hpre₁ p).2 hp.1, (hcrit₁ p).2 hp.2.1, (hidx₁ p hp.2.1).trans hp.2.2⟩
   obtain ⟨g₂, q, r, hmod₂, hconf, hcrit₂, hold₂, hidxr⟩ :=
-    exists_partner_config h5 hg₁ hsi₁ hinj₁ hidx' hW₁ hV₁ hp₁ htop₁
+    exists_partner_config h5 hg₁ hsi₁ hinj₁ hidx' hW₁ hV₁ hp₁
   obtain ⟨g₃, hmod₃, hg₃, hcrit₃, hidx₃, a', b', ha', hb', hreg', hpair⟩ :=
     exists_isolate_partner hconf
   have hpre₃ : ∀ x, g₃ x ∈ Ioo a b ↔ g₂ x ∈ Ioo a b := fun x =>

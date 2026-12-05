@@ -40,8 +40,6 @@ theorem exists_edgeMatching [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
-      (graphSkeletonSpace 𝒦) U)
     (hQsep : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Incident w.1 s.1)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
@@ -86,7 +84,6 @@ theorem exists_edgeMatching [T2Space M₁] [SecondCountableTopology M₁]
               IsToroidalShell (closure (Sd s \ S₁)) (frontier S₁) (frontier (Sd s)) ∧
               IsSpine S₁ (ct s '' (h '' simplexRim 𝒦 s.1)) ∧
               ct s '' (h '' simplexRim 𝒦 s.1) ⊆ Te := by
-  let _ := hN
   let _ := (inferInstance : SecondCountableTopology M₁)
   let _ := (inferInstance : SecondCountableTopology M₂)
   obtain ⟨F, hF, hFim, hcompat, hinter, -⟩ := exists_joint_cell_matching

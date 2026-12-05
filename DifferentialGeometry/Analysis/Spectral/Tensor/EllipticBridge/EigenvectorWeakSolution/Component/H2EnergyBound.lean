@@ -332,7 +332,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bd⟩ :=
     wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
       (d := Module.finrank ℝ E) (k := 2) (p := 2)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       h_chart_open hΩ''_open hK_compact hK_in_Ω'' h_closureΩ''_in_chart
   set Catom : ℝ :=
     Ccomp + Cf + ∑ k : Fin (Module.finrank ℝ E), Cwp k with hCatom_def

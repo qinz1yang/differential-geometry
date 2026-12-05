@@ -382,19 +382,8 @@ theorem fundamentalGroup_countable_of_secondCountable
     [SecondCountableTopology X]
     [ConnectedSpace X] [LocallyPathConnectedSpace X]
     [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
-    (x : X)
-    (B : ℕ → Set X)
-    (hBopen : ∀ n, IsOpen (B n))
-    (hBpc : ∀ n, IsPathConnected (B n))
-    (hBnull : ∀ n, ∀ (y : X) (_ : y ∈ B n) (γ : _root_.Path y y),
-      Set.range γ.toContinuousMap ⊆ B n →
-        (⟦γ⟧ : _root_.Path.Homotopic.Quotient y y) = ⟦_root_.Path.refl y⟧)
-    (hBbasis : TopologicalSpace.IsTopologicalBasis (Set.range B)) :
+    (x : X) :
     Countable (FundamentalGroup X x) := by
-  have _ := hBopen
-  have _ := hBpc
-  have _ := hBnull
-  have _ := hBbasis
   exact DifferentialGeometry.Topology.Covering.countable_fundamentalGroup X x
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -410,7 +399,7 @@ theorem fibre_countable
   have h_pi1_countable :
       Countable (FundamentalGroup M (default : M)) :=
     fundamentalGroup_countable_of_secondCountable
-      M default B hBopen hBpc hBnull hBbasis
+      M default
   have : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   have hpath : Path (default : M) x := PathConnectedSpace.somePath default x
   let e_fibre :

@@ -214,7 +214,7 @@ theorem sheetAxialDefect_smul_lt (hk : k.Good) {v : EuclideanSpace ℝ (Fin (n -
 theorem sheetAxialDefect_eq_axialDefect (hk : k.Good) {x : M} (hx : x ∈ c.pBall') (hT : x ∈ c.orientedChartTube)
     (hζ : ‖c.ζ x‖ < hk.δ'') : c.sheetAxialDefect (c.ζ x) = axialDefect c.e₁ (c.e.χ.symm x) := by
   obtain ⟨hv2, hH⟩ := hk.hHσ' hζ
-  have hHσ := c.flowedSheet_ζ hT hv2
+  have hHσ := c.flowedSheet_ζ hT
   obtain ⟨y, hy, rfl⟩ := hx
   have hyrm := c.morseNorm_lt_rmp_of_sq_lt hy
   rw [c.chart_p_symm_eq' hy]
@@ -253,7 +253,7 @@ theorem closedFlowTube_subset_basin (hk : k.Good) : k.closedFlowTube ⊆ c.D.bas
   have hT := k.mem_orientedChartTube_of_mem_closedFlowTube hx
   have hζ : ‖c.ζ x‖ < hk.δ'' := (k.norm_ζ_le_of_mem_closedFlowTube hx).trans_lt hk.hδ'δ''
   obtain ⟨hv2, hH⟩ := hk.hHσ' hζ
-  have hHσ := c.flowedSheet_ζ hT hv2
+  have hHσ := c.flowedSheet_ζ hT
   rw [← flow_mem_basin_iff (D := c.D) c.hkp (f x - c.c₁), ← hHσ]
   exact ⟨0, le_rfl, by rw [c.D.flow_zero]; exact c.pBall'_subset_pBall hH⟩
 

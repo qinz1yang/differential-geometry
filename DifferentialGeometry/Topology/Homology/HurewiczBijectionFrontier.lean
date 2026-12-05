@@ -171,13 +171,9 @@ theorem hurewicz_three_isomorphism_iff_frontier :
     fun x hπ c hc => (h x hπ c hc).2⟩,
     fun h x hπ c hc => hurewicz_three_isomorphism_of_frontier h x hπ c hc⟩
 
-theorem hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective
-    (hT : Function.Bijective (integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
-      liftedSquareCollapse_mapsTo))
-    (hrel : ∃ φ : integralRelativeHomology 2 (liftedSquareBoundary.{u}) →ₗ[ℤ] ℤ,
-      φ liftedSquareRelativeFundamentalClass.{u} = 1) :
+theorem hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective :
     HurewiczTwoMultiplicative X :=
-  fun x c hc => hurewicz_two_mul_of_liftedSquareCollapse_bijective hT hrel x c hc
+  fun x c _hc => hurewicz_two_mul_of_liftedSquareCollapse_bijective x c
 
 theorem hurewiczTwoSphereGeneration_of_hurewiczTwoBijective [PathConnectedSpace X]
     (h : HurewiczTwoBijective X) (x : X) : HurewiczTwoSphereGeneration X := by

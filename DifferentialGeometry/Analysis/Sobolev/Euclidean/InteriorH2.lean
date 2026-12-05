@@ -77,7 +77,7 @@ theorem memWkp_two_two_of_uniform_diffQuot_bound
         _ ≤ ENNReal.ofReal (M i k) :=
           hM_bound i k h hh_pos (hh_le.trans hδ_le_h₀)
     exact hasWeakPartialDeriv_of_diffQuot_uniform_bound_local
-      (d := d) hΩ hΩ'' hcomp hδ_pos hroom (hw_memLp i) k (hM_nn i k) hbound
+      (d := d) hΩ hΩ'' hδ_pos hroom (hw_memLp i) k (hM_nn i k) hbound
   have hu_memLp : MemLp u 2 (volume.restrict Ω'') :=
     hu.1.mono_measure (Measure.restrict_mono_set volume (fun x hx => hsub (subset_closure hx)))
   have hw_memW1p : ∀ i, DeGiorgi.MemW1p 2 (w i) Ω'' := by

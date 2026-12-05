@@ -330,12 +330,11 @@ noncomputable def pairStageFillSub
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha) (k l : Nat)
     (chart : NormalChartFamily (I := I) X :=
       c2RadiusNormalChartFamily (I := I) X) : E → E := by
-  let _ := hphi
   let Yk := X.obj (L.φ (phi k))
   let Yl := X.obj (L.φ (phi l))
   letI : TopologicalSpace Yk.M := Yk.topology
@@ -361,24 +360,23 @@ noncomputable def stagePointsSub
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r) (k l : Nat)
     (z : E) (gamma : Fin (inp.pack.A r))
     (chart : NormalChartFamily (I := I) X :=
       c2RadiusNormalChartFamily (I := I) X) : E :=
   stageTotal alpha
-    (pairStageFillSub inp P L phi hphi alpha (chart := chart)) k l z gamma
+    (pairStageFillSub inp P L phi alpha (chart := chart)) k l z gamma
 
 noncomputable def stageWeightSub
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r) (k : Nat)
     (z : E) (gamma : Fin (inp.pack.A r))
     (chart : NormalChartFamily (I := I) X :=
       c2RadiusNormalChartFamily (I := I) X) : Real := by
-  let _ := hphi
   let beta := fun j => seqCenterD inp.decay P L j (alpha.1 : Nat)
   let i0 := baseIndex inp.decay inp.realizes inp.pack hr
   exact rawWeights
@@ -393,12 +391,12 @@ theorem stageWeightSub_eq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r) (k : Nat)
     (z : E) (gamma : Fin (inp.pack.A r))
     (chart : NormalChartFamily (I := I) X :=
       c2RadiusNormalChartFamily (I := I) X) :
-    stageWeightSub inp P L hr phi hphi alpha k z gamma (chart := chart) =
+    stageWeightSub inp P L hr phi alpha k z gamma (chart := chart) =
       let Y := X.obj (L.φ (phi k))
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
@@ -421,13 +419,13 @@ noncomputable def stageConfigurationSub
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r) (k l : Nat) (z : E)
     (chart : NormalChartFamily (I := I) X :=
       c2RadiusNormalChartFamily (I := I) X) :
     (Fin (inp.pack.A r) → Real) × (Fin (inp.pack.A r) → E) :=
-  (stageWeightSub inp P L hr phi hphi alpha k z (chart := chart),
-    stagePointsSub inp P L phi hphi alpha k l z (chart := chart))
+  (stageWeightSub inp P L hr phi alpha k z (chart := chart),
+    stagePointsSub inp P L phi alpha k l z (chart := chart))
 
 theorem HasSupportedCenterMapConvergenceOn.weightSub_ev
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -445,7 +443,7 @@ theorem HasSupportedCenterMapConvergenceOn.weightSub_ev
     ∀ᶠ k in Filter.atTop, ∀ alpha : LiveSlot L inp.pack r,
       centerAverage.WeightDataOn (U alpha)
         (fun _ : Fin (inp.pack.A r) => Set.univ)
-        (stageWeightSub inp P L hr phi hphi alpha k (chart := chart)) := by
+        (stageWeightSub inp P L hr phi alpha k (chart := chart)) := by
   classical
   dsimp only [HasSupportedCenterMapConvergenceOn] at hdata
   rcases hdata with
@@ -472,7 +470,7 @@ theorem HasSupportedCenterMapConvergenceOn.weightSub_ev
   have hpull := hw.comp hf
   have hweight : centerAverage.WeightDataOn (U alpha)
       (fun gamma => f ⁻¹' L.hatBall inp.decay inp.D P inp.pack r (phi k) gamma)
-      (stageWeightSub inp P L hr phi hphi alpha k (chart := chart)) := by
+      (stageWeightSub inp P L hr phi alpha k (chart := chart)) := by
     simpa only [stageWeightSub_eq, f, i0] using hpull
   exact ⟨hweight.nonneg, hweight.pos, hweight.sum_one,
     fun z _hz _gamma _hne => Set.mem_univ z⟩
@@ -492,7 +490,7 @@ theorem HasSupportedCenterMapConvergence.weightSub_ev
     ∀ᶠ k in Filter.atTop, ∀ alpha : LiveSlot L inp.pack r,
       centerAverage.WeightDataOn (U alpha)
         (fun _ : Fin (inp.pack.A r) => Set.univ)
-        (stageWeightSub inp P L hr phi hphi alpha k) := by
+        (stageWeightSub inp P L hr phi alpha k) := by
   classical
   dsimp only [HasSupportedCenterMapConvergence] at hdata
   rcases hdata with
@@ -521,7 +519,7 @@ theorem HasSupportedCenterMapConvergence.weightSub_ev
   have hpull := hw.comp hf
   have hweight : centerAverage.WeightDataOn (U alpha)
       (fun gamma => f ⁻¹' L.hatBall inp.decay inp.D P inp.pack r (phi k) gamma)
-      (stageWeightSub inp P L hr phi hphi alpha k) := by
+      (stageWeightSub inp P L hr phi alpha k) := by
     simpa only [stageWeightSub_eq, MetricCompactnessAssumptions.toSeedWithDivisor, f, i0] using hpull
   exact ⟨hweight.nonneg, hweight.pos, hweight.sum_one,
     fun z _hz _gamma _hne => Set.mem_univ z⟩
@@ -640,11 +638,11 @@ theorem HasAtomWeightLimOn.stageWeightSub_contDiffOn_and_converges
     let weightInf := fun z gamma =>
       rawWeights (cutRaw (aInf i0) aInf i0) z gamma
     (∀ k, ContDiffOn Real (∞ : WithTop ℕ∞)
-      (stageWeightSub inp P L hr phi hphi alpha k
+      (stageWeightSub inp P L hr phi alpha k
         (chart := chart)) U) ∧
       ContDiffOn Real (∞ : WithTop ℕ∞) weightInf U ∧
       MapCInfConvergenceOnCompacts U
-        (fun k => stageWeightSub inp P L hr phi hphi alpha k
+        (fun k => stageWeightSub inp P L hr phi alpha k
           (chart := chart))
         weightInf := by
   change HasAtomWeightLimOn (I := I) chart inp.decay inp.divisor_pos P
@@ -681,10 +679,10 @@ theorem HasAtomWeightLim.stageWeightSub_contDiffOn_and_converges
     let weightInf := fun z gamma =>
       rawWeights (cutRaw (aInf i0) aInf i0) z gamma
     (∀ k, ContDiffOn Real (∞ : WithTop ℕ∞)
-      (stageWeightSub inp P L hr phi hphi alpha k) U) ∧
+      (stageWeightSub inp P L hr phi alpha k) U) ∧
       ContDiffOn Real (∞ : WithTop ℕ∞) weightInf U ∧
       MapCInfConvergenceOnCompacts U
-        (fun k => stageWeightSub inp P L hr phi hphi alpha k)
+        (fun k => stageWeightSub inp P L hr phi alpha k)
         weightInf := by
   change HasAtomWeightLim (I := I) inp.decay inp.divisor_pos P
     (L.subseq hphi) inp.realizes inp.pack r hr
@@ -728,17 +726,17 @@ theorem stageConfigurationSub_convergence_on
         (alpha.1 : Nat)) U aInf)
     (kn ln : Nat → Nat) (hkn : Tendsto kn atTop atTop)
     (hpts : MapCInfConvergenceOnCompacts U
-      (fun m z => stagePointsSub inp P L phi hphi alpha
+      (fun m z => stagePointsSub inp P L phi alpha
         (kn m) (ln m) z (chart := chart))
       (fun z _ => z))
     (hptsc : ∀ m, ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun z => stagePointsSub inp P L phi hphi alpha
+      (fun z => stagePointsSub inp P L phi alpha
         (kn m) (ln m) z (chart := chart)) U) :
     let i0 := baseIndex inp.decay inp.realizes inp.pack hr
     let weightInf := fun z gamma =>
       rawWeights (cutRaw (aInf i0) aInf i0) z gamma
     MapCInfConvergenceOnCompacts U
-      (fun m => stageConfigurationSub inp P L hr phi hphi alpha
+      (fun m => stageConfigurationSub inp P L hr phi alpha
         (kn m) (ln m) (chart := chart))
       (fun z => (weightInf z, fun _ => z)) := by
   dsimp only
@@ -753,9 +751,9 @@ theorem stageConfigurationSub_convergence_on
     rawWeights (cutRaw (aInf i0) aInf i0) z gamma
   change MapCInfConvergenceOnCompacts U
     (fun m z =>
-      (stageWeightSub inp P L hr phi hphi alpha (kn m) z
+      (stageWeightSub inp P L hr phi alpha (kn m) z
           (chart := chart),
-        stagePointsSub inp P L phi hphi alpha (kn m) (ln m) z
+        stagePointsSub inp P L phi alpha (kn m) (ln m) z
           (chart := chart)))
     (fun z => (weightInf z, fun _ => z))
   exact mapCInfConvergence_prodMk hU hweightKn hpts
@@ -774,17 +772,17 @@ theorem stageConfigurationSub_convergence
         (alpha.1 : Nat)) U aInf)
     (kn ln : Nat → Nat) (hkn : Tendsto kn atTop atTop)
     (hpts : MapCInfConvergenceOnCompacts U
-      (fun m z => stagePointsSub inp P L phi hphi alpha
+      (fun m z => stagePointsSub inp P L phi alpha
         (kn m) (ln m) z)
       (fun z _ => z))
     (hptsc : ∀ m, ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun z => stagePointsSub inp P L phi hphi alpha
+      (fun z => stagePointsSub inp P L phi alpha
         (kn m) (ln m) z) U) :
     let i0 := baseIndex inp.decay inp.realizes inp.pack hr
     let weightInf := fun z gamma =>
       rawWeights (cutRaw (aInf i0) aInf i0) z gamma
     MapCInfConvergenceOnCompacts U
-      (fun m => stageConfigurationSub inp P L hr phi hphi alpha (kn m) (ln m))
+      (fun m => stageConfigurationSub inp P L hr phi alpha (kn m) (ln m))
       (fun z => (weightInf z, fun _ => z)) := by
   dsimp only
   obtain ⟨hweightc, hweightInfc, hweight⟩ :=
@@ -798,8 +796,8 @@ theorem stageConfigurationSub_convergence
     rawWeights (cutRaw (aInf i0) aInf i0) z gamma
   change MapCInfConvergenceOnCompacts U
     (fun m z =>
-      (stageWeightSub inp.toSeedWithDivisor P L hr phi hphi alpha (kn m) z,
-        stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha (kn m) (ln m) z))
+      (stageWeightSub inp.toSeedWithDivisor P L hr phi alpha (kn m) z,
+        stagePointsSub inp.toSeedWithDivisor P L phi alpha (kn m) (ln m) z))
     (fun z => (weightInf z, fun _ => z))
   exact mapCInfConvergence_prodMk hU hweightKn hpts
     (fun m => hweightc (kn m)) hweightInfc hptsc hdiagc
@@ -878,7 +876,7 @@ theorem stagePointsSub_eq_of_transition_mem_closedBall
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha) (k l : Nat)
     (z : E)
@@ -888,7 +886,7 @@ theorem stagePointsSub_eq_of_transition_mem_closedBall
         (seqCenterD inp.decay P L (phi k) (alpha.1 : Nat))
         (seqCenterD inp.decay P L (phi k) (target.1.1 : Nat)) z ∈
         Metric.closedBall 0 (6 * L.lamInf (target.1.1 : Nat))) :
-    stagePointsSub inp P L phi hphi alpha k l z target.1.1
+    stagePointsSub inp P L phi alpha k l z target.1.1
         (chart := chart) =
       chart.transition (L.φ (phi l))
         (seqCenterD inp.decay P L (phi l) (target.1.1 : Nat))
@@ -923,7 +921,7 @@ theorem stagePointsSub_eq_of_weight_ne_zero
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
     (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha) (k l : Nat)
     (hgp : ExponentialRadiusScaleAt (I := I) inp.decay inp.D P
@@ -939,9 +937,9 @@ theorem stagePointsSub_eq_of_weight_ne_zero
           (seqCenterD inp.decay P L (phi k)
             (target.1.1 : Nat)))
     (z : E)
-    (hweight : stageWeightSub inp.toSeedWithDivisor P L hr phi hphi alpha k z
+    (hweight : stageWeightSub inp.toSeedWithDivisor P L hr phi alpha k z
       target.1.1 ≠ 0) :
-    stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z target.1.1 =
+    stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z target.1.1 =
       normalTransition (I := I) (X.obj (L.φ (phi l)))
         (seqCenterD inp.decay P L (phi l)
           (target.1.1 : Nat))
@@ -965,7 +963,7 @@ theorem stagePointsSub_eq_of_weight_ne_zero
     exact stageWeight_small inp P L hr alpha (phi k) hgp target.1.1 hC2 z hweight'
   simpa only [NormalChartFamily.transition, c2RadiusNormalChartFamily,
     c2_radius_normal_ball_chart_transition, MetricCompactnessAssumptions.toSeedWithDivisor] using
-      (stagePointsSub_eq_of_transition_mem_closedBall inp.toSeedWithDivisor P L phi hphi alpha target k l z
+      (stagePointsSub_eq_of_transition_mem_closedBall inp.toSeedWithDivisor P L phi alpha target k l z
         (chart := c2RadiusNormalChartFamily (I := I) X) (hsmall := by
           simpa only [NormalChartFamily.transition, c2RadiusNormalChartFamily,
             c2_radius_normal_ball_chart_transition, MetricCompactnessAssumptions.toSeedWithDivisor] using hsmall))
@@ -1020,7 +1018,7 @@ theorem pairStageSub_convergence
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha)
     (J Jbar : E → E)
@@ -1064,7 +1062,7 @@ theorem pairStageSub_convergence
     (hln : Tendsto ln atTop atTop) :
     MapCInfConvergenceOnCompacts
       (Metric.ball 0 (8 * L.lamInf (alpha.1 : Nat)))
-      (fun m => pairStageFillSub inp P L phi hphi alpha target
+      (fun m => pairStageFillSub inp P L phi alpha target
         (kn m) (ln m)) id := by
   simpa only [pairStageFillSub, NormalChartFamily.transition,
     c2RadiusNormalChartFamily, c2_radius_normal_ball_chart_transition] using
@@ -1077,7 +1075,7 @@ theorem pairSub_convergence_on
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (chart : NormalChartFamily (I := I) X)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha)
@@ -1124,7 +1122,7 @@ theorem pairSub_convergence_on
     (hln : Tendsto ln atTop atTop) :
     MapCInfConvergenceOnCompacts
       (Metric.ball 0 (8 * L.lamInf (alpha.1 : Nat)))
-      (fun m => pairStageFillSub inp P L phi hphi alpha target
+      (fun m => pairStageFillSub inp P L phi alpha target
         (kn m) (ln m) (chart := chart)) id := by
   simpa only [pairStageFillSub, NormalChartFamily.transition] using
     (stageFill_convergence (E := E) (L.lamInf (target.1.1 : Nat))
@@ -1136,7 +1134,7 @@ theorem pairStageSub_smooth
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha) (k l : Nat)
     (hstage : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -1153,7 +1151,7 @@ theorem pairStageSub_smooth
           (alpha.1 : Nat)))
       (Metric.ball 0 (8 * L.lamInf (target.1.1 : Nat)))) :
     ContDiffOn Real (∞ : WithTop ℕ∞)
-      (pairStageFillSub inp P L phi hphi alpha target k l)
+      (pairStageFillSub inp P L phi alpha target k l)
       (Metric.ball 0 (8 * L.lamInf (alpha.1 : Nat))) := by
   have hsafe : MapsTo
       (fun z => stageClamp (E := E)
@@ -1185,7 +1183,7 @@ theorem pairSub_smooth_on
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (chart : NormalChartFamily (I := I) X)
     (alpha : LiveSlot L inp.pack r)
     (target : InterSlot L inp.pack r alpha) (k l : Nat)
@@ -1205,7 +1203,7 @@ theorem pairSub_smooth_on
           (alpha.1 : Nat)))
       (Metric.ball 0 (8 * L.lamInf (target.1.1 : Nat)))) :
     ContDiffOn Real (∞ : WithTop ℕ∞)
-      (pairStageFillSub inp P L phi hphi alpha target k l
+      (pairStageFillSub inp P L phi alpha target k l
         (chart := chart))
       (Metric.ball 0 (8 * L.lamInf (alpha.1 : Nat))) := by
   have hsafe : MapsTo
@@ -1239,26 +1237,26 @@ theorem stagePointsSub_convergence
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (alpha : LiveSlot L inp.pack r) {U : Set E} (hU : IsOpen U)
     (kn ln : Nat → Nat)
     (hpair : ∀ target : InterSlot L inp.pack r alpha,
       MapCInfConvergenceOnCompacts U
-        (fun m => pairStageFillSub inp P L phi hphi alpha target
+        (fun m => pairStageFillSub inp P L phi alpha target
           (kn m) (ln m)) id)
     (hpairc : ∀ target : InterSlot L inp.pack r alpha, ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (pairStageFillSub inp P L phi hphi alpha target
+        (pairStageFillSub inp P L phi alpha target
           (kn m) (ln m)) U) :
     MapCInfConvergenceOnCompacts U
-      (fun m z => stagePointsSub inp P L phi hphi alpha
+      (fun m z => stagePointsSub inp P L phi alpha
         (kn m) (ln m) z)
       (fun z _ => z) := by
   unfold stagePointsSub
   convert (mapCInfConvergence_finiteSelection_id (X := E) (U := U) hU
     (interSlot? alpha)
     (g := fun target m z =>
-      (pairStageFillSub inp P L phi hphi alpha target (kn m) (ln m)) z)
+      (pairStageFillSub inp P L phi alpha target (kn m) (ln m)) z)
     (fun target => hpair target)
     (fun target m => hpairc target m)) using 1
   · funext m z gamma
@@ -1268,27 +1266,27 @@ theorem pointsSub_convergence_on
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
+    (phi : Nat → Nat)
     (chart : NormalChartFamily (I := I) X)
     (alpha : LiveSlot L inp.pack r) {U : Set E} (hU : IsOpen U)
     (kn ln : Nat → Nat)
     (hpair : ∀ target : InterSlot L inp.pack r alpha,
       MapCInfConvergenceOnCompacts U
-        (fun m => pairStageFillSub inp P L phi hphi alpha target
+        (fun m => pairStageFillSub inp P L phi alpha target
           (kn m) (ln m) (chart := chart)) id)
     (hpairc : ∀ target : InterSlot L inp.pack r alpha, ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (pairStageFillSub inp P L phi hphi alpha target
+        (pairStageFillSub inp P L phi alpha target
           (kn m) (ln m) (chart := chart)) U) :
     MapCInfConvergenceOnCompacts U
-      (fun m z => stagePointsSub inp P L phi hphi alpha
+      (fun m z => stagePointsSub inp P L phi alpha
         (kn m) (ln m) z (chart := chart))
       (fun z _ => z) := by
   unfold stagePointsSub
   convert (mapCInfConvergence_finiteSelection_id (X := E) (U := U) hU
     (interSlot? alpha)
     (g := fun target m z =>
-      (pairStageFillSub inp P L phi hphi alpha target (kn m) (ln m) (chart := chart)) z)
+      (pairStageFillSub inp P L phi alpha target (kn m) (ln m) (chart := chart)) z)
     (fun target => hpair target)
     (fun target m => hpairc target m)) using 1
   · funext m z gamma
@@ -1311,7 +1309,7 @@ theorem HasSupportedCenterMapConvergenceOn.pointsSub_convergence
     (hln : Tendsto ln atTop atTop) :
     ∀ alpha,
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m z => stagePointsSub inp P L phi hphi alpha
+        (fun m z => stagePointsSub inp P L phi alpha
           (kn m) (ln m) z (chart := chart))
         (fun z _ => z) := by
   dsimp only [HasSupportedCenterMapConvergenceOn] at hdata
@@ -1321,7 +1319,7 @@ theorem HasSupportedCenterMapConvergenceOn.pointsSub_convergence
   intro alpha
   have hpair : ∀ target : InterSlot L inp.pack r alpha,
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m => pairStageFillSub inp P L phi hphi alpha target
+        (fun m => pairStageFillSub inp P L phi alpha target
           (kn m) (ln m) (chart := chart)) id := by
     intro target
     have hJ : MapCInfConvergenceOnCompacts
@@ -1368,7 +1366,7 @@ theorem HasSupportedCenterMapConvergenceOn.pointsSub_convergence
       intro k
       simpa only [NormalChartFamily.transition] using
         (hstage alpha target k).2
-    have hball := pairSub_convergence_on inp P L phi hphi chart alpha target
+    have hball := pairSub_convergence_on inp P L phi chart alpha target
       (Jinf alpha target) (Jbarinf alpha target)
       (htrans alpha target).1
       (htrans alpha target).2.1
@@ -1378,7 +1376,7 @@ theorem HasSupportedCenterMapConvergenceOn.pointsSub_convergence
     exact fun K hK hKU p => hball K hK (hKU.trans (hU8 alpha)) p
   have hpairc : ∀ target : InterSlot L inp.pack r alpha, ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (pairStageFillSub inp P L phi hphi alpha target
+        (pairStageFillSub inp P L phi alpha target
           (kn m) (ln m) (chart := chart)) (U alpha) := by
     intro target m
     have hstageF : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -1401,9 +1399,9 @@ theorem HasSupportedCenterMapConvergenceOn.pointsSub_convergence
         (Metric.ball 0 (8 * L.lamInf (target.1.1 : Nat))) := by
       simpa only [NormalChartFamily.transition] using
         (hstage alpha target (ln m)).2
-    exact (pairSub_smooth_on inp P L phi hphi chart alpha target
+    exact (pairSub_smooth_on inp P L phi chart alpha target
       (kn m) (ln m) hstageF hstageR).mono (hU8 alpha)
-  exact pointsSub_convergence_on inp P L phi hphi chart alpha
+  exact pointsSub_convergence_on inp P L phi chart alpha
     (hUopen alpha) kn ln hpair hpairc
 
 theorem HasSupportedCenterMapConvergenceOn.points_coord_tail
@@ -1424,7 +1422,7 @@ theorem HasSupportedCenterMapConvergenceOn.points_coord_tail
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ z ∈ C0 alpha,
       ∀ gamma : Fin (inp.pack.A r),
         dist z
-          (stagePointsSub inp P L phi hphi alpha k l z gamma
+          (stagePointsSub inp P L phi alpha k l z gamma
             (chart := chart)) < eps := by
   have hconv := hdata.pointsSub_convergence inp P L hr phi hphi chart
     U C0 C1 aInf Jinf Jbarinf
@@ -1433,7 +1431,7 @@ theorem HasSupportedCenterMapConvergenceOn.points_coord_tail
     ⟨_hUopen, _hU8, hC0, _hC1, hC01, hC1U, _hconvex, _hzero,
       _hbuffer, _hcore, _hgeom, _hlim, _hweightData, _htrans, _hstage⟩
   let PhiPoints : Nat → Nat → Nat → E → (Fin (inp.pack.A r) → E) :=
-    fun _ k l z => stagePointsSub inp P L phi hphi alpha k l z
+    fun _ k l z => stagePointsSub inp P L phi alpha k l z
       (chart := chart)
   have hconv3 : ∀ an kn ln : Nat → Nat,
       Tendsto an atTop atTop → Tendsto kn atTop atTop →
@@ -1451,20 +1449,20 @@ theorem HasSupportedCenterMapConvergenceOn.points_coord_tail
   intro k hk l hl z hz gamma
   have htuple :
       ‖(fun gamma =>
-          stagePointsSub inp P L phi hphi alpha k l z gamma
+          stagePointsSub inp P L phi alpha k l z gamma
             (chart := chart) - z)‖ ≤ eps / 2 := by
-    change ‖(fun gamma => stagePointsSub inp P L phi hphi alpha k l z gamma
+    change ‖(fun gamma => stagePointsSub inp P L phi alpha k l z gamma
       (chart := chart)) - (fun _ => z)‖ ≤ eps / 2
     simpa only [PhiPoints, mapDerivNorm, norm_iteratedFDeriv_zero] using
       hN N le_rfl k hk l hl 0 le_rfl z hz
   have hcomp :
-      ‖stagePointsSub inp P L phi hphi alpha k l z gamma
+      ‖stagePointsSub inp P L phi alpha k l z gamma
           (chart := chart) - z‖ ≤ eps / 2 :=
     (norm_le_pi_norm
-      (fun gamma => stagePointsSub inp P L phi hphi alpha k l z gamma
+      (fun gamma => stagePointsSub inp P L phi alpha k l z gamma
         (chart := chart) - z) gamma).trans htuple
   have hcoord : dist z
-      (stagePointsSub inp P L phi hphi alpha k l z gamma
+      (stagePointsSub inp P L phi alpha k l z gamma
         (chart := chart)) ≤ eps / 2 := by
     simpa only [dist_eq_norm, norm_sub_rev] using hcomp
   exact hcoord.trans_lt (by linarith)
@@ -1488,7 +1486,7 @@ theorem HasSupportedCenterMapConvergence.configurationSub_convergence
       let weightInf := fun z gamma =>
         rawWeights (cutRaw (aInf alpha i0) (aInf alpha) i0) z gamma
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m => stageConfigurationSub inp.toSeedWithDivisor P L hr phi hphi alpha
+        (fun m => stageConfigurationSub inp.toSeedWithDivisor P L hr phi alpha
           (kn m) (ln m))
         (fun z => (weightInf z, fun _ => z)) := by
   dsimp only [HasSupportedCenterMapConvergence] at hdata
@@ -1499,10 +1497,10 @@ theorem HasSupportedCenterMapConvergence.configurationSub_convergence
   dsimp only
   have hpair : ∀ target : InterSlot L inp.pack r alpha,
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m => pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha target
+        (fun m => pairStageFillSub inp.toSeedWithDivisor P L phi alpha target
           (kn m) (ln m)) id := by
     intro target
-    have hball := pairStageSub_convergence inp.toSeedWithDivisor P L phi hphi alpha target
+    have hball := pairStageSub_convergence inp.toSeedWithDivisor P L phi alpha target
       (Jinf alpha target) (Jbarinf alpha target)
       (htrans alpha target).1
       (htrans alpha target).2.1
@@ -1515,26 +1513,26 @@ theorem HasSupportedCenterMapConvergence.configurationSub_convergence
     exact fun K hK hKU p => hball K hK (hKU.trans (hU8 alpha)) p
   have hpairc : ∀ target : InterSlot L inp.pack r alpha, ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha target
+        (pairStageFillSub inp.toSeedWithDivisor P L phi alpha target
           (kn m) (ln m)) (U alpha) := by
     intro target m
-    exact (pairStageSub_smooth inp.toSeedWithDivisor P L phi hphi alpha target
+    exact (pairStageSub_smooth inp.toSeedWithDivisor P L phi alpha target
       (kn m) (ln m) (hstage alpha target (kn m)).1
       (hstage alpha target (ln m)).2).mono (hU8 alpha)
-  have hpts := stagePointsSub_convergence inp.toSeedWithDivisor P L phi hphi alpha
+  have hpts := stagePointsSub_convergence inp.toSeedWithDivisor P L phi alpha
     (hUopen alpha) kn ln hpair hpairc
   have hptsc : ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (fun z => stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha
+        (fun z => stagePointsSub inp.toSeedWithDivisor P L phi alpha
           (kn m) (ln m) z) (U alpha) := by
     intro m
     change ContDiffOn Real (∞ : WithTop ℕ∞)
       (stageTotal alpha
-        (pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha)
+        (pairStageFillSub inp.toSeedWithDivisor P L phi alpha)
         (kn m) (ln m)) (U alpha)
     exact contDiffOn_pi.mpr fun gamma =>
       stageTotal_smooth alpha
-        (pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha)
+        (pairStageFillSub inp.toSeedWithDivisor P L phi alpha)
         (kn m) (ln m) (fun target => hpairc target m) gamma
   exact stageConfigurationSub_convergence inp P L hr phi hphi alpha (U alpha)
     (hUopen alpha) (aInf alpha) (hlim alpha) kn ln hkn hpts hptsc
@@ -1559,14 +1557,14 @@ theorem HasSupportedCenterMapConvergenceOn.configurationSub_contDiffOn_and_conve
       let weightInf := fun z gamma =>
         rawWeights (cutRaw (aInf alpha i0) (aInf alpha) i0) z gamma
       (∀ m, ContDiffOn Real (∞ : WithTop ℕ∞)
-        (stageConfigurationSub inp P L hr phi hphi alpha (kn m) (ln m)
+        (stageConfigurationSub inp P L hr phi alpha (kn m) (ln m)
           (chart := chart))
         (U alpha)) ∧
       ContDiffOn Real (∞ : WithTop ℕ∞)
         (fun z => (weightInf z,
           fun _ : Fin (inp.pack.A r) => z)) (U alpha) ∧
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m => stageConfigurationSub inp P L hr phi hphi alpha
+        (fun m => stageConfigurationSub inp P L hr phi alpha
           (kn m) (ln m) (chart := chart))
         (fun z => (weightInf z,
           fun _ : Fin (inp.pack.A r) => z)) := by
@@ -1583,7 +1581,7 @@ theorem HasSupportedCenterMapConvergenceOn.configurationSub_contDiffOn_and_conve
       (U alpha) (aInf alpha)
   have hpairc : ∀ target : InterSlot L inp.pack r alpha, ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (pairStageFillSub inp P L phi hphi alpha target
+        (pairStageFillSub inp P L phi alpha target
           (kn m) (ln m) (chart := chart)) (U alpha) := by
     intro target m
     have hstageF : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -1606,17 +1604,17 @@ theorem HasSupportedCenterMapConvergenceOn.configurationSub_contDiffOn_and_conve
         (Metric.ball 0 (8 * L.lamInf (target.1.1 : Nat))) := by
       simpa only [NormalChartFamily.transition] using
         (hstage alpha target (ln m)).2
-    exact (pairSub_smooth_on inp P L phi hphi chart alpha target
+    exact (pairSub_smooth_on inp P L phi chart alpha target
       (kn m) (ln m) hstageF hstageR).mono (hU8 alpha)
   have hptsc : ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (fun z => stagePointsSub inp P L phi hphi alpha
+        (fun z => stagePointsSub inp P L phi alpha
           (kn m) (ln m) z (chart := chart)) (U alpha) := by
     intro m
     simpa only [stagePointsSub, MetricCompactnessAssumptions.toSeedWithDivisor] using
       (contDiffOn_pi.mpr fun gamma =>
         stageTotal_smooth alpha
-          (pairStageFillSub inp P L phi hphi alpha (chart := chart))
+          (pairStageFillSub inp P L phi alpha (chart := chart))
           (kn m) (ln m) (fun target => hpairc target m) gamma)
   have hdiagc : ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun z : E => fun _ : Fin (inp.pack.A r) => z) (U alpha) :=
@@ -1648,13 +1646,13 @@ theorem HasSupportedCenterMapConvergence.configurationSub_contDiffOn_and_converg
       let weightInf := fun z gamma =>
         rawWeights (cutRaw (aInf alpha i0) (aInf alpha) i0) z gamma
       (∀ m, ContDiffOn Real (∞ : WithTop ℕ∞)
-        (stageConfigurationSub inp.toSeedWithDivisor P L hr phi hphi alpha (kn m) (ln m))
+        (stageConfigurationSub inp.toSeedWithDivisor P L hr phi alpha (kn m) (ln m))
         (U alpha)) ∧
       ContDiffOn Real (∞ : WithTop ℕ∞)
         (fun z => (weightInf z,
           fun _ : Fin (inp.pack.A r) => z)) (U alpha) ∧
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m => stageConfigurationSub inp.toSeedWithDivisor P L hr phi hphi alpha
+        (fun m => stageConfigurationSub inp.toSeedWithDivisor P L hr phi alpha
           (kn m) (ln m))
         (fun z => (weightInf z,
           fun _ : Fin (inp.pack.A r) => z)) := by
@@ -1671,24 +1669,24 @@ theorem HasSupportedCenterMapConvergence.configurationSub_contDiffOn_and_converg
       (U alpha) (aInf alpha)
   have hpairc : ∀ target : InterSlot L inp.pack r alpha, ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha target
+        (pairStageFillSub inp.toSeedWithDivisor P L phi alpha target
           (kn m) (ln m)) (U alpha) := by
     intro target m
-    exact (pairStageSub_smooth inp.toSeedWithDivisor P L phi hphi alpha target
+    exact (pairStageSub_smooth inp.toSeedWithDivisor P L phi alpha target
       (kn m) (ln m) (hstage alpha target (kn m)).1
       (hstage alpha target (ln m)).2).mono (hU8 alpha)
   have hptsc : ∀ m,
       ContDiffOn Real (∞ : WithTop ℕ∞)
-        (fun z => stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha
+        (fun z => stagePointsSub inp.toSeedWithDivisor P L phi alpha
           (kn m) (ln m) z) (U alpha) := by
     intro m
     change ContDiffOn Real (∞ : WithTop ℕ∞)
       (stageTotal alpha
-        (pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha)
+        (pairStageFillSub inp.toSeedWithDivisor P L phi alpha)
         (kn m) (ln m)) (U alpha)
     exact contDiffOn_pi.mpr fun gamma =>
       stageTotal_smooth alpha
-        (pairStageFillSub inp.toSeedWithDivisor P L phi hphi alpha)
+        (pairStageFillSub inp.toSeedWithDivisor P L phi alpha)
         (kn m) (ln m) (fun target => hpairc target m) gamma
   have hdiagc : ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun z : E => fun _ : Fin (inp.pack.A r) => z) (U alpha) :=
@@ -1714,7 +1712,7 @@ theorem HasSupportedCenterMapConvergence.pointsSub_convergence
     (hln : Tendsto ln atTop atTop) :
     ∀ alpha,
       MapCInfConvergenceOnCompacts (U alpha)
-        (fun m z => stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha
+        (fun m z => stagePointsSub inp.toSeedWithDivisor P L phi alpha
           (kn m) (ln m) z)
         (fun z _ => z) := by
   intro alpha
@@ -1754,10 +1752,10 @@ theorem HasSupportedCenterMapConvergence.points_eq_ne
       aInf Jinf Jbarinf) :
     ∀ᶠ k in atTop, ∀ (alpha : LiveSlot L inp.pack r) (l : Nat)
         (z : E), z ∈ U alpha → ∀ gamma : Fin (inp.pack.A r),
-      stageWeightSub inp.toSeedWithDivisor P L hr phi hphi alpha k z gamma ≠ 0 →
+      stageWeightSub inp.toSeedWithDivisor P L hr phi alpha k z gamma ≠ 0 →
         ∃ target : InterSlot L inp.pack r alpha,
           target.1.1 = gamma ∧
-          stagePointsSub inp.toSeedWithDivisor P L phi hphi alpha k l z gamma =
+          stagePointsSub inp.toSeedWithDivisor P L phi alpha k l z gamma =
             normalTransition (I := I) (X.obj ((L.subseq hphi).φ l))
               (seqCenterD inp.decay P (L.subseq hphi) l
                 (target.1.1 : Nat))
@@ -1862,7 +1860,7 @@ theorem HasSupportedCenterMapConvergence.points_eq_ne
   refine ⟨target, htarget, ?_⟩
   simpa only [htarget, Lphi, NetLimitData.subseq_phi,
     seqCenterD_subseq, Function.comp_apply] using
-    (stagePointsSub_eq_of_weight_ne_zero inp P L hr phi hphi alpha target k l hgpK (by
+    (stagePointsSub_eq_of_weight_ne_zero inp P L hr phi alpha target k l hgpK (by
       simpa only [htarget] using hC2gamma) z (by
       simpa only [htarget] using hweight))
 

@@ -609,7 +609,7 @@ theorem model_flow_scaling (D : GradientLikeStrip I f a b crit) {r : M} (hr : r 
   have h1 : d.χ.symm (D.flow t (d.χ y)) = γ t := rfl
   rw [h1, heq, hγ0]
 
-theorem flow_ray_stable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+theorem flow_ray_stable (D : GradientLikeStrip I f a b crit)
     {r : M} (hr : r ∈ crit) {e : EuclideanSpace ℝ (Fin (n - (D.chart r hr).k))} (he : ‖e‖ = 1)
     {t : ℝ} (ht : 0 < t) (htr : t < D.rm r hr) :
     (∀ s, 0 ≤ s → ∃ t' ∈ Ioc 0 t, D.flow s ((D.chart r hr).χ (recombine (D.chart r hr).hk 0 (t • e)))
@@ -617,7 +617,6 @@ theorem flow_ray_stable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff I 
       ∀ t' ∈ Ioc 0 t, ∃ s, 0 ≤ s ∧
         D.flow s ((D.chart r hr).χ (recombine (D.chart r hr).hk 0 (t • e))) =
           (D.chart r hr).χ (recombine (D.chart r hr).hk 0 (t' • e)) := by
-  have _ := hfs
   set y : Fin n → ℝ := recombine (D.chart r hr).hk 0 (t • e) with hydef
   set x := (D.chart r hr).χ y with hxdef
   have hnorm_ray : ∀ c : ℝ, 0 ≤ c → morseNorm n (recombine (D.chart r hr).hk 0 (c • e)) = c := by
@@ -696,7 +695,7 @@ theorem flow_ray_stable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff I 
     refine ⟨s, hs.1, ?_⟩
     rw [hfl, ← hgl, hgs]
 
-theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
     {r : M} (hr : r ∈ crit) {e : EuclideanSpace ℝ (Fin (D.chart r hr).k)} (he : ‖e‖ = 1)
     {t : ℝ} (ht : 0 < t) (htr : t < D.rm r hr) :
     (∀ s, 0 ≤ s → ∃ t' ∈ Ioc 0 t,
@@ -705,7 +704,6 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
       ∀ t' ∈ Ioc 0 t, ∃ s, 0 ≤ s ∧
         D.flow (-s) ((D.chart r hr).χ (recombine (D.chart r hr).hk (t • e) 0)) =
           (D.chart r hr).χ (recombine (D.chart r hr).hk (t' • e) 0) := by
-  have _ := hfs
   set y : Fin n → ℝ := recombine (D.chart r hr).hk (t • e) 0 with hydef
   set x := (D.chart r hr).χ y with hx
   have hr₀ := (D.chart r hr).hr₀

@@ -583,7 +583,7 @@ theorem sphCanon_two_neg_of_lt {z : ℂ} (h : ‖z‖ < σ.sphTau 2) : σ.sphCan
   exact div_neg_of_neg_of_pos (by change ‖z‖ - _ < 0; linarith only [h])
     (one_add_sphDist_mul_pos hs 2 z)
 
-theorem sphPreFold_eq_outerGerm_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
+theorem sphPreFold_eq_outerGerm_of_mem {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z‖ < σ.sphOuterGermRadius) : σ.sphPreFold z = compactOuterGerm σ.p₃ z := by
   have ht : ‖z‖ < σ.sphTau 2 := by
     have ht2 := sphTau_pos hs 2
@@ -598,7 +598,6 @@ theorem sphPreFold_eq_outerGerm_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : 
   have g1 := sphGermRadius_lt_tau hs 1 (by decide)
   have n1 : ¬ ‖σ.rotOne z‖ < σ.sphGermRadius := not_lt.2 (by linarith only [g0, e0])
   have n2 : ¬ ‖σ.rotTwo z‖ < σ.sphGermRadius := not_lt.2 (by linarith only [g1, e1])
-  have _ := h0
   simp only [sphPreFold, n1, n2, h, ite_false, ite_true]
 
 omit hs in
@@ -1082,7 +1081,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     pow_le_of_le_one (norm_nonneg _) (hztn.le.trans hs₀1)
       (by have := σ.two_le_p₃; omega)
   have hEzt : E' ζt = compactOuterGerm σ.p₃ (σ.sphChartTwo ζt) :=
-    sphPreFold_eq_outerGerm_of_mem hs hztT hzt0 (hztn.trans_le hs₀g)
+    sphPreFold_eq_outerGerm_of_mem hs hztT (hztn.trans_le hs₀g)
   have hnE : M < ‖E' ζt‖ := by
     rw [hEzt, norm_compactOuterGerm hzt0
       (hztpow.trans (hztn.le.trans (hs₀1.trans (by norm_num))))]

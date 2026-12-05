@@ -267,8 +267,6 @@ theorem localIso_rigid
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
     [T2Space (TangentBundle I M)] [T2Space (TangentBundle J N)]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
     (g : SmoothRiemannianMetric I M)
     (g' : SmoothRiemannianMetric J N)
     {f₁ f₂ : M → N}

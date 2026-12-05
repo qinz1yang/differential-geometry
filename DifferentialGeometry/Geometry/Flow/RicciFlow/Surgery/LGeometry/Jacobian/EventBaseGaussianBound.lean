@@ -100,11 +100,9 @@ private theorem sqrt_det_inner_comp {X : Type*} [TopologicalSpace X] [ChartedSpa
 
 private theorem exists_contMDiff_eqOn_Icc {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] {γ : ℝ → X} {K : Set ℝ} (hK : IsOpen K)
-    (hKc : IsPreconnected K)
     {c b : ℝ} (hc : 0 < c) (hcb : c < b) (hKsub : Icc 0 b ⊆ K)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ γ K) :
     ∃ α : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ α ∧ EqOn α γ (Icc 0 c) := by
-  have _ : IsPreconnected K := hKc
   have hsub : Icc 0 c ⊆ K := fun t ht => hKsub ⟨ht.1, ht.2.trans hcb.le⟩
   have hseg : Set.uIcc (0 : ℝ) c ⊆ K := by
     rw [Set.uIcc_of_le hc.le]
@@ -458,7 +456,7 @@ private theorem mem_lMinDomain_of_mem_historyMinDomain {p : (H.stage last).Carri
   have hsq : Real.sqrt (c ^ 2) = c := Real.sqrt_sq hc.le
   have hlow := lRegularizedAction_le_of_mem_historyMinDomain W ha hdom hfloor hx hZ hc hcb hcT hmin
   obtain ⟨K, hK, hKc, hKsub, hsm⟩ := exists_contMDiffOn_lRegularizedCurve W hdom
-  obtain ⟨αe, hαe, heqe⟩ := exists_contMDiff_eqOn_Icc hK hKc hc hcb hKsub hsm
+  obtain ⟨αe, hαe, heqe⟩ := exists_contMDiff_eqOn_Icc hK hc hcb hKsub hsm
   have hαe1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 αe := hαe.of_le (by norm_num)
   have hαe0 : αe 0 = x := (heqe ⟨le_rfl, hc.le⟩).trans (lRegularizedCurve_zero W.S T x Zx)
   have hαec : αe c = lRegularizedCurve W.S T x Zx c := heqe ⟨hc.le, le_rfl⟩
@@ -1212,7 +1210,7 @@ private theorem mem_lMinDomain_of_mem_historyMinDomain_seam
   have hlow := lRegularizedAction_le_of_mem_historyMinDomain_seam W ha hT hdom hfloor hx hZ hc hcb
     hmin
   obtain ⟨K, hK, hKc, hKsub, hsm⟩ := exists_contMDiffOn_lRegularizedCurve_of_window W hdom
-  obtain ⟨αe, hαe, heqe⟩ := exists_contMDiff_eqOn_Icc hK hKc hc hcb hKsub hsm
+  obtain ⟨αe, hαe, heqe⟩ := exists_contMDiff_eqOn_Icc hK hc hcb hKsub hsm
   have hαe1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 αe := hαe.of_le (by norm_num)
   have hαe0 : αe 0 = x := (heqe ⟨le_rfl, hc.le⟩).trans (lRegularizedCurve_zero W.S T x Zx)
   have hαec : αe c = lRegularizedCurve W.S T x Zx c := heqe ⟨hc.le, le_rfl⟩

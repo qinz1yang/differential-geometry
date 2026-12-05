@@ -476,10 +476,6 @@ theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
         mvfderiv (I := I) (fun y : M => -∑ q : Fin 4, g q y) x₀ (X x₀) =
           -mvfderiv (I := I) (fun y : M => ∑ q : Fin 4, g q y) x₀ (X x₀) :=
       mvfderiv_neg_at (I := I) (f := fun y : M => ∑ q : Fin 4, g q y) (X x₀)
-        (by
-          rw [hsumfun]
-          exact MDifferentiableAt.sum (𝕜 := Real) (I := I)
-            (t := (Finset.univ : Finset (Fin 4))) (fun q _ => hmdiff_q q))
     rw [hneg, hsumfun]
     rw [DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
       (t := (Finset.univ : Finset (Fin 4))) g (X x₀) (fun q _ => hmdiff_q q)]

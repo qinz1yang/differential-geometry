@@ -756,7 +756,7 @@ theorem iteratedDerivedChartBilinear_memWkp_two_two_interior
         (h_dwp_weak_uChart_Ω'' i) h_chosen_local h_dwp_local
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
     exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open h_ae.symm).mp (h_wp_i_memW1p_Ω'' i)
+      h_ae.symm).mp (h_wp_i_memW1p_Ω'' i)
   refine ⟨Ω'', hΩ''_open, hK_α_in_Ω'', hΩ''_compact_closure,
     h_closureΩ''_in_chart, ?_⟩
   exact h_uChart_memWkp_two_Ω''

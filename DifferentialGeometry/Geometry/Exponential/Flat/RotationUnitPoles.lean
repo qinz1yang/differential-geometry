@@ -56,7 +56,7 @@ theorem crystallographic_unit_fixed_card (L : E3 ≃ₗᵢ[ℝ] E3)
   norm_num at hc
 
 theorem affineFree_unit_fixed_card (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (γ : G) (hpos : 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -69,7 +69,7 @@ theorem affineFree_unit_fixed_card (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     exact hfree γ hγ p (by simpa only [he, add_zero] using hp)
   have ho : orderOf γ.val.linearIsometryEquiv = 2 ∨ orderOf γ.val.linearIsometryEquiv = 3 ∨
       orderOf γ.val.linearIsometryEquiv = 4 ∨ orderOf γ.val.linearIsometryEquiv = 6 := by
-    rcases affineFree_linear_order_cases G b hb hfree γ hpos with h | h
+    rcases affineFree_linear_order_cases G b hb γ hpos with h | h
     · exact False.elim (hne (orderOf_eq_one_iff.mp h))
     · exact h
   exact crystallographic_unit_fixed_card γ.val.linearIsometryEquiv ho hpos q hq hfix

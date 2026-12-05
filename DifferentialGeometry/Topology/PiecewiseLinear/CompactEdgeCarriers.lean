@@ -49,7 +49,7 @@ theorem exists_unique_compact_edge_at_coarse_edge (hsub : IsSubdivision K' K)
   rw [hEb]
   have he : ({a, b} : Finset E3) ∈ K.faces := hEb ▸ hE
   have : Finite K'.faces := hK'.to_subtype
-  obtain ⟨c, hca, hac, hc, huniq⟩ := hsub.exists_unique_neighbor_in_segment hab he (hwa ▸ w.2.1)
+  obtain ⟨c, hca, hac, hc, huniq⟩ := hsub.exists_unique_neighbor_in_segment hab he
   have hEΓ := convexHull_subset_compactGraphSkeleton he Finset.card_le_two
   have hacE : (({a, c} : Finset E3) : Set E3) ⊆ convexHull ℝ (({a, b} : Finset E3) : Set E3) := by
     rw [Finset.coe_pair, Finset.coe_pair, convexHull_pair]

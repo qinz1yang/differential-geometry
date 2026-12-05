@@ -104,14 +104,14 @@ theorem normalFamily (hP0 : ControlStatement.{u})
     exists_terminalFaceBalls hinv₀
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
-          exists_compression_of_faceBallInvariants hU hh hcut hctrl hgraph hg s hop
+          exists_compression_of_faceBallInvariants hh hcut hctrl hgraph hg s hop
         exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_compression hc hp⟩)
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
-          exists_bigonSlide hU hh hcut hctrl hgraph hg s hop
+          exists_bigonSlide hh hcut hctrl hgraph hg s hop
         exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_bigonSlide hc hp⟩)
   obtain ⟨hfblcell, -, hfblV, hfblfbl, -, -, -, -, -, hext⟩ := id hinv
-  have htrace := trace_of_noOperation hU hh hcut hgraph hinv hnc hnb
+  have htrace := trace_of_noOperation hcut hgraph hinv hnc hnb
   have hsubV : ∀ w : VertexIndex 𝒦 𝒦',
       src (Label.vertexBall w) ⊆ cutNeighborhood src := by
     intro w

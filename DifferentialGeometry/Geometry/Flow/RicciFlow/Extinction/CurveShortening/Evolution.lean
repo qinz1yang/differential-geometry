@@ -197,7 +197,7 @@ theorem CurveMap.pairingEvolution {D : RealTimeInterval} {a b s u : ℝ}
       (Icc s u) t := hmov
   have hdtx : c.Dt B.family.metric (Icc s u) (c.X) x t =
       c.Dx B.family.metric (c.curvatureVector B.family.metric) x t := by
-    rw [pullback_torsion_free B.toSmoothMetricWindow hsu hwindow c hc.smooth x t ht]
+    rw [pullback_torsion_free B.toSmoothMetricWindow hsu c hc.smooth x t ht]
     simp only [CurveMap.Dx]
     congr 1
     funext y
@@ -316,7 +316,7 @@ theorem rfs_csf_speed (B : RicciBackground (I := I) (M := M) D a b)
       field_simp
     have hDTX : c.Dt B.family.metric (Icc s u) (c.X) x t =
         c.Dx B.family.metric (c.velocity (Icc s u)) x t :=
-      pullback_torsion_free B.toSmoothMetricWindow hsu hwindow c hc.smooth x t ht
+      pullback_torsion_free B.toSmoothMetricWindow hsu c hc.smooth x t ht
     have hvel : c.Dx B.family.metric (c.velocity (Icc s u)) x t =
         c.Dx B.family.metric (c.curvatureVector B.family.metric) x t := by
       simp only [CurveMap.Dx]

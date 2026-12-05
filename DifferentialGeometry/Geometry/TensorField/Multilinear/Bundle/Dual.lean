@@ -783,8 +783,7 @@ theorem dualMultilinearFiberwiseEquiv_symm_apply_tensorOfDualLinearForms (k : �
     LinearEquiv.apply_symm_apply]
 
 omit [ContMDiffVectorBundle n F E IB] in
-theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ)
-    [ContMDiffVectorBundle n F E IB] :
+theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ) :
     ContMDiff
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜))
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜))

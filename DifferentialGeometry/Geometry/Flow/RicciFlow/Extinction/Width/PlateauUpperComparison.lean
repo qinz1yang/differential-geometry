@@ -33,8 +33,6 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -130,8 +128,8 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
     convert hb using 1
     rw [hdensInt, hvel]
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
-    W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin Phi
-    (hPhi.mono (Set.prod_mono Subset.rfl hTsub)) hid hboundary
+    W t₀ ht₀ gamma hgamma hctr u sigma htrace hmin Phi
+    hid hboundary
     (SmoothDisk.integrableOn_diskExtension_metricVariationDensity c W ht₀ u hconformal)
     hFluxIcc hderivIcc
 
@@ -141,8 +139,6 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -184,7 +180,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density
   let _ : CompactSpace c.Q :=
     DifferentialGeometry.Geometry.Topology.StandardModelCopy.compactSpace c
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor c W t₀ ht₀ gamma hgamma
-    hemb himm hctr u sigma htrace hconformal hharmonic
+     hctr u sigma htrace hconformal hharmonic
     (diskArea_le_of_minimizingSmoothDisk_of_density (W.family.metric t₀) (gamma t₀) u hmin
       hdensity)
     Phi hPhi hid hboundary
@@ -195,8 +191,6 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density_of_openI
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -239,7 +233,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density_of_openI
   let _ : CompactSpace c.Q :=
     DifferentialGeometry.Geometry.Topology.StandardModelCopy.compactSpace c
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy c W t₀ ht₀
-    gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic
+    gamma hgamma hctr u sigma htrace hconformal hharmonic
     (diskArea_le_of_minimizingSmoothDisk_of_density (W.family.metric t₀) (gamma t₀) u hmin
       hdensity)
     Phi T hTopen hTsub hPhi hid hboundary
@@ -269,8 +263,6 @@ theorem rfs_plateau_upper_comparison
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : Surgery.Topology.IsContractibleLoop (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
@@ -324,8 +316,8 @@ theorem rfs_plateau_upper_comparison
     SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc c W.smooth u
       hconformal hharmonic ht₀ W.regular Phi hPhi hid
   exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
-    W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin'
-    Phi hPhi hid hboundary hint hflux hderiv
+    W t₀ ht₀ gamma hgamma hctr u sigma htrace hmin'
+    Phi hid hboundary hint hflux hderiv
 
 end DifferentialGeometry.RicciFlow.Extinction.Width
 

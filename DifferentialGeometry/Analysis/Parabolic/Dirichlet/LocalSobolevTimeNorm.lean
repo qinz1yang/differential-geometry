@@ -72,7 +72,7 @@ theorem ae_memWkp_add_two_and_memLp_wkpNorm_chartInverse_of_weak_second_partials
   have hsecond (i k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun z => H i k (t, z)) (fun z => W i (t, z)) Ω₀ := by
     filter_upwards [hH i k, heqW i] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ k he.symm ht
+    exact hasWeakPartialDeriv_congr_ae k he.symm ht
   have hWreg (i) := ae_memWkp_succ_and_memLp_wkpNorm_of_weak_partials
     hΩ₀ (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) (hW i)
     (hHmem i) (hHnorm i) (hsecond i)

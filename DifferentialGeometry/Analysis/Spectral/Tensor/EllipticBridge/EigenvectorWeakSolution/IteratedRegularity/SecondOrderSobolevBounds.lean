@@ -411,7 +411,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bound_uniform⟩ :=
     wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
       (d := Module.finrank ℝ E) (k := 2) (p := 2)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       h_chart_open hΩ''_open hK_compact hK_in_Ω'' h_closureΩ''_in_chart
   let C_geom_max : ℝ :=
     ∑ i' : Fin (Module.finrank ℝ E), ∑ k' : Fin (Module.finrank ℝ E),
@@ -534,7 +534,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     refine ⟨h_uChart_memW1p, fun j => ?_⟩
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
     exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open (h_chosen_ae_wp j).symm).mp (h_wp_memW1p j)
+      (h_chosen_ae_wp j).symm).mp (h_wp_memW1p j)
   let RHS_inner : ℝ≥0∞ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) 1 2 P (chartTargetEuclid (I := I) (M := M) α)

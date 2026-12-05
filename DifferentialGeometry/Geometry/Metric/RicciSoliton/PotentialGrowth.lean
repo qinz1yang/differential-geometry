@@ -998,7 +998,7 @@ private theorem sqrt_potential_two_point
   have hphi_zero : phi 0 = 0 := endpointExponentialWeight_zero L
   have hphi_end : phi L = 0 := endpointExponentialWeight_self L
   have hRic := Riemannian.Variation.weighted_ricci_integral_le_of_minimising_geodesic
-    (I := I) g h.1 gamma hL hgamma_smooth
+    (I := I) g gamma hL hgamma_smooth
       (hgamma_geo.isGeodesicOn (Set.Icc 0 L)) hgamma_min
       (fun t _ => hgamma_unit t) phi hphi hphi_zero hphi_end
   have hn_one : 0 ≤ (Module.finrank Real E : Real) - 1 := by

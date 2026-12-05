@@ -176,7 +176,7 @@ private theorem ae_lower_source_of_weak_derivatives
     have he : (fun x => W i (t, x)) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
   have hU₀weak : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun x => W k (t, x)) (fun x => U₀ (t, x)) Ω₀ := by
     have ht := ae_restrict_of_ae (s := Icc t₀ t₁)
@@ -324,7 +324,7 @@ private theorem ae_divergence_source_of_weak_derivatives
     have he : (fun x => W i (t, x)) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) :=
       Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j he.symm ht
   let DA := fun i j (p : ℝ × EuStd) =>
     fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single k 1)
   have hDA (i j) : MemLp (DA i j) ∞ ν := by
