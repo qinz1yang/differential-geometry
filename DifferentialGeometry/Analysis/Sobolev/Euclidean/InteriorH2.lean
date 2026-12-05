@@ -76,7 +76,7 @@ theorem memWkp_two_two_of_uniform_diffQuot_bound
               eLpNorm_congr_ae heq
         _ ≤ ENNReal.ofReal (M i k) :=
           hM_bound i k h hh_pos (hh_le.trans hδ_le_h₀)
-    exact hasWeakPartialDeriv_of_diffQuot_uniform_bound_local
+    exact exists_memLp_hasWeakPartialDeriv_of_uniform_diffQuot_bound
       (d := d) hΩ hΩ'' hδ_pos hroom (hw_memLp i) k (hM_nn i k) hbound
   have hu_memLp : MemLp u 2 (volume.restrict Ω'') :=
     hu.1.mono_measure (Measure.restrict_mono_set volume (fun x hx => hsub (subset_closure hx)))

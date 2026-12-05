@@ -114,10 +114,6 @@ private theorem isProperMap_proj : IsProperMap R.proj := by
 theorem isCompact_tube {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.tube K) :=
   (R.isCompact_preimage_proj hK).image continuous_subtype_val
 
-theorem isCompact_tube_of_subset {K : Set R.Base} (hKc : IsCompact K)
-    : IsCompact (R.tube K) := by
-  exact R.isCompact_tube hKc
-
 theorem exists_tube_closure_subset (c : R.Base) {O : Set W.Carrier} (hO : IsOpen O)
     (hcO : R.fibre c ⊆ O) {V₀ : Set R.Base} (hV₀ : IsOpen V₀) (hc : c ∈ V₀) :
     ∃ V : Set R.Base, IsOpen V ∧ c ∈ V ∧ V ⊆ V₀ ∧ closure (R.tube V) ⊆ O ∩ R.tube V₀ := by

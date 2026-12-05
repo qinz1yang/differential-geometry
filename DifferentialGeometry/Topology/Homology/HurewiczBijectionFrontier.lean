@@ -173,7 +173,7 @@ theorem hurewicz_three_isomorphism_iff_frontier :
 
 theorem hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective :
     HurewiczTwoMultiplicative X :=
-  fun x c _hc => hurewicz_two_mul_of_liftedSquareCollapse_bijective x c
+  fun x c _hc => sphereHurewicz_two_mul x c
 
 theorem hurewiczTwoSphereGeneration_of_hurewiczTwoBijective [PathConnectedSpace X]
     (h : HurewiczTwoBijective X) (x : X) : HurewiczTwoSphereGeneration X := by

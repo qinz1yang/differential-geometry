@@ -133,11 +133,6 @@ theorem squareSphereFundamentalClass_ne_zero_of_surjective
   IsSphereHomologyGenerator.ne_zero 1
     ((isSphereHomologyGenerator_squareSphereFundamentalClass_iff_surjective hx).mpr hsurj)
 
-theorem hurewiczTwoMultiplicative_of_surjective_liftedSquareCollapse {X : Type u}
-    [TopologicalSpace X] :
-    HurewiczTwoMultiplicative X := by
-  exact fun x c _ => sphereHurewicz_two_mul x c
-
 theorem liftedSquareFundamentalChain_boundary_segments :
     (integralSingularChains (liftedSquare.{u})).d 2 1 liftedSquareFundamentalChain.{u} =
       singularChainImageGen 1 liftedSquareUp.{u}

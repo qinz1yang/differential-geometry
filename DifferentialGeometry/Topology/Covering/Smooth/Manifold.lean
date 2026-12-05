@@ -377,15 +377,6 @@ instance instT2Space :
     rintro z ⟨hzU, hzV⟩
     exact hUVdisj ⟨hzU, hzV⟩
 
-theorem fundamentalGroup_countable_of_secondCountable
-    (X : Type*) [TopologicalSpace X]
-    [SecondCountableTopology X]
-    [ConnectedSpace X] [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
-    (x : X) :
-    Countable (FundamentalGroup X x) := by
-  exact DifferentialGeometry.Topology.Covering.countable_fundamentalGroup X x
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem fibre_countable
     [SecondCountableTopology M]
@@ -398,7 +389,7 @@ theorem fibre_countable
     uc_pi1_countable_basis_refinement M
   have h_pi1_countable :
       Countable (FundamentalGroup M (default : M)) :=
-    fundamentalGroup_countable_of_secondCountable
+    Topology.Covering.countable_fundamentalGroup
       M default
   have : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   have hpath : Path (default : M) x := PathConnectedSpace.somePath default x

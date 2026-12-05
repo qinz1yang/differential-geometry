@@ -84,25 +84,6 @@ private theorem metric_ext
   subst hi
   rfl
 
-omit [T2Space M] [SigmaCompactSpace M] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] in
-theorem restrictSubset_pull
-    {U V : Opens M} (hVU : V ≤ U)
-    [T2Space U]
-    [T2Space V]
-    (g : SmoothRiemannianMetric I U) :
-    g.restrictOpenOfSubset (I := I) hVU =
-      Diffeomorph.pullbackMetric (I := I)
-        (g.restrictOpen (I := I) (nestedOpen (M := M) (U := U) (V := V)))
-        (flatNestedDiffeo (H := H) (I := I) (M := M) hVU) := by
-  apply metric_ext
-  intro x v w
-  rw [SmoothRiemannianMetric.restrictSubset_inner,
-    Diffeomorph.pullbackMetric_inner,
-    SmoothRiemannianMetric.restrictOpen_inner,
-    flatNested_mfderiv (I := I)]
-  rfl
-
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricDerivNorm_flat

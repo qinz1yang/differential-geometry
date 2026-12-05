@@ -393,16 +393,6 @@ theorem isPathConnected_level_of_noncritical_disk_coordinate
     (hf.mono ball_subset_closedBall) (fun p hp _ => hreg.contDiffAt (isOpen_ball.mem_nhds hp))
     (fun p hp _ => hdf p hp) hp hn ⟨hx, hfx⟩
 
-theorem isPathConnected_regular_level_on_ball_of_maximum_minimum_principle
-    {R : ℝ} (hR : 0 < R) {f : Plane → ℝ}
-    (hf : ContinuousOn f (closedBall (0 : Plane) R))
-    (hboundary : ∀ x ∈ sphere (0 : Plane) R, f x = x 0)
-    (hreg : ContDiffOn ℝ 1 f (ball (0 : Plane) R))
-    (hdf : ∀ p ∈ ball (0 : Plane) R, fderiv ℝ f p ≠ 0)
-    {c : ℝ} (hc : -R < c ∧ c < R) :
-    IsPathConnected (ball (0 : Plane) R ∩ {x | f x = c}) := by
-  exact isPathConnected_level_of_noncritical_disk_coordinate hR hf hboundary hreg hdf hc
-
 theorem isConnected_level_of_noncritical_disk_coordinate
     {R : ℝ} (hR : 0 < R) {f : Plane → ℝ}
     (hf : ContinuousOn f (closedBall (0 : Plane) R))

@@ -37,10 +37,6 @@ private theorem isCompact_preimage_proj {K : Set R.Base} (hK : IsCompact K) :
       refine ⟨R.neighborhood b, (R.neighborhood b).isOpen.mem_nhds (R.mem_neighborhood b), ?_⟩
       exact ⟨(R.trivialization b).toHomeomorph, fun x => R.projection_trivialization b x⟩) hK
 
-theorem isCompact_preimage_nbhd {K : Set R.Base} (hK : IsCompact K) :
-    IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
-  exact (R.isCompact_preimage_proj hK).image continuous_subtype_val
-
 theorem proj_proper {K : Set R.Base} (hK : IsCompact K) :
     IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) :=
   (R.isCompact_preimage_proj hK).image continuous_subtype_val

@@ -275,8 +275,4 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass_iff_isUnit :
     · exact Or.inl h
     · exact Or.inr h
 
-theorem hurewiczTwoMultiplicative_of_forall_exists_zsmul {Y : Type u} [TopologicalSpace Y] :
-    HurewiczTwoMultiplicative Y :=
-  hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective
-
 end DifferentialGeometry.Topology

@@ -54,7 +54,7 @@ theorem mem_realizationImage_iff_lensGauge_le_one {q : Euclidean3} : q ∈ reali
 
 theorem frontier_W : frontier realizationImage = {q | lensGauge q = 1} :=
   Subset.antisymm (frontier_le_subset_eq continuous_lensGauge continuous_const) fun _ hq =>
-    mem_frontier_sublevel (fun _ q ht => lensGauge_smul ht q) hq
+    mem_frontier_sublevel_of_positively_homogeneous (fun _ q ht => lensGauge_smul ht q) hq
 
 def lensProj (q : Euclidean3) : Euclidean3 := flatCLM (planarProjection q)
 
