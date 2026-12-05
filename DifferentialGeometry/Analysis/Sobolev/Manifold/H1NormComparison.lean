@@ -262,30 +262,15 @@ theorem norm_h1_le_of_metric_equiv_and_volume_le
     (u : SmoothScalarDirichlet q) (v : SmoothScalarDirichlet h)
     (huv : u.toFun = v.toFun) :
     ‖v‖ ≤ Real.sqrt (Cv.toReal * Cg) * ‖u‖ := by
-  by_cases hCv0 : Cv = 0
-  · subst Cv
-    have hvol0 : riemannianVolumeMeasure
-        (I := modelWithCornersEuclideanHalfSpace n) (M := M) h = 0 :=
-      le_antisymm (by simpa using hvol) bot_le
-    have hinner_zero : @inner ℝ _ _ v v = 0 := by
-      rw [InteriorSmoothScalar.inner_def]
-      unfold interiorSmoothScalarH1Inner
-      simp [hvol0]
-    have hsq : ‖v‖ ^ 2 = 0 := by
-      rw [v.norm_sq_eq_inner_self]
-      exact hinner_zero
-    have hnorm_zero : ‖v‖ = 0 := by
-      nlinarith [sq_nonneg ‖v‖]
-    rw [hnorm_zero]
-    simp
-  · let uh : SmoothScalarDirichlet h :=
-      DifferentialGeometry.Analysis.Parabolic.Dirichlet.rebaseSmoothScalarDirichlet h u
-    have huh : uh = v := by
-      ext x
-      exact congrFun huv x
-    have hnorm := DifferentialGeometry.Analysis.Parabolic.Dirichlet.norm_rebaseSmoothScalarDirichlet_le_aux
+  let uh : SmoothScalarDirichlet h :=
+    DifferentialGeometry.Analysis.Parabolic.Dirichlet.rebaseSmoothScalarDirichlet h u
+  have huh : uh = v := by
+    ext x
+    exact congrFun huv x
+  have hnorm :=
+    DifferentialGeometry.Analysis.Parabolic.Dirichlet.norm_rebaseSmoothScalarDirichlet_le_aux
       (q := q) h hCg hequiv Cv hCvtop hvol u
-    simpa only [uh, huh] using hnorm
+  simpa only [uh, huh] using hnorm
 
 end Sobolev
 end Analysis
