@@ -52,10 +52,9 @@ theorem
     homotopyTwo_subsingleton_of_sphereHurewiczTwoCanonical_of_noncompactPoincareDuality
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
-    (hTwo : SphereHurewiczTwoCanonical M) (x q : M)
+    (x q : M)
     (hpd : noncompactPoincareDualityTwoOne ({x}ᶜ : Set M)) :
     Subsingleton (HomotopyGroup (Fin 2) M q) := by
-  have _ := hTwo
   exact @homotopyTwo_subsingleton_of_homologyTwo M _ _
     (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd) q
 

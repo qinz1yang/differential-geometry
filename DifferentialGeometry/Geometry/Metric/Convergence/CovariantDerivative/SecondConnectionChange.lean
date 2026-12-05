@@ -70,7 +70,6 @@ private theorem field1_eq_mcd1
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem field2_eq_mcd2
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     (g₁ g₂ : SmoothRiemannianMetric I M) :
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂)
@@ -89,7 +88,6 @@ private theorem field2_eq_mcd2
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem nabla3_eq_mcd2
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     (g₁ g₂ : SmoothRiemannianMetric I M)
     (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin 3 → TangentSpace I x) :
@@ -110,8 +108,6 @@ private theorem nabla3_eq_mcd2
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem nabla4_eq_mcd3
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
     (g₁ g₂ : SmoothRiemannianMetric I M)
     (V : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin 4 → TangentSpace I x) :

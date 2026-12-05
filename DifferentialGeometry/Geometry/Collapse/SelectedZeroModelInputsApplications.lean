@@ -51,7 +51,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem model_data_of_sectional_nonneg {N : Type u} [mN : MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [SigmaCompactSpace N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
-    [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
     (gN : SmoothRiemannianMetric I N) (hgN : IsMetricNorm (I := I) gN)
     (hsec : ∀ x, SectionalBoundedBelowAt gN x 0) (n : N) :
     ProperSpace N ∧ fourPointComparison 0 (univ : Set N) ∧

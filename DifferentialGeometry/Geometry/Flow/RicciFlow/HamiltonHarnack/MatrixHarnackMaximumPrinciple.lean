@@ -4234,7 +4234,6 @@ private theorem hamiltonPAt_restrictOpen
     (g : SmoothRiemannianMetric I M) (O : TopologicalSpace.Opens M)
     [T2Space O] [BoundarylessManifold I O]
     [IsManifold I 1 O] [IsManifold I 2 O]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) O]
     (x : O) (A B C : TangentSpace I (x : M)) :
     hamiltonPAt (I := I) (g.restrictOpen (I := I) O) x
         ![(restrictOpenTangentEquiv (I := I) O x).symm A,
@@ -4296,7 +4295,6 @@ private theorem metricNabla2Ric_restrictOpen
     (g : SmoothRiemannianMetric I M) (O : TopologicalSpace.Opens M)
     [T2Space O] [BoundarylessManifold I O]
     [IsManifold I 1 O] [IsManifold I 2 O]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) O]
     (x : O) (A B C D : TangentSpace I (x : M)) :
     metricNabla2Ric (I := I) (M := O) (g.restrictOpen (I := I) O) x
         ![(restrictOpenTangentEquiv (I := I) O x).symm A,

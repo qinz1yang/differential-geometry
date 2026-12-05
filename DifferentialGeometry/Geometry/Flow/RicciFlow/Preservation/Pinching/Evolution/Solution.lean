@@ -96,7 +96,6 @@ theorem pinch_quotient_evolution_of_solution_sections
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
     (epsilon : Real)
     (hsetup : PinchEvolutionOn (I := I) (D := D) (flowG (I := I) S)

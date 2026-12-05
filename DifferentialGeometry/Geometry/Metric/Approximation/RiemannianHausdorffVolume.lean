@@ -502,7 +502,6 @@ open DifferentialGeometry.Geometry.Riemannian
 theorem normalizedHausdorffMeasure_eq_riemannianVolumeMeasure
     {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) :
     letI : MeasurableSpace M := borel M
     haveI : BorelSpace M := ⟨rfl⟩
@@ -516,7 +515,6 @@ theorem normalizedHausdorffMeasure_eq_riemannianVolumeMeasure
 theorem normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure
     {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) :
     letI : MeasurableSpace M := borel M

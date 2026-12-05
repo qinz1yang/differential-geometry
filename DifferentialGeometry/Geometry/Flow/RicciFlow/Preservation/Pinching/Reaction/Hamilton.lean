@@ -662,10 +662,10 @@ theorem quotient_heat_rhs_eq_pinch_evolution_rhs
     epsilon t x hscalar htfDiff hscalarDiff hgradScalarSq
 
 omit [Module.Finite ℝ E] in
+omit [IsManifold I 1 M] in
 theorem pinch_quotient_evolution_of_coupling_identity
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar ricciNormSq nablaRicNormSq gradScalarNormSq
       coupleSq Q : Real -> M -> Real)
@@ -729,7 +729,6 @@ theorem pinch_quotient_evolution_of_mixed_term_identity
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q : Real -> M -> Real)
     (Ric : Real -> (x : M) ->
@@ -824,7 +823,6 @@ theorem pinch_quotient_evolution_of_tensor_sections
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q : Real -> M -> Real)
     (RicSec : Real ->

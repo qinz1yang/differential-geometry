@@ -232,8 +232,8 @@ theorem geoEq_mapCross
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J 1 N] [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (t : ℝ)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
@@ -249,8 +249,8 @@ theorem geodesic_mapCross
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J 1 N] [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
     (hgeo : IsGeodesic (I := I)
@@ -264,8 +264,8 @@ theorem geodesicOn_mapCross
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J 1 N] [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (s : Set ℝ)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
@@ -280,8 +280,8 @@ theorem geodesicOn_mapLocal
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J 1 N] [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (s : Set ℝ) (hs : IsOpen s)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ gamma s)

@@ -39,7 +39,7 @@ omit [SigmaCompactSpace M] in
 theorem movingShiBoundOn_restrictOpen
     (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I 2 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U] [IsManifold I 2 U]
     (U₀ : Set M) (β ψ : ℝ) (Nord : ℕ) (KShi : ℝ) (V : Set U)
     (hV : ∀ x ∈ V, (x : M) ∈ U₀)
     (hShi : MovingShiBoundOn (I := I) U₀ β ψ gSeq Nord KShi) :

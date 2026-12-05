@@ -34,7 +34,6 @@ theorem eventually_ballVolume_two_lower_bound_of_pointedGHConverges
     [∀ n, ChartedSpace H (Z n)] [∀ n, IsManifold I ∞ (Z n)] [∀ n, SigmaCompactSpace (Z n)]
     [∀ n, RiemannianBundle (fun x : Z n ↦ TangentSpace I x)]
     [∀ n, IsRiemannianManifold I (Z n)]
-    [∀ n, IsContinuousRiemannianBundle E (fun x : Z n ↦ TangentSpace I x)]
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
     (hEnorm : ∀ n, IsMetricNorm (I := I) (M := Z n) (g n)) (hdim : Module.finrank ℝ E = 3)
     {p : ∀ n, Z n} {x : X} (hconv : DifferentialGeometry.MetricGeometry.PointedGHConverges p x)

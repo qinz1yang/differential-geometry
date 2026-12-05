@@ -213,7 +213,6 @@ theorem pairedAngleComparison_distanceCoordinates_volume_lower
     [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
     [MeasurableSpace M] [BorelSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (hdim : Module.finrank ℝ E = 3)

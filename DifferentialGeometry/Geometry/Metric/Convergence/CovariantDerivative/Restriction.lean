@@ -304,7 +304,7 @@ theorem ricCovTower_normSq0S_restrictOpen
     [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] [IsManifold I 2 M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I 2 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U] [IsManifold I 2 U]
     (s : ℕ) (x : U) :
     Tensor0SBundle.normSq0S (I := I) (g.restrictOpen (I := I) U) x (2 + s)
         (ricCovTower (I := I) (g.restrictOpen (I := I) U)

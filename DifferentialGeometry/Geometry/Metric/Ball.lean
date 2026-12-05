@@ -39,9 +39,7 @@ namespace DifferentialGeometry.Geometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_ball_eq_univ_of_compact_metric
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H]
-    {N : Type*} [MetricSpace N] [ChartedSpace H N]
+    {N : Type*} [MetricSpace N]
     [CompactSpace N] [Nonempty N]
     (n : N) (T : ℝ) :
     ∃ R : ℝ, T < R ∧ 0 < R ∧ (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | dist n y / R ≤ ρ} = Set.univ) ∧
