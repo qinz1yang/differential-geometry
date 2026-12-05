@@ -348,7 +348,7 @@ theorem convolution_fderiv_tendstoUniformlyOn_compact_family
     {K : Type*} [TopologicalSpace K] [CompactSpace K]
     {ι : Type*} {l : Filter ι} (φ : ι → ContDiffBump (0 : E))
     (hφ : Tendsto (fun i => (φ i).rOut) l (𝓝 0))
-    (f : K → E → F) (hf : Continuous (Function.uncurry f))
+    (f : K → E → F)
     (hf1 : ∀ k, ContDiff ℝ 1 (f k))
     (hdf : Continuous (fun p : K × E => fderiv ℝ (f p.1) p.2))
     {s : Set E} (hs : IsCompact s) :
@@ -356,7 +356,6 @@ theorem convolution_fderiv_tendstoUniformlyOn_compact_family
       (fun i (p : K × E) => fderiv ℝ
         ((φ i).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f p.1) p.2)
       (fun p : K × E => fderiv ℝ (f p.1) p.2) l (univ ×ˢ s) := by
-  let _ := hf
   have hmaps :
       (fun i (p : K × E) => fderiv ℝ
         ((φ i).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f p.1) p.2) =
@@ -444,10 +443,9 @@ theorem biLipschitz_integral_image
     {s : Set E} (hs : MeasurableSet s) {f : E → E} {L A : ℝ≥0}
     (hf : LipschitzOnWith L f s)
     (hinv : AntilipschitzWith A (fun x : s => f x)) (h : E → B)
-    (hh : IntegrableOn h (f '' s)) :
+    :
     ∫ x in f '' s, h x =
       ∫ x in s, |(fderivWithin ℝ f s x).det| • h (f x) := by
-  let _ := hh
   obtain ⟨g, hg, hfg⟩ := hf.extend_finite_dimension
   have himage : f '' s = g '' s := by
     ext y

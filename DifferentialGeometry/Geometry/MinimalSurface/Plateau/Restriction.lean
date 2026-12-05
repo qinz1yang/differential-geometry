@@ -84,10 +84,8 @@ theorem range_affineSubdisk {M : Type*} [TopologicalSpace M] {ρ : M → ℝ}
   nlinarith
 
 theorem affineSubdisk_comp {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
-    (f : C(M, N)) (q : C(closedDisk, M)) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    (f : C(M, N)) (q : C(closedDisk, M)) {r : ℝ} :
     affineSubdisk (f.comp q) 0 r = f.comp (affineSubdisk q 0 r) := by
-  have _ : 0 ≤ r := hr0
-  have _ : r ≤ 1 := hr1
   ext z
   rfl
 

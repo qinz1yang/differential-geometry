@@ -225,11 +225,10 @@ end Gluing
 section Model
 
 theorem frontier_union_eq_of_inter_eq_segment {K L : Set Plane} (hK : IsPLBall 2 K)
-    (hL : IsPLBall 2 L) (hKL : IsPLBall 2 (K ∪ L)) {p a : Plane} (hpa : p ≠ a)
+    (hL : IsPLBall 2 L) {p a : Plane} (hpa : p ≠ a)
     (hinter : K ∩ L = segment ℝ p a) (hsK : segment ℝ p a ⊆ frontier K)
     (hsL : segment ℝ p a ⊆ frontier L) :
     frontier (K ∪ L) = (frontier K ∪ frontier L) \ (segment ℝ p a \ {p, a}) := by
-  have _ := hKL
   obtain ⟨q, hq⟩ := hK
   obtain ⟨r, hr⟩ := hL
   have hγ := isPLHomeomorphOn_lineMap_Icc_segment hpa

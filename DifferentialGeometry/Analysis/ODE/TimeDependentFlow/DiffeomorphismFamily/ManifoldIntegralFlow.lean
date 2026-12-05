@@ -225,8 +225,8 @@ theorem exists_contMDiffOn_integralCurveFamily_of_extends_along
     (hv : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M =>
         (TotalSpace.mk' E q.2 (v q.1 q.2) : TangentBundle I M)))
-    {J : Set ℝ} (hJ : IsOpen J)
-    {γ : ℝ → M} (hγ : IsTimeDependentIntegralCurveOn (I := I) v γ J)
+    {J : Set ℝ}
+    {γ : ℝ → M}
     {p₀ : P} {V₀ : Set P} (hV₀ : IsOpen V₀) (hp₀ : p₀ ∈ V₀)
     {K₀ : Set ℝ} (hK₀ : IsOpen K₀) (hK₀c : IsPreconnected K₀)
     (hK₀J : K₀ ⊆ J)
@@ -263,8 +263,6 @@ theorem exists_contMDiffOn_integralCurveFamily_of_extends_along
       ∀ p ∈ V, ∀ s ∈ K₀, β p s = β₀ p s := by
   classical
   let _ := hv
-  let _ := hJ
-  let _ := hγ
   let Good : Set ℝ := {r | ∃ (V : Set P) (K : Set ℝ) (β : P → ℝ → M),
     IsOpen V ∧ p₀ ∈ V ∧ V ⊆ V₀ ∧ IsOpen K ∧ IsPreconnected K ∧ K₀ ⊆ K ∧
       r ∈ K ∧ K ⊆ J ∧

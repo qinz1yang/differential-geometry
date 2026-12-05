@@ -73,9 +73,7 @@ theorem local_chart_pulled
 
 theorem local_chart_pulled_manifold
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (hu_cs : HasCompactSupport u)
-    (hu_support : tsupport u ⊆ (chartAt H α).source)
+    {u : M → ℝ}
     (B : SmoothEllipticBilinearForm (Module.finrank ℝ E)
       (Set.univ : Set EuclN))
     {F : EuclN → ℝ}
@@ -104,9 +102,6 @@ theorem local_chart_pulled_manifold
                 ∂(volume : Measure EuclN) +
               ∫ x in Ω', (F x)^2 ∂(volume : Measure EuclN)) := by
   let _ := g
-  let _ := hu_smooth
-  let _ := hu_cs
-  let _ := hu_support
   exact local_chart_pulled (E := E)
     B h_weak hF_l2_local hΩ'' hΩ''_compact_closure
 

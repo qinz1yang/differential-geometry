@@ -544,9 +544,8 @@ theorem coreFun_one_comp_coreFun (s : I) (x : M) :
       shrinkTube_one_comp_shrinkTube]
   · rw [T.coreFun_eq_self_of_not_mem (p := (s, x)) fun a ha' => h ⟨a, ha'⟩]
 
-theorem coreFun_one_comp_coreFun_of_mem_puncturedCore {x : M} (hx : x ∈ T.puncturedCore)
+theorem coreFun_one_comp_coreFun_of_mem_puncturedCore {x : M}
     (s : I) : T.coreFun ((1 : I), T.coreFun (s, x)) = T.coreFun ((1 : I), x) := by
-  let _ := hx
   exact T.coreFun_one_comp_coreFun s x
 
 theorem continuous_tubeTime : Continuous fun z : TubeDomain => z.2.1 :=

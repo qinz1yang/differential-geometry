@@ -946,7 +946,7 @@ theorem ric_bound
     {K U : Set M} {β ψ : Real}
     {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
     {gRef : SmoothRiemannianMetric I M}
-    (hKc : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
+    (hU : IsOpen U) (hKU : K ⊆ U)
     (N : Nat) (hN : 1 <= N)
     (B : Real -> Real)
     (hequiv : MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
@@ -964,7 +964,6 @@ theorem ric_bound
             (Tensor0SBundle.normSq0S (I := I) gRef x (2 + N)
               (ricCovTower (I := I) (gSeq i t) gRef N x)) <=
             Cpp * metricCovDerivNorm (I := I) N (gSeq i t) gRef x + Cppp := by
-  have _ : IsCompact K := hKc
   let coeffs := ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi
   obtain ⟨hslope, hoffset⟩ :=
     ricCoeffs_nonneg (Module.finrank ℝ E) N Bmax Cg KShi hBmax1 hKShi0

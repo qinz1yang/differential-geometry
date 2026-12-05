@@ -83,10 +83,6 @@ theorem hurewicz_two_and_three_isomorphism_of_lowDegree
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
     (x : M) (hpd : noncompactPoincareDualityTwoOne ({x}ᶜ : Set M))
-    (hTwo : SphereHurewiczTwoCanonical M)
-    (hgen : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass)
-    (hgenThree : HurewiczThreeSphereGeneration M)
-    (hnullThree : HurewiczThreeSphereNullhomotopic M)
     (q : M) (c₂ : integralSingularHomology 2 (liftedHomotopySphere.{u} 1))
     (hc₂ : IsSphereHomologyGenerator 1 c₂)
     (c₃ : integralSingularHomology 3 (liftedHomotopySphere.{u} 2))
@@ -97,10 +93,6 @@ theorem hurewicz_two_and_three_isomorphism_of_lowDegree
     (Function.Bijective (sphereHurewicz 2 q c₃) ∧
       ∀ a b : HomotopyGroup (Fin 3) M q,
         sphereHurewicz 2 q c₃ (a * b) = sphereHurewicz 2 q c₃ a + sphereHurewicz 2 q c₃ b) := by
-  have _ := hTwo
-  have _ := hgen
-  have _ := hgenThree
-  have _ := hnullThree
   have hπ₂ : Subsingleton (HomotopyGroup (Fin 2) M q) :=
     @homotopyTwo_subsingleton_of_homologyTwo M _ _
       (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd) q

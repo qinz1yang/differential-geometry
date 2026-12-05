@@ -39,7 +39,6 @@ theorem not_nonempty_finiteControlledRadius_of_boundedAtDistanceShell
 
 theorem finite_horn_construction_of_realizedDistanceCurvatureEscapeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -52,9 +51,6 @@ theorem finite_horn_construction_of_realizedDistanceCurvatureEscapeShell
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth := by
-  let _ := hkappa
-  let _ := hsigma
-  let _ := hPhi
   obtain ⟨a, c, ha, ha', hc, hmain⟩ := h
   refine ⟨a, c, ha, ha', hc, fun alpha halpha hle collar hcol => ?_⟩
   obtain ⟨e, he, hstep⟩ := hmain alpha halpha hle collar hcol

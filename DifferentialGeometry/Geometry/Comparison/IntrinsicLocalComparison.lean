@@ -233,9 +233,8 @@ theorem exists_compact_closedBall_at_of_fourPointComparison
         eVariationOn c univ < ENNReal.ofReal (dist x y + η))
     {Ω : Set X} (hΩ : IsOpen Ω) (hcomp : fourPointComparison 1 Ω)
     (hcomplete : ∀ z ∈ Ω, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R))
-    {n : ℕ} (hn : 1 ≤ n) (hdim : dimH Ω ≤ n) {p : X} (hp : p ∈ Ω) :
+    {n : ℕ} (hdim : dimH Ω ≤ n) {p : X} (hp : p ∈ Ω) :
     ∃ s : ℝ, 0 < s ∧ closedBall p s ⊆ Ω ∧ IsCompact (closedBall p s) := by
-  have _ : 1 ≤ n := hn
   exact exists_compact_closedBall_of_local_rough_dimension
     hcurves hΩ hcomp hcomplete hdim hp
 

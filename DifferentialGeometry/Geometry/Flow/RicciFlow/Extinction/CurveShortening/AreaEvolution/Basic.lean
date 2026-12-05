@@ -573,8 +573,7 @@ theorem rfs_csf_boundary_isotopy (γ : ℝ → ContinuousFreeLoop M)
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_area_error (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc a b))
-    (hi : c.ImmersedOn (I := I) (Icc a b))
+    (c : CurveMap M)
     (hintegrand : ContinuousOn (fun p : ℝ × ℝ =>
       Real.sqrt (c.normSq B.family.metric
           (c.normalVelocityError B.family.metric (Icc a b)) p.1 p.2) *
@@ -583,8 +582,6 @@ theorem rfs_csf_area_error (B : RicciBackground (I := I) (M := M) D a b)
     ContinuousOn (c.areaError B.family.metric (Icc a b)) (Icc a b) ∧
       ∀ α : ℝ → ℝ → ℝ, c.IsGeometricSolutionOn B.family.metric (Icc a b) α →
         ∀ t ∈ Icc a b, c.areaError B.family.metric (Icc a b) t = 0 := by
-  let _ := hc
-  let _ := hi
   refine ⟨?_, ?_⟩
   · refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
       (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)

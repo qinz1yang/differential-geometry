@@ -554,8 +554,8 @@ lemma sq_diffQuot_le_integral_sq_partialDeriv
 omit [NeZero d] in
 lemma sq_diffQuot_le_integral_indicator
     {v : E → ℝ} (hv : ContDiff ℝ 1 v) (i : Fin d) {h : ℝ} (hh : h ≠ 0)
-    {Ω : Set E} (hΩ : MeasurableSet Ω)
-    {Ω' : Set E} (hΩ' : MeasurableSet Ω')
+    {Ω : Set E}
+    {Ω' : Set E}
     (h_admissible : ∀ x ∈ Ω', ∀ s ∈ Set.Ioc (0 : ℝ) 1,
       x + (s * h) • EuclideanSpace.single i 1 ∈ Ω)
     (x : E) (hx : x ∈ Ω') :
@@ -563,8 +563,6 @@ lemma sq_diffQuot_le_integral_indicator
       ∫ s in Set.Ioc (0 : ℝ) 1,
         Ω.indicator (fun y => ((fderiv ℝ v y) (EuclideanSpace.single i 1)) ^ 2)
           (x + (s * h) • EuclideanSpace.single i 1) := by
-  let _ := hΩ
-  let _ := hΩ'
   have hbase :
       (diffQuot i h v x) ^ 2 ≤
         ∫ s in Set.Ioc (0 : ℝ) 1,

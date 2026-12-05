@@ -152,7 +152,6 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushed_memWkp_three_two_of_laplacianDomainPow_two
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (h_chartPushed_memWkp_three_two :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 3 2
@@ -170,7 +169,6 @@ theorem chartPushed_memWkp_three_two_of_laplacianDomainPow_two
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) := by
-  let _ := hu_h
   exact h_chartPushed_memWkp_three_two
 
 end ChartPushedMemWkpThree

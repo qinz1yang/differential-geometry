@@ -157,7 +157,6 @@ theorem morrey_holder_representative_halfSpace_interior
     {x₀ : E} {R : ℝ} (hR : 0 < R)
     (hx₀ : R ≤ x₀ 0)
     {Ω : Set E}
-    (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen Ω)
     (h_ball_sub : Metric.ball x₀ R ⊆ Ω)
     {u : E → ℝ}
     (hu : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
@@ -171,7 +170,6 @@ theorem morrey_holder_representative_halfSpace_interior
             DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace,
         ‖ũ x - ũ y‖ ≤ C * (dist x y) ^ (1 - (d : ℝ) / p) * G) := by
   classical
-  have _ := hΩ
   have h_ball_sub_int :
       Metric.ball x₀ R ⊆
         DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω :=
@@ -204,7 +202,6 @@ theorem morrey_sup_bound_halfSpace_interior
     {x₀ : E} {R : ℝ} (hR : 0 < R)
     (hx₀ : R ≤ x₀ 0)
     {Ω : Set E}
-    (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen Ω)
     (h_ball_sub : Metric.ball x₀ R ⊆ Ω)
     {u : E → ℝ}
     (hu : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
@@ -216,7 +213,6 @@ theorem morrey_sup_bound_halfSpace_interior
             DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace,
         ‖ũ x‖ ≤ C * (Nu + G)) := by
   classical
-  have _ := hΩ
   have h_ball_sub_int :
       Metric.ball x₀ R ⊆
         DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω :=

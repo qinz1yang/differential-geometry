@@ -444,12 +444,11 @@ theorem mfderiv_le_neg_inner_add_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {Y : Set M} (hY : IsClosed Y) (hYne : Y.Nonempty) {F : M → ℝ} {x : M} (hx : x ∉ Y)
+    {Y : Set M} (hY : IsClosed Y) {F : M → ℝ} {x : M} (hx : x ∉ Y)
     (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F x) {L : ℝ} (hL : 0 ≤ L)
     (hlip : ∀ y, |(F y - Metric.infDist y Y) - (F x - Metric.infDist x Y)| ≤ L * dist y x)
     {v : TangentSpace I x} (hv : v ∈ finiteMinimizingDirectionsTo g Y x) (w : E) :
     mvfderiv (I := I) F x w ≤ -g.inner x v w + L * finiteMetricSeminormAt g x w := by
-  have _ := hYne
   have h := DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_add_inner_le_of_lipschitz_infDist
     (g := g) (r := r) hr hnorm hY hx hF hL hlip hv (w := w)
   have h1 := (abs_le.mp h).2

@@ -236,13 +236,12 @@ theorem exists_uniform_redVolume_gt_half
     [ConnectedSpace M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
-    (a b rho : Real) (hab : a ≤ b) (hrho : 0 < rho)
+    (a b rho : Real) (hrho : 0 < rho)
     (hreg : ∀ T ∈ Icc a b, Icc (T - rho) T ⊆ D.regular) :
     ∃ tau₀ : Real, 0 < tau₀ ∧ tau₀ < rho ∧
       ∀ T ∈ Icc a b, ∀ x : M, ∀ tau : Real,
         0 < tau → tau ≤ tau₀ →
           (1 / 2 : ENNReal) < redVolume S T x tau := by
-  have _ : a ≤ b := hab
   have hhalf : (1 / 2 : ℝ≥0∞) < 1 := by
     simpa only [one_div] using ENNReal.one_half_lt_one
   have hlsc : ∀ τ, 0 < τ → τ < rho → ∀ p ∈ Icc a b ×ˢ (univ : Set M),

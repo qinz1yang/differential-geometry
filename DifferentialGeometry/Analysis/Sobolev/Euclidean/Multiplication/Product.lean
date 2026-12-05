@@ -214,7 +214,7 @@ theorem wkpNorm_mul_le_zero
     hu_bound hv_bound
 
 theorem wkpNorm_mul_le
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) :
     ∃ B : ℝ, 0 ≤ B ∧
       ∀ {u v : E → ℝ} {uMax vMax : ℝ},
@@ -226,7 +226,6 @@ theorem wkpNorm_mul_le
           ENNReal.ofReal vMax * iteratedWeakSobolevNorm 1 p u Ω +
           ENNReal.ofReal uMax * iteratedWeakSobolevNorm 1 p v Ω +
           ENNReal.ofReal (B * uMax * vMax) := by
-  let _ := hp_top
   refine ⟨0, le_rfl, ?_⟩
   intro u v uMax vMax huMax hvMax hu hv hu_bound hv_bound huK hvK
   simpa only [zero_mul, ENNReal.ofReal_zero, add_zero] using

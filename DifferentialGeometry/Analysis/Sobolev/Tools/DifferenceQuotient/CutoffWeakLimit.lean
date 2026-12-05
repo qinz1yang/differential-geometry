@@ -21,7 +21,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 theorem hasWeakPartialDeriv_of_cutoff_diffQuot_uniform_bound
     {Ω Ω₀ : Set E} (hΩ : IsOpen Ω) (hΩ₀ : IsOpen Ω₀)
     (u : Lp ℝ 2 (volume.restrict Ω))
-    {η : E → ℝ} (hη : MemLp η ∞ volume) (hηc : HasCompactSupport η)
+    {η : E → ℝ} (hη : MemLp η ∞ volume)
     (hηone : ∀ z ∈ Ω₀, η z = 1)
     (k : Fin d) {δ C : ℝ} (hδ : 0 < δ)
     (hroom : cthickening δ (tsupport η) ⊆ Ω)
@@ -30,7 +30,6 @@ theorem hasWeakPartialDeriv_of_cutoff_diffQuot_uniform_bound
     ∃ v : E → ℝ, MemLp v 2 (volume.restrict Ω₀) ∧
       DeGiorgi.HasWeakPartialDeriv k v u Ω₀ ∧
       eLpNorm v 2 (volume.restrict Ω₀) ≤ ENNReal.ofReal (Real.sqrt C) := by
-  let _ := hηc
   have hsub : closure Ω₀ ⊆ tsupport η := by
     apply closure_minimal _ (isClosed_tsupport η)
     intro z hz

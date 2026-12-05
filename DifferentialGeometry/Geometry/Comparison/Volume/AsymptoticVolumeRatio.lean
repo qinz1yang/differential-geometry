@@ -252,7 +252,7 @@ theorem ballVolume_lower_of_le_asymptoticVolumeRatio
 theorem nonnegativeRicciAVR [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (hn : 2 ≤ Module.finrank ℝ E)
+    (p : M)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     (∀ ⦃r R : ℝ⦄, 0 < r → r ≤ R →
         ballVolume g p R / ENNReal.ofReal (R ^ Module.finrank ℝ E) ≤
@@ -272,7 +272,6 @@ theorem nonnegativeRicciAVR [ConnectedSpace M] [CompleteSpace M]
           (euclideanUnitBallVolume (Module.finrank ℝ E) *
             R ^ Module.finrank ℝ E) ≤
         ballVolume g p R := by
-  have _ := hn
   refine ⟨?_, ?_, ?_, tendsto_normalizedBallVolume_atTop g hEnorm p hRic,
     asymptoticVolumeRatio_mem_Icc g hEnorm p hRic, ?_⟩
   · intro r R hr hrR

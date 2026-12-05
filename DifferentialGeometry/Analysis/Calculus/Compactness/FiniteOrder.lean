@@ -18,7 +18,7 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives
     (hg : ∀ i, ContDiffOn ℝ (K : WithTop ℕ∞) (g i) U)
     (hjets : ∀ q : ℕ, q ≤ K → ∀ S : Set E, IsCompact S → S ⊆ U →
       ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ S, ‖iteratedFDeriv ℝ q (g i) x‖ ≤ C)
-    (lower upper : ℝ) (hlower : 0 < lower)
+    (lower upper : ℝ)
     (hsymm : ∀ i x, x ∈ U → ∀ v w, g i x v w = g i x w v)
     (helliptic : ∀ i x, x ∈ U → ∀ v,
       lower * ‖v‖ ^ 2 ≤ g i x v v ∧ g i x v v ≤ upper * ‖v‖ ^ 2) :
@@ -30,7 +30,6 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives
       (∀ x ∈ U, ∀ v,
         lower * ‖v‖ ^ 2 ≤ gLimit x v v ∧ gLimit x v v ≤ upper * ‖v‖ ^ 2) := by
   have _ : IsComplete (Set.univ : Set E) := isComplete_univ
-  have _ : 0 < lower := hlower
   exact exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le K hK hU g hg hjets
     lower upper hsymm helliptic
 

@@ -284,10 +284,10 @@ theorem rfs_preparedFamilyFlowData_of_windowExtension
 
 theorem rfs_family_deformation_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (hdim : Module.finrank ℝ E = 3) {d : ℕ}
+    {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2))
-    (epsilon ell : ℝ) (hepsilon : 0 < epsilon) (hell : 0 < ell)
+    (epsilon ell : ℝ) (hepsilon : 0 < epsilon)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
     (hAinit : 0 ≤ Ainit)
     (hprepared : PreparedFamilyApproximation B e Γ L₀ Theta₀ Ainit)
@@ -337,8 +337,6 @@ theorem rfs_family_deformation_of_windowExtension
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
             Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
               affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
-  let _ := hdim
-  let _ := hell
   exact rfs_family_deformation_of_input B e Γ epsilon ell hepsilon
     ⟨L₀, Theta₀, Ainit, hL₀, hTheta₀, hAinit, hprepared,
       rfs_preparedFamilyFlowData_of_windowExtension B e L₀ Theta₀ omega hinitial hrampcont

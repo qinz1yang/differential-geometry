@@ -17,11 +17,8 @@ theorem IsMinimizer.prefix {X : Type*} {L : (ℝ → X) → ℝ → ℝ → ℝ}
     (hspliceL : ∀ δ, L (splice δ γ τ) 0 σ = L δ 0 τ + L γ τ σ)
     (haddγ : L γ 0 τ + L γ τ σ = L γ 0 σ)
     (hmin : ∀ δ, δ 0 = γ 0 → δ σ = γ σ → L γ 0 σ ≤ L δ 0 σ)
-    (hbdd : BddBelow {r : ℝ | ∃ δ, δ 0 = γ 0 ∧ δ τ = γ τ ∧ L δ 0 τ = r})
-    (hτ : 0 < τ) (hτσ : τ ≤ σ) :
+    (hτσ : τ ≤ σ) :
     ∀ δ, δ 0 = γ 0 → δ τ = γ τ → L γ 0 τ ≤ L δ 0 τ := by
-  have _ := hbdd
-  have _ := hτ
   have := hτσ
   intro δ hδ0 hδτ
   have h := hmin (splice δ γ τ) (hsplice0 δ) (hspliceσ δ)

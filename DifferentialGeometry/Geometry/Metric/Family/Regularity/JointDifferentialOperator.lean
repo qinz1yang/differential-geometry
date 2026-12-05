@@ -81,17 +81,15 @@ theorem chartGram_jet_continuousOn_of_contMDiffOn
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
-      (J ×ˢ (Set.univ : Set M))) (hJ : UniqueDiffOn Real J)
+      (J ×ˢ (Set.univ : Set M)))
     (α : M) {S : Set (Real × M)}
     (hS : S ⊆ J ×ˢ chartLeviCivitaGoodSet (I := I) α)
-    (k : Nat) (hk : k ≤ 2) (i j : Fin (Module.finrank Real E)) :
+    (k : Nat) (i j : Fin (Module.finrank Real E)) :
     ContinuousOn
       (fun q : Real × M =>
         iteratedFDeriv Real k
           (chartGramOnE (I := I) (g q.1) α i j)
           (extChartAt I α q.2)) S := by
-  have _ : UniqueDiffOn ℝ J := hJ
-  have _ : k ≤ 2 := hk
   have hF := chartGramOnE_contDiffOn_of_contMDiffOn (I := I) g hg α i j
   have hcore := (DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn
     (G := fun t y => chartGramOnE (I := I) (g t) α i j y)

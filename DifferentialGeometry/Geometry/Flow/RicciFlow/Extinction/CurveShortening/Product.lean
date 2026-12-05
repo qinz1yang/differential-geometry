@@ -397,13 +397,12 @@ theorem ProductCurve.cover_spatial_derivative (c : ProductCurve M) (J : Set ℝ)
 omit [CompleteSpace E] in
 theorem ProductCurve.cover_covariantDerivative [T2Space M] (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (V : c.Field (I := I))
+    (J : Set ℝ) (V : c.Field (I := I))
     (hV : ∀ t ∈ J, ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun x => (⟨c.coverLift x t, V x t⟩ : TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))))
     (x t : ℝ) (ht : t ∈ J) (hint : I.IsInteriorPoint (c.projection.lift x t)) :
     covDerivAlong (coverProductMetric (g t) lambda hlambda) (fun z => c.coverLift z t)
       (fun z => V z t) x = c.Dx g V x t := by
-  let _ := hc
   have hsec : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun z => (⟨c.coverLift z t, V z t⟩ :
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) x :=

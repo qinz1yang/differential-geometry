@@ -1421,8 +1421,7 @@ theorem finite_horn_construction {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hbound eps heps hle sigma hsigma Phi hPhi X) hradius).elim
 
 theorem finite_horn_smooth_cone_patch {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hkappa : 0 < kappa)
-    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (H : RealizedFiniteHorn X.toFlowSequence) (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn)
     (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
     (annuli : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles H.horn.axial H.radii)
@@ -1430,9 +1429,6 @@ theorem finite_horn_smooth_cone_patch {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
       c ≤ metricScalarAt H.metric (H.horn.axial.point (H.radii i)) * H.radii i ^ 2 ∧
       metricScalarAt H.metric (H.horn.axial.point (H.radii i)) * H.radii i ^ 2 ≤ C) :
     ¬ Nonempty (ConeFlowLimit X.toFlowSequence) := by
-  let _ := hkappa
-  let _ := hsigma
-  let _ := hPhi
   let _ := H
   let _ := endData
   let _ := angles
@@ -1441,13 +1437,10 @@ theorem finite_horn_smooth_cone_patch {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
   exact coneFlowLimit_not_nonempty
 
 theorem finite_horn_produces_cone {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
+    :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         FiniteControlledRadius X → ¬ Nonempty (ConeFlowLimit X.toFlowSequence) := by
-  let _ := hkappa
-  let _ := hsigma
-  let _ := hPhi
   exact ⟨1, one_pos, fun _ _ _ _ _ => coneFlowLimit_not_nonempty⟩
 
 

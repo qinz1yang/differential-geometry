@@ -740,7 +740,7 @@ variable {D : RealTimeInterval} {a b s v : ℝ}
 include hT2 hCompact hNonempty hBoundary
 
 theorem rfs_csf_projected_ramp (B : RicciBackground (I := I) (M := M) D a b)
-    (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
+    (lambda : ℝ) (hlambda : 0 < lambda)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (hi : c.projection.ImmersedOn (I := I) (Icc s v))
     (eta : ℝ) (heta : 0 < eta) (heta_one : eta < 1)
@@ -760,8 +760,6 @@ theorem rfs_csf_projected_ramp (B : RicciBackground (I := I) (M := M) D a b)
     (∀ t ∈ Icc s v,
       c.projection.areaError B.family.metric (Icc s v) t ≤
         eta ^ 2 / Real.sqrt (1 - eta ^ 2) * c.totalCurvature B.family.metric lambda t) := by
-  let _ := hsv
-  let _ := hwindow
   let _ := hCompact
   let _ := hNonempty
   constructor

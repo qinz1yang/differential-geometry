@@ -132,13 +132,12 @@ theorem rfs_csf_boundary_isotopy_of_velocityExtension_exists
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t))
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) (hab : a < b) :
+    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) :
       ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I M M ∞,
         ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : M × ℝ => Φ p.2 p.1)
           (univ ×ˢ (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
         (∀ p, Φ t₀ p = p) ∧
         ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z := by
-  let _ := hab
   exact rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀ (hvel a b γ hγ hi hemb)
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
