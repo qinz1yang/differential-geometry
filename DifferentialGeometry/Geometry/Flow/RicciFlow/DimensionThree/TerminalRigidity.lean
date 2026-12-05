@@ -106,16 +106,11 @@ private theorem metric_inner_eq_affine_ricci_model
   have hmid : (a+b)/2 ∈ Ioo a b := ⟨by linarith, by linarith⟩
   have hr := curvatureOperatorImageAt_finrank_eq_one_of_terminal_rank_one S hS hdim
     hcar hreg hR (fun t ht => hcomplete t ⟨ht.1,ht.2.le⟩) hbound x₀ hrank
-  obtain ⟨N, htop, hcs, hman, ht2, hSigma, h, Phi, hconn, hsimply, hp⟩ :=
+  obtain ⟨N, _htop, _hcs, _hman, _ht2, _hSigma, h, Phi, hconn, hsimply, hp⟩ :=
     exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one S hS hcar hreg
       hmid (hcomplete _ ⟨hmid.1,hmid.2.le⟩)
       (fun t ht => hR t (Ioo_subset_Icc_self ht))
       (fun t ht => hr t ⟨ht.1,ht.2.le⟩)
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hSigma
   let _ : ConnectedSpace N := hconn
   let P := S.pullback Phi
   have hP : IsSolutionOn P := hS.pullback S Phi
@@ -194,11 +189,8 @@ theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let L : E ≃L[ℝ] MorseModel 3 := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [MorseModel, Module.finrank_fin_fun] using hdim)
-  obtain ⟨P, htopP, hcsP, hmanP, ⟨e⟩⟩ :=
+  obtain ⟨P, _htopP, _hcsP, _hmanP, ⟨e⟩⟩ :=
     DifferentialGeometry.Manifold.exists_small_diffeomorph (M := M) (I := I) L
-  let _ := htopP
-  let _ := hcsP
-  let _ := hmanP
   let _ : T2Space P := e.toHomeomorph.isEmbedding.t2Space
   let _ : SigmaCompactSpace P := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let _ : SimplyConnectedSpace P := e.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace

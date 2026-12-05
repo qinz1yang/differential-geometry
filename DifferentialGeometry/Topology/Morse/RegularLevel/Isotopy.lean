@@ -80,8 +80,6 @@ theorem exists_diffeomorph_sublevel_of_regularFamily
       (SublevelSpace (fun x : M => F x 0) 0) _ hcs₁
       (SublevelSpace (fun x : M => F x 1) 0) _ hcs₂ (⊤ : ℕ∞)) := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   rcases exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀ hstrip hreg D hDcl
     hDsep hDsign with
     ⟨Φ, Ψ, hΦsm, hΨsm, hDfix, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,

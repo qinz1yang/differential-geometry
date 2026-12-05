@@ -116,9 +116,7 @@ theorem isSmoothEmbedding_val_comp_of_core {k : SurfaceModel} {X : Type u} [Topo
     IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model B.kind) ∞
       (fun x => (g x).val) := by
   refine ⟨?_, Topology.IsEmbedding.subtypeVal.comp hg.isEmbedding⟩
-  obtain ⟨F, hFadd, hFspace, hF⟩ := hg.isImmersion
-  let _ := hFadd
-  let _ := hFspace
+  obtain ⟨F, _hFadd, _hFspace, hF⟩ := hg.isImmersion
   have hcont : Continuous fun x => (g x).val :=
     continuous_subtype_val.comp hg.isEmbedding.continuous
   refine IsImmersionOfComplement.isImmersion (F := F × PUnit.{1}) fun x => ?_

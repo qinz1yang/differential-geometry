@@ -491,12 +491,10 @@ theorem mostow_prasad_rigidity
     change FundamentalGroup.mapOfEq u.toFun rfl γ = FundamentalGroup.map u.toFun x₀ γ
     rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
     rfl
-  obtain ⟨hfdρ, hcvρ⟩ :=
+  obtain ⟨_hfdρ, hcvρ⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover g hg κ hκ x₀ hsecg hvolg iM
-  obtain ⟨hfdσ, hcvσ⟩ :=
+  obtain ⟨_hfdσ, hcvσ⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover h hh κ hκ (u x₀) hsech hvolh iN
-  let _ := hfdρ
-  let _ := hfdσ
   obtain ⟨e, _, he⟩ := Hyperboloid.exists_equivariant_isometry_of_projective_lattice_isomorphism
     ρ σ hρ hσ φ (isDiscrete_projective_range ρ) (isDiscrete_projective_range σ) hcvρ hcvσ
   let p := normalizedUniversalCoverQuotientHomeomorph g hg κ hκ x₀ hsecg iM

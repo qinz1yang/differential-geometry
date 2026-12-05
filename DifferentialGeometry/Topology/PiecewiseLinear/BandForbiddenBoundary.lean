@@ -57,8 +57,7 @@ theorem band_forbidden_boundary
   have hendsD : Pg e i ∪ Pg e j ⊆ D := union_subset hD.first_subset hD.second_subset
   have hJdis : Disjoint (Pg e i ∪ Pg e j) (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) :=
     disjoint_interior_frontier.mono (hendsD.trans (hDT.trans inter_subset_right)) hrims
-  obtain ⟨hc⟩ := hcellA.nonempty_chartedSpace_boundary
-  let _ := hc
+  obtain ⟨_hc⟩ := hcellA.nonempty_chartedSpace_boundary
   have hFrim : Disjoint F (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) := by
     rw [image_union] at hJdis ⊢
     exact hF.disjoint_ends_of_subset_within hannA hAB hFA hJdis

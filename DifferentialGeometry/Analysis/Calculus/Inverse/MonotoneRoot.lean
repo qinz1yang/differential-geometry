@@ -120,13 +120,12 @@ theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} 
   push Not at hc
   have hLL : -L ≤ L := by linarith
   let s : Set ℝ := {t | t ∈ Icc (-L) L ∧ g t ∈ Ioo (-c) c}
-  have hs : s.OrdConnected := by
+  have _hs : s.OrdConnected := by
     refine ⟨fun _ hx _ hy t ht => ⟨⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩, ?_, ?_⟩⟩
     · exact lt_of_lt_of_le hx.2.1
         (hmono.monotoneOn hx.1 ⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩ ht.1)
     · exact lt_of_le_of_lt
         (hmono.monotoneOn ⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩ hy.1 ht.2) hy.2.2
-  have _ := hs
   let φ : s → Ioo (-c) c := fun t => ⟨g t, t.2.2⟩
   have hφmono : StrictMono φ := fun a b hab => hmono a.2.1 b.2.1 hab
   have hφsurj : Surjective φ := by

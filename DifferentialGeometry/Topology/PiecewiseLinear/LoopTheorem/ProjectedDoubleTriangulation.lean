@@ -47,8 +47,7 @@ theorem IsPolyhedron.exists_simplicialComplex_affineInvolution_relative
     rintro (_ | j)
     · exact hP
     · exact hC j
-  obtain ⟨ι, hι, l, hl⟩ := exists_isCellClosed_of_forall_isPolyhedron Q hQ
-  let _ := hι
+  obtain ⟨ι, _hι, l, hl⟩ := exists_isCellClosed_of_forall_isPolyhedron Q hQ
   let m : ι ⊕ ι → E →ᵃ[ℝ] ℝ := Sum.elim l (fun i => (l i).comp A)
   let r : (ι ⊕ ι → SignType) → (ι ⊕ ι → SignType) := fun σ => σ ∘ Sum.swap
   have hrr (σ : ι ⊕ ι → SignType) : r (r σ) = σ := by

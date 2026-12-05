@@ -267,8 +267,8 @@ theorem localIso_rigid
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
     [T2Space (TangentBundle I M)] [T2Space (TangentBundle J N)]
-    [hManifoldM : IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [hManifoldN : IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
     (g : SmoothRiemannianMetric I M)
     (g' : SmoothRiemannianMetric J N)
     {f₁ f₂ : M → N}
@@ -283,8 +283,6 @@ theorem localIso_rigid
     (p : M) (hp : f₁ p = f₂ p)
     (hdp : mfderiv I J f₁ p = mfderiv I J f₂ p) :
     f₁ = f₂ := by
-  let _ := hManifoldM
-  let _ := hManifoldN
   apply DifferentialGeometry.Topology.Manifold.eq_of_preconnected_of_locally_eq_of_eq_mfderiv
     (I := I) (J := J)
     (hld₁.contMDiff.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞))

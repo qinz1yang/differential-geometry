@@ -309,7 +309,7 @@ theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
   let _ := a.totalSpaceTopology
   let _ := a.toFiberBundle
   let _ := a.toVectorBundle
-  have ha : a.IsContMDiff 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ) ∞ := by
+  have _ha : a.IsContMDiff 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ) ∞ := by
     constructor
     rintro _ ⟨p, rfl⟩ _ ⟨p', rfl⟩
     let D := normalFrameData g hEnorm hconv hB
@@ -319,7 +319,6 @@ theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
         (embeddedSlice_inclusion_contMDiff hS q)).contMDiffWithinAt
     · intro q hq v
       exact (D p).transition_eq_coordChange hB (D p') q hq.1 hq.2 v
-  let _ := ha
   exact a.contMDiffVectorBundle 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)
 
 theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)

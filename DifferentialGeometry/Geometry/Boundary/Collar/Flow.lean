@@ -184,7 +184,7 @@ theorem boundary_flow_injective
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M] [T2Space M]
+    [HasSmoothBoundary E H I] [IsManifold I ∞ M] [T2Space M]
     {V : (y : M) → TangentSpace I y}
     (hV : ContMDiff I I.tangent ∞
       (fun y => (⟨y, V y⟩ : TangentBundle I M)))
@@ -194,7 +194,6 @@ theorem boundary_flow_injective
     (hi : ∀ y ∈ U, ∀ t ∈ Ioc (0 : ℝ) ε, I.IsInteriorPoint (F (y, t))) :
     Injective (fun q : BoundaryManifold I M × Icc (0 : ℝ) ε =>
       F ((q.1 : M), (q.2 : ℝ))) := by
-  have _ := hI
   rintro ⟨p, t⟩ ⟨q, s⟩ he
   have hts : (t : ℝ) = s := le_antisymm
     (time_le_of_boundary_flow_eq I hV hzero hcurve hi (hKU p.2) (hKU q.2) q.2 t.2 s.2 he)

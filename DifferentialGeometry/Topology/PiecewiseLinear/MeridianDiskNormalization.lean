@@ -1350,10 +1350,9 @@ theorem exists_innermost_disk_of_lateral_arc_family
       F ∩ (⋃ j, T j) = T i ∧ ∀ j, j ≠ i → Disjoint F (T j) := by
   classical
   let R := {i : ι | Disjoint (T i) (P ×ˢ ({a} : Set ℝ))}
-  have hRne : Nonempty R := by
+  have _hRne : Nonempty R := by
     obtain ⟨i, hi⟩ := hreturn
     exact ⟨⟨i, hi⟩⟩
-  let _ := hRne
   have hRends (i : R) : T i.val ∩ ((r '' stdSimplexBoundary 2) ×ˢ ({b} : Set ℝ)) =
       {γ i.val 0, γ i.val 1} := by
     rw [← hends i.val, inter_union_distrib_left,

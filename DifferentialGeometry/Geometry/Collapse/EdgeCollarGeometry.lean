@@ -164,11 +164,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
       (fun n => (c n).split) hbs
   let _ := mN
   let _ := cN
-  have _ := hMN
-  have _ := hprop
-  have _ := hconn
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
-  have _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   let _ := mW
   have _ : CompleteSpace N := complete_of_proper
   have _ : SecondCountableTopology N := secondCountable_of_proper
@@ -185,7 +181,6 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
     ExactSplitting.exists_productChart_of_metricSplitting G' hk2 hGnorm (fun x u w => hsecG x u w) oN e
   let _ := mS
   let _ := cS
-  have _ := iS
   let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ0.toRiemannianMetric⟩
   obtain ⟨hRiemS, hκnorm⟩ := hRS
   have hΘx : ∀ x : N, e x = WithLp.toLp 2 ((Θ.symm x).1, ψ (Θ.symm x).2) := fun x => by

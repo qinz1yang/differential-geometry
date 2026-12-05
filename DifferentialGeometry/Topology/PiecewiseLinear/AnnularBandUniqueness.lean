@@ -185,8 +185,7 @@ theorem IsPLSphere.image_lateral_eq_of_same_ends {E : Type*} [NormedAddCommGroup
   obtain ⟨D₀, D₁, r₀, r₁, φ, hr₀, hr₁, -, -, -, -, hdis, -, hφ, hφA,
     hφ₀, hφ₁, hcap₀, hcap₁, hcover⟩ :=
     hS.exists_annular_band_with_end_caps hA hAS hJ hK hJA hKA hJK hJend hKend hJess hKess
-  obtain ⟨hc⟩ := hS.nonempty_chartedSpace_two
-  let _ := hc
+  obtain ⟨_hc⟩ := hS.nonempty_chartedSpace_two
   have h₀ := (IsPLBall.isPolyhedron ⟨r₀, hr₀⟩).isClosed
   have h₁ := (IsPLBall.isPolyhedron ⟨r₁, hr₁⟩).isClosed
   have hcompare {k : (Fin 3 → ℝ) × ℝ → E}

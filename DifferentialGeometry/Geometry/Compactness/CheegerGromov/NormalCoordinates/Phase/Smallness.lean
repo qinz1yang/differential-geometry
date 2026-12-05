@@ -426,15 +426,12 @@ omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem chartPhaseErr_lt_ev
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [hSigma : SigmaCompactSpace M] [hT2 : T2Space M]
-    [hTangentT2 : T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
+    [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {eps : NNReal} (heps : 0 < eps) :
     ∀ᶠ R in nhds 0, PhaseFlow.phaseErr (chartPhaseK g b R) < eps := by
-  let _ := hSigma
-  let _ := hT2
-  let _ := hTangentT2
   exact chartPhaseErr_lim g b (Iio_mem_nhds heps)
 
 omit [FiniteDimensional Real E] [CompleteSpace E]

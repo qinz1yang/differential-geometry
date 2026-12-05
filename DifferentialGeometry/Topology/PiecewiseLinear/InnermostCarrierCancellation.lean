@@ -115,8 +115,7 @@ theorem IsPLCellOn.disjoint_closure_sdiff_of_annular_contact {M : Type*}
     {S B A A₀ A₁ C : Set M} (hS : IsPLCellOn 3 S B) (hA : IsAnnulusOn A A₀ A₁)
     (hAB : A ⊆ B) (hcontact : C ∩ B ⊆ A) (hends : Disjoint C (A₀ ∪ A₁)) :
     Disjoint C (closure (B \ A)) := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_boundary
   let A' := (Subtype.val : B → M) ⁻¹' A
   have hB : IsClosed B := hS.boundary_eq_frontier ▸ isClosed_frontier
   have himage : (Subtype.val : B → M) '' A'ᶜ = B \ A := by

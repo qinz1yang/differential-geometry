@@ -85,11 +85,6 @@ theorem exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq
   obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, h, F, hconn, hsimply, hcomp, hprod⟩ :=
     exists_global_product_of_curvatureOperatorImage_rank_eq_one
       S hS hU hreg hJ hJsub ht₀ hg hR hrank
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   have hlocal t (ht : t ∈ J) :
       localPullMetric (S.family.metric t) F F.isLocalDiffeomorph =
         (h t).prod (euclideanMetric (E := ℝ)) := by
@@ -215,11 +210,6 @@ private theorem closed_past_product_morse
       (show T - 1 ∈ Iio T from sub_lt_self T zero_lt_one)
       (hg (T - 1) (sub_lt_self T zero_lt_one).le)
       (fun t ht => hcone t ht.le) (fun t ht => hrank t ht.le)
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   let P := S.pullback Phi
   have hP : IsSolutionOn P := hS.pullback S Phi
   let G : SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
@@ -328,11 +318,6 @@ theorem exists_positive_surface_global_product_on_closed_past_of_curvatureOperat
   obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, G, Phi, hconn, hsimply, hG, hc, hs, hp⟩ :=
     closed_past_product_morse
       ht₀ U hU hcomp hr
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   let _ := morseModelEuclideanModelChartedSpace 2 N
   let _ := isManifold_morseModelEuclideanModel (n := 2) (M := N)
   let A := morseModelEuclideanModelDiffeomorph (n := 2) (M := N)

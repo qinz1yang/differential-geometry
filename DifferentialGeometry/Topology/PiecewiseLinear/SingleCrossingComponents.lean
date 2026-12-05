@@ -20,8 +20,7 @@ theorem IsPLSphere.exists_connected_pair_cover_annulus_sdiff_circle {E : Type*}
     (hAS : A ⊆ S) (hJ : IsPLSphere 1 J) (hJA : J ⊆ A)
     (hends : Disjoint J (A₀ ∪ A₁)) :
     ∃ L R : Set E, IsConnected L ∧ IsConnected R ∧ L ∪ R = A \ J := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_two
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_two
   let _ := hA.locallyConnectedSpace
   have hA' := hA.preimage_subtype hAS
   obtain ⟨O, hO, hOeq⟩ := isOpen_induced_iff.mp

@@ -393,7 +393,6 @@ theorem riemMetric_dist_eq_of_complete_metric
     letI : CompleteSpace M := hcomplete.complete
     letI : MetricSpace M := riemMetricSpace (I := I) (M := M)
     dist x y = (riemannianEDist I x y).toReal := by
-  let _ := hcomplete
   let : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))

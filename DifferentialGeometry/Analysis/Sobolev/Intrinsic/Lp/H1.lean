@@ -34,15 +34,13 @@ local instance instMeasurableSpaceH1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasWeakRiemannianGradLp_congr_ae
-    [hcompact : CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    [hboundaryless : I.Boundaryless]
+    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u u' : M → ℝ} {G G' : M → E}
     (hu : u =ᵐ[riemannianVolumeMeasure I M g] u')
     (hG : G =ᵐ[riemannianVolumeMeasure I M g] G')
     (h : HasWeakRiemannianGradLp (I := I) (M := M) g u G) :
     HasWeakRiemannianGradLp (I := I) (M := M) g u' G' := by
-  let _ := hcompact
-  let _ := hboundaryless
   have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g

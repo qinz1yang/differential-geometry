@@ -254,8 +254,7 @@ theorem landau_ball (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
         ε ^ (1 - (j : ℝ) / (N + 1)) := by
   have : Nonempty (ball x₀ ρ) := ⟨⟨x₀, mem_ball_self hρ⟩⟩
   set a : ℕ → ℝ := fun j => ⨆ x : ball x₀ ρ, (ρ - dist (x : E) x₀) ^ j * ‖iteratedFDeriv ℝ j f x‖
-    with ha_def
-  clear ha_def
+    with _ha_def
   have hδ : ∀ x : E, x ∈ ball x₀ ρ → 0 < ρ - dist x x₀ := fun x hx => sub_pos.2 (mem_ball.1 hx)
   have hδle : ∀ x : E, ρ - dist x x₀ ≤ ρ := fun x => by linarith [dist_nonneg (x := x) (y := x₀)]
   have hbdd : ∀ j ≤ N + 1, BddAbove (range fun x : ball x₀ ρ =>

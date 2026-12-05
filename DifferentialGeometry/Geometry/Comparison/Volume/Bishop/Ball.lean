@@ -138,7 +138,7 @@ private noncomputable def optionFamily
 
 private theorem exists_scaled_basis
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    [hfinite : FiniteDimensional Real E]
+    [FiniteDimensional Real E]
     [TopologicalSpace H] {I : ModelWithCorners Real E H}
     [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M]
@@ -150,7 +150,6 @@ private theorem exists_scaled_basis
     {δ : Real} (hδ : δ ≠ 0) :
     ∃ B : Module.Basis (Option (Fin d)) Real E,
       B none = δ • x ∧ ∀ i, B (some i) = δ • e i := by
-  let _ := hfinite
   classical
   have hLI : LinearIndependent Real (optionFamily x e) :=
     linearIndependent_of_orthonormal g p (optionFamily x e) hON

@@ -300,10 +300,9 @@ theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / (1000000 * Δ) := by
     rw [Real.coe_toNNReal']
     exact max_lt hΛ (by positivity)
-  obtain ⟨C, mC, c, hcC, -, hdimC, hcompC, hsegC, hf⟩ :=
+  obtain ⟨C, mC, c, _hcC, -, hdimC, hcompC, hsegC, hf⟩ :=
     hmodel W g ĝ hcomp heq ρ hρ hbcp hnL hn16 hw hww hfirst hsecN p hp5
   let _ := mC
-  have _ := hcC
   exact (hdata βE hβE hβE' (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (Real.toNNReal Λ)
     (fun x => ρ x) (fun x => hρ x) (lipschitzWith_comp_val_completion W g ĝ hle hlip) hΛc β
     hβ2 hβ1 p hp (fun Z _ z hbdd hdiam hne => hns ⟨Z, _, z, hbdd, hdiam, hne⟩) C c

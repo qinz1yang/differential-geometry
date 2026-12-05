@@ -26,8 +26,7 @@ theorem IsPLCellOn.annulus_mem_nhdsWithin_of_not_mem_ends
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S B A A₀ A₁ : Set M}
     (hS : IsPLCellOn 3 S B) (hA : IsAnnulusOn A A₀ A₁) (hAB : A ⊆ B) {x : M}
     (hx : x ∈ A) (hxend : x ∉ A₀ ∪ A₁) : A ∈ 𝓝[B] x := by
-  obtain ⟨hc⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hc
+  obtain ⟨_hc⟩ := hS.nonempty_chartedSpace_boundary
   exact hA.mem_nhdsWithin_of_not_mem_ends hAB hx hxend
 
 theorem inter_caps_eq_union_of_ordered_caps

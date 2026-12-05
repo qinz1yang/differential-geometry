@@ -131,8 +131,7 @@ theorem exists_boundaryChainE_register (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj
       hcadj (by positivity) (by linarith only [hthr1])
   let Cβ : ℝ → ℝ → Prop := fun β₂ Δ => 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 1200 ≤ Δ
   have hrow' : ∀ (β₂ Δ : ℝ) (_ : Cβ β₂ Δ), _ := fun β₂ Δ h => hP β₂ h.1 h.2.1 Δ h.2.2
-  choose η₁ θs Lc η₀ hη₁ hθs hθs1 hLc hη₀ hS using hrow'
-  clear hθs1 hLc
+  choose η₁ θs Lc η₀ hη₁ hθs _hθs1 _hLc hη₀ hS using hrow'
   have hP0 : 0 < 16 * bmConst := by linarith only [one_le_bmConst]
   have hegpos : ∀ j, 0 < eg j := fun j => (hval.quality j).2.2.2.1
   let χ : BoundaryChainThresholds :=

@@ -163,9 +163,8 @@ theorem simplyConnectedSpace_negativeCover_inter_positiveCover
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] [SimplyConnectedSpace X] [SimplyConnectedSpace S] :
     SimplyConnectedSpace ↑(h.negativeCover ∩ h.positiveCover) := by
-  let hinterval : ContractibleSpace (Set.Ioo (-1 : ℝ) 1) :=
+  let _hinterval : ContractibleSpace (Set.Ioo (-1 : ℝ) 1) :=
     (convex_Ioo (-1 : ℝ) 1).contractibleSpace ⟨0, by norm_num⟩
-  let _ := hinterval
   let Eprod : S × Set.Ioo (-1 : ℝ) 1 ≃ₕ S :=
     ((ContinuousMap.HomotopyEquiv.refl S).prodCongr
       (ContractibleSpace.hequiv_unit (Set.Ioo (-1 : ℝ) 1)).some).trans

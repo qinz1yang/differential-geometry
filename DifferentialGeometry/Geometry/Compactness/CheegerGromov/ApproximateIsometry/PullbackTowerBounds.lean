@@ -29,13 +29,12 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ 
 section PartialTrans
 
 protected noncomputable def PartialDiffeomorph.trans {P : Type u} [TopologicalSpace P]
-    [ChartedSpace H P] [hManifoldP : IsManifold I ∞ P]
+    [ChartedSpace H P] [IsManifold I ∞ P]
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞))
     (Φ' : PartialDiffeomorph I I N P (∞ : WithTop ℕ∞)) :
     PartialDiffeomorph I I M P (∞ : WithTop ℕ∞) where
   toPartialEquiv := Φ.toPartialEquiv.trans Φ'.toPartialEquiv
   open_source := by
-    let _ := hManifoldP
     have hsrc : (Φ.toPartialEquiv.trans Φ'.toPartialEquiv).source
         = Φ.source ∩ (Φ : M → N) ⁻¹' Φ'.source := rfl
     rw [hsrc]

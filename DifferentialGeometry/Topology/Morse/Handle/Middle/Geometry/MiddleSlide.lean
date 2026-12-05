@@ -1177,10 +1177,8 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
     fun z hz hmem =>
       ((mem_rightSphere_iff_coord hf D hq₂ hε hrm₂ hc₂lo.le hc₂b hU₂ hz).1 hmem).1
   clear hc₂lo hc₂b hrm₂ hU₂
-  set SL := D.leftSphere q₁ hq₁ ε c₂ with hSLdef
-  clear hSLdef
-  set SR := D.rightSphere q₂ hq₂ ε c₂ with hSRdef
-  clear hSRdef
+  set SL := D.leftSphere q₁ hq₁ ε c₂ with _hSLdef
+  set SR := D.rightSphere q₂ hq₂ ε c₂ with _hSRdef
   obtain ⟨SO, hSOdef⟩ : ∃ SO : Set M, SO = ⋃ x ∈ (L.erase q₁ : Set M), ⋃ (hx : x ∈ crit),
       D.leftSphere x hx ε c₂ := ⟨_, rfl⟩
   have hSLc : IsClosed SL := (D.isCompact_leftSphere q₁ hq₁ (hεR _ _) c₂).isClosed
@@ -1207,10 +1205,8 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
     obtain ⟨x, hx, hxL, hne, hz⟩ := (hmemSO _).1 hmem
     exact hδL x hx hxL hne t ht hz
   clear hδL
-  set p₀ := δ 0 with hp₀def
-  clear hp₀def
-  set p₁ := δ 1 with hp₁def
-  clear hp₁def
+  set p₀ := δ 0 with _hp₀def
+  set p₁ := δ 1 with _hp₁def
   have hp₀SR : p₀ ∉ SR := fun h => Set.disjoint_left.1 hS.hdisj hδ0 h
   have hp₁SL : p₁ ∉ SL := fun h => Set.disjoint_left.1 hS.hdisj h hδ1
   have hp₀SO : p₀ ∉ SO := hδSO 0 ⟨le_rfl, zero_le_one⟩
@@ -1660,7 +1656,7 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
   clear hW12 hσ₁inj hσ₂inj hσ₁W hσ₂W hUbval hshift
   have hγ₁J' : ∀ t ∈ J, (fun t => γ₁ (t / 4)) t ∉ (SL ∪ SR ∪ SO) := fun t ht => hγ₁J t ht
   clear hγ₁J
-  obtain ⟨h', hh'sm, hh'per, hh'lev, hh'P, hh'O, hh'emb⟩ :=
+  obtain ⟨h', hh'sm, _hh'per, hh'lev, hh'P, hh'O, hh'emb⟩ :=
     Morse.exists_embedded_level_slices (by omega) hf (c := c₂)
       (fun x hx hcr => hregz x hx hcr) hhsm hhper hhlev (U := (Uo (1 / 4) (1 / 32) ∪ Uo (1 / 2) (1 / 32)) ×ˢ univ) (P := (Pc (1 / 4) (1 / 64) ∪ Pc (1 / 2) (1 / 64)) ×ˢ univ)
       (hUb.prod isOpen_univ)
@@ -1672,7 +1668,7 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       (prod_mono hPbUb subset_rfl) himm hinj
       (hOopen _ (hγ₁sm.continuous.comp (continuous_id.div_const 4)))
       (hOdiag _ hγ₁J')
-  clear hPper hUper hf hregz hOopen hOdiag hγ₁sm hUb hPb hPbUb hhsm hhper hhlev himm hinj hγ₁J' hh'per
+  clear hPper hUper hf hregz hOopen hOdiag hγ₁sm hUb hPb hPbUb hhsm hhper hhlev himm hinj hγ₁J'
   obtain ⟨S, hSdef⟩ : ∃ S : ℝ → M, S = fun θ => h' θ 0 := ⟨_, rfl⟩
   have hSsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ S := hSdef ▸
     hh'sm.comp (ContDiff.contMDiff (by fun_prop : ContDiff ℝ ∞ (fun θ : ℝ => (θ, (0 : ℝ)))))

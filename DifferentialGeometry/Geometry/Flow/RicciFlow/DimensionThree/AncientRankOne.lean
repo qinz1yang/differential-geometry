@@ -89,16 +89,10 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
   let U := S.timeRestrict D₀
   have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS
     (fun r hr => hcarrier (hr.trans ha.le)) (fun r hr => hregular (hr.trans ha))
-  obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, G, Phi, hconn, _, _, _, _, hp⟩ :=
+  obtain ⟨N, _htop, _hcs, _hmanifold, _ht2, _hσ, G, Phi, _hconn, _, _, _, _, hp⟩ :=
     exists_positive_surface_global_product_on_closed_past_of_curvatureOperatorImage_rank_eq_one
       (show a ≤ a from le_rfl) U hU hdim
       (fun t ht => hcomplete t (ht.trans ha.le)) hpast
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
-  let _ := hconn
   let V := S.pullback Phi
   have hV : IsSolutionOn V := hS.pullback S Phi
   have hdim3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by

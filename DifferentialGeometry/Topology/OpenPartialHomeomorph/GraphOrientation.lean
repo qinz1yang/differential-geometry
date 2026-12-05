@@ -25,10 +25,8 @@ theorem exists_cylinder_orientation_of_frontier_eq_union
   classical
   cases isEmpty_or_nonempty X with
   | inl h =>
-    let _ := h
     exact ⟨1, zero_lt_one, Or.inl (fun q => isEmptyElim q)⟩
   | inr h =>
-    let _ := h
     have hzero : univ ×ˢ Icc (0 : ℝ) 0 ⊆ T.source := by
       rintro ⟨q, t⟩ ⟨_, ht⟩
       have he : t = 0 := le_antisymm ht.2 ht.1

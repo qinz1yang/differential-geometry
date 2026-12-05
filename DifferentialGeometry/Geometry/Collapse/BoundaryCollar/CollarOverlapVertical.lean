@@ -114,9 +114,8 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       η ((B.collar i).toFun (t, halfSpaceOneLift h)) ≤ -1 / 12 := by
   have hδ0 : 0 ≤ δ := (B.collar i).delta_nonneg
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
-  set ei := B.collar i with hei
-  set ej := B.collar j with hej
-  clear hei hej
+  set ei := B.collar i with _hei
+  set ej := B.collar j with _hej
   set H : ℝ := h + 1 / 10 with hH
   have hh0 : 0 ≤ h := le_trans (by norm_num) hh3
   have hH0 : 0 ≤ H := by rw [hH]; exact add_nonneg hh0 (by norm_num)
@@ -124,9 +123,8 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
   have hH100 : H < cuspDepth := by
     change h + 1 / 10 < 100
     exact lt_of_le_of_lt (add_le_add hh le_rfl) (by norm_num)
-  set P : ℝ → W.Carrier := fun σ => ej.toFun (t', halfSpaceOneLift (z' - σ)) with hP
-  set U : Set W.Carrier := ei.toFun '' {q : CuspHalfSpace | q.2.val 0 < H} with hU
-  clear hP hU
+  set P : ℝ → W.Carrier := fun σ => ej.toFun (t', halfSpaceOneLift (z' - σ)) with _hP
+  set U : Set W.Carrier := ei.toFun '' {q : CuspHalfSpace | q.2.val 0 < H} with _hU
   have hUo : IsOpen U := ei.isOpen_image_height_lt hH100.le
   have hPc : ∀ σ ∈ Icc 0 z', ContinuousAt P σ := by
     intro σ hσ
@@ -134,8 +132,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       (by unfold cuspDepth; exact lt_of_le_of_lt (sub_le_self _ hσ.1) (lt_of_le_of_lt hz' (by norm_num)))
     exact h1.comp (continuousAt_const.sub continuousAt_id)
   have hPcont : ContinuousOn P (Icc 0 z') := fun σ hσ => (hPc σ hσ).continuousWithinAt
-  set S : Set ℝ := Icc 0 z' ∩ P ⁻¹' Uᶜ with hS
-  clear hS
+  set S : Set ℝ := Icc 0 z' ∩ P ⁻¹' Uᶜ with _hS
   have hSc : IsClosed S := hPcont.preimage_isClosed_of_isClosed isClosed_Icc hUo.isClosed_compl
   have hz'S : z' ∈ S := by
     refine ⟨⟨hz'0, le_rfl⟩, ?_⟩
@@ -148,8 +145,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     exact B.not_mem_image_of_mem_component hij hX
       ⟨q, show q.2.val 0 < cuspDepth from lt_trans hq hH100, hq'⟩
   have hSbdd : BddBelow S := ⟨0, fun σ hσ => hσ.1.1⟩
-  set σs : ℝ := sInf S with hσs
-  clear hσs
+  set σs : ℝ := sInf S with _hσs
   have hσS : σs ∈ S := hSc.csInf_mem ⟨z', hz'S⟩ hSbdd
   have hσ0 : 0 ≤ σs := hσS.1.1
   have hσz : σs ≤ z' := hσS.1.2
@@ -224,10 +220,8 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     have h7 : (999 / 1000 : ℝ) * (1 / 10) ≤ (999 / 1000 : ℝ) * (h + 1 / 10 - h) :=
       mul_le_mul_of_nonneg_left (by norm_num) (by norm_num)
     linarith only [h6, h7]
-  set ψ : ℝ → ℝ := fun σ => η (P σ) with hψ
-  clear hψ
-  set y₀ : W.Carrier := ei.toFun (t, halfSpaceOneLift H) with hy₀
-  clear hy₀
+  set ψ : ℝ → ℝ := fun σ => η (P σ) with _hψ
+  set y₀ : W.Carrier := ei.toFun (t, halfSpaceOneLift H) with _hy₀
   have hdy : riemannianEDistOf g (ej.toFun (t', halfSpaceOneLift (z' - σs))) y₀ <
       ENNReal.ofReal (Real.sqrt (1 - δ) * ((1 / 100) / 2)) := by
     have hPs : ej.toFun (t', halfSpaceOneLift (z' - σs)) = ei.toFun p'' := hp''.symm
@@ -323,11 +317,9 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
   have hh0 : 0 ≤ h := le_trans (by norm_num) hh3
   have hhpos : 0 < h := lt_of_lt_of_le (by norm_num) hh3
-  set ei := B.collar i with hei
-  set ej := B.collar j with hej
-  clear hei hej
-  set φ : ℝ → ℝ := fun σ => η (ei.toFun (t, halfSpaceOneLift σ)) with hφ
-  clear hφ
+  set ei := B.collar i with _hei
+  set ej := B.collar j with _hej
+  set φ : ℝ → ℝ := fun σ => η (ei.toFun (t, halfSpaceOneLift σ)) with _hφ
   have hdrop := B.vertical_drop hij hδ hη hε1 hηz hηv hh3 hh hz'0 hz' hx
   clear hηv hηz hε1
   have hz'low : 2395 / 1000 ≤ z' := by
@@ -386,8 +378,7 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
       cusp_inner_unitVertical ei.cusp (t, halfSpaceOneLift σ)
     rw [hH1, mul_one] at hv
     set v := mfderiv halfCollarModel W.model ei.toFun (t, halfSpaceOneLift σ) cuspUnitVertical
-      with hvdef
-    clear hvdef
+      with _hvdef
     have hgv : 0 ≤ g.inner (ei.toFun (t, halfSpaceOneLift σ)) v v := metric_inner_self_nonneg _ _ _
     have hHess := hHσ v v
     rw [mul_assoc, ← Real.sqrt_mul hgv, Real.sqrt_mul_self hgv] at hHess

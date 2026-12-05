@@ -66,14 +66,12 @@ private noncomputable def tensorPouSobolevNormSqSum_one
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorPouSobolevNorm_one_sq_eq
-    [hcompact : CompactSpace M] [hboundary : I.Boundaryless]
+    [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (T : SmoothCcTensor g r s) :
     (tensorPouSobolevNorm (I := I) (M := M) g 1 T) ^ 2 =
       tensorPouSobolevNormSqSum_one (I := I) (M := M) g T := by
-  let _ := hcompact
-  let _ := hboundary
   classical
   rw [tensorPouSobolevNorm_eq]
   set BigSum : ℝ≥0∞ :=
@@ -100,7 +98,7 @@ private lemma tensorPouSobolevNorm_one_sq_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorPouSobolevNormSqSum_one_eq_finsetSum
-    [hcompact : CompactSpace M] [hboundary : I.Boundaryless]
+    [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (T : SmoothCcTensor g r s) :
@@ -118,8 +116,6 @@ private lemma tensorPouSobolevNormSqSum_one_eq_finsetSum
                         ∘ (extChartAt I α).symm)
                       ((toEuclidean (E := E)).symm y)‖ ^ 2)
               ∂(volume : Measure EuclN) := by
-  let _ := hcompact
-  let _ := hboundary
   classical
   unfold tensorPouSobolevNormSqSum_one
   rw [tsum_eq_sum (s := chartAtlasPOUFinset (I := I) (M := M))]

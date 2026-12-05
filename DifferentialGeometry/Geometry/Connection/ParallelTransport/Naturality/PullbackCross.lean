@@ -551,8 +551,8 @@ theorem covAlong_natCrossAt
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
-    [IsManifold I 1 M] [hIM : IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J 1 N] [hJN : IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold J 1 N] [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ gamma t)
@@ -563,8 +563,6 @@ theorem covAlong_natCrossAt
           gamma V t) =
       covDerivAlong (I := J) g (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t := by
-  let _ := hIM
-  let _ := hJN
   let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     { toFun := linearExtensionTangent (I := I) (gamma t) (V t)

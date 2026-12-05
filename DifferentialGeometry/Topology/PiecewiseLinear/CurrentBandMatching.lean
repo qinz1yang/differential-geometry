@@ -42,8 +42,7 @@ theorem IsPLCellOn.opposite_lateral_band_sides_of_chart_crossing
       g '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1) ⊆ Xᶜ) ∨
     (f '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1) ⊆ Xᶜ ∧
       g '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1) ⊆ interior X) := by
-  obtain ⟨hchart⟩ := hY.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hY.nonempty_chartedSpace_boundary
   have hball (N : Set M) (hN : N ∈ 𝓝 x) :=
     exists_ball_chart_of_mem_nhdsWithin_surface (hB hx) self_mem_nhdsWithin hN
   have hreg : closure (interior X) = X := by
@@ -206,8 +205,7 @@ theorem IsPLCellOn.lateral_band_subset_of_same_side_of_chart_crossings
   obtain ⟨x, hxf, hxF⟩ := hmeet
   have hxfirst : x ∈ S ∩ C := hfirst.symm ▸ hxF
   have hxD : x ∉ D := fun hxD => disjoint_left.mp hdis hxf hxD
-  obtain ⟨hchart⟩ := hY.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hY.nonempty_chartedSpace_boundary
   have hball (N : Set M) (hN : N ∈ 𝓝 x) :=
     exists_ball_chart_of_mem_nhdsWithin_surface (hfB hxf) self_mem_nhdsWithin hN
   obtain ⟨c, hxc, hcross⟩ := hcross x ⟨hxfirst.1, hfB hxf⟩

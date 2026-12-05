@@ -26,8 +26,7 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 abbrev CoordinateIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    [hfinite : FiniteDimensional 𝕜 E] :=
-  let _ := hfinite
+    [FiniteDimensional 𝕜 E] :=
   Fin (Module.finrank 𝕜 E)
 
 structure LocalChartAt (x₀ : M) where

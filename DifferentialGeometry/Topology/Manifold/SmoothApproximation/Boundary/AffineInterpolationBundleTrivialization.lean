@@ -38,8 +38,7 @@ theorem det_ne_zero_of_near_model {p₁ p₂ q₁ q₂ : ℝ × ℝ} (h11 : p₁
     rw [abs_mul]
     exact mul_le_mul k12 k21 (abs_nonneg _) (by norm_num)
   have h2 := (abs_le.mp h1).2
-  have hp : p₁.1 = 1 ∧ p₂.1 = 0 := ⟨h11, h12⟩
-  clear hp
+  have _hp : p₁.1 = 1 ∧ p₂.1 = 0 := ⟨h11, h12⟩
   apply ne_of_gt
   nlinarith
 

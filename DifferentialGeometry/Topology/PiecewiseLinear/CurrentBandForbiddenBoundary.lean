@@ -23,10 +23,8 @@ theorem band_forbidden_boundary_of_annular_contacts
     (hfirst : As ∩ R = F) (hsecond : Bs ∩ R = D) :
     let Z := ((A₀ ∪ A₁) ∪ (B₀ ∪ B₁)) ∪ closure (Bs \ B)
     IsClosed Z ∧ Z ⊆ As ∪ Bs ∧ Disjoint Z (D ∪ F) := by
-  obtain ⟨hcA⟩ := hcellA.nonempty_chartedSpace_boundary
-  obtain ⟨hcB⟩ := hcellB.nonempty_chartedSpace_boundary
-  let _ := hcA
-  let _ := hcB
+  obtain ⟨_hcA⟩ := hcellA.nonempty_chartedSpace_boundary
+  obtain ⟨_hcB⟩ := hcellB.nonempty_chartedSpace_boundary
   have hFrim := hF.disjoint_ends_of_subset_within hA hAAs hFA hJA
   have hDrim := hD.disjoint_ends_of_subset_within hB hBBs hDB hJB
   have hArim : A₀ ∪ A₁ ⊆ As :=

@@ -53,7 +53,6 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
   obtain ⟨Y, m, q, φ, hφ, hproper, hconv⟩ :=
     exists_pointedGHConverges_of_uniform_finite_nets p hnets
   let _ := m
-  let _ := hproper
   have hcurves := fun i (a b : X (φ i)) (ε : ℝ) (hε : 0 < ε) =>
     DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
       (g (φ i)) (hmetric (φ i)) a b hε

@@ -359,9 +359,8 @@ theorem card_connectedComponents_output_add_discarded_eq_of_isEmpty_index
 theorem card_connectedComponents_output_lt_of_isEmpty_index
     [IsEmpty E.tubes.Index] :
     Nat.card (ConnectedComponents Q.Carrier) < Nat.card (ConnectedComponents M.Carrier) := by
-  have hD : Nonempty E.discarded.Carrier :=
+  have _hD : Nonempty E.discarded.Carrier :=
     E.nontrivial.resolve_left (not_nonempty_iff.mpr inferInstance)
-  let _ := hD
   have hpos := Nat.card_pos (α := ConnectedComponents E.discarded.Carrier)
   have heq := E.card_connectedComponents_output_add_discarded_eq_of_isEmpty_index
   omega

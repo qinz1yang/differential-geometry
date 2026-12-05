@@ -118,17 +118,17 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
   let hdeltaZ : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta :=
     metricPerturbation_zero_bound_at (I := I) (M := M) g hdelta_nn
-  obtain ⟨LambdaR, hLambdaR, KR, hKR, qA, qB, hq, hRmain⟩ :=
+  obtain ⟨LambdaR, _hLambdaR, KR, _hKR, qA, qB, _hq, hRmain⟩ :=
     DifferentialGeometry.Analysis.Parabolic.exists_riemannPalatiniDecomposition (I := I) (M := M)
       g a ha hR hhalf_lt
-  obtain ⟨LambdaD, hLambdaD, KD, hKD, q, epsilon, hepsilon, hDmain⟩ :=
+  obtain ⟨LambdaD, _hLambdaD, KD, _hKD, q, epsilon, hepsilon, hDmain⟩ :=
     exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bounds (I := I) (M := M)
       g g_bg a ha hR hhalf_lt
-  obtain ⟨C0R, hjR, hidR, hsupR, henvR⟩ :=
+  obtain ⟨C0R, _hjR, hidR, hsupR, _henvR⟩ :=
     hRmain W hWsymm hdelta_half hdelta hdeltaZ hball
-  obtain ⟨C0D, hjD, hidD, hsupD, henvD⟩ :=
+  obtain ⟨C0D, _hjD, hidD, hsupD, _henvD⟩ :=
     hDmain W hWsymm hdelta_half hdelta hdeltaZ hball
-  clear hjR hjD henvR henvD hKR hKD hq hLambdaR hLambdaD hRmain hDmain hball ha hR
+  clear hRmain hDmain hball ha hR
   let C0 : Real → SmoothCcTensor g 2 2 := fun s => C0R s + C0D s
   let C2 : Real → SmoothCcTensor g 4 2 := fun s =>
     (2 : Real) •

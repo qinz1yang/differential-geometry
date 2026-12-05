@@ -116,8 +116,7 @@ theorem IsPLCellOn.exists_ball_chart_in_annulus {M : Type*}
     ∃ (c : EuclideanSpace ℝ (Fin 2)) (r : ℝ) (g : EuclideanSpace ℝ (Fin 2) → M),
       0 < r ∧ ContinuousOn g (Metric.ball c r) ∧ InjOn g (Metric.ball c r) ∧
         MapsTo g (Metric.ball c r) (A ∩ N) ∧ g c = x := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_boundary
   have hA' := hA.preimage_subtype hAB
   have hxA : (⟨x, hAB hx⟩ : B) ∈ (Subtype.val : B → M) ⁻¹' A := hx
   have hxint : (⟨x, hAB hx⟩ : B) ∈ interior ((Subtype.val : B → M) ⁻¹' A) :=

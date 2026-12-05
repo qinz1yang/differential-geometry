@@ -707,11 +707,8 @@ theorem leastCurvatureOperatorEigenvalueAt_pos_at_terminal
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [finrank_euclideanSpace, Fintype.card_fin] using hdim)
-  obtain ⟨P, htop, hcs, hman, ⟨e⟩⟩ :=
+  obtain ⟨P, _htop, _hcs, _hman, ⟨e⟩⟩ :=
     DifferentialGeometry.Manifold.exists_small_diffeomorph (M := M) (I := I) L
-  let _ := htop
-  let _ := hcs
-  let _ := hman
   let _ : T2Space P := e.toHomeomorph.isEmbedding.t2Space
   let _ : SigmaCompactSpace P := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let U := S.pullback e

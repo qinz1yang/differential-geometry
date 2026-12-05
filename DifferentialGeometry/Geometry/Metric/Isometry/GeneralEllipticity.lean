@@ -183,8 +183,7 @@ theorem exists_transition_cK_subseq_of_ellipticity (K : ℕ) (lam capLam : ℝ)
   obtain ⟨Z, hZ⟩ := hVb
   have hbdd : ∀ r, r ≤ K + 1 → ∀ S : Set E, IsCompact S → S ⊆ U →
       ∃ B : ℝ, ∀ i, ∀ x ∈ S, ‖iteratedFDeriv ℝ r (τ i) x‖ ≤ B := by
-    intro r hr S hS hSU
-    clear hS
+    intro r hr S _hS hSU
     by_cases hr0 : r = 0
     · subst r
       refine ⟨Z, ?_⟩

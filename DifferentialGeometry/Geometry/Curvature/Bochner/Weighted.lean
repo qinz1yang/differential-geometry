@@ -99,9 +99,8 @@ private theorem weighted_int [CompactSpace M]
       (expNegPotentialWeightedMeasure
         (riemannianVolumeMeasure (I := I) (M := M) g) f) := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have hFiniteMeasure : IsFiniteMeasure μ :=
+  have _hFiniteMeasure : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  let _ := hFiniteMeasure
   have hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity f x)) μ :=
@@ -255,9 +254,8 @@ theorem weighted_bochner [I.Boundaryless] [CompactSpace M]
   · apply integral_eq_zero_of_ae
     exact Filter.Eventually.of_forall fun x => by
       have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
-      let hSubsingleton : Subsingleton (TangentSpace I x) :=
+      let _hSubsingleton : Subsingleton (TangentSpace I x) :=
         Module.finrank_zero_iff.mp htang
-      let _ := hSubsingleton
       have hgrad : gradG (I := I) g ⟨_, hf⟩ x = 0 := Subsingleton.elim _ _
       let basis := Module.finBasis Real (TangentSpace I x)
       let gInv : Fin (Module.finrank Real (TangentSpace I x)) ->
@@ -316,8 +314,7 @@ theorem weighted_bochner [I.Boundaryless] [CompactSpace M]
                   (gradG (I := I) g ⟨_, hf⟩ x)) = 0
       rw [hgrad, hHessNorm, hLap, hRic, hinner]
       ring
-  · let hNeZero : NeZero (Module.finrank Real E) := ⟨hdim⟩
-    let _ := hNeZero
+  · let _hNeZero : NeZero (Module.finrank Real E) := ⟨hdim⟩
     let q : M -> Real := fun x =>
       g.inner x (gradG (I := I) g ⟨_, hf⟩ x) (gradG (I := I) g ⟨_, hf⟩ x)
     have hq : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) q := by
@@ -615,7 +612,6 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
       have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
       let hSubsingleton : Subsingleton (TangentSpace I x) :=
         Module.finrank_zero_iff.mp htang
-      let _ := hSubsingleton
       have hgrad : gradientFun (I := I) g f x = 0 := Subsingleton.elim _ _
       dsimp only [q]
       rw [hgrad, (g.inner x).map_zero, zero_apply]
@@ -632,7 +628,6 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
       have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
       let hSubsingleton : Subsingleton (TangentSpace I x) :=
         Module.finrank_zero_iff.mp htang
-      let _ := hSubsingleton
       have hgrad : gradientFun (I := I) g f x = 0 := Subsingleton.elim _ _
       have hgradft : gradientFun (I := I) g ft x = 0 := Subsingleton.elim _ _
       have hRic : Ric x (vec2 (I := I) (0 : TangentSpace I x) 0) = 0 := by
@@ -672,8 +667,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
         -2 * s * ∫ x, Sq0 x ∂μw
     rw [hleft, hright]
     ring
-  let hNeZero : NeZero (Module.finrank Real E) := ⟨hdim⟩
-  let _ := hNeZero
+  let _hNeZero : NeZero (Module.finrank Real E) := ⟨hdim⟩
   have hq : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) q := by
     change ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
       (normGradSqFun (I := I) g f)

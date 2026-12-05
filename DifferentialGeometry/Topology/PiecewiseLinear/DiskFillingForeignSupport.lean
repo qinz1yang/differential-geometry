@@ -37,8 +37,7 @@ theorem IsPLCellOn.inter_subset_annulus_of_frontier_inter_subset
     (hS : IsPLCellOn 3 S B) (hA : IsAnnulusOn A A₀ A₁) (hAB : A ⊆ B)
     (hC : IsClosed C) (hfront : frontier C ∩ B ⊆ A)
     (hends : Disjoint C (A₀ ∪ A₁)) : C ∩ B ⊆ A := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_boundary
   let _ := hS.boundary_simplyConnectedSpace
   let A' := (Subtype.val : B → M) ⁻¹' A
   let C' := (Subtype.val : B → M) ⁻¹' C

@@ -48,8 +48,7 @@ theorem exists_chainThresholds_chainE (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj)
       (by positivity) (by linarith) hcadj
   let Cβ : ℝ → ℝ → Prop := fun β₂ Δ => 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 1200 ≤ Δ
   have hrow' : ∀ (β₂ Δ : ℝ) (h : Cβ β₂ Δ), _ := fun β₂ Δ h => hrow β₂ h.1 h.2.1 Δ h.2.2
-  choose η₁ Lc₁ η₀₁ θs Lc₂ η₀₂ hη₁ hLc₁ hη₀₁ hθs hθs1 hLc₂ hη₀₂ hP using hrow'
-  clear hLc₁ hθs1 hLc₂
+  choose η₁ Lc₁ η₀₁ θs Lc₂ η₀₂ hη₁ _hLc₁ hη₀₁ hθs _hθs1 _hLc₂ hη₀₂ hP using hrow'
   let χ : BoundaryChainThresholds :=
     { ν := threeSplittingExclusionThreshold.{0, 0} / 3
       eg := eg

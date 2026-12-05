@@ -11,11 +11,10 @@ universe u v w
 
 theorem ChartedSpace.small_of_lindelofSpace (H : Type u) [TopologicalSpace H] [Small.{w} H]
     (M : Type v) [TopologicalSpace M] [ChartedSpace H M] [LindelofSpace M] : Small.{w} M := by
-  have hsmall (x : M) : Small.{w} (chartAt H x).source := by
+  have _hsmall (x : M) : Small.{w} (chartAt H x).source := by
     apply small_of_injective (f := fun y : (chartAt H x).source => chartAt H x y)
     intro a b hab
     exact Subtype.ext ((chartAt H x).injOn a.property b.property hab)
-  let _ := hsmall
   obtain ⟨t, htc, ht⟩ := LindelofSpace.elim_nhds_subcover
     (fun x : M => (chartAt H x).source) (chart_source_mem_nhds H)
   let _ : Countable t := htc.to_subtype

@@ -121,8 +121,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
   have hcoord := (hf x hx.1).prop
   change IsPiecewiseAffineWithinAt (e ∘ f) S x at hcoord
   have hcoordcont := hcoord.continuousWithinAt
-  obtain ⟨ι, hι, D, A, hDA, hDnhds⟩ := hcoord
-  let _ := hι
+  obtain ⟨ι, _hι, D, A, hDA, hDnhds⟩ := hcoord
   let R : Set (EuclideanSpace ℝ (Fin m)) := ⋃ i, D i ∩ A i ⁻¹' P
   have hR : IsPolyhedron R := IsPolyhedron.iUnion fun i =>
     (hDA i).1.isPolyhedron.inter_preimage hP (A i)

@@ -1922,7 +1922,6 @@ theorem contMDiff_levelSetInclusion [I.Boundaryless] [IsManifold I ((⊤ : ℕ�
     ContMDiff (𝓘(ℝ, MorseModel m)) I (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun x : LevelSetSpace f a => x.1) := by
   classical
-  let _ := hcs
   intro x
   rw [contMDiffAt_iff]
   constructor
@@ -2240,8 +2239,6 @@ theorem contMDiff_levelSetSublevelInclusion {m : ℕ} {H : Type*} [TopologicalSp
     ContMDiff (𝓘(ℝ, MorseModel m)) (morseModelWithCornersHalfSpace m) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun x : LevelSetSpace f a => (⟨x.1, (le_of_eq x.2 : f x.1 ≤ a)⟩ : SublevelSpace f a)) := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   intro x
   rw [contMDiffAt_iff]
   constructor
@@ -2406,7 +2403,6 @@ theorem contMDiff_levelSetCollarMap [I.Boundaryless] [IsManifold I (↑(⊤ : �
       (levelSetCollarMap I f v hv hsupp :
         LevelSetSpace f a × Set.Icc (0 : ℝ) (b - a) → M) := by
   classical
-  let _ := hcs
   have hflow : ContMDiff (𝓘(ℝ, ℝ).prod I) I (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun p : ℝ × M => curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) p.2 p.1) :=
     contMDiff_globalFlow_joint_of_compactSupport (E := MorseModel (m + 1)) (I := I)
@@ -2473,8 +2469,6 @@ theorem contMDiffAt_manifoldSublevelBoundaryMap [I.Boundaryless]
     ContMDiffAt (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (fun y : SublevelSpace g₁ a₁ => (⟨Φ y.1, hmap y.1 y.2⟩ : SublevelSpace g₂ a₂)) x := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   rw [contMDiffAt_iff]
   constructor
   · have hcont : Continuous (fun y : SublevelSpace g₁ a₁ => Φ y.1) :=
@@ -2806,8 +2800,6 @@ theorem contMDiffAt_manifoldSublevelBoundaryToInteriorMap [I.Boundaryless]
     ContMDiffAt (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (fun y : SublevelSpace g₁ a₁ => (⟨Φ y.1, hmap y.1 y.2⟩ : SublevelSpace g₂ a₂)) x := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   rw [contMDiffAt_iff]
   constructor
   · have hcont : Continuous (fun y : SublevelSpace g₁ a₁ => Φ y.1) :=
@@ -3182,8 +3174,6 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
     ContMDiffAt (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (fun y : SublevelSpace g₁ a₁ => (⟨Φ y.1, hmap y.1 y.2⟩ : SublevelSpace g₂ a₂)) x := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   rw [contMDiffAt_iff]
   constructor
   · have hcont : Continuous (fun y : SublevelSpace g₁ a₁ => Φ y.1) :=
@@ -3629,7 +3619,6 @@ theorem contMDiffAt_sublevelCorestrictInterior [I.Boundaryless]
     ContMDiffAt I' (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (fun y : X => (⟨f y, hmem y⟩ : SublevelSpace g a)) x := by
   classical
-  let _ := hcs
   rw [contMDiffAt_iff_target]
   constructor
   · have hcont : Continuous (fun y : X => f y) := hf.continuous
@@ -3742,7 +3731,6 @@ theorem contMDiffAt_sublevelCorestrictBoundary [I.Boundaryless]
     ContMDiffAt I' (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (fun y : X => (⟨f y, hmem y⟩ : SublevelSpace g a)) x := by
   classical
-  let _ := hcs
   rw [contMDiffAt_iff_target]
   constructor
   · have hcont : Continuous (fun y : X => f y) := hf.continuous
@@ -3878,8 +3866,6 @@ theorem manifoldSublevelDiffeomorphOfDiffeomorph [I.Boundaryless]
       (morseModelWithCornersHalfSpace m)
       (SublevelSpace g a) _ hcs₁ (SublevelSpace f b) _ hcs₂ (⊤ : ℕ∞)) := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   let toFun : SublevelSpace g a → SublevelSpace f b := fun x => ⟨Φ x.1, hmap x.1 x.2⟩
   let invFun : SublevelSpace f b → SublevelSpace g a := fun y => ⟨Φ.symm y.1, hmap' y.1 y.2⟩
   let e : SublevelSpace g a ≃ SublevelSpace f b := by
@@ -4074,8 +4060,6 @@ theorem contMDiffAt_manifoldSublevelSetEqIdentityInterior [I.Boundaryless]
           rw [← hset]
           exact y.2
         exact this⟩ : SublevelSpace f a)) x := by
-  let _ := hcs₁
-  let _ := hcs₂
   have hmap : ∀ y : M, g y ≤ a → f y ≤ a := by
     intro y hy
     change y ∈ {x : M | f x ≤ a}
@@ -4163,8 +4147,6 @@ theorem manifoldSublevelDiffeomorphOfSetEq [I.Boundaryless]
       (morseModelWithCornersHalfSpace m)
       (SublevelSpace g a) _ hcs₁ (SublevelSpace f a) _ hcs₂ (⊤ : ℕ∞)) := by
   classical
-  let _ := hcs₁
-  let _ := hcs₂
   let toFun : SublevelSpace g a → SublevelSpace f a := fun y => ⟨y.1, by
     change y.1 ∈ {x : M | f x ≤ a}
     rw [← hset]

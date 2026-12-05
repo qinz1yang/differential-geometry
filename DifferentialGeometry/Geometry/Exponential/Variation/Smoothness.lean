@@ -92,7 +92,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [ConnectedSpace M] in
 private theorem chartVelocityLift_isMIntegralCurveOn
-    [CompleteSpace E] [hT2 : T2Space (TangentBundle I M)]
+    [CompleteSpace E] [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M) (α : M) {Γ : ℝ → M} {O : Set ℝ}
     (hO_open : IsOpen O)
     (hΓ_cont : ContinuousOn Γ O)
@@ -101,7 +101,6 @@ private theorem chartVelocityLift_isMIntegralCurveOn
     IsMIntegralCurveOn (chartVelocityLift (I := I) α Γ)
       (geodesicVectorFieldChart (I := I) g α) O := by
   let _ := riemannianBundle
-  let _ := hT2
   classical
   apply IsMIntegralCurveAt.isMIntegralCurveOn
   intro s₀ hs₀

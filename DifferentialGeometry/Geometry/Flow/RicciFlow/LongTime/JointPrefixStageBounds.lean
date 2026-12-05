@@ -373,9 +373,8 @@ theorem false_of_rerun_jointPrefix {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k))) → False := by
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
-    hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
-    hroom hball hdistσ lo hlo hcls hloc
-  clear hQR hQρ hdistσ hsel
+    hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr _hQR hL _hsel hgood hwin hwin' hroomT hradii _hQρ
+    hroom hball _hdistσ lo hlo hcls hloc
   obtain ⟨φ, hφ, hφk, t, z, R', hsT', has', hR'def, hlt, hbad, hR'pos, hR'r, hgood', hwin2, hwin3,
     hroom', hradii', hdist⟩ := rerun_data_dist (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
       Tn aSeed haT pT seedTrace σ y R L hsT has hRpos hRr hL hgood hwin hwin' hroomT lo hlo hloc

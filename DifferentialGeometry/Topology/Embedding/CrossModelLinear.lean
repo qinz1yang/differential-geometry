@@ -220,18 +220,14 @@ variable [IsManifold J' ∞ N'] [IsManifold IP ∞ P]
 theorem IsImmersion.diffeomorph_comp_linear (Λ : E ≃L[ℝ] E')
     (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N} (hf : IsImmersion IM J ∞ f)
     (Φ : Diffeomorph J J' N N' ∞) : IsImmersion IM J' ∞ (Φ ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hf
   exact IsImmersionOfComplement.isImmersion
     (fun x => (hF x).diffeomorph_comp_linear Λ hΛ Φ)
 
 theorem IsImmersion.comp_diffeomorph_linear (Λ : EP ≃L[ℝ] EM)
     (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N} (hg : IsImmersion IM J ∞ g)
     (D : Diffeomorph IP IM P M ∞) : IsImmersion IP J ∞ (g ∘ D) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hg
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hg
   exact IsImmersionOfComplement.isImmersion
     (fun x => (hF (D x)).comp_diffeomorph_linear Λ hΛ D)
 

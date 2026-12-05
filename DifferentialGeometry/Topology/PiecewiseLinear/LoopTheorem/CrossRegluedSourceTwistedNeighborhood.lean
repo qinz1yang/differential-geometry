@@ -75,8 +75,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_frontier_twistedStripSide
   have he := chart_mem_atlas (EuclideanSpace ℝ (Fin 3)) (T.map x)
   have hxe : T.map x ∈ e.source := mem_chart_source _ _
   have hesymm : ⇑e.symm = halfTurnEuclideanProjection := halfTurnChart_symm _
-  obtain ⟨ι, hι, P, A, hP, hPx⟩ := T.isPiecewiseAffineOn_chart e he x ⟨hx.1, hxe⟩
-  let _ := hι
+  obtain ⟨ι, _hι, P, A, hP, hPx⟩ := T.isPiecewiseAffineOn_chart e he x ⟨hx.1, hxe⟩
   let Q : ι → Set E := fun i =>
     P i ∩ (sideCoordinates.toAffineMap.comp (A i)) ⁻¹' frontier sideRectangle
   have hQ : ∀ i, IsPolyhedron (Q i) := fun i =>

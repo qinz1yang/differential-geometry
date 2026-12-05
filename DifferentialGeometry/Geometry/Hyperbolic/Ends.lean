@@ -96,9 +96,8 @@ theorem endCount_eq_cuspCount_normalized_universal_cover (g : SmoothRiemannianMe
     rw [MonoidHom.range_comp]
     exact (SetLike.isDiscrete_iff_discreteTopology.mpr
       (inferInstance : DiscreteTopology ρ.range)).image Φ.toHomeomorph.isInducing
-  obtain ⟨hfd, hcv⟩ :=
+  obtain ⟨_hfd, hcv⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover g hg κ hκ x₀ hsec hvol i
-  let _ := hfd
   exact (endCount_homeomorph (q.trans p)).symm.trans
     (CuspCorrespondence.endCount_quotient_eq_cuspCount (by decide) (by decide)
       σ.range hdisc hcv)
@@ -148,9 +147,8 @@ theorem endCount_lt_top_of_finite_volume (g : SmoothRiemannianMetric I M)
     rw [MonoidHom.range_comp]
     exact (SetLike.isDiscrete_iff_discreteTopology.mpr
       (inferInstance : DiscreteTopology ρ.range)).image Φ.toHomeomorph.isInducing
-  obtain ⟨hfd, hcv⟩ :=
+  obtain ⟨_hfd, hcv⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover g hg κ hκ x₀ hsec hvol i
-  let _ := hfd
   rw [endCount_eq_cuspCount_normalized_universal_cover g hg κ hκ x₀ hsec hvol i]
   exact CuspCorrespondence.cuspCount_lt_top (by decide) (by decide) σ.range hdisc hcv
 

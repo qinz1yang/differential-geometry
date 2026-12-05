@@ -196,15 +196,13 @@ theorem isPolyhedron_inter_preimage_of_isPLHomeomorphInto {n : ℕ} {M : Type*}
     (Function.invFunOn v Q) (v '' Q) (f x) at hInv
   rw [StructureGroupoid.liftPropWithinAt_self_target] at hInv
   obtain ⟨-, ι, hι, C, A, hC, hCnhds⟩ := hInv
-  let _ := hι
   let R : Set (EuclideanSpace ℝ (Fin n)) := ⋃ i, C i
   have hR : IsPolyhedron R := ⟨ι, hι, C, fun i => (hC i).1, rfl⟩
   have hRsub : R ⊆ e.symm ⁻¹' (v '' Q) := iUnion_subset fun i => (hC i).2.1
   obtain ⟨V, hV, hxV, hVR⟩ := mem_nhdsWithin.mp hCnhds
   have hcoord := (hf x hx.1).prop
   change IsPiecewiseAffineWithinAt (e ∘ f) S x at hcoord
-  obtain ⟨κ, hκ, D, B, hD, hDnhds⟩ := hcoord
-  let _ := hκ
+  obtain ⟨κ, _hκ, D, B, hD, hDnhds⟩ := hcoord
   let P : Set (EuclideanSpace ℝ (Fin n)) := ⋃ i, D i ∩ B i ⁻¹' R
   have hP : IsPolyhedron P := IsPolyhedron.iUnion fun i =>
     (hD i).1.isPolyhedron.inter_preimage hR (B i)

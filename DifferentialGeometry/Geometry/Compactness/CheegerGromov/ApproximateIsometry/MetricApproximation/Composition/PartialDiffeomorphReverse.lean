@@ -33,7 +33,7 @@ open TopologicalSpace
 omit [SigmaCompactSpace M] in
 theorem PartialDiffeomorphMetricApproximation.trans_reverse
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
-    [T2Space N] [hSigmaCompactN : SigmaCompactSpace N]
+    [T2Space N] [SigmaCompactSpace N]
     [T2Space P] [SigmaCompactSpace P]
     [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     [IsManifold I 1 P] [IsManifold I 2 P] [IsManifold I ((∞ : WithTop ℕ∞) + 1) P]
@@ -80,7 +80,6 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
       Nonempty (MapMetricApproximationOn (I := I)
         ((_root_.PartialDiffeomorph.trans (I := I) Φ Φ' : M → P) '' K) ε'' p
         ((_root_.PartialDiffeomorph.trans (I := I) Φ Φ').symm : P → M) h' g) := by
-  let _ := hSigmaCompactN
   classical
   set Ψ := _root_.PartialDiffeomorph.trans (I := I) Φ Φ' with hΨdef
   have hsrcU : (U₁ : Set M) ⊆ Ψ.source := by

@@ -68,11 +68,6 @@ theorem exists_global_product_of_curvatureOperatorImage_rank_eq_one
     exists_global_product_metric_family_from_common_parallel_unit_section (m := 2)
       (fun t : J => S.family.metric t.1) ⟨t₀, ht₀⟩ hg s
       (hunit t₀ ht₀) (fun t => hparallel t.1 t.2) (fun t => hdual t.1 t.2)
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   classical
   let h' : ℝ → SmoothRiemannianMetric
       𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N :=
@@ -174,11 +169,6 @@ theorem exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one
   obtain ⟨N, htop, hcs, hman, ht2, hσ, h, Phi, hconn, hsimply, _, hprod⟩ :=
     exists_global_product_of_curvatureOperatorImage_rank_eq_one S hS isOpen_Ioo hreg
       ordConnected_Ioo Subset.rfl ht₀ hg hR hrank
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hσ
   have hlocal (t : ℝ) (ht : t ∈ Ioo a b) :
       localPullMetric (S.family.metric t) Phi Phi.isLocalDiffeomorph =
         (h t).prod (euclideanMetric (E := ℝ)) := by

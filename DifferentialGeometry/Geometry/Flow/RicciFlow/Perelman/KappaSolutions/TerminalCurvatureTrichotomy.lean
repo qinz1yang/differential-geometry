@@ -438,12 +438,9 @@ private theorem terminal_surface_product_of_rank_one_on_interval
     ContinuousLinearEquiv.ofFinrankEq (by
       simpa only [DifferentialGeometry.Topology.Morse.MorseModel,
         Module.finrank_fin_fun] using hdim)
-  obtain ⟨P, htopP, hcsP, hmanP, ⟨e⟩⟩ :=
+  obtain ⟨P, _htopP, _hcsP, _hmanP, ⟨e⟩⟩ :=
     DifferentialGeometry.Manifold.exists_small_diffeomorph
       (M := UniversalCover F.M) (I := I) L
-  let _ := htopP
-  let _ := hcsP
-  let _ := hmanP
   let _ : T2Space P := e.toHomeomorph.isEmbedding.t2Space
   let _ : SigmaCompactSpace P := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let _ : SimplyConnectedSpace P := e.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
@@ -476,16 +473,11 @@ private theorem terminal_surface_product_of_rank_one_on_interval
     exact (UniversalCover.curvatureOperatorImageAt_finrank_liftedMetric
       (F.S.base.metric t) (e x) hdim).trans (hrank t ht (UniversalCover.proj (e x)))
   have hm : s / 2 ∈ Set.Ioo s (0 : ℝ) := ⟨by linarith, by linarith⟩
-  obtain ⟨N, htop, hcs, hman, ht2, hσ, h, Phi₀, hconn, _, _, hprod₀,
+  obtain ⟨N, _htop, _hcs, _hman, _ht2, _hσ, h, Phi₀, hconn, _, _, hprod₀,
       _, _, hpositive, _⟩ :=
     exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq_one
       V hV isOpen_Iio (by rw [hK.regular_eq]) Set.ordConnected_Ioo
       (fun _ ht => ht.2) hm (hVc _ hm.2.le) hVR hrV
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hσ
   let _ : ConnectedSpace N := hconn
   let Phi := Phi₀.trans e
   let W := U.pullback Phi

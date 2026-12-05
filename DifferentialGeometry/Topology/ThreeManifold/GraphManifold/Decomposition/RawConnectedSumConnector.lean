@@ -68,22 +68,19 @@ theorem exists_rawConnectedSumIdentification
       Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
       ∃ F : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (connectedSum M0 M1).Carrier,
         F.preservesOrientation Q.orientation (connectedSum M0 M1).orientation := by
-  obtain ⟨W, E, j, hconnW, hW, hc, hn, hext, h, hlin⟩ := exists_connectedFibrePlug.{u}
-  clear hext
+  obtain ⟨W, E, j, hconnW, hW, hc, hn, _hext, h, hlin⟩ := exists_connectedFibrePlug.{u}
   let : ConnectedSpace W.Carrier := hconnW
   obtain ⟨d, hs, hI, heq, ρ, hρ, hρ1, hav⟩ := E.exists_boundedSplitSignedTube j true h hlin
   have havρ : ∀ r, Disjoint ((E.toTorus.external.shrink hρ hρ1).collar r).target d.target :=
     fun r => (hav r).symm
   obtain ⟨εs0, g0, ε0, σ0, hσ0, hσ01, hgc0, hrS0, hrC0, H0, c0, e0,
-    hc0s, hc0x, hleft0, hright0, hcore0, hbound0, hrad0, hm0⟩ :=
+    _hc0s, hc0x, hleft0, hright0, hcore0, hbound0, _hrad0, _hm0⟩ :=
     E.exists_canonicalRestoredPlugData h hlin d hs hI heq hc hn hρ hρ1 havρ true
       M0 φ0 h30 K0 ι0 Γ0 hK0 hι0 hr0 hΓ0 hb0 hO0
-  clear hc0s hrad0 hm0
   obtain ⟨εs1, g1, ε1, σ1, hσ1, hσ11, hgc1, hrS1, hrC1, H1, c1, e1,
-    hc1s, hc1x, hleft1, hright1, hcore1, hbound1, hrad1, hm1⟩ :=
+    _hc1s, hc1x, hleft1, hright1, hcore1, hbound1, _hrad1, _hm1⟩ :=
     E.exists_canonicalRestoredPlugData h hlin d hs hI heq hc hn hρ hρ1 havρ false
       M1 φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hO1
-  clear hc1s hrad1 hm1
   let ψ0 := E.boundedPlugMeridionalMarking h hlin εs0
   let ψ1 := E.boundedPlugMeridionalMarking h hlin εs1
   let f0 := markedRestorationMatching ψ0 ε0
@@ -92,9 +89,8 @@ theorem exists_rawConnectedSumIdentification
     E.exists_plugPhysicalFactor h hlin d hs hI heq hc hn hρ hρ1 havρ
       hW K0 K1 hK0 hK1 Γ0 Γ1 hb0 hb1 f0 f1 R0 R1 hrC0 hrC1
   rcases hAssembly1 with ⟨hrev0, hpair1, hen, hEN, hrev1, δ2, hδ2, hδ21, Q, hAssembly2⟩
-  rcases hAssembly2 with ⟨T2, hcut2, hcomp2, hpair2, hzero, hraw, L, R, hAssembly3⟩
+  rcases hAssembly2 with ⟨T2, hcut2, hcomp2, hpair2, _hzero, hraw, L, R, hAssembly3⟩
   rcases hAssembly3 with ⟨hiL, hiR, hL0, hL1, hR0, hR1, hcross, hcover⟩
-  clear hzero
   let : ConnectedSpace N.Carrier := hconnN
   let fL : c0.Punctured → Q.Carrier := L ∘ e0.symm
   let fR : c1.Punctured → Q.Carrier := R ∘ e1.symm
@@ -158,10 +154,9 @@ theorem exists_rawConnectedSumIdentification
   let : Nonempty S1.Carrier := E.plugCoreCapNonempty h hlin d hs hI heq hc hn hρ hρ1 havρ 1
   let EN : BoundaryTori N 1 := hen ▸ T1.external
   let EW := E.plugCutBoundaryPorts h hc hn hρ hρ1
-  obtain ⟨j1, j2, hj1, hj2, hqL, hqR, htL, htR, huL, huR⟩ :=
+  obtain ⟨j1, j2, _hj1, _hj2, hqL, hqR, htL, htR, huL, huR⟩ :=
     exists_doubleBoundaryTorusCoordinates K0 W K1 hK0 hW hK1 hN T1 hcut1 Γ0 EW Γ1
       f0 f1 hrev0 hδ1 hδ11 hpair1 EN hEN hrev1 Q T2 hcut2 hcomp2 hδ2 hδ21 hpair2
-  clear hj1 hj2
   let qL := doubleBoundaryLeftSeamChart N K1 hN hK1 Q T2 hcut2 hcomp2 T1 j1
   let qR := seamFlipChart f1.symm (T2.seam j2)
   have hsp0 : ∀ (i : Fin B0.sphereCount) (z : ClosureSphere.{u}),

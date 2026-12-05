@@ -513,7 +513,6 @@ theorem intrinsic_jacobi_jet_pair_le_of_local
     (forall t, t ∈ Icc (0 : Real) 1 ->
       Real.sqrt (P.metric.inner (f r t) (DW t) (DW t)) <=
         gronwallBound delta (max (C0 * U ^ 2) 1) eps t) := by
-  let _ := hconn
   let _ : TopologicalSpace P.M := P.topology
   let _ : ChartedSpace H P.M := P.charted
   let _ : IsManifold I ∞ P.M := P.smooth

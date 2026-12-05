@@ -126,14 +126,9 @@ theorem exists_surface_product_on_closed_interval_of_terminal_rank_one
     exact (metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
       (S.family.metric t) (Psi.symm x) hdim).trans (hr t ⟨ht.1,ht.2.le⟩ _)
   have hmid : (a+b)/2 ∈ Ioo a b := ⟨by linarith,by linarith⟩
-  obtain ⟨N,htop,hcs,hman,ht2,hSigma,h,F,hconn,hsimply,hprod⟩ :=
+  obtain ⟨N,htop,hcs,_hman,ht2,hSigma,h,F,hconn,hsimply,hprod⟩ :=
     exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one U hU hcar hreg
       hmid (hcompU _ ⟨hmid.1.le,hmid.2.le⟩) hRU hrU
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hSigma
   let _ := morseModelEuclideanModelChartedSpace 2 N
   let _ := isManifold_morseModelEuclideanModel (n := 2) (M := N)
   let A := morseModelEuclideanModelDiffeomorph (n := 2) (M := N)

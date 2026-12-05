@@ -166,8 +166,8 @@ theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   obtain ⟨hnormal, -, ⟨w₀, hw₀u, hw₀⟩, -⟩ := hPP q hq
   have hL : Module.finrank ℝ (C.plane 1 x) = 1 := (C.test1.1 x hx).1
   clear hx hq hPP
-  have hρi := hρ i
-  have hρj := hρ j.1
+  have _hρi := hρ i
+  have _hρj := hρ j.1
   have hD : (ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
       (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q ((ρ j.1 / ρ i) • w₀) =
       (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
@@ -184,7 +184,7 @@ theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     field_simp [ne_of_gt (hρ j.1), ne_of_gt (hρ i)]
   have hr := hrough _ hwu
   rw [hD] at hr
-  clear hD hwu hrough hρi hρj
+  clear hD hwu hrough
   have hown : ∀ a, (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc a) = a := by
     intro a

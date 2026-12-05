@@ -148,12 +148,9 @@ theorem exists_compactly_supported_section_eq_neg_one_of_local
   rcases exists_contMDiffSection_forall_mem_convex_of_local
     (I := I) (V := V) (t := t) (n := (⊤ : ℕ∞)) ht_conv hloc_t with
     ⟨s, hs_mem⟩
-  have hlocH : LocallyCompactSpace H := I.locallyCompactSpace
-  let _ := hlocH
-  have hlocM : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  let _ := hlocM
-  have hnormal : NormalSpace M := inferInstance
-  let _ := hnormal
+  have _hlocH : LocallyCompactSpace H := I.locallyCompactSpace
+  have _hlocM : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
+  have _hnormal : NormalSpace M := inferInstance
   rcases exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K) with
     ⟨W₀, hW₀open, hKW₀, hW₀cl, hW₀compact⟩
   have hKint : K ⊆ interior W₀ := by

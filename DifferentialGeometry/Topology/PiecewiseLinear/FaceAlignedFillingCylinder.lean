@@ -145,9 +145,8 @@ theorem exists_face_aligned_filling_cylinder
       B R hB hR hu hRP hg hends hF hRT hfront
   have hsolid := hg.isCombinatorialSolidTorus hB (by simp)
   have hfrontR : frontier R.space ⊆ R.space := hsolid.isPolyhedron.isClosed.frontier_subset
-  obtain ⟨hchart⟩ := hsolid.isPLTorus_frontier.nonempty_chartedSpace_image
+  obtain ⟨_hchart⟩ := hsolid.isPLTorus_frontier.nonempty_chartedSpace_image
     (hu.continuousOn.mono (hfrontR.trans hRP)) (hu.injOn.mono (hfrontR.trans hRP))
-  let _ := hchart
   have hside : (u ∘ g') '' ((boundaryComplex 2 B).space ×ˢ Icc (0 : ℝ) 1) =
       u '' frontier R.space := by
     rw [image_comp, ← hg'.frontier_eq_image_side B R hB hR (by simp)]

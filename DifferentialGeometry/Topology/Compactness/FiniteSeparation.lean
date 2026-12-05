@@ -22,7 +22,6 @@ theorem exists_pos_uniform_of_finite {ι : Type*} [Finite ι]
   let _ := Fintype.ofFinite ι
   cases isEmpty_or_nonempty ι with
   | inl hι =>
-      let _ := hι
       exact ⟨1, zero_lt_one, fun i => isEmptyElim i⟩
   | inr hι =>
       let values : Finset ℝ := Finset.univ.image fun i => Classical.choose (hP i)

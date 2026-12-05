@@ -293,8 +293,7 @@ theorem exists_radial_band_push_homeomorph {a b : ℝ} (ha : 0 < a) (hab : a < b
     ∃ σ : E ≃ₜ E, (∀ x, σ x = radialBandPush a b P Q x) ∧
       (∀ x, σ.symm x = radialBandPush a b Q P x) ∧
       Set.EqOn σ id {x | a < ‖x‖ ∧ ‖x‖ < b}ᶜ := by
-  have hb : 0 < b := lt_trans ha hab
-  clear hb
+  have _hb : 0 < b := lt_trans ha hab
   obtain ⟨σ, -, -, hσ⟩ := exists_radialBandPush_family (a := a) (b := b)
     (P := fun z : ℝ × E => P z.2) (Q := fun z : ℝ × E => Q z.2)
     ha (hPc.comp continuous_snd) (hQc.comp continuous_snd)

@@ -115,8 +115,7 @@ theorem opposite_lateral_band_sides
         interior (G (ends e).1 '' Cp (ends e).1)) := by
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGp, -⟩ := id hpack
-  obtain ⟨hc⟩ := ((hCp (ends e).2).image (hGp (ends e).2)).nonempty_chartedSpace_boundary
-  let _ := hc
+  obtain ⟨_hc⟩ := ((hCp (ends e).2).image (hGp (ends e).2)).nonempty_chartedSpace_boundary
   obtain ⟨V, hV, hcover⟩ := exists_neighborhood_lateral_pair_cover hfi hgi hann
     (hB.trans (image_mono (hBb e).1)) hfends hgends hx hxend
   have hconn := (isConnected_stdSimplexBoundary 0).prod

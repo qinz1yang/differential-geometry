@@ -855,8 +855,6 @@ private lemma abs_smoothTestFunctional_local_le
     (φ : smoothCompactlySupportedInSubmodule (d := d) Ω'') :
     |smoothTestFunctionalLocal (d := d) (Ω := Ω) (Ω'' := Ω'') hw_l2 k φ| ≤
       M * (eLpNorm φ.1 2 ((volume : Measure E).restrict Ω'')).toReal := by
-  let _ := hΩ_open
-  let _ := hΩ''_open
   rw [smoothTestFunctional_local_apply]
   rw [abs_neg]
   set hₙ : ℕ → ℝ := fun n => h₀ / (n + 1)

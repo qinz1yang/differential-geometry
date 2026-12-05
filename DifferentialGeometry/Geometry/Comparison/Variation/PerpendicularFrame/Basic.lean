@@ -310,7 +310,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_perp_par_pos
-    [hriemannian : RiemannianBundle (fun x : M => TangentSpace I x)]
+    [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) {L : ℝ} (hL : 0 < L)
     (hgeo : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
@@ -329,7 +329,6 @@ theorem exists_perp_par_pos
       (∀ i, ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
         (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (γ t) ((e i).toFun t))) := by
-  let _ := hriemannian
   classical
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   set u₀ : E := (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) with hu₀_def

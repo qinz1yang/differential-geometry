@@ -367,7 +367,7 @@ def ScalarEvolutionAllTimesOn
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_parabolic_inequality_of_scalarEvolution_allTimes
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
+    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
     (scalar scalarLap ricciNormSq : Real -> M -> Real)
@@ -383,7 +383,6 @@ theorem scalar_parabolic_inequality_of_scalarEvolution_allTimes
       scalarLowerReaction n (scalar t x) <=
         DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I) G T
           (fun _t x => (0 : TangentSpace I x)) scalar t x := by
-  let _ := hVectorBundle
   intro t ht x
   have hderiv :
       derivWithin (fun s : Real => scalar s x) (Set.Icc 0 T) t =
@@ -413,7 +412,7 @@ theorem scalar_parabolic_inequality_of_scalarEvolution_allTimes
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_parabolic_inequality_of_scalarEvolution_regularTime
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
+    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
@@ -428,7 +427,6 @@ theorem scalar_parabolic_inequality_of_scalarEvolution_regularTime
       scalarLowerReaction n (scalar t x) <=
         DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I) G T
           (fun _t x => (0 : TangentSpace I x)) scalar t x := by
-  let _ := hVectorBundle
   intro t ht htpos x
   let τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
     ⟨t, hregular t ht htpos⟩

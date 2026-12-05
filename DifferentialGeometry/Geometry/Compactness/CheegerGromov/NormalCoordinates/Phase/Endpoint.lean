@@ -181,7 +181,6 @@ def IsNormalDiag
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     Prop := by
-  let _ := hconn
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -336,7 +335,6 @@ theorem normal_end_eq_intr
         (expMapDiffeo (I := I) Y.metric x (Z 0).1)
         (mfderiv 𝓘(Real, Real) I
           (fun t : Real ↦ expMapDiffeo (I := I) Y.metric x (Z t).1) 0 1) := by
-  let _ := hconn
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -904,7 +902,6 @@ theorem normal_inv_eq
     diagExpInv (I := I) Y.metric (normal_enorm (I := I) Y) x
         (normalPair (I := I) Y x y) =
       normalTangent (I := I) Y x z := by
-  let _ := hconn
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -1065,7 +1062,6 @@ theorem chart_end_eq_intr
         (c.hom (Z 0).1)
         (mfderiv 𝓘(Real, Real) I
           (fun t : Real ↦ c.hom (Z t).1) 0 1) := by
-  let _ := hconn
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth

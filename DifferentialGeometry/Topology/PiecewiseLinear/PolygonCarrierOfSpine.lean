@@ -133,11 +133,10 @@ theorem exists_polygon_carrier_of_spine {S₁ S₂ T₁ T₂ Z₀ Z₁ : Set (Eu
     (hZ₀S₂ : Disjoint Z₀ S₂) (hZ₀gen : CarriesFundamentalGroupOnto Z₀ S₁) :
     ∃ K : Set (EuclideanSpace ℝ (Fin 3)), IsPLSphere 1 K ∧ K ⊆ frontier S₂ ∩ interior S₁ ∧
       CarriesFundamentalGroupOnto K S₂ := by
-  have hZ₁gen₁ : CarriesFundamentalGroupOnto Z₁ S₁ :=
+  have _hZ₁gen₁ : CarriesFundamentalGroupOnto Z₁ S₁ :=
     ⟨hZ₁S₁.trans interior_subset, fun hsub x =>
       (fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus
         hS₁.1 hT₁ hS₁T₁ hZ₁T₁ hsub x).2⟩
-  let _ := hZ₁gen₁
   have hZ₁gen₂ : CarriesFundamentalGroupOnto Z₁ S₂ :=
     ⟨hZ₁S₂.trans interior_subset, fun hsub x =>
       (fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus

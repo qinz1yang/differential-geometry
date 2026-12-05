@@ -55,11 +55,8 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let L : E ≃L[ℝ] MorseModel 3 := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [MorseModel, Module.finrank_fin_fun] using hdim)
-  obtain ⟨P, htopP, hcsP, hmanP, ⟨e⟩⟩ :=
+  obtain ⟨P, _htopP, _hcsP, _hmanP, ⟨e⟩⟩ :=
     DifferentialGeometry.Manifold.exists_small_diffeomorph (M := M) (I := I) L
-  let _ := htopP
-  let _ := hcsP
-  let _ := hmanP
   let _ : T2Space P := e.toHomeomorph.isEmbedding.t2Space
   let _ : SigmaCompactSpace P := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let _ : SimplyConnectedSpace P := e.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
@@ -97,11 +94,6 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
   obtain ⟨N, htop, hcs, hman, ht2, hσ, h, Phi, hconn, hsimply, hc, hp, _, _, hsol, hpos, _⟩ :=
     exists_positive_surface_global_product_of_curvatureOperator_rank_one_of_complete_ancient
       U hU hreg hUc hUb hs (e.symm x₀) hrU
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hσ
   refine ⟨N, htop, hcs, hman, ht2, hσ, h, Phi.trans e, hconn, hsimply, hc, hsol, ?_, hpos⟩
   intro t ht
   rw [← Diffeomorph.pullbackMetricCross_trans]

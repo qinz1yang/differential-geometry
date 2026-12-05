@@ -56,14 +56,13 @@ private theorem covStepDiff2_opLeibniz
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem field1_eq_mcd1
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    [hContMDiffBundle : ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
+    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
     (g₁ g₂ : SmoothRiemannianMetric I M) :
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂)
         (Tensor0SBundle.metricTensorField (I := I) g₁)
         (DifferentialGeometry.Geometry.Connection.metricField_totalRegularized (I := I) g₁ g₂))
       = metricCovDeriv (I := I) g₁ g₂ 1 := by
-  let _ := hContMDiffBundle
   have : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by change IsManifold I ∞ M; infer_instance
@@ -140,7 +139,7 @@ private theorem nabla4_eq_mcd3
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem nabla2_eq_mcd1
-    [hVectorBundle : VectorBundle ℝ E (TangentSpace I : M → Type _)]
+    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     (g₁ g₂ : SmoothRiemannianMetric I M)
     (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin 2 → TangentSpace I x) :
@@ -148,7 +147,6 @@ private theorem nabla2_eq_mcd1
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂) W
         (Tensor0SBundle.metricTensorField (I := I) g₁) x slots
       = metricCovDeriv (I := I) g₁ g₂ 1 x (Fin.cons (W x) slots) := by
-  let _ := hVectorBundle
   exact (metricCovDeriv_one_apply_section (I := I) g₁ g₂ W x slots).symm
 
 open DifferentialGeometry.Integral.Connection in

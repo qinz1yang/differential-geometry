@@ -21,8 +21,7 @@ abbrev AlternatingSection
     (E : B → Type*) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)]
     [TopologicalSpace (TotalSpace F E)]
     [FiberBundle F E] [VectorBundle 𝕜 F E]
-    (n : WithTop ℕ∞) [hSmooth : ContMDiffVectorBundle n F E IB] (s : ℕ) :=
-  let _ := hSmooth
+    (n : WithTop ℕ∞) [ContMDiffVectorBundle n F E IB] (s : ℕ) :=
   ContMDiffSection IB (F [⋀^Fin s]→L[𝕜] 𝕜) n
     (Bundle.continuousAlternatingMap 𝕜 (Fin s) E (Bundle.Trivial B 𝕜))
 

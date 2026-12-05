@@ -85,8 +85,7 @@ local instance reducedCostGradientSigma : SigmaCompactSpace F.M := F.sigmaCompac
 
 def ReducedCostGradientBound
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
-  ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
-    let _ := hdim
+  ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (_hdim : Module.finrank ℝ E = 3),
     ∀ (p : F.M) {tau : ℝ}, 0 < tau → ∀ Z : TangentSpace I p,
       (Z, tau) ∈ lMinDomain (I := I) (M := F.M) F.S 0 p →
         (F.S.base.metric (-tau)).inner (lExp F.S 0 p Z tau)
@@ -133,8 +132,7 @@ local instance reducedCostGrowthSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 def ReducedCostDistanceGrowth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
-  ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
-    let _ := hdim
+  ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (_hdim : Module.finrank ℝ E = 3),
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
       1 + redLength F.S 0 x b tau <

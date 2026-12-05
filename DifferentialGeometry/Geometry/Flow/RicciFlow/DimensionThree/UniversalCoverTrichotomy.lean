@@ -116,11 +116,6 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       (S.family.metric t) (hf.2 t ht)
   have hproductRank (hp : product) : ∀ t ∈ Ioo a b, ∀ x, q t x = 1 := by
     obtain ⟨N, htop, hcs, hman, ht2, hσ, h, F, -, -, -, -, hprod, hscalar, -⟩ := hp
-    let _ := htop
-    let _ := hcs
-    let _ := hman
-    let _ := ht2
-    let _ := hσ
     intro t ht x
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩

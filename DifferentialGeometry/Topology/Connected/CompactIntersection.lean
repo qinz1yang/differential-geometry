@@ -30,8 +30,7 @@ theorem isPreconnected_inter_le_of_isCompact_of_forall_inter_lt
     (hconn : ∀ t, r < t → IsPreconnected (S ∩ {x | f x < t})) :
     IsPreconnected (S ∩ {x | f x ≤ r}) := by
   let C := fun t : Ioi r => closure (S ∩ {x | f x < t})
-  have hnonempty : Nonempty (Ioi r) := ⟨⟨r + 1, by change r < r + 1; linarith⟩⟩
-  let _ := hnonempty
+  have _hnonempty : Nonempty (Ioi r) := ⟨⟨r + 1, by change r < r + 1; linarith⟩⟩
   have hsub (t : Ioi r) : C t ⊆ S ∩ {x | f x ≤ t} :=
     closure_minimal (fun _ hx => ⟨hx.1, le_of_lt (show f _ < t from hx.2)⟩)
       (hf.preimage_isClosed_of_isClosed hS.isClosed isClosed_Iic)

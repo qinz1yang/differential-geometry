@@ -412,9 +412,8 @@ private theorem c1_slice_image_countablyRectifiable : ∀ (m k N : ℕ) (D : Set
 private theorem exists_lipschitz_open_chart_cover : ∀ (n N m : ℕ) (M U N₀ : Set (EuclideanSpace ℝ (Fin N))) (S : ℕ → Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)), IsOpen U → M ⊆ U → LocallyLipschitzOn U f → (∀ i, IsC1EmbeddedSubmanifold n (S i)) → M ⊆ N₀ ∪ ⋃ i, S i → ∃ (D : ℕ → Set (EuclideanSpace ℝ (Fin n))) (ψ : ℕ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)), (∀ α, IsOpen (D α)) ∧ (∀ α, ContDiffOn ℝ 1 (ψ α) (D α)) ∧ (∀ α, InjOn (ψ α) (D α)) ∧ (∀ α, ∃ K, LipschitzOnWith K (ψ α) (D α)) ∧ (∀ α, ∀ u ∈ D α, Function.Injective (fderiv ℝ (ψ α) u)) ∧ (∀ α, ∃ K, LipschitzOnWith K (f ∘ ψ α) (D α)) ∧ M ⊆ N₀ ∪ ⋃ α, ψ α '' D α := by
   intro n N m M U N₀ S f hU hMU hf hS hcov
   classical
-  choose! V W ψ hyW hVo hWo hψC hψinj hψim hψprop hψD using fun i (y : EuclideanSpace ℝ (Fin N)) (hy : y ∈ S i) =>
+  choose! V W ψ hyW hVo hWo hψC hψinj hψim _ hψD using fun i (y : EuclideanSpace ℝ (Fin N)) (hy : y ∈ S i) =>
     (hS i).2 y hy
-  clear hψprop
   choose T hTS hTc hTW using fun i ↦
     TopologicalSpace.isOpen_biUnion_countable (S i) (W i) (fun y hy ↦ hWo i y hy)
   obtain ⟨𝔅, h𝔅c, -, h𝔅⟩ := TopologicalSpace.exists_countable_basis (EuclideanSpace ℝ (Fin n))

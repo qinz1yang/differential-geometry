@@ -956,7 +956,6 @@ theorem exists_exit_desc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q
     intro T hT hlev
     have hQc : IsClosed {s : ℝ | D.flow s x ∈ (D.chart q hq).χ '' S} :=
       hSK.isClosed.preimage (D.continuous_flow_curve x)
-    have _ := hT
     refine Icc_subset_of_isClosed_of_step hQc ?_ ?_
     · change D.flow 0 x ∈ (D.chart q hq).χ '' S
       rw [flow_zero]; exact ⟨y, hyS, rfl⟩
@@ -1095,7 +1094,6 @@ theorem exists_exit_asc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M} (hp : p 
     intro T hT hlev
     have hQc : IsClosed {s : ℝ | D.flow s x ∈ (D.chart p hp).χ '' S} :=
       hSK.isClosed.preimage (D.continuous_flow_curve x)
-    have _ := hT
     refine Icc_neg_subset_of_isClosed_of_step hQc ?_ ?_
     · change D.flow 0 x ∈ (D.chart p hp).χ '' S
       rw [flow_zero]; exact ⟨y, hyS, rfl⟩

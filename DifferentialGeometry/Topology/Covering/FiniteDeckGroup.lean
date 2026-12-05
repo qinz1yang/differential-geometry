@@ -38,10 +38,8 @@ theorem finite_coveringDeckGroup_of_compactSpace
     {p : E → X} (hp : IsCoveringMap p) : Finite (coveringDeckGroup p) := by
   cases isEmpty_or_nonempty E with
   | inl h =>
-    let _ := h
     infer_instance
   | inr h =>
-    let _ := h
     exact finite_coveringDeckGroup_of_nonempty hp
 
 end DifferentialGeometry

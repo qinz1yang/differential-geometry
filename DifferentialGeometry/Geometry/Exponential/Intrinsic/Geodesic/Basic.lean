@@ -51,9 +51,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private lemma isGeodesicOn_hreg_record
-    [PseudoEMetricSpace M] [hriemannian : IsRiemannianManifold I M]
-    [hcomplete : CompleteSpace M]
-    [hcontinuous : IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+    [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {η γ : ℝ → M} {a₀ δ b c : ℝ}
@@ -67,9 +67,6 @@ private lemma isGeodesicOn_hreg_record
       (∀ τ ∈ Set.Ioo a₀ b, ‖mfderiv 𝓘(ℝ, ℝ) I γ τ 1‖ₑ ≤ ENNReal.ofReal c) ∧
       (∀ s ∈ Set.Ioo a₀ b, (g.inner (γ s)) (mfderiv 𝓘(ℝ, ℝ) I γ s 1)
         (mfderiv 𝓘(ℝ, ℝ) I γ s 1) ≤ c ^ 2) := by
-  let _ := hriemannian
-  let _ := hcomplete
-  let _ := hcontinuous
   have hagree_nhds : γ =ᶠ[nhds (0 : ℝ)] η := by
     have hwin_open : IsOpen (Set.Ioo a₀ (min δ b)) := isOpen_Ioo
     have hwin_mem : (0 : ℝ) ∈ Set.Ioo a₀ (min δ b) := ⟨ha₀, lt_min hδ hb⟩

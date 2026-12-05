@@ -496,12 +496,8 @@ variable {E : Type v} {E' E'' F F' : Type u}
 
 theorem IsImmersion.comp_of_smoothBoundary (hf : IsImmersion I J ∞ f) (hg : IsImmersion J J' ∞ g) :
     IsImmersion I J' ∞ (g ∘ f) := by
-  obtain ⟨F, hFc, hFs, hf⟩ := hf
-  obtain ⟨F', hF'c, hF's, hg⟩ := hg
-  let _ := hFc
-  let _ := hFs
-  let _ := hF'c
-  let _ := hF's
+  obtain ⟨F, _hFc, _hFs, hf⟩ := hf
+  obtain ⟨F', _hF'c, _hF's, hg⟩ := hg
   by_cases hM : IsEmpty M
   · exact ⟨PUnit, inferInstance, inferInstance, fun x => (hM.false x).elim⟩
   · have hne : Nonempty M := not_isEmpty_iff.mp hM

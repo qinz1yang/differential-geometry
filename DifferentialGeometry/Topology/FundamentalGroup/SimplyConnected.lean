@@ -21,7 +21,6 @@ theorem simplyConnectedSpace_iff_fundamentalGroup_eq_one (x : X) :
     SimplyConnectedSpace X ↔ ∀ g : FundamentalGroup X x, g = 1 := by
   constructor
   · intro h
-    let _ := h
     exact fun g => Subsingleton.elim g 1
   · intro h
     apply simply_connected_iff_loops_nullhomotopic.mpr

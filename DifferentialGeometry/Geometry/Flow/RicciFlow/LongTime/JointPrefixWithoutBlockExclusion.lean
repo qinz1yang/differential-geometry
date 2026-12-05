@@ -1833,9 +1833,8 @@ theorem false_of_jointPrefix_cond_exp_no :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB'
+  intro epsW ε _hε _hsmall _hεW _hεX _hεN _hεcone C _hC hB'
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
-  clear hε hsmall hεW hεX hεN hεcone hC
   intro P g F q T₀ Qt hgapJF_cond A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT
     aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin
     hwin' hroomT hradii hQρ hroom hball hdistσ hfin hlt
@@ -3027,9 +3026,8 @@ theorem false_of_jointPrefix_condW_exp_no :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB'
+  intro epsW ε _hε _hsmall _hεW _hεX _hεN _hεcone C _hC hB'
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
-  clear hε hsmall hεW hεX hεN hεcone hC
   intro P g F q T₀ Qt hgapJF_condW A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn
     pT aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin
     hwin' hroomT hradii hQρ hroom hball hdistσ hfin hlt

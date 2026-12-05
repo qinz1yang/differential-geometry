@@ -27,10 +27,8 @@ theorem sigmaCompactSpace_of_preconnected (X : Type*) [TopologicalSpace X]
   classical
   cases isEmpty_or_nonempty X with
   | inl h =>
-      let _ := h
       exact inferInstance
   | inr h =>
-      let _ := h
       choose K hKc hKn using fun x : X => exists_compact_mem_nhds x
       obtain ⟨V, hVo, hVcov, hVfin, hVK⟩ := precise_refinement
         (fun x => interior (K x)) (fun _ => isOpen_interior)

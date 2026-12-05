@@ -372,7 +372,7 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
   obtain ⟨φ, hφ, N, mN, cN, hrest1⟩ :=
     exists_lcons_merge_noncompact_oriented K hK hr hv A g hmetric p o hvol hcurv hη hL hsec Φ hδ
   obtain ⟨hMN, G, q, j, oN, hrest2⟩ := hrest1
-  obtain ⟨hprop, hconn, hRiem, -, hpt, hrest3⟩ := hrest2
+  obtain ⟨hprop, hconn, _hRiem, -, hpt, hrest3⟩ := hrest2
   obtain ⟨-, -, hdist, hcov, -, hrest4⟩ := hrest3
   obtain ⟨-, hsecG, W, m, w, hrest5⟩ := hrest4
   obtain ⟨-, -, e, -, hcoord⟩ := hrest5
@@ -381,7 +381,6 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
   let := m
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=
     ⟨G.toRiemannianMetric⟩
-  have _ : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N := hRiem
   have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x),
       0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := hsecG
   obtain ⟨S, mS, cS, iS, hc, hrest6⟩ :=

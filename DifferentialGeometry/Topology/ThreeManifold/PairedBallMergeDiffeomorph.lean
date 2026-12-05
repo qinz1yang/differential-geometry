@@ -232,11 +232,10 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
   have : IsEmpty {e : E.tubes.Index // e ≠ a} :=
     ⟨fun e => e.property (Subsingleton.elim _ _)⟩
-  obtain ⟨Qcharts', hm', hc', hs', D', hD'⟩ :=
+  obtain ⟨Qcharts', _hm', hc', hs', D', hD'⟩ :=
     PairedBallGluing.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
       (fun e => boundaryAttachment) C'
   let _ := Qcharts'
-  let _ := hm'
   have hbd := PairedBallGluing.pairwise_disjoint_survivorChart_of_mergeFlag N ep ch a
     boundaryAttachment hsep b hd'
   obtain ⟨A, -, hcH, hsH, G, hG⟩ :=

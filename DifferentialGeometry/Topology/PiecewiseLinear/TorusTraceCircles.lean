@@ -43,10 +43,9 @@ theorem exists_surjective_trace_circle {ι : Type*} [Finite ι] {T : Set E3}
   have hc : CarriesFirstHomologyOnto (id '' ⋃ i, J i) T := by
     simpa only [image_id] using hcarry
   rcases hΘ.carriesFirstHomologyOnto_or_subsingleton_of_iUnion hJ hJT hdisj
-      continuous_id.continuousOn (fun _ _ _ _ heq => heq) hΘT hc with hsome | htriv
+      continuous_id.continuousOn (fun _ _ _ _ heq => heq) hΘT hc with hsome | _htriv
   · simpa only [image_id] using hsome
   · obtain ⟨a, b, hab⟩ := hT.1.nontrivial_integralSingularHomology_one.exists_pair_ne
-    let _ := htriv
     exact (hab (Subsingleton.elim a b)).elim
 
 theorem trace_circle_separates_of_zero_homology_image {ι : Type*} [Finite ι] {T : Set E3}

@@ -40,7 +40,7 @@ open TopologicalSpace
 
 noncomputable def PartialDiffeomorphMetricApproximationBounds.transForward
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
-    [T2Space N] [hSigmaCompactN : SigmaCompactSpace N] [T2Space P]
+    [T2Space N] [SigmaCompactSpace N] [T2Space P]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞))
@@ -90,7 +90,6 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transForward
     (D₂ : PartialDiffeomorphMetricApproximationBounds (I := I) (K₂ : Set N) c0' cov' p Φ' h h') :
     MapMetricApproximationBoundsOn (I := I) K c0'' cov'' p
       (_root_.PartialDiffeomorph.trans (I := I) Φ Φ' : M → P) g h' := by
-  let _ := hSigmaCompactN
   classical
   set Ψ := _root_.PartialDiffeomorph.trans (I := I) Φ Φ' with hΨdef
   have hsrcU : (U₁ : Set M) ⊆ Ψ.source := by

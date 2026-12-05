@@ -59,8 +59,7 @@ theorem not_simplyConnectedSpace_adjunction_of_joined_feet {X F : Type*} [Topolo
     ¬ SimplyConnectedSpace
       (AdjunctionSpace (fun p : CellBoundary 1 × F => (cellBoundaryInclusion 1 p.1, p.2)) φ) := by
   classical
-  intro hsimply
-  let _ := hsimply
+  intro _hsimply
   let i : CellBoundary 1 × F → ClosedCell 1 × F :=
     fun p => (cellBoundaryInclusion 1 p.1, p.2)
   let _ : PathConnectedSpace (ClosedCell 1) := by

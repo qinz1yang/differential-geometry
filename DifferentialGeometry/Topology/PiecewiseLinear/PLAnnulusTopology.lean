@@ -162,8 +162,7 @@ theorem IsPLTorus.nonempty_chartedSpace_image {M : Type*}
   let _ : CompactSpace T := isCompact_iff_compactSpace.mp hT.1.isCompact
   have hrange : range g = u '' T := by
     exact range_comp u Subtype.val |>.trans (by rw [Subtype.range_coe])
-  obtain ⟨hchart⟩ := hT.nonempty_chartedSpace_two
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hT.nonempty_chartedSpace_two
   exact ⟨((hg.isClosedEmbedding hgi).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr hrange)).chartedSpace⟩
 
@@ -182,8 +181,7 @@ theorem IsPLTorus.exists_product_arc_eq_of_annulus_image {E F M : Type*}
       IsPLHomeomorphOn δ (Icc 0 1) B ∧ IsPLHomeomorphOn ε (Icc 0 1) C ∧
       δ 0 = x ∧ δ 1 = y ∧ ε 0 = x ∧ ε 1 = y ∧ B ∪ C = Q ∧ B ∩ C = {x, y} ∧
       A = (u ∘ f) '' (J ×ˢ B) := by
-  obtain ⟨hchart⟩ := hT.nonempty_chartedSpace_image hu hi
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hT.nonempty_chartedSpace_image hu hi
   apply hA.exists_product_arc_eq hJ hQ
     (hu.comp hf.isPiecewiseAffineOn.continuousOn hf.bijOn.mapsTo)
     (hi.comp hf.bijOn.injOn hf.bijOn.mapsTo) ?_ hx hy hxy hAT

@@ -130,10 +130,9 @@ theorem simplyConnectedSpace_cellBoundary_of_three_le {n : ℕ} (hn : 3 ≤ n) :
 theorem simplyConnectedSpace_overlap_of_three_le {n : ℕ} (hn : 3 ≤ n)
     {X : Type u} [TopologicalSpace X] (φ : CellBoundary n → X) :
     SimplyConnectedSpace ↑(outer n φ ∩ inner n φ) := by
-  let hinterval : ContractibleSpace shellInterval :=
+  let _hinterval : ContractibleSpace shellInterval :=
     (convex_Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)).contractibleSpace
       ⟨(1 / 2 : ℝ), by norm_num⟩
-  let _ := hinterval
   let e : ↑(outer n φ ∩ inner n φ) ≃ₕ CellBoundary n :=
     (overlapHomeomorphDomain n φ).symm.toHomotopyEquiv |>.trans
       (overlapDomainHomeomorphBoundaryInterval n φ).toHomotopyEquiv |>.trans

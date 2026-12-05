@@ -130,9 +130,6 @@ theorem exists_local_flow_limit_of_local_metric_agreement
       X (fun n => (S n).base.metric b) hcomplete hconn hr hrR hη hjets hinj hmetric
   let _ := top
   let _ := charts
-  let _ := hman
-  let _ := hT2
-  let _ := hsecond
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace E Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   have hsourceV (n : ℕ) : (V : Set Q) ⊆ (Phi n).source := subset_closure.trans (hsource n)
@@ -230,9 +227,6 @@ theorem exists_local_flow_limit_of_compact_terminal_balls
       X hconn hr hrR hRR₀ ha hra hκ hac hcompact hjets hcurv hvol
   let _ := top
   let _ := charts
-  let _ := hman
-  let _ := hT2
-  let _ := hsecond
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace E Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   have hsourceV (n : ℕ) : (V : Set Q) ⊆ (Phi n).source := subset_closure.trans (hsource n)

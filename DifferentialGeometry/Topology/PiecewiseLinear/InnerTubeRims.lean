@@ -36,8 +36,7 @@ theorem first_rims_subset_inner_frontier
   have heq := first_annulus_eq_boundary_inter_tube hprep hpack e
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -⟩ := hpack
-  obtain ⟨hc⟩ := ((hCp (ends e).1).image (hG (ends e).1)).nonempty_chartedSpace_boundary
-  let _ := hc
+  obtain ⟨_hc⟩ := ((hCp (ends e).1).image (hG (ends e).1)).nonempty_chartedSpace_boundary
   have hdis := hann.ends_disjoint_interior_of_inter heq
   rw [image_union]
   intro x hx

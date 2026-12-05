@@ -545,7 +545,7 @@ theorem ricciLichnerowiczEquationInFrame_of_ricciEvolution_lc
 
 omit [SigmaCompactSpace M] in
 theorem evolution_ricci_lichnerowicz_coordFrameAt_of_christoffelEvolution_nabla2_commutators
-    [hManifoldTop : IsManifold I (∞ + 1) M]
+    [IsManifold I (∞ + 1) M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
@@ -601,7 +601,6 @@ theorem evolution_ricci_lichnerowicz_coordFrameAt_of_christoffelEvolution_nabla2
         (t : Real) x₀ i j)
       D.carrier
       (t : Real) := by
-  let _ := hManifoldTop
   have hRicci :=
     evolution_ricci_coordFrameAt_of_christoffelEvolution_nabla2_commutators
       (I := I) S hS Rm13 Rm04 gInv gInvDt nablaRic nabla2Ric x₀ hmetricRegularity

@@ -308,16 +308,11 @@ theorem ancient_fixed_universal_cover_product_of_rank_one
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.family.metric s) x₀'⟩) = 1 :=
     (UniversalCover.curvatureOperatorImageAt_finrank_liftedMetric
       (F.S.family.metric s) x₀' hdim).trans hrank
-  obtain ⟨N, htop, hcs, hman, ht2, hσ, h, Phi, _, _, _, _, hprod, hscalar⟩ :=
+  obtain ⟨N, _htop, _hcs, _hman, _ht2, _hσ, h, Phi, _, _, _, _, hprod, hscalar⟩ :=
     exists_positive_surface_product_of_rank_one_of_complete_ancient
       U hU hdim
       (by simpa only [ancientTimeInterval_regular] using Set.Subset.refl (Set.Iio (0 : ℝ)))
       hUc hUb hs x₀' hrU
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hσ
   exact ancient_fixed_universal_cover_product_of_surface_product
     F hdim hconnected hcomplete hcurvature hbounded N h Phi hscalar hprod
 
@@ -441,12 +436,6 @@ theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_
   obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, S, Phi, hconn, hsimply, hS, hc, hs, hp⟩ :=
     exists_positive_surface_global_product_on_closed_past_of_curvatureOperatorImage_rank_eq_one
       (show (0 : ℝ) ≤ 0 from le_rfl) U hU hdim hcomp hr
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
-  let _ := hconn
   let G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval :=
     { M := N
       topology := htop

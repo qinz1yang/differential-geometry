@@ -142,13 +142,12 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
       (F := F) S hS ι hJ hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)
   let cov := fun r => if hr : r ∈ J then (pull r hr).exteriorPower 2
     else (pull b hb).exteriorPower 2
-  have hcovsmooth : ∀ r, ContMDiffCovariantDerivative (cov r) ∞ := by
+  have _hcovsmooth : ∀ r, ContMDiffCovariantDerivative (cov r) ∞ := by
     intro r
     dsimp only [cov]
     split_ifs with hr
     · exact (hp r hr).1
     · exact (hp b hb).1
-  let _ := hcovsmooth
   have hcovmetric : ∀ r, (cov r).IsMetricCompatible := by
     intro r
     dsimp only [cov]

@@ -217,7 +217,7 @@ theorem exists_edgeDiskCollar_section_of_strong_edge_family {β γ : ℝ} (hβ :
     hτ hτ30
     hΛ8 K hK hr hv Acurv
   refine ⟨bd₀, hbd₀, ?_⟩
-  intro b hb hbb₀ hbb₁ hbbd hb100 hsource hbs M m _ _ _ hT2 hM hconn _ _ _ g hEnorm o ρ hρpos J hJ
+  intro b hb hbb₀ hbb₁ hbbd hb100 hsource hbs M m _ _ _ hT2 hM _hconn _ _ _ g hEnorm o ρ hρpos J hJ
     hJE hsec hsecb hρ hρs hanal A
   obtain ⟨F, hF0, hFL, hcent⟩ := hQFb Λ hlam hbudget hscale hend b hb hbb₀ hbb₁ hb100 hsource hbs
     E3 E3 𝓘(ℝ, E3) M g hEnorm ρ hρpos J hJ hJE hsec hsecb hρ hρs
@@ -237,7 +237,6 @@ theorem exists_edgeDiskCollar_section_of_strong_edge_family {β γ : ℝ} (hβ :
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hr)).mpr hM
   have _ : SigmaCompactSpace M := hsig
   have _ : T2Space (TangentBundle 𝓘(ℝ, E3) M) := hT2
-  have _ : ConnectedSpace M := hconn
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
     scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := M) gR := isMetricNorm_of_riemannianBundle gR

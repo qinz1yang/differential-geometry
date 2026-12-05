@@ -362,18 +362,15 @@ theorem metricCovDeriv_two_eval_smooth_slots
                 gRef)
                   (fun p : M => V a p) x) (X x))) := by
   classical
-  have hM1 : IsManifold I 1 M :=
+  have _hM1 : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let _ := hM1
-  have hM2 : IsManifold I 2 M :=
+  have _hM2 : IsManifold I 2 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (2 : WithTop ℕ∞) ≤ ∞)
-  let _ := hM2
-  have hMsucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
+  have _hMsucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
     change IsManifold I ∞ M
     infer_instance
-  let _ := hMsucc
   let cov :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
@@ -434,18 +431,15 @@ theorem metricCovDeriv_three_eval_smooth_slots
                 gRef)
                   (fun p : M => V a p) x) (X x))) := by
   classical
-  have hM1 : IsManifold I 1 M :=
+  have _hM1 : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let _ := hM1
-  have hM2 : IsManifold I 2 M :=
+  have _hM2 : IsManifold I 2 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (2 : WithTop ℕ∞) ≤ ∞)
-  let _ := hM2
-  have hMsucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
+  have _hMsucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
     change IsManifold I ∞ M
     infer_instance
-  let _ := hMsucc
   let cov :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)

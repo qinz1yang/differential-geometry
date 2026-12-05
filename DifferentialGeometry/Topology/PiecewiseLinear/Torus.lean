@@ -159,8 +159,7 @@ theorem IsToroidalShell.not_separates_of_isPLSphere
   have impossible {T A : Set (EuclideanSpace ℝ (Fin 3))} (hTY : T ⊆ Y) (x : T)
       (hsurj : Function.Surjective (FundamentalGroup.map
         (⟨Set.inclusion hTY, continuous_inclusion hTY⟩ : C(T, Y)) x))
-      (hTA : T ⊆ A) (hA : SimplyConnectedSpace (((↑) : Y → _) ⁻¹' A)) : False := by
-    let _ := hA
+      (hTA : T ⊆ A) (_hA : SimplyConnectedSpace (((↑) : Y → _) ⁻¹' A)) : False := by
     let P := ((↑) : Y → EuclideanSpace ℝ (Fin 3)) ⁻¹' A
     let f : C(T, P) := ⟨fun t => ⟨⟨t, hTY t.property⟩, hTA t.property⟩,
       (continuous_subtype_val.subtype_mk _).subtype_mk _⟩
@@ -199,8 +198,7 @@ theorem IsToroidalShell.not_simplyConnectedSpace_of_separates
     (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) (hKY : K.space ⊆ interior Y)
     (hsep : Separates K.space T₀ T₁) : ¬ SimplyConnectedSpace K.space := by
-  intro h
-  let _ := h
+  intro _h
   exact hY.not_separates_of_isPLSphere (hK.isPLSphere_two_of_simplyConnectedSpace K) hKY hsep
 end
 

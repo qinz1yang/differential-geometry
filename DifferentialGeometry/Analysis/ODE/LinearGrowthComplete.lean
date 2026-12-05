@@ -82,10 +82,9 @@ private theorem integralCurve_linearGrowth_distance_le
           Real.exp (A * t) := by
   let rb : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
-  let hcb : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+  let _hcb : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   let _ := rb
-  let _ := hcb
   let r : Real → Real := fun t =>
     1 + (riemannianEDist I p (gamma t)).toReal
   have hfinite : ∀ x : M, riemannianEDist I p x ≠ (∞ : ENNReal) :=

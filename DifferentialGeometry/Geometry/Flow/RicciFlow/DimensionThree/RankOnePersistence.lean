@@ -130,13 +130,8 @@ theorem exists_right_interval_curvatureOperatorImageAt_finrank_eq_one_of_complet
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1 := by
-  obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, h₀, F, -, -, hc₀, hprod⟩ :=
+  obtain ⟨N, _htop, _hcs, _hmanifold, _ht2, _hσ, h₀, F, -, -, hc₀, hprod⟩ :=
     exists_complete_surface_product_at_rank_one S hS hs hreg (hcomplete s hs) hR x₀ hrank
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   obtain ⟨r, hsr, hrb⟩ := exists_between hs.2
   obtain ⟨B₀, hB₀, hb₀⟩ := hbound s r hs.1 hsr hrb
   have hb₀' : ∀ y : N, normSq0S h₀ y 4 (metricRm04At h₀ y) ≤ B₀ :=
@@ -259,14 +254,8 @@ theorem exists_right_interval_curvatureOperatorImageAt_finrank_eq_one_of_complet
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1 := by
-  obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, h₀, F, hconn, -, -, hprod⟩ :=
+  obtain ⟨N, _htop, _hcs, _hmanifold, _ht2, _hσ, h₀, F, _hconn, -, -, hprod⟩ :=
     exists_complete_surface_product_at_rank_one S hS hs hreg (hcomplete s hs) hR x₀ hrank
-  let _ := htop
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
-  let _ := hconn
   obtain ⟨a₀, haa₀, ha₀s⟩ := exists_between hs.1
   obtain ⟨c, hsc, hcb⟩ := exists_between hs.2
   have hsub : Icc a₀ c ⊆ Ioo a b := fun t ht =>

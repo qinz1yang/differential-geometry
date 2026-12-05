@@ -207,9 +207,6 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
       hF, hvertical, hconnected, hsimplyConnected, hbase⟩ :=
     exists_global_product_diffeomorph_with_potential_from_parallel_unit_section
       (g a₀) hg X hunit (hparallel a₀)
-  let _ := hcs
-  let _ := hmanifold
-  let _ := hσ
   let N := DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0
   let J := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)
   let hcomplete := exists_globalIntegralCurve_of_unit_section (g a₀) hg X hunit

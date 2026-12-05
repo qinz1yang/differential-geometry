@@ -695,20 +695,17 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
     norm_num at hxX
   let hcs := DifferentialGeometry.Topology.Morse.manifoldLevelSetChartedSpace
     I f 0 hf hreg
-  let _ := hcs
   have hmanifold : IsManifold
       (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
       (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0) :=
     DifferentialGeometry.Topology.Morse.manifoldLevelSetIsManifold
       I f 0 hf hreg
-  let _ := hmanifold
   have hclosed : IsClosed {x : M | f x = 0} :=
     isClosed_eq hf.continuous continuous_const
   let hσ : SigmaCompactSpace
       (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0) :=
     hclosed.sigmaCompactSpace
-  let _ := hσ
   refine ⟨f, hf, hdf, hreg, hcs, hmanifold, hσ, ?_⟩
   let hcomplete := exists_globalIntegralCurve_of_unit_section g hg X hunit
   let forward :
@@ -1057,9 +1054,6 @@ theorem exists_global_product_diffeomorph_from_parallel_unit_section
       F, hF, hdirection, hconnected, hsimplyConnected, hmetric⟩ :=
     exists_global_product_diffeomorph_with_potential_from_parallel_unit_section
       g hg X hunit hparallel
-  let _ := hcs
-  let _ := hmanifold
-  let _ := hσ
   exact ⟨DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0,
     inferInstance, hcs, hmanifold, inferInstance, hσ, h,
     hconnected, hsimplyConnected, hhcomplete, F, hdirection, hmetric⟩
@@ -1142,10 +1136,6 @@ theorem ContMDiffVectorSubbundle.exists_global_product_diffeomorph_of_rank_eq_on
     exists_global_product_diffeomorph_from_parallel_unit_section
       g hg X hunit hparallel
   let _ := topologyN
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   refine ⟨N, topologyN, hcs, hmanifold, ht2, hσ, h,
     hconnected, hsimplyConnected, hhcomplete, F, ?_, hmetric⟩
   intro y t

@@ -117,8 +117,7 @@ theorem IsPLSphere.subset_annulus_of_isPreconnected_of_disjoint_boundary {E : Ty
     {S A A₀ A₁ D : Set E} (hS : IsPLSphere 2 S) (hA : IsAnnulusOn A A₀ A₁)
     (hAS : A ⊆ S) (hDS : D ⊆ S) (hD : IsPreconnected D)
     (hDA : (D ∩ A).Nonempty) (hbound : Disjoint D (A₀ ∪ A₁)) : D ⊆ A := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_two
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_two
   exact hA.subset_of_isPreconnected_of_disjoint_boundary_within hAS hDS hD hDA hbound
 
 theorem IsPLCellOn.nonempty_chartedSpace_boundary {M : Type*} [TopologicalSpace M]
@@ -138,8 +137,7 @@ theorem IsPLCellOn.nonempty_chartedSpace_boundary {M : Type*} [TopologicalSpace 
   have hrange : range f = B := by
     rw [hB]
     exact range_comp u Subtype.val |>.trans (by rw [Subtype.range_coe])
-  obtain ⟨hchart⟩ := hP.isPLSphere_frontier.nonempty_chartedSpace_two
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hP.isPLSphere_frontier.nonempty_chartedSpace_two
   exact ⟨(hfemb.toHomeomorph.trans (Homeomorph.setCongr hrange)).chartedSpace⟩
 
 theorem IsPLCellOn.subset_annulus_of_isPreconnected_of_disjoint_boundary {M : Type*}
@@ -147,8 +145,7 @@ theorem IsPLCellOn.subset_annulus_of_isPreconnected_of_disjoint_boundary {M : Ty
     {S B A A₀ A₁ D : Set M} (hS : IsPLCellOn 3 S B) (hA : IsAnnulusOn A A₀ A₁)
     (hAB : A ⊆ B) (hDB : D ⊆ B) (hD : IsPreconnected D)
     (hDA : (D ∩ A).Nonempty) (hbound : Disjoint D (A₀ ∪ A₁)) : D ⊆ A := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_boundary
   exact hA.subset_of_isPreconnected_of_disjoint_boundary_within hAB hDB hD hDA hbound
 
 theorem IsAnnulusOn.isPreconnected_ends {M : Type*} [TopologicalSpace M]

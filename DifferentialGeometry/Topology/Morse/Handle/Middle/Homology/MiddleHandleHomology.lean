@@ -1546,7 +1546,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
   have hrmR : D.rm x hx ≤ dchart.R := (D.hrm x hx).2
   have hrmR' : D.rm x hx < dchart.R' := D.rm_lt_R' x hx
   have h8 : 8 * ε < D.rm x hx ^ 2 := (hεr x hx).2
-  have hr₀ := dchart.hr₀
+  have _hr₀ := dchart.hr₀
   refine ⟨min δs (Real.sqrt ε), lt_min hδs (Real.sqrt_pos.2 hε), ?_⟩
   intro δ hδ hδlt
   have hδ1 : δ < δs := lt_of_lt_of_le hδlt (min_le_left _ _)
@@ -1603,7 +1603,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
         rw [sub_sub_cancel, uIcc_of_ge hy1] at hy'
         exact hU y' ⟨hy'.1, hy'.2.trans hy2⟩ p hp)
     exact h s (by rw [uIcc_of_le (sub_nonneg.2 hy1)]; exact ⟨hs0, hs1⟩)
-  clear hcrit hslab hU ht htτ hτt' ht' hεr hδs hspec hδlt hδs' hδ1 hr₀ hμ1
+  clear hcrit hslab hU ht htτ hτt' ht' hεr hδs hspec hδlt hδs' hδ1 hμ1
   set Xs := f ⁻¹' Icc a t' ∩ D.tube x hx δ with hXs
   have U1 : ∀ z ∈ Xs, ∀ s₀ : ℝ, 0 ≤ s₀ → ∀ w₀ : Fin n → ℝ, N w₀ < D.rm x hx →
       ‖neg w₀‖ < δ → D.flow s₀ z = χ w₀ →
@@ -4611,8 +4611,8 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
   refine ⟨fun p hp => ?_, ?_⟩
   · have hpc : p ∈ B.crit := (B.mem_lowerIndexCriticalPoints.1 hp).1
     have hpα : f p = B.α := B.hP p hpc (B.mem_lowerIndexCriticalPoints.1 hp).2
-    set d := B.D.chart p hpc with hd
-    set L := B.D.landing p hqc B.ε B.c B.ε (Handle.reidx y) with hL
+    set d := B.D.chart p hpc with _hd
+    set L := B.D.landing p hqc B.ε B.c B.ε (Handle.reidx y) with _hL
     have hLσ : L = B.D.flow (B.c - (f p + B.ε)) (B.D.leftSphereMap q (ℓ + 1) B.ε B.c y) := by
       simp only [GradientLikeStrip.leftSphereMap, hqc, ↓reduceDIte]
       rfl
@@ -4627,7 +4627,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
     have hrmp := B.hrm p hpc
     have hrmR := (B.D.hrm p hpc).2
     have hrm0 := B.D.rm_pos p hpc
-    clear hd hL hlev' hεR hqβ hqidx hkq hy
+    clear hlev' hεR hqβ hqidx hkq hy
     have hstab : L ∈ B.D.captured p hpc ↔
         L ∈ d.χ '' {z | morseNorm n z < B.D.rm p hpc ∧ negPart d.hk z = 0} := by
       constructor

@@ -60,9 +60,8 @@ theorem AlignedBandFilling.toFaceAlignedBandFilling {M : Type*}
     hg, hends, hside, hfront, hT, hfirst, hsecond, hcontact, hposition, ha, hinj,
     hzero, hone⟩ := h
   have hfrontR : frontier R.space ⊆ R.space := hsolid.isPolyhedron.isClosed.frontier_subset
-  obtain ⟨hchart⟩ := hsolid.isPLTorus_frontier.nonempty_chartedSpace_image
+  obtain ⟨_hchart⟩ := hsolid.isPLTorus_frontier.nonempty_chartedSpace_image
     (hu.continuousOn.mono (hfrontR.trans hRP)) (hu.injOn.mono (hfrontR.trans hRP))
-  let _ := hchart
   have hside' : (u ∘ g) ''
       (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ×ˢ Icc (0 : ℝ) 1) =
       u '' frontier R.space := by rw [image_comp, ← hside]

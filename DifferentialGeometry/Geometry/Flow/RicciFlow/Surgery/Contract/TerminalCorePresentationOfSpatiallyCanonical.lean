@@ -1002,10 +1002,8 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_spatiallyC
         hUeq ▸ hUclosed
       exact ⟨compactComponentPresentation D'.terminal.metric _ A (Λ * A) ε
         hopen hclosed hcompact' (fun _ => hUeq ▸ isConnected_connectedComponent)⟩
-    · obtain ⟨ι, hi, hne, v, neck, level, W, hW, hreg, hlow, hprotected,
+    · obtain ⟨ι, _hi, _hne, v, neck, level, W, hW, hreg, hlow, hprotected,
         hupper, hpair, hfront, hlevel, _, _, hexterior⟩ := hregions y hyA hcompact
-      let _ := hi
-      let _ := hne
       obtain ⟨K, m, origin, Θ, charts, collar, _, hK, hconn, _, _, _, _, hzero,
         hlowK, _, hendsK, hdisjoint, hfrontK, hcover, hcharts, hcollar⟩ :=
         hends D' δ ε A C Λ hδ₂ hδε hA.le hC y hyA hcompact ι v neck level W hW hreg

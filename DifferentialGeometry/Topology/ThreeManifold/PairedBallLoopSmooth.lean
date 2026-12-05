@@ -968,11 +968,10 @@ theorem exists_loopDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
   have : IsEmpty {e : E.tubes.Index // e ≠ a} :=
     ⟨fun e => e.property (Subsingleton.elim _ _)⟩
-  obtain ⟨Qcharts', hm', hc', hs', D', hD'⟩ :=
+  obtain ⟨Qcharts', _hm', hc', hs', D', hD'⟩ :=
     PairedBallGluing.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
       (fun _ => boundaryAttachment) C'
   let _ := Qcharts'
-  let _ := hm'
   obtain ⟨A, -, hcH, hsH, G, hG⟩ :=
     PairedBallGluing.exists_loop_smooth_atlas_of_factor_representatives N ep ch a hloop.symm
       hd S F b hb C C' H hfirst hu

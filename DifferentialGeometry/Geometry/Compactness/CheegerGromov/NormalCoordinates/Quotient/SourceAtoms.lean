@@ -47,8 +47,7 @@ theorem IntrinsicBallChart.chartMap_apply_transition
     ∀ (z : U) (h : near j i = true), J ⟨(j, i), h⟩ z ∈ U →
       D.chartMap i (fun w : U => (c i k).hom w) (D.toGlueData.ι j z) =
         (c i k).hom (J ⟨(j, i), h⟩ z) := by
-  intro D U hne z h hz
-  let _ := hne
+  intro D U _hne z h hz
   exact D.chartMap_apply_overlap j i (fun w : U => (c i k).hom w) ⟨z, h, hz⟩
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

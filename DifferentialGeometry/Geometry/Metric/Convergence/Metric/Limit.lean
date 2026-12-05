@@ -124,8 +124,7 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
           metricDerivNorm q (g t) gs gRef x < ε := by
   classical
   cases isEmpty_or_nonempty M with
-  | inl hEmpty =>
-    let _ := hEmpty
+  | inl _hEmpty =>
     refine ⟨gRef, ?_⟩
     intro K hK q ε hε
     exact Eventually.of_forall (fun t x hx => isEmptyElim x)

@@ -29,9 +29,7 @@ lemma IsImmersion.continuousLinearEquiv_comp
     (hf : IsImmersion I 𝓘(𝕜, E') n f) (e : E' ≃L[𝕜] E'') :
     IsImmersion I 𝓘(𝕜, E'') n (e ∘ f) := by
   classical
-  obtain ⟨F, hFadd, hFspace, hF⟩ := hf
-  let _ := hFadd
-  let _ := hFspace
+  obtain ⟨F, _hFadd, _hFspace, hF⟩ := hf
   apply IsImmersionOfComplement.isImmersion (F := F)
   intro x
   let h := hF x

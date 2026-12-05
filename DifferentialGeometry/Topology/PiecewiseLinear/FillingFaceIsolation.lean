@@ -126,10 +126,8 @@ theorem exists_filling_face_isolation
   have hKdis : Disjoint K₀ K₁ := hdisF.mono hKF ((hKD.trans sdiff_subset).trans hDB)
   obtain ⟨V₀, V₁, hV₀, hV₁, hKV₀, hKV₁, hVdis⟩ :=
     normal_separation hK₀.isClosed hK₁.isClosed hKdis
-  obtain ⟨hchartA⟩ := hcellA.nonempty_chartedSpace_boundary
-  obtain ⟨hchartB⟩ := hcellB.nonempty_chartedSpace_boundary
-  let _ := hchartA
-  let _ := hchartB
+  obtain ⟨_hchartA⟩ := hcellA.nonempty_chartedSpace_boundary
+  obtain ⟨_hchartB⟩ := hcellB.nonempty_chartedSpace_boundary
   obtain ⟨O₀, hO₀, hK₀O, hO₀sub, hO₀A, hO₀B⟩ :=
     hF.exists_open_isolation_of_isClosed hFA hBs hdisF hK₀.isClosed hKF (hΩ.inter hV₀)
       (fun x hx => ⟨hKΩ (Or.inl hx), hKV₀ hx⟩)

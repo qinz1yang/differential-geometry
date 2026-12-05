@@ -426,9 +426,8 @@ private theorem curvature_pullback_rank_spreading
   let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
     ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
     (rm04_compContinuousLinearMap_isAlgCurvForm S t x (ι t x))
-  obtain ⟨A, cov, hcovsmooth, hcov, hAeq, hcov_eq, hAspace, hAsymm, hApos, hAcont, hevolA⟩ :=
+  obtain ⟨A, cov, _hcovsmooth, hcov, hAeq, hcov_eq, hAspace, hAsymm, hApos, hAcont, hevolA⟩ :=
     exists_curvature_pullback_evolution S hS hdim hJ hJD hT hTJ ι hι hmetric hode hR
-  let _ := hcovsmooth
   obtain ⟨x₀⟩ := (inferInstance : Nonempty M)
   have hE : Module.finrank ℝ E = 3 := by
     calc
@@ -508,9 +507,8 @@ private theorem curvature_pullback_rank_and_kernel
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   intro R
-  obtain ⟨A, cov, hcovsmooth, hcov, hAeq, hcov_eq, hAspace, hAsymm, hApos, hAcont, hevolA⟩ :=
+  obtain ⟨A, cov, _hcovsmooth, hcov, hAeq, hcov_eq, hAspace, hAsymm, hApos, hAcont, hevolA⟩ :=
     exists_curvature_pullback_evolution S hS hdim hJ hJD hT hTJ ι hι hmetric hode hR
-  let _ := hcovsmooth
   obtain ⟨x₀⟩ := (inferInstance : Nonempty M)
   have hE : Module.finrank ℝ E = 3 := by
     calc

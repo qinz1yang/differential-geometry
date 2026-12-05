@@ -58,9 +58,8 @@ theorem mono_mvOpenδred (hU' : IsZero (singularHomology R (TopCat.of U) 1)) (hV
 
 theorem epi_mvOpenδred [IsIso (ε R (TopCat.of U))] [IsIso (ε R (TopCat.of V))] :
     Epi (mvOpenδred R hU hV hUV) := by
-  have hmono : Mono (antiDiag R) :=
+  have _hmono : Mono (antiDiag R) :=
     mono_of_mono_fac (biprod.lift_fst (𝟙 R) (-𝟙 R))
-  let _ := hmono
   have hex := exact_kernelLift₂₃ (mayerVietoris_exact₁ R hU hV hUV 0)
     (ε R (TopCat.of (U ∩ V : Set X))) (biprod.map (ε R (TopCat.of U)) (ε R (TopCat.of V)))
     (antiDiag R) (mvOpenLift_comp_biprodMap_ε R)

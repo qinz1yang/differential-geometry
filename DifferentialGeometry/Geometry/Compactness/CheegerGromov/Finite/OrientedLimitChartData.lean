@@ -320,7 +320,6 @@ theorem exists_finite_limit_chart_data_oriented
     exact ⟨(h6 a).1, fun S hS hSD => (h6 a).2.2.2 S hS hSD⟩
   · intro a u hu v w
     let _ := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
-    let _ := hM
     let _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 Y :=
       IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     have hT : MDifferentiable 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))

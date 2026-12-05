@@ -328,9 +328,7 @@ theorem IsImmersion.diffeomorph_comp_toHalfSpace [IsManifold I ∞ M]
     (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
     (e : Diffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) N₀ N ∞) :
     IsImmersion I (𝓡∂ n) ∞ (e ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hf
   refine IsImmersionOfComplement.isImmersion (F := F) (fun x => ?_)
   let h := hF x
   let β := e.symm.toPartialDiffeomorph.trans
@@ -351,9 +349,7 @@ theorem IsImmersion.diffeomorph_comp_fromHalfSpace
     (hf : IsImmersion I (𝓡∂ n) ∞ f)
     (e : Diffeomorph (𝓡∂ n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N N₀ ∞) :
     IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (e ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hf
   have hbl : BoundarylessManifold (𝓡∂ n) N := e.symm.boundarylessManifold (by simp)
   refine IsImmersionOfComplement.isImmersion (F := F) (fun x => ?_)
   let h := hF x

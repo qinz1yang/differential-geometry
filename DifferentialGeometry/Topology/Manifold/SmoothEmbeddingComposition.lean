@@ -706,12 +706,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 theorem IsImmersion.comp (hf : IsImmersion I J n f) (hg : IsImmersion J J' n g)
     (hn : n ≠ 0) : IsImmersion I J' n (g ∘ f) := by
-  obtain ⟨F, hFc, hFs, hf⟩ := hf
-  obtain ⟨F', hF'c, hF's, hg⟩ := hg
-  let _ := hFc
-  let _ := hFs
-  let _ := hF'c
-  let _ := hF's
+  obtain ⟨F, _hFc, _hFs, hf⟩ := hf
+  obtain ⟨F', _hF'c, _hF's, hg⟩ := hg
   by_cases hM : IsEmpty M
   · exact ⟨PUnit, inferInstance, inferInstance, fun x => (hM.false x).elim⟩
   · have hne : Nonempty M := not_isEmpty_iff.mp hM

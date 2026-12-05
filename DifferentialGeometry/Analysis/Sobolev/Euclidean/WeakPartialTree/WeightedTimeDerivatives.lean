@@ -313,9 +313,8 @@ private theorem exists_lp_time_weak_derivative_trees_with_source
         simpa only [Fintype.sum_unique, hz, hl, X, Fin.cons_zero, Fin.cons_one] using hroot
   | succ k ih =>
       intro ν e
-      obtain ⟨X, hXzero, hXone, hXweak, hXtime, ι, hι, l, D, F, H, hD, hF, hH, hXsource⟩ :=
+      obtain ⟨X, hXzero, hXone, hXweak, hXtime, ι, _hι, l, D, F, H, hD, hF, hH, hXsource⟩ :=
         ih (m + 2) (fun n hn => hV n (by omega)) (fun n hn => hZ n (by omega))
-      let _ := hι
       have hXbudget (j : Fin (k + 2)) (n : ℕ) (hn : n < m + 2) :=
         hXweak j n (by omega)
       obtain ⟨W, hWsource, hWweak, hWtime⟩ :=

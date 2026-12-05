@@ -17,8 +17,7 @@ theorem IsPLCellOn.disjoint_annulus_ends_of_disk_subset {M : Type*}
     (hends : Disjoint J (A₀ ∪ A₁)) : Disjoint D (A₀ ∪ A₁) := by
   obtain ⟨E, hE, hcover, hmeet⟩ :=
     hS.exists_closed_boundary_disk_complement hD (hDA.trans hAB)
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_boundary
   have hcomp : ((Subtype.val : B → M) ⁻¹' E)ᶜ ⊆ Subtype.val ⁻¹' D := by
     intro x hx
     exact ((hcover.superset x.property).resolve_right hx)

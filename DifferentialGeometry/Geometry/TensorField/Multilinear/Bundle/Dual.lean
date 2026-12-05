@@ -784,7 +784,7 @@ theorem dualMultilinearFiberwiseEquiv_symm_apply_tensorOfDualLinearForms (k : �
 
 omit [ContMDiffVectorBundle n F E IB] in
 theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ)
-    [hE : ContMDiffVectorBundle n F E IB] :
+    [ContMDiffVectorBundle n F E IB] :
     ContMDiff
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜))
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜))
@@ -797,7 +797,6 @@ theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ)
             (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
             (fun x => Bundle.continuousMultilinearMap 𝕜 r
               (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x))) := by
-  let _ := hE
   intro p₀
   rw [contMDiffAt_totalSpace]
   refine ⟨?_, ?_⟩
@@ -823,7 +822,7 @@ theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ)
 
 omit [ContMDiffVectorBundle n F E IB] in
 theorem dualMultilinearFiberwiseEquiv_symm_smooth (r : ℕ)
-    [hE : ContMDiffVectorBundle n F E IB] :
+    [ContMDiffVectorBundle n F E IB] :
     ContMDiff
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜))
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜))
@@ -836,7 +835,6 @@ theorem dualMultilinearFiberwiseEquiv_symm_smooth (r : ℕ)
           TotalSpace
             (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
             (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜))) := by
-  let _ := hE
   have : ContMDiffVectorBundle n (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) IB :=
     ContMDiffVectorBundle.continuousLinearMap
   have : ContMDiffVectorBundle n

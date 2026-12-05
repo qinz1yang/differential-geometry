@@ -71,7 +71,6 @@ theorem intrinsic_metric_eq
         (intrinsicFrameDiffeo (I := I) Y.metric hEnorm x).source →
       intrinsicFrameMetric (I := I) Y.metric hEnorm x z =
         NormalCoordinates.framedMetric (I := I) Y.metric x z := by
-  let _ := hconn
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -323,7 +322,6 @@ theorem intrinsic_riemann_tensor_bound_of_seq
         (I := I) (X.obj k).metric y w
     IntrinsicRm04Bound (I := I) (X.obj k).metric hEnorm x
       (normalFrame (I := I) (X.obj k).metric x z) (hX.C 0) := by
-  let _ := hconn
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth

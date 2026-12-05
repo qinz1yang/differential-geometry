@@ -43,8 +43,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_simplyConnectedSpace
   let _ : PathConnectedSpace (↑(c.negativeCover ∩ c.positiveCover)) :=
     c.collarMiddleHomeomorph.surjective.pathConnectedSpace c.collarMiddleHomeomorph.continuous
   have hn : ¬ SimplyConnectedSpace (↑(c.negativeCover ∩ c.positiveCover)) := by
-    intro h
-    let _ := h
+    intro _h
     exact hS eh.symm.simplyConnectedSpace
   obtain ⟨g, hg⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace hn
     (overlapBasepoint c.negativeCover c.positiveCover x hx)

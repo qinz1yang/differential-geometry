@@ -131,8 +131,7 @@ theorem exists_matched_annular_region
   have hJdis : Disjoint (Pg e i ∪ Pg e j) (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) :=
     disjoint_interior_frontier.mono (hendD.trans (hDT.trans inter_subset_right)) hrims
   have hann := (piercing_annuli hprep hpack e).1
-  obtain ⟨hc⟩ := ((hCp (ends e).1).image (hG (ends e).1)).nonempty_chartedSpace_boundary
-  let _ := hc
+  obtain ⟨_hc⟩ := ((hCp (ends e).1).image (hG (ends e).1)).nonempty_chartedSpace_boundary
   rw [image_union] at hJdis
   have hFdis := hFann.disjoint_ends_of_subset_within hann hAB hFA hJdis
   rw [← image_union] at hFdis

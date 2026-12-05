@@ -124,11 +124,6 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       (S.family.metric t) (hf.2 t ht)
   have hproductRank (hp : product) : ∀ t ∈ Iio T, ∀ x, q t x = 1 := by
     obtain ⟨N, htop, hcs, hman, ht2, hσ, h, F, -, -, -, -, hprod, hscalar, -⟩ := hp
-    let _ := htop
-    let _ := hcs
-    let _ := hman
-    let _ := ht2
-    let _ := hσ
     intro t ht x
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
@@ -219,11 +214,6 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq_one
         U hU isOpen_Iio hUreg (J := Iio T) Set.ordConnected_Iio (Subset.refl _) hs
         (hUcomplete _ hs) hUR hrank
-    let _ := htop
-    let _ := hcs
-    let _ := hman
-    let _ := ht2
-    let _ := hσ
     have hancient : IsSolutionOn ({ base := { metric := h } } :
         SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
           (M := N) (RealTimeInterval.ancient T)) := by
@@ -331,11 +321,6 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
       (S.family.metric t) (hf.2 t ht)
   have hproductRank (hp : product) : ∀ t ∈ Iio T, ∀ x, q t x = 1 := by
     obtain ⟨N, htop, hcs, hman, ht2, hσ, h, F, -, -, -, -, -, hprod, hscalar, -⟩ := hp
-    let _ := htop
-    let _ := hcs
-    let _ := hman
-    let _ := ht2
-    let _ := hσ
     intro t ht x
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
@@ -416,11 +401,6 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
       exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq_one
         U hU isOpen_Iio hUreg (J := Iio T) Set.ordConnected_Iio (Subset.refl _) hs
         (hUcomplete _ hs) hUR hrank
-    let _ := htop
-    let _ := hcs
-    let _ := hman
-    let _ := ht2
-    let _ := hσ
     let _ : ConnectedSpace N := hconn
     have hcompact : CompactSpace N :=
       compactSpace_of_compact_of_base_scalar_pos_of_pullback_eq_prod

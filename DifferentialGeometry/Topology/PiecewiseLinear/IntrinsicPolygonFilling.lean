@@ -96,9 +96,8 @@ theorem exists_vertex_disk_of_disjoint_face_trace_model
   let eH := htop.integralSingularHomologyOneEquivInt
   let _ : Nontrivial (integralSingularHomology 1 T) :=
     ⟨⟨eH.symm 0, eH.symm 1, fun heq => zero_ne_one (eH.symm.injective heq)⟩⟩
-  obtain ⟨ι, hι, F, hF, hdis, hmodeltrace, -, -, -, htrace⟩ :=
+  obtain ⟨ι, _hι, F, hF, hdis, hmodeltrace, -, -, -, htrace⟩ :=
     exists_finite_trace_model_circles hcut hf₁ hinv t hP hu hUP hfront
-  let _ := hι
   have hFΘ : ∀ i, F i ⊆ frontier P := fun i x hx =>
     (hmodeltrace.symm.subset (mem_iUnion.mpr ⟨i, hx⟩)).1
   have hcarry : CarriesFirstHomologyOnto (u '' ⋃ i, F i) T := by

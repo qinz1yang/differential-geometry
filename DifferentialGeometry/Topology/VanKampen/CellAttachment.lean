@@ -354,10 +354,9 @@ noncomputable def innerDomainHomeomorphBall {X : Type u} [TopologicalSpace X] (n
 
 theorem contractibleSpace_inner {X : Type u} [TopologicalSpace X] (n : ℕ)
     (φ : CellBoundary n → X) : ContractibleSpace (inner n φ) := by
-  let hball : ContractibleSpace (Metric.ball
+  let _hball : ContractibleSpace (Metric.ball
       (0 : EuclideanSpace ℝ (Fin n)) (2 / 3 : ℝ)) :=
     Metric.contractibleSpace_ball (by norm_num)
-  let _ := hball
   let _ : ContractibleSpace (cellInteriorMap n φ ⁻¹' inner n φ) :=
     (innerDomainHomeomorphBall n φ).contractibleSpace
   exact (innerHomeomorphDomain n φ).symm.contractibleSpace
@@ -503,10 +502,9 @@ theorem simplyConnectedSpace_cellBoundaryThree :
 theorem simplyConnectedSpace_overlapThree {X : Type u} [TopologicalSpace X]
     (φ : CellBoundary 3 → X) :
     SimplyConnectedSpace ↑(outer 3 φ ∩ inner 3 φ) := by
-  let hinterval : ContractibleSpace shellInterval :=
+  let _hinterval : ContractibleSpace shellInterval :=
     (convex_Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)).contractibleSpace
       ⟨(1 / 2 : ℝ), by norm_num⟩
-  let _ := hinterval
   let e : ↑(outer 3 φ ∩ inner 3 φ) ≃ₕ SphereTwo :=
     (overlapHomeomorphDomain 3 φ).symm.toHomotopyEquiv |>.trans
       (overlapDomainHomeomorphBoundaryInterval 3 φ).toHomotopyEquiv |>.trans

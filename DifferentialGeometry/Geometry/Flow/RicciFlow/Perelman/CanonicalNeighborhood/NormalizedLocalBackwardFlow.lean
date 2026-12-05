@@ -173,7 +173,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     exact (ENNReal.le_ofReal_iff_toReal_le hfinite hr.le).mpr hy.le
   obtain ⟨eta, heta, hinj⟩ := X.eventually_hasInjRadiusAt_on_closed_ball_of_curvature_bound
     hncX (r := r / 2) (by positivity) (by linarith only [hr]) hbound
-  obtain ⟨phi, hphi, Q, top, chart, hman, hT2, hsecond, gQ, V, U, q, F, G,
+  obtain ⟨phi, hphi, Q, top, chart, hman, hT2, _hsecond, gQ, V, U, q, F, G,
     hV, hVU, hq, hG, hconv, hF⟩ :=
     exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
       (X.toFlowSequence.atTime 0) hcomplete X.connected (r := r / 2) (R := r)
@@ -184,9 +184,6 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
         exact hi.2.2 m 0 ⟨neg_nonpos.mpr htau.le, le_rfl⟩ y hy) hinj
   let _ := top
   let _ := chart
-  let _ := hman
-  let _ := hT2
-  let _ := hsecond
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace ThreeSpace Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp

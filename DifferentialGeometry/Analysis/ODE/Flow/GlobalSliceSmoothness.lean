@@ -663,8 +663,7 @@ theorem flow_slice_smooth
     (hcont : ∀ x ∈ D, ContinuousOn (F x) (Icc a b))
     (hderiv : ∀ x ∈ D, ∀ t ∈ Ioo a b, HasDerivAt (F x) (v (F x t)) t) :
     ∀ t ∈ Ioo a b, ContDiffOn ℝ ∞ (fun x ↦ F x t) D := by
-  have hcontD : ∀ x ∈ D, ContinuousOn (F x) (Icc a b) := hcont
-  clear hcontD
+  have _hcontD : ∀ x ∈ D, ContinuousOn (F x) (Icc a b) := hcont
   intro target htarget x hx
   by_cases htarget₀ : target = t₀
   · subst target

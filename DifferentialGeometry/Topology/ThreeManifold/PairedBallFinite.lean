@@ -277,7 +277,6 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
           ih _ hlt (V := Option {v // v ≠ endpoint s false}) (E := {e // e ≠ s}) rfl
             N' ep' ch' hd C' assign' L' k' hmem' hn' hne' hp'
         let _ := Qcharts'
-        let _ := hm'
         obtain ⟨A, hmH, hcH, hsH, G, hG⟩ :=
           exists_loop_smooth_atlas_of_factor_representatives N endpoint chart s hloop hdisj
             S F b hb C C' H hfirst hu
@@ -341,7 +340,6 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
           ih _ hlt (V := Option {v // v ≠ endpoint s false ∧ v ≠ endpoint s true})
             (E := {e // e ≠ s}) rfl N' ep' ch' hd C' assign' L' k' hmem' hn' hne' hp'
         let _ := Qcharts'
-        let _ := hm'
         have hbd := pairwise_disjoint_survivorChart_of_mergeFlag N endpoint chart s
           boundaryAttachment hends b hd
         obtain ⟨A, hmH, hcH, hsH, G, hG⟩ :=

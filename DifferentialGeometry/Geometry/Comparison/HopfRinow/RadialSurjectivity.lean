@@ -561,12 +561,12 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     [IsRiemannianManifold I M] [ConnectedSpace M] [CompleteSpace M] in
 theorem minExp_of_cptBall
-    [hNeZero : NeZero (Module.finrank ℝ E)] [hBoundaryless : I.Boundaryless]
-    [hT2M : T2Space M] [hSigma : SigmaCompactSpace M]
-    [hT2Tangent : T2Space (TangentBundle I M)]
-    [hContinuous : IsContinuousRiemannianBundle E
+    [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M]
+    [T2Space (TangentBundle I M)]
+    [IsContinuousRiemannianBundle E
       (fun x : M => TangentSpace I x)]
-    [hRiemannian : IsRiemannianManifold I M]
+    [IsRiemannianManifold I M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p q : M) {R : ℝ}
@@ -576,13 +576,6 @@ theorem minExp_of_cptBall
     ∃ v : TangentSpace I p, v ∈ expDomain (I := I) g p ∧
       expMap (I := I) g p v = q ∧
       ENNReal.ofReal (Real.sqrt (g.inner p v v)) = riemannianEDist I p q := by
-  let _ := hNeZero
-  let _ := hBoundaryless
-  let _ := hT2M
-  let _ := hSigma
-  let _ := hT2Tangent
-  let _ := hContinuous
-  let _ := hRiemannian
   classical
   rcases eq_or_ne (riemannianEDist I p q) 0 with hpq0 | hpq0
   · have hpq : p = q := riemannianEDist_eq_zero_imp_eq (I := I) p q hpq0

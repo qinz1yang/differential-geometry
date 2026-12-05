@@ -168,11 +168,7 @@ theorem exists_solitonModelCovering_roundThreeSphere_iff
       hquot.orbitRelQuotientDiffeomorph (solitonModelCovering_isLocalDiffeomorph hp),
       solitonModelCovering_quotient_metric hp hquot,
       solitonModelCovering_roundThreeSphere_potential hp⟩
-  · rintro ⟨G, hfinite, hfree, hcont, hsmooth, hmetric, e, he, hf⟩
-    let _ := hfinite
-    let _ := hfree
-    let _ := hcont
-    let _ := hsmooth
+  · rintro ⟨G, _hfinite, _hfree, _hcont, _hsmooth, hmetric, e, he, hf⟩
     exact ⟨_, solitonModelCovering_roundThreeSphere_of_quotient_isometry hsol hmetric e he hf⟩
 
 end DifferentialGeometry.Geometry

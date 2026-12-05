@@ -575,10 +575,9 @@ theorem contractibleSpace_attachedCellInner
     (hboundary : ∀ d : ClosedCell n, (e d : Y) ∈ X ↔
       ‖(d : EuclideanSpace ℝ (Fin n))‖ = 1) :
     ContractibleSpace (attachedCellInner X D) := by
-  let hball : ContractibleSpace (Metric.ball
+  let _hball : ContractibleSpace (Metric.ball
       (0 : EuclideanSpace ℝ (Fin n)) 1) :=
     Metric.contractibleSpace_ball (by norm_num)
-  let _ := hball
   let hcell : CellInterior n ≃ₜ Metric.ball
       (0 : EuclideanSpace ℝ (Fin n)) 1 := Homeomorph.setCongr (by
     ext x

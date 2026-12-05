@@ -55,7 +55,7 @@ theorem circle_range_eq_cellBoundary_range {Y : Type*} [TopologicalSpace Y] {f :
     (hsub : range f ⊆ range d) : range f = range d := by
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 1)) (CellBoundary 2) :=
     DifferentialGeometry.Topology.Handle.cellBoundaryChartedSpace 2
-  have hconn : ConnectedSpace (CellBoundary 2) := by
+  have _hconn : ConnectedSpace (CellBoundary 2) := by
     have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
       rw [← Module.finrank_eq_rank', finrank_euclideanSpace_fin]
       norm_num
@@ -66,7 +66,6 @@ theorem circle_range_eq_cellBoundary_range {Y : Type*} [TopologicalSpace Y] {f :
       ext x
       simp
     exact isConnected_iff_connectedSpace.mp h'
-  let _ := hconn
   exact DifferentialGeometry.Topology.Manifold.OneManifold.range_eq_of_range_subset_of_isEmbedding
     (F := EuclideanSpace ℝ (Fin 1)) (P := Circle) (Q := CellBoundary 2)
     hf.continuous hf.injective hd hsub

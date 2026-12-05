@@ -222,7 +222,7 @@ theorem ricciSection_restrictOpen
     [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [hManifoldU : IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
     (x : U) (slots : Fin 2 → TangentSpace I x) :
     CovariantDerivative.ricciSection (I := I)
         (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
@@ -232,7 +232,6 @@ theorem ricciSection_restrictOpen
           (leviCivitaConnection (I := I) g)
           (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
           (x : M) slots := by
-  let _ := hManifoldU
   simpa only [metricRicci, metricCov, mfderiv_subtype_val_apply] using
     metricRicci_restrictOpen_eval (I := I) g U x slots
 

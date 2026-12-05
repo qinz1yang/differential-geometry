@@ -184,8 +184,7 @@ private theorem curvature_upperSupport_of_uhlenbeck_isometry
   cases hrest1
   rename_i hA hrest2
   cases hrest2
-  rename_i hAsym hrest3
-  clear hrest3
+  rename_i hAsym _hrest3
   have hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι t y).toContinuousLinearMap) :=
     hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun y => ⟨htJ, mem_univ y⟩)

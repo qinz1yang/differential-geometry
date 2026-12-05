@@ -143,11 +143,6 @@ theorem exists_positive_surface_global_product_of_curvatureOperator_rank_one_of_
     exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq_one
       S hS isOpen_Iio hreg (J := Iio T) Set.ordConnected_Iio (Subset.refl _) hs
       (hcomplete s hs) hR (fun t ht x => (hq t ht x).trans hqone)
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hσ
   have hancient : IsSolutionOn ({ base := { metric := h } } :
       SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
         (M := N) (RealTimeInterval.ancient T)) := by
@@ -334,11 +329,6 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient_existenc
     exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq_one
       S hS isOpen_Iio hreg (J := Iio T) Set.ordConnected_Iio (Subset.refl _) hs
       (hcomplete s hs) hR (fun t ht x => (hq t ht x).trans hqone)
-  let _ := htop
-  let _ := hcs
-  let _ := hman
-  let _ := ht2
-  let _ := hσ
   have hancient : IsSolutionOn ({ base := { metric := h } } :
       SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
         (M := N) (RealTimeInterval.ancient T)) := by

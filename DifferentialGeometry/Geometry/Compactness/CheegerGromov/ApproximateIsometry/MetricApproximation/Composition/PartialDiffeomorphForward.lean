@@ -98,7 +98,7 @@ open TopologicalSpace
 
 theorem PartialDiffeomorphMetricApproximation.trans_forward
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
-    [T2Space N] [hSigmaCompactN : SigmaCompactSpace N] [T2Space P]
+    [T2Space N] [SigmaCompactSpace N] [T2Space P]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞))
@@ -143,7 +143,6 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       ε'' < 1 →
       Nonempty (MapMetricApproximationOn (I := I) K ε'' p
         (_root_.PartialDiffeomorph.trans (I := I) Φ Φ' : M → P) g h') := by
-  let _ := hSigmaCompactN
   classical
   have hnorm (g₀ : SmoothRiemannianMetric I M)
       (T : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)

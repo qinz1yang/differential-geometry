@@ -41,8 +41,7 @@ theorem IsPLCellOn.exists_separating_member_on_boundary {M : Type*}
     (hHB : H ⊆ B) (hKB : K ⊆ B) (hHV : H ⊆ interior V) (hKV : Disjoint K V) :
     ∃ i, DifferentialGeometry.Topology.Separates
       ((Subtype.val : B → M) ⁻¹' C i) (Subtype.val ⁻¹' H) (Subtype.val ⁻¹' K) := by
-  obtain ⟨hchart⟩ := hS.nonempty_chartedSpace_boundary
-  let _ := hchart
+  obtain ⟨_hchart⟩ := hS.nonempty_chartedSpace_boundary
   let _ := hS.boundary_simplyConnectedSpace
   let _ : LocallyPathConnectedSpace B :=
     ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)) B

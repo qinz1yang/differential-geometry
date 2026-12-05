@@ -169,16 +169,12 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   have _ : CompleteSpace N := complete_of_proper
   have _ : SecondCountableTopology N := secondCountable_of_proper
-  obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, hcS, hconnS, ⟨oS⟩, hsecS, hRS, he, hpull, hvert⟩ :=
+  obtain ⟨S, mS, cS, _iS, ψ, κ0, Θ, _hcS, _hconnS, ⟨oS⟩, hsecS, hRS, he, hpull, hvert⟩ :=
     ExactSplitting.exists_productChart_of_metricSplitting G hk2 hGnorm hGsec oN e
   let _ := mS
   let _ := cS
-  have _ := iS
-  have _ := hcS
-  have _ := hconnS
   let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ0.toRiemannianMetric⟩
-  obtain ⟨hRiemS, hκnorm⟩ := hRS
-  have _ := hRiemS
+  obtain ⟨_hRiemS, hκnorm⟩ := hRS
   let κ : ContMDiffRiemannianMetric (𝓡 2) (((k : ℕ∞) : ℕ∞ω) + 1) E2
       (TangentSpace (𝓡 2) : S → Type _) :=
     { κ0 with contMDiff := by rw [withTop_natCast_add_one]; exact κ0.contMDiff }
@@ -220,11 +216,9 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     rw [ψ.dist_eq, ← mul_assoc, mul_inv_cancel₀ hΔ0.ne', one_mul]
   have hεN : (0 : ℝ) ≤ 1 / 1000 / 25 := by norm_num
   have hbudget : ε + 100 * Δ * Λ + 1 / 1000 / 25 ≤ 1 / 2000 := by linarith
-  have hlcS : LocallyCompactSpace S := inferInstance
-  have hscS : SecondCountableTopology S := inferInstance
+  have _hlcS : LocallyCompactSpace S := inferInstance
+  have _hscS : SecondCountableTopology S := inferInstance
   let _ : MetricSpace S := mS.rescale Δ⁻¹ hΔi
-  have _ : LocallyCompactSpace S := hlcS
-  have _ : SecondCountableTopology S := hscS
   exact eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving hk G hGnorm hGsec g hEnorm hmetric q j hexh
     hconv hdist hcover e heq hΔ hhdef hW hW9 hh h4 hb hrange hQ κ Θ hΘfst hΘrad hpull V hVdir
     hVcont hΘV hGN hdir hσ hσ1 hε hεN hbudget hμ hμ1 hτ hτ1 hΛ hκs hκsΔ hGgrad hGval Q A U F f ρ

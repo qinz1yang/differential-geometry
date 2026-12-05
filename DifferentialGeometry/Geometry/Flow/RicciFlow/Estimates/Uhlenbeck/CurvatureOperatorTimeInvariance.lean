@@ -93,13 +93,12 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_con
       else (pull s hs).exteriorPower 2
   have hcov_eq (r : ℝ) (hr : r ∈ Ioo a b) :
       cov r = (pull r hr).exteriorPower 2 := dite_eq_left hr
-  have hcovsmooth : ∀ r, ContMDiffCovariantDerivative (cov r) ∞ := by
+  have _hcovsmooth : ∀ r, ContMDiffCovariantDerivative (cov r) ∞ := by
     intro r
     dsimp only [cov]
     split_ifs with hr
     · exact (hp r hr).1
     · exact (hp s hs).1
-  let _ := hcovsmooth
   have hcovmetric : ∀ r, (cov r).IsMetricCompatible := by
     intro r
     dsimp only [cov]

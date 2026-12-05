@@ -198,8 +198,8 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     · intro x
       simpa only [add_zero] using hαeval ⟨0, Metric.mem_closedBall_self hR.le⟩ x
     · exact hg
-  obtain ⟨r, hr, hrR, hr1, _, T, hT, hTr, u, force,
-      hu, hstate, hforce, hlink, htrace, hderiv, hnorm, hpde⟩ :=
+  obtain ⟨r, _hr, hrR, _hr1, _, T, hT, _hTr, u, force,
+      _hu, hstate, _hforce, hlink, htrace, hderiv, _hnorm, hpde⟩ :=
     circle_shifted_solution_with_radius_le_of_lipschitz_coefficients
       g 1 (by norm_num) f₀ hR hR A B Ca 0 hA hB hA0
   let field := maximalRegularityDuhamelVectorField (I := 𝓘(ℝ, ℝ))
@@ -214,7 +214,7 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((1 : ℕ) : ℝ)))
     aa bb hlink hderiv hpde
-  clear hu hforce hnorm hpde hr1 hTr hderiv hA hB hA0 hα hg hr
+  clear hpde hderiv hA hB hA0 hα hg
   refine ⟨T, hT, u, htrace, ?_, ?_, ?_⟩
   · intro x
     dsimp only

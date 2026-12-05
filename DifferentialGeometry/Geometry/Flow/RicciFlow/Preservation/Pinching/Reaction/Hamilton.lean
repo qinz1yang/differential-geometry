@@ -439,7 +439,7 @@ def pinchEvolutionRHS
 omit [Module.Finite ℝ E] in
 theorem pinchDrift_exp
     [FiniteDimensional Real E]
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
+    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar ricciNormSq gradScalarNormSq : Real -> M -> Real)
     (epsilon t : Real) (x : M)
@@ -462,7 +462,6 @@ theorem pinchDrift_exp
           (2 - epsilon) *
             traceFreeRicciNormSq scalar ricciNormSq t x *
             gradScalarNormSq t x / scalar t x ^ (4 - epsilon)) := by
-  let _ := hVectorBundle
   let phi : M -> Real := traceFreeRicciNormSq scalar ricciNormSq t
   let R : M -> Real := scalar t
   let Rpow : M -> Real := fun y => R y ^ (-(2 - epsilon))

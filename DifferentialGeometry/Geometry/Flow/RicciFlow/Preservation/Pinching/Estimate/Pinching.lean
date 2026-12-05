@@ -379,14 +379,13 @@ theorem pinchQuotient_initial_continuous
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
+    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (epsilon : Real)
     (h0D : (0 : Real) ∈ D.carrier)
     (hscalar0 : ∀ x : M, 0 < S.scalar 0 x) :
     Continuous (fun x : M => pinchQuotient (I := I) S epsilon 0 x) := by
-  let _ := hVectorBundle
   rw [continuous_iff_continuousAt]
   intro x
   have hnorm : ContinuousAt (fun y : M => ricciNorm (I := I) S 0 y) x :=
@@ -596,7 +595,7 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
+    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     {omega T epsilon C : Real} (h0ω : 0 < omega)
@@ -609,7 +608,6 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
     ContinuousOn
       (fun p : Real × M => C - pinchQuotient (I := I) S epsilon p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
-  let _ := hVectorBundle
   have hscalar_cont : ContinuousOn (fun p : Real × M => S.scalar p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
     unfold DifferentialGeometry.Analysis.Parabolic.spacetimeSlab
@@ -995,9 +993,9 @@ theorem exists_pinching_estimate_of_smooth_solution
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [hContMDiffOne : ContMDiffVectorBundle (1 : WithTop ℕ∞) E
+    [ContMDiffVectorBundle (1 : WithTop ℕ∞) E
       (TangentSpace I : M -> Type _) I]
-    [hContMDiffTop : ContMDiffVectorBundle (∞ : WithTop ℕ∞) E
+    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E
       (TangentSpace I : M -> Type _) I]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
@@ -1024,8 +1022,6 @@ theorem exists_pinching_estimate_of_smooth_solution
         PinchEstimateOn (M := M)
           (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
           S.scalar (pinchWeight (M := M) S.scalar epsilon) C D.carrier := by
-  let _ := hContMDiffOne
-  let _ := hContMDiffTop
   classical
   rcases hpinch with ⟨delta, hdelta0, _hdelta13, hpinchAll⟩
   let epsilon : Real := min ((1 : Real) / 2) (delta ^ 2)
@@ -1086,7 +1082,7 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless]
-    [hManifoldTwo : IsManifold I 2 M] [hManifoldThree : IsManifold I 3 M]
+    [IsManifold I 2 M] [IsManifold I 3 M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (1 : WithTop ℕ∞) E
       (TangentSpace I : M -> Type _) I]
@@ -1114,8 +1110,6 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
           (Set.Icc 0 T)) :
     ∃ tracefreeRicciNormSq scalar weight : Real -> M -> Real, ∃ C : Real,
       PinchEstimateOn (M := M) tracefreeRicciNormSq scalar weight C Set.univ := by
-  let _ := hManifoldTwo
-  let _ := hManifoldThree
   classical
   rcases exists_pinching_estimate_of_smooth_solution (I := I) (M := M) S hS h0ω hD hdim hscalar
       hpinch hric with

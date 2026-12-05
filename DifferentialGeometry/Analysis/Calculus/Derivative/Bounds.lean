@@ -230,8 +230,7 @@ theorem le_of_deriv_eq_zero_on_band_until {f : ℝ → ℝ} (hf : Differentiable
       rw [Filter.eventually_iff_exists_mem]
       exact ⟨A ∩ Set.univ, inter_mem_nhdsWithin A Filter.univ_mem, by intro u hu; exact hu.1.2⟩
     have htend : Tendsto f (nhdsWithin τ A) (nhds (f τ)) := hcont.tendsto.mono_left nhdsWithin_le_nhds
-    have hne : (nhdsWithin τ A).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
-    let _ := hne
+    have _hne : (nhdsWithin τ A).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
     exact le_of_tendsto htend hright
   have hfτ_ge : -L ≤ f τ := by
     by_cases hτt₁' : τ = t₁

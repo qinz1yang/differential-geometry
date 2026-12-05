@@ -3206,8 +3206,6 @@ theorem contMDiff_modelAttachedUnstretch_sublevel {m k : ℕ} (hk : k ≤ m + 1)
                     exact (CellAttachment.modelAttachedRegion_iff_sublevel hk c ε r δ y.1).mpr y.2)
             exact hm)⟩ :
           SublevelSpace (CellAttachment.morseNormalForm hk c) (c + r ^ 2 / 2))) := by
-  let _ := hcs₁
-  let _ := hcs₂
   let hr : r ≠ 0 := by
     intro hr0
     have hz : (0 : ℝ) < r ^ 2 := sq_pos_of_ne_zero (by
@@ -3674,13 +3672,12 @@ theorem morseAttachedIsManifoldNatural {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ
     sublevelChartedSpace (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (SublevelSpace (CellAttachment.modelAttachedFunction hk c ε r δ) c) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmani
   exact isManifoldOfHomeomorph (morseModelWithCornersHalfSpace m)
     (morseAttachedHomeoRounded hk c ε r δ hε hδ0 hδr hr)
 
@@ -3703,13 +3700,12 @@ noncomputable def morseAttachedDiffeomorphUpperNatural {m k : ℕ} (hk : k ≤ m
     sublevelChartedSpace (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (SublevelSpace (CellAttachment.modelAttachedFunction hk c ε r δ) c) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmani
   let H : morseAttachedSpace hk c ε r δ hε hδ0 hδr hr ≃ₜ
       SublevelSpace (CellAttachment.modelAttachedFunction hk c ε r δ) c :=
     morseAttachedHomeoRounded hk c ε r δ hε hδ0 hδr hr
@@ -3854,13 +3850,12 @@ theorem morseAttachedNaturalIsManifold {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ
     morseAttachedNaturalChartedSpace hk c ε r δ hε hδ0 hδr hr
   let _ : ChartedSpace (MorseHalfSpace m) (morseHandleSublevel hk c ε r δ) :=
     morseHandleSublevelChartedSpace hk c ε r δ hδ0 hδr
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (morseHandleSublevel hk c ε r δ) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmani
   exact isManifoldOfHomeomorph (morseModelWithCornersHalfSpace m)
     (morseAttachedNaturalHomeo hk c ε r δ hε hδ0 hδr hr)
 
@@ -3877,13 +3872,12 @@ noncomputable def morseAttachedNaturalDiffeomorphRounded {m k : ℕ} (hk : k ≤
     morseAttachedNaturalChartedSpace hk c ε r δ hε hδ0 hδr hr
   let _ : ChartedSpace (MorseHalfSpace m) (morseHandleSublevel hk c ε r δ) :=
     morseHandleSublevelChartedSpace hk c ε r δ hδ0 hδr
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (morseHandleSublevel hk c ε r δ) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmani
   let H : morseAttachedSpace hk c ε r δ hε hδ0 hδr hr ≃ₜ morseHandleSublevel hk c ε r δ :=
     morseAttachedNaturalHomeo hk c ε r δ hε hδ0 hδr hr
   have hH : ContMDiff (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
@@ -3915,13 +3909,12 @@ theorem contMDiff_morseAttachedLower {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ :
     morseHandleSublevelChartedSpace hk c ε r δ hδ0 hδr
   let _ : ChartedSpace (MorseHalfSpace m) (morseAttachedSpace hk c ε r δ hε hδ0 hδr hr) :=
     morseAttachedNaturalChartedSpace hk c ε r δ hε hδ0 hδr hr
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (morseHandleSublevel hk c ε r δ) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmani
   exact (morseAttachedNaturalDiffeomorphRounded hk c ε r δ hε hδ0 hδr hr).contMDiff_invFun
 
 theorem contMDiff_morseHandleGlueMap {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ : ℝ)
@@ -4055,13 +4048,12 @@ theorem contMDiff_morseLowerInclusion {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ 
         sublevelChartedSpace (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
           (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
           (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-      have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+      have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
           (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
           (SublevelSpace (CellAttachment.modelAttachedFunction hk c ε r δ) c) _ _ :=
         sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
           (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
           (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-      let _ := hmani
       let H : morseAttachedSpace hk c ε r δ (le_of_lt hε) hδ0 hδr hr ≃ₜ
           SublevelSpace (CellAttachment.modelAttachedFunction hk c ε r δ) c :=
         morseAttachedHomeoRounded hk c ε r δ (le_of_lt hε) hδ0 hδr hr
@@ -4227,13 +4219,12 @@ theorem morseAttachedNaturalDiffeomorphUpper_lower {m k : ℕ} (hk : k ≤ m + 1
     morseHandleSublevelChartedSpace hk c ε r δ hδ0 hδr
   let _ : ChartedSpace (MorseHalfSpace m) (morseUpperSublevel hk c r) :=
     morseUpperChartedSpace hk c r hr
-  have hmaniH : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmaniH : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (morseHandleSublevel hk c ε r δ) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmaniH
   dsimp [morseAttachedNaturalDiffeomorphRounded, morseAttachedNaturalHomeo]
   change CellAttachment.modelAttachedUnstretch hk ε r δ
     ((morseAttachedLowerHomeo hk c ε r δ hε hδ0 hδr hr).symm
@@ -4256,13 +4247,12 @@ theorem morseAttachedNaturalDiffeomorphUpper_handle {m k : ℕ} (hk : k ≤ m + 
     morseHandleSublevelChartedSpace hk c ε r δ hδ0 hδr
   let _ : ChartedSpace (MorseHalfSpace m) (morseUpperSublevel hk c r) :=
     morseUpperChartedSpace hk c r hr
-  have hmaniH : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmaniH : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (morseHandleSublevel hk c ε r δ) _ _ :=
     sublevelIsManifold (m := m) (CellAttachment.modelAttachedFunction hk c ε r δ) c
       (CellAttachment.contDiff_modelAttachedFunction hk c ε r δ)
       (CellAttachment.fderiv_modelAttachedFunction_ne_zero hk c ε r δ hδ0 hδr)
-  let _ := hmaniH
   let b : morseHandleSublevel hk c ε r δ :=
     ⟨CellAttachment.modelAttachedStretch hk ε r δ (CellAttachment.modelHandleMap hk ε r p),
       morseUpperSublevel_mem_stretch_handle hk c ε r δ hδ0 hδr hr
@@ -13093,8 +13083,7 @@ noncomputable def morseHandleRoundAdjunctionCellRangeHomeo {m k : ℕ} (hk : k �
       {x : M // x ∈ morseCapRoundedLowerSublevel hk c ε r δ θ data ∪
         Set.range (handleRoundEmbedding hk c ε r δ θ data)} :=
     morseHandleRoundAdjunctionHomeoUnion hk c ε r δ θ data hε hδ hθ hδr hθr hr hεr hεr' hcont
-  have hT2 : T2Space A' := h.symm.t2Space
-  let _ := hT2
+  have _hT2 : T2Space A' := h.symm.t2Space
   let e : StandardHandle k (m + 1 - k) ≃
       {z : A' // z ∈ Set.range (Handle.cell
         (handleRoundAttachingEmbeddingCapSubtype hk c ε r δ θ data hε hδ hθ hδr hθr hεr'))} :=
@@ -19274,9 +19263,8 @@ noncomputable def morseHandleAdjunctionCellRangeHomeo {m k : ℕ} (hk : k ≤ m 
       (morseAttachingEmbedding hk c ε r data hε hεr) ≃ₜ
       {x : M // x ∈ sublevel f (c - ε) ∪ Set.range (handleEmbedding hk c ε r data)} :=
     morseHandleAdjunctionHomeoUnion hk c ε r data hε hr hεr hcont
-  have hT2 : T2Space (Handle.AdjunctionSpace k (m + 1 - k)
+  have _hT2 : T2Space (Handle.AdjunctionSpace k (m + 1 - k)
       (morseAttachingEmbedding hk c ε r data hε hεr)) := h.symm.t2Space
-  let _ := hT2
   let f : StandardHandle k (m + 1 - k) ≃
       {z : Handle.AdjunctionSpace k (m + 1 - k) (morseAttachingEmbedding hk c ε r data hε hεr) //
         z ∈ Set.range (Handle.cell (morseAttachingEmbedding hk c ε r data hε hεr))} :=
@@ -19510,10 +19498,9 @@ theorem isClosed_range_handleCell {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ)
     (hε : 0 < ε) (hr : r ≠ 0) (hεr : Real.sqrt (2 * ε + 2 * r ^ 2) ≤ data.R)
     (hcont : Continuous f) :
     IsClosed (Set.range (Handle.cell (morseAttachingEmbedding hk c ε r data hε hεr))) := by
-  have hT2 : T2Space (Handle.AdjunctionSpace k (m + 1 - k)
+  have _hT2 : T2Space (Handle.AdjunctionSpace k (m + 1 - k)
       (morseAttachingEmbedding hk c ε r data hε hεr)) :=
     (morseHandleAdjunctionHomeoUnion hk c ε r data hε hr hεr hcont).symm.t2Space
-  let _ := hT2
   have hcomp : IsCompact (Set.range (Handle.cell (morseAttachingEmbedding hk c ε r data hε hεr))) := by
     rw [← Set.image_univ]
     exact (isCompact_univ.image (continuous_cell (morseAttachingEmbedding hk c ε r data hε hεr)))
@@ -19907,12 +19894,10 @@ private theorem morseHandleAdjunctionEquivRoundedSublevelSharp_symm_rel_deep {m 
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    [hk0 : NeZero k] [hcomp0 : NeZero (m + 1 - k)] :
+    [NeZero k] [NeZero (m + 1 - k)] :
     ChartedSpace (MorseHalfSpace m)
       ({x : M // x ∈ morseCapRoundedLowerSublevel hk c ε r δ θ data ∪
         Set.range (handleRoundEmbedding hk c ε r δ θ data)}) := by
-  let _ := hk0
-  let _ := hcomp0
   let _ : ChartedSpace (MorseHalfSpace m)
       (Handle.AdjunctionSpace k (m + 1 - k)
         (morseAttachingEmbedding hk c ε r data hε
@@ -19953,12 +19938,11 @@ private theorem morseHandleAdjunctionIsManifoldSharp {m k : ℕ} (hk : k ≤ m +
       (SublevelSpace (morseRoundedFunction hk c ε r δ R₀ R₁ data) c) :=
     morseRoundedSublevelChartedSpace hk c ε r δ R₀ R₁ R₁' data hε hδ hδr hR hR0 hbig
       hR₁₂ hR₁₂R' hR₁₂R'' hf hreg_f
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (SublevelSpace (morseRoundedFunction hk c ε r δ R₀ R₁ data) c) _ _ :=
     morseRoundedSublevelIsManifold hk c ε r δ R₀ R₁ R₁' data hε hδ hδr hR hR0 hbig
       hR₁₂ hR₁₂R' hR₁₂R'' hf hreg_f
-  let _ := hmani
   exact isManifoldOfHomeomorph (morseModelWithCornersHalfSpace m)
     (morseHandleAdjunctionEquivRoundedSublevelSharp hk c ε r δ R₀ R₁ data hε hδ hδr hr hεr' hbigR
       hR hR0 hbig hRbig hR₁big hR₁₂R hcont)
@@ -19994,14 +19978,13 @@ private theorem morseCapRoundedLowerUnionIsManifold {m k : ℕ} (hk : k ≤ m + 
           (le_trans (le_of_lt hεr') (by nlinarith only [data.radius_pos] : data.R / 2 ≤ data.R)))) :=
     morseHandleAdjunctionChartedSpaceSharp hk c ε r δ R₀ R₁ R₁' data hε hδ hδr hr hεr' hbigR
       hR hR0 hbig hRbig hR₁big hR₁₂R hR₁₂ hR₁₂R' hR₁₂R'' hcont hf hreg_f
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (Handle.AdjunctionSpace k (m + 1 - k)
         (morseAttachingEmbedding hk c ε r data hε
           (le_trans (le_of_lt hεr') (by nlinarith only [data.radius_pos] : data.R / 2 ≤ data.R)))) _ _ :=
     morseHandleAdjunctionIsManifoldSharp hk c ε r δ R₀ R₁ R₁' data hε hδ hδr hr hεr' hbigR
       hR hR0 hbig hRbig hR₁big hR₁₂R hR₁₂ hR₁₂R' hR₁₂R'' hcont hf hreg_f
-  let _ := hmani
   exact isManifoldOfHomeomorph (morseModelWithCornersHalfSpace m)
     (morseHandleRoundAdjunctionHomeoCapRounded hk c ε r δ θ R₀ data hε hδ hθ hδr hθr hr
       (le_of_lt (lt_trans hεr' (by nlinarith only [data.radius_pos] : data.R / 2 < data.R)))
@@ -20090,12 +20073,11 @@ theorem morseHandleAdjunctionIsManifold {m k : ℕ} (hk : k ≤ m + 1)
       (SublevelSpace (morseRoundedFunction hk c ε r δ R₀' R₁' data) c) :=
     morseRoundedSublevelChartedSpace hk c ε r δ R₀' R₁' R₁'' data hε hδ hδr hR hR0' hbig'
       hR₁₂ hR₁₂R'' hR₁₂R''' hf hreg_f
-  have hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
+  have _hmani : @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       (SublevelSpace (morseRoundedFunction hk c ε r δ R₀' R₁' data) c) _ _ :=
     morseRoundedSublevelIsManifold hk c ε r δ R₀' R₁' R₁'' data hε hδ hδr hR hR0' hbig'
       hR₁₂ hR₁₂R'' hR₁₂R''' hf hreg_f
-  let _ := hmani
   exact isManifoldOfHomeomorph (morseModelWithCornersHalfSpace m)
     (morseHandleAdjunctionEquivRoundedSublevel hk c ε r δ θ R₀ R₀' R₁' data hε hδ hθ hδr hθr hr
       hεr hεr' hR0 hR0lt hbig hRbig hR hR0' hbig' hR₁big hR₁₂R hcont)

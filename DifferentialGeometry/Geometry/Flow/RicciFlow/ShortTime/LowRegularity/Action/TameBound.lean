@@ -129,7 +129,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
   set J4 : ℝ := Real.sqrt (∑ j ∈ Finset.range 4,
     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ4def
   set J5 : ℝ := Real.sqrt (∑ j ∈ Finset.range 5,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ5def
+    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with _hJ5def
   have hJ2nn : (0 : ℝ) ≤ J2 := Real.sqrt_nonneg _
   have hJ3nn : (0 : ℝ) ≤ J3 := Real.sqrt_nonneg _
   have hJ4nn : (0 : ℝ) ≤ J4 := Real.sqrt_nonneg _
@@ -146,7 +146,7 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
   obtain ⟨p1, p2, p3, p4, p5, p6, p7, p8⟩ :=
     DifferentialGeometry.Analysis.quadratic_product_bounds Y Z P hY hZ hPdef
   clear_value J2 J3 J4 J5 P
-  clear hJ2def hJ3def hJ4def hJ5def hPdef
+  clear hJ2def hJ3def hJ4def hPdef
   have eZ : J3 ≤ P := le_trans h3 p1
   have eY : J4 ≤ P := le_trans h4 p2
   have e1 : (1 + J4) * J3 ≤ P :=

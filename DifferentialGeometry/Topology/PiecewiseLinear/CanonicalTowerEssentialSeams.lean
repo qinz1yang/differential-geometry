@@ -78,8 +78,7 @@ theorem IsCanonicalTower.exists_essential_seam_lower
       CarriesFundamentalGroupOnto G (d.S'' i) := by
   obtain ⟨Klo, Khi, hlo, hhi, hlosub, hhisub, -, hlogen, hhigen⟩ :=
     IsCanonicalTower.exists_disjoint_polygon_carriers d hconfig hapart i
-  obtain ⟨ι, hι, G, hG, hGdis, hcover⟩ := (hconfig (i - 1)).polygons 0
-  let _ := hι
+  obtain ⟨ι, _hι, G, hG, hGdis, hcover⟩ := (hconfig (i - 1)).polygons 0
   have hcover' : d.T'' (i - 1) ∩ d.T'' i = ⋃ k, G k := by simpa using hcover
   have hcover'' : frontier (d.S'' i) ∩ frontier (d.S'' (i - 1)) = ⋃ k, G k := by
     rw [← IsCanonicalTower.boundary_eq d hconfig, ← IsCanonicalTower.boundary_eq d hconfig,
@@ -111,8 +110,7 @@ theorem IsCanonicalTower.exists_essential_seam_upper
       CarriesFundamentalGroupOnto G (d.S'' i) := by
   obtain ⟨Klo, Khi, hlo, hhi, hlosub, hhisub, -, hlogen, hhigen⟩ :=
     IsCanonicalTower.exists_disjoint_polygon_carriers d hconfig hapart i
-  obtain ⟨ι, hι, G, hG, hGdis, hcover⟩ := (hconfig i).polygons 0
-  let _ := hι
+  obtain ⟨ι, _hι, G, hG, hGdis, hcover⟩ := (hconfig i).polygons 0
   have hcover' : d.T'' i ∩ d.T'' (i + 1) = ⋃ k, G k := by simpa using hcover
   have hcover'' : frontier (d.S'' i) ∩ frontier (d.S'' (i + 1)) = ⋃ k, G k := by
     rw [← IsCanonicalTower.boundary_eq d hconfig, ← IsCanonicalTower.boundary_eq d hconfig]

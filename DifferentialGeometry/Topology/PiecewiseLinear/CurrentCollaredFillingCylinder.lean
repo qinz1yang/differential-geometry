@@ -80,10 +80,8 @@ theorem exists_collar_sheet_localization_of_annular_contacts
     exact hx.2 (hDF.subset ⟨hx.1, hfirst.subset ⟨hxA, (hsecond.symm.subset hx.1).2⟩⟩)
   have hAs : IsClosed As := hcellA.boundary_eq_frontier ▸ isClosed_frontier
   have hBs : IsClosed Bs := hcellB.boundary_eq_frontier ▸ isClosed_frontier
-  obtain ⟨hchartA⟩ := hcellA.nonempty_chartedSpace_boundary
-  obtain ⟨hchartB⟩ := hcellB.nonempty_chartedSpace_boundary
-  let _ := hchartA
-  let _ := hchartB
+  obtain ⟨_hchartA⟩ := hcellA.nonempty_chartedSpace_boundary
+  obtain ⟨_hchartB⟩ := hcellB.nonempty_chartedSpace_boundary
   obtain ⟨O₀, hO₀, hK₀, -, hO₀A, hO₀B⟩ :=
     hF.exists_open_isolation_of_isClosed hFA hBs hdisF
       (huK.inter_right hF.isCompact.isClosed).isClosed

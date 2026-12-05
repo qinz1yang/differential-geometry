@@ -166,11 +166,10 @@ private theorem nonempty_of_coreEvent_heq
   cases ha
   cases hs
   have heq := eq_of_heq hE
-  have hi : IsEmpty (H.toHistory.event i).transition.trace.tubes.Index := by
+  have _hi : IsEmpty (H.toHistory.event i).transition.trace.tubes.Index := by
     change IsEmpty (H.coreEvent i).transition.trace.tubes.Index
     rw [heq]
     exact hindex
-  let _ := hi
   refine ⟨ofEmptyIndex ?_ ?_ ?_ ?_ ?_⟩
   · change (H.coreEvent i).incoming.SingularEndpoint
     rw [heq]

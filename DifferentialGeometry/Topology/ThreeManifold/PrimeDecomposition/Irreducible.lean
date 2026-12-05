@@ -304,11 +304,10 @@ theorem nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_of_cutCapVertex_e
     (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
   have : IsEmpty {e : E.tubes.Index // e ≠ a} :=
     ⟨fun e => e.property (Subsingleton.elim _ _)⟩
-  obtain ⟨Qcharts', hm', hc', hs', D', -⟩ :=
+  obtain ⟨Qcharts', _hm', hc', hs', D', -⟩ :=
     PairedBallGluing.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
       (fun _ => boundaryAttachment) C'
   let _ := Qcharts'
-  let _ := hm'
   obtain ⟨A, -, hcH, hsH, G, hG⟩ :=
     PairedBallGluing.exists_loop_smooth_atlas_of_factor_representatives N ep ch a hloop.symm
       hd S F b hb C C' H hfirst hu

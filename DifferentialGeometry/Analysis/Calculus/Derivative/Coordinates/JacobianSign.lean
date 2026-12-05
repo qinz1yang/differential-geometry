@@ -103,11 +103,9 @@ theorem det_fderiv_pos_of_eqOn_compl_isCompact
     0 < (fderiv ℝ F x).toLinearMap.det := by
   cases subsingleton_or_nontrivial E with
   | inl h =>
-    let _ := h
     rw [LinearMap.det_eq_one_of_subsingleton]
     exact zero_lt_one
   | inr h =>
-    let _ := h
     obtain ⟨y, hy⟩ := Set.nonempty_compl.mpr hK.ne_univ
     have hnear : (F : E → E) =ᶠ[𝓝 y] id :=
       Filter.Eventually.mono (hK.isClosed.isOpen_compl.mem_nhds hy) hfix

@@ -114,7 +114,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_co
     · simpa only [image_id, iUnion_of_empty, sdiff_empty] using (subset_rfl : V ⊆ V)
     · exact fun _ _ => rfl
     · simp [K]
-  let _ := hn
   have hlen : (4 : ℝ) < eps⁻¹ :=
     (lt_inv_comm₀ (by norm_num) (nk (Classical.choice hn)).eps_pos).mpr
       (by linarith only [(nk (Classical.choice hn)).eps_small])

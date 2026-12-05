@@ -75,9 +75,7 @@ theorem isImmersion_comp_localDiffeomorph_toHalfSpace
     {f : M → N₀} {g : N₀ → N} (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
     (hg : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g) :
     IsImmersion I (𝓡∂ n) ∞ (g ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hf
   exact IsImmersionOfComplement.isImmersion (F := F) (fun x =>
     isImmersionAtOfComplement_comp_localDiffeomorph_toHalfSpace s₀ hs₀ hs₀I (hF x)
       (hg (f x)))

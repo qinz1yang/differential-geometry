@@ -34,8 +34,6 @@ lemma IsImmersion.precomp_diffeomorph [IsManifold I n M']
     IsImmersion I J n (f ∘ Φ) := by
   classical
   obtain ⟨F, hFadd, hFspace, hF⟩ := hf
-  let _ := hFadd
-  let _ := hFspace
   refine ⟨F, hFadd, hFspace, ?_⟩
   intro x
   let h := hF (Φ x)

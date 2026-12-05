@@ -61,9 +61,7 @@ theorem IsImmersionAtOfComplement.partialDiffeomorph_comp [IsManifold J ∞ N]
 theorem IsImmersion.partialDiffeomorph_comp [IsManifold J ∞ N] {f : M → N₀}
     (hf : IsImmersion I J ∞ f) (Θ : PartialDiffeomorph J J N₀ N ∞)
     (hsrc : ∀ y, f y ∈ Θ.source) : IsImmersion I J ∞ (Θ ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hf
   exact IsImmersionOfComplement.isImmersion
     (fun x => (hF x).partialDiffeomorph_comp Θ hsrc)
 
@@ -102,9 +100,7 @@ theorem IsImmersion.partialDiffeomorph_comp_toHalfSpace [IsManifold I ∞ M]
     (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
     (Θ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) N₀ N ∞)
     (hsrc : ∀ y, f y ∈ Θ.source) : IsImmersion I (𝓡∂ n) ∞ (Θ ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
+  obtain ⟨F, _hFg, _hFs, hF⟩ := hf
   exact IsImmersionOfComplement.isImmersion
     (fun x => (hF x).partialDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I Θ hsrc)
 

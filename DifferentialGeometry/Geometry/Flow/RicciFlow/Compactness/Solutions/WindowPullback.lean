@@ -165,16 +165,14 @@ theorem solutionRicField_pullback
 omit [I.Boundaryless] in
 theorem solutionEvolutionField_pullback
     [BoundarylessManifold I M] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [hManifoldM : IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [hManifoldN : IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     [T2Space N]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
     (t : ℝ) (y : M) (slots : Fin 2 → TangentSpace I y) :
     solutionEvolutionField (I := I) (solutionOnPullback (I := I) S Φ) t y slots
       = solutionEvolutionField (I := I) S t (Φ y)
           (fun q : Fin 2 => mfderiv I I (Φ : M → N) y (slots q)) := by
-  let _ := hManifoldM
-  let _ := hManifoldN
   simp only [solutionEvolutionField, ContMDiffSection.coe_smul, Pi.smul_apply,
     Tensor0SBundle.Tensor0SSpace.smul_apply,
     solutionRicField_pullback (I := I) S Φ t y slots]

@@ -262,9 +262,8 @@ theorem exists_validBoundaryChainThresholds_of_circlePort
     exists_boundarySlimTable (hΓ 2) (hΓ1 2) (hsg 2) (hsgΓ 2) hsgC2 (heg 2) (heg1 2)
       (hegΓ 2) β₂ h1 (h2.trans (by norm_num)) Δ h3
   choose η₁ hη₁ hCΔ using hC
-  choose Lc₁ η₀₁ hLc₁ hη₀₁ hE using hEdge
-  choose θs hθs hθs1 Lc₂ η₀₂ hLc₂ hη₀₂ hS using hSlim
-  clear hLc₁ hθs1 hLc₂
+  choose Lc₁ η₀₁ _hLc₁ hη₀₁ hE using hEdge
+  choose θs hθs _hθs1 Lc₂ η₀₂ _hLc₂ hη₀₂ hS using hSlim
   let Cβ : ℝ → ℝ → Prop := fun β₂ Δ => 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 1200 ≤ Δ
   let χ : BoundaryChainThresholds :=
     { ν := ν

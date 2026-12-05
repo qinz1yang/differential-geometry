@@ -310,8 +310,7 @@ theorem zero_edge_saturation_of_meeting_ball
   have hri := hρ i
   have hrx := hρ x
   have hE0 : 0 ≤ E := (abs_nonneg _).trans (hal i (mem_ball_self (by positivity))).le
-  obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
-  clear hZlip
+  obtain ⟨_hZlip, hZtest⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
   obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_edgeGraphCoordinate P.edgeB hi
   have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ

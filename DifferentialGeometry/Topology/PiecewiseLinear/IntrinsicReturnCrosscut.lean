@@ -69,9 +69,8 @@ theorem exists_model_trace_crosscut_in_return_disk
   obtain ⟨t, hxt⟩ := mem_iUnion.mp hxF
   obtain ⟨Q, v, hQ, hv, himageQ, hfrontQ⟩ :=
     exists_faceTorus_intrinsic_model hcut hgraph t
-  obtain ⟨ι, hι, F, hF, -, hmodeltrace, hactual, hdis, htrace, -⟩ :=
+  obtain ⟨ι, _hι, F, hF, -, hmodeltrace, hactual, hdis, htrace, -⟩ :=
     exists_finite_trace_model_circles hcut hf₁ hinv t hQ hv himageQ hfrontQ
-  let _ := hι
   have hFQ : ∀ i, F i ⊆ Q := fun i y hy => hQ.isPolyhedron.isClosed.frontier_subset
     ((hmodeltrace.symm.subset (mem_iUnion.mpr ⟨i, hy⟩)).1)
   have hFT : ∀ i, v '' F i ⊆ fblBd t ∩

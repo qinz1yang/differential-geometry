@@ -231,7 +231,6 @@ theorem exists_metricCutCapEvent_of_compact_low_components
     refine ⟨fun j => ?_⟩
     let k := e j
     exact (hP k.1.val).false k.2
-  let _ := hemptyj
   have hempty : IsEmpty E.transition.trace.tubes.Index := by
     rw [htubes]
     exact hemptyj
@@ -261,7 +260,6 @@ theorem exists_metricCutCapEvent_of_compact_low_components
       E.transition.trace.retainedCore hcores.symm.subset himage.subset
     simpa only [P'.coreRadius_eq] using hmeets
   · obtain ⟨Kvol, hKvol, hvol⟩ := hvol
-    let _ := hempty
     exact ⟨Kvol, hKvol, (le_add_of_nonneg_right zero_le).trans hvol⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Contract

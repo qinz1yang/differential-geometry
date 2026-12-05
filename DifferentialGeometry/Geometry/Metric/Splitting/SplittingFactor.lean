@@ -50,10 +50,9 @@ theorem connectedSpace_splittingFactor [ConnectedSpace M]
     (e : M ≃ᵢ WithLp 2 (F × Y)) : ConnectedSpace {x : M // (e x).fst = 0} := by
   let : ConnectedSpace (WithLp 2 (F × Y)) :=
     e.surjective.connectedSpace e.continuous
-  have hY : ConnectedSpace Y :=
+  have _hY : ConnectedSpace Y :=
     (show Function.Surjective (fun p : WithLp 2 (F × Y) => p.snd) from
       fun y => ⟨toLp 2 (0, y), rfl⟩).connectedSpace (WithLp.continuous_snd 2 F Y)
-  let _ := hY
   exact (splittingFactorEquiv e).surjective.connectedSpace (splittingFactorEquiv e).continuous
 
 def splittingFactorProductEquiv (e : M ≃ᵢ WithLp 2 (F × Y)) :

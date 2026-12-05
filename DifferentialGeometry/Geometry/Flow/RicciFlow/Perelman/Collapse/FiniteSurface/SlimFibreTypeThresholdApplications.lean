@@ -75,8 +75,8 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
     (tendsto_nhdsWithin_iff.mpr ⟨hβ, Eventually.of_forall hβ0⟩).inv_tendsto_nhdsGT_zero
   have hη : Tendsto (fun n => β n ^ 2) atTop (𝓝 0) := by
     simpa using hβ.pow 2
-  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, -, hbase, hexh, hconv, hdist,
-      hcov, -, -, hsecG, W, mW, w, hWp, -, e, -, hU⟩ :=
+  obtain ⟨φ, hφ, N, mN, cN, _hMN, G, q, j, oN, _hprop, _hconn, _hRiem, -, hbase, hexh, hconv, hdist,
+      hcov, -, -, hsecG, W, mW, w, _hWp, -, e, -, hU⟩ :=
     exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o
       (Eventually.of_forall fun n => by rw [hball]; exact hvol n)
       (fun R hR => by
@@ -86,13 +86,8 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
       hη hL (Eventually.of_forall fun n y hy => by rw [hball] at hy; exact hsec n y hy) α hβ
   let _ := mN
   let _ := cN
-  have _ := hMN
-  have _ := hprop
-  have _ := hconn
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
-  have _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   let _ := mW
-  have _ := hWp
   have _ : Nonempty W := ⟨w⟩
   have hpt : ∀ i, j i q = p (φ i) := fun i => (hbase i).2
   have hU' : ∀ C : Set N, IsCompact C →

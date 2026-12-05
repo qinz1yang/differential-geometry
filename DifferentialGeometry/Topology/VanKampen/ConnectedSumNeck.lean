@@ -709,10 +709,9 @@ theorem simplyConnectedSpace_connectedSumNeck_inter
     SimplyConnectedSpace
       ↑(connectedSumNeckLeft leftBoundary rightBoundary glue ∩
         connectedSumNeckRight leftBoundary rightBoundary glue) := by
-  let hinterval : ContractibleSpace (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)) :=
+  let _hinterval : ContractibleSpace (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)) :=
     (convex_Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)).contractibleSpace
       ⟨(1 / 2 : ℝ), by norm_num⟩
-  let _ := hinterval
   let _ : SimplyConnectedSpace (CellBoundary 3) :=
     simplyConnectedSpace_cellBoundaryThree
   let e :

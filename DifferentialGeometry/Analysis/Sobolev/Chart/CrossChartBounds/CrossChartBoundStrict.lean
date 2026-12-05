@@ -118,7 +118,7 @@ lemma wkpNorm_eq_of_compactSupport_smooth_subset
       exact h_cont.locallyIntegrable.mono_measure Measure.restrict_le_self
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ' h_chosen h_classical
       h_chosen_local h_classical_local
-  have h_classical_compact : ∀ i : Fin d, HasCompactSupport
+  have _h_classical_compact : ∀ i : Fin d, HasCompactSupport
       (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) := by
     intro i
     exact hψ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
@@ -139,7 +139,6 @@ lemma wkpNorm_eq_of_compactSupport_smooth_subset
     intro i
     exact eLpNorm_restrict_eq_of_tsupport_subset hΩ_meas hΩ'_meas hΩΩ'
       (h_classical_support i)
-  let _ := h_classical_compact
   unfold iteratedWeakSobolevNorm
   rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
   rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]

@@ -36,8 +36,7 @@ theorem IsCombinatorialManifold.exists_connected_neighborhood_nontrivial_fundame
   let _ : PathConnectedSpace L.space := isPathConnected_iff_pathConnectedSpace.mp
     (SimplicialComplex.isPathConnected_geometricSpace L hconn)
   have hnot' : ¬ SimplyConnectedSpace L.space := by
-    intro h
-    let _ := h
+    intro _h
     exact hnot (hL.isPLSphere_two_of_simplyConnectedSpace L)
   obtain ⟨g, hg⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace hnot' x
   obtain ⟨N, hNfin, hN, hNc, hLN, hNU, hmap⟩ :=

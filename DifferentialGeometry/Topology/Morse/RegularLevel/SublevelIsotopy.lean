@@ -909,10 +909,8 @@ private theorem suspensionSection_contMDiff
       ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, (MorseModel (m + 1)) × ℝ))
       (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       ((equivTangentBundleProd I M 𝓘(ℝ, ℝ) ℝ).symm) := by
-    have hIM : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    let _ := hIM
-    have hIR : IsManifold 𝓘(ℝ, ℝ) (1 : WithTop ℕ∞) ℝ := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    let _ := hIR
+    have _ : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
+    have _ : IsManifold 𝓘(ℝ, ℝ) (1 : WithTop ℕ∞) ℝ := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
     exact contMDiff_equivTangentBundleProd_symm
   exact hsymm.comp hpair
 
@@ -953,10 +951,8 @@ private theorem suspensionSection_smul_contMDiff
       ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, (MorseModel (m + 1)) × ℝ))
       (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       ((equivTangentBundleProd I M 𝓘(ℝ, ℝ) ℝ).symm) := by
-    have hIM : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    let _ := hIM
-    have hIR : IsManifold 𝓘(ℝ, ℝ) (1 : WithTop ℕ∞) ℝ := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    let _ := hIR
+    have _ : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
+    have _ : IsManifold 𝓘(ℝ, ℝ) (1 : WithTop ℕ∞) ℝ := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
     exact contMDiff_equivTangentBundleProd_symm
   exact hsymm.comp hpair
 
@@ -998,10 +994,8 @@ private theorem suspensionSection_smul2_contMDiff
       ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, (MorseModel (m + 1)) × ℝ))
       (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       ((equivTangentBundleProd I M 𝓘(ℝ, ℝ) ℝ).symm) := by
-    have hIM : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    let _ := hIM
-    have hIR : IsManifold 𝓘(ℝ, ℝ) (1 : WithTop ℕ∞) ℝ := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    let _ := hIR
+    have _ : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
+    have _ : IsManifold 𝓘(ℝ, ℝ) (1 : WithTop ℕ∞) ℝ := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
     exact contMDiff_equivTangentBundleProd_symm
   exact hsymm.comp hpair
 
@@ -1057,7 +1051,6 @@ private lemma sublevel_const_of_deriv_eq_zero_ge'
         exact le_of_lt (hu.1).2⟩
     have htend : Tendsto f (nhdsWithin t₀ S) (nhds (f t₀)) := hcont.tendsto.mono_left nhdsWithin_le_nhds
     have hne : (nhdsWithin t₀ S).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
-    let _ := hne
     exact ge_of_tendsto htend hright
   have hsub : ∀ u : ℝ, a < u → u < t₀ → f u ≤ f a := by
     intro u hu₁ hu₂
@@ -1083,7 +1076,6 @@ private lemma sublevel_const_of_deriv_eq_zero_ge'
         change t₀ ≤ t₀
         exact le_rfl
       have hne : (nhdsWithin t₀ (Set.Iio t₀)).NeBot := mem_closure_iff_nhdsWithin_neBot.mp ht₀cl
-      let _ := hne
       exact le_of_tendsto htend hleft
   have hf₀ : f t₀ = f a := le_antisymm hf₀_le hf₀_ge
   have hinner : f t₀ ∈ Set.Ioo (-L) L := by
@@ -1247,7 +1239,6 @@ private lemma sublevel_const_of_deriv_eq_zero_on_unit'
         exact le_of_lt (hu.1).2⟩
     have htend : Tendsto f (nhdsWithin t₀ S) (nhds (f t₀)) := hcont.tendsto.mono_left nhdsWithin_le_nhds
     have hne : (nhdsWithin t₀ S).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
-    let _ := hne
     exact ge_of_tendsto htend hright
   have hsub : ∀ u : ℝ, 0 < u → u < t₀ → f u ≤ f 0 := by
     intro u hu₁ hu₂
@@ -1273,7 +1264,6 @@ private lemma sublevel_const_of_deriv_eq_zero_on_unit'
         change t₀ ≤ t₀
         exact le_rfl
       have hne : (nhdsWithin t₀ (Set.Iio t₀)).NeBot := mem_closure_iff_nhdsWithin_neBot.mp ht₀cl
-      let _ := hne
       exact le_of_tendsto htend hleft
   have hf₀ : f t₀ = f 0 := le_antisymm hf₀_le hf₀_ge
   have hinner : f t₀ ∈ Set.Ioo (-L) L := by
@@ -1731,10 +1721,8 @@ theorem exists_unitSpeedFamilyVectorField_on_compact
     fun x => localUnitSpeedFamilyVectorField_at_noncritical I F hF (hregular x x.2)
   choose U hUmem hUopen W hWdf hWsec using hpts
   have hKclosed : IsClosed K := hcompact.isClosed
-  have hlocH : LocallyCompactSpace H := I.locallyCompactSpace
-  let _ := hlocH
-  have hlocM : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  let _ := hlocM
+  have _hlocH : LocallyCompactSpace H := I.locallyCompactSpace
+  have _hlocM : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   rcases exists_open_between_and_isCompact_closure hcompact isOpen_univ (subset_univ K)
     with ⟨W₀, hW₀open, hKW₀, hW₀cl, hW₀compact⟩
   let U' : K → Set (M × ℝ) := fun x => U x ∩ W₀
@@ -2201,10 +2189,8 @@ theorem exists_relative_sublevel_isotopy_of_regular_homotopy
     exact familyTangentSection_smul_of_tsupport (I := I) (W := V)
       (ψ := fun q => (fderiv ℝ (fun t : ℝ => F q.1 t) q.2) 1) (u := Set.univ)
       (by intro q hq; exact hdt q) isOpen_univ (by simp) (by intro q hq; exact hVsec q)
-  have hlocH : LocallyCompactSpace H := I.locallyCompactSpace
-  let _ := hlocH
-  have hlocM : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  let _ := hlocM
+  have _hlocH : LocallyCompactSpace H := I.locallyCompactSpace
+  have _hlocM : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   have : IsManifold (I.prod 𝓘(ℝ, ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞) (M × ℝ) := inferInstance
   have : IsManifold (I.prod 𝓘(ℝ, ℝ)) (1 : WithTop ℕ∞) (M × ℝ) := inferInstance
   have : FiniteDimensional ℝ (MorseModel (m + 1) × ℝ) := inferInstance

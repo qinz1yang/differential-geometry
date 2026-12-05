@@ -71,9 +71,6 @@ theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
       X hcomplete hconn hr hrR hη hjets hinj
   let _ := top
   let _ := charts
-  let _ := hman
-  let _ := hT2
-  let _ := hsecond
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace E Q
   let _ : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   let _ : SigmaCompactSpace U := sigmaCompactSpace_of_locallyCompact_secondCountable
@@ -206,9 +203,6 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
         exact (hsame k y (hKU k (hsmall.le.trans (ENNReal.ofReal_le_ofReal hRR₀.le)))).symm)
   let _ := top
   let _ := charts
-  let _ := hman
-  let _ := hT2
-  let _ := hsecond
   refine ⟨phi, hphi, Q, top, charts, hman, hT2, hsecond, gQ, V, q, Φ, G,
     hV, hq, hsource, hbase, ?_, ?_, hmetric, hconv⟩
   · intro k

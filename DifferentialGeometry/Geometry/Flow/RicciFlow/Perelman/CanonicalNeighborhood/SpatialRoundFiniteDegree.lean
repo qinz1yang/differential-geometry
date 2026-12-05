@@ -132,9 +132,8 @@ theorem spatialRound_volume_lower_div_fundamental_degree
   let eπ := DifferentialGeometry.Topology.fundamentalGroupMulEquivOfHomotopyEquiv e.toHomotopyEquiv
     (e.symm y₀) y₀ (e.apply_symm_apply y₀)
   have hcard := Nat.card_congr eπ.toEquiv
-  obtain ⟨hfin,hpos,hvolZ⟩ :=
+  obtain ⟨_hfin,hpos,hvolZ⟩ :=
     round_volume_lower_div_fundamental_degree D.metric (e.symm y₀) D.constant_curvature
-  let _ := hfin
   have hfU : Finite (FundamentalGroup U y₀) := Finite.of_equiv _ eπ.toEquiv
   rw [hcard] at hpos hvolZ
   refine ⟨hfU,hpos,?_⟩

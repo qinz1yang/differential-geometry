@@ -290,10 +290,9 @@ theorem exists_isSubdivision_affineMap [DecidableEq F]
     ∃ (K' : Geometry.SimplicialComplex ℝ E) (L' : Geometry.SimplicialComplex ℝ F),
       K'.faces.Finite ∧ L'.faces.Finite ∧ IsSubdivision K' K ∧ IsSubdivision L' L ∧
       (∀ s ∈ K'.faces, s.image A ∈ L'.faces) ∧ EqOn (simplicialMap K' A) A K.space := by
-  obtain ⟨ι, hι, l, hl⟩ := exists_isCellClosed_of_forall_isPolyhedron
+  obtain ⟨ι, _hι, l, hl⟩ := exists_isCellClosed_of_forall_isPolyhedron
     (fun s : K.faces => convexHull ℝ ((s : Finset E) : Set E))
     (fun s => isPolyhedron_convexHull_of_affineIndependent _ (K.indep s.2))
-  let _ := hι
   have hP : IsCellClosed l K.space := by
     intro x hx y hy
     obtain ⟨s, hs, hxs⟩ := K.mem_space_iff.mp hx
@@ -305,8 +304,7 @@ theorem exists_isSubdivision_affineMap [DecidableEq F]
     · exact (isPolyhedron_closedCell_of_mem_cellsOf hP
         (isPolyhedron_space K).isCompact σ.2).image_affineMap A
     · exact isPolyhedron_convexHull_of_affineIndependent _ (L.indep t.2)
-  obtain ⟨κ, hκ, m, hm⟩ := exists_isCellClosed_of_forall_isPolyhedron C hC
-  let _ := hκ
+  obtain ⟨κ, _hκ, m, hm⟩ := exists_isCellClosed_of_forall_isPolyhedron C hC
   have hQ : IsCellClosed m L.space := by
     intro x hx y hy
     obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hx

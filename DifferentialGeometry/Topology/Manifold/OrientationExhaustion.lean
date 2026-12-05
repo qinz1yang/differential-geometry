@@ -50,8 +50,7 @@ theorem exists_subsequence_smoothOrientation_on_monotone_open_cover
     fun i => (o i).val ⟨p, hp i⟩
   let : Finite (Orientation ℝ E (Fin (Module.finrank ℝ E))) :=
     Finite.of_equiv Bool (VectorBundle.orientationEquivBool (Module.finBasis ℝ E)).symm
-  obtain ⟨a, ha⟩ := Finite.exists_infinite_fiber f
-  let _ := ha
+  obtain ⟨a, _ha⟩ := Finite.exists_infinite_fiber f
   let φ : ℕ → ℕ := Nat.orderEmbeddingOfSet (f ⁻¹' {a})
   have hφ : StrictMono φ := (Nat.orderEmbeddingOfSet (f ⁻¹' {a})).strictMono
   have hf : ∀ i, f (φ i) = a := fun i => (Nat.Subtype.ofNat (f ⁻¹' {a}) i).2
