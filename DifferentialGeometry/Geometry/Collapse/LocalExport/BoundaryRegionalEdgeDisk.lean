@@ -38,7 +38,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [SigmaCompactSpace X]
     [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) X]
-    [IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x)]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g) {p : X} {r v b : ℝ} (hr : 0 < r) {K : ℕ}
     (Acurv : ℝ → ℝ)

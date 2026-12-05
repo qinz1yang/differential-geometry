@@ -433,6 +433,7 @@ theorem hamilton_shi_rm
       field_simp [ne_of_gt hscale]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [SigmaCompactSpace M] in
 private theorem hamilton_win_equiv
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}

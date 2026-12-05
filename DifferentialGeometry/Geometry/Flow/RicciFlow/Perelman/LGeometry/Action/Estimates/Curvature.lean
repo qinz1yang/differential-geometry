@@ -185,6 +185,7 @@ theorem lRegularizedPot_upper_rm
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
+omit [SigmaCompactSpace M] in
 theorem lRegularizedMetric_le_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (K T b : Real) (hb : 0 ≤ b)

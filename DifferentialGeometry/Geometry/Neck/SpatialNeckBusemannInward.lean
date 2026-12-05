@@ -54,6 +54,7 @@ variable [I.Boundaryless]
   [IsRiemannianManifold I N]
 
 omit [I.Boundaryless] in
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 private theorem central_dist_upper (W : SpatialNeckWitness h yStar p epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -72,6 +73,7 @@ private theorem central_dist_upper (W : SpatialNeckWitness h yStar p epsilon)
   have hscale := spatialNeckScale_pos h p W.scalar_pos
   exact (edist_le_ofReal (by positivity : 0 ≤ 13 / 12 * spatialNeckScale h p * Real.pi)).mp hedist
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem busemann_inward_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {c : ℝ≥0 → N} (hc : Isometry c) {q : N}
@@ -101,6 +103,7 @@ theorem busemann_inward_le (hEnorm : IsMetricNorm (I := I) h)
     (tendsto_busemannApprox hc p)) hevent
   linarith
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem busemann_inward_lt (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {c : ℝ≥0 → N} (hc : Isometry c) {q : N}

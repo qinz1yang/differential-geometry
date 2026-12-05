@@ -542,8 +542,7 @@ lemma uc_pi1_countable_telescope
 theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
     (X : Type*) [TopologicalSpace X]
     [hsecond : SecondCountableTopology X] [hconnected : ConnectedSpace X]
-    [hlocPath : LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
+    [LocallyPathConnectedSpace X]
     (x : X)
     (B : ℕ → Set X)
     (hBopen : ∀ n, IsOpen (B n))
@@ -557,7 +556,6 @@ theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
   classical
   let _ := hsecond
   let _ := hconnected
-  let _ := hlocPath
   have : Nonempty X := ⟨x⟩
   have : PathConnectedSpace X := PathConnectedSpace.of_locallyPathConnectedSpace
   have hBcov : (⋃ n, B n) = (Set.univ : Set X) := by

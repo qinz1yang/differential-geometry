@@ -181,8 +181,8 @@ omit [I.Boundaryless] in
 theorem solutionTimeDerivativeCommutation_pullback
     [NeZero (Module.finrank ℝ E)]
     [BoundarylessManifold I M] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    [IsManifold I 1 N] [IsManifold I 2 N]
     [T2Space N]
     {D : ℕ → RealTimeInterval} (gRef : SmoothRiemannianMetric I N)
     (S : (i : ℕ) → SolutionOn (I := I) (M := N) (D i))

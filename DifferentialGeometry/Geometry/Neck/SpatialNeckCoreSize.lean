@@ -37,6 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem SpatialNeckWitness.core_dist_le
     {h : SmoothRiemannianMetric I N} {mark : SpatialNeckSphere} {p : N} {epsilon : ℝ}
     (W : SpatialNeckWitness h mark p epsilon) (hEnorm : IsMetricNorm (I := I) h)
@@ -67,6 +68,7 @@ theorem SpatialNeckWitness.core_dist_le
       dsimp only [spatialNeckCoreRadiusConstant, spatialNeckScale]
       ring
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem eventually_spatialNeck_core_subset_ball
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}

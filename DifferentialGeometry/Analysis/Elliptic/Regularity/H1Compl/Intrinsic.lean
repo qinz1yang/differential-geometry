@@ -56,6 +56,7 @@ namespace IsH1Pair
 
 variable [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
+omit [I.Boundaryless] in
 theorem zero (g : SmoothRiemannianMetric I M) :
     IsH1Pair (I := I) (M := M) g
       (0 : Lp ℝ 2 (riemannianVolumeMeasure I M g))

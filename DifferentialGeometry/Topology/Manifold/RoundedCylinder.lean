@@ -147,7 +147,6 @@ theorem ballPrismCollarChart_mem_atlas (n : ℕ)
     ballPrismCollarChart n v upper ∈
       atlas (ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 2))
         (ballPrismCollar (EuclideanSpace ℝ (Fin (n + 1)))) := by
-  let _ := halfOpenStripChartedSpace
   refine ⟨_, ?_, rfl⟩
   exact mem_image2_of_mem (chart_mem_atlas (EuclideanSpace ℝ (Fin n)) v)
     (mem_range_self upper)

@@ -832,7 +832,7 @@ theorem hasThurstonAtlas_euclidean_of_hasConstantSectionalCurvature [SigmaCompac
       euclideanModelMetric_hasConstantSectionalCurvature)
 
 omit [T2Space M] in
-theorem hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature [SigmaCompactSpace M]
+theorem hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature
     (g : SmoothRiemannianMetric I M)
     (hg : HasConstantSectionalCurvature g (-1)) : HasThurstonAtlas g .hyperbolic := by
   exact hasThurstonAtlas_hyperbolic_of_curvature_neg_one g hg

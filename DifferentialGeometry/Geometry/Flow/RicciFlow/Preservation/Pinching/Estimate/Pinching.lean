@@ -1076,10 +1076,6 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (1 : WithTop ℕ∞) E
-      (TangentSpace I : M -> Type _) I]
-    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E
-      (TangentSpace I : M -> Type _) I]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     {omega : Real} (h0ω : 0 < omega)

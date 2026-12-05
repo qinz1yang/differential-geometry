@@ -243,7 +243,7 @@ theorem ricCovTower_restrictOpen
     [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] [IsManifold I 2 M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] [BoundarylessManifold I U]
-    [IsManifold I 1 U] [IsManifold I 2 U] [IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
+    [IsManifold I 1 U] [IsManifold I 2 U]
     (s : ℕ) (x : U) (slots : Fin (2 + s) → TangentSpace I x) :
     ricCovTower (I := I) (g.restrictOpen (I := I) U)
         (g.restrictOpen (I := I) U) s x slots

@@ -1648,7 +1648,7 @@ theorem exists_move_core {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) {
   obtain ⟨ρm, hρm, hρmle⟩ := Finset.exists_pos_forall_le_of_pos crit.attach (fun x => ρ x.1 x.2)
     (fun x _ => hρpos x.1 x.2)
   have hρmle' : ∀ x hx, ρm ≤ ρ x hx := fun x hx => hρmle ⟨x, hx⟩ (Finset.mem_attach _ _)
-  set ε₁ : ℝ := min (ρm ^ 2 / 128) (ε / 8) with hε₁def
+  set ε₁ : ℝ := min (ρm ^ 2 / 128) (ε / 8) with _hε₁def
   have hε₁ : 0 < ε₁ := lt_min (by positivity) (div_pos hε (by norm_num))
   have hε₁m : ε₁ ≤ ρm ^ 2 / 128 := min_le_left _ _
   have hε₁8 : ε₁ ≤ ε / 8 := min_le_right _ _
@@ -1767,7 +1767,7 @@ theorem exists_move_core {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) {
     exists_rescaled hf hau.le huv hvb.le hreg E hcrit μ hμ hμ01 hμVE hμcrit ρ₂ hρ₂ hρ₂' hρ₂id h₃
       hρ₂maps (fun x hx => ρ x hx / 2) (fun x hx => ρ x hx / 2) hRn hrmn hconst
   have hφ₂pos : ∀ x, 0 < φ₂ x := fun x => hm₂.trans_le (hφ₂b x).1
-  clear hfs hεr hρ hρsq hρrm hρR hρR' hε₁def hε₁8 h2ε
+  clear hfs hεr hρ hρsq hρrm hρR hρR' hε₁8 h2ε
     hμ hμ01 hμV hμVE hμconst hμcrit hρ₂ hρ₂' hρ₂maps hρ₂maps₃ h₃ hRn hrmn hEχ hEr₀
     hρmle hρmle'
   refine ⟨Rearrange.rearranged f μ ρ₂, hmodW, hstrip,

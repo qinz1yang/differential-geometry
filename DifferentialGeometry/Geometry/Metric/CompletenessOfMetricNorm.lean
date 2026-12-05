@@ -32,6 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem riemannianMetricComplete_of_isMetricNorm
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) :
     RiemannianMetricComplete (I := I) g := by

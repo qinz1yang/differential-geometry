@@ -33,12 +33,14 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [CompleteSpace M] [T3Space N] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem edist_eq_riemannianEDistOf' (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (x y : M) :
     edist x y = riemannianEDistOf g x y := by
   rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, IsRiemannianManifold.out (I := I)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem transverse_core_enclosure (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -169,6 +171,7 @@ variable [∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [∀ i, IsRiemannianManifold I (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
+omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem eventually_transverse_core (gN : SmoothRiemannianMetric I N)
     (g : ∀ i, SmoothRiemannianMetric I (M i)) (hEnorm : ∀ i, IsMetricNorm (I := I) (g i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞) (n : N)

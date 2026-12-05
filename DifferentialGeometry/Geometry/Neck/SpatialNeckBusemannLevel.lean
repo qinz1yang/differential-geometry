@@ -38,6 +38,7 @@ variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
 include D
 
 omit [ConnectedSpace N] in
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 private theorem lower_slice_busemann_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {c : ℝ≥0 → N} (hc : Isometry c)

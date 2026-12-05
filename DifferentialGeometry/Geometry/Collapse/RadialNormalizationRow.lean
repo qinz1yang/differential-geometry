@@ -33,6 +33,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem riemannianBallOf_scaled_eq_ball (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (q : M) {lam : ℝ} (hlam : 0 < lam) :
     riemannianBallOf (scaleMetric (lam ^ 2) (by positivity) g) q 1 =

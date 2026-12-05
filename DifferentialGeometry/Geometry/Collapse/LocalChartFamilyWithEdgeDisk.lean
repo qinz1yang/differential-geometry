@@ -65,7 +65,6 @@ structure LocalChartAtlasWithEdgeDisk (X : Type) [mX : MetricSpace X] [ChartedSp
 theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) X]
-    [IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x)]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g) {p : X} {r v a b : ℝ} (hr : 0 < r) {K : ℕ}
     (Acurv : ℝ → ℝ) (hab : 2 * b⁻¹ + 2 < a)

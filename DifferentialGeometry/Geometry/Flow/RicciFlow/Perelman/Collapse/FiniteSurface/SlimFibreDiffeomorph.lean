@@ -174,8 +174,6 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
       (f := (mfderiv 𝓘(ℝ, P2) (𝓡 2) G y).toLinearMap)).mp hinj
   have hFcpt : CompactSpace F :=
     isCompact_iff_compactSpace.mp (c.isProperMap.isCompact_preimage isCompact_singleton)
-  have _ := Q.compactSpace
-  have _ := Q.connectedSpace
   have hFK : IsManifold 𝓘(ℝ, P2) (K : ℕ∞ω) F := IsManifold.of_le hKinf
   have hSK : IsManifold (𝓡 2) (K : ℕ∞ω) Q.S := IsManifold.of_le hKinf
   obtain ⟨ΦK, -⟩ := exists_diffeomorph_of_bijective_mfderiv hK1

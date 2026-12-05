@@ -326,6 +326,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem dist_flow_le_of_speed_bound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Φ : ℝ → M → M}
     (hΦc : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2)) (hΦ0 : ∀ x, Φ 0 x = x)

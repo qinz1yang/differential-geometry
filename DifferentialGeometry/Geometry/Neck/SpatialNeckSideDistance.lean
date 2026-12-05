@@ -37,6 +37,7 @@ variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem exists_slice_distance_add (hEnorm : IsMetricNorm (I := I) h)
     (s : ℝ) (hs : |s| < epsilon⁻¹ + 1)
     {x y : N} (hx : x ∈ D.lower s) (hy : y ∈ D.upper s) :
@@ -70,6 +71,7 @@ theorem exists_slice_distance_add (hEnorm : IsMetricNorm (I := I) h)
     ← dist_edist, ← dist_edist, ← dist_edist] at hreal
   exact ⟨γ u, hslice, le_antisymm hreal (dist_triangle x (γ u) y)⟩
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem inward_center_distance_lower (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {q : N} (hq : q ∈ D.lower (-(5 * Real.pi)))

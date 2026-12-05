@@ -623,9 +623,9 @@ theorem quotient_heat_rhs_eq_pinch_evolution_rhs_of_parts
   ring_nf
 
 omit [Module.Finite ℝ E] in
+omit [IsManifold I 1 M] in
 theorem quotient_heat_rhs_eq_pinch_evolution_rhs
     [FiniteDimensional Real E]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar ricciNormSq nablaRicNormSq gradScalarNormSq
       coupleSq Q : Real -> M -> Real)

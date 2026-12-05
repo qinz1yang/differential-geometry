@@ -449,6 +449,7 @@ private lemma unit_speed_on_segment
     _ = 1 := hu
 
 omit [ConnectedSpace M] [CompleteSpace M] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
+omit [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)] in
 private lemma continue_of_broken_minimizer
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

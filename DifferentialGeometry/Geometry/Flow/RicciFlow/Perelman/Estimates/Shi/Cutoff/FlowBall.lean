@@ -125,7 +125,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private theorem mem_eball_of_shiCutoff_pos
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
-    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     {S : SolutionOn (I := I) (M := M) D}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} (hs : 0 ≤ s)

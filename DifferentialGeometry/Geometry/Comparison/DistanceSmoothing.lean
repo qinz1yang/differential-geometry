@@ -38,6 +38,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem sqrt_gInner_gradFun_le_of_lipschitzWith (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {L : ℝ≥0} (hf : LipschitzWith L f) {x : M}
     (hx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :

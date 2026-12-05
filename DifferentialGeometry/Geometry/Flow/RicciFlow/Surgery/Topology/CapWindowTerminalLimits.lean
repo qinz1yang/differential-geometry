@@ -235,12 +235,11 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
     hhigh hgradient hbound hfail
   refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
   filter_upwards [htraces, hB] with i hi hbi
-  have hcompact : CompactSpace (G i).terminalRegularOpen := by
+  have _hcompact : CompactSpace (G i).terminalRegularOpen := by
     apply isCompact_iff_compactSpace.mp
     change IsCompact (G i).terminalRegularRegion
     rw [(A i).terminalRegularRegion_eq_univ ((H i).stage (last i))]
     exact isCompact_univ
-  let _ := hcompact
   refine ⟨(Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _).isCompact, ?_, ?_⟩
   · intro y hy
     have hb := hbi y hy

@@ -219,11 +219,13 @@ local instance instBorelSpaceRiemannianHausdorffVolume : BorelSpace M := ⟨rfl�
 open DifferentialGeometry.Geometry.Riemannian
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem edist_eq_riemannianEDistOf_of_isMetricNorm (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (x y : M) :
     edist x y = riemannianEDistOf (I := I) g x y := by
   rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, IsRiemannianManifold.out (I := I)]
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) {K c : ℝ} (hK : 1 < K) (hc : 1 < c) :
@@ -339,6 +341,7 @@ theorem exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_compari
         mul_le_mul_of_nonneg_left hup zero_le
       _ = _ := by rw [mul_left_comm, mul_assoc]
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 private theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison_borel
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {K c : ℝ} (hK : 1 < K) (hc : 1 < c) {s : Set M} (hs : MeasurableSet s) :
@@ -383,6 +386,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifo
 
 open DifferentialGeometry.Geometry.Riemannian
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {K c : ℝ} (hK : 1 < K) (hc : 1 < c) {s : Set M} (hs : MeasurableSet s) :
@@ -395,6 +399,7 @@ theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison
   obtain rfl := BorelSpace.measurable_eq (α := M)
   exact normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison_borel g hEnorm hK hc hs
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) {s : Set M} (hs : MeasurableSet s) :
@@ -406,6 +411,7 @@ theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure
   norm_num at h
   exact h
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) {s : Set M} (hs : MeasurableSet s) :
@@ -417,6 +423,7 @@ theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure
   norm_num at h
   exact h
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure'
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) (s : Set M) :
@@ -434,6 +441,7 @@ theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure'
     _ = 64 * DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g s := by
       rw [measure_toMeasurable]
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure'
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) (s : Set M) :
@@ -452,6 +460,7 @@ theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure'
     _ = 64 * MeasureTheory.normalizedHausdorffMeasure 3 s := by
       rw [measure_toMeasurable]
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem normalizedHausdorffMeasure_apply_eq_riemannianVolumeMeasure_apply
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (s : Set M) :
     MeasureTheory.normalizedHausdorffMeasure (Module.finrank ℝ E) s =
@@ -468,6 +477,7 @@ theorem normalizedHausdorffMeasure_apply_eq_riemannianVolumeMeasure_apply
         (normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison g hEnorm hr hr ht).2)
   rw [hμ]
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) (s : Set M) :
@@ -553,6 +563,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifo
 open DifferentialGeometry.Geometry.Riemannian
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem riemannianBallOf_eq_ball_of_isMetricNorm
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (r : ℝ) : riemannianBallOf g p r = Metric.ball p r := by
@@ -561,6 +572,7 @@ theorem riemannianBallOf_eq_ball_of_isMetricNorm
   rw [← edist_eq_riemannianEDistOf_of_isMetricNorm g hEnorm, edist_lt_ofReal, Metric.mem_ball,
     dist_comm]
 
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem collapse_ballVolume_lower_of_normalizedHausdorffMeasure_lower
     [MeasurableSpace M] [BorelSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

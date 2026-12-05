@@ -101,6 +101,7 @@ variable [RiemannianBundle (fun q : N => TangentSpace I q)]
   [PseudoEMetricSpace N] [IsRiemannianManifold I N]
 
 omit [I.Boundaryless] in
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem band_ediam_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon) :
     Metric.ediam (W.embedding '' {x : spatialNeckBuffer epsilon | |x.val.2| ≤ 5 * Real.pi}) ≤
@@ -113,6 +114,7 @@ theorem band_ediam_le (hEnorm : IsMetricNorm (I := I) h)
   exact (W.band_edist_lt hsmall x y hx hy).le
 
 omit [I.Boundaryless] in
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem slice_ediam_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon) (s : ℝ) (hs : |s| ≤ 5 * Real.pi) :
     Metric.ediam (W.embedding '' {x : spatialNeckBuffer epsilon | x.val.2 = s}) ≤

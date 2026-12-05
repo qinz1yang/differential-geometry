@@ -77,6 +77,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
+omit crM in
 theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
     (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)

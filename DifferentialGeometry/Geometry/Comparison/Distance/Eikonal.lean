@@ -246,6 +246,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [NeZero (Module.finrank ℝ E)] [IsRiemannianManifold I M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (x : M) :

@@ -136,8 +136,6 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) M :=
     radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hr)).mpr hM
-  have _ : SigmaCompactSpace M := hsig
-  have _ : T2Space (TangentBundle 𝓘(ℝ, E3) M) := hT2
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
     scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := M) gR := isMetricNorm_of_riemannianBundle gR

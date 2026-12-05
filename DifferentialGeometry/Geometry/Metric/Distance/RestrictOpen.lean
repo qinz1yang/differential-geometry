@@ -58,6 +58,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem riemannianEDistOf_restrictOpen_eq_of_closedBall_subset
     (g : SmoothRiemannianMetric I M)
     (hNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g)

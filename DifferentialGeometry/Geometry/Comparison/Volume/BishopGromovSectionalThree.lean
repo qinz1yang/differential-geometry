@@ -189,6 +189,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem collapseBallVolume_eq_comparison
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (p : M) (r : ℝ) :
@@ -219,6 +220,7 @@ theorem sectionalThree_ballVolume_pos
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
+omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem sectionalThree_ricci_on_ball
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3) (p : M) {K R : ℝ}

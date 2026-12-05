@@ -72,6 +72,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
+omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
     (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
@@ -251,6 +252,7 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     exact h
 
 
+omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem exists_scale_eventually_open_balls_diffeomorphic [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
     (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)

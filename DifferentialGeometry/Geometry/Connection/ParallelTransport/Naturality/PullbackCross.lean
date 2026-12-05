@@ -663,8 +663,8 @@ theorem covAlong_natCross
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold J 1 N] [IsManifold J ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 M]
+    [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)

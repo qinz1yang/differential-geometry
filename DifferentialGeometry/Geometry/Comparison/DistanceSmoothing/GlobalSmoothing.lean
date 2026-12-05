@@ -32,6 +32,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) [ConnectedSpace M] {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ)
     (hcs : HasCompactSupport ψ) : ∃ K : ℝ≥0, LipschitzWith K ψ := by

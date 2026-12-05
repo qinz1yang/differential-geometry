@@ -880,7 +880,6 @@ theorem hamilton_scalar_positive
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hamilton_pinching_implies_pinch_estimate
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (1 : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     {omega : Real} (h0ω : 0 < omega)
     (hM : isClosedThreeManifold (I := I) (M := M))

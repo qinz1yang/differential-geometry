@@ -51,6 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -76,6 +77,7 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_isGeodesic (I := I) gR hnR p v
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -100,6 +102,7 @@ theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_continuous (I := I) gR hnR p v
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -124,6 +127,7 @@ theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_zero (I := I) gR hnR p v
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :

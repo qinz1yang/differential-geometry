@@ -273,9 +273,7 @@ theorem scalarCont_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     [IsManifold I 1 N]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
     (Φ : M ≃ₘ⟮I, I⟯ N) :
@@ -296,9 +294,7 @@ theorem scalarTime_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     [IsManifold I 1 N]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
     (Φ : M ≃ₘ⟮I, I⟯ N) {K : Set ℝ} {t : ℝ} (htK : t ∈ K) (hKsub : K ⊆ D.carrier)
@@ -340,9 +336,7 @@ theorem ricciNormSpace_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     [IsManifold I 1 N]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
     (Φ : M ≃ₘ⟮I, I⟯ N) (t : ℝ) (ht : t ∈ D.carrier) (x : M) :

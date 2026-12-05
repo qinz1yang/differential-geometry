@@ -178,7 +178,6 @@ theorem exists_polarEndCollar {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ)
     fun z => Set.ext_iff.mp (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1) z
   have hT2 : T2Space N₀ := inferInstance
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin (1 + 1))) N₀ := B
-  have _ : IsManifold (𝓡 (1 + 1)) ∞ N₀ := hB
   obtain ⟨δ, hδ0, hδη, d, C, hCs, hCT, hCS, hCD, hDS, hDη⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diskModel_polar_twoSided_of_immersion
       (m := 1) (N := N₀) (S := ClosedCell 2) (Diffeomorph.refl (𝓡∂ 2) (ClosedCell 2) ∞) ι hι hιinj

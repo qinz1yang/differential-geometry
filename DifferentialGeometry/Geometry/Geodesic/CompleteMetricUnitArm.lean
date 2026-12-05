@@ -28,6 +28,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun q : N => TangentSpace I q)]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem completeMetric_compatible_completeSpace
     [IsRiemannianManifold I N]
     (g : SmoothRiemannianMetric I N) (hEnorm : IsMetricNorm (I := I) g)
@@ -52,6 +53,7 @@ theorem completeMetric_compatible_completeSpace
   rw [← heq]
   exact hcanonical
 
+omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem completeMetric_compatible_properSpace [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [IsRiemannianManifold I N]
     (g : SmoothRiemannianMetric I N) (hEnorm : IsMetricNorm (I := I) g)

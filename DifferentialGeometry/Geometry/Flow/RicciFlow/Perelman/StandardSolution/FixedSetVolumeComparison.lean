@@ -33,6 +33,7 @@ variable {D : RealTimeInterval}
 local instance FixedSetVolumeComparison.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [SigmaCompactSpace M] in
 theorem fixed_set_metric_comparison_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T r : ℝ) {U : Set M} (hr : 0 < r)

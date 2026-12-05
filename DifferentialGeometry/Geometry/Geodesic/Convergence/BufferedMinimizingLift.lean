@@ -75,6 +75,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem edistOf_eq_ofReal_dist (g : SmoothRiemannianMetric I M)
     (hNorm : IsMetricNorm g) (x y : M) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
   rw [riemannianEDistOf_eq_riemannianEDist g hNorm,

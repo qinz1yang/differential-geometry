@@ -185,6 +185,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsRiemannianManifold I (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
+omit [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
+    [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem exists_scale_eventually_compact_joint_type [CompactSpace N] [Nonempty N]
     [∀ i, ConnectedSpace (M i)] (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (n : N) (hSeq : ℕ → SmoothRiemannianMetric I N)

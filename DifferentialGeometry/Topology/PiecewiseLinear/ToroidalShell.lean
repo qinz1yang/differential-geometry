@@ -209,7 +209,6 @@ theorem IsToroidalShell.exists_connected_separating_surface
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
       h.isCompact_left h.isConnected_left h.isCompact_right.isClosed h.isConnected_right
       h.disjoint isOpen_univ (subset_univ _)
-  let _ := hfin.to_subtype
   refine ⟨L, hfin, hL, hc, ho, ht, ?_, hsep⟩
   exact h.subset_interior_of_separates hc.isPreconnected hsep
 

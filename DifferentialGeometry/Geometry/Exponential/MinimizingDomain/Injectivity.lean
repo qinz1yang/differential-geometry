@@ -64,7 +64,6 @@ theorem mfderiv_comp_add_const_apply_one
   simp
 
 theorem injOn_expMap_extendibleMinimizingDomain
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     Set.InjOn (fun v : E => expMap (I := I) g p

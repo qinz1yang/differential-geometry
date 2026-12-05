@@ -132,6 +132,7 @@ theorem sqrt_gInner_gradFun_div_sub_le (g : SmoothRiemannianMetric I M) (hEnorm 
   nlinarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem edge_quotient_gradient_error (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {A : Set M} {p y : M} {F ρ : M → ℝ} {Δ ε μ : ℝ} {Λ : ℝ≥0}
     (hΔ : 0 < Δ) (hε : 0 ≤ ε) (hε1 : ε < 1 / 100) (hμ1 : μ < 1 / 100)

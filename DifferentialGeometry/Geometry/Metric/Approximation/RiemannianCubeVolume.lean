@@ -27,6 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem volume_lower_of_local_image_cube
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3) {U : Set M}
@@ -42,6 +43,7 @@ theorem volume_lower_of_local_image_cube
     g hEnorm hdim U] at h
   exact h
 
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem volume_lower_of_subtype_image_cube
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3) {U : Set M}
