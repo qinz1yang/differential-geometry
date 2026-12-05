@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
 
 @[expose] public section
 
@@ -87,10 +88,7 @@ theorem inner_stereoChart_symm_lt_iff (p : sphere (0 : EuclideanSpace ℝ (Fin 3
     ⟪((stereoChart p).symm y : EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ < a ↔
       ‖y‖ ^ 2 < 4 * (1 + a) / (1 - a) := by
   rw [inner_stereoChart_symm]
-  have hpos : (0 : ℝ) < ‖y‖ ^ 2 + 4 := by positivity
-  have h1a : (0 : ℝ) < 1 - a := by linarith
-  rw [div_lt_iff₀ hpos, lt_div_iff₀ h1a]
-  constructor <;> intro h <;> nlinarith
+  exact DifferentialGeometry.Analysis.Real.stereoHeight_lt_iff (by norm_num) (by positivity) ha
 
 def capComplementRadius (a : ℝ) : ℝ := Real.sqrt (4 * (1 + a) / (1 - a))
 
