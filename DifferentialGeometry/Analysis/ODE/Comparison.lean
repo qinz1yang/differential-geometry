@@ -59,7 +59,7 @@ theorem le_of_deriv_eq_le_deriv
     intro x hx
     obtain ⟨u, huA, hutend⟩ := mem_closure_iff_seq_limit.mp hx
     have hxT : x ∈ Icc 0 T := closure_minimal hSsub isClosed_Icc hx
-    have hxt : x ∈ Icc 0 t₁ := closure_minimal (fun u hu => hu.1) isClosed_Icc hx
+    have hxt : x ∈ Icc 0 t₁ := closure_minimal (fun u hu => by exact hu.1) isClosed_Icc hx
     have huT : ∀ n, u n ∈ Icc 0 T := fun n => hSsub (huA n)
     have hutend' : Tendsto u atTop (𝓝[Icc 0 T] x) :=
       tendsto_nhdsWithin_iff.mpr ⟨hutend, Eventually.of_forall huT⟩

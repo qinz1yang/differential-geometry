@@ -46,7 +46,7 @@ theorem contDiffOn_sourceSectionPairing
     · exact g.contMDiff.contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
     · exact hW z hz
     · exact hZ z hz
-  exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
+  exact (contMDiffWithinAt_totalSpace_iff.mp h).2.contDiffWithinAt
 
 theorem fderiv_sourceSectionPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : A → M} {s : Set A}
@@ -128,7 +128,7 @@ theorem sourceSectionCovariantDerivative_chart
     ((contMDiffAt_extChartAt (I := 𝓘(ℝ, E)) (x := U z)).comp z hUz).contDiffAt.of_le
       (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
   have hR : ContDiffAt ℝ ∞ R z := by
-    have hWz := contMDiffAt_totalSpace.mp ((hW z hz).contMDiffAt (hs.mem_nhds hz))
+    have hWz := contMDiffAt_totalSpace_iff.mp ((hW z hz).contMDiffAt (hs.mem_nhds hz))
     have hb : U z ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U z)).baseSet :=
       FiberBundle.mem_baseSet_trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U z)
     have heq : R =ᶠ[𝓝 z] (fun q =>

@@ -360,7 +360,7 @@ private theorem spectralPathFiniteOrder_rawChartComponent_jointContMDiffOn_local
       ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
     refine ContMDiffOn.prodMk_space contMDiffOn_snd ?_
     refine ((contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).comp contMDiffOn_fst
-      (fun p hp => hp.1)).of_le (by exact_mod_cast le_top)
+      (fun p hp => by exact hp.1)).of_le (by exact_mod_cast le_top)
   have hmaps : Set.MapsTo f ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T)
       (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := by
     rintro ⟨x, t⟩ ⟨hx, ht⟩

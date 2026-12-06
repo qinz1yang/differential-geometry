@@ -58,7 +58,7 @@ theorem metricRm04StandardAt_eq_zero_of_euclidean_cover
       c * inner ℝ v w)
     (y : N) (v w z u : TangentSpace J y) :
     metricRm04StandardAt g y v w z u = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heq : localPullMetric g f hf = scaleMetric c hc euclideanMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x V W

@@ -31,7 +31,7 @@ theorem isConnected_cellInteriorSet (n : ℕ) :
     ⟨⟨0, by simp⟩, by simp⟩
   refine ⟨hne, ?_⟩
   have hind : Topology.IsInducing (Subtype.val : ClosedCell n → EuclideanSpace ℝ (Fin n)) :=
-    Topology.IsInducing.subtypeVal
+    Topology.IsEmbedding.subtypeVal.isInducing
   apply hind.isPreconnected_image.mp
   rw [himage]
   exact (convex_ball (0 : EuclideanSpace ℝ (Fin n)) 1).isPreconnected

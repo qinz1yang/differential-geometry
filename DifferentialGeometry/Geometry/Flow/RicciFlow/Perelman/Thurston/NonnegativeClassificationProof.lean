@@ -114,8 +114,8 @@ theorem exists_sphericalProductStructure_of_parallelLine
     exact hiso z.1 z.2 u.1 v.1 u.2 v.2
   have hdim2 : Module.finrank ℝ MM2 = 2 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
-  let : CompleteSpace MM3 := FiniteDimensional.complete ℝ _
-  let : CompleteSpace MM2 := FiniteDimensional.complete ℝ _
+  let : CompleteSpace MM3 := FiniteDimensional.completeSpace ℝ _
+  let : CompleteSpace MM2 := FiniteDimensional.completeSpace ℝ _
   have hfactor : ∀ y : N, metricScalarAt h y = metricScalarAt g (UniversalCover.proj (F (y, 0))) := by
     intro y
     have hprod' : metricScalarAt (h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
@@ -263,7 +263,7 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
     exact ⟨G, Or.inr (Or.inr hG)⟩
   · let idJ : M ≃ₘ⟮𝓡 3, morseModelThree⟯ M :=
       ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M morseEquivThree
-    let : CompleteSpace MM3 := FiniteDimensional.complete ℝ _
+    let : CompleteSpace MM3 := FiniteDimensional.completeSpace ℝ _
     have hdimJ : Module.finrank ℝ MM3 = 3 := by
       simp [DifferentialGeometry.Topology.Morse.MorseModel]
     let : NeZero (Module.finrank ℝ MM3) := ⟨by rw [hdimJ]; norm_num⟩

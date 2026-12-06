@@ -41,7 +41,7 @@ theorem contMDiffOn_radialIntegral_joint
       fun w : EP × E => ((extChartAt IP z.1).symm w.1, w.2)) _
     apply hf.comp
     · exact ((contMDiffOn_extChartAt_symm (I := IP) z.1).comp contMDiffOn_fst
-        (fun w hw => hw.1.1)).prodMk contMDiffOn_snd
+        (fun w hw => by exact hw.1.1)).prodMk contMDiffOn_snd
     · intro w hw
       exact ⟨hw.1.2, hw.2⟩
   have hcoord' : ContMDiffOn (𝓘(ℝ, EP × E)) 𝓘(ℝ, F) n

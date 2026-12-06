@@ -111,7 +111,7 @@ theorem exists_flowHandle (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank 
         exact absurd hL1 (by norm_num : (0 : ℝ) ≠ 1)
       have hrank : Module.finrank ℝ (TangentSpace (𝓡∂ 1) p.2) = 1 :=
         finrank_euclideanSpace_fin
-      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (1 : TangentSpace (𝓡∂ 1) p.2) hne).mp
+      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (1 : TangentSpace (𝓡∂ 1) p.2) hne).mp
         hrank v.2
       rw [← hc, map_smul, hL1] at h1
       have hc0 : c = 0 := by

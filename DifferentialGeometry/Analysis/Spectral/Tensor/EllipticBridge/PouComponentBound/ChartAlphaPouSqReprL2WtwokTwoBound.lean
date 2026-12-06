@@ -37,7 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
@@ -82,7 +82,7 @@ private lemma sum_wkpNorm_sq_α_le_wtwokTwoNorm_sq
   have hSα_eq : S α =
       ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E), w α Idx Jdx := rfl
-  have h_tsum_le : S α ≤ ∑' β : M, S β := ENNReal.le_tsum α
+  have h_tsum_le : S α ≤ ∑' β : M, S β := le_tsum S α
   have h_tsum_eq : (∑' β : M, S β) = wtwokTwoNorm (I := I) (M := M) g 0 T := by
     unfold wtwokTwoNorm
     refine tsum_congr (fun β => ?_)

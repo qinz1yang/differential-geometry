@@ -32,7 +32,7 @@ private theorem exists_local_metric_time_lipschitz_on_regular_interval
       ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ y ∈ U,
         metricDerivNorm q (G s) (G t) R y ≤ L * |s - t| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨basisE, V, C, hV, hxV, hVbase, hC, hnorm⟩ :=
@@ -168,7 +168,7 @@ theorem exists_metricCovDerivNorm_bound_on_compact_regular
     ∃ C : ℝ, 0 < C ∧ ∀ q ≤ p, ∀ t ∈ Icc a b, ∀ x ∈ K,
       metricCovDerivNorm q (G t) R x ≤ C := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hab : a ≤ b
   · obtain ⟨L, hL, hlip⟩ :=
       exists_metric_time_lipschitz_constant_on_compact_regular G hG hreg R hK p

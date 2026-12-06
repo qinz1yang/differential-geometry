@@ -479,7 +479,7 @@ theorem injective_annEmb : Function.Injective annEmb.{u} :=
   isSmoothEmbedding_annEmb.isEmbedding.injective
 
 def annMk (w : ℂ) (hw : w ∈ annulus) : annulusSurface.{u}.Carrier :=
-  ⟨ULift.up w, (mem_planarSet_iff (Or.inl rfl) (ULift.up w)).mpr (planarModel_two_eq ▸ hw)⟩
+  ⟨ULift.up w, (mem_planarSet_iff.{u} (Or.inl rfl) (ULift.up w)).mpr (planarModel_two_eq ▸ hw)⟩
 
 theorem annMk_annEmb (x : annulusSurface.{u}.Carrier) : annMk (annEmb x) (annEmb_mem x) = x :=
   injective_annEmb rfl

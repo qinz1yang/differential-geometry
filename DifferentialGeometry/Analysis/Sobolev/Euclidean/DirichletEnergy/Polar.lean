@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
 
 @[expose] public section

@@ -80,7 +80,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
           reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ∀ z, FiniteDimensional ℝ (V z) :=
     fun z => VectorBundle.finiteDimensional ℝ F V z
   have hT : 0 < T := (hs.trans_lt hst).trans ht
@@ -371,7 +371,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ∀ z, FiniteDimensional ℝ (V z) :=
     fun z => VectorBundle.finiteDimensional ℝ F V z
   let _ : IsContinuousRiemannianBundle F V :=

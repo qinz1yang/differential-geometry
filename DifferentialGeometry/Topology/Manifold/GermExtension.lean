@@ -47,7 +47,7 @@ theorem exists_diffeomorph_realizing_germ_with_small_displacement
   let h : ℂ → ℂ := fun z => φ (A.symm z + x) - φ x - z
   have hh : ContDiffOn ℝ ∞ h W :=
     ((φ.contMDiffOn.contDiffOn.comp
-      (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => hz.1)).sub
+      (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => by exact hz.1)).sub
         contDiffOn_const).sub contDiffOn_id
   have hh0 : h 0 = 0 := by simp [h]
   have hhd : fderiv ℝ h 0 = 0 := by

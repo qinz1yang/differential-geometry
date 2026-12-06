@@ -155,7 +155,7 @@ theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_com
     change IsPLSphere 2 (K.space ×ˢ {a, b} ∪ J ×ˢ Icc a b)
     rw [← hboundary]
     exact isPLSphere_boundaryComplex_space_of_isPLBall T hT
-  have hJK : J ⊆ K.space := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJK : J ⊆ K.space := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hAS : A ⊆ S := union_subset
     (fun _ hx => Or.inl ⟨hx.1, Or.inl hx.2⟩) subset_union_right
   have hdiff : S \ A = (K.space \ J) ×ˢ {b} := by
@@ -289,7 +289,7 @@ private theorem exists_isPLHomeomorphOn_centered_prism_map_boundary_circles_of_c
   have hbd₁ : (boundaryComplex 3 K₁).space = ρ '' (boundaryComplex 3 R₁).space :=
     boundaryComplex_space_of_isPLHomeomorphOn R₁ K₁
       hR₁.isCombinatorialManifoldWithBoundary hρR₁
-  have hJsub : J ⊆ P := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJsub : J ⊆ P := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   let A₀ : Set (E × ℝ) :=
     P ×ˢ ({(-1 : ℝ)} : Set ℝ) ∪ J ×ˢ Icc (-1 : ℝ) (-1 / 2 : ℝ)
   let B₁ : Set (E × ℝ) :=

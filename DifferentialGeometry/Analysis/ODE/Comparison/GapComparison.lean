@@ -35,7 +35,6 @@ theorem volume_sdiff_iUnion_Ico_eq_volume_sdiff_iUnion_Icc (s : Finset (ℝ × �
       · exact False.elim (ht ⟨uv, huv, heq.symm⟩)
     · rintro ⟨uv, huv, htu, htv⟩
       exact ⟨uv, huv, htu, htv.le⟩
-  apply propext
   change (t ∈ Icc a b ∧ ¬ (∃ uv ∈ s, t ∈ Ico uv.1 uv.2)) ↔
     (t ∈ Icc a b ∧ ¬ (∃ uv ∈ s, t ∈ Icc uv.1 uv.2))
   rw [hgood]

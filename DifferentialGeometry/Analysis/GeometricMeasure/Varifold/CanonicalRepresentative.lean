@@ -145,7 +145,7 @@ theorem RectifiableVarifold.stationary_density_formula
     rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun x ↦ hw0 x)]
     exact hlinU.trans_lt ENNReal.ofReal_lt_top
   have hintξ : IntegrableOn w {ξ} μ :=
-    (integrableOn_singleton_iff (hfx := enorm_ne_top)).2 (Or.inl (by rw [hwξ, enorm_zero]))
+    (integrableOn_singleton_iff (hfx := eNorm_ne_top)).2 (Or.inl (by rw [hwξ, eNorm_zero]))
   have hballρ : closedBall ξ ρ = (⋃ k, A k) ∪ {ξ} := by
     rw [hUnion, sdiff_union_self, union_eq_left.2 (singleton_subset_iff.2
       (mem_closedBall_self hρ.le))]
@@ -213,7 +213,7 @@ private theorem hausdorff_null_of_measure_null_density_ge :
     rw [← ofReal_measureReal (measure_closedBall_lt_top (μ := μ)).ne, hct, mul_assoc]
     exact ENNReal.ofReal_le_ofReal hρq.le
   suffices h : (μH[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) A = 0 by
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, h, smul_zero]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, h, smul_zero]
   refine le_antisymm (le_of_forall_gt_imp_ge_of_dense fun ε hε ↦ ?_) zero_le
   have hεK : μ A < ε / ENNReal.ofReal K := hA ▸ ENNReal.div_pos hε.ne' ENNReal.ofReal_ne_top
   obtain ⟨O, hAO, hO, hμO⟩ := Set.exists_isOpen_lt_of_lt A _ hεK
@@ -244,7 +244,7 @@ private theorem hausdorff_null_of_measure_null_density_ge :
       exact mem_biUnion hbu (hab (mem_closedBall_self (hR a ha).1.le))
     · calc ∑' b : u, ediam (closedBall (b : EuclideanSpace ℝ (Fin (n + ℓ))) (5 * R b)) ^ (n : ℝ)
           ≤ ∑' b : u, ENNReal.ofReal K * μ (closedBall (b : EuclideanSpace ℝ (Fin (n + ℓ))) (R b)) := by
-            refine ENNReal.tsum_le_tsum fun b ↦ ?_
+            refine tsum_le_tsum fun b ↦ ?_
             obtain ⟨hb0, -, -, hbμ⟩ := hR b (huA b.2)
             have hdiam : ediam (closedBall (b : EuclideanSpace ℝ (Fin (n + ℓ))) (5 * R b)) ≤
                 ENNReal.ofReal (10 * R b) := by
@@ -428,7 +428,7 @@ theorem RectifiableVarifold.canonical_representative
       (hN (M ∩ U) subset_rfl).symm
   · have h : IntegrableOn θ (M ∩ U ∩ K) μHE[n] :=
       (hint K hK).mono_set fun x hx ↦ ⟨hx.1.1, hx.2⟩
-    exact (h.congr_fun_ae (hN _ fun x hx ↦ hx.1).symm).congr_set_ae (hae.inter .rfl)
+    exact (h.congr_fun_ae (hN _ fun x hx ↦ by exact hx.1).symm).congr_set_ae (hae.inter .rfl)
   · rw [hw, Measure.restrict_congr_set hae, restrict_withDensity hU.measurableSet,
       Measure.restrict_restrict hU.measurableSet, inter_comm U M]
     refine withDensity_congr_ae ?_

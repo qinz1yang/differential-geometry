@@ -107,10 +107,10 @@ theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
       mem_ball.mpr (by linarith), mem_closedBall.mpr (by linarith),
       ⟨by linarith [hq2.1], by linarith [hq2.2]⟩⟩
   have hlip : LipschitzOnWith M WInf S :=
-    (convex_closedBall z₀ (a : ℝ)).lipschitzOnWith_of_nnnorm_fderiv_le
+    (convex_closedBall z₀ (a : ℝ)).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun z _ => (hWInf.differentiable one_ne_zero) z)
       (fun z hz => by
-        rw [← NNReal.coe_le_coe, coe_nnnorm]
+        rw [← NNReal.coe_le_coe, coe_nnNorm]
         exact hDWInf z hz)
   have hC0 : ∀ ε > 0, ∀ᶠ i in atTop, ∀ x ∈ closedBall z₀ (r : ℝ), ∀ t ∈ Icc (-T) T,
       ‖Φ i (x, t) - ΦInf (x, t)‖ ≤ ε := by
@@ -324,10 +324,10 @@ theorem exists_common_local_flows_C1_tendsto
     exact (hi z (hS3 hz)).2
   have hlipOf : ∀ w : F → F, ContDiff ℝ 1 w → (∀ z ∈ S, ‖fderiv ℝ w z‖ ≤ M) →
       LipschitzOnWith M w S := fun w hw hb =>
-    (convex_closedBall z₀ R).lipschitzOnWith_of_nnnorm_fderiv_le
+    (convex_closedBall z₀ R).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun z _ => (hw.differentiable one_ne_zero) z)
       (fun z hz => by
-        rw [← NNReal.coe_le_coe, coe_nnnorm]
+        rw [← NNReal.coe_le_coe, coe_nnNorm]
         exact hb z hz)
   set T₀ : ℝ := min (R / (2 * A)) (1 / (2 * M)) with hT₀_def
   have hT₀ : 0 < T₀ := lt_min (by positivity) (by positivity)

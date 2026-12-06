@@ -54,7 +54,7 @@ theorem exists_smooth_least_ricci_direction_on_roundCylinder
       (v := cylinderAxis) (w := w) gRef.contMDiff.contMDiffOn
       contMDiff_cylinderAxis.contMDiffOn hw
     intro x hx
-    exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+    exact (contMDiffWithinAt_totalSpace_iff.mp (ht x hx)).2
   have hfderiv (x : Metric.sphere (0 : E) 1 × ℝ) :
       f x = mvfderiv IC Prod.snd x (w x) := cylinderMetric_axis_inner gS x (w x)
   let W := (V ∩ μ ⁻¹' Iio (1 / 2 - 5772 * ε)) ∩ (V ∩ f ⁻¹' Ioi 0)

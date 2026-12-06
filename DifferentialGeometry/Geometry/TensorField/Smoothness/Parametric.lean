@@ -19,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_keystone : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -42,12 +42,12 @@ theorem interiorProductField_jointContMDiffOn_vecJoint (s : ℕ) {S : Set ℝ}
     (s + 1)
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
-  have hα' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)
+  have hα' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace (s + 1) I z)).mp (hα p₀ hp₀)
-  have hX' := (Bundle.contMDiffWithinAt_totalSpace (F := E) (E := TangentSpace I)).mp (hX p₀ hp₀)
+  have hX' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := E) (E := TangentSpace I)).mp (hX p₀ hp₀)
   have h_combine :
       ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel s ℝ E) ∞
         (fun p : M × ℝ => Tensor0SBundle.modelInteriorBilinear ℝ E s
@@ -149,10 +149,10 @@ theorem contractTraceField_jointContMDiffOn (r s : ℕ) {S : Set ℝ}
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
-  have hT' := (Bundle.contMDiffWithinAt_totalSpace
+  have hT' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SBundle.TensorRSModel (1 + r) (s + 1) ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace (1 + r) (s + 1) I z)).mp (hT p₀ hp₀)
   have hTrace : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel r s ℝ E) ∞
@@ -252,10 +252,10 @@ theorem domDomCongrField_jointContMDiffOn {d : ℕ} (ρ : Equiv.Perm (Fin d)) {S
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
-  have hZ' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
+  have hZ' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel d ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hZ p₀ hp₀)
   have hcongr : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E) ∞
       (fun p : M × ℝ => ContinuousMultilinearMap.domDomCongr ρ

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 

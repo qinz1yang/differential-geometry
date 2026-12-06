@@ -66,7 +66,7 @@ theorem abs_derivWithin_parabolic_le {φ : ℝ → ℝ} {t Q C s : ℝ}
           ((t + s / Q - t) * Q) := by rw [hpt]; exact hg
       have h1 : DifferentiableWithinAt ℝ
           (fun v => Q * (Q⁻¹ * φ (t + (v - t) * Q / Q))) (Iic (t + s / Q)) (t + s / Q) :=
-        (hg'.comp (t + s / Q) hback.differentiableAt.differentiableWithinAt hmaps').const_mul Q
+        ((hg'.comp (t + s / Q) hback.differentiableAt.differentiableWithinAt hmaps').const_mul Q :)
       have key : ∀ v, Q * (Q⁻¹ * φ (t + (v - t) * Q / Q)) = φ v := fun v => by
         rw [mul_div_cancel_right₀ _ hQ.ne', add_sub_cancel, ← mul_assoc, mul_inv_cancel₀ hQ.ne',
           one_mul]

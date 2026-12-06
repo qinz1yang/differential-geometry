@@ -85,7 +85,7 @@ private theorem bump_convergence_of_eventually_inner
     (∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
         metricDerivNorm (I := I) q (G₂ i t) (g t) R x < ε) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   constructor
   · intro K hK p ε hε
     obtain ⟨N, hN⟩ := hconv K hK p (ε / 2) (by positivity)
@@ -115,7 +115,7 @@ theorem BumpMetricConvergence.change_bump_family
     {g : ℝ → SmoothRiemannianMetric I P.M} {a b : ℝ}
     (h : BumpMetricConvergence Φ R bf₁ hsrc htgt ρ g a b) :
     BumpMetricConvergence Φ R bf₂ hsrc htgt ρ g a b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hinner : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧
         ∀ t : ℝ, t ∈ Icc a b → ∀ x ∈ U, ∀ v w : TangentSpace I x,
@@ -179,7 +179,7 @@ theorem BumpMetricConvergence.congr_source_metric
         (sourceMetric Φ hsrc htgt (ρ i) t).inner ⟨x, hx⟩ v w =
           (sourceMetric Ψ ksrc ktgt (τ i) t).inner ⟨x, hy⟩ v w) :
     BumpMetricConvergence Ψ R cg ksrc ktgt τ gInf a b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hinnerCross : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧
         ∀ t : ℝ, t ∈ Icc a b → ∀ x ∈ U, ∀ v w : TangentSpace I x,

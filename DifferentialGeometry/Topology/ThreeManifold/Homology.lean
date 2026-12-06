@@ -125,7 +125,7 @@ theorem OrientedChartSimplex.localOrientationClass_chart_normalization
     let e := S.chart.trans
       (Homeomorph.ulift (X := ThreeSpace) : liftedSphereSpace.{u} 1 ≃ₜ ThreeSpace).symm.toOpenPartialHomeomorph
     let _ : T1Space M := ChartedSpace.t1Space ThreeSpace M
-    integralRelativeHomologyMap 3 (toContinuousMap (Homeomorph.addRight (-(e x))))
+    integralRelativeHomologyMap 3 (ContinuousMap.ofClass (Homeomorph.addRight (-(e x))))
       (show MapsTo (Homeomorph.addRight (-(e x))) ({e x}ᶜ : Set (liftedSphereSpace.{u} 1))
         ({0}ᶜ : Set (liftedSphereSpace.{u} 1)) from fun _ hz => sub_ne_zero.mpr hz)
       ((integralLocalHomologyOpenPartialHomeomorphIso 3 e x
@@ -136,7 +136,7 @@ theorem OrientedChartSimplex.localOrientationClass_chart_normalization
     (Homeomorph.ulift (X := ThreeSpace) : liftedSphereSpace.{u} 1 ≃ₜ ThreeSpace).symm.toOpenPartialHomeomorph
   have h := S.localHomologyNormalizationIso_localOrientationClass
   change integralRelativeHomologyMap 3
-    (toContinuousMap ((Homeomorph.addRight (-(e x))).trans
+    (ContinuousMap.ofClass ((Homeomorph.addRight (-(e x))).trans
       (Homeomorph.smulOfNeZero S.radius⁻¹ (inv_ne_zero (ne_of_gt S.radius_pos)))))
     (show MapsTo (fun y : liftedSphereSpace.{u} 1 => S.radius⁻¹ • (y - e x))
       ({e x}ᶜ : Set (liftedSphereSpace.{u} 1)) ({0}ᶜ : Set (liftedSphereSpace.{u} 1)) from
@@ -166,7 +166,7 @@ private theorem localOrientationClass_chart_normalization_of_chart_eq
     let eU := e.trans
       (Homeomorph.ulift (X := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) : liftedSphereSpace.{u} 1 ≃ₜ DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace).symm.toOpenPartialHomeomorph
     let _ : T1Space M := ChartedSpace.t1Space DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M
-    integralRelativeHomologyMap 3 (toContinuousMap (Homeomorph.subRight (eU x)))
+    integralRelativeHomologyMap 3 (ContinuousMap.ofClass (Homeomorph.subRight (eU x)))
       (show MapsTo (Homeomorph.subRight (eU x)) ({eU x}ᶜ : Set (liftedSphereSpace.{u} 1))
         ({0}ᶜ : Set (liftedSphereSpace.{u} 1)) from fun _ hz => sub_ne_zero.mpr hz)
       ((integralLocalHomologyOpenPartialHomeomorphIso 3 eU x

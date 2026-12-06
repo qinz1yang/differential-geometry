@@ -61,7 +61,7 @@ private theorem unitSpeedGeodesicOn_Ioo_of_smooth_geodesic [I.Boundaryless]
     (hunit : ∀ t ∈ Icc 0 L, g.inner (beta t) (mfderiv 𝓘(ℝ, ℝ) I beta t 1)
       (mfderiv 𝓘(ℝ, ℝ) I beta t 1) = 1) :
     UnitSpeedGeodesicOn g beta (Ioo 0 L) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨hsmooth.continuous.continuousOn, hsmooth.contMDiffOn, ?_,
     fun t ht => hunit t ⟨ht.1.le, ht.2.le⟩⟩
   intro t ht
@@ -128,7 +128,7 @@ theorem convexOn_squared_distance_defect_of_completion_point_avoidance
     (hbeta : UnitSpeedGeodesicOn g beta J)
     (hsmall : ∀ t ∈ J, dist (beta t : UniformSpace.Completion M) z < r / 3) :
     ConvexOn ℝ J (fun t => t ^ 2 - dist p (beta t) ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconnectors : RealizedConnectors g p beta J := fun t ht =>
     nonempty_realizedMinimizingConnector_of_completion_point_avoidance
       g hmetric hz hcompact hcover havoid hp (hsmall t ht)
@@ -277,7 +277,7 @@ private theorem unitSpeedGeodesicOn_of_dist_eq
     {beta : ℝ → M} {J : Set ℝ} (hJ : IsOpen J)
     (hdist : ∀ s ∈ J, ∀ t ∈ J, dist (beta s) (beta t) = |s - t|) :
     UnitSpeedGeodesicOn g beta J := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hpoint (t : ℝ) (ht : t ∈ J) :
       ContMDiffAt 𝓘(ℝ, ℝ) I ∞ beta t ∧ HasGeodesicEquationAt g beta t ∧
       g.inner (beta t) (mfderiv 𝓘(ℝ, ℝ) I beta t 1) (mfderiv 𝓘(ℝ, ℝ) I beta t 1) = 1 := by

@@ -10,8 +10,8 @@ import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Abel

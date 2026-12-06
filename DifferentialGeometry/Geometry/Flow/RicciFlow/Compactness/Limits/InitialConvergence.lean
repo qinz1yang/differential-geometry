@@ -35,7 +35,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Filter.AtTopBot.Basic
@@ -92,7 +92,7 @@ private theorem initial_compact_metric_bounds
         metricDerivNorm q ((S i).base.metric s) ((S i).base.metric t) R x ≤
           L * |s - t|) := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
@@ -160,7 +160,7 @@ private theorem initial_individual_time_bounds
     (K : Set M) (hK : IsCompact K) (N : ℕ) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ q ≤ N, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x ∈ K,
       metricDerivNorm q (S.base.metric s) (S.base.metric t) R x ≤ L * |s-t| := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hcurv : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ _i : ℕ in atTop, ∀ t ∈ Icc 0 T, ∀ x ∈ K,
         curvDerivNorm q (S.base.metric t) x ≤ C := by
@@ -222,7 +222,7 @@ private theorem initial_solution_subsequence [SigmaCompactSpace M]
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc 0 T,
           metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) R < epsilon := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hequiv : ∀ K : Set M, IsCompact K → ∃ B : ℝ, 1 ≤ B ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T, MetricUniformEquivalentOn K R ((S i).base.metric t) B := by
     intro K hK
@@ -308,7 +308,7 @@ theorem exists_solution_subsequence_on_closed_interval_of_initial_convergence [S
       ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
           metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) R < epsilon := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let U := fun n => (S n).timeShift a
   have hU : ∀ n, IsSolutionOn (U n) := fun n => isSolutionOn_timeShift (hS n) a

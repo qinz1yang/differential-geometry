@@ -30,8 +30,8 @@ private theorem inner_cov_gradient_pullbackCross
         (fun y => gradientFun (Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) y) x v) (X x) =
       g.inner (Φ x) (leviCivitaConnection g (fun y => gradientFun g f y) (Φ x)
         (mfderiv I J Φ x v)) (mfderiv I J Φ x (X x)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let h := Diffeomorph.pullbackMetricCross g Φ
   let Y := pushFwdSectionCross Φ X
   have hcomp : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (f ∘ Φ) x :=

@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [I.Boundaryless] in
 theorem tensorL2Inner_GcurvSection_covGrad_eq_pureRGenuineDiffOp

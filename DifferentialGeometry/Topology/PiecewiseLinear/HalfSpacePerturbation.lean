@@ -482,7 +482,7 @@ private theorem exists_lipschitz_displacement_in_affine_cover
       change f (x + a x) - f x = (A i).linear (a x)
       rw [hA i ((hmem i x).mpr hi), hA i hi]
       simpa only [vsub_eq_sub, add_sub_cancel_left] using
-        ((A i).linearMap_vsub (x + a x) x).symm
+        ((A i).linear_apply_vsub (x + a x) x).symm
     · exact ⟨none, hb0 hx⟩
   refine ⟨b, hb, ?_, hbd, hb0, hmem⟩
   apply DifferentialGeometry.Analysis.lipschitzWith_of_continuous_finite_selection

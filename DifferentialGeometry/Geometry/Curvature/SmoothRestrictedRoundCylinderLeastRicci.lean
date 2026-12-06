@@ -32,7 +32,7 @@ private theorem contMDiffOn_metric_pairing
     (E₃ := fun _ : M ↦ ℝ) (b := id) (ψ := g.inner)
     (v := v) (w := w) g.contMDiff.contMDiffOn hv hw
   intro x hx
-  exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+  exact (contMDiffWithinAt_totalSpace_iff.mp (ht x hx)).2
 
 theorem exists_smooth_least_ricci_direction_on_restricted_roundCylinder
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

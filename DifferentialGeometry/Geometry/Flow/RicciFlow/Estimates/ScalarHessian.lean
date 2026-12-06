@@ -32,7 +32,7 @@ theorem normSq_scalarHess_le_second_curvature
         (metricCov_smooth (S.base.metric t))
         (S.scalar t) (scalarSmoothOfSolution S t) x) ≤
       (Module.finrank ℝ E : ℝ) ^ 10 * nablaKRm04NormSqIntrinsic S 2 t x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g := S.base.metric t
   let Ric := metricRicci (I := I) g
   have hHess := normSq_hessian_metricTrace_le g Ric x

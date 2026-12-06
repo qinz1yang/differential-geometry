@@ -65,7 +65,7 @@ theorem IsCanonicalAnnularWindow.exists_window_returning_reduction [d : Decidabl
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   induction hn : windowComponentRank X rows using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hdone : ∀ i ∈ rows, ∀ c : ConnectedComponents (X i).space,
         ¬ IsCanonicalReturningComponent X T'' i c
     · exact ⟨X,

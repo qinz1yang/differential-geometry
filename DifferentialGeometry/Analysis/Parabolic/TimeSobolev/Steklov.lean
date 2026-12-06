@@ -58,7 +58,7 @@ section
 variable {X : Type*} [NormedAddCommGroup X] {T : ℝ}
 
 def timeL2.zeroExtension (u : timeL2 X T) : Lp X 2 (volume : Measure ℝ) :=
-  ((memLp_indicator_iff_restrict (f := fun t => u t) measurableSet_Icc).mpr
+  ((memLp_indicator_iff_restrict (f := fun t => u t) measurableSet_Icc.nullMeasurableSet).mpr
     (Lp.memLp u)).toLp _
 
 theorem timeL2.coeFn_zeroExtension (u : timeL2 X T) :
@@ -66,7 +66,8 @@ theorem timeL2.coeFn_zeroExtension (u : timeL2 X T) :
 
 @[simp] theorem timeL2.norm_zeroExtension (u : timeL2 X T) :
     ‖u.zeroExtension‖ = ‖u‖ := by
-  rw [timeL2.zeroExtension, Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc]
+  rw [timeL2.zeroExtension, Lp.norm_toLp,
+    eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc.nullMeasurableSet]
   rfl
 
 variable [NormedSpace ℝ X]
@@ -160,7 +161,8 @@ theorem exists_timeH1_steklovAverage_timeL2_tendsto (u : timeL2 X T) :
       (∀ h, ‖(w h).toFunL2‖ ≤ ‖u‖) ∧
       Tendsto (fun h => (w h).toFunL2) (𝓝[≠] 0) (𝓝 u) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun t => u t)) 2 volume :=
-    (memLp_indicator_iff_restrict (f := fun t => u t) measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict (f := fun t => u t)
+      measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   choose w hw hwd using fun h : ℝ => exists_timeH1_steklovAverage hu h T
   exact ⟨w, hw, hwd, fun h => (w h).norm_toFunL2_le_of_steklovAverage u (hw h),
     tendsto_toFunL2_steklovAverage u w hw⟩
@@ -175,7 +177,8 @@ theorem exists_timeH1_steklovAverage_timeL2
       w.deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ •
         ((Icc (0 : ℝ) T).indicator u (t + h) - (Icc (0 : ℝ) T).indicator u t)) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun t => u t)) 2 volume :=
-    (memLp_indicator_iff_restrict (f := fun t => u t) measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict (f := fun t => u t)
+      measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   exact exists_timeH1_steklovAverage hu h T
 
 theorem steklovAverage_compLpL_timeL2 {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -184,7 +187,8 @@ theorem steklovAverage_compLpL_timeL2 {Y : Type*} [NormedAddCommGroup Y] [Normed
     steklovAverage h ((Icc (0 : ℝ) T).indicator (L.compLpL 2 (timeMeasure T) u)) t =
       L (steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun s => u s)) 2 volume :=
-    (memLp_indicator_iff_restrict (f := fun s => u s) measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict (f := fun s => u s)
+      measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   have hL : ((Icc (0 : ℝ) T).indicator (L.compLpL 2 (timeMeasure T) u)) =ᵐ[volume]
       fun s => L ((Icc (0 : ℝ) T).indicator u s) := by
     have heq := L.coeFn_compLpL u
@@ -212,7 +216,7 @@ theorem steklovAverage_indicator_Icc_right_eq_zero
   rw [intervalIntegral.integral_of_le (le_add_of_nonneg_right hh)]
   have hzero : (∫ s in Ioc T (T + h), (Icc (0 : ℝ) T).indicator f s) = 0 :=
     setIntegral_eq_zero_of_forall_eq_zero fun s hs =>
-      indicator_of_notMem (fun hmem => (not_le.mpr hs.1) hmem.2) f
+      indicator_of_notMem (fun hmem => by exact (not_le.mpr hs.1) hmem.2) f
   rw [hzero, smul_zero]
 
 theorem exists_timeH1_steklovAverage_timeL2_terminal_zero
@@ -253,7 +257,8 @@ theorem ae_tendsto_steklovAverage_timeL2 [CompleteSpace X]
       Tendsto (fun h => steklovAverage h ((Icc (0 : ℝ) T).indicator u) t)
         (𝓝[≠] 0) (𝓝 (u t)) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun t => u t)) 2 volume :=
-    (memLp_indicator_iff_restrict (f := fun t => u t) measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict (f := fun t => u t)
+      measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   have hlim := ae_restrict_of_ae (s := Icc (0 : ℝ) T)
     (ae_tendsto_steklovAverage (hu.locallyIntegrable (by norm_num)))
   filter_upwards [hlim, ae_restrict_mem measurableSet_Icc] with t ht htmem

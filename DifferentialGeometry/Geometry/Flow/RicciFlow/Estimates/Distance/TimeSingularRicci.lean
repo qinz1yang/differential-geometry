@@ -136,7 +136,7 @@ theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
         (16 * c * (-1 / (2 * Real.sqrt (T - s - a)))) := by
       intro ε hε
       have ht := hasDerivAt_iff_tendsto_slope.mp hsq
-      have ht' := ht.mono_left (nhdsWithin_mono _ fun y hy => ne_of_gt hy)
+      have ht' := ht.mono_left (nhdsWithin_mono _ fun y (hy : y ∈ Ioi s) => ne_of_gt hy)
       exact ht'.eventually (Iic_mem_nhds (by linarith))
     have hsum := upperRightDiniLE_add hshift hcorr
     have hzero : 8 * c / Real.sqrt t' + 0 + 0 + 16 * c * (-1 / (2 * Real.sqrt (T - s - a))) = 0 := by

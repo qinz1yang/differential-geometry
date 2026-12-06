@@ -493,7 +493,7 @@ theorem exists_smooth_tendsto_h1ComplDirichletChartPullback
   refine ⟨φ, hφ, hφc, hφs, hnorm, ?_⟩
   have hcomm (j : ℕ) : iteratedWeakSobolevNorm 1 2 (fun x => φ j x - f x) Ω =
       iteratedWeakSobolevNorm 1 2 (fun x => f x - φ j x) Ω := by
-    simpa only [neg_one_mul, neg_sub, enorm_neg, enorm_one, one_mul] using
+    simpa only [neg_one_mul, neg_sub, eNorm_neg, eNorm_one, one_mul] using
       wkpNorm_const_smul (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ
         (hf.sub (by norm_num) hΩ (hφW j)) (-1)
   have ht := tendsto_h1ComplDirichletChartPullback q α hΩ hΩc hΩs hφW hφs hf hfs

@@ -192,7 +192,7 @@ theorem metricDifference_joint
         ((Tensor0SNabla.scalarFn I M (fun x : M => Y x) p.1) •
           ((g_fam p.2).inner p.1 - q.inner p.1)) (Z p.1))
     intro W p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace]
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff]
     refine ⟨contMDiffWithinAt_fst, ?_⟩
     have hprod :=
       (hscalar' p hp).mul

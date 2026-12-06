@@ -367,7 +367,7 @@ theorem integral_lineDistanceSupport_hessianNorm_le
     exact (hd s (hs.2.trans_lt hbR)).neg.continuousAt.continuousWithinAt
   have hint : IntegrableOn N (Icc a b) :=
     ((continuousOn_lineDistanceSupport_hessianNorm (I := I) g hEnorm p u hu hiso R).mono
-      (fun _ hs => hs.2.trans_lt hbR)).integrableOn_Icc
+      (fun _ hs => by exact hs.2.trans_lt hbR)).integrableOn_Icc
   have hle := intervalIntegral.integral_le_sub_of_hasDeriv_right_of_le
     (g := fun s => -m s) (g' := fun s => N s + Q s) (φ := N) hab hc
     (fun s hs => by

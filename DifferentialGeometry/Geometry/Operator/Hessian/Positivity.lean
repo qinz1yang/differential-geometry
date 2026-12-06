@@ -41,7 +41,7 @@ private theorem abstractHessian_contMDiff_section
     cotangentCov_double_apply_smooth (leviCivitaConnection g)
       (cotangentCov_mvfderiv_smooth hρ) Y Z
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with y
   rfl

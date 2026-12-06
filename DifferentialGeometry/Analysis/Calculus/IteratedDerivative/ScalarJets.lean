@@ -46,7 +46,7 @@ private theorem contDiff_scalarJetTangent (k : ℕ) :
     ContDiff ℝ ∞ (scalarJetTangent (F := F) k) := by
   apply ContDiff.prodMk contDiff_const
   apply ContDiff.prodMk contDiff_const
-  exact contDiff_pi.mpr fun i => (contDiff_apply ℝ F i.succ).comp (contDiff_snd.comp contDiff_snd)
+  exact contDiff_pi.mpr fun i => (contDiff_apply ℝ (fun _ => F) i.succ).comp (contDiff_snd.comp contDiff_snd)
 
 theorem contDiffOn_scalarJetProlongation {m : ℕ}
     {Φ : ℝ × ℝ × (Fin m → F) → G} {U : Set (ℝ × ℝ × (Fin m → F))}
@@ -64,8 +64,8 @@ theorem contDiffOn_scalarJetProlongation {m : ℕ}
     have hopen : IsOpen (scalarJetProjection (F := F) (Nat.le_add_right m n) ⁻¹' U) :=
       hU.preimage (scalarJetProjection _).continuous
     have hd := ih.fderiv_of_isOpen hopen (by simp : (∞ : ℕ∞ω) + 1 ≤ ∞)
-    have hcomp := hd.comp ((scalarJetProjection (F := F) (Nat.le_succ (m + n))).contDiff.contDiffOn)
-      (fun p hp => hp)
+    have hcomp := hd.comp ((scalarJetProjection (F := F) (Nat.le_succ (m + n))).contDiff.contDiffOn
+      (s := scalarJetProjection (F := F) (Nat.le_add_right m (n + 1)) ⁻¹' U)) (fun p hp => hp)
     exact hcomp.clm_apply (contDiff_scalarJetTangent (F := F) (m + n)).contDiffOn
 
 theorem hasDerivAt_scalarJetTuple_of_contDiffOn {F : Type*}

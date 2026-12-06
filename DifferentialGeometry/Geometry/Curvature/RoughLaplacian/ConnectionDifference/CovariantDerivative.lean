@@ -39,7 +39,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
@@ -106,6 +106,7 @@ def connectionDifferencePairing (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
               add_apply, map_add]
             rw [tensor0SOne_apply_add (I := I) x om]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
         have hne01 : (0 : Fin 2) ≠ 1 := by decide
         intro _ YZ i c Y

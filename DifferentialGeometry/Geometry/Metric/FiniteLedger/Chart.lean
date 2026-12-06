@@ -27,10 +27,11 @@ theorem contDiffOn_chart_inner_derivatives {n : ℕ∞ω} {K : ℕ}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ((K + 1 : ℕ) : ℕ∞ω) M) :
     let _ : AddCommGroup (E →L[ℝ] ℝ) := ContinuousLinearMap.addCommGroup
     let _ : AddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.addCommGroup
-    let b : E → E →L[ℝ] E →L[ℝ] ℝ := fun y => (g.inner (e.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-      (E := E) (F := E) (E' := E) (F' := E)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
+    let b : E → E →L[ℝ] E →L[ℝ] ℝ := fun y =>
+      (by exact g.inner (e.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (E' := E) (F' := E) (E'' := E) (F'' := E)
+        (by exact mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
+        (by exact mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
     ContDiffOn ℝ K b e.target ∧
       ContDiffOn ℝ ((K - 1 : ℕ) : ℕ∞ω)
         (fun y => DifferentialGeometry.MetricKoszul.raisedKoszulOp (E := E)

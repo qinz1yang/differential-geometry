@@ -7,7 +7,7 @@ import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 
 @[expose] public section

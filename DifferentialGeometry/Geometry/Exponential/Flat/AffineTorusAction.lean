@@ -156,7 +156,7 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
     have hδ : Continuous δ :=
       ((g : E3 ≃ᵃⁱ[ℝ] E3).continuous.sub continuous_id).subtype_mk hm
     have hc (x : E3) : (g : E3 ≃ᵃⁱ[ℝ] E3) x - x = (g : E3 ≃ᵃⁱ[ℝ] E3) 0 := by
-      have he : δ x = δ 0 := PreconnectedSpace.constant inferInstance hδ
+      have he : δ x = δ 0 := hδ.isConst_of_preconnectedSpace x 0
       simpa only [δ, sub_zero] using congrArg Subtype.val he
     apply LinearIsometryEquiv.ext
     intro x

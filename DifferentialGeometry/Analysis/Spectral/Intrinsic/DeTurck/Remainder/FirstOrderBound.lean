@@ -71,7 +71,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 theorem ricciDeTurckRemainderFirstOrderCoefficient_h2_tame_bound_of_segment_bounds
     (hDim : Module.finrank ℝ E = 3)

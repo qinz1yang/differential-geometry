@@ -36,7 +36,7 @@ theorem centralVariationAcceleration_eq_zero_of_isGeodesicAt_germ
     (hbeta : IsGeodesicAt (I := I) g beta 0)
     (heq : (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta) :
     centralVariationAcceleration (I := I) g f b = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hcurve : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun u ↦ f u b) := by
     have hincl : ContMDiff 𝓘(ℝ, ℝ)
         (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ) (fun u : ℝ ↦ (u, b)) :=

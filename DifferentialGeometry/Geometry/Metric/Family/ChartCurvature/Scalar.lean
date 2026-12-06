@@ -341,7 +341,7 @@ theorem chartGram_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
-  apply chartGramOp_spatial_fderiv_continuousOn S.family p (fun _ hz => interior_subset hz.2)
+  apply chartGramOp_spatial_fderiv_continuousOn S.family p (fun _ hz => by exact interior_subset hz.2)
   intro i j
   have hg : ContDiffOn ℝ ∞ (fun z : ℝ × E =>
       chartGramOnE (I := I) (S.base.metric z.1) p i j z.2)

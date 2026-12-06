@@ -193,11 +193,11 @@ theorem isPLBall_two_graphRegion_union {a : ℝ → ℝ} {s t v : ℝ} (hst : s 
   have hIC : graphRegion a s t ∩ graphRegion a t v ⊆ frontier (graphRegion a s t) := by
     rintro w ⟨hw1, hw2⟩
     exact (mem_frontier_iff_notMem_interior hw1).mpr
-      (notMem_interior_of_forall_le (fun x hx => hx.1.2) hw2.1.1)
+      (notMem_interior_of_forall_le (fun x hx => by exact hx.1.2) hw2.1.1)
   have hID : graphRegion a s t ∩ graphRegion a t v ⊆ frontier (graphRegion a t v) := by
     rintro w ⟨hw1, hw2⟩
     exact (mem_frontier_iff_notMem_interior hw2).mpr
-      (notMem_interior_of_forall_ge (fun x hx => hx.1.1) hw1.1.2)
+      (notMem_interior_of_forall_ge (fun x hx => by exact hx.1.1) hw1.1.2)
   rw [← union_graphRegion hst htv]
   exact (isPLBall_union_and_finite_frontier_inter hC hD hI hIC hID).1
 

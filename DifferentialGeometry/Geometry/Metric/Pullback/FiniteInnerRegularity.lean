@@ -137,11 +137,11 @@ private theorem contMDiffAt_tensor02_of_bilinear {n : ℕ} {x : M}
             (fun y : M => Tensor0SSpace 2 I y))) x := by
   let L₁ := (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
   let L₂ := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
-  have hcoeff := (contMDiffAt_section (F := E →L[ℝ] E →L[ℝ] ℝ)
+  have hcoeff := (contMDiffAt_section_iff (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x).mp hA
   have hcurried := (contMDiffAt_const (c := L₁)).clm_comp hcoeff
   have hconverted := L₂.contMDiffAt.comp x hcurried
-  apply (contMDiffAt_section (F := Tensor0SModel 2 ℝ E)
+  apply (contMDiffAt_section_iff (F := Tensor0SModel 2 ℝ E)
     (E := fun y : M => Tensor0SSpace 2 I y) x).mpr
   apply hconverted.congr_of_eventuallyEq
   filter_upwards [(trivializationAt E (TangentSpace I) x).open_baseSet.mem_nhds

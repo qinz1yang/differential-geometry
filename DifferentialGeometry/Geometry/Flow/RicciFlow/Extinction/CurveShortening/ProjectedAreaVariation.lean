@@ -84,7 +84,7 @@ theorem projection_areaError_le_of_abs_angle_le
     (hu : ∀ x, |c.angle g lambda x t| ≤ eta) :
     c.projection.areaError g J t ≤
       eta ^ 2 / Real.sqrt (1 - eta ^ 2) * c.totalCurvature g lambda t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heta_sqrt_pos : 0 < Real.sqrt (1 - eta ^ 2) :=
     Real.sqrt_pos.2 (by nlinarith [heta_one, sq_nonneg eta])
   have hpoint : ∀ x, Real.sqrt (c.projection.normSq g
@@ -214,7 +214,7 @@ theorem exists_projection_immersedOn_areaError_le
       c.projection.ImmersedOn (I := I) (Icc t (t + τ)) ∧
       c.projection.areaError g (Icc t (t + τ)) t ≤
         eta ^ 2 / Real.sqrt (1 - eta ^ 2) * c.totalCurvature g lambda t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have ha : ∀ x, c.angle g lambda x t ^ 2 < 1 := by
     intro x
     have hangle := abs_le.mp (hu x)

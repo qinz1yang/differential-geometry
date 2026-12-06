@@ -46,7 +46,7 @@ theorem inwardCollar_zeroSet_proj_bijOn (haδ : a < δ) (haε : a ≤ ε) :
     apply Subtype.ext
     apply Prod.ext he
     apply Subtype.ext
-    exact (div_left_inj' ha.ne').mp (by linarith)
+    exact (div_left_inj₀ ha.ne').mp (by linarith)
   · intro p hp
     obtain ⟨t, ht, _⟩ := existsUnique_collarExtension_eq_zero hp.1 hp.2
     have htime := collarExtension_zero_height_mem_Ioo (hboundary p) ht

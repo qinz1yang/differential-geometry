@@ -291,7 +291,7 @@ private theorem exists_c1_uniform_approx : ∀ (N : ℕ) (g : EuclideanSpace ℝ
     intro k
     let b : ContDiffBump (0 : EuclideanSpace ℝ (Fin N)) := ⟨ε k / 2, ε k, half_pos (hε k), half_lt_self (hε k)⟩
     have hpos : 0 < ∫ x, b x :=
-      b.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero b.hasCompactSupport
+      b.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero b.hasCompactSupport
         (fun x => b.nonneg) (x := 0)
         (by rw [b.one_of_mem_closedBall (Metric.mem_closedBall_self (half_pos (hε k)).le)]
             exact one_ne_zero)
@@ -565,16 +565,16 @@ private theorem ofReal_integral_inner_le_measure : ∀ (N : ℕ) (O : Set (Eucli
   have hbound : ∀ᵐ x ∂μ, ‖inner ℝ (g x) (ν x)‖ₑ ≤ O.indicator 1 x := by
     filter_upwards [hν] with x hx
     by_cases hxO : x ∈ O
-    · rw [indicator_of_mem hxO, Pi.one_apply, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_le_one]
+    · rw [indicator_of_mem hxO, Pi.one_apply, Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_one]
       calc |inner ℝ (g x) (ν x)| ≤ ‖g x‖ * ‖ν x‖ := abs_real_inner_le_norm _ _
         _ ≤ 1 * 1 := mul_le_mul (hg x) hx (norm_nonneg _) zero_le_one
         _ = 1 := one_mul 1
-    · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hxO (hgO h), inner_zero_left, enorm_zero]
+    · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hxO (hgO h), inner_zero_left, eNorm_zero]
       exact zero_le
   calc ENNReal.ofReal (∫ x, inner ℝ (g x) (ν x) ∂μ) ≤ ‖∫ x, inner ℝ (g x) (ν x) ∂μ‖ₑ := by
-        rw [Real.enorm_eq_ofReal_abs]
+        rw [Real.eNorm_eq_ofReal_abs]
         exact ENNReal.ofReal_le_ofReal (le_abs_self _)
-    _ ≤ ∫⁻ x, ‖inner ℝ (g x) (ν x)‖ₑ ∂μ := enorm_integral_le_lintegral_enorm _
+    _ ≤ ∫⁻ x, ‖inner ℝ (g x) (ν x)‖ₑ ∂μ := eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ x, O.indicator 1 x ∂μ := lintegral_mono_ae hbound
     _ = μ O := lintegral_indicator_one hO
 private theorem measure_isOpen_le_of_isCompact : ∀ (N : ℕ) (O : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N))) (c : ℝ≥0∞), IsOpen O → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ O → μ K ≤ c) → μ O ≤ c := by
@@ -782,13 +782,13 @@ private theorem measure_le_ofReal_integral_inner_add : ∀ (N : ℕ) (μ : Measu
       fun x ↦ inner ℝ (g x) (ν x) := by
     filter_upwards [hν1, hgC] with x hx hxC
     by_cases h1 : x ∈ C
-    · rw [indicator_of_mem h1, indicator_of_notMem (fun h ↦ h.2 h1), hxC h1, Pi.one_apply,
+    · rw [indicator_of_mem h1, indicator_of_notMem (fun h ↦ by exact h.2 h1), hxC h1, Pi.one_apply,
         sub_zero]
     · by_cases h2 : x ∈ V
       · rw [indicator_of_notMem h1, indicator_of_mem (show x ∈ V \ C from ⟨h2, h1⟩),
           Pi.one_apply, zero_sub]
         exact neg_le_of_abs_le (habs x hx)
-      · rw [indicator_of_notMem h1, indicator_of_notMem (fun h ↦ h2 h.1), hg0 x h2,
+      · rw [indicator_of_notMem h1, indicator_of_notMem (fun h ↦ by exact h2 h.1), hg0 x h2,
           inner_zero_left, sub_zero]
   have hint : μ.real C - μ.real (V \ C) ≤ ∫ x, inner ℝ (g x) (ν x) ∂μ := by
     rw [← integral_indicator_one hC, ← integral_indicator_one (hV.diff hC),
@@ -824,7 +824,8 @@ private theorem measure_eq_iSup_pairing : ∀ (N : ℕ) (O : Set (EuclideanSpace
       have h : ∀ᵐ x ∂μ, ‖ν₀ x‖ = 1 := by
         filter_upwards [hνν₀, hν1] with x hx hx1
         rwa [← hx]
-      exact measure_mono_null (fun x hx h1 ↦ hx.2 ⟨hx.1, h1⟩) (ae_iff.1 h)
+      exact measure_mono_null (t := {x | ¬‖ν₀ x‖ = 1}) (fun x hx h1 ↦ hx.2 ⟨hx.1, h1⟩)
+        (ae_iff.1 h)
     obtain ⟨C, hCA, hCc, hAC, hν₀C⟩ :=
       exists_closed_subset_continuousOn N μ ν₀ A hν₀m hAm hAfin η hη
     have hCK : C ⊆ K := hCA.trans inter_subset_left

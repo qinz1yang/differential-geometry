@@ -223,7 +223,7 @@ private lemma enorm_commutatorPointwise_le_lintegral
     Eventually.of_forall fun t => mul_nonneg (hφ_nn _) (abs_nonneg _)
   have hen_lhs : ‖commutatorPointwise a u φ x‖ₑ
             = ENNReal.ofReal |commutatorPointwise a u φ x| :=
-    Real.enorm_eq_ofReal_abs _
+    Real.eNorm_eq_ofReal_abs _
   rw [hen_lhs]
   refine (ENNReal.ofReal_le_ofReal h1).trans ?_
   rw [ENNReal.ofReal_mul hΛε_nn]
@@ -233,7 +233,7 @@ private lemma enorm_commutatorPointwise_le_lintegral
       ofReal_integral_eq_lintegral_ofReal h_int_abs' h_int_nn]
   refine lintegral_mono fun t => ?_
   rw [ENNReal.ofReal_mul (hφ_nn _)]
-  exact le_of_eq (by rw [Real.enorm_eq_ofReal_abs])
+  exact le_of_eq (by rw [Real.eNorm_eq_ofReal_abs])
 
 omit [NeZero d] in
 private lemma lintegral_phi_norm_u_sq_le
@@ -256,7 +256,7 @@ private lemma lintegral_phi_norm_u_sq_le
   have hf_meas : AEMeasurable f volume :=
     (hΦ_meas.aemeasurable).pow_const ((1 : ℝ) / 2)
   have hg_meas : AEMeasurable g volume := by
-    refine AEMeasurable.mul ?_ hu_meas.enorm
+    refine AEMeasurable.mul ?_ hu_meas.eNorm
     exact (hΦ_meas.aemeasurable).pow_const ((1 : ℝ) / 2)
   have hpq : (2 : ℝ).HolderConjugate 2 := Real.HolderConjugate.two_two
   have hHolder :
@@ -311,7 +311,7 @@ private lemma lintegral_ofReal_phi_lt_top
     h_int.hasFiniteIntegral
   refine lt_of_le_of_lt ?_ h_finint
   refine lintegral_mono fun y => ?_
-  rw [Real.enorm_eq_ofReal_abs]
+  rw [Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (le_abs_self _)
 
 omit [NeZero d] in
@@ -345,7 +345,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
       eLpNorm (commutatorPointwise a u φ) 2 (volume : Measure E) ^ (2 : ℝ)
         = ∫⁻ x, ‖commutatorPointwise a u φ x‖ₑ ^ (2 : ℝ)
           ∂(volume : Measure E) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (p := (2 : ℝ≥0∞)) (μ := (volume : Measure E))
       (f := commutatorPointwise a u φ)
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
@@ -412,7 +412,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
     refine AEMeasurable.mul ?_ ?_
     · exact (ENNReal.measurable_ofReal.comp (hφ_cont.measurable.comp
         (measurable_fst.sub measurable_snd))).aemeasurable
-    · have := (hu_meas.enorm).pow_const (2 : ℝ)
+    · have := (hu_meas.eNorm).pow_const (2 : ℝ)
       exact this.comp_quasiMeasurePreserving
         (Measure.quasiMeasurePreserving_snd
           (μ := (volume : Measure E)) (ν := (volume : Measure E)))
@@ -440,7 +440,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
   rw [lintegral_mul_const' _ _ (lintegral_ofReal_phi_lt_top hφ_cont hφ_compact).ne]
   have h_u_sq : ∫⁻ t, ‖u t‖ₑ ^ (2 : ℝ) ∂(volume : Measure E)
       = eLpNorm u 2 (volume : Measure E) ^ (2 : ℝ) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (p := (2 : ℝ≥0∞)) (μ := (volume : Measure E)) (f := u)
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
       hu.aestronglyMeasurable]
@@ -543,9 +543,9 @@ theorem friedrichsCommutator_tendsto_zero
   have h_grad_bd_nn : ∀ x : E, ‖fderiv ℝ a x‖₊ ≤ NNReal.mk Λ hΛ_nn := by
     intro x
     have := h_grad_bd x
-    rwa [← NNReal.coe_le_coe, coe_nnnorm]
+    rwa [← NNReal.coe_le_coe, coe_nnNorm]
   have hLip : LipschitzWith (NNReal.mk Λ hΛ_nn) a :=
-    lipschitzWith_of_nnnorm_fderiv_le ha_diff h_grad_bd_nn
+    lipschitzWith_of_nnNorm_fderiv_le ha_diff h_grad_bd_nn
   have ha_lip : ∀ x y : E, |a x - a y| ≤ Λ * ‖x - y‖ := by
     intro x y
     have h_dist := hLip.dist_le_mul x y

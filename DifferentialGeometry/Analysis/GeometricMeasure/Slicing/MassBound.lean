@@ -11,6 +11,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.ProductHom
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 public section
 
@@ -146,7 +147,7 @@ private theorem cutoff : ∀ (t h ε : ℝ), 0 < h → 0 < ε → ∃ χ : ℝ �
     rw [max_eq_left h1, min_eq_left zero_le_one]
   let φ : ContDiffBump (0 : ℝ) := ⟨r / 2, r, by positivity, by linarith⟩
   have hφ_int_pos : 0 < ∫ y, φ y := by
-    refine φ.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero φ.hasCompactSupport
+    refine φ.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero φ.hasCompactSupport
       (fun y => φ.nonneg) (x := 0) ?_
     rw [φ.one_of_mem_closedBall (by rw [mem_closedBall, dist_self]; linarith [φ.rIn_pos])]
     exact one_ne_zero
@@ -450,7 +451,7 @@ private theorem smooth_approx :
   · have hDg : fderiv ℝ (fun x => ∫ y, ρ y * F (x - y)) x = ∫ y, ρ y • fderiv ℝ F (x - y) :=
       (hasFDerivAt_integral_mul_sub P F L hFL ρ hρ.continuous hρc
         x).fderiv
-    rw [hDg, ← NNReal.coe_le_coe, coe_nnnorm]
+    rw [hDg, ← NNReal.coe_le_coe, coe_nnNorm]
     have hae : ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin P))),
         x - y ∈ W → ‖fderiv ℝ f (x - y)‖₊ ≤ LW :=
       ((volume : Measure (EuclideanSpace ℝ (Fin P))).measurePreserving_sub_left x).quasiMeasurePreserving.ae hLW
@@ -578,9 +579,9 @@ private theorem exists_testForm_wedge :
     (hα.smulRight hωs)
 private theorem repr_bound : ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U n) (μ : Measure (EuclideanSpace ℝ (Fin P))) (v : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) n), CurrentOn.IsMeasureRepresentation T μ v → (∀ (x : EuclideanSpace ℝ (Fin P)) (α : Covector (EuclideanSpace ℝ (Fin P)) n), |v x α| ≤ euclideanCovectorNorm α) → ∀ η : TestFormOn U n, ENNReal.ofReal |T η| ≤ ∫⁻ x, ENNReal.ofReal (euclideanCovectorNorm ((η : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) x)) ∂μ := by
   intro P n U T μ v hrep hv η
-  rw [(hrep η).2, ← Real.enorm_eq_ofReal_abs]
-  refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun x => ?_)
-  rw [Real.enorm_eq_ofReal_abs]
+  rw [(hrep η).2, ← Real.eNorm_eq_ofReal_abs]
+  refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun x => ?_)
+  rw [Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (hv x _)
 private theorem adapted_onb :
     ∀ (P : ℕ) (α : EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ), ∃ u : OrthonormalBasis (Fin P) ℝ (EuclideanSpace ℝ (Fin P)),
@@ -703,7 +704,7 @@ private theorem leibniz_bound :
   rw [hb]
   refine (repr_bound P (m + 1) U T μ v hrep hnorm η₃).trans
     (lintegral_mono fun x => ?_)
-  rw [hη₃, ← enorm_eq_nnnorm, ← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg _)]
+  rw [hη₃, ← eNorm_eq_nnNorm, ← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (wedge_norm_le P m _ _)
 private theorem cutoff_defect_bound :
     ∀ (P m : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U (m + 1)) (μ : Measure (EuclideanSpace ℝ (Fin P)))

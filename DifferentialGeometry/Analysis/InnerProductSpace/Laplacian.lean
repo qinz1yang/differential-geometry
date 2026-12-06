@@ -209,7 +209,7 @@ theorem tsupport_laplacian_subset
     tsupport (Laplacian.laplacian f) ⊆ tsupport f := by
   apply closure_minimal _ (isClosed_tsupport f)
   intro z hz
-  contrapose! hz
+  contrapose hz
   have he : iteratedFDeriv ℝ 2 f z = 0 := image_eq_zero_of_notMem_tsupport
     (fun h => hz (tsupport_iteratedFDeriv_subset (𝕜 := ℝ) (f := f) 2 h))
   simp [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, he]

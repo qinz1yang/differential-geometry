@@ -161,7 +161,6 @@ theorem exists_convex_thin_annulus_tendsto_quadratic_energy
       simpa only [not_not, Set.ofPred_mem_eq] using
         Measure.addHaar_sphere volume (0 : ℂ) (R - h n)
     filter_upwards [hnull] with z hz
-    apply propext
     have hne : ‖z‖ ≠ R - h n := by simpa only [mem_sphere, dist_zero_right] using hz
     change (z ∈ closedBall (0 : ℂ) R ∧ z ∉ closedBall (0 : ℂ) (R - h n)) ↔
       (R - h n ≤ ‖z‖ ∧ ‖z‖ ≤ R)

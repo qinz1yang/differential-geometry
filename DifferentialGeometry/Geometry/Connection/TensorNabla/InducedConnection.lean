@@ -609,7 +609,7 @@ theorem tensor0SModelInChart_contMDiffWithinAt (s : ℕ) (x₀ : M)
           tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
             s x₀ x (α x)) x₀ := by
     have h := α.contMDiff x₀
-    rw [contMDiffAt_section] at h
+    rw [contMDiffAt_section_iff] at h
     change ContMDiffAt I 𝓘(𝕜, Tensor0SModel (𝕜 := 𝕜) (E := E) s) n
       (fun x : M => tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H)
         (I := I) (M := M) s x₀ x (α x)) x₀ at h

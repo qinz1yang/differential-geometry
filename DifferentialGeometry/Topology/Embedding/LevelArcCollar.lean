@@ -212,7 +212,7 @@ private theorem exists_transverse_band_eq_corner_chart
         (fderiv ℝ f (F (a, u))).comp (fderiv ℝ F (a, u)) =
           c • ContinuousLinearMap.fst ℝ ℝ ℝ) ∧
       ∀ u ∈ ({l, r} : Set ℝ), F =ᶠ[𝓝 (a, u)] χ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : Set ℝ := interior {u | β u = χ (a, u)}
   have hVc : ({l, r} : Set ℝ) ⊆ V := by
     intro u hu

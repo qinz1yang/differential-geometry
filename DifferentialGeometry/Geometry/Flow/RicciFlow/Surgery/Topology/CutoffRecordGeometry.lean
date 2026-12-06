@@ -892,7 +892,7 @@ theorem volume_le_collapseBandHull :
           ∑' b : (H.event i).RetainedBoundaryIndex,
             riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
               (H.event i).terminal.metric (G.static b).witness.negativeCollapseBand :=
-      add_le_add (le_refl _) (ENNReal.tsum_le_tsum fun b => G.negativeCollapseImage_volume_le b)
+      add_le_add (le_refl _) (tsum_le_tsum fun b => G.negativeCollapseImage_volume_le b)
     _ ≤ _ := G.source_volume_budget
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

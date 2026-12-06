@@ -84,7 +84,7 @@ theorem contDiffOn_inverse [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV 
     rw [he, ContinuousLinearMap.one_def]
     exact (hasFDerivAt_id y₀).add (hua.differentiableAt (by simp)).hasFDerivAt
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-  have hs := hΨ.hasStrictFDerivAt' hf' hn
+  have hs := hΨ.hasStrictFDerivAt hf' hn
   have hg : ContDiffAt ℝ ∞ (hs.localInverse (fun y => y + u y) e y₀) (y₀ + u y₀) :=
     hΨ.to_localInverse hf' hn
   have hx₀' : y₀ + u y₀ = x₀ := hΨy₀
@@ -374,7 +374,7 @@ theorem isOpen_image_id_add_of_contDiffOn_of_approximatesLinearOn [CompleteSpace
   have hf' : HasFDerivAt (fun y => y + u y) (e : E →L[ℝ] E) y := by
     rw [he, ContinuousLinearMap.one_def]
     exact (hasFDerivAt_id y).add (hua.differentiableAt (by simp)).hasFDerivAt
-  have hs := hΨ.hasStrictFDerivAt' hf' (by simp)
+  have hs := hΨ.hasStrictFDerivAt hf' (by simp)
   rw [← hs.map_nhds_eq_of_equiv]
   exact Filter.image_mem_map (hV.mem_nhds hy)
 

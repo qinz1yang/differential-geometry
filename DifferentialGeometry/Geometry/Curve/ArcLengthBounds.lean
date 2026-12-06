@@ -46,7 +46,7 @@ private theorem inner_contDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
   apply contMDiff_iff_contDiff.mp
   intro x
   have hx := htotal x
-  simp only [contMDiffAt_totalSpace] at hx
+  simp only [contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 omit [T2Space M] in

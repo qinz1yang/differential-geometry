@@ -109,7 +109,7 @@ private theorem contDiffAt_inner_along
   have hγ := (contMDiff_proj (TangentSpace I)).contMDiffAt.comp t hV
   have hg := (g.contMDiff.contMDiffAt.of_le hn).comp t hγ
   have htotal := ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (E₃ := Bundle.Trivial M ℝ) hg hV hW
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2.contDiffAt
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

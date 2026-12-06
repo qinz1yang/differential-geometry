@@ -121,7 +121,7 @@ theorem map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
   let D := (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov).exteriorPower k
   let C := cov.exteriorPower k
   let B := fun y => (Q y).symm.toContinuousLinearMap.comp ((A y).comp (Q y).toContinuousLinearMap)
-  let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+  let : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
   have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) 1
       (fun y => (⟨y, (φ y).symm.toContinuousLinearMap⟩ : Bundle.TotalSpace (F₂ →L[ℝ] F₁)
         (fun z => V₂ z →L[ℝ] V₁ z))) := by

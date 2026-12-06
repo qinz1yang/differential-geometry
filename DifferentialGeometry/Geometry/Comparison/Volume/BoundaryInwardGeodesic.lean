@@ -90,7 +90,7 @@ theorem exists_boundary_inward_ambient_geodesic (g : SmoothRiemannianMetric I M)
             IsGeodesicOn G γ (Ioo 0 ε) ∧ ∀ t ∈ Ioo 0 ε,
             γ t ∈ (U : Set E) ∩ (I.symm ⁻¹' (chartAt H p).target) ∩ interior (range I) := by
   let ambientAction : ContinuousSMul ℝ E := IsBoundedSMul.continuousSMul
-  let ambientComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let ambientComplete : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let ambientDimension : NeZero (Module.finrank ℝ E) := by
     have hdim := HasSmoothBoundary.finrank_boundaryE_succ (I := I)
     exact ⟨by omega⟩

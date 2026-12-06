@@ -120,7 +120,7 @@ theorem edgeStagePlanes_of_row
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose sgnf cf hspec using fun a : P.toLocalChartFamily.edge.finite_centres.toFinset => hrow a.1
       (hm a)
-  try clear hrow hm
+  clear hrow hm
   have hpt : ∀ x : gafCloud P.toLocalChartFamily P.zero 1,
       ∃ (p : X) (j : P.toLocalChartFamily.edge.finite_centres.toFinset),
         p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| ≤ 7 * Δ ∧
@@ -133,13 +133,11 @@ theorem edgeStagePlanes_of_row
     obtain ⟨j, hpj, hηj, htj⟩ := hp'
     exact ⟨p, j, hpj, hηj, htj, hpx⟩
   choose pre ref hpre using hpt
-  try clear hpt
   have hrp : ∀ x : gafCloudEnlarged P.toLocalChartFamily P.zero 1, ∃ q : X,
       q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 1 ∧
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  try clear hrp
   let D : StagePlaneData X (BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.edge.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 1)

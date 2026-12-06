@@ -297,7 +297,7 @@ theorem eq_zero_of_terminal_zero_of_dirichlet_quotient_bounds
     let N := fun s => dirichlet s / energy s
     let N' := fun s => (dirichlet' s * energy s - dirichlet s * energy' s) / (energy s) ^ 2
     have hNcont : ContinuousOn N (Ioo t c) :=
-      (hdirichlet.mono (fun s hs => ⟨ht.1.trans hs.1, hs.2.trans_le hc.2⟩)).div
+      (hdirichlet.mono (fun s hs => by exact ⟨ht.1.trans hs.1, hs.2.trans_le hc.2⟩)).div
         ((henergy.mono hsub).mono Ioo_subset_Icc_self) (fun s hs => (hpos s ⟨hs.1.le, hs.2⟩).ne')
     have hNnonneg : ∀ s ∈ Ioo t c, 0 ≤ N s := fun s hs =>
       div_nonneg (hdnonneg s (hsub (Ioo_subset_Icc_self hs))) (hpos s ⟨hs.1.le, hs.2⟩).le

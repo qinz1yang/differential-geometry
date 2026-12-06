@@ -161,7 +161,7 @@ private theorem contMDiffAt_diskClamp {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖
   have hi := (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
     1).isImmersion.isImmersionAt (diskClamp w)
   refine (ContMDiffAt.iff_comp_isImmersionAt hi).mpr ⟨?_, ?_⟩
-  · exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr
+  · exact Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
       (continuousAt_id.congr hev.symm)
   · exact contMDiffAt_id.congr_of_eventuallyEq hev
 
@@ -618,7 +618,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       refine ⟨⟨hz, ?_⟩, hs.1⟩
       rw [abs_of_pos hs.1]
       exact hs.2
-    exact Set.EqOn.fderiv_eq_of_mem_closure_interior (fun q hq => hGΓ q hq.1 hq.2) hcl
+    exact Set.EqOn.fderiv_eq_of_mem_closure_interior (fun q hq => by exact hGΓ q hq.1 hq.2) hcl
       ((hGs.contDiffAt (hD.mem_nhds hzD)).of_le (by simp)) (hΓ.contDiffAt.of_le (by simp))
   have hGb0 : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ < 61 / 64 → Bijective (fderiv ℝ G (z, 0)) :=
     fun z hz => (hGd0 z hz).symm ▸ hΓb z hz.le

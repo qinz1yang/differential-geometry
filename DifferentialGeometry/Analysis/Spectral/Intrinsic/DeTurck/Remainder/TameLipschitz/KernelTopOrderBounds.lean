@@ -59,7 +59,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization

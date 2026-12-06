@@ -81,7 +81,7 @@ private theorem isPreconnected_outerSet [T2Space X] [PreconnectedSpace X] :
       h'.choose_spec.2⟩⟩, rfl⟩
   have himg : Subtype.val '' outerSet c = (c.chart '' closedBall (0 : E³) 1)ᶜ :=
     image_preimage_eq_of_subset hsub
-  exact (Topology.IsInducing.subtypeVal.isPreconnected_image).mp (himg ▸ h)
+  exact (Topology.IsEmbedding.subtypeVal.isInducing.isPreconnected_image).mp (himg ▸ h)
 
 private theorem exists_boundaryMap_of_not_mem_outerSet (p : c.Punctured)
     (hp : p ∉ outerSet c) : ∃ z, c.boundaryMap z = p := by

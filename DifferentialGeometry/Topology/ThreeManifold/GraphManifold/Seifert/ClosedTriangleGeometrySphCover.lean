@@ -19,7 +19,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.CStarAlgebra.Classes
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Tactic.LinearCombination.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq

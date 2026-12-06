@@ -33,7 +33,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_restrictOpen (g : Smo
     normSq0S (I := I) (M := U) (g.restrictOpen (I := I) U) y 4
         (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y) =
       normSq0S (I := I) (M := M) g (y : M) 4 (metricRm04At (I := I) (M := M) g (y : M)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hRm : metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y =
       metricRm04At (I := I) (M := M) g (y : M) := by
     ext w
@@ -52,7 +52,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_scaleMetric (c : ℝ)
     normSq0S (I := I) (scaleMetric (I := I) c hc g) x 4
         (metricRm04At (I := I) (scaleMetric (I := I) c hc g) x) =
       (c⁻¹) ^ 2 * normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h :=
     DifferentialGeometry.Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
       (I := I) (M := M) g (Real.sqrt c) (Real.sqrt_pos.2 hc) 0 x

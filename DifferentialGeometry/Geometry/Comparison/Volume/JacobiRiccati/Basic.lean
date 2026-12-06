@@ -600,20 +600,20 @@ private lemma curveGram_end
     rw [radialJacobi_scale (I := I) g p u (B (some i)) r]
     convert radialJacobi_one_smul
       (I := I) g p (r • u) (B (some i)) r hrad using 1
-    all_goals rfl
+    rfl
   have hj : radialJacobiField (I := I) g p u (B (some j)) r =
       r • radialJacobiField (I := I) g p (r • u) (B (some j)) 1 := by
     rw [radialJacobi_scale (I := I) g p u (B (some j)) r]
     convert radialJacobi_one_smul
       (I := I) g p (r • u) (B (some j)) r hrad using 1
-    all_goals rfl
+    rfl
   simp only [curveGram, Matrix.of_apply, Matrix.smul_apply, transverseEndGram]
   rw [hi, hj]
   convert bilin_smul_both
       (g.inner (radialCurve (I := I) g p u r)) r
       (radialJacobiField (I := I) g p (r • u) (B (some i)) 1)
       (radialJacobiField (I := I) g p (r • u) (B (some j)) 1) using 1
-  all_goals rfl
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in

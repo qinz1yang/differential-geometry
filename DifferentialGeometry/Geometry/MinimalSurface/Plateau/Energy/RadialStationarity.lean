@@ -61,7 +61,7 @@ theorem exists_circle_variation_of_periodic_lipschitz
   have hFm : LipschitzWith (‖t‖₊ * C) (fun s => t * ψ s) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
-    rw [Real.dist_eq, ← mul_sub, abs_mul, NNReal.coe_mul, coe_nnnorm, Real.norm_eq_abs, mul_assoc]
+    rw [Real.dist_eq, ← mul_sub, abs_mul, NNReal.coe_mul, coe_nnNorm, Real.norm_eq_abs, mul_assoc]
     exact mul_le_mul_of_nonneg_left (hψ.dist_le_mul x y) (abs_nonneg t)
   have heLip : LipschitzWith (1 + ‖t‖₊ * C) e := by
     have h := LipschitzWith.id.add hFm

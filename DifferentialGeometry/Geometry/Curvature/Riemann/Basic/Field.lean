@@ -292,7 +292,7 @@ theorem metric_inner_contMDiffAt
             (g.inner y (X y) (Y y))) x := by
     exact ContMDiffAt.clm_bundle_apply₂
       (F₁ := E) (F₂ := E) hg hX hY
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
@@ -316,7 +316,7 @@ theorem metric_inner_contMDiffOn_frame
       (fun y : M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) y
         (g.inner y (frame i y) (frame j y))) u x := by
     exact ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hg hX hY
-  rw [contMDiffWithinAt_totalSpace] at htotal
+  rw [contMDiffWithinAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in

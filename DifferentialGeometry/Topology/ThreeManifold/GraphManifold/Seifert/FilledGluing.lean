@@ -578,7 +578,7 @@ theorem productCollar_ne {j k : Fin 3} (hjk : j ≠ k) (t s : Torus) :
   have h1 := productCollar_mem_target j t
   rw [h] at h1
   exact Set.disjoint_left.mp ((productBoundaryTori.{u} 3 (Or.inr rfl)).disjoint hjk) h1
-    (productCollar_mem_target k s)
+    (productCollar_mem_target.{u} k s)
 
 theorem cut_boundary : (𝓡∂ 3).boundary FilledCut.{u} =
     (⋃ i, c.gluing.block i) ∪ c.cutExternal.image := by

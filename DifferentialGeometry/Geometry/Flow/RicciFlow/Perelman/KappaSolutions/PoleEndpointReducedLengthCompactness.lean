@@ -60,7 +60,7 @@ theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
         (fun k (z : P.M × Ici (1 : ℝ)) =>
           redLength ((U).term (phi (co.φ (psi k)))).S 0 p
             (Phi.map (co.φ (psi k)) z.1) z.2) ellC atTop := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   let _ : LocallyCompactSpace (Ici (1 : ℝ)) := isClosed_Ici.locallyCompactSpace

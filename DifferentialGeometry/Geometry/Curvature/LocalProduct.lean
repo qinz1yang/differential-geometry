@@ -49,8 +49,8 @@ theorem exists_metric_scalar_eq_of_local_product_partialDiffeomorph
         h.prod ((euclideanMetric (E := ℝ)).restrictOpen O)) ∧
       ∀ (k : K) (t : O), metricScalarAt (I := J) h k =
         metricScalarAt (I := I) g (phi (k.1, t.1)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace K :=
     isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen J K.isOpen)
   let _ : SigmaCompactSpace O :=

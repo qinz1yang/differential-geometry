@@ -110,7 +110,7 @@ theorem contMDiffOn_covDerivAlong_metricFamily
     have h := (contMDiffAt_extChartAt (I := I) (x := α t) (n := ∞)).comp t halphaAt
     exact contMDiffAt_iff_contDiffAt.mp h
   have hrepInf : ContDiffAt ℝ ∞ rep t := by
-    have hcoord := (Bundle.contMDiffAt_totalSpace.mp hYAt).2
+    have hcoord := (Bundle.contMDiffAt_totalSpace_iff.mp hYAt).2
     have hcoord' : ContDiffAt ℝ ∞
         (fun s : ℝ => (e (TotalSpace.mk' E (α s) (Y s))).2) t :=
       contMDiffAt_iff_contDiffAt.mp hcoord
@@ -171,7 +171,7 @@ theorem contMDiffOn_covDerivAlong_metricFamily
         (α t) α rep s) t := by
     with_unfolding_all exact hdrep.add hchrist
   apply ContMDiffAt.contMDiffWithinAt
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨halphaAt, ?_⟩
   have hsrc : ∀ᶠ s in 𝓝 t, α s ∈ (chartAt H (α t)).source :=
     halphaAt.continuousAt.preimage_mem_nhds

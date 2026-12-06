@@ -19,7 +19,9 @@ theorem fundamentalGroup_mapOfEq_comp (f : C(X, Y)) (g : C(Y, Z))
     FundamentalGroup.mapOfEq (g.comp f) ((congrArg g hf).trans hg) =
       (FundamentalGroup.mapOfEq g hg).comp (FundamentalGroup.mapOfEq f hf) := by
   ext a
-  induction a using Path.Homotopic.Quotient.ind with
+  obtain ⟨q⟩ := a
+  change Path.Homotopic.Quotient x x at q
+  induction q using Path.Homotopic.Quotient.ind with
   | mk p =>
     simp only [MonoidHom.comp_apply, FundamentalGroup.mapOfEq_apply,
       ← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_cast]
@@ -33,10 +35,12 @@ theorem fundamentalGroup_mapOfEq_prodMk (f : C(X, Y)) (g : C(X, Z))
     fundamentalGroupProdEquiv y z
       (FundamentalGroup.mapOfEq (f.prodMk g) (show (f.prodMk g) x = (y, z) from Prod.ext hf hg) a) =
         (FundamentalGroup.mapOfEq f hf a, FundamentalGroup.mapOfEq g hg a) := by
-  induction a using Path.Homotopic.Quotient.ind with
+  obtain ⟨q⟩ := a
+  change Path.Homotopic.Quotient x x at q
+  induction q using Path.Homotopic.Quotient.ind with
   | mk p =>
     rw [fundamentalGroupProdEquiv_apply]
-    apply Prod.ext <;>
+    apply Prod.ext <;> apply CategoryTheory.End.ext <;>
       simp only [Path.Homotopic.projLeft, Path.Homotopic.projRight,
         FundamentalGroup.mapOfEq_apply, ← Path.Homotopic.Quotient.mk_map,
         ← Path.Homotopic.Quotient.mk_cast] <;>
@@ -51,8 +55,9 @@ private theorem fundamentalGroup_map_mulEquivOfPath {X Y : Type*} [TopologicalSp
         (FundamentalGroup.map f x g) := by
   have h : (FundamentalGroupoid.map f).mapIso ((Groupoid.isoEquivHom _ _).symm ⟦γ⟧) =
       (Groupoid.isoEquivHom _ _).symm ⟦γ.map f.continuous⟧ := Iso.ext rfl
-  change (FundamentalGroupoid.map f).map (Iso.conj _ g) =
-    Iso.conj _ ((FundamentalGroupoid.map f).map g)
+  apply CategoryTheory.End.ext
+  change (FundamentalGroupoid.map f).map (Iso.conj _ g).asHom =
+    (Iso.conj _ ((FundamentalGroupoid.map f).mapEnd _ g)).asHom
   rw [Functor.map_conj, h]
   rfl
 

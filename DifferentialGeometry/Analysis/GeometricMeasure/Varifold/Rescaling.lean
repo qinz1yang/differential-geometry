@@ -89,7 +89,7 @@ def rescale (V : Varifold n U) (x : E) (t : ℝ) (ht : 0 < t) :
     have hA : MeasurableSet (((fun y ↦ t⁻¹ • (y - x)) '' U)ᶜ ×ˢ
         (univ : Set (Grassmannian n E))) :=
       hUopen.measurableSet.compl.prod MeasurableSet.univ
-    rw [rescaledMeasure, Measure.smul_apply, smul_eq_mul,
+    rw [rescaledMeasure, smul_apply, smul_eq_mul,
       map_rescalePointMap_apply V x t (A := ((fun y ↦ t⁻¹ • (y - x)) '' U)ᶜ ×ˢ
         (univ : Set (Grassmannian n E))) hA]
     have hpre : rescalePointMap (n := n) x t ⁻¹'
@@ -113,7 +113,7 @@ def rescale (V : Varifold n U) (x : E) (t : ℝ) (ht : 0 < t) :
     intro K hK hKU
     have hA : MeasurableSet (K ×ˢ (univ : Set (Grassmannian n E))) :=
       hK.measurableSet.prod MeasurableSet.univ
-    rw [rescaledMeasure, Measure.smul_apply, smul_eq_mul,
+    rw [rescaledMeasure, smul_apply, smul_eq_mul,
       map_rescalePointMap_apply V x t (A := K ×ˢ (univ : Set (Grassmannian n E))) hA]
     have hpre : rescalePointMap (n := n) x t ⁻¹'
         (K ×ˢ (univ : Set (Grassmannian n E))) =

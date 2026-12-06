@@ -23,7 +23,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.MinMax
 import all Mathlib.Order.Notation

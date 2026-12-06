@@ -71,7 +71,7 @@ theorem chartVector_metric_contMDiffOn (P : OrientedThreeStage.{u}) (g : ℝ →
     (E₃ := Bundle.Trivial P.Carrier ℝ) (b := fun q : ℝ × P.Carrier => q.2) hmetric hv hw
   intro q hq
   have h := happ q hq
-  rw [Bundle.contMDiffWithinAt_totalSpace] at h
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
   exact h.2
 
 theorem MetricSmoothUpTo.of_contMDiffOn (P : OrientedThreeStage.{u}) (g : ℝ → P.Metric)

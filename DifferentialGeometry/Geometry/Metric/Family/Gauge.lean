@@ -34,7 +34,7 @@ theorem metricGaugeVelocityWithin_eq_of_inner_derivative
     (hderiv : ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * (g t).inner x (A v) w) J t) :
     metricGaugeVelocityWithin g J t x = A := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
     inferInstanceAs (NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ))
   let : NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=

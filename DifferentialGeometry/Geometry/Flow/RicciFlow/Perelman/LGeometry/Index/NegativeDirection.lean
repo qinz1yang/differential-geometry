@@ -124,7 +124,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     simpa only [gamma, Jg, alpha, J] using hJgSmooth
   have hgammaSmooth : ContMDiff (modelWithCornersSelf Real Real) I ∞ gamma := by
     intro s
-    exact (Bundle.contMDiffAt_totalSpace.mp hJgSmooth'.contMDiffAt).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hJgSmooth'.contMDiffAt).1
   have hgeoRaw := lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb0 hbdom
   have hgeo : IsLRegularizedCurveOn S T gamma (Set.uIcc (0 : Real) b) x Z := by
     have h0Icc : (0 : Real) ∈ Set.Icc (0 : Real) b := ⟨le_rfl, hb0.le⟩

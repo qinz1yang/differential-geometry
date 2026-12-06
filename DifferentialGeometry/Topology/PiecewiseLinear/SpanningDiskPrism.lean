@@ -327,7 +327,7 @@ theorem IsPLBall.exists_centered_prism_subset_of_boundary_neighborhood
           linarith only [hz.2.2, ht', hε1]
       · exact ⟨z, ⟨hside.1, hz.2⟩, rfl⟩
     · intro y hy
-      exact ⟨hwallS hy, (image_mono (prod_mono (fun _ hx => hx.1) Subset.rfl)) hy⟩
+      exact ⟨hwallS hy, (image_mono (prod_mono (fun _ hx => by exact hx.1) Subset.rfl)) hy⟩
   refine ⟨N, f, hf, hNK, hzero, htrace.trans hwall.symm, ?_⟩
   intro y hy
   obtain ⟨x, hx, rfl⟩ := hr.bijOn.surjOn hy

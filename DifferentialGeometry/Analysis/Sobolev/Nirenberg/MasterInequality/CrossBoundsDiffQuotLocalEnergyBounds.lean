@@ -37,7 +37,7 @@ private theorem lintegral_sq_diffQuot_le_local
     hfd_cont.clm_apply continuous_const
   have hH_meas : Measurable H := by
     rw [hH_def]
-    exact h_partial_cont.measurable.enorm.pow_const 2
+    exact h_partial_cont.measurable.eNorm.pow_const 2
   have hPair_meas :
       Measurable (fun p : E × ℝ => H (p.1 + (p.2 * h) • e)) := by
     have h1 : Measurable (fun p : E × ℝ => p.1) := measurable_fst
@@ -57,7 +57,7 @@ private theorem lintegral_sq_diffQuot_le_local
     have hLHS_eq :
         (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 =
           ENNReal.ofReal ((diffQuot k h v x) ^ 2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     have hgamma_cont : Continuous (fun s : ℝ => x + (s * h) • e) :=
       continuous_const.add
@@ -80,7 +80,7 @@ private theorem lintegral_sq_diffQuot_le_local
       filter_upwards with s
       change ENNReal.ofReal (((fderiv ℝ v (x + (s * h) • e)) e) ^ 2) =
         (‖(fderiv ℝ v (x + (s * h) • e)) e‖ₑ : ℝ≥0∞) ^ 2
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     rw [hLHS_eq, ← hConvert]
     exact ENNReal.ofReal_le_ofReal hreal
@@ -176,14 +176,14 @@ theorem integral_sq_diffQuot_le_local
       (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (fL x) := by
     intro x
     change (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((diffQuot k h v x) ^ 2)
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
   have h_norm_RHS : ∀ y : E,
       (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2 =
         ENNReal.ofReal (fR y) := by
     intro y
     change (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2 =
       ENNReal.ofReal (((fderiv ℝ v y) (EuclideanSpace.single k 1)) ^ 2)
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
   have h_lintegral_real :
       ∫⁻ x in K, ENNReal.ofReal (fL x) ∂(volume : Measure E) ≤
         ∫⁻ y in Metric.cthickening |h| K, ENNReal.ofReal (fR y)
@@ -232,10 +232,10 @@ theorem integral_sq_diffQuot_le_local
     exact hfL_cont.aestronglyMeasurable
   have hL_int : Integrable fL ((volume : Measure E).restrict K) := by
     refine ⟨hL_meas, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     have h_eq : ∀ x : E, (‖fL x‖ₑ : ℝ≥0∞) = ENNReal.ofReal (fL x) := by
       intro x
-      rw [Real.enorm_eq_ofReal (hLHS_nonneg x)]
+      rw [Real.eNorm_eq_ofReal (hLHS_nonneg x)]
     have heq_lin : ∫⁻ x in K, (‖fL x‖ₑ : ℝ≥0∞) ∂(volume : Measure E) =
         ∫⁻ x in K, ENNReal.ofReal (fL x) ∂(volume : Measure E) :=
       lintegral_congr (fun x => h_eq x)

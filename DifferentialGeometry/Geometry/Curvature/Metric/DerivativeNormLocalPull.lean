@@ -6,7 +6,7 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -35,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 theorem curvatureDerivativeNorm_localPullMetric
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)

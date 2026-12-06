@@ -227,7 +227,7 @@ private lemma withDensity_pou_restrict_eq_zero_of_disjoint
         (fun x : M => ENNReal.ofReal ((chartAtlasPOU I M) α x))).restrict K = 0 := by
   classical
   ext A hA
-  rw [Measure.restrict_apply hA, Measure.coe_zero, Pi.zero_apply]
+  rw [Measure.restrict_apply hA, FunLike.coe_zero, Pi.zero_apply]
   rw [MeasureTheory.withDensity_apply _ (hA.inter hK_meas)]
   refine setLIntegral_eq_zero (hA.inter hK_meas) ?_
   intro x hx

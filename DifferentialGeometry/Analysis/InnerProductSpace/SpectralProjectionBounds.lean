@@ -21,7 +21,7 @@ theorem mem_resolventSet_of_norm_sub_starProjection_lt
     (A : H →L[𝕜] H) (P : Submodule 𝕜 H) {μ : 𝕜}
     (hclose : ‖A - P.starProjection‖ < min ‖μ‖ ‖μ - 1‖) :
     μ ∈ resolventSet 𝕜 A := by
-  let : CompleteSpace H := FiniteDimensional.complete 𝕜 H
+  let : CompleteSpace H := FiniteDimensional.completeSpace 𝕜 H
   let B : H →L[𝕜] H := algebraMap 𝕜 (H →L[𝕜] H) μ - A
   have hinj : Function.Injective B := by
     intro u v huv
@@ -77,7 +77,7 @@ theorem norm_starProjection_eigenspace_ball_sub_le (A : H →L[ℂ] H)
     (hclose : ‖A - P.starProjection‖ ≤ 1 / 4) :
     ‖(⨆ μ ∈ ball (1 : ℂ) (1 / 2), Module.End.eigenspace A.toLinearMap μ).starProjection -
       P.starProjection‖ ≤ 4 * ‖A - P.starProjection‖ := by
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have hg {z : ℂ} (hz : z ∈ sphere (1 : ℂ) (1 / 2)) : 1 / 2 ≤ min ‖z‖ ‖z - 1‖ := by
     rw [Metric.mem_sphere, dist_eq_norm] at hz
     have hn := norm_sub_norm_le (1 : ℂ) z

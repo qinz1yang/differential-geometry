@@ -154,6 +154,7 @@ theorem exists_vertex_carrier_balls
   let F := {s : SimplexIndex 𝒦 3 // ¬ Incident w.1 s.1}
   let B : Set M₁ := U \ ⋃ s : F, simplexBody 𝒦 s.1.1
   have hB : IsOpen B := by
+    change IsOpen (U ∩ (⋃ s : F, simplexBody 𝒦 s.1.1)ᶜ)
     apply hU.inter_preimage_val_iff.mp
     change IsOpen ((Subtype.val : U → M₁) ⁻¹' ⋃ s : F, simplexBody 𝒦 s.1.1)ᶜ
     rw [preimage_iUnion]

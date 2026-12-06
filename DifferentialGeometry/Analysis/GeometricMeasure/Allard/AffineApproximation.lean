@@ -469,7 +469,7 @@ theorem integral_tilt_le_height_add_l1_meanCurvature {V : Varifold n U} {H : E �
             fun z hz => by rw [hζ1 z.1 hz.1]; ring
       _ ≤ _ :=
           setIntegral_mono_set hzg (ae_of_all _ fun z => mul_nonneg (sq_nonneg _) (hg0 z.2))
-            (prod_mono (closedBall_subset_closedBall (by linarith)) subset_rfl).eventuallyLE
+            (prod_mono (closedBall_subset_closedBall (by linarith)) subset_rfl).eventuallySubset
   have hId : ∫ x in closedBall ξ ρ, infDist (x - ξ) (T.toSubmodule : Set E) ^ 2 ∂V.weight =
       ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight := by
     congr 1
@@ -743,7 +743,7 @@ private theorem exists_tilt_le_height_add_scaledLpNorm : ∀ (n ℓ : ℕ), 1 �
       have key := eLpNorm'_le_eLpNorm'_mul_rpow_measure_univ
         (μ := V.weight.restrict (closedBall ξ σ)) (f := fun x => ‖H x‖) one_pos
         (by linarith : (1 : ℝ) ≤ p) hg
-      simp only [eLpNorm'_eq_lintegral_enorm, enorm_norm, ENNReal.rpow_one, div_one,
+      simp only [eLpNorm'_eq_lintegral_eNorm, eNorm_norm, ENNReal.rpow_one, div_one,
         Measure.restrict_apply_univ] at key
       rw [← hA_def] at key
       have hR : A ^ (1 / p) * V.weight (closedBall ξ σ) ^ (1 - 1 / p) ≠ ⊤ :=

@@ -283,7 +283,7 @@ theorem IsBridgeDisk.exists_conical_endpoint_model
   obtain ⟨q, hq, hBC, hbase, _, _, _⟩ := hcopy
   have hAB : A ⊆ B := by
     rw [← hbase]
-    exact (image_mono (fun _ hz => hz.1)).trans hq.image_eq.subset
+    exact (image_mono (fun _ hz => by exact hz.1)).trans hq.image_eq.subset
   have hxβ : x ∈ B ∩ frontier C := ⟨hAB hxA, hxfront⟩
   obtain ⟨T, hTfin, hCT, hTC, hTB, hTA, hTβ, _, _, hxT⟩ :=
     h.exists_compatible_triangulation hC.isPolyhedron hxβ
@@ -474,7 +474,7 @@ theorem IsBridgeDisk.exists_local_equivalence_at_endpoints
     intro i
     fin_cases i <;> dsimp [P]
     · exact coneSet_mono x hDS
-    · exact coneSet_mono x (((image_mono (fun _ hz => hz.1)).trans hr.image_eq.subset).trans hDS)
+    · exact coneSet_mono x (((image_mono (fun _ hz => by exact hz.1)).trans hr.image_eq.subset).trans hDS)
     · exact coneSet_mono x (hJD.trans hDS)
     · exact segment_subset_coneSet_of_mem x (hDS (hJD (hη.bijOn.mapsTo (by norm_num))))
     · exact segment_subset_coneSet_of_mem x (hDS (hJD (hη.bijOn.mapsTo (by norm_num))))
@@ -540,7 +540,7 @@ theorem IsBridgeDisk.exists_local_equivalence_at_frontier
     intro i
     fin_cases i <;> dsimp [P]
     · exact coneSet_mono x hDS
-    · exact coneSet_mono x (((image_mono (fun _ hz => hz.1)).trans hr.image_eq.subset).trans hDS)
+    · exact coneSet_mono x (((image_mono (fun _ hz => by exact hz.1)).trans hr.image_eq.subset).trans hDS)
     · exact coneSet_mono x (hJD.trans hDS)
     · exact union_subset
         (segment_subset_coneSet_of_mem x (hDS (hJD (hη.bijOn.mapsTo (by norm_num)))))

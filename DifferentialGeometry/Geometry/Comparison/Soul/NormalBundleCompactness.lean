@@ -35,7 +35,7 @@ theorem tangentSquaredLength_contMDiff (g : SmoothRiemannianMetric I M) :
       (g.contMDiff.comp (Bundle.contMDiff_proj (TangentSpace I)))
       contMDiff_id contMDiff_id
   intro z
-  exact (Bundle.contMDiffAt_totalSpace.mp (happ z)).2
+  exact (Bundle.contMDiffAt_totalSpace_iff.mp (happ z)).2
 
 theorem exists_tangent_radius_subset_of_isOpen
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K)

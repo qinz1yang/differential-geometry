@@ -21,6 +21,7 @@ public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 @[expose] public section
 

@@ -1575,7 +1575,7 @@ private lemma chartExpCoord_localInverse (g : SmoothRiemannianMetric I M) (p : M
   let ψ : E → E := hcd.localInverse hfd' hn
   have hψ0 : ψ (Φ 0) = 0 := hcd.localInverse_apply_image hfd' hn
   have hleft : ∀ᶠ x in 𝓝 (0 : E), ψ (Φ x) = x := by
-    have h := (hcd.hasStrictFDerivAt' hfd' hn).eventually_left_inverse
+    have h := (hcd.hasStrictFDerivAt hfd' hn).eventually_left_inverse
     change ∀ᶠ x in 𝓝 (0 : E), ψ (Φ x) = x at h
     exact h
   have hψ_cont0 : ContinuousAt ψ (Φ 0) := by

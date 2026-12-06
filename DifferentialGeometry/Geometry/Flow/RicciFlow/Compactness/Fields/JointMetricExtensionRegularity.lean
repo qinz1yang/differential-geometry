@@ -81,7 +81,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       (fun p : Real × E =>
         chartGramOnE (I := I)
           (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j p.2) q := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2

@@ -330,7 +330,7 @@ theorem metricSpray_contDiffOn
     raisedOp_smooth hU hg_cd hg_co
   have hdiag : ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun q : E × E => R q.1 q.2 q.2) (U ×ˢ Set.univ) :=
-    (((hR.comp contDiffOn_fst (fun q hq => hq.1)).clm_apply
+    (((hR.comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd)
   change ContDiffOn Real (∞ : WithTop ℕ∞)
     (fun q : E × E => (q.2, -raisedKoszulOp (g q.1) (fderiv Real g q.1) q.2 q.2))
@@ -362,11 +362,11 @@ theorem metricSpray_convergence
   have hdiag := raisedDiag_convergence hU hR_cd hRInf_cd hR_convergence
   have hdiag_cd : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun q : E × E => R n q.1 q.2 q.2) (U ×ˢ Set.univ) :=
-    fun n => ((((hR_cd n).comp contDiffOn_fst (fun q hq => hq.1)).clm_apply
+    fun n => ((((hR_cd n).comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd)
   have hdiagInf_cd : ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun q : E × E => RInf q.1 q.2 q.2) (U ×ˢ Set.univ) :=
-    (((hRInf_cd.comp contDiffOn_fst (fun q hq => hq.1)).clm_apply
+    (((hRInf_cd.comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd)
   let negCLM : E →L[Real] E := -(ContinuousLinearMap.id Real E)
   have hneg := mapCInfConvergence_clm (hU.prod isOpen_univ) negCLM hdiag

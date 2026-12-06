@@ -22,7 +22,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
@@ -70,7 +70,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [BoundarylessManifold I M] in
 theorem norm_ccHs_eq_smoothHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)

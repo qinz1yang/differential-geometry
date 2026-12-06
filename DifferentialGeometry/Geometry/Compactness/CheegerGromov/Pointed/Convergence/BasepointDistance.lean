@@ -47,7 +47,7 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
     (hblim : Tendsto b atTop (𝓝 d)) (q : Q.M)
     (hq : Tendsto (fun i => (F.partialDiffeomorph i).symm (gamma i (b i))) atTop (𝓝 q)) :
     (riemannianEDistOf Q.metric Q.basepoint q).toReal = d := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace Q.M := ChartedSpace.locallyCompactSpace H Q.M
   let M := fun i => (X.obj (chi i)).M

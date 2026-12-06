@@ -735,7 +735,7 @@ theorem rawBundleEndomorphismConnLap_isSymmetric_of_eventually
       V x →L[ℝ] V x) : V x →ₗ[ℝ] V x).IsSymmetric := by
   let : ∀ y, FiniteDimensional ℝ (V y) :=
     fun y => VectorBundle.finiteDimensional ℝ F V y
-  let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.complete ℝ (V y)
+  let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.completeSpace ℝ (V y)
   obtain ⟨U, hU, hUopen, hxU⟩ := mem_nhds_iff.mp hA
   have h := rawBundleConnLap_mem_of_isCovariantlyInvariant g
     (HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov)

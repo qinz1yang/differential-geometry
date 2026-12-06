@@ -1,3 +1,5 @@
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
@@ -8,6 +10,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Module.ULift
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Augmentation
 public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Algebra.Module.BigOperators
 
 @[expose] public section
 

@@ -129,7 +129,7 @@ theorem ae_chartEccentricity_conjugacy (g h : IsometryGroup m)
       DerivativeEccentricity.chartEccentricity F (chartAction g x) =
         DerivativeEccentricity.chartEccentricity F x := by
   filter_upwards [ae_fderiv_conjugacy g h ψ F hF heq hdiff, hinverse,
-    (quasiMeasurePreserving_chartAction g).ae hinverse] with x hchain hix higx
+    (quasiMeasurePreserving_chartAction g).2.ae hinverse] with x hchain hix higx
   exact DerivativeEccentricity.eccentricity_conjugacy _ _ _ _ _ _ _ _
     hix.2 higx.1
     (inverse_fderiv_chartAction g hchain.1) (fderiv_inverse_chartAction g hchain.1)

@@ -42,7 +42,7 @@ theorem contMDiffOn_tensor0SProduct_section
   classical
   intro p₀ hp₀
   let x₀ := b p₀
-  rw [_root_.Bundle.contMDiffWithinAt_totalSpace]
+  rw [_root_.Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨(hb p₀).contMDiffWithinAt, ?_⟩
   let eY := trivializationAt (Tensor0SBundle.Tensor0SModel p ℝ E)
     (fun z : M => Tensor0SBundle.Tensor0SSpace p I z) x₀
@@ -50,10 +50,10 @@ theorem contMDiffOn_tensor0SProduct_section
     (fun z : M => Tensor0SBundle.Tensor0SSpace q I z) x₀
   let eT := trivializationAt (Tensor0SBundle.Tensor0SModel (p + q) ℝ E)
     (fun z : M => Tensor0SBundle.Tensor0SSpace (p + q) I z) x₀
-  have hY' := (_root_.Bundle.contMDiffWithinAt_totalSpace
+  have hY' := (_root_.Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SBundle.Tensor0SModel p ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace p I z)).mp (hY p₀ hp₀)
-  have hK' := (_root_.Bundle.contMDiffWithinAt_totalSpace
+  have hK' := (_root_.Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SBundle.Tensor0SModel q ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace q I z)).mp (hK p₀ hp₀)
   have hCombine : ContMDiffWithinAt IP 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + q) ℝ E) ∞

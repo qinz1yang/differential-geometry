@@ -7,6 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 public section
 

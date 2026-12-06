@@ -178,7 +178,7 @@ theorem hasDerivAt_integral_sqrt (Φ : ℝ → ℝ → ℝ) {L s₀ ε : ℝ}
       LipschitzOnWith C₀.toNNReal (fun s => Real.sqrt (G (s, t)))
         (Set.Ioo (s₀ - δ) (s₀ + δ)) := by
     intro t ht
-    apply Convex.lipschitzOnWith_of_nnnorm_deriv_le (𝕜 := ℝ) _ _ (convex_Ioo _ _)
+    apply Convex.lipschitzOnWith_of_nnNorm_deriv_le (𝕜 := ℝ) _ _ (convex_Ioo _ _)
     · intro s hs
       have hsK : s ∈ Set.Icc (s₀ - δ) (s₀ + δ) := ⟨le_of_lt hs.1, le_of_lt hs.2⟩
       have htI : t ∈ Set.Icc 0 L := ⟨le_of_lt ht.1, le_of_lt ht.2⟩

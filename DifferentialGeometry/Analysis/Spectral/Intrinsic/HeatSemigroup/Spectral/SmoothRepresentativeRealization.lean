@@ -26,8 +26,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Data.Finset.SDiff
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas

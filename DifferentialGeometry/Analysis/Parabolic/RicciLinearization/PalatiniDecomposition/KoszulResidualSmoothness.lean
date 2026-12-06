@@ -38,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 
 def koszulCovGradRaw (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) :
@@ -1058,12 +1058,12 @@ private theorem palatiniTensorProdField_jointContMDiffOn (m k : ℕ) {S : Set �
         (tensorProdWithCLM (I := I) m k p.1 (P p) (Q p)))
       ((Set.univ : Set M) ×ˢ S) := by
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
-  have hP' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel m ℝ E)
+  have hP' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SModel m ℝ E)
     (E := fun z : M => Tensor0SSpace m I z)).mp (hP p₀ hp₀)
-  have hQ' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel k ℝ E)
+  have hQ' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SModel k ℝ E)
     (E := fun z : M => Tensor0SSpace k I z)).mp (hQ p₀ hp₀)
   have h_combine : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
       𝓘(ℝ, Tensor0SModel (m + k) ℝ E) ∞

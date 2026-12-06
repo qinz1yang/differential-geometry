@@ -68,7 +68,7 @@ private theorem exists_injOn_nhds_of_immersion {Φ : (Fin d → ℝ) → M} {W K
     have hinjy : Function.Injective (fderiv ℝ (e ∘ Φ) y) := (hiff y hyW₁).mpr (himm y hy)
     have hcd : ContDiffAt ℝ 1 (e ∘ Φ) y := hg.contDiffAt (hW₁o.mem_nhds hyW₁)
     have hstrict : HasStrictFDerivAt (e ∘ Φ) (fderiv ℝ (e ∘ Φ) y) y :=
-      hcd.hasStrictFDerivAt one_ne_zero
+      hcd.hasStrictFDerivAt_fderiv one_ne_zero
     obtain ⟨A, hA0, hA⟩ :=
       ((fderiv ℝ (e ∘ Φ) y : (Fin d → ℝ) →ₗ[ℝ] (Fin n → ℝ))).injective_iff_antilipschitz.mp hinjy
     obtain ⟨s, hs, hsapprox⟩ :=
@@ -106,7 +106,7 @@ private theorem exists_injOn_nhds_of_immersion {Φ : (Fin d → ℝ) → M} {W K
   have hNo : IsOpen N := by
     refine (isOpen_biUnion fun y hy => (hVo y hy).prod (hVo y hy)).union ?_
     refine ContinuousOn.isOpen_inter_preimage ?_ (hW.prod hW) isClosed_diagonal.isOpen_compl
-    exact (hΦc.comp continuousOn_fst (fun p hp => hp.1)).prodMk
+    exact (hΦc.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk
       (hΦc.comp continuousOn_snd (fun p hp => hp.2))
   have hKN : K ×ˢ K ⊆ N := by
     rintro ⟨a, b⟩ ⟨ha, hb⟩

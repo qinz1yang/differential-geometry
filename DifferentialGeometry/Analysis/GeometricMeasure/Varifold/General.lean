@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.Measure.WithDensityFinite
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 @[expose] public section
 

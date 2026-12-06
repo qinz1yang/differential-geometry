@@ -60,7 +60,7 @@ theorem wkpNorm_chartPushed_eq_zero_of_wkpNormChartWithPartition_eq_zero
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M) ρ β u)
         (chartTargetEuclid (I := I) (M := M) β) = 0 := h
-  exact ENNReal.tsum_eq_zero.mp h_def α
+  exact tsum_eq_zero_iff.mp h_def α
 
 omit [IsManifold I ∞ M] in
 theorem wkpNormChartWithPartition_eq_zero_iff
@@ -78,7 +78,7 @@ theorem wkpNormChartWithPartition_eq_zero_iff
       (I := I) (M := M) ρ h α
   · intro h
     unfold wkpNormChartWithPartition
-    exact (ENNReal.tsum_eq_zero (f := fun α =>
+    exact (tsum_eq_zero_iff (f := fun α =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M) ρ α u)

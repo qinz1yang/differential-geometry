@@ -181,7 +181,7 @@ theorem h1_lp6_fiber_rs
         simpa only [Pi.smul_apply, smul_eq_mul] using hpoint x
       _ = ENNReal.ofReal (Real.sqrt Cr) *
           eLpNorm (fun x => ∑ q ∈ K, |comp q x|) 6 μ := by
-        rw [eLpNorm_const_smul, Real.enorm_eq_ofReal (Real.sqrt_nonneg _)]
+        rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal (Real.sqrt_nonneg _)]
   have hsum_eLp :
       eLpNorm (fun x => ∑ q ∈ K, |comp q x|) 6 μ ≤
         ∑ q ∈ K, eLpNorm (fun x => |comp q x|) 6 μ := by
@@ -238,7 +238,7 @@ theorem h1_lp6_fiber_rs
     ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _)
       (Finset.sum_nonneg (fun q _ => hCa q.1.1))),
-    ENNReal.coe_toReal, coe_nnnorm] at hreal
+    ENNReal.coe_toReal, coe_nnNorm] at hreal
   simpa only [fiber, μ] using hreal
 
 end DifferentialGeometry.Analysis.Parabolic.TensorSpectral

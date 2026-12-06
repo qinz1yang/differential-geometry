@@ -25,7 +25,7 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -179,7 +179,7 @@ theorem eigenvector_componentLpLimit_perK_from_uniform_β
       (I := I) (M := M) g r s N CN eN hCN_bd α P K' hK' i
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step1 :
       ENNReal.ofReal i.fst.val *
@@ -290,7 +290,7 @@ theorem eigenvector_partialLpLimit_perK_from_uniform_β
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro K' hK' i P k
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -415,7 +415,7 @@ theorem eigenvector_partialLpLimit_perK_from_uniform_β
       (I := I) (M := M) g r s N CN eN hCN_bd α P (K' + 1) hK' i
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step_chain :
       ENNReal.ofReal i.fst.val *
@@ -528,7 +528,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
                   (tensorResolventL2_isCompactOperator (I := I) (M := M)
                     g r s) i‖ := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set d : ℕ := Module.finrank ℝ E with hd_def
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -820,7 +820,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
     exact mul_le_mul_of_nonneg_left h_double_sum_le (zero_le)
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step_chain :
       ENNReal.ofReal i.fst.val *

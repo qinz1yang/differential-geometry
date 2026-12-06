@@ -311,7 +311,7 @@ theorem initialConnectionDifferenceBound_of_solution_regular_window
       refine ContinuousOn.intervalIntegrable ?_
       rw [Set.uIcc_of_le ht.1.le]
       exact (continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
-        (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y).sqrt)
+        (fun s hs => by exact hreg ⟨hs.1, hs.2.trans ht.2⟩) y).sqrt)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
@@ -345,7 +345,7 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
         (Set.Icc 0 t) := by
     intro t ht y
     exact continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
-      (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y
+      (fun s hs => by exact hreg ⟨hs.1, hs.2.trans ht.2⟩) y
   exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight (I := I) S hS
     (hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
     (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hcurv hr₁ hCconn

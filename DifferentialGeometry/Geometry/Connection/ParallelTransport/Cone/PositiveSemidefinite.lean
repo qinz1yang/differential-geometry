@@ -246,7 +246,7 @@ theorem twoTensorLeftKernel_map_parallelTransportBetween [I.Boundaryless]
   convert DifferentialGeometry.Geometry.Metric.twoTensorLeftKernel_map_linearEquiv
       (I := I) (M := M) A
       (parallelTransportLinearEquivBetween (I := I) g γ hγ hab) using 2
-  all_goals rfl
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem twoTensorNullSpace_finrank_eq_parallelTransportBetween [I.Boundaryless]

@@ -38,7 +38,7 @@ private lemma sq_eLpNorm_two_eq_ofReal_integral_sq
   classical
   have h_sq_lintegral :
       (eLpNorm v 2 μ) ^ 2 = ∫⁻ x, (‖v x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
       hv.aestronglyMeasurable]
     have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
@@ -53,8 +53,8 @@ private lemma sq_eLpNorm_two_eq_ofReal_integral_sq
   rw [h_sq_lintegral]
   have h_pt : ∀ x : α, (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (v x ^ 2) := by
     intro x
-    rw [← Real.enorm_eq_ofReal (sq_nonneg _)]
-    rw [show v x ^ 2 = v x * v x from by ring, enorm_mul]
+    rw [← Real.eNorm_eq_ofReal (sq_nonneg _)]
+    rw [show v x ^ 2 = v x * v x from by ring, eNorm_mul]
     rw [show (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ‖v x‖ₑ * ‖v x‖ₑ from by ring]
   rw [lintegral_congr (fun x => h_pt x)]
   have h_sq_int : Integrable (fun x => v x ^ 2) μ := by

@@ -44,7 +44,7 @@ theorem curveEnergy_terminal_le_two_mul_action_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (hab : a ≤ b) :
     curveEnergy (F.S.base.metric 0) alpha a b ≤ 2 * lRegularizedAction F.S 0 alpha a b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hE := by
     simpa only [lVelocity] using
       DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn

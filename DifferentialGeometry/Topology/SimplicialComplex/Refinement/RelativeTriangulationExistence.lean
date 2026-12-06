@@ -152,7 +152,7 @@ theorem finite_complex_relative_induction
       Q.faces ⊆ K.faces → L.faces ⊆ Q.faces → Q.faces.ncard = m → P Q := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro Q hQK hLQ hm
       by_cases hQL : Q = L
       · exact hQL ▸ hbase

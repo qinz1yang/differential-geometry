@@ -49,7 +49,7 @@ theorem exists_metric_limit_of_reparam (h : SmoothRiemannianMetric I M)
         ∀ σ, σ₀ ≤ σ → metricCovDerivNorm (I := I) q (K (θ σ)) h x ≤ B) ∧
       (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ σ, σ₀ ≤ σ → ∀ q : ℕ, q ≤ N → ∀ x : M,
         metricDerivNorm (I := I) q (K (θ σ)) kInf h x ≤ B * Real.exp (-(β * σ))) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   choose C γ hγ hC using hbd

@@ -450,7 +450,7 @@ private theorem exists_implicit_chart_fst_eq : ∀ (m k : ℕ) (G : EuclideanSpa
   have hf' : (f' : EuclideanSpace ℝ (Fin (m + k)) →L[ℝ] WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k))) = L :=
     ContinuousLinearEquiv.coe_ofBijective _ _ _
   have hstrict : HasStrictFDerivAt F (f' : EuclideanSpace ℝ (Fin (m + k)) →L[ℝ] WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k))) u₀ :=
-    hF.contDiffAt.hasStrictFDerivAt' (hf' ▸ hFL) one_ne_zero
+    hF.contDiffAt.hasStrictFDerivAt (hf' ▸ hFL) one_ne_zero
   let W : Set (EuclideanSpace ℝ (Fin (m + k))) := fderiv ℝ F ⁻¹' Set.range ContinuousLinearEquiv.toContinuousLinearMap
   have hW : IsOpen W := ContinuousLinearEquiv.isOpen.preimage (hF.continuous_fderiv one_ne_zero)
   have hu₀W : u₀ ∈ W := ⟨f', by rw [hFL.fderiv, ← hf']⟩

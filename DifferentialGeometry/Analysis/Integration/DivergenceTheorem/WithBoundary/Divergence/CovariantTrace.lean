@@ -25,7 +25,7 @@ theorem divergence_g_with_boundary_eq_divergence_metricCov [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     divergenceGWithBoundary g X x = divergence (metricCov g) X x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hleft := (divergence_g_with_boundary_contMDiff g X).continuous.continuousAt (x := x)
   have hright := (leviCivita_divergence_contMDiff g X).continuous.continuousAt (x := x)
   by_contra hne

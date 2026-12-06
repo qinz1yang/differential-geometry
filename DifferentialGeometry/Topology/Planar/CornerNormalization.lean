@@ -56,12 +56,12 @@ private noncomputable def cornerLinearEquiv (u c l : ℝ) (hc : c ≠ 0) (hl : l
     ext i
     fin_cases i <;> dsimp [Plane.mk]
     all_goals field_simp [hc, hl]
-    all_goals ring_nf
+    ring_nf
   right_inv z := by
     ext i
     fin_cases i <;> dsimp [Plane.mk]
     all_goals field_simp [hc, hl]
-    all_goals ring_nf
+    ring_nf
   map_add' z w := by
     ext i
     fin_cases i <;> simp [Plane.mk, PiLp.add_apply] <;> ring_nf
@@ -113,7 +113,7 @@ theorem exists_affine_smooth_corner_normalization
       ext i
       fin_cases i <;> dsimp [Plane.mk]
       all_goals field_simp [hc]
-      all_goals ring_nf
+      ring_nf
     · rw [he, hp]
       ext i
       fin_cases i <;> simp
@@ -139,14 +139,14 @@ theorem exists_affine_smooth_corner_normalization
       ext i
       fin_cases i <;> dsimp [Plane.mk]
       all_goals field_simp [hc, hl]
-      all_goals ring_nf
+      ring_nf
     · rw [he, hp]
       ext i
       fin_cases i <;> simp
     · rw [he, hb]
       ext i
       fin_cases i <;> dsimp [Plane.mk]
-      all_goals field_simp [hc, hl]
+      field_simp [hc, hl]
     · intro ε z
       have h := cornerLinearEquiv_smooth_profile u c (c * (v - u)) 1 ε hc.ne' hl (e₀ z)
       simpa only [e, AffineEquiv.trans_apply, LinearEquiv.coe_toAffineEquiv, hscale] using h.symm

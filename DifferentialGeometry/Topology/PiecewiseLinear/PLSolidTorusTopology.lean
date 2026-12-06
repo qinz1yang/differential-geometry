@@ -125,7 +125,7 @@ theorem isConnected_interior_space_and_compl {XK : Geometry.SimplicialComplex �
   let _ : Finite XK.faces := hfin.to_subtype
   let BX := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = BX.space := frontier_space_eq_boundaryComplex_space hX
-  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BX := isCombinatorialManifold_boundaryComplex XK hX
   have hconnB : IsConnected BX.space := hFr ▸ hc
   obtain ⟨a, ha, b, hb, hdis, hunion, -, -, hfa, hfb⟩ :=

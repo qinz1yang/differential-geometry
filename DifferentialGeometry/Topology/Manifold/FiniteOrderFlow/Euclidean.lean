@@ -23,7 +23,7 @@ theorem contMDiff_timeDependentField_of_contDiff {n : WithTop ℕ∞} {V : ℝ �
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     exact hV.contMDiff
   intro q₀
-  apply Bundle.contMDiffAt_totalSpace.2
+  apply Bundle.contMDiffAt_totalSpace_iff.2
   refine ⟨contMDiff_snd.contMDiffAt, ?_⟩
   convert! (hV' q₀) with q
   simp

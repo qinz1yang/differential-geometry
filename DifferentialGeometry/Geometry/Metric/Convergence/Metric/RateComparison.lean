@@ -33,7 +33,7 @@ theorem kInf_bounds_of_rate (g0 kInf : SmoothRiemannianMetric I M)
       metricDerivNorm q (k t) kInf g0 x ≤ B * (Tst - t) ^ β) :
     (∀ x (v : TangentSpace I x), lam / 2 * g0.inner x v v ≤ kInf.inner x v v) ∧
       ∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf g0 x ≤ B + B * (Tst - t₀) ^ β := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   constructor
   · intro x v
     set B' := max B 1 with hB'

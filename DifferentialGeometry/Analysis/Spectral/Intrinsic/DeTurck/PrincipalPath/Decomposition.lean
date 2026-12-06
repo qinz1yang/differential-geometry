@@ -43,7 +43,7 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

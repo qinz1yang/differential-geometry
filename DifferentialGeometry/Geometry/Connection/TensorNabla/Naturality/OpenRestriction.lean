@@ -71,9 +71,9 @@ noncomputable def restrictOpen0S {E : Type*} [NormedAddCommGroup E] [NormedSpace
         (Tensor0SBundle.Tensor0SSpace.toModel (δ (x : M)))
     contMDiff_toFun := by
       intro x₀
-      rw [Bundle.contMDiffAt_section]
+      rw [Bundle.contMDiffAt_section_iff]
       have hM := δ.contMDiff_toFun.contMDiffAt (x := (x₀ : M))
-      rw [Bundle.contMDiffAt_section] at hM
+      rw [Bundle.contMDiffAt_section_iff] at hM
       have hval : ContMDiffAt I I (∞ : WithTop ℕ∞) (Subtype.val : V → M) x₀ :=
         (contMDiff_subtype_val (I := I) (U := V)).contMDiffAt
       have hcomp := hM.comp x₀ hval

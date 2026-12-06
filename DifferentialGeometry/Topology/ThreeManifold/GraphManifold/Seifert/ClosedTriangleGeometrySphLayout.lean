@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.CStarAlgebra.Classes
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 
 @[expose] public section

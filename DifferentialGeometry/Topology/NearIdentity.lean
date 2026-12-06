@@ -5,8 +5,8 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.UniformSpace.Compact
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -26,7 +26,7 @@ theorem inj_of_uniform_close
     {α : Type*} [UniformSpace α] [CompactSpace α]
     (U : α → Set α) (hU : ∀ x, U x ∈ 𝓝 x) :
     ∃ V ∈ 𝓤 α, ∀ (f : α → α),
-      (∀ x, f x ∈ ball x V) →
+      (∀ x, (x, f x) ∈ V) →
       (∀ z, Set.InjOn f (U z)) → Function.Injective f := by
   obtain ⟨W, hW, hcover⟩ :=
     lebesgue_number_lemma_nhds (K := (Set.univ : Set α))
@@ -37,33 +37,34 @@ theorem inj_of_uniform_close
   let : SetRel.IsSymm V := hVsymm
   obtain ⟨z, hz⟩ := hcover x (Set.mem_univ x)
   apply hinj z
-  · exact hz (mem_ball_self x hW)
+  · exact hz (SetRel.mem_ball.mpr (refl_mem_uniformity hW))
   · apply hz
     apply hVV
-    apply mem_ball_comp (hclose x)
-    rw [hxy]
-    exact (mem_ball_symmetry (V := V)).mp (hclose y)
+    refine SetRel.prodMk_mem_comp (hclose y) ?_
+    rw [← hxy]
+    exact SetRel.symm V (hclose x)
   · exact hxy
 
 theorem surj_of_uniform_close
     {α : Type*} [UniformSpace α] [CompactSpace α]
     [LocallyConnectedSpace α] :
     ∃ V ∈ 𝓤 α, ∀ (f : α → α),
-      (∀ x, f x ∈ ball x V) →
+      (∀ x, (x, f x) ∈ V) →
       IsClopen (Set.range f) → Function.Surjective f := by
   have hcomponent : ∀ x : α, connectedComponent x ∈ 𝓝 x := fun x =>
     isOpen_connectedComponent.mem_nhds mem_connectedComponent
   obtain ⟨V, hV, hcover⟩ :=
     lebesgue_number_lemma_nhds (K := (Set.univ : Set α))
       isCompact_univ (fun x _ => hcomponent x)
-  refine ⟨V, hV, ?_⟩
+  refine ⟨SetRel.inv V, symm_le_uniformity hV, ?_⟩
   intro f hclose hrange
   rw [← Set.range_eq_univ]
   apply Set.eq_univ_of_forall
   intro x
   obtain ⟨z, hz⟩ := hcover x (Set.mem_univ x)
-  have hx : x ∈ connectedComponent z := hz (mem_ball_self x hV)
-  have hfx : f x ∈ connectedComponent z := hz (hclose x)
+  have hx : x ∈ connectedComponent z := hz (SetRel.mem_ball.mpr (refl_mem_uniformity hV))
+  have hfx : f x ∈ connectedComponent z :=
+    hz (SetRel.mem_ball.mpr (SetRel.mem_inv.mp (hclose x)))
   have hsame : connectedComponent z = connectedComponent (f x) :=
     connectedComponent_eq hfx
   have hx' : x ∈ connectedComponent (f x) := hsame ▸ hx
@@ -74,17 +75,17 @@ theorem bij_of_uniform_close
     [LocallyConnectedSpace α]
     (U : α → Set α) (hU : ∀ x, U x ∈ 𝓝 x) :
     ∃ V ∈ 𝓤 α, ∀ (f : α → α),
-      (∀ x, f x ∈ ball x V) →
+      (∀ x, (x, f x) ∈ V) →
       (∀ z, Set.InjOn f (U z)) →
       IsClopen (Set.range f) → Function.Bijective f := by
   obtain ⟨Vinj, hVinj, hinj⟩ := inj_of_uniform_close U hU
   obtain ⟨Vsurj, hVsurj, hsurj⟩ := surj_of_uniform_close (α := α)
   refine ⟨Vinj ∩ Vsurj, inter_mem hVinj hVsurj, ?_⟩
   intro f hclose hlocal hrange
-  have hclose_inj : ∀ x, f x ∈ ball x Vinj := fun x =>
-    ball_inter_left x Vinj Vsurj (hclose x)
-  have hclose_surj : ∀ x, f x ∈ ball x Vsurj := fun x =>
-    ball_inter_right x Vinj Vsurj (hclose x)
+  have hclose_inj : ∀ x, (x, f x) ∈ Vinj := fun x =>
+    Set.mem_of_mem_inter_left (hclose x)
+  have hclose_surj : ∀ x, (x, f x) ∈ Vsurj := fun x =>
+    Set.mem_of_mem_inter_right (hclose x)
   exact ⟨hinj f hclose_inj hlocal, hsurj f hclose_surj hrange⟩
 
 theorem eventually_bijective

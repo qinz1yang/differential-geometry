@@ -192,7 +192,7 @@ theorem volumeMeasure_restrict_le
             ∫⁻ x, ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → Real) x) *
                 s.indicator F x
               ∂(chartLocalMeasure (I := I) g x₀) := by
-        refine ENNReal.tsum_le_tsum fun x₀ ↦ ?_
+        refine tsum_le_tsum fun x₀ ↦ ?_
         have hlocal := chart_setLIntegral_le (I := I) (M := M) g h x₀
           (Real.sqrt (Q ^ Module.finrank Real E)) (Real.sqrt_nonneg _)
           hs (fun x hx hxs ↦
@@ -207,7 +207,7 @@ theorem volumeMeasure_restrict_le
   have h := hlin (Set.indicator t (1 : M → ℝ≥0∞))
     (measurable_const.indicator ht)
   rw [lintegral_indicator_one ht, lintegral_indicator_one ht] at h
-  simpa only [Measure.smul_apply, smul_eq_mul] using h
+  simpa only [smul_apply, smul_eq_mul] using h
 
 theorem volumeMeasure_le
     (g h : SmoothRiemannianMetric I M) {Q : Real} (hQ : 0 < Q)

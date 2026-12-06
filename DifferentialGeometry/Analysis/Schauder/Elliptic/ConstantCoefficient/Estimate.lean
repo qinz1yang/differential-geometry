@@ -260,7 +260,7 @@ theorem laplacian_schauder_estimate
     eContDiffHolderGaugeOn 2 alpha Set.univ (u : V → F) ≤
       laplacianSchauderConst (V := V) alpha K B u := by
   have hulip : LipschitzWith ‖du‖₊ (u : V → F) := by
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · exact fun x ↦ (hu x).differentiableAt
     · intro x
       rw [(hu x).fderiv]

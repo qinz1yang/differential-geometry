@@ -216,7 +216,7 @@ theorem eLpNorm_graphDiffusionCoefficient_derivative_sub_le
       eLpNorm_add_le hl
     _ ≤ _ := by
       rw [eLpNorm_const_smul, eLpNorm_const_smul,
-        Real.enorm_eq_ofReal hA, Real.enorm_eq_ofReal hB]
+        Real.eNorm_eq_ofReal hA, Real.eNorm_eq_ofReal hB]
       exact add_le_add (mul_le_mul_right (hnorm _) _) (mul_le_mul_right (hnorm _) _)
 
 theorem eLpNorm_deriv_graphDiffusionCoefficient_sub_le

@@ -113,7 +113,7 @@ theorem ae_tendsto_outerRelativeDensityQuotient_rnDeriv
   intro r
   simp only [outerRelativeDensityQuotient, Measure.toOuterMeasure_apply]
   rw [← withDensity_apply _ measurableSet_closedBall, ← ENNReal.add_div,
-    ← Measure.add_apply, ← μ.haveLebesgueDecomposition_add ν]
+    ← add_apply, ← μ.haveLebesgueDecomposition_add ν]
 
 theorem ae_outerRelativeDensityQuotient_tendsto_rnDeriv
     (μ ν : OuterMeasure X) (hμ : OuterMeasure.IsBorelRegular μ)
@@ -276,7 +276,7 @@ private theorem density_decomposition_of_singular_separator
       rw [Measure.rnDeriv_add_singularPart, hμ.toBorelMeasure_apply_all]
     _ = (∫⁻ x in A, hμ.toBorelMeasure.rnDeriv hν.toBorelMeasure x ∂hν.toBorelMeasure) +
         (OuterMeasure.restrict Z μ) A := by
-      rw [Measure.add_apply, withDensity_apply _ hA, hsing, Measure.restrict_apply hA,
+      rw [add_apply, withDensity_apply _ hA, hsing, Measure.restrict_apply hA,
         hμ.toBorelMeasure_apply_all, OuterMeasure.restrict_apply]
     _ = _ := congrArg (· + (OuterMeasure.restrict Z μ) A)
       (lintegral_congr_ae (ae_restrict_of_ae heq.symm))

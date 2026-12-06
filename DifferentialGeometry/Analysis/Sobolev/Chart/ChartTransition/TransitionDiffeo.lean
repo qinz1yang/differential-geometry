@@ -57,7 +57,7 @@ lemma toFun_preimage_null
     (volume) (Φ.invFun_smooth.differentiable (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).differentiableOn hs
 
 lemma toFun_quasiMeasurePreserving :
-    MeasureTheory.Measure.QuasiMeasurePreserving Φ.toFun
+    Measurable Φ.toFun ∧ MeasureTheory.QuasiMeasurePreserving Φ.toFun
       (volume.restrict Ω) (volume.restrict Ω') := by
   exact DifferentialGeometry.Integral.Measure.quasiMeasurePreserving_of_measurable_of_differentiable_leftInverse
     (d := d) (Ω := Ω) (Ω' := Ω')
@@ -414,7 +414,7 @@ private lemma SmoothDiffeoBoundedAtOrder.eLpNorm_iterWeakPartial_comp_le
     funext x; simp [Pi.smul_apply, smul_eq_mul]
   rw [h_smul_eq, eLpNorm_const_smul]
   have hConst_norm : (‖Const‖ₑ : ℝ≥0∞) = ENNReal.ofReal Const :=
-    Real.enorm_of_nonneg hConst_nonneg
+    Real.eNorm_of_nonneg hConst_nonneg
   rw [hConst_norm]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   have h_pointwise_eq : (fun x => ∑ n ∈ Finset.range (k + 1),

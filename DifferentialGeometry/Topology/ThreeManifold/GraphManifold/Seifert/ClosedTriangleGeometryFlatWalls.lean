@@ -239,7 +239,7 @@ theorem ne_vertexTwo_of_mem_intT {z : ℂ} (hz : z ∈ intT σ) : z ≠ σ.verte
 theorem map_nhds_f {z : ℂ} (hz : z ∈ D.U) (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     Filter.map D.f (𝓝 z) = 𝓝 (D.f z) := by
   have hcd : ContDiffAt ℝ ∞ D.f z := D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hz)
-  have hs : HasStrictFDerivAt D.f (fderiv ℝ D.f z) z := hcd.hasStrictFDerivAt (by simp)
+  have hs : HasStrictFDerivAt D.f (fderiv ℝ D.f z) z := hcd.hasStrictFDerivAt_fderiv (by simp)
   have hdet := det_fderiv_pos' D hz h1 h2
   have hu : IsUnit ((fderiv ℝ D.f z : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) :=
     (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hdet.ne')

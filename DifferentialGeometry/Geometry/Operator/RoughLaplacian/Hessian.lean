@@ -121,7 +121,7 @@ theorem duSec_apply_vec (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) 
 theorem covStep_duSec_apply_vec (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (y : M) (v w : TangentSpace I y) :
     covStep g 1 (duSec f hf) y ![v, w] = hessFun g f y v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have e : (![v, w] : Fin 2 → TangentSpace I y) = vec2 v w := by
     funext i; fin_cases i <;> rfl
   rw [e]

@@ -36,7 +36,7 @@ public import Mathlib.CategoryTheory.Abelian.CommSq
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Maps
-public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Order.SuccPred.Fin
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus

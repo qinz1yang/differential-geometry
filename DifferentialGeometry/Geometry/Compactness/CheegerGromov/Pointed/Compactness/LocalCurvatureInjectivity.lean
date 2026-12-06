@@ -179,7 +179,7 @@ theorem exists_canonical_metric_compact_limit_with_source_geometry_of_local_curv
        (∀ n, IsCompact (closure (P.maps.source n))) ∧
        (∀ n, IsConnected (P.maps.source n)) ∧
        ∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨phi, hphi, hpair⟩ :=
     exists_subsequence_pairwise_metric_approximation_of_local_curvature_injectivity_on_balls X hcomplete hconn hjets hinj
   apply exists_canonical_metric_compact_limit_with_source_geometry_of_hasSubsequencePairwiseApproximateIsometries

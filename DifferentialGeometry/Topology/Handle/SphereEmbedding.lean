@@ -26,8 +26,8 @@ import all Mathlib.Analysis.Normed.Module.Convex
 import all Mathlib.Analysis.Normed.Module.RCLike.Real
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

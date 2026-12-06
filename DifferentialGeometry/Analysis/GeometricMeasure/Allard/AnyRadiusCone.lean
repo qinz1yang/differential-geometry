@@ -392,7 +392,7 @@ private theorem key : ∀ (n : ℕ), 1 ≤ n → ∀ (p : ℝ), (n : ℝ) < p �
               mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
           _ = b * σ * (‖H x‖ * K b y σ x) := by ring
       have hHol := ENNReal.lintegral_mul_le_Lp_mul_Lq ν hpq (f := fun x => ‖H x‖ₑ)
-        (g := fun x => ENNReal.ofReal (K b y σ x * 1)) hHmν.enorm
+        (g := fun x => ENNReal.ofReal (K b y σ x * 1)) hHmν.eNorm
         ((hKc b y σ).measurable.mul_const 1).ennreal_ofReal.aemeasurable
       have hq : ∫⁻ x, ENNReal.ofReal (K b y σ x * 1) ^ p.conjExponent ∂ν ≤
           ENNReal.ofReal (∫ x, K b y σ x * 1 ∂ν) := by
@@ -1504,7 +1504,7 @@ theorem conical_height_bound_of_allardBounds
   have hball : ∀ (c : Amb n ℓ) (t : ℝ), V'.weight (closedBall c t) =
       (ENNReal.ofReal (R ^ n))⁻¹ * V.weight (closedBall (R • c) (R * t)) := by
     intro c t
-    rw [hwV', Measure.smul_apply, hemb.map_apply, hpre, smul_eq_mul]
+    rw [hwV', smul_apply, hemb.map_apply, hpre, smul_eq_mul]
   have hint : ∀ r : ℝ, ∫⁻ x in closedBall (0 : Amb n ℓ) r, ‖R • H (0 + R • x)‖ₑ ∂V'.weight =
       (ENNReal.ofReal (R ^ n))⁻¹ *
         (ENNReal.ofReal R * ∫⁻ x in closedBall (0 : Amb n ℓ) (R * r), ‖H x‖ₑ ∂V.weight) := by
@@ -1515,7 +1515,7 @@ theorem conical_height_bound_of_allardBounds
     apply lintegral_congr
     intro x
     simp only [sub_zero, zero_add, smul_inv_smul₀ hRne]
-    rw [enorm_smul, Real.enorm_of_nonneg hR.le]
+    rw [eNorm_smul, Real.eNorm_of_nonneg hR.le]
   have hU' : IsOpen ((fun x : Amb n ℓ => R⁻¹ • (x - 0)) '' U) := V'.isOpen_domain
   set H' : Amb n ℓ → Amb n ℓ := fun x => R • H (0 + R • x) with hH'_def
   have hB1 : closedBall (0 : Amb n ℓ) 1 ⊆ (fun x : Amb n ℓ => R⁻¹ • (x - 0)) '' U := by

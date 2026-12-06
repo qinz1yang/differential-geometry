@@ -1266,7 +1266,7 @@ theorem holderWith_of_hasFDerivAt_of_norm_le
     (hdfnorm : ∀ x, ‖df x‖ ≤ N) :
     HolderWith (max (2 * M) N) alpha f := by
   have hlip : LipschitzWith N f := by
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · exact fun x ↦ (hf x).differentiableAt
     · intro x
       rw [(hf x).fderiv]

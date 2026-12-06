@@ -95,7 +95,7 @@ def metric : SmoothRiemannianMetric (𝓡 3) ModelCoordinates where
     (P.bilinear p) (fun v hv => (P.bilinear_apply p v v).symm ▸ P.inner_pos p v hv)
   contMDiff := by
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     convert! P.contDiff_bilinear.contMDiff.contMDiffAt using 1
     ext p v w
     simp [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates, TangentSpace]

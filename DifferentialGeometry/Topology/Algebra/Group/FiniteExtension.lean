@@ -49,21 +49,21 @@ theorem finite_commutatorSet_of_finite_centerQuotient
   exact (commutator_eq_of_central_left ha).trans (commutator_eq_of_central_right hb)
 
 theorem finite_of_finite_center_quotient_abelianization
-    [Finite (G ⧸ Subgroup.center G)] [Finite (Abelianization G)] : Finite G := by
+    [Finite (G ⧸ Subgroup.center G)] [Finite (Group.Abelianization G)] : Finite G := by
   have := finite_commutatorSet_of_finite_centerQuotient (G := G)
   have : Finite (commutator G) := inferInstance
-  have : Finite (G ⧸ commutator G) := ‹Finite (Abelianization G)›
+  have : Finite (G ⧸ commutator G) := ‹Finite (Group.Abelianization G)›
   exact Finite.of_subgroup_quotient (commutator G)
 
 theorem finite_of_finite_centralQuotient_abelianization (H : Subgroup G)
-    (hH : H ≤ Subgroup.center G) [Finite (G ⧸ H)] [Finite (Abelianization G)] : Finite G := by
+    (hH : H ≤ Subgroup.center G) [Finite (G ⧸ H)] [Finite (Group.Abelianization G)] : Finite G := by
   have : H.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   have : (Subgroup.center G).FiniteIndex := Subgroup.finiteIndex_of_le hH
   exact finite_of_finite_center_quotient_abelianization (G := G)
 
 theorem finite_of_finite_zpowersQuotient_abelianization (z : G)
     (hz : ∀ g, g * z = z * g) [Finite (G ⧸ Subgroup.zpowers z)]
-    [Finite (Abelianization G)] : Finite G := by
+    [Finite (Group.Abelianization G)] : Finite G := by
   apply finite_of_finite_centralQuotient_abelianization (Subgroup.zpowers z)
   exact Subgroup.zpowers_le.mpr (Subgroup.mem_center_iff.mpr hz)
 

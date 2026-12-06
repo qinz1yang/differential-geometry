@@ -172,7 +172,7 @@ theorem exists_compression_of_subset (hh : Topology.IsEmbedding (U.domRestrict h
       c '' Dj ⊆ Oo ∧ Oo ∩ Θ = Oo ∩ frontier (c '' vertexBallImage src f₁ w) := by
     have hcl : IsClosed (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
         Incident w'.1 s.1 ∧ w' ≠ w}, c '' vertexBallImage src f₁ w') :=
-      (hIfin.subset fun w' hw' => hw'.1).isClosed_biUnion fun w' hw' =>
+      (hIfin.subset fun w' hw' => by exact hw'.1).isClosed_biUnion fun w' hw' =>
         ((hVcell w').isCompact.image_of_continuousOn
           (c.continuousOn.mono (hVc w' hw'.1))).isClosed
     have hcTO : c '' T ∩ (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |

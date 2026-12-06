@@ -170,7 +170,7 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
     have hy300 : y ∈ ball x 300 := _root_.Metric.ball_subset_ball (by norm_num) hy
     let : InnerProductSpace ℝ (TangentSpace I y) :=
       Bundle.instInnerProductSpaceReal (E := fun z : M => TangentSpace I z) y
-    let : CompleteSpace (TangentSpace I y) := FiniteDimensional.complete ℝ _
+    let : CompleteSpace (TangentSpace I y) := FiniteDimensional.completeSpace ℝ _
     have hχy := hχd y hy300
     have hlift := (eq_adjoint_iff _ _).mpr (edgeCoordinateGradientLift_pairing g hEnorm χ hχy)
     have hg : ‖(mvfderiv I χ y).comp (adjoint (mvfderiv I χ y)) - 1‖ < γ / 4 := by

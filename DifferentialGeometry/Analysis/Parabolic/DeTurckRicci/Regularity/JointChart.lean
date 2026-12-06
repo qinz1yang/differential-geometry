@@ -232,7 +232,7 @@ lemma gramOnE_partialDeriv_joint_contDiffOn
         (fun y hy => Set.mk_mem_prod (Set.left_mem_Icc.mpr (le_refl 0)) hy)
     exact ((hslice0.fderiv_of_isOpen hVopen (by exact_mod_cast le_top)).clm_apply
         (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m))).comp
-      contDiffOn_snd (fun q hq => hq.2) |>.congr
+      contDiffOn_snd Set.mapsTo_snd_prod |>.congr
       (fun ⟨t, y⟩ ⟨ht, _⟩ => by
         have ht0 : t = 0 := le_antisymm ht.2 ht.1; subst ht0; rfl)
   · have hUD : UniqueDiffOn ℝ S :=
@@ -506,7 +506,7 @@ private lemma param_spatial_partialDeriv_contDiffOn
         (fun y hy => Set.mk_mem_prod (Set.left_mem_Icc.mpr (le_refl 0)) hy)
     exact ((hslice0.fderiv_of_isOpen hVopen (by exact_mod_cast le_top)).clm_apply
         (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m))).comp
-      contDiffOn_snd (fun q hq => hq.2) |>.congr
+      contDiffOn_snd Set.mapsTo_snd_prod |>.congr
       (fun ⟨t, y⟩ ⟨ht, _⟩ => by
         have ht0 : t = 0 := le_antisymm ht.2 ht.1; subst ht0; rfl)
   · have hUD : UniqueDiffOn ℝ S :=

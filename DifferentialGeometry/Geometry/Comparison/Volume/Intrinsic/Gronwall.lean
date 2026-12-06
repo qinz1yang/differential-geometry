@@ -135,7 +135,7 @@ theorem intrinsicJacobi_ode
       · exact (g.pos p u hne).le
     have hVeq : g.inner q V V = g.inner p u u := by
       convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t using 1
-      all_goals rfl
+      rfl
     have hVroot :
         (Real.sqrt (g.inner q V V)) ^ 2 = g.inner p u u := by
       rw [Real.sq_sqrt]

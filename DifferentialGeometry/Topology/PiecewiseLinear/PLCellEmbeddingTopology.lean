@@ -202,7 +202,8 @@ theorem mapsTo_convexHull_of_mem_carrierFace
     rw [← ha (subset_convexHull ℝ (s : Set V) hv)]
     exact convexHull_mono (Finset.coe_subset.mpr (carrierFace_subset hvK ht hvt)) (hcarrier v hvL)
   rw [ha hxs]
-  exact convexHull_min hverts ((convex_convexHull ℝ (t : Set V)).affine_preimage a) hxs
+  exact convexHull_min (show (s : Set V) ⊆ a ⁻¹' convexHull ℝ (t : Set V) from
+    fun v hv => hverts v hv) ((convex_convexHull ℝ (t : Set V)).affine_preimage a) hxs
 
 theorem mapsTo_space_of_mem_carrierFace
     (K L : Geometry.SimplicialComplex ℝ V) (hLK : IsSubdivision L K) {f : V → V}

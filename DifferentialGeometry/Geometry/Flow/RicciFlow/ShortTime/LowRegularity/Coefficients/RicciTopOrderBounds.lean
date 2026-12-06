@@ -41,7 +41,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient_le :
@@ -99,7 +99,7 @@ theorem exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiber
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hTδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hA := ricciConnectionDifferenceDerivativeTransposedCoefficient_fiberNormSq_le (I := I) (M := M) g T hT
     hδ_lt hδ0 hTδ hδZ s hs x
   have hD := hKD g gm P hδ_le hδ0 hP htie x

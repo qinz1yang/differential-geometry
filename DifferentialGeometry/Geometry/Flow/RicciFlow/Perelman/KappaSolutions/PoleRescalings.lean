@@ -22,7 +22,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
@@ -89,7 +89,7 @@ theorem exists_ancientKappa_metric_inner_le_exp_mul_sq
       ∀ x : F.M, ∀ v : TangentSpace I x,
       (F.S.base.metric (b - s ^ 2)).inner x v v ≤
         Real.exp (C * (-b)) * (F.S.base.metric (-((c * s) ^ 2))).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K, hK, hmetric⟩ := exists_ancientKappa_metric_inner_le_exp F hF
   refine ⟨2 * K, mul_nonneg (by norm_num) hK, ?_⟩
   intro b c a hc hbound s hs x v
@@ -190,7 +190,7 @@ theorem exists_ancientKappa_redLength_baseTime_le
     (by positivity : 0 ≤ 2 * a)
   simp only [redLength, Real.sqrt_sq ha.le, Real.sqrt_sq (mul_pos hcpos ha).le]
   convert h using 1
-  first | rfl | field_simp [ha.ne', hcpos.ne']
+  field_simp [ha.ne', hcpos.ne']
 
 theorem exists_ancientKappa_redLength_shift_le
     {kappa : ℝ}

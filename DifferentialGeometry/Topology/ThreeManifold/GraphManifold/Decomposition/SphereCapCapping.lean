@@ -301,7 +301,7 @@ theorem sphereCapBallCollar_target_of_not_open (x : ClosedCell 3)
     change (0 : ℝ) < 1
     exact zero_lt_one
   have ht := sphereCapBallCollar.toOpenPartialHomeomorph.map_source hs
-  change sphereCapBallCollar.{u} (z, halfZero) ∈ sphereCapBallCollar.target at ht
+  change sphereCapBallCollar.{u} (z, halfZero) ∈ sphereCapBallCollar.{u}.target at ht
   rwa [sphereCapBallCollar_zero z, he] at ht
 
 theorem sphereCapBall_smooth (i : Fin B.sphereCount) :

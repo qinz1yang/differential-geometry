@@ -137,7 +137,7 @@ theorem scalarJacobi_mem_Icc {j k : ℝ → ℝ} {ρ Λ : ℝ} (hΛ : 0 ≤ Λ) 
     have hcl : T ∈ closure A := csInf_mem_closure hAne hAbdd
     have : (𝓝[A] T).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
     have htend : Tendsto j (𝓝[A] T) (𝓝 (j T)) :=
-      (hcT.mono fun s hs => hs.1).tendsto
+      (hcT.mono fun s hs => by exact hs.1).tendsto
     exact le_of_tendsto htend (eventually_nhdsWithin_of_forall fun s hs => hs.2)
   have hTpos : 0 < T := by
     rcases hT0.eq_or_lt with h | h
@@ -150,7 +150,7 @@ theorem scalarJacobi_mem_Icc {j k : ℝ → ℝ} {ρ Λ : ℝ} (hΛ : 0 ≤ Λ) 
       exact ⟨hT0, le_rfl⟩
     have : (𝓝[Ico 0 T] T).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
     have htend : Tendsto j (𝓝[Ico 0 T] T) (𝓝 (j T)) :=
-      (hcT.mono fun s hs => ⟨hs.1, lt_of_lt_of_le hs.2 hTρ.2.le⟩).tendsto
+      (hcT.mono fun s hs => by exact ⟨hs.1, lt_of_lt_of_le hs.2 hTρ.2.le⟩).tendsto
     exact ge_of_tendsto htend (eventually_nhdsWithin_of_forall fun s hs =>
       (hbd T hTρ.2.le hbefore s hs).1)
   linarith

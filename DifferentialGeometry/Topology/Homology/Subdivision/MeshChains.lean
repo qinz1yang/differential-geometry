@@ -58,13 +58,13 @@ private theorem affineMeshSubmodule_le_comap_subdivision {s : Set E} (hs : Conve
 
 private theorem singularSubdivision_pow_mem_affineMeshSubmodule {s : Set E} (hs : Convex ℝ s)
     (n m : ℕ) {D : ℝ} {c : (K).X n} (hc : c ∈ affineMeshSubmodule R s n D) :
-    (End.of (singularSubdivision R (TopCat.of E)) ^ m).f n c ∈
+    (End.of (singularSubdivision R (TopCat.of E)) ^ m).asHom.f n c ∈
       affineMeshSubmodule R s n (((n : ℝ) / (n + 1)) ^ m * D) := by
   induction m with
-  | zero => simpa only [pow_zero, End.one_def, HomologicalComplex.id_f,
+  | zero => simpa only [pow_zero, End.one_asHom, HomologicalComplex.id_f,
       ModuleCat.id_apply, one_mul] using hc
   | succ m hm =>
-    rw [pow_succ' (End.of (singularSubdivision R (TopCat.of E))) m, End.mul_def, HomologicalComplex.comp_f, ModuleCat.comp_apply]
+    rw [pow_succ' (End.of (singularSubdivision R (TopCat.of E))) m, End.mul_asHom, HomologicalComplex.comp_f, ModuleCat.comp_apply]
     have h := affineMeshSubmodule_le_comap_subdivision R hs n
       (((n : ℝ) / (n + 1)) ^ m * D) hm
     simpa only [Submodule.mem_comap, pow_succ', mul_assoc, singularSubdivision_f] using h
@@ -74,7 +74,7 @@ theorem exists_uniform_subdivision_mesh_threshold {s : Set E} (hs : Convex ℝ s
     ∃ N : ℕ, ∀ m ≥ N,
       ((n : ℝ) / (n + 1)) ^ m * D < ε ∧
       ∀ c ∈ affineMeshSubmodule R s n D,
-        (End.of (singularSubdivision R (TopCat.of E)) ^ m).f n c ∈
+        (End.of (singularSubdivision R (TopCat.of E)) ^ m).asHom.f n c ∈
           affineMeshSubmodule R s n (((n : ℝ) / (n + 1)) ^ m * D) := by
   have hr0 : (0 : ℝ) ≤ (n : ℝ) / (n + 1) := by positivity
   have hr1 : (n : ℝ) / (n + 1) < 1 :=

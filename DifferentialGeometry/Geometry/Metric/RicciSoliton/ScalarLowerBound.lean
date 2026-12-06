@@ -46,7 +46,7 @@ private theorem log_one_add_sq_hasDerivAt (t : Real) :
       (2 * t / (1 + t ^ 2)) t := by
   have hpoly : HasDerivAt (fun s : Real => 1 + s ^ 2) (2 * t) t := by
     convert! ((hasDerivAt_id t).pow 2).const_add 1 using 1
-    all_goals norm_num
+    norm_num
   exact hpoly.log (by positivity)
 
 private theorem deriv_deriv_log_one_add_sq (t : Real) :
@@ -60,10 +60,10 @@ private theorem deriv_deriv_log_one_add_sq (t : Real) :
   rw [hfirst]
   have hnum : HasDerivAt (fun s : Real => 2 * s) 2 t := by
     convert! (hasDerivAt_id t).const_mul 2 using 1
-    all_goals norm_num
+    norm_num
   have hden : HasDerivAt (fun s : Real => 1 + s ^ 2) (2 * t) t := by
     convert! ((hasDerivAt_id t).pow 2).const_add 1 using 1
-    all_goals norm_num
+    norm_num
   have hquot := hnum.div hden (by positivity)
   change deriv ((fun s : Real => 2 * s) / fun s => 1 + s ^ 2) t = _
   rw [hquot.deriv]
@@ -1254,10 +1254,10 @@ private theorem squared_cutoff_hasDerivAt (T t : Real) :
       (-4 * t * (T ^ 2 - t ^ 2)) t := by
   have hinner : HasDerivAt (fun s : Real => T ^ 2 - s ^ 2) (-2 * t) t := by
     convert! (hasDerivAt_const t (T ^ 2)).sub ((hasDerivAt_id t).pow 2) using 1
-    all_goals dsimp only [id]
-    all_goals ring
+    dsimp only [id]
+    ring
   convert! hinner.pow 2 using 1
-  all_goals ring
+  ring
 
 private theorem deriv_deriv_squared_cutoff (T t : Real) :
     deriv (deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2)) t =
@@ -1270,13 +1270,13 @@ private theorem deriv_deriv_squared_cutoff (T t : Real) :
   rw [hfirst]
   have hleft : HasDerivAt (fun s : Real => -4 * s) (-4) t := by
     convert! (hasDerivAt_id t).const_mul (-4) using 1
-    all_goals ring
+    ring
   have hright : HasDerivAt (fun s : Real => T ^ 2 - s ^ 2) (-2 * t) t := by
     convert! (hasDerivAt_const t (T ^ 2)).sub ((hasDerivAt_id t).pow 2) using 1
-    all_goals dsimp only [id]
-    all_goals ring
+    dsimp only [id]
+    ring
   convert! (hleft.mul hright).deriv using 1
-  all_goals ring
+  ring
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

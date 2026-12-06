@@ -257,12 +257,12 @@ theorem contMDiffOn_fixed_time_of_contMDiffOn_pullback_section
     exact ⟨e₀, inferInstance, rfl⟩⟩
   have hcoord : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) n
       (fun p => (e ⟨p, w p⟩).2) U (t, x) :=
-    (e.contMDiffWithinAt_section U hxe).mp (hw (t, x) (hsU x hx))
+    (e.contMDiffWithinAt_section_iff U hxe).mp (hw (t, x) (hsU x hx))
   have hslice : ContMDiffWithinAt I (𝓘(ℝ, ℝ).prod I) n
       (fun y : M => (t, y)) s x :=
     contMDiffWithinAt_const.prodMk contMDiffWithinAt_id
   have hcoordSlice := hcoord.comp x hslice hsU
-  apply (e₀.contMDiffWithinAt_section s hx₀).mpr
+  apply (e₀.contMDiffWithinAt_section_iff s hx₀).mpr
   convert hcoordSlice using 1
   funext y
   rfl

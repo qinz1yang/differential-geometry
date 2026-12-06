@@ -27,7 +27,7 @@ theorem exists_open_torsionFree_neighborhood_of_cylindrical_chain
       (e j '' ((univ : Set S) ×ˢ Icc (a j) (b j)))) :
     ∃ U : Set M, IsOpen U ∧
       (⋃ i, e i '' ((univ : Set S) ×ˢ Icc (a i) (b i))) ⊆ U ∧
-      PathConnectedSpace U ∧ ∀ x₀ : U, IsMulTorsionFree (FundamentalGroup U x₀) := by
+      PathConnectedSpace U ∧ ∀ x₀ : U, HasUniqueRoots (FundamentalGroup U x₀) := by
   obtain ⟨a', b', hends, hsrc, hdisj⟩ :=
     DifferentialGeometry.Topology.Compactness.exists_larger_product_chart_bands_preserving_disjointness
       e a b hab hsource (fun i j ↦ i.val + 1 < j.val) hd

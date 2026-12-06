@@ -165,7 +165,7 @@ instance alternating_contMDiff (cov : CovariantDerivative I F V)
   contMDiff := by
     constructor
     intro a ha
-    let : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     let : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
       (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
         (Module.finBasis ℝ F)).finiteDimensional_of_finite

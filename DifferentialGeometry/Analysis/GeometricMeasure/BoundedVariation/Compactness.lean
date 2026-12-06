@@ -190,7 +190,7 @@ private theorem lintegral_finite_net_of_lipschitz_approx
         congr 1; ring
       _ ≤ |w k x - w k q| + |w k q - w j q| + |w j q - w j x| := abs_add_three _ _ _
       _ ≤ η := by linarith [hT q hqT]
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal h3
   have hηm : η * m ≤ ε / 4 := by
     rw [hη, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
@@ -206,9 +206,9 @@ private theorem lintegral_finite_net_of_lipschitz_approx
       rw [Real.dist_eq, dist_eq_norm, Real.coe_toNNReal _ hΛ'0]
       exact hwΛ' i x hx y hy).continuousOn.aestronglyMeasurable hQm
   have hk : AEMeasurable (fun x ↦ ‖u k x - w k x‖ₑ) (volume.restrict Q) :=
-    ((hu k).aestronglyMeasurable.sub (hwm k)).enorm
+    ((hu k).aestronglyMeasurable.sub (hwm k)).eNorm
   have hkj : AEMeasurable (fun x ↦ ‖u k x - w k x‖ₑ + ‖w k x - w j x‖ₑ) (volume.restrict Q) :=
-    hk.add ((hwm k).sub (hwm j)).enorm
+    hk.add ((hwm k).sub (hwm j)).eNorm
   calc
     (∫⁻ x in Q, ‖u k x - u j x‖ₑ)
         ≤ ∫⁻ x in Q, (‖u k x - w k x‖ₑ + ‖w k x - w j x‖ₑ + ‖u j x - w j x‖ₑ) := by
@@ -217,8 +217,8 @@ private theorem lintegral_finite_net_of_lipschitz_approx
             ‖u k x - u j x‖ₑ = ‖(u k x - w k x) + (w k x - w j x) + (w j x - u j x)‖ₑ := by
               congr 1; ring
             _ ≤ ‖u k x - w k x‖ₑ + ‖w k x - w j x‖ₑ + ‖w j x - u j x‖ₑ :=
-              (enorm_add_le _ _).trans (add_le_add (enorm_add_le _ _) le_rfl)
-            _ = _ := by rw [enorm_sub_rev (w j x)]
+              (eNorm_add_le _ _).trans (add_le_add (eNorm_add_le _ _) le_rfl)
+            _ = _ := by rw [eNorm_sub_rev (w j x)]
     _ = (∫⁻ x in Q, ‖u k x - w k x‖ₑ) + (∫⁻ x in Q, ‖w k x - w j x‖ₑ) +
           ∫⁻ x in Q, ‖u j x - w j x‖ₑ := by
         rw [lintegral_add_left' hkj, lintegral_add_left' hk]
@@ -302,7 +302,7 @@ private theorem exists_subseq_tendsto_lintegral_of_finite_nets
   let f : (j : ℕ) → ℕ → Lp ℝ 1 (volume.restrict (Q j)) := fun j k ↦ (hmem j k).toLp (u k)
   have hdist : ∀ j k i, edist (f j k) (f j i) = ∫⁻ x in Q j, ‖u k x - u i x‖ₑ := by
     intro j k i
-    rw [Lp.edist_toLp_toLp, eLpNorm_one_eq_lintegral_enorm
+    rw [Lp.edist_toLp_toLp, eLpNorm_one_eq_lintegral_eNorm
       ((hint j k).aestronglyMeasurable.sub (hint j i).aestronglyMeasurable)]
     rfl
   have htb : ∀ j, TotallyBounded (range (f j)) := by
@@ -324,7 +324,7 @@ private theorem exists_subseq_tendsto_lintegral_of_finite_nets
   have h1 : Tendsto (fun k ↦ edist (f j (ψ k)) (a j)) atTop (𝓝 0) :=
     tendsto_iff_edist_tendsto_0.1 (tendsto_pi_nhds.1 hlim j)
   refine h1.congr fun k ↦ ?_
-  rw [Lp.edist_def, eLpNorm_one_eq_lintegral_enorm
+  rw [Lp.edist_def, eLpNorm_one_eq_lintegral_eNorm
     ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))]
   refine lintegral_congr_ae ?_
   filter_upwards [MemLp.coeFn_toLp (hmem j (ψ k))] with x hx
@@ -356,10 +356,10 @@ private theorem tendstoLocallyInL1_of_exhaustion_limits
               refine lintegral_mono fun x ↦ ?_
               calc
                 ‖G i x - G j x‖ₑ = ‖(w k x - G j x) - (w k x - G i x)‖ₑ := by congr 1; ring
-                _ ≤ ‖w k x - G j x‖ₑ + ‖w k x - G i x‖ₑ := enorm_sub_le
+                _ ≤ ‖w k x - G j x‖ₑ + ‖w k x - G i x‖ₑ := eNorm_sub_le
                 _ = ‖w k x - G i x‖ₑ + ‖w k x - G j x‖ₑ := add_comm _ _
         _ = (∫⁻ x in Q i, ‖w k x - G i x‖ₑ) + ∫⁻ x in Q i, ‖w k x - G j x‖ₑ :=
-            lintegral_add_left' ((hw i k).sub hGi).enorm _
+            lintegral_add_left' ((hw i k).sub hGi).eNorm _
         _ ≤ (∫⁻ x in Q i, ‖w k x - G i x‖ₑ) + ∫⁻ x in Q j, ‖w k x - G j x‖ₑ :=
             add_le_add le_rfl (lintegral_mono_set hsub)
     have hzero : ∫⁻ x in Q i, ‖G i x - G j x‖ₑ = 0 := by
@@ -367,7 +367,7 @@ private theorem tendstoLocallyInL1_of_exhaustion_limits
           ∫⁻ x in Q j, ‖w k x - G j x‖ₑ) atTop (𝓝 0) := by
         simpa using (hlim i).add (hlim j)
       exact le_antisymm (ge_of_tendsto' hT hbound) zero_le
-    filter_upwards [(lintegral_eq_zero_iff' (hGi.sub hGj).enorm).1 hzero] with x hx
+    filter_upwards [(lintegral_eq_zero_iff' (hGi.sub hGj).eNorm).1 hzero] with x hx
     simpa [sub_eq_zero] using hx
   classical
   let v : EuclideanSpace ℝ (Fin n) → ℝ := fun x ↦
@@ -449,7 +449,7 @@ private theorem translate_sub_lintegral_le_of_fderiv
     calc
       ‖∫ s in Ioc (0 : ℝ) 1, fderiv ℝ w (x - s • z) (-z)‖ₑ
           ≤ ∫⁻ s in Ioc (0 : ℝ) 1, ‖fderiv ℝ w (x - s • z) (-z)‖ₑ :=
-            enorm_integral_le_lintegral_enorm _
+            eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ s in Icc (0 : ℝ) 1, ‖fderiv ℝ w (x - s • z) (-z)‖ₑ :=
             lintegral_mono_set Ioc_subset_Icc_self
       _ ≤ ∫⁻ s in Icc (0 : ℝ) 1, ENNReal.ofReal ‖z‖ * ‖fderiv ℝ w (x - s • z)‖ₑ := by
@@ -458,12 +458,12 @@ private theorem translate_sub_lintegral_le_of_fderiv
               ‖fderiv ℝ w (x - s • z) (-z)‖ₑ ≤ ‖fderiv ℝ w (x - s • z)‖ₑ * ‖-z‖ₑ :=
                 ContinuousLinearMap.le_opENorm _ _
               _ = ENNReal.ofReal ‖z‖ * ‖fderiv ℝ w (x - s • z)‖ₑ := by
-                rw [enorm_neg, mul_comm, ofReal_norm]
+                rw [eNorm_neg, mul_comm, ofReal_norm]
       _ = ENNReal.ofReal ‖z‖ * ∫⁻ s in Icc (0 : ℝ) 1, ‖fderiv ℝ w (x - s • z)‖ₑ :=
             lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
   have hmeas : AEMeasurable (Function.uncurry fun x (s : ℝ) ↦ ‖fderiv ℝ w (x - s • z)‖ₑ)
       ((volume.restrict Q).prod (volume.restrict (Icc (0 : ℝ) 1))) :=
-    (hcont.comp (continuous_fst.sub (continuous_snd.smul continuous_const))).enorm.aemeasurable
+    (hcont.comp (continuous_fst.sub (continuous_snd.smul continuous_const))).eNorm.aemeasurable
   have htr : ∀ s ∈ Icc (0 : ℝ) 1, ∫⁻ x in Q, ‖fderiv ℝ w (x - s • z)‖ₑ ≤ M := fun s hs ↦
     ((measurePreserving_sub_right (volume : Measure (EuclideanSpace ℝ (Fin n))) (s • z)).setLIntegral_comp_emb
       (measurableEmbedding_subRight (s • z)) (fun y ↦ ‖fderiv ℝ w y‖ₑ) Q).le.trans (hM s hs)
@@ -496,15 +496,15 @@ private theorem translate_sub_lintegral_le_of_tendsto
     have hwz : AEStronglyMeasurable (fun x ↦ w j (x - z)) volume :=
       (hw j).comp_measurePreserving hT
     have ha : AEMeasurable (fun x ↦ ‖F (x - z) - w j (x - z)‖ₑ) (volume.restrict Q) :=
-      (hFz.sub hwz).enorm.restrict
+      (hFz.sub hwz).eNorm.restrict
     have hab : AEMeasurable (fun x ↦ ‖F (x - z) - w j (x - z)‖ₑ + ‖w j (x - z) - w j x‖ₑ)
         (volume.restrict Q) :=
-      ha.add (hwz.sub (hw j)).enorm.restrict
+      ha.add (hwz.sub (hw j)).eNorm.restrict
     have htr : ∫⁻ x, ‖F (x - z) - w j (x - z)‖ₑ = ∫⁻ x, ‖w j x - F x‖ₑ :=
       calc
         ∫⁻ x, ‖F (x - z) - w j (x - z)‖ₑ = ∫⁻ y, ‖F y - w j y‖ₑ :=
           lintegral_sub_right_eq_self (fun y ↦ ‖F y - w j y‖ₑ) z
-        _ = ∫⁻ y, ‖w j y - F y‖ₑ := lintegral_congr fun y ↦ enorm_sub_rev _ _
+        _ = ∫⁻ y, ‖w j y - F y‖ₑ := lintegral_congr fun y ↦ eNorm_sub_rev _ _
     calc
       ∫⁻ x in Q, ‖F (x - z) - F x‖ₑ
           ≤ ∫⁻ x in Q, (‖F (x - z) - w j (x - z)‖ₑ + ‖w j (x - z) - w j x‖ₑ +
@@ -513,7 +513,7 @@ private theorem translate_sub_lintegral_le_of_tendsto
             have h : F (x - z) - F x =
                 (F (x - z) - w j (x - z)) + (w j (x - z) - w j x) + (w j x - F x) := by ring
             rw [h]
-            exact enorm_add₃_le
+            exact eNorm_add₃_le
       _ = (∫⁻ x in Q, ‖F (x - z) - w j (x - z)‖ₑ) + (∫⁻ x in Q, ‖w j (x - z) - w j x‖ₑ) +
             ∫⁻ x in Q, ‖w j x - F x‖ₑ := by
           rw [lintegral_add_left' hab, lintegral_add_left' ha]
@@ -549,12 +549,12 @@ private theorem convolution_sub_lintegral_le_of_translate
       rw [integral_sub h1 h2, integral_mul_const, hρi, one_mul, convolution_lsmul]
       simp only [smul_eq_mul]
     rw [heq]
-    refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq ?_)
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq ?_)
     refine lintegral_congr fun t ↦ ?_
-    rw [← mul_sub, enorm_mul]
+    rw [← mul_sub, eNorm_mul]
   have hmeas : AEMeasurable (Function.uncurry fun x t ↦ ‖ρ t‖ₑ * ‖F (x - t) - F x‖ₑ)
       ((volume.restrict Q).prod volume) := by
-    have hsub : Measure.QuasiMeasurePreserving
+    have hsub : MeasureTheory.QuasiMeasurePreserving
         (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ↦ p.1 - p.2)
         (volume.prod volume) volume :=
       quasiMeasurePreserving_sub_of_right_invariant volume volume
@@ -567,27 +567,27 @@ private theorem convolution_sub_lintegral_le_of_translate
         (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ↦
           ‖ρ p.2‖ₑ * ‖F (p.1 - p.2) - F p.1‖ₑ)
         (volume.prod volume) :=
-      (hρc.measurable.enorm.comp measurable_snd).aemeasurable.mul hA.enorm
+      (hρc.measurable.eNorm.comp measurable_snd).aemeasurable.mul hA.eNorm
     exact hB.mono_ac ((Measure.absolutelyContinuous_of_le Measure.restrict_le_self).prod
       Measure.AbsolutelyContinuous.rfl)
   have hρ1 : ∫⁻ t, ‖ρ t‖ₑ = 1 := by
     have h1 := ofReal_integral_eq_lintegral_ofReal hρint (Eventually.of_forall hρn)
     rw [hρi, ENNReal.ofReal_one] at h1
     rw [h1]
-    exact lintegral_congr fun t ↦ Real.enorm_eq_ofReal (hρn t)
+    exact lintegral_congr fun t ↦ Real.eNorm_eq_ofReal (hρn t)
   calc
     ∫⁻ x in Q, ‖convolution ρ F (ContinuousLinearMap.lsmul ℝ ℝ) volume x - F x‖ₑ
         ≤ ∫⁻ x in Q, ∫⁻ t, ‖ρ t‖ₑ * ‖F (x - t) - F x‖ₑ := lintegral_mono hpt
     _ = ∫⁻ t, ∫⁻ x in Q, ‖ρ t‖ₑ * ‖F (x - t) - F x‖ₑ := lintegral_lintegral_swap hmeas
     _ = ∫⁻ t, ‖ρ t‖ₑ * ∫⁻ x in Q, ‖F (x - t) - F x‖ₑ :=
-        lintegral_congr fun t ↦ lintegral_const_mul' _ _ enorm_ne_top
+        lintegral_congr fun t ↦ lintegral_const_mul' _ _ eNorm_ne_top
     _ ≤ ∫⁻ t, ‖ρ t‖ₑ * C := by
         refine lintegral_mono fun t ↦ ?_
         by_cases ht : ρ t = 0
         · simp [ht]
         · gcongr
           exact hT t (mem_ball_zero_iff.1 (hρs ht))
-    _ = (∫⁻ t, ‖ρ t‖ₑ) * C := lintegral_mul_const'' _ hρint.aestronglyMeasurable.enorm
+    _ = (∫⁻ t, ‖ρ t‖ₑ) * C := lintegral_mul_const'' _ hρint.aestronglyMeasurable.eNorm
     _ = C := by rw [hρ1, one_mul]
 
 private theorem poincare_level_set_lintegral_le
@@ -601,7 +601,7 @@ private theorem poincare_level_set_lintegral_le
     calc
       ∫⁻ x in U, ‖u x - β‖ₑ ≤ ∫⁻ x in U, (‖u x - c‖ₑ + ‖c - β‖ₑ) :=
           lintegral_mono fun x ↦ by
-            simpa only [sub_add_sub_cancel] using enorm_add_le (u x - c) (c - β)
+            simpa only [sub_add_sub_cancel] using eNorm_add_le (u x - c) (c - β)
       _ = (∫⁻ x in U, ‖u x - c‖ₑ) + ‖c - β‖ₑ * volume U := by
           rw [lintegral_add_right _ measurable_const, setLIntegral_const]
   have hlevel : ENNReal.ofReal θ * volume U ≤ volume ({x | ‖c - β‖ₑ ≤ ‖u x - c‖ₑ} ∩ U) := by
@@ -609,14 +609,14 @@ private theorem poincare_level_set_lintegral_le
     · have hsub : {x ∈ U | β ≤ u x} ⊆ {x | ‖c - β‖ₑ ≤ ‖u x - c‖ₑ} ∩ U := fun x hx ↦ by
         refine ⟨?_, hx.1⟩
         change ‖c - β‖ₑ ≤ ‖u x - c‖ₑ
-        rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs, abs_sub_comm c β,
+        rw [Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs, abs_sub_comm c β,
           abs_of_nonneg (sub_nonneg.2 hcb)]
         exact ENNReal.ofReal_le_ofReal (by linarith [hx.2, le_abs_self (u x - c)])
       exact (hlev.trans (min_le_left _ _)).trans (measure_mono hsub)
     · have hsub : {x ∈ U | u x ≤ β} ⊆ {x | ‖c - β‖ₑ ≤ ‖u x - c‖ₑ} ∩ U := fun x hx ↦ by
         refine ⟨?_, hx.1⟩
         change ‖c - β‖ₑ ≤ ‖u x - c‖ₑ
-        rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs, abs_of_pos (sub_pos.2 hbc)]
+        rw [Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs, abs_of_pos (sub_pos.2 hbc)]
         exact ENNReal.ofReal_le_ofReal (by linarith [hx.2, neg_le_abs (u x - c)])
       exact (hlev.trans (min_le_right _ _)).trans (measure_mono hsub)
   have h2 : ‖c - β‖ₑ * (ENNReal.ofReal θ * volume U) ≤ ∫⁻ x in U, ‖u x - c‖ₑ :=
@@ -625,7 +625,7 @@ private theorem poincare_level_set_lintegral_le
           ≤ ‖c - β‖ₑ * volume ({x | ‖c - β‖ₑ ≤ ‖u x - c‖ₑ} ∩ U) := by gcongr
       _ = ‖c - β‖ₑ * (volume.restrict U) {x | ‖c - β‖ₑ ≤ ‖u x - c‖ₑ} := by
           rw [Measure.restrict_apply' hU]
-      _ ≤ ∫⁻ x in U, ‖u x - c‖ₑ := mul_meas_ge_le_lintegral₀ (hu.sub_const c).enorm _
+      _ ≤ ∫⁻ x in U, ‖u x - c‖ₑ := mul_meas_ge_le_lintegral₀ (hu.sub_const c).eNorm _
   have hinv : ENNReal.ofReal θ⁻¹ * ENNReal.ofReal θ = 1 := by
     rw [← ENNReal.ofReal_mul (inv_nonneg.2 hθ.le), inv_mul_cancel₀ hθ.ne', ENNReal.ofReal_one]
   have h3 : ‖c - β‖ₑ * volume U ≤ ENNReal.ofReal θ⁻¹ * ∫⁻ x in U, ‖u x - c‖ₑ :=
@@ -694,10 +694,10 @@ private theorem convex_poincare_smooth_lintegral_le
     rw [intervalIntegral.integral_of_le zero_le_one] at hftc
     simp only [zero_smul, add_zero, one_smul, add_sub_cancel] at hftc
     calc
-      ‖w x - w y‖ₑ = ‖w y - w x‖ₑ := by rw [← enorm_neg, neg_sub]
+      ‖w x - w y‖ₑ = ‖w y - w x‖ₑ := by rw [← eNorm_neg, neg_sub]
       _ = ‖∫ t in Ioc (0 : ℝ) 1, fderiv ℝ w (x + t • (y - x)) (y - x)‖ₑ := by rw [hftc]
       _ ≤ ∫⁻ t in Ioc (0 : ℝ) 1, ‖fderiv ℝ w (x + t • (y - x)) (y - x)‖ₑ :=
-          enorm_integral_le_lintegral_enorm _
+          eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ t in Ioc (0 : ℝ) 1, ‖fderiv ℝ w (x + t • (y - x))‖ₑ * ‖y - x‖ₑ := by
           apply lintegral_mono
           intro t
@@ -774,14 +774,14 @@ private theorem convex_poincare_smooth_lintegral_le
         (volume O).toReal⁻¹ * ∫ y in O, (w x - w y) := by
       rw [hI]; field_simp
     have hinv : ‖(volume O).toReal⁻¹‖ₑ = (volume O)⁻¹ := by
-      rw [Real.enorm_of_nonneg (inv_nonneg.mpr ENNReal.toReal_nonneg), ← ENNReal.toReal_inv,
+      rw [Real.eNorm_of_nonneg (inv_nonneg.mpr ENNReal.toReal_nonneg), ← ENNReal.toReal_inv,
         ENNReal.ofReal_toReal (ENNReal.inv_ne_top.mpr hm0)]
-    rw [key, enorm_mul, hinv]
+    rw [key, eNorm_mul, hinv]
     gcongr
-    exact enorm_integral_le_lintegral_enorm _
+    exact eNorm_integral_le_lintegral_eNorm _
   have hcont : Continuous (fun z ↦ fderiv ℝ w z) := hw.continuous_fderiv one_ne_zero
   set F : EuclideanSpace ℝ (Fin n) → ℝ≥0∞ := O.indicator (fun z ↦ ‖fderiv ℝ w z‖ₑ) with hFdef
-  have hF : Measurable F := (hcont.enorm.measurable).indicator hO.measurableSet
+  have hF : Measurable F := (hcont.eNorm.measurable).indicator hO.measurableSet
   have hFint : ∫⁻ z, F z = ∫⁻ x in O, ‖fderiv ℝ w x‖ₑ := lintegral_indicator hO.measurableSet _
   set D := Metric.diam O with hD
   have hseg : ∀ x ∈ O, ∀ y ∈ O, ‖w x - w y‖ₑ ≤
@@ -892,12 +892,12 @@ private theorem mean_oscillation_lintegral_le_of_approx
     have h := tendsto_setIntegral_of_monotone (μ := volume) (f := u) hOm hOmono (hOU.symm ▸ hu)
     rwa [hOU] at h
   have hdiff : Tendsto (fun j ↦ (∫ y in O j, w j y) - ∫ y in O j, u y) atTop (𝓝 0) := by
-    refine tendsto_zero_iff_enorm_tendsto_zero.mpr
+    refine tendsto_zero_iff_eNorm_tendsto_zero.mpr
       (tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds he (fun j ↦ zero_le)
         (fun j ↦ ?_))
     change ‖(∫ y in O j, w j y) - ∫ y in O j, u y‖ₑ ≤ ∫⁻ x in O j, ‖w j x - u x‖ₑ
     rw [← integral_sub (hw j) (hu.mono_set (hsub j))]
-    exact enorm_integral_le_lintegral_enorm _
+    exact eNorm_integral_le_lintegral_eNorm _
   have hint_w : Tendsto (fun j ↦ ∫ y in O j, w j y) atTop (𝓝 (∫ y in U, u y)) := by
     simpa using hdiff.add hint_u
   have hM : (volume U).toReal ≠ 0 := (ENNReal.toReal_pos hU0 hUfin.ne).ne'
@@ -905,7 +905,7 @@ private theorem mean_oscillation_lintegral_le_of_approx
       (𝓝 ((volume U).toReal⁻¹ * ∫ y in U, u y)) := (hmeas.inv₀ hM).mul hint_w
   have hc' : Tendsto (fun j ↦ ‖(volume (O j)).toReal⁻¹ * (∫ y in O j, w j y) -
       (volume U).toReal⁻¹ * ∫ y in U, u y‖ₑ * volume U) atTop (𝓝 0) := by
-    have h1 := tendsto_zero_iff_enorm_tendsto_zero.mp (tendsto_sub_nhds_zero_iff.mpr hc)
+    have h1 := tendsto_zero_iff_eNorm_tendsto_zero.mp (tendsto_sub_nhds_zero_iff.mpr hc)
     simpa using ENNReal.Tendsto.mul_const h1 (Or.inr hUfin.ne)
   have hr := he.add hc'
   rw [add_zero] at hr
@@ -919,13 +919,13 @@ private theorem mean_oscillation_lintegral_le_of_approx
       intro x
       calc
         ‖u x - ub‖ₑ = ‖-(w j x - u x) + ((w j x - cj) + (cj - ub))‖ₑ := by congr 1; ring
-        _ ≤ ‖-(w j x - u x)‖ₑ + ‖(w j x - cj) + (cj - ub)‖ₑ := enorm_add_le _ _
+        _ ≤ ‖-(w j x - u x)‖ₑ + ‖(w j x - cj) + (cj - ub)‖ₑ := eNorm_add_le _ _
         _ ≤ ‖w j x - u x‖ₑ + (‖w j x - cj‖ₑ + ‖cj - ub‖ₑ) := by
-          rw [enorm_neg]
+          rw [eNorm_neg]
           gcongr
-          exact enorm_add_le _ _
+          exact eNorm_add_le _ _
     have hae : AEMeasurable (fun x ↦ ‖w j x - u x‖ₑ) (volume.restrict (O j)) :=
-      ((hw j).sub (hu.mono_set (hsub j))).aemeasurable.enorm
+      ((hw j).sub (hu.mono_set (hsub j))).aemeasurable.eNorm
     calc
       ∫⁻ x in O j, ‖u x - ub‖ₑ
           ≤ ∫⁻ x in O j, ‖w j x - u x‖ₑ + (‖w j x - cj‖ₑ + ‖cj - ub‖ₑ) := lintegral_mono hpt
@@ -962,7 +962,7 @@ private theorem mollifier_sub_lintegral_le
   have hσ : 0 < σ := by
     by_contra hσ
     have hρ0 : ρ = 0 :=
-      Function.support_eq_empty_iff.1 (subset_eq_empty hρs (ball_eq_empty.2 (not_lt.1 hσ)))
+      Function.support_eq_empty_iff.1 (eq_empty_of_subset hρs (ball_eq_empty.2 (not_lt.1 hσ)))
     simp [hρ0] at hρi
   have htrans : ∀ z : EuclideanSpace ℝ (Fin n), ‖z‖ < σ →
       ∫⁻ x in Q, ‖W.indicator u (x - z) - W.indicator u x‖ₑ ≤
@@ -1037,11 +1037,11 @@ theorem exists_subseq_tendstoLocallyInL1_of_bounded_isLocallyBV
     have hFint : ∀ k, Integrable (W.indicator (u k)) volume := fun k ↦
       (hWint k).integrable_indicator hWo.measurableSet
     have hF1 : ∀ k, (∫ t, |W.indicator (u k) t|) ≤ c := fun k ↦ by
-      have h := integral_norm_eq_lintegral_enorm (hFint k).aestronglyMeasurable
+      have h := integral_norm_eq_lintegral_eNorm (hFint k).aestronglyMeasurable
       simp only [Real.norm_eq_abs] at h
       rw [h]
       refine ENNReal.toReal_le_of_le_ofReal hc ?_
-      simp_rw [enorm_indicator_eq_indicator_enorm]
+      simp_rw [eNorm_indicator_eq_indicator_eNorm]
       rw [lintegral_indicator hWo.measurableSet]
       exact (hcu k).1
     refine lintegral_finite_net_of_lipschitz_approx Q u hQ
@@ -1078,7 +1078,7 @@ theorem exists_subseq_tendstoLocallyInL1_of_bounded_isLocallyBV
             (ContinuousLinearMap.lsmul ℝ ℝ) volume x‖ₑ)
             = ∫⁻ x in Q, ‖convolution ρ (W.indicator (u k))
                 (ContinuousLinearMap.lsmul ℝ ℝ) volume x - u k x‖ₑ :=
-              lintegral_congr fun x ↦ enorm_sub_rev _ _
+              lintegral_congr fun x ↦ eNorm_sub_rev _ _
         _ ≤ ENNReal.ofReal σ * variationOn (u k) W :=
             mollifier_sub_lintegral_le W Q (u k) ρ σ hWo (hWint k)
               hQ.isClosed.measurableSet f.continuous_normed f.nonneg_normed

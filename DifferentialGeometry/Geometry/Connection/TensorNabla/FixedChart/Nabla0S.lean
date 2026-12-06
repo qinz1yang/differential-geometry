@@ -130,7 +130,7 @@ theorem fixedChartNabla0SModel_contDiffWithinAt (s : ℕ)
         (fun y => tangentSpaceModelContinuousLinearEquiv y
           (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm X (range I) y))
         (range I) (extChartAt I x₀ x₀) := by
-    have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+    have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
     let z₀ : E := extChartAt I x₀ x₀
     let Wraw : (y : E) → TangentSpace 𝓘(𝕜, E) y :=
       mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm X (range I)

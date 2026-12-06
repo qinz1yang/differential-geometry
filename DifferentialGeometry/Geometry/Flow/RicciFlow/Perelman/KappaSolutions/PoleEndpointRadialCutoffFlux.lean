@@ -61,7 +61,7 @@ theorem HalfLineMetricConvergenceData.sqrt_redLength_limit_sub_le_distance
     (x y : P.M) :
     Real.sqrt (ell y) ≤ Real.sqrt (ell x) + Real.sqrt 3 / (2 * Real.sqrt s) *
       (riemannianEDistOf (co.gInf (1 - s)) x y).toReal := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero

@@ -12,8 +12,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import all Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass

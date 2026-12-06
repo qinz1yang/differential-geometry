@@ -622,7 +622,7 @@ theorem flow_time_slice_trichotomy_exclusive_at_later_time
     (flat ∨ rankOne ∨ positive) ∧
       ¬(flat ∧ rankOne) ∧ ¬(flat ∧ positive) ∧ ¬(rankOne ∧ positive) := by
   intro g flat rankOne positive
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hnonneg := fun x => curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
     hdim g x _ (hR t ⟨hst.le, le_rfl⟩ x)
   have hnull : ∀ x, ∀ a : TangentSpace I x [⋀^Fin 2]→L[Real] Real,

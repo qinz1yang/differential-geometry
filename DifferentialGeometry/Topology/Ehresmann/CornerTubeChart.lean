@@ -10,7 +10,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
@@ -45,7 +45,7 @@ theorem exists_rankTwo_descended_chart (hEB : Module.finrank ℝ EB = 2) {f : Y 
     (hrank : Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun z => (T z, h z)) x₀)) :
     ∃ Φ : PartialDiffeomorph IB 𝓘(ℝ, ℝ × ℝ) B (ℝ × ℝ) ∞,
       f x₀ ∈ Φ.source ∧ Φ.source ⊆ V ∧ ∀ c ∈ Φ.source, Φ c = (Tb c, hb c) := by
-  have : CompleteSpace EB := FiniteDimensional.complete ℝ EB
+  have : CompleteSpace EB := FiniteDimensional.completeSpace ℝ EB
   let Q : B → ℝ × ℝ := fun c => (Tb c, hb c)
   have hQ : ContMDiffOn IB 𝓘(ℝ, ℝ × ℝ) ∞ Q V := hTb.prodMk_space hhb
   have hQd : MDifferentiableAt IB 𝓘(ℝ, ℝ × ℝ) Q (f x₀) :=

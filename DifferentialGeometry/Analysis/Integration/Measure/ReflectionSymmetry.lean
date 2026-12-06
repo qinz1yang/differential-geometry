@@ -48,7 +48,6 @@ theorem setIntegral_closedBall_eq_add_setIntegral_ball_inter_upper_comp_conj
     exact Measure.addHaar_sphere volume (p : ℂ) r
   have hcover : K =ᵐ[volume] S ∪ T := by
     filter_upwards [hnosphere, ae_complex_im_ne 0] with z hz hzi
-    apply propext
     change dist z (p : ℂ) ≤ r ↔
       (dist z (p : ℂ) < r ∧ 0 < z.im) ∨ (dist z (p : ℂ) < r ∧ z.im < 0)
     constructor

@@ -21,8 +21,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -93,7 +93,7 @@ theorem exists_surface_product_on_closed_interval_of_terminal_rank_one
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t ∈ Icc a b, RiemannianMetricComplete (h t)) ∧
               ∀ t ∈ Ioc a b, ∀ y : N, 0 < metricScalarAt (h t) y := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hb : b ∈ Icc a b := ⟨hab.le,le_rfl⟩
   have hcomp (t : ℝ) (ht : t ∈ Icc a b) : RiemannianMetricComplete (S.base.metric t) := by
     obtain ⟨K,_,hK⟩ := hbound

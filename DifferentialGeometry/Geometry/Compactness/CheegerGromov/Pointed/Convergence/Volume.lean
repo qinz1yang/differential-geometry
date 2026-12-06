@@ -44,7 +44,7 @@ theorem PointedRiemannianConvergenceMaps.tendsto_setLIntegral_image
       ∂riemannianVolumeMeasure (I := I) (M := (X.obj (phi i)).M) (X.obj (phi i)).metric)
       atTop (𝓝 (∫⁻ x in K, f x ∂riemannianVolumeMeasure (I := I) (M := P.M) P.metric)) := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
@@ -124,7 +124,7 @@ theorem PointedRiemannianConvergenceMaps.lintegral_eq_of_tendsto_of_tightness
         fs (phi i) x
         ∂riemannianVolumeMeasure (I := I) (M := (X.obj (phi i)).M) (X.obj (phi i)).metric ≤ ε) :
     ∫⁻ x, f x ∂riemannianVolumeMeasure (I := I) (M := P.M) P.metric = b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let ν := riemannianVolumeMeasure (I := I) (M := P.M) P.metric
   let μ (i : ℕ) :=
     riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric

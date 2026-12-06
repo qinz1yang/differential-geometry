@@ -66,7 +66,7 @@ lemma smoothRicciPairing_contMDiff
       (b := id) hRic hGradφ hGradv
   intro m
   have hpm := happ m
-  rw [Bundle.contMDiffAt_totalSpace] at hpm
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hpm
   exact hpm.2
 
 noncomputable def smoothRicciPairingBundle

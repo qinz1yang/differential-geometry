@@ -36,7 +36,7 @@ theorem sectionalBoundedBelow_of_hasConstantSectionalCurvature
     {g : SmoothRiemannianMetric I M} {κ : ℝ}
     (hg : HasConstantSectionalCurvature g κ) :
     SectionalBoundedBelow g (min κ 0) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact sectionalBoundedBelow_of_metricRm04StandardAt_eq_mul_gram
     ((hasConstantSectionalCurvature_iff g κ).mp hg)
 

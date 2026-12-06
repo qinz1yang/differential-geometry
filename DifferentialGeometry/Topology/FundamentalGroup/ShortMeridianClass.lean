@@ -69,7 +69,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.Closed

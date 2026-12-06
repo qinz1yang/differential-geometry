@@ -67,7 +67,7 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
   let := tensor0SBundleTopology (I := I) (M := M) 2
   refine ⟨fun x => crossTensorPullbackValue Phi x (A (Phi x)), ?_⟩
   intro x0
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   let coords : M → Tensor0SModel 2 ℝ E := fun x =>
     ((trivializationAt (Tensor0SModel 2 ℝ E)
       (fun x : M => Tensor0SSpace 2 I x) x0)
@@ -96,7 +96,7 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
   have hPi : ContMDiffAt I
       𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ) ∞
       (fun x => eval0SContinuousLinearEquiv (E := E) 2 (coords x)) x0 :=
-    contMDiffAt_pi_space.mpr hcoords
+    contMDiffAt_pi_module_iff.mpr hcoords
   have hresult := (eval0SContinuousLinearEquiv (E := E) 2).symm.toContinuousLinearMap.contMDiffAt.comp x0 hPi
   simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.symm_apply_apply] using hresult

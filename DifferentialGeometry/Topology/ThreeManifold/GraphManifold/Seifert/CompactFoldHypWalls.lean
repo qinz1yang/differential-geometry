@@ -391,7 +391,7 @@ theorem refl_mapsTo_reflNbhd (i : Fin 3) {W : Set ℂ} (hWd : ∀ z ∈ W, ‖z�
     MapsTo (σ.refl i) (reflNbhd σ i W) (reflNbhd σ i W) := by
   simpa [reflNbhd] using
     (DifferentialGeometry.Topology.mapsTo_inter_preimage_of_involutive
-      (fun z hz => refl_refl h i hz) hWd)
+      (U := {z : ℂ | ‖z‖ < 1}) (fun z hz => refl_refl h i hz) hWd)
 
 theorem mem_reflNbhd_of_wall (i : Fin 3) {W : Set ℂ} {z : ℂ} (hzW : z ∈ W) (hz : ‖z‖ < 1)
     (hw : σ.wallSide i z = 0) : z ∈ reflNbhd σ i W := by

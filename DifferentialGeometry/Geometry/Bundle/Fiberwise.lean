@@ -37,7 +37,7 @@ theorem ContMDiffOn.contDiffOn_fiberwise
   intro q hq
   have hin : ContMDiffWithinAt 𝓘(𝕜, P × V₁ x) (I.prod 𝓘(𝕜, F₁)) n
       (fun r : P × V₁ x => (⟨x, r.2⟩ : TotalSpace F₁ V₁)) (S ×ˢ univ) q := by
-    rw [Bundle.contMDiffWithinAt_totalSpace]
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff]
     refine ⟨contMDiffWithinAt_const, ?_⟩
     have h : ContDiff 𝕜 n (fun r : P × V₁ x => e₁.continuousLinearMapAt 𝕜 x r.2) :=
       (e₁.continuousLinearMapAt 𝕜 x).contDiff.comp contDiff_snd
@@ -51,7 +51,7 @@ theorem ContMDiffOn.contDiffOn_fiberwise
   have ha := (hA (q.1, (⟨x, q.2⟩ : TotalSpace F₁ V₁)) ⟨hq.1, mem_univ _⟩).comp q
     (hfst.prodMk hin) (fun (r : P × V₁ x) (hr : r ∈ S ×ˢ univ) =>
       show (r.1, (⟨x, r.2⟩ : TotalSpace F₁ V₁)) ∈ S ×ˢ univ from ⟨hr.1, mem_univ _⟩)
-  have hcoord := (Bundle.contMDiffWithinAt_totalSpace.mp ha).2
+  have hcoord := (Bundle.contMDiffWithinAt_totalSpace_iff.mp ha).2
   have hcoord' : ContDiffWithinAt 𝕜 n
       (fun r : P × V₁ x => e₂.continuousLinearMapAt 𝕜 x (A r.1 x r.2)) (S ×ˢ univ) q := by
     apply ContMDiffWithinAt.contDiffWithinAt

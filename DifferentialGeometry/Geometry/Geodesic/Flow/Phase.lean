@@ -100,7 +100,7 @@ theorem exists_geodesicFlowPhase_eqOn
     let P : Set (E × ℝ) := (W₀ : Set E) ×ˢ univ
     let phase : E × ℝ → TangentBundle I M × ℝ := fun q => (σ q.1, q.2)
     have hphase : ContMDiffOn K (I.tangent.prod 𝓘(ℝ)) ∞ phase P :=
-      (hσ.comp contMDiff_fst.contMDiffOn (fun q hq => hq.1)).prodMk
+      (hσ.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
         contMDiff_snd.contMDiffOn
     have hPopen : IsOpen P := W₀.isOpen.prod isOpen_univ
     have kopen := g.isOpen_geodesicFlowDomain (r := ⊤) le_top

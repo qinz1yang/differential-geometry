@@ -7,6 +7,7 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 public section
 
@@ -250,6 +251,7 @@ theorem contDiff_negPart_normSq {n k : ℕ} (hk : k ≤ n) :
       fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
     funext y
     exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+  unfold negPart
   fun_prop
 
 theorem contDiff_posPart_normSq {n k : ℕ} (hk : k ≤ n) :
@@ -258,6 +260,7 @@ theorem contDiff_posPart_normSq {n k : ℕ} (hk : k ≤ n) :
       fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
     funext y
     exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+  unfold posPart
   fun_prop
 
 theorem fderiv_negPart_normSq_self {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :

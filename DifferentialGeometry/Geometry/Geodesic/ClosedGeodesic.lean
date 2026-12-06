@@ -145,7 +145,10 @@ private theorem shortBigons_compact
         simpa only [pu, pv, huv] using hU
       have hV :
           {w : E × E × E | pu w ∈ U ∧ pv w ∈ U} ∈ 𝓝 z :=
-        Filter.inter_mem (hpu.continuousAt hUu) (hpv.continuousAt hUv)
+        Filter.mem_of_superset
+          (Filter.inter_mem (hpu.continuousAt.preimage_mem_nhds hUu)
+            (hpv.continuousAt.preimage_mem_nhds hUv))
+          (fun _ hw => ⟨hw.1, hw.2⟩)
       refine Filter.mem_of_superset hV ?_
       intro w hw
       change w ∉ Raw ∩ {r : E × E × E | r.2.1 ≠ r.2.2}
@@ -596,7 +599,7 @@ private theorem branch_radius_reverse_derivative
     rw [hyvExp]
     convert grad_branchRadius
       (I := 𝓘(Real, E)) Br hvSource hvPos using 1
-    all_goals rfl
+    rfl
   have hbrDeriv :
       HasDerivAt
         (fun s : Real =>
@@ -1702,7 +1705,7 @@ private theorem short_geodesic_bigons_compact
     convert
       (intrinsicExp_smooth (I := 𝓘(Real, E)) gExt hExt).comp hlift
         using 1
-    all_goals rfl
+    rfl
   have hFcd : ContDiff Real ∞ F := by
     rw [← contMDiff_iff_contDiff, modelWithCornersSelf_prod,
       ← chartedSpaceSelf_prod]
@@ -1712,7 +1715,7 @@ private theorem short_geodesic_bigons_compact
     have hquad :=
       (DifferentialGeometry.Geometry.continuous_metric_quadraticForm (I := 𝓘(Real, E)) gExt).comp hlift.continuous
     convert Real.continuous_sqrt.comp hquad using 1
-    all_goals rfl
+    rfl
   have hdiag :
       ∀ x₀ u₀ : E, ‖x₀‖ ≤ a → ell (x₀, u₀) ≤ L →
         ∃ U ∈ 𝓝 (x₀, u₀),

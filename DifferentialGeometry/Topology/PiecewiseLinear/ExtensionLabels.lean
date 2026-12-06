@@ -156,11 +156,15 @@ theorem IsHandleDecompositionOfTube.mem_handlePiece_of_mem_interior_ball
     exact hd.exists_subset_handlePiece hZ ⟨z, hz⟩ hZN hZEU
   obtain ⟨G, hG⟩ : ∃ G : Set E3, ∀ q, q ∈ G ↔ q ∈ Ω ∧
       (∀ e ∈ K.faces, e.card = 2 → q ∉ Ec e) ∧
-      ∃ w ∈ K.vertices, q ∈ interior (B w) ∧ q ∈ Cpp w := ⟨_, fun q => Iff.rfl⟩
+      ∃ w ∈ K.vertices, q ∈ interior (B w) ∧ q ∈ Cpp w :=
+    ⟨{q | q ∈ Ω ∧ (∀ e ∈ K.faces, e.card = 2 → q ∉ Ec e) ∧
+      ∃ w ∈ K.vertices, q ∈ interior (B w) ∧ q ∈ Cpp w}, fun q => Iff.rfl⟩
   obtain ⟨Bd, hBd⟩ : ∃ Bd : Set E3, ∀ q, q ∈ Bd ↔ q ∈ Ω ∧
       (∀ e ∈ K.faces, e.card = 2 → q ∉ Ec e) ∧
       ∃ w ∈ K.vertices, ∃ w' ∈ K.vertices, w ≠ w' ∧ q ∈ interior (B w) ∧ q ∈ Cpp w' :=
-    ⟨_, fun q => Iff.rfl⟩
+    ⟨{q | q ∈ Ω ∧ (∀ e ∈ K.faces, e.card = 2 → q ∉ Ec e) ∧
+      ∃ w ∈ K.vertices, ∃ w' ∈ K.vertices, w ≠ w' ∧ q ∈ interior (B w) ∧ q ∈ Cpp w'},
+      fun q => Iff.rfl⟩
   have hGB : ∀ Z : Set E3, IsPreconnected Z → Z.Nonempty → Z ⊆ Ω →
       (∀ z ∈ Z, ∀ e ∈ K.faces, e.card = 2 → z ∉ Ec e) → Z ⊆ G ∨ Z ⊆ Bd := by
     intro Z hZ hZne hZΩ hZE
@@ -217,7 +221,8 @@ theorem IsHandleDecompositionOfTube.mem_handlePiece_of_mem_interior_ball
       linarith
     have hOthc : IsClosed
         (⋃ e' ∈ {e' : Finset E3 | e' ∈ K.faces ∧ e'.card = 2 ∧ e' ≠ e}, Ec e') :=
-      (hEfin.subset fun e' h' => ⟨h'.1, h'.2.1⟩).isClosed_biUnion
+      (hEfin.subset (t := {e' : Finset E3 | e' ∈ K.faces ∧ e'.card = 2 ∧ e' ≠ e})
+        fun e' h' => ⟨h'.1, h'.2.1⟩).isClosed_biUnion
         fun e' h' => hEcl e' h'.1 h'.2.1
     have hqOth : q ∉ ⋃ e' ∈ {e' : Finset E3 | e' ∈ K.faces ∧ e'.card = 2 ∧ e' ≠ e}, Ec e' := by
       intro h'

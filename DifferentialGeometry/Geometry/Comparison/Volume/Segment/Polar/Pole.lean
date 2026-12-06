@@ -234,13 +234,13 @@ theorem curveDensity_pole
               t • radialJacobiField (I := I) g p (t • uE) (vE i) 1 := by
           rw [radialJacobi_scale (I := I) g p uE (vE i) t]
           convert radialJacobi_one_smul (I := I) g p (t • uE) (vE i) t hradt using 1
-          all_goals rfl
+          rfl
         have hj :
             radialJacobiField (I := I) g p uE (vE j) t =
               t • radialJacobiField (I := I) g p (t • uE) (vE j) 1 := by
           rw [radialJacobi_scale (I := I) g p uE (vE j) t]
           convert radialJacobi_one_smul (I := I) g p (t • uE) (vE j) t hradt using 1
-          all_goals rfl
+          rfl
         rw [(hrawt i).2, (hrawt j).2, hi, hj]
         let β : E →L[Real] E →L[Real] Real :=
           g.inner (radialCurve (I := I) g p uE t)

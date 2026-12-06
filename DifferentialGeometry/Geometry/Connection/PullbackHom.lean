@@ -79,7 +79,7 @@ theorem map_homBundleCovariantDerivativeGen_conjugate
           ((A y).comp (φ y).toContinuousLinearMap)) x v) =
       (homBundleCovariantDerivativeGen I M F₂ V₂ F₂ V₂ cov cov A x v).comp
         (φ x).toContinuousLinearMap := by
-  let _ : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+  let _ : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
   let D := pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov
   let B := fun y => (φ y).symm.toContinuousLinearMap.comp
     ((A y).comp (φ y).toContinuousLinearMap)

@@ -15,7 +15,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation

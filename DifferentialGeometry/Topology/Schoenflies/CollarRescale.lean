@@ -27,7 +27,7 @@ noncomputable def rescaleHeightCollar {η : ℝ} (hη : 0 < η) (t : X → ℝ)
     (Φ : Y × Icc (-η) η ≃ₜ {x : X // t x ∈ Icc (-η) η}) :
     Y × Icc (-1 : ℝ) 1 ≃ₜ {x : X // t x / η ∈ Icc (-1 : ℝ) 1} :=
   ((Homeomorph.prodCongr (Homeomorph.refl Y) (symmetricIntervalScale hη)).trans Φ).trans
-    (Homeomorph.setCongr (by
+    (Homeomorph.setCongr (s := {x | t x ∈ Icc (-η) η}) (t := {x | t x / η ∈ Icc (-1 : ℝ) 1}) (by
       ext x
       change (-η ≤ t x ∧ t x ≤ η) ↔ (-1 ≤ t x / η ∧ t x / η ≤ 1)
       rw [le_div_iff₀ hη, div_le_iff₀ hη, neg_one_mul, one_mul]))

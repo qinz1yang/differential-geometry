@@ -324,7 +324,7 @@ theorem curve_inner_contDiff (g : SmoothRiemannianMetric I M) (gamma : ℝ → M
   apply contMDiff_iff_contDiff.mp
   intro x
   have hx := htotal x
-  simp only [contMDiffAt_totalSpace] at hx
+  simp only [contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
@@ -336,7 +336,7 @@ theorem curve_velocity_contMDiff (gamma : ℝ → M)
       (fun x : ℝ => TotalSpace.mk' ℝ
         (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ)) := by
     intro x
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const (c := (1 : ℝ)))

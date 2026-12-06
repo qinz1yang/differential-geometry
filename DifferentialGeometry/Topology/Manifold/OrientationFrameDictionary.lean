@@ -28,7 +28,7 @@ theorem basisDet_comp_orientation (L : V ≃ₗ[ℝ] W) (b : Basis (Fin 3) ℝ V
     AlternatingMap.eq_smul_basis_det b _
   have hv : ((o.someBasis h).det.compLinearMap (L : V →ₗ[ℝ] W)) v =
       (((o.someBasis h).det.compLinearMap (L : V →ₗ[ℝ] W)) ⇑b) * b.det v := by
-    simpa only [AlternatingMap.smul_apply, smul_eq_mul] using congrArg (fun φ => φ v) hφ
+    simpa only [smul_apply, smul_eq_mul] using congrArg (fun φ => φ v) hφ
   exact hv
 
 theorem basisDet_pos_iff_orientation_map_eq (L : V ≃ₗ[ℝ] W) (b : Basis (Fin 3) ℝ V)

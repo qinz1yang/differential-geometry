@@ -42,13 +42,13 @@ theorem exists_face_superset_card_eq_triangleSubcomplexIn
     (K : Geometry.SimplicialComplex ℝ E) (U : Set E) {s : Finset E}
     (hs : s ∈ (triangleSubcomplexIn K U).faces) :
     ∃ t ∈ (triangleSubcomplexIn K U).faces, s ⊆ t ∧ t.card = 3 :=
-  exists_face_superset_card_eq_subcomplexGeneratedBy K _ (fun _ ht => ht.2.1) hs
+  exists_face_superset_card_eq_subcomplexGeneratedBy K _ (fun _ ht => by exact ht.2.1) hs
 
 theorem mem_triangleSubcomplexIn_triangle_iff
     (K : Geometry.SimplicialComplex ℝ E) (U : Set E) {s : Finset E} (hscard : s.card = 3) :
     s ∈ (triangleSubcomplexIn K U).faces ↔ s ∈ K.faces ∧ convexHull ℝ (s : Set E) ⊆ U := by
   change s ∈ (subcomplexGeneratedBy K _).faces ↔ _
-  rw [mem_subcomplexGeneratedBy_faces_of_card K _ (fun _ ht => ht.2.1) hscard]
+  rw [mem_subcomplexGeneratedBy_faces_of_card K _ (fun _ ht => by exact ht.2.1) hscard]
   exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, hscard, h.2⟩⟩
 
 open Classical in

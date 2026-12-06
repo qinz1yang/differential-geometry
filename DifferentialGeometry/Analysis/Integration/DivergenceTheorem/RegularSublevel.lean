@@ -146,7 +146,6 @@ theorem integral_lt_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact
     have hae := measure_eq_zero_iff_ae_notMem.mp
       (riemannianVolumeMeasure_levelSet_eq_zero I g f a f.contMDiff hreg)
     filter_upwards [hae] with x hx
-    apply propext
     exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hx⟩
   rw [hμ]
   have hs : (∫ x in {x | f x ≤ a}, divergenceG g (gradG g f) x

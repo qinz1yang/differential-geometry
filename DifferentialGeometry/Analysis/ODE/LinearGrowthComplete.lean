@@ -177,7 +177,7 @@ theorem exists_globalIntegralCurve_of_linearGrowth
       exact hE.elim _ _
     exact ⟨fun _ : Real => x, rfl, isMIntegralCurve_const hvx⟩
   · let _ : NeZero (Module.finrank Real E) := ⟨hdim⟩
-    let _ : CompleteSpace E := FiniteDimensional.complete Real E
+    let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
     intro x
     have hv1 : CMDiff 1
         (fun y : M => (⟨y, v y⟩ : TangentBundle I M)) :=

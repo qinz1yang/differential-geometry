@@ -111,7 +111,7 @@ theorem exists_subdivision_respects_affineHyperplanes {ι : Type*}
       classical
       generalize hcount : (crossingEdges J (f i)).ncard = N
       induction N using Nat.strong_induction_on generalizing J with
-      | h N ih =>
+      | ind N ih =>
         by_cases hempty : crossingEdges J (f i) = ∅
         · exact ⟨J, hJ, rfl, simplicialRefines.refl J,
             respectsAffineHyperplane_of_crossingEdges_empty J (f i) hempty, hJdim⟩

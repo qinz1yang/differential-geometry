@@ -556,7 +556,7 @@ theorem mfderiv_symm_mem_sliceTangent_of_inner
   set K : Submodule ℝ E := sliceTangent I Z q with hKdef
   have hKcl : IsClosed (K : Set E) := by
     have : FiniteDimensional ℝ K := finiteDimensional_sliceTangent_ofOrder hk hZ hq
-    exact K.closed_of_finiteDimensional
+    exact K.isClosed_of_finiteDimensional
   set γv : ℝ → M := fun s => g.expMap (⟨p, s • v⟩ : TangentBundle I M) with hγvdef
   have hγ0 : γv 0 = p := by
     simp only [hγvdef, zero_smul]
@@ -867,7 +867,8 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     rw [hid] at h
     exact h
   have hslope : Tendsto (fun s : ℝ => s⁻¹ • U s) (𝓝[>] (0 : ℝ)) (𝓝 z) := by
-    have h := hUd.tendsto_slope.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ne_of_gt ht)
+    have h := hUd.tendsto_slope.mono_left (nhdsWithin_mono _ (s := Set.Ioi (0 : ℝ))
+      fun t (ht : t ∈ Set.Ioi (0 : ℝ)) => Set.mem_compl_singleton_iff.mpr (ne_of_gt ht))
     refine h.congr' (Eventually.of_forall fun s => ?_)
     rw [slope_def_module, hU0, sub_zero, sub_zero]
   set N : E → ℝ := fun v => Real.sqrt (g.inner p v v) with hNdef

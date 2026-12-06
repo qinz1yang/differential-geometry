@@ -429,7 +429,7 @@ theorem ewkpCore
   norm_smul c a := by
     change (ewkpNorm (d := d) k p hp Ω (esmul k p hp Ω c a)).toReal =
       ‖c‖ * (ewkpNorm (d := d) k p hp Ω a).toReal
-    rw [enorm_smul (d := d) k hp, ENNReal.toReal_mul, toReal_enorm]
+    rw [enorm_smul (d := d) k hp, ENNReal.toReal_mul, toReal_eNorm]
   norm_triangle a b := by
     change (ewkpNorm (d := d) k p hp Ω (eadd k p hp Ω a b)).toReal ≤
       (ewkpNorm (d := d) k p hp Ω a).toReal +

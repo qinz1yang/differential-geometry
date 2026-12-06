@@ -249,7 +249,7 @@ theorem exists_sum_componentL2Norm_sq_le_tensorPouSobolevHsNormSq_zero
   have h_finset_le_tsum :
       (∑ α ∈ Sf, ∑ Idx, ∑ Jdx, summand α Idx Jdx) ≤
         ∑' α : M, ∑ Idx, ∑ Jdx, summand α Idx Jdx :=
-    ENNReal.sum_le_tsum Sf
+    sum_le_tsum Sf
   have h_total_le :
       (∑ α ∈ Sf, ∑ Idx, ∑ Jdx, lhsEsq α Idx Jdx) ≤
         ENNReal.ofReal Cmax * tensorPouSobolevHsNormSq (I := I) (M := M) g 0 T := by

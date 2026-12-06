@@ -291,7 +291,7 @@ theorem lRegularizedAccel_pullback
     (T s : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I J Φ x (lRegularizedAccel (S.pullback Φ) T s x v) =
       lRegularizedAccel S T s (Φ x) (mfderiv I J Φ x v) := by
-  let instCompleteF : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let instCompleteF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let g := S.base.metric (T - s ^ 2)
   have hscalar : (S.pullback Φ).scalar (T - s ^ 2) =
       S.scalar (T - s ^ 2) ∘ (Φ : M → N) := by

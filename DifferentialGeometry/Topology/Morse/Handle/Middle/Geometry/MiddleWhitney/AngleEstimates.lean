@@ -54,8 +54,8 @@ theorem whitneyAngle_spec :
   have hCDA : ∀ y : Fin 2 → ℝ, 0 < Real.sqrt (y 0 ^ 2 + y 1 ^ 2) + y 1 →
       ContDiffAt ℝ ∞ whitneyAngle y := by
     intro y hy
-    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ ℝ 0
-    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ ℝ 1
+    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ (fun _ => ℝ) 0
+    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ (fun _ => ℝ) 1
     have hs : ContDiffAt ℝ ∞ (fun y : Fin 2 → ℝ => Real.sqrt (y 0 ^ 2 + y 1 ^ 2)) y :=
       ((h0.pow 2).add (h1.pow 2)).contDiffAt.sqrt (hΩr y hy).ne'
     have hq : ContDiffAt ℝ ∞
@@ -99,8 +99,8 @@ theorem whitneyAngle_spec :
   have hrd : ∀ y : Fin 2 → ℝ, 0 < Real.sqrt (y 0 ^ 2 + y 1 ^ 2) + y 1 →
       DifferentiableAt ℝ (fun y : Fin 2 → ℝ => Real.sqrt (y 0 ^ 2 + y 1 ^ 2)) y := by
     intro y hy
-    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ ℝ 0
-    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ ℝ 1
+    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ (fun _ => ℝ) 0
+    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ (fun _ => ℝ) 1
     exact (((h0.pow 2).add (h1.pow 2)).contDiffAt.sqrt (hΩr y hy).ne').differentiableAt
       (by simp)
   refine ⟨fun y hy => (hCDA y hy).contDiffWithinAt, ?_, ?_, hpolar, ?_, ?_⟩

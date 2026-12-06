@@ -159,7 +159,7 @@ theorem exists_local_fourPointComparison_preimage
   refine ⟨f ⁻¹' Ω ∩ ball p r, (hΩ.preimage hf).inter isOpen_ball, ?_,
     ⟨hp, by simpa only [mem_ball, dist_self] using hr⟩⟩
   apply (fourPointComparison_image_iff_of_dist_eq
-    (fun a ha b hb => hdist a ha.2 b hb.2)).mp
+    (fun a ha b hb => by exact hdist a ha.2 b hb.2)).mp
   apply hcomp.mono
   rintro _ ⟨a, ha, rfl⟩
   exact ha.1

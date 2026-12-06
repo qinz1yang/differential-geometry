@@ -141,8 +141,8 @@ theorem smoothSign_strictMonoOn {r : ℝ} (hr : 0 < r) :
     intro w hw
     have h1 : -(r / 2) / r ≤ w / r := div_le_div_of_nonneg_right hw.1 hr.le
     have h2 : w / r ≤ (r / 2) / r := div_le_div_of_nonneg_right hw.2 hr.le
-    rw [neg_div, div_div_cancel_left' hr.ne'] at h1
-    rw [div_div_cancel_left' hr.ne'] at h2
+    rw [neg_div, div_div_cancel_left₀ hr.ne'] at h1
+    rw [div_div_cancel_left₀ hr.ne'] at h2
     constructor <;> linarith
   have h := DifferentialGeometry.Analysis.smoothTransition_strictMonoOn (hmem u hu) (hmem v hv)
     (show u / r + 1 / 2 < v / r + 1 / 2 by

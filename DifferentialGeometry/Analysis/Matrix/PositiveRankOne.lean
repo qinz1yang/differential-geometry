@@ -96,9 +96,9 @@ private theorem exists_positive_rank_one_near_one
     · exact contDiff_const
     · rcases ij with ij | ij
       · exact contDiff_const.add
-          (((contDiff_apply_apply ℝ ℝ ij.1 ij.2).sub contDiff_const).div_const 4)
+          (((contDiff_apply_apply (E := ℝ) ℝ ij.1 ij.2).sub contDiff_const).div_const 4)
       · exact contDiff_const.sub
-          (((contDiff_apply_apply ℝ ℝ ij.1 ij.2).sub contDiff_const).div_const 4)
+          (((contDiff_apply_apply (E := ℝ) ℝ ij.1 ij.2).sub contDiff_const).div_const 4)
   have ha1 (k) : 0 < a k 1 := by
     rcases k with i | ij
     · exact hd
@@ -142,7 +142,7 @@ private theorem contDiff_matrix_congruence
   refine ContDiff.sum fun k _ ↦ ?_
   refine ContDiff.mul ?_ contDiff_const
   exact ContDiff.sum fun l _ ↦
-    contDiff_const.mul (contDiff_apply_apply ℝ ℝ l k)
+    contDiff_const.mul (contDiff_apply_apply (E := ℝ) ℝ l k)
 
 theorem exists_contDiff_positive_rank_one_decomposition
     {ι : Type*} [Fintype ι] {A₀ : Matrix ι ι ℝ} (hA₀ : A₀.PosDef) :

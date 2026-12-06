@@ -176,7 +176,7 @@ private theorem integral_tilt_mono (V : Varifold n U) {ξ : E} {r r' : ℝ}
           (z.2.starProjection - T.starProjection) ∂V.toMeasure :=
   setIntegral_mono_set (integrableOn_hilbertSchmidtInner_tilt V (isCompact_closedBall ξ r) hrU
       T.toSubmodule) (ae_of_all _ fun _ => hilbertSchmidtInner_self_nonneg _)
-    (prod_mono (closedBall_subset_closedBall h) subset_rfl).eventuallyLE
+    (prod_mono (closedBall_subset_closedBall h) subset_rfl).eventuallySubset
 
 private theorem planes_step_le (V : Varifold n U) {ξ : E} {σ η c lam A : ℝ}
     {S : ℕ → Grassmannian n E} (hσ0 : 0 < σ) (hσU : closedBall ξ σ ⊆ U) (hη0 : 0 < η)

@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 public section
 

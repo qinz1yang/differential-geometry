@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.Common
@@ -11,6 +13,7 @@ public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.UniformSpace.Uniformizable
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 @[expose] public section
 
@@ -889,7 +892,7 @@ theorem riesz_kernel_L1_bound
             ≤ ∫ y in Metric.ball x (2 * R), ‖x - y‖ ^ (1 - (d : ℝ)) ∂volume := by
               apply setIntegral_mono_set hinteg
               · exact ae_of_all _ (fun y => Real.rpow_nonneg (norm_nonneg _) _)
-              · exact hBsub.eventuallyLE
+              · exact hBsub.eventuallySubset
           _ = ∫ z in Metric.ball (0 : E) (2 * R), ‖z‖ ^ (1 - (d : ℝ)) ∂volume := htrans
     _ = ↑d * (volume (Metric.ball (0 : E) 1)).toReal * (2 * R) := by
         exact integral_norm_rpow_neg_ball (by linarith)
@@ -1109,7 +1112,7 @@ theorem representation_formula_smooth
             (integrableOn_radial_indicator_fderiv (d := d) hR hu x ω)
           · filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
             by_cases ht_ball : x + t • (ω : E) ∈ B <;> simp [B, ht_ball]
-          · exact hsubset_s.eventuallyLE
+          · exact hsubset_s.eventuallySubset
         have hk_nonneg : 0 ≤ s ^ (d - 1 : ℕ) := pow_nonneg hs_pos.le _
         have hseg' : ‖u x - u (x + s • (ω : E))‖ ≤ Cω := by
           exact hseg.trans (by rw [hrad_eq]; exact hmono)
@@ -1782,7 +1785,7 @@ theorem poincare_smooth_unitBall
             ≤ ‖C_rep‖ₑ * eLpNorm h (ENNReal.ofReal p) μ := eLpNorm_const_smul_le
           _ = ENNReal.ofReal C_rep * eLpNorm h (ENNReal.ofReal p) μ := by
               congr 1
-              rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (by positivity)]
+              rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (by positivity)]
     _ ≤ ENNReal.ofReal C_rep * (ENNReal.ofReal M * eLpNorm g (ENNReal.ofReal p) μ) := by
         gcongr
     _ = ENNReal.ofReal (C_rep * M) * eLpNorm g (ENNReal.ofReal p) μ := by

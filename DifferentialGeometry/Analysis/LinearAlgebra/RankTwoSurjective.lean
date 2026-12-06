@@ -77,8 +77,8 @@ theorem surjective_pair_of_comp {V B : Type*} [AddCommGroup V] [Module ℝ V] [A
       exact hu (LinearMap.ext hcon)
     have hb₀' : b₀ ≠ 0 := fun h0 => hb₀ (by rw [h0, map_zero])
     intro x y hxy
-    obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' b₀ hb₀').mp hB x
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' b₀ hb₀').mp hB y
+    obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' b₀ hb₀').mp hB x
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' b₀ hb₀').mp hB y
     have hx : u x = a * u b₀ := by rw [← ha, map_smul, smul_eq_mul]
     have hy : u y = c * u b₀ := by rw [← hc, map_smul, smul_eq_mul]
     have hac : a = c := by
@@ -101,7 +101,7 @@ theorem surjective_of_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ
     rw [h0, map_zero] at hv₀
     exact zero_ne_one hv₀
   intro b
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' (L v₀) hb₀).mp hB b
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' (L v₀) hb₀).mp hB b
   refine ⟨a • v₀, ?_⟩
   rw [map_smul]
   exact ha

@@ -44,7 +44,7 @@ theorem exists_backwardSliceSequence_injRadius_bound
       riemannianEDistOf ((backwardSliceSequence F tau htau q).obj i).metric (q i) x ≤
         ENNReal.ofReal D →
       HasInjRadiusAt (I := I) ((backwardSliceSequence F tau htau q).obj i) x eta := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
     (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2)
   have hK : 0 < K := by dsimp only [K]; positivity

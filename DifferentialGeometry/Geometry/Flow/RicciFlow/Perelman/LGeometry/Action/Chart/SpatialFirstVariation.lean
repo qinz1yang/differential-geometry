@@ -112,7 +112,7 @@ private theorem lWeakScal_dcont
   let pos : Real × Real → E := fun q => u.toFun q.2 + q.1 • v.toFun q.2
   let pair : Real × Real → Real × E := fun q => (T - (a + q.2)^2, pos q)
   have hp : ContinuousOn pos K :=
-    (u.continuousOn_toFun.comp continuousOn_snd (fun q hq => hq.2)).add
+    (u.continuousOn_toFun.comp continuousOn_snd Set.mapsTo_snd_prod).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd (fun q hq => hq.2)))
   have ht : ContinuousOn (fun q : Real × Real => T - (a + q.2)^2) K :=
@@ -156,7 +156,7 @@ private theorem lWeakScalLine_cont
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
   have hchart : ContinuousOn
@@ -306,7 +306,7 @@ private theorem coeff_int_deriv
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
   have hpair : ContinuousOn
@@ -632,7 +632,7 @@ private theorem lWeakCoeff_line
   have hpair : ContinuousOn (fun q : Real × Real ↦ (tau q.2, pos q)) K :=
     (continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)).prodMk
-      ((u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+      ((u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
         (continuousOn_fst.smul
           (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2)))
   have hpair_mem : MapsTo (fun q : Real × Real ↦ (tau q.2, pos q)) K U := by

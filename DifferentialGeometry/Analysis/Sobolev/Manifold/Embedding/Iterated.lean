@@ -172,7 +172,7 @@ theorem wkpNormChart_one_le_wkpNormChart_succ
     wkpNormChart (I := I) (M := M) 1 p u ≤
       wkpNormChart (I := I) (M := M) k p u := by
   unfold wkpNormChart
-  refine ENNReal.tsum_le_tsum ?_
+  refine tsum_le_tsum ?_
   intro α
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_mono_order
     (d := Module.finrank ℝ E) (k := 1) (k' := k) hk (p := p)
@@ -768,7 +768,7 @@ theorem wkpNormChart_succ_subcritical_step
             (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
           (chartTargetEuclid (I := I) (M := M) α) from
       (ENNReal.tsum_mul_left).symm]
-  refine ENNReal.tsum_le_tsum h_per_chart_norm
+  refine tsum_le_tsum h_per_chart_norm
 
 namespace IterationCalc
 
@@ -1492,7 +1492,7 @@ theorem iterated_sobolev_embedding_chart_continuous
                 (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
               (chartTargetEuclid (I := I) (M := M) α) = 0 := by
           intro α
-          have h_le := ENNReal.le_tsum α
+          have h_le := le_tsum α
               (f := fun β : M =>
                 DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
                   (d := Module.finrank ℝ E) k (ENNReal.ofReal p)
@@ -1690,7 +1690,7 @@ theorem iterated_sobolev_embedding_chart_continuous
                 (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
               (chartTargetEuclid (I := I) (M := M) α) = 0 := by
           intro α
-          have h_le := ENNReal.le_tsum α
+          have h_le := le_tsum α
               (f := fun β : M =>
                 DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
                   (d := Module.finrank ℝ E) k' (ENNReal.ofReal p_1)

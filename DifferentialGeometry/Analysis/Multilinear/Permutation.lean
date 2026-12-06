@@ -12,7 +12,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensiona
 
 theorem domDomCongr_eq_of_finrank_eq_one
     (h : Module.finrank K V = 1) {d : ℕ}
-    (f : MultilinearMap K (fun _ : Fin d => V) K) (σ : Equiv.Perm (Fin d)) :
+    (f : MultilinearMap (RingHom.id K) (fun _ : Fin d => V) K) (σ : Equiv.Perm (Fin d)) :
     f.domDomCongr σ = f := by
   classical
   have hpos : 0 < Module.finrank K V := h ▸ Nat.one_pos

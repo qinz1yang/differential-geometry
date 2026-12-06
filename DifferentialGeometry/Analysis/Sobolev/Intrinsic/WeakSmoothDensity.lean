@@ -47,7 +47,7 @@ private lemma chart_norm_sub_le_errors {u : M → ℝ} {f : ℕ → M → ℝ}
   rw [hdecomp]
   refine (Chart.wkpNormChart_add_le hp (Chart.MemWkpChart_neg hp hen) hem).trans ?_
   have hneg := Chart.wkpNormChart_const_smul hp (-1) hen
-  simpa only [neg_one_mul, enorm_neg, enorm_one, one_mul] using
+  simpa only [neg_one_mul, eNorm_neg, eNorm_one, one_mul] using
     (congrArg (fun a => a + Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f m x)) hneg).le
 
 theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
@@ -137,7 +137,7 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
       _ ≤ ENNReal.ofReal C * (δ n + δ n) := by gcongr; exact hδmono (Nat.le_succ n)
       _ = r n := by dsimp only [r]; rw [← two_mul, mul_assoc]
   have hsum : (∑' n, d (n + 1) n) ≠ ⊤ := by
-    apply ne_top_of_le_ne_top _ (ENNReal.tsum_le_tsum hstep)
+    apply ne_top_of_le_ne_top _ (tsum_le_tsum hstep)
     dsimp only [r, δ]
     rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two]
     exact ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (by norm_num)) (by norm_num)

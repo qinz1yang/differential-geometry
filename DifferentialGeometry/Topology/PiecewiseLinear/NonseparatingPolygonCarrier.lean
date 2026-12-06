@@ -35,14 +35,19 @@ theorem surjective_fundamentalGroup_map_of_homotopy {X Y : Type*} [TopologicalSp
     (((Path.Homotopic.Quotient.mk (H.evalAt x)).symm.trans (FundamentalGroup.toPath γ)).trans
       (Path.Homotopic.Quotient.mk (H.evalAt x))))
   refine ⟨ℓ, ?_⟩
+  obtain ⟨ℓ⟩ := ℓ
   induction ℓ using Path.Homotopic.Quotient.ind with
   | mk ℓ =>
   have hsq : Path.Homotopic.Quotient.mk ((ℓ.map F₀.continuous).trans (H.evalAt x)) =
       Path.Homotopic.Quotient.mk ((H.evalAt x).trans (ℓ.map F₁.continuous)) :=
     Path.Homotopic.Quotient.eq.mpr (Path.Homotopic.map_trans_evalAt H ℓ)
   rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans] at hsq
-  change Path.Homotopic.Quotient.mk (ℓ.map F₁.continuous) = _ at hℓ
-  change Path.Homotopic.Quotient.mk (ℓ.map F₀.continuous) = γ
+  replace hℓ := congrArg CategoryTheory.End.asHom hℓ
+  change Path.Homotopic.Quotient.mk (ℓ.map F₁.continuous) =
+    ((Path.Homotopic.Quotient.mk (H.evalAt x)).symm.trans (FundamentalGroup.toPath γ)).trans
+      (Path.Homotopic.Quotient.mk (H.evalAt x)) at hℓ
+  apply CategoryTheory.End.ext
+  change Path.Homotopic.Quotient.mk (ℓ.map F₀.continuous) = FundamentalGroup.toPath γ
   rw [hℓ, ← Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.trans_assoc,
     Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.refl_trans] at hsq
   calc Path.Homotopic.Quotient.mk (ℓ.map F₀.continuous)
@@ -51,7 +56,7 @@ theorem surjective_fundamentalGroup_map_of_homotopy {X Y : Type*} [TopologicalSp
           (Path.Homotopic.Quotient.mk (H.evalAt x)).symm := by
         rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
           Path.Homotopic.Quotient.trans_refl]
-    _ = γ := by
+    _ = FundamentalGroup.toPath γ := by
         rw [hsq, Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
           Path.Homotopic.Quotient.trans_refl]
 

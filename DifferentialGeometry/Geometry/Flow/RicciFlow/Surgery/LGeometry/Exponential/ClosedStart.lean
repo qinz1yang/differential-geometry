@@ -946,7 +946,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
   have hΨsm' : ContDiffOn ℝ ∞ (fun q : ThreeSpace × ℝ => Ψ ((c₀, σ q.1), q.2))
       (V₂ ×ˢ Ioo (v - ε) (v + ε)) :=
     hΨsm.comp ((contDiffOn_const.prodMk ((hσ.mono inter_subset_left).comp contDiffOn_fst
-      fun q hq => hq.1)).prodMk contDiffOn_snd) fun q hq => ⟨hq.1.2, hq.2⟩
+      fun q hq => by exact hq.1)).prodMk contDiffOn_snd) fun q hq => ⟨hq.1.2, hq.2⟩
   have hgsm : ContMDiffOn 𝓘(ℝ, ThreeSpace) ThreeModel ∞ (fun Z => βt Z v) V₂ := by
     have h1 : ContDiffOn ℝ ∞ (fun Z : ThreeSpace => Ψ ((c₀, σ Z), v)) V₂ :=
       hΨsm'.comp (contDiffOn_id.prodMk contDiffOn_const) fun Z hZ => ⟨hZ, hvI⟩

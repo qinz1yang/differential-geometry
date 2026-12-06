@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
 public section
 
@@ -145,7 +146,7 @@ theorem chart_displacement_le_pathELength
   rw [hdisplacement]
   calc
     ‖Γ 1 - Γ 0‖ₑ ≤ ∫⁻ t in Icc (0 : ℝ) 1, ‖derivWithin Γ (Icc 0 1) t‖ₑ :=
-      enorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc hΓ zero_le_one
+      eNorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc hΓ zero_le_one
     _ ≤ ∫⁻ t in Icc (0 : ℝ) 1,
         ENNReal.ofReal K * ‖mfderivWithin 𝓘(ℝ) I γ (Icc 0 1) t 1‖ₑ := by
       apply MeasureTheory.setLIntegral_mono' measurableSet_Icc

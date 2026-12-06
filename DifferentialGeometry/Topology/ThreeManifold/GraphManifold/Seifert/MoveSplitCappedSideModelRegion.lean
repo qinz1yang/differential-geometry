@@ -124,7 +124,7 @@ theorem circleSign_port_aux (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 �
     norm_num at h
     rw [hA2] at h
     norm_num at h
-    try rw [hA2c] at h
+    rw [hA2c] at h
     have hR : (4 / 9 : ℝ) + k ≤ ‖w - ((-(4 / 27) * A : ℝ) : ℂ)‖ := by
       convert (show 4 / 9 + k ≤ ‖w - ((A / (9 / 4 - 9) : ℝ) : ℂ)‖ by
         push_cast at h ⊢; linarith) using 4
@@ -163,7 +163,7 @@ theorem circleSign_port_aux (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 �
     norm_num at h
     rw [hA2] at h
     norm_num at h
-    try rw [hA2c] at h
+    rw [hA2c] at h
     have hR : (2 / 35 : ℝ) + k ≤ ‖w - (((4 / 35) * A : ℝ) : ℂ)‖ := by
       convert (show 2 / 35 + k ≤ ‖w - ((A / (9 - 1 / 4) : ℝ) : ℂ)‖ by
         push_cast at h ⊢; linarith) using 4

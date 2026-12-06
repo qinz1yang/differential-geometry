@@ -219,9 +219,9 @@ theorem frontier_radialAnnulus {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     apply Set.Subset.antisymm
     · intro x hx
       have hx1 : x ∈ interior {y : E | a ≤ ‖y‖} :=
-        interior_mono (fun y hy => hy.1) hx
+        interior_mono (fun y hy => by exact hy.1) hx
       have hx2 : x ∈ interior {y : E | ‖y‖ ≤ b} :=
-        interior_mono (fun y hy => hy.2) hx
+        interior_mono (fun y hy => by exact hy.2) hx
       rw [interior_norm_ge ha] at hx1
       rw [interior_norm_le (lt_trans ha hab)] at hx2
       exact ⟨hx1, hx2⟩

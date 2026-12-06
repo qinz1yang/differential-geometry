@@ -555,8 +555,8 @@ theorem covDerivAlong_pullback
           gamma V t) =
       covDerivAlong (I := J) g (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t := by
-  let instCompleteE : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let instCompleteF : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let instCompleteE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let instCompleteF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     { toFun := linearExtensionTangent (I := I) (gamma t) (V t)

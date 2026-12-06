@@ -141,7 +141,6 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
     have hzfsource : f z ∈ e.source := hzgood.1.2
     have hzC : e (f z) ∈ C := hzgood.2
     have hAeq : A i z = e (f z) := ((hDA i).2.2 hzi).symm
-    apply propext
     constructor
     · intro hzQ
       apply mem_iUnion.mpr
@@ -159,8 +158,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
       change A j z ∈ C ∩ e.symm ⁻¹' Y at h
       rw [hAjeq] at h
       simpa only [mem_preimage, e.left_inv hzfsource] using h.2
-  · apply propext
-    constructor
+  · constructor
     · intro h
       exact (hzS h.1).elim
     · intro h

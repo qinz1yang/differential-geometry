@@ -2746,7 +2746,7 @@ theorem intrinsicGeodesic_tangentLift_jointContinuity
             TangentBundle I M))
         ((Metric.ball v₀ ρ) ×ˢ Set.Icc (0 : ℝ) 1) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have key : ∀ t ∈ Set.Icc (0:ℝ) 1, ∃ r₀ a c : ℝ, 0 < r₀ ∧ t ∈ Set.Ioo a c ∧
       ContinuousOn (fun vs : TangentSpace I p × ℝ =>
         intrinsicVelocityLift (I := I) g hEnorm p vs.1 vs.2)

@@ -21,8 +21,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.ENat.Lattice
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.Tactic.NormNum.Basic

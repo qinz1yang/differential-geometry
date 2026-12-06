@@ -18,7 +18,6 @@ theorem unitSquare_ae_eq_sectors :
     unitSquare =ᵐ[volume] (annulusSector 0 ∪ annulusSector (1 / 2) : Set ℂ) := by
   filter_upwards [ae_complex_re_ne 0, ae_complex_re_ne 1, ae_complex_im_ne 0,
     ae_complex_im_ne (1 / 2), ae_complex_im_ne 1] with z hr₀ hr₁ hi₀ hiₘ hi₁
-  apply propext
   constructor
   · rintro ⟨hr, hi⟩
     have hro : z.re ∈ Ioo (0 : ℝ) 1 :=
@@ -113,7 +112,6 @@ theorem closedDisk_ae_eq_annulusPieces :
     ext z
     simp
   filter_upwards [hcircle, ae_complex_im_ne 0] with z hz₁ hzi
-  apply propext
   constructor
   · intro hz
     change dist z 0 ≤ 1 at hz

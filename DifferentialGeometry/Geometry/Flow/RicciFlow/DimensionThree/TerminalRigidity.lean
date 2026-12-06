@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -186,7 +186,7 @@ theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of
       (S.family.metric t).inner x v w =
         (S.family.metric b).inner x v w +
           2 * (b - t) * ricciTensor (S.family.metric b) x v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] MorseModel 3 := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [MorseModel, Module.finrank_fin_fun] using hdim)
   obtain ⟨P, _htopP, _hcsP, _hmanP, ⟨e⟩⟩ :=

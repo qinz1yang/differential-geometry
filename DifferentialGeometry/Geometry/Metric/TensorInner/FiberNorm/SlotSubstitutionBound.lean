@@ -43,7 +43,7 @@ lemma gFrame_adjoint_parseval_le
   let nag : NormedAddCommGroup (TangentSpace I x) := cd.toNormedAddCommGroupOfTopology hc hb
   let ips : InnerProductSpace ℝ (TangentSpace I x) :=
     InnerProductSpace.ofCoreOfTopology cd hc hb
-  have : CompleteSpace (TangentSpace I x) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ _
   have hinner_eq : ∀ u w : TangentSpace I x, (inner ℝ u w : ℝ) = g.inner x u w := fun u w => rfl
   let W' := ContinuousLinearMap.adjoint W
   have hadj : ∀ u w : TangentSpace I x, g.inner x (W' w) u = g.inner x w (W u) := by

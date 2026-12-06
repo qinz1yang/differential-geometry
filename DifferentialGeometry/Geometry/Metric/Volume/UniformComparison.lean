@@ -56,7 +56,7 @@ theorem volumeReal_cross
   constructor
   · have hle : μg Set.univ ≤ ENNReal.ofReal L * μBase Set.univ := by
       have h := hmeas.1 Set.univ
-      simpa only [μg, μBase, L, volCompareC, Measure.smul_apply, smul_eq_mul] using h
+      simpa only [μg, μBase, L, volCompareC, smul_apply, smul_eq_mul] using h
     have htop : ENNReal.ofReal L * μBase Set.univ ≠ ⊤ :=
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μBase Set.univ)
     have hreal := ENNReal.toReal_mono htop hle
@@ -64,7 +64,7 @@ theorem volumeReal_cross
       ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] using hreal
   · have hle : μBase Set.univ ≤ ENNReal.ofReal L * μg Set.univ := by
       have h := hmeas.2 Set.univ
-      simpa only [μg, μBase, L, volCompareC, Measure.smul_apply, smul_eq_mul] using h
+      simpa only [μg, μBase, L, volCompareC, smul_apply, smul_eq_mul] using h
     have htop : ENNReal.ofReal L * μg Set.univ ≠ ⊤ :=
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μg Set.univ)
     have hreal := ENNReal.toReal_mono htop hle

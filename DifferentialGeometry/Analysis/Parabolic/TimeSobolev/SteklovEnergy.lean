@@ -100,7 +100,7 @@ theorem timeL2.integral_bilinear_le_of_cutoff_steklov_identity
   filter_upwards [self_mem_nhdsWithin] with s hs
   rw [htest s hs]
   have hU : MemLp ((Icc (0 : ℝ) T).indicator u) 2 volume :=
-    (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   have hζ' : MemLp ζ ∞ volume := hζ
   have henergy := integral_mul_bilinear_diffQuot_le B hB hBpos hU hζ' hζpos hζlip
     hs
@@ -193,7 +193,7 @@ theorem timeL2.integral_mul_bilinear_le_of_forced_cutoff_steklov_identity
         ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) ≤ _
     rw [htest s hs]
     have hU : MemLp ((Icc (0 : ℝ) T).indicator u) 2 volume :=
-      (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
+      (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
     have henergy := integral_mul_bilinear_diffQuot_le B hB hBpos hU hζ hζpos hζlip hs
     rw [← integral_timeL2_indicator_bilinear_diag B u,
       ← integral_timeL2_indicator_weight_diffQuot B ζ u s] at henergy

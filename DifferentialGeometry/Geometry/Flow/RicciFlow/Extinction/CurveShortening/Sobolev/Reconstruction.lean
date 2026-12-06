@@ -582,10 +582,10 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
       (fun q : ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N)) => q.2.2) :=
     contDiff_snd.comp contDiff_snd
   have hfirst : ContDiff ℝ ∞ first :=
-    contDiff_fst.prodMk (((contDiff_apply ℝ _ 0).comp hprojection).prodMk
-      ((contDiff_apply ℝ _ 1).comp hprojection))
+    contDiff_fst.prodMk (((contDiff_apply ℝ (fun _ => _) 0).comp hprojection).prodMk
+      ((contDiff_apply ℝ (fun _ => _) 1).comp hprojection))
   have hsecond : ContDiff ℝ ∞ second :=
-    (contDiff_apply ℝ _ 2).comp hprojection
+    (contDiff_apply ℝ (fun _ => _) 2).comp hprojection
   have hΩ : IsOpen Ω :=
     (isOpen_curveShorteningChartFirstJetDomain hgambient β).preimage hfirst.continuous
   have hΦ : ContDiffOn ℝ ∞ Φ Ω :=

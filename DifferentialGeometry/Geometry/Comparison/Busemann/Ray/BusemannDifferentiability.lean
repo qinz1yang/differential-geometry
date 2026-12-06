@@ -18,10 +18,10 @@ import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Embedding
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Embedding
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

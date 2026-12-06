@@ -67,7 +67,7 @@ theorem riemannianEDist_le_mul_edist_of_convex
     · simp only [Function.comp_apply, η, ContinuousAffineMap.coe_lineMap_eq,
         AffineMap.lineMap_apply_one]
   apply hd.trans
-  simpa only [← edist_eq_enorm_sub y x, edist_comm y x] using hlen
+  simpa only [← eDist_eq_eNorm_sub y x, edist_comm y x] using hlen
 
 end Manifold
 

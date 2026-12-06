@@ -130,7 +130,6 @@ theorem restrict_ball_eq_restrict_closedBall_complex (b : ℝ) :
   have hnull : ∀ᵐ z : ℂ ∂volume, z ∉ Metric.sphere (0 : ℂ) b :=
     measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) b)
   filter_upwards [hnull] with z hz
-  apply propext
   change dist z (0 : ℂ) < b ↔ dist z (0 : ℂ) ≤ b
   have hne : dist z (0 : ℂ) ≠ b := hz
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hne⟩

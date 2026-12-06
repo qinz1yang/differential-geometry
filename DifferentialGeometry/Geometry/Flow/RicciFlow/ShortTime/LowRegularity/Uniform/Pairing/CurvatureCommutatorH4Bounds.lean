@@ -139,7 +139,7 @@ theorem curvature_commutator_pairing_h4_uniform_bound
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   let r1 : ℝ := δ / (1 - δ)
   let r2 : ℝ := δ / (1 - δ) ^ 2
   have hbase : 0 < 1 - δ := by linarith

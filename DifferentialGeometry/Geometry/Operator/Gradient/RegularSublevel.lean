@@ -97,8 +97,9 @@ theorem frontier_sublevel_eq_level_of_regular {f : M → ℝ} (hfc : Continuous 
   constructor
   · rintro ⟨hx, hxi⟩
     refine le_antisymm hx (not_lt.mp fun hlt => hxi ?_)
-    exact interior_mono (fun y (hy : f y < c) => le_of_lt hy)
-      ((isOpen_lt hfc continuous_const).interior_eq ▸ hlt)
+    exact interior_mono (s := {y | f y < c}) (t := {y | f y ≤ c})
+      (fun y (hy : f y < c) => le_of_lt hy)
+      ((isOpen_lt hfc continuous_const).interior_eq.symm ▸ hlt)
   · intro hx
     have hx' : f x = c := hx
     refine ⟨le_of_eq hx', fun hint => ?_⟩
@@ -158,7 +159,8 @@ theorem frontier_discCore_eq (D : TotalSpace F V ≃ₜ N) (hu : Continuous fun 
   · rintro ⟨hx, hxi⟩
     refine le_antisymm hx (not_lt.mp fun hlt => hxi ?_)
     have hopen : IsOpen {y : N | ‖(D.symm y).2‖ < T} := isOpen_lt hu continuous_const
-    exact interior_mono (fun y (hy : ‖(D.symm y).2‖ < T) => le_of_lt hy) (hopen.interior_eq ▸ hlt)
+    exact interior_mono (s := {y : N | ‖(D.symm y).2‖ < T}) (t := {y : N | ‖(D.symm y).2‖ ≤ T})
+      (fun y (hy : ‖(D.symm y).2‖ < T) => le_of_lt hy) (hopen.interior_eq.symm ▸ hlt)
   · intro hx
     have hx' : ‖(D.symm x).2‖ = T := hx
     refine ⟨le_of_eq hx', fun hint => ?_⟩

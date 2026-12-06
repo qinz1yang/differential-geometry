@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
 public import DifferentialGeometry.Topology.Quotient.SecondCountable
 public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.Separation.Lemmas
+public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Topology.UniformSpace.Periodic

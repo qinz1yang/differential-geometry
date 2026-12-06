@@ -610,10 +610,10 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
     constructor
     · calc _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 *
             ∫⁻ x in s ∩ t i, ENNReal.ofReal (fderiv ℝ G x).toLinearMap.normDet :=
-            ENNReal.tsum_le_tsum fun i ↦ (hpiece i).1
+            tsum_le_tsum fun i ↦ (hpiece i).1
         _ = _ := ENNReal.tsum_mul_left
     · calc _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 * μHE[n] (G '' (s ∩ t i)) :=
-            ENNReal.tsum_le_tsum fun i ↦ (hpiece i).2
+            tsum_le_tsum fun i ↦ (hpiece i).2
         _ = _ := ENNReal.tsum_mul_left
   have area_inj : ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
       [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] (s : Set (EuclideanSpace ℝ (Fin n))) (G : EuclideanSpace ℝ (Fin n) → F),
@@ -745,7 +745,7 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
         exact tsum_eq_single (⟨a.1, a.2, rfl⟩ : ↥(t i ∩ G ⁻¹' {(t i).domRestrict G a}))
           fun b hb ↦ absurd (Subtype.ext (hinj i b.2.1 a.2 (show G b.1 = G a.1 from b.2.2))) hb
       · rw [Function.extend_apply' _ _ _ hy]
-        exact ENNReal.tsum_eq_zero.mpr fun b ↦ absurd ⟨⟨b.1, b.2.1⟩, b.2.2⟩ hy
+        exact tsum_eq_zero_iff.mpr fun b ↦ absurd ⟨⟨b.1, b.2.1⟩, b.2.2⟩ hy
     have hbrm : ∀ i, Measurable (fun y ↦ ∑' x : ↥(t i ∩ G ⁻¹' {y}), w x) := by
       intro i
       simp only [hbr]
@@ -757,7 +757,7 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
         intro y hy
         by_contra hy'
         apply hy
-        exact ENNReal.tsum_eq_zero.mpr fun b ↦ absurd ⟨b.1, b.2.1, b.2.2⟩ hy'
+        exact tsum_eq_zero_iff.mpr fun b ↦ absurd ⟨b.1, b.2.1, b.2.2⟩ hy'
       rw [← setLIntegral_eq_of_support_subset hsupp,
         area_inj_weighted F (t i) G (ht i) (fun x hx ↦ hd x (hts i hx)) (fun x hx ↦ hreg x (hts i hx)) (hinj i)
           _ (hbrm i)]
@@ -770,7 +770,7 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
       have he : s ∩ G ⁻¹' {y} = ⋃ i, t i ∩ G ⁻¹' {y} := by
         rw [← iUnion_inter, hcover]
       rw [he]
-      exact ENNReal.tsum_biUnion fun i _ j _ hij ↦
+      exact tsum_iUnion fun i _ j _ hij ↦
         (hdisj hij).mono inter_subset_left inter_subset_left
     simp only [hsum]
     refine ⟨Measurable.tsum hbrm, ?_⟩
@@ -1060,7 +1060,7 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
       exact tsum_eq_single (⟨u, ⟨huD, hy⟩, rfl⟩ : ↥(B ∩ ψ ⁻¹' {ψ u})) fun b hb ↦
         absurd (Subtype.ext (hψinj b.2.1.1 huD (show ψ b.1 = ψ u from b.2.2))) hb
     · rw [indicator_of_notMem hy]
-      exact ENNReal.tsum_eq_zero.mpr fun b ↦
+      exact tsum_eq_zero_iff.mpr fun b ↦
         absurd (show y ∈ S by rw [← (show ψ b.1 = y from b.2.2)]; exact b.2.1.2) hy
   have hfib2 : ∀ y, (∑' x : ↥(B ∩ (f ∘ ψ) ⁻¹' {y}), h (ψ x)) =
       ∑' x : ↥(S ∩ f ⁻¹' {y}), h x := by
@@ -1140,7 +1140,7 @@ private theorem lintegral_eq_lintegral_tsum_of_cover : ∀ (X Y : Type) [Measura
     have hdisj : (Set.univ : Set ℕ).PairwiseDisjoint (fun α ↦ S α ∩ f ⁻¹' {y}) := by
       intro a _ b _ hab
       exact (show Disjoint (S a) (S b) from hSdisj hab).mono inter_subset_left inter_subset_left
-    rw [← ENNReal.tsum_biUnion hdisj, hset]
+    rw [← tsum_iUnion hdisj, hset]
   calc ∫⁻ x in M, g x ∂μ = ∫⁻ x in ⋃ α, S α, g x ∂μ := by
         rw [hSU, Measure.restrict_congr_set hMae]
     _ = ∑' α, ∫⁻ x in S α, g x ∂μ := lintegral_iUnion₀ hSmeas hSdisj.aedisjoint g
@@ -1240,7 +1240,7 @@ private theorem area_formula_of_countablyRectifiable_aux :
               (hLψ.mono sdiff_subset)
         _ = 0 := by
             rw [EuclideanSpace.euclideanHausdorffMeasure_eq_volume,
-              measure_mono_null (fun u hu ↦ hu.2) (mem_ae_iff.mp (hv α)), mul_zero]
+              measure_mono_null (fun u hu ↦ by exact hu.2) (mem_ae_iff.mp (hv α)), mul_zero]
   · intro A hAM hA
     have key := lintegral_eq_lintegral_tsum_of_cover (EuclideanSpace ℝ (Fin (n + ℓ))) (EuclideanSpace ℝ (Fin (n + ℓ₁))) μHE[n] μHE[n] f
       (fun x ↦ ENNReal.ofReal (J x)) (fun _ ↦ 1) A (fun α ↦ ψ α '' D α) hA hGmeas

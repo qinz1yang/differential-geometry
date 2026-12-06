@@ -47,7 +47,7 @@ private theorem fixed_domain_metric_limit
           (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
             (g p.1) x p.2 i j)
           (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let X : PointedFlowSeq (I := I) := {
     D := RealTimeInterval.closed a b hab.le
     term := fun i => {
@@ -164,7 +164,7 @@ theorem contMDiffOn_chartGramMatrix_of_fixed_domain_metric_convergence
         (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
           (g p.1) x p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hM : Nonempty M
   · let _ : Nonempty M := hM
     let P : PointedRiemannianManifold (I := I) := {

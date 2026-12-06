@@ -184,15 +184,15 @@ def connectedSumNeckLeft
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     Set (ConnectedSumNeck leftBoundary rightBoundary glue) :=
-  fun z => Quot.lift connectedSumNeckLeftRaw
-    (connectedSumNeckLeftRaw_eq_of_rel leftBoundary rightBoundary glue) z
+  {z | Quot.lift connectedSumNeckLeftRaw
+    (connectedSumNeckLeftRaw_eq_of_rel leftBoundary rightBoundary glue) z}
 
 def connectedSumNeckRight
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     Set (ConnectedSumNeck leftBoundary rightBoundary glue) :=
-  fun z => Quot.lift connectedSumNeckRightRaw
-    (connectedSumNeckRightRaw_eq_of_rel leftBoundary rightBoundary glue) z
+  {z | Quot.lift connectedSumNeckRightRaw
+    (connectedSumNeckRightRaw_eq_of_rel leftBoundary rightBoundary glue) z}
 
 @[simp]
 theorem adjunctionMk_mem_connectedSumNeckLeft

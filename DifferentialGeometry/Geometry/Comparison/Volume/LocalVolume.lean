@@ -72,8 +72,8 @@ private theorem annulus_dimH_le_of_chart
       (pow_pos (add_pos_of_pos_of_nonneg two_pos hB.le) m)
     intro ε hε hεone
     have hpack := finitePackingNumber_le_of_radial_centered_dist_bounds
-      hcurves hcomp (mem_univ q) ha haD ht htD hε (subset_univ _) (subset_univ _)
-      (fun x hx => hx) hm hρ hLp hg0 hgl hgu
+      hcurves hcomp (mem_univ q) ha haD ht htD hε (subset_univ _)
+      (subset_univ {x : X | dist q x ∈ Icc a D}) (fun x hx => hx) hm hρ hLp hg0 hgl hgu
     have he : 8 * L ^ 2 * ρ * sqrt m / ((t * D / sinh D) * ε) = B / ε := by
       dsimp [B]
       rw [div_div]

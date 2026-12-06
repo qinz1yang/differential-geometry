@@ -45,7 +45,7 @@ theorem driftTerm_apply
     (x : EuclideanSpace ℝ n) :
     driftTerm b du x =
       ∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) := by
-  simp only [driftTerm, BoundedContinuousFunction.sum_apply]
+  simp only [driftTerm, sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   rfl
@@ -82,7 +82,7 @@ theorem lowerOrderTerm_apply
     lowerOrderTerm b c u du x =
       ∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) +
         c x • u x := by
-  rw [lowerOrderTerm, BoundedContinuousFunction.add_apply,
+  rw [lowerOrderTerm, add_apply,
     driftTerm_apply, potentialTerm_apply]
 
 def nondivergenceOperator
@@ -111,7 +111,7 @@ theorem nondivergenceOperator_apply
       matrixLap (fun i j ↦ a i j x) (d2u x) +
         (∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) +
           c x • u x) := by
-  simp only [nondivergenceOperator, BoundedContinuousFunction.add_apply,
+  simp only [nondivergenceOperator, add_apply,
     variableMatrixLap_apply, lowerOrderTerm_apply]
 
 def gradientComponentEval (i : n) :

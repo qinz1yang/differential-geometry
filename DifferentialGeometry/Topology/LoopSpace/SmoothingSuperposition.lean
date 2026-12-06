@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 public import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
+public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 public section
 

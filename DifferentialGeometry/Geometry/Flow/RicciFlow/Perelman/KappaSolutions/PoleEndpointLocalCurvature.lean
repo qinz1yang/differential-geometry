@@ -35,7 +35,7 @@ private theorem ancient_rmNormSq_le_on_backward_ball
     U.rmNormSq (I := I) t x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2)) ^ 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hscale : scaleMetric (1 : ℝ)⁻¹ (inv_pos.mpr zero_lt_one)
       (U.S.base.metric (-1)) = U.S.base.metric (-1) := by
     apply SmoothRiemannianMetric.ext_inner
@@ -87,7 +87,7 @@ theorem poleEndpointRescaledFlowSeq_rmNormSq_le_of_redLength_le
         (I := I) s x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2)) ^ 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U := (poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i
   have hdistU : riemannianEDistOf (U.S.base.metric (-1)) (q i) x ≤ ENNReal.ofReal r := by
     have hmetric :

@@ -194,7 +194,7 @@ theorem map_homBundleCovariantDerivativeGen_alternating_conjugate
       (homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
         (Q x).toContinuousLinearMap := by
   let Q := fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)
-  let _ : CompleteSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ) := FiniteDimensional.complete ℝ _
+  let _ : CompleteSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ) := FiniteDimensional.completeSpace ℝ _
   let C := CovariantDerivative.alternating cov k
   have hQ := ContMDiff.alternating_bundle_congrLeft φ hφ k
   let P := CovariantDerivative.pullbackFiberwiseLinearEquiv

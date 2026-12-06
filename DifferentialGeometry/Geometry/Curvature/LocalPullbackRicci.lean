@@ -9,8 +9,8 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -54,8 +54,8 @@ theorem metricRm04StdAt_localPullMetric
       metricRm04StandardAt g (f x)
         (mfderiv I J f x X) (mfderiv I J f x Y)
         (mfderiv I J f x Z) (mfderiv I J f x W) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))
   let : IsManifold J 1 N := IsManifold.of_le (I := J) (M := N) (n := ∞)
@@ -141,8 +141,8 @@ theorem ricciTensor_localPullMetric
     (x : M) (v w : TangentSpace I x) :
     ricciTensor (localPullMetric (I := I) (J := J) g f hf) x v w =
       ricciTensor g (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let gP := localPullMetric (I := I) (J := J) g f hf
   let e := hf.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
   have hcurv (u v' w' : TangentSpace I x) :

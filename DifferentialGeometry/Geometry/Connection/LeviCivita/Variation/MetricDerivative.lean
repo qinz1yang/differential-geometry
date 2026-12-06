@@ -139,7 +139,7 @@ private theorem leviCivita_differentiableAt_of_metric_deriv
     let e := ((Geometry.Operator.metricFlatMap (I := I) (g s) x).trans
       LinearMap.toContinuousLinearMap).toContinuousLinearEquiv
     exact ⟨e, by ext v w; rfl⟩
-  let _ : CompleteSpace (TangentSpace I x) := FiniteDimensional.complete ℝ _
+  let _ : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ _
   have hmap : DifferentiableAt ℝ
       (ContinuousLinearMap.inverse :
         (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) →

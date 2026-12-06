@@ -51,7 +51,7 @@ theorem subset_interior_or_disjoint_sdiff_of_isPLCellOn
   have hJD : Jd ⊆ Dj := hD.boundary_subset
   have hopen : c '' (Dj \ Jd) = q '' (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) \ stdSimplexBoundary 2) := by
     rw [(c.injOn.mono hDc).image_sdiff_subset hJD, ← hq.image_eq, hqJ,
-      hq.bijOn.injOn.image_sdiff_subset (fun x hx => hx.1)]
+      hq.bijOn.injOn.image_sdiff_subset (fun x hx => by exact hx.1)]
   have hconv : Convex ℝ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) \ stdSimplexBoundary 2) := by
     intro x hx y hy a b ha hb hab
     refine ⟨(Convexity.StdSimplex.convex_coordinateSet ℝ (Fin 3)) hx.1 hy.1 ha hb hab, ?_⟩

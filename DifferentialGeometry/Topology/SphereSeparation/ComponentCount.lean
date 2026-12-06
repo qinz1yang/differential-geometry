@@ -5,8 +5,8 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 import all Mathlib.Basic.Nontrivial.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.BooleanAlgebra.Basic

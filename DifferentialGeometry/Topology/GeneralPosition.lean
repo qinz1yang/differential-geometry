@@ -97,7 +97,7 @@ theorem exists_generic_polygonal_path_of_closed {E : Type*} [NormedAddCommGroup 
       rintro B (hB | hB)
       · exact hHc B hB
       · obtain ⟨s, -, rfl⟩ := Finset.mem_coe.mp hB |> Finset.mem_image.mp
-        exact AffineSubspace.closed_of_finiteDimensional _
+        exact AffineSubspace.isClosed_of_finiteDimensional _
     have hSi : ∀ B ∈ S, interior B = ∅ := by
       rintro B (hB | hB)
       · exact hHi B hB

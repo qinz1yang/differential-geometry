@@ -3,8 +3,8 @@ module
 public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Order.Notation
 
 @[expose] public section

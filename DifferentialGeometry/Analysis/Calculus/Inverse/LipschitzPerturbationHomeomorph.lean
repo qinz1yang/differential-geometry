@@ -44,7 +44,7 @@ theorem subsingleton_or_lt_inv_nnnorm_refl_symm {E : Type*} [NormedAddCommGroup 
   · exact Or.inl inferInstance
   · refine Or.inr ?_
     rw [ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.coe_refl,
-      ContinuousLinearMap.nnnorm_id, inv_one]
+      ContinuousLinearMap.nnNorm_id, inv_one]
     exact hc
 
 def lipschitzPerturbationHomeomorph {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -106,7 +106,7 @@ theorem hasStrictFDerivAt_lipschitzPerturbationHomeomorph {E : Type*} [NormedAdd
     (hηn : ContDiff ℝ n η) (x : E) :
     HasStrictFDerivAt ⇑(lipschitzPerturbationHomeomorph η hη hc hbound)
       ((idAddEquiv (fderiv ℝ η x) ((hbound x).trans_lt hc) : E ≃L[ℝ] E) : E →L[ℝ] E) x :=
-  (contDiff_lipschitzPerturbationHomeomorph η hη hc hbound hηn).contDiffAt.hasStrictFDerivAt'
+  (contDiff_lipschitzPerturbationHomeomorph η hη hc hbound hηn).contDiffAt.hasStrictFDerivAt
     (hasFDerivAt_lipschitzPerturbationHomeomorph η hη hc hbound x) hn
 
 theorem contDiff_symm_lipschitzPerturbationHomeomorph {E : Type*} [NormedAddCommGroup E]

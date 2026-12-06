@@ -88,11 +88,7 @@ private theorem card_surj_maps (n : ℕ) :
       Fintype.card {g : Fin n → Fin n // Function.Surjective g} =
         (Finset.univ.filter
           (Function.Surjective : (Fin n → Fin n) → Prop)).card :=
-    Fintype.card_ofFinset _ (by
-      intro g
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      change Function.Surjective g ↔ Function.Surjective g
-      rfl)
+    Fintype.card_subtype _
   calc
     (Finset.univ.filter
         (Function.Surjective : (Fin n → Fin n) → Prop)).card =

@@ -81,7 +81,7 @@ def thinOverlapFunctorData (q : CoherentCoreConnectors U V x₀) :
     · intro x; rfl
     · intro x y p
       apply heq_of_eq
-      change (Monoid.Coprod.inl : FundamentalGroup U (coreBase U V x₀) →* ThinOverlapGroup U V x₀) ((q.path (interToLeft U V x.as) ≫
+      change (Monoid.Coprod.inl : FundamentalGroup U (coreBase U V x₀) →* ThinOverlapGroup U V x₀) (End.of (q.path (interToLeft U V x.as) ≫
           (FundamentalGroupoid.map (interToLeft U V)).map p ≫
           Groupoid.inv (q.path (interToLeft U V y.as))) : FundamentalGroup U (coreBase U V x₀)) =
         (capWeight U V x₀ (interToRight U V y.as))⁻¹ *
@@ -118,7 +118,7 @@ noncomputable def overlapLoop (x : ↥(U ∩ V)) : FundamentalGroup X x₀.val :
     (FundamentalGroupoid.map (subsetToAmbient V)).map
       (X := FundamentalGroupoid.mk (capBase U V x₀))
       (Y := FundamentalGroupoid.mk (interToRight U V x)) (capConnector U V x₀ (interToRight U V x))
-  exact a ≫ Groupoid.inv b
+  exact End.of (a ≫ Groupoid.inv b)
 
 theorem overlapLoop_eq {x y : ↥(U ∩ V)} (p : Path x y) :
     overlapLoop U V x₀ q x = overlapLoop U V x₀ q y := by
@@ -144,6 +144,7 @@ theorem overlapLoop_eq {x y : ↥(U ∩ V)} (p : Path x y) :
   simp [Category.assoc]
 
 @[simp] theorem overlapLoop_base : overlapLoop U V x₀ q x₀ = 1 := by
+  apply End.ext
   change (FundamentalGroupoid.map (subsetToAmbient U)).map
     (X := FundamentalGroupoid.mk (coreBase U V x₀))
     (Y := FundamentalGroupoid.mk (coreBase U V x₀)) (q.path (coreBase U V x₀)) ≫
@@ -221,14 +222,15 @@ noncomputable def gluedConnector (hcover : U ∪ V = univ)
 
 theorem thinOverlapRealization_weight (hcover : U ∪ V = univ) (x : V) :
     thinOverlapRealization U V x₀ q (capWeight U V x₀ x) =
-      gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.val) ≫
-        Groupoid.inv (ambientCapConnector U V x₀ x) := by
+      End.of (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.val) ≫
+        Groupoid.inv (ambientCapConnector U V x₀ x)) := by
   classical
   by_cases hx : x.val ∈ U
   · simp only [capWeight, hx, ↓reduceDIte, thinOverlapRealization_mark,
       overlapLoopClass_mk, gluedConnector]
     rfl
-  · simp [capWeight, gluedConnector, hx]
+  · apply End.ext
+    simp [capWeight, gluedConnector, hx]
 
 theorem thinOverlapReconstruction_left (hcover : U ∪ V = univ) :
     FundamentalGroupoid.map (subsetToAmbient U) ⋙
@@ -238,16 +240,17 @@ theorem thinOverlapReconstruction_left (hcover : U ∪ V = univ) :
   · intro x; rfl
   · intro x y p
     apply heq_of_eq
-    change gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.as.val) ≫
+    change End.of (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.as.val) ≫
         (FundamentalGroupoid.map (subsetToAmbient U)).map p ≫
-          Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk y.as.val)) =
+          Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk y.as.val))) =
       thinOverlapRealization U V x₀ q
         ((Monoid.Coprod.inl : FundamentalGroup U (coreBase U V x₀) →* ThinOverlapGroup U V x₀)
-          ((q.path x.as ≫ p ≫ Groupoid.inv (q.path y.as)) : FundamentalGroup U (coreBase U V x₀)))
+          (End.of (q.path x.as ≫ p ≫ Groupoid.inv (q.path y.as)) :
+            FundamentalGroup U (coreBase U V x₀)))
     rw [gluedConnector_left, gluedConnector_left]
     simp only [thinOverlapRealization, Monoid.Coprod.lift_apply_inl]
-    change _ = (FundamentalGroupoid.map (subsetToAmbient U)).map
-      (q.path x.as ≫ p ≫ Groupoid.inv (q.path y.as))
+    change _ = End.of ((FundamentalGroupoid.map (subsetToAmbient U)).map
+      (q.path x.as ≫ p ≫ Groupoid.inv (q.path y.as)))
     simp only [Functor.map_comp]
     simp only [ambientCoreConnector, Groupoid.inv_eq_inv, Functor.map_inv]
 
@@ -259,11 +262,13 @@ theorem thinOverlapReconstruction_right (hcover : U ∪ V = univ) :
   · intro x; rfl
   · intro x y p
     apply heq_of_eq
-    change gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.as.val) ≫
+    change End.of (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.as.val) ≫
         (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
-          Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk y.as.val)) =
+          Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk y.as.val))) =
       thinOverlapRealization U V x₀ q ((capWeight U V x₀ y.as)⁻¹ * capWeight U V x₀ x.as)
-    rw [map_mul, map_inv, thinOverlapRealization_weight, thinOverlapRealization_weight]
+    rw [map_mul, map_inv, thinOverlapRealization_weight U V x₀ q hcover,
+      thinOverlapRealization_weight U V x₀ q hcover]
+    apply End.ext
     change gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x.as.val) ≫
         (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
           Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk y.as.val)) =
@@ -296,17 +301,19 @@ theorem thinOverlapReconstruction (hU : IsOpen U) (hV : IsOpen V)
 
 noncomputable def thinOverlapWordMap (hU : IsOpen U) (hV : IsOpen V)
     (hcover : U ∪ V = univ) : FundamentalGroup X x₀.val →* ThinOverlapGroup U V x₀ :=
-  ((thinOverlapFunctorData U V x₀ q).extension hU hV hcover).mapEnd
-    (FundamentalGroupoid.mk x₀.val)
+  (SingleObj.toEnd _).symm.toMonoidHom.comp
+    (((thinOverlapFunctorData U V x₀ q).extension hU hV hcover).mapEnd
+      (FundamentalGroupoid.mk x₀.val))
 
 theorem thinOverlapRealization_wordMap (hU : IsOpen U) (hV : IsOpen V)
     (hcover : U ∪ V = univ) (p : FundamentalGroup X x₀.val) :
     thinOverlapRealization U V x₀ q (thinOverlapWordMap U V x₀ q hU hV hcover p) = p := by
   have h : thinOverlapRealization U V x₀ q (thinOverlapWordMap U V x₀ q hU hV hcover p) =
-      gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x₀.val) ≫ p ≫
-        Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x₀.val)) :=
-    eq_of_heq (Functor.hcongr_hom (thinOverlapReconstruction U V x₀ q hU hV hcover) p)
-  simpa using h
+      End.of (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x₀.val) ≫ p.asHom ≫
+        Groupoid.inv (gluedConnector U V x₀ q hcover (FundamentalGroupoid.mk x₀.val))) :=
+    eq_of_heq (Functor.hcongr_hom (thinOverlapReconstruction U V x₀ q hU hV hcover) p.asHom)
+  apply End.ext
+  simpa using congrArg End.asHom h
 
 omit [SimplyConnectedSpace V] in
 theorem thinOverlapExtension_core (hU : IsOpen U) (hV : IsOpen V)
@@ -315,7 +322,7 @@ theorem thinOverlapExtension_core (hU : IsOpen U) (hV : IsOpen V)
     ((thinOverlapFunctorData U V x₀ q).extension hU hV hcover).map
         ((FundamentalGroupoid.map (subsetToAmbient U)).map p) =
       (Monoid.Coprod.inl : FundamentalGroup U (coreBase U V x₀) →* ThinOverlapGroup U V x₀)
-        ((q.path x ≫ p ≫ Groupoid.inv (q.path y)) : FundamentalGroup U (coreBase U V x₀)) :=
+        (End.of (q.path x ≫ p ≫ Groupoid.inv (q.path y)) : FundamentalGroup U (coreBase U V x₀)) :=
   eq_of_heq (Functor.hcongr_hom
     ((thinOverlapFunctorData U V x₀ q).extension_comp_left hU hV hcover) p)
 
@@ -336,7 +343,7 @@ theorem thinOverlapWordMap_core (hU : IsOpen U) (hV : IsOpen V)
       (FundamentalGroup.map (subsetToAmbient U) (coreBase U V x₀) p) =
       Monoid.Coprod.inl p := by
   have h := thinOverlapExtension_core U V x₀ q hU hV hcover
-    (coreBase U V x₀) (coreBase U V x₀) p
+    (coreBase U V x₀) (coreBase U V x₀) p.asHom
   change thinOverlapWordMap U V x₀ q hU hV hcover
     (FundamentalGroup.map (subsetToAmbient U) (coreBase U V x₀) p) = _ at h
   simpa [q.at_base] using h

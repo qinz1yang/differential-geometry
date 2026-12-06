@@ -457,6 +457,8 @@ theorem exists_radiusOne : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
     rw [vertexOne_re, sub_self]⟩
   have hw2 : σ.vertexOne ∈ σ.foldWall 2 := ⟨hT, wallSide_two_vertexOne' σ⟩
   apply Geometry.Hyperbolic.exists_ball_coneDisc_subset σ.vertexOne_im_pos
+    (S := {z | z ∈ D.U ∧ D.f z = σ.coneApexOne p₁ z ∧ σ.width / 2 < z.re ∧ z ∈ D.V 1 ∧
+      z ∈ D.V 2})
   filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexOne p₁ hθ₁,
     (isOpen_lt continuous_const continuous_re).mem_nhds (show σ.width / 2 < σ.vertexOne.re by
       rw [vertexOne_re]; linarith [σ.width_pos]),
@@ -483,6 +485,8 @@ theorem exists_radiusTwo : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
   apply Geometry.Hyperbolic.exists_ball_coneDisc_subset hv
+    (S := {z | z ∈ D.U ∧ D.f z = σ.coneApexTwo p₂ z ∧ |z.re| < σ.width / 2 ∧ z ∈ D.V 0 ∧
+      z ∈ D.V 2})
   filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexTwo p₂ hθ₂,
     (isOpen_lt (continuous_abs.comp continuous_re) continuous_const).mem_nhds
       (show |σ.vertexTwo.re| < σ.width / 2 by

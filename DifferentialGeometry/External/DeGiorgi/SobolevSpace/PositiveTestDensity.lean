@@ -1,4 +1,6 @@
 -- Modified 2026-09-07: Mathlib 4.33 elaboration compatibility
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
@@ -204,7 +206,7 @@ private theorem lp_zero_of_dom
     refine huiH.ae_mono hF ?_
     intro n
     filter_upwards [hdom n] with x hx
-    simpa only [enorm_le_iff_norm_le, Real.norm_eq_abs] using
+    simpa only [eNorm_le_iff_norm_le, Real.norm_eq_abs] using
       hx.trans (le_abs_self (H x))
   have hutH : UnifTight (fun _ : ℕ => H) 2 mu :=
     MeasureTheory.unifTight_const (by simp) hH
@@ -244,13 +246,13 @@ private theorem reg_comp_data
     exact (posReg_contDiff n).comp hf
   · intro n
     exact hfc.mono fun x hx => by
-      contrapose! hx
+      contrapose hx
       have hfx : f x = 0 := not_ne_iff.mp hx
       simp [q, hfx, posReg_eq_zero]
   · intro n
     rw [tsupport, tsupport]
     exact closure_mono (fun x hx => by
-      contrapose! hx
+      contrapose hx
       have hfx : f x = 0 := not_ne_iff.mp hx
       simp [q, hfx, posReg_eq_zero])
   · intro n x
@@ -286,7 +288,8 @@ private theorem reg_comp_data
         (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const).continuous
         |>.aestronglyMeasurable.sub <| by
           exact hdf_smooth.continuous.aestronglyMeasurable.piecewise
-            (measurableSet_lt continuous_const.measurable hf.continuous.measurable)
+            (measurableSet_lt continuous_const.measurable
+              hf.continuous.measurable).nullMeasurableSet
             stronglyMeasurable_const.aestronglyMeasurable
     · intro n
       filter_upwards with x

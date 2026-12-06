@@ -33,7 +33,7 @@ theorem riemannOp_eq_zero_of_finrank_le_one [BoundarylessManifold I M]
     (hE : Module.finrank Real E ≤ 1)
     (x : M) (v w : TangentSpace I x) (u : V x) :
     riemannOp cov x v w u = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨b, hb⟩ := (finrank_le_one_iff (K := Real) (V := TangentSpace I x)).mp hE
   obtain ⟨c, rfl⟩ := hb v
   obtain ⟨d, rfl⟩ := hb w
@@ -54,7 +54,7 @@ variable [I.Boundaryless]
 theorem metricRm04At_eq_zero_of_finrank_le_one
     (g : SmoothRiemannianMetric I M) (hE : Module.finrank Real E ≤ 1) (x : M) :
     metricRm04At (I := I) g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   ext v
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
     ext i

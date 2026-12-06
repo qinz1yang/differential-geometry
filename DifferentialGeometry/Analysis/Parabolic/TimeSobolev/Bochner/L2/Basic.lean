@@ -163,7 +163,7 @@ theorem norm_const (T : ℝ) (c : X) :
         ENNReal.toReal_zero, ← hT0, Real.sqrt_zero, zero_mul]
     · rw [eLpNorm_const c (by norm_num) (timeMeasure_ne_zero hTpos), ENNReal.toReal_mul,
         show (1 / ENNReal.toReal 2) = (1 / 2 : ℝ) by norm_num, timeMeasure_univ,
-        toReal_ofReal_rpow_half, toReal_enorm, mul_comm]
+        toReal_ofReal_rpow_half, toReal_eNorm, mul_comm]
   · rw [timeMeasure_eq_zero_of_nonpos hT.le, eLpNorm_measure_zero, ENNReal.toReal_zero,
       Real.sqrt_eq_zero'.2 hT.le, zero_mul]
 
@@ -194,8 +194,8 @@ theorem integral_norm_le (f : timeL2 X T) :
   have hint : ∫ t in Set.Icc (0 : ℝ) T, ‖f t‖
       = (eLpNorm (fun t => f t) 1 (timeMeasure T)).toReal := by
     rw [show (∫ t in Set.Icc (0 : ℝ) T, ‖f t‖) = ∫ t, ‖f t‖ ∂(timeMeasure T) from rfl,
-      integral_norm_eq_lintegral_enorm hf1.aestronglyMeasurable,
-      eLpNorm_one_eq_lintegral_enorm hf1.aestronglyMeasurable]
+      integral_norm_eq_lintegral_eNorm hf1.aestronglyMeasurable,
+      eLpNorm_one_eq_lintegral_eNorm hf1.aestronglyMeasurable]
   rw [hint, Lp.norm_def]
   have hholder := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
     (μ := timeMeasure T) (p := 1) (q := 2) (by norm_num) (Lp.aestronglyMeasurable f)

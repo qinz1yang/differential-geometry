@@ -408,7 +408,6 @@ theorem biLipschitz_integrableOn_image_iff
   have hts : t ⊆ s := inter_subset_left
   have hteq : t =ᵐ[volume] s := by
     filter_upwards [hg.ae_differentiableAt (μ := volume)] with x hx
-    apply propext
     exact ⟨fun h => h.1, fun h => ⟨h, hx⟩⟩
   have hnull : volume (s \ t) = 0 := by
     apply measure_mono_null (show s \ t ⊆ {x | ¬ DifferentiableAt ℝ g x} from

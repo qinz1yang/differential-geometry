@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCoverRankThree
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.RankReduction
 public import DifferentialGeometry.Geometry.Operator.HessianExtrema
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 
 public section
 

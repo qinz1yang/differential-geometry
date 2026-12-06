@@ -222,7 +222,7 @@ private theorem lintegral_rpow_translate_sub_le
     have h_lhs :
         (‖φ x - φ (x - h)‖ₑ : ℝ≥0∞) ^ pr =
           ENNReal.ofReal (|φ x - φ (x - h)| ^ pr) := by
-      rw [Real.enorm_eq_ofReal_abs,
+      rw [Real.eNorm_eq_ofReal_abs,
         ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hpr_pos.le]
     have hrhs_real_nn :
         0 ≤ ‖h‖ ^ pr *
@@ -309,7 +309,7 @@ private theorem lintegral_rpow_translate_sub_le
     have henorm :
         Measurable (fun p : E × ℝ =>
           (‖fderiv ℝ φ (p.1 - h + p.2 • h)‖ₑ : ℝ≥0∞)) :=
-      hcomp_meas.enorm
+      hcomp_meas.eNorm
     exact henorm.pow_const pr
   have h_lhs_bound :
       ∫⁻ x : E, (‖φ x - φ (x - h)‖ₑ : ℝ≥0∞) ^ pr ≤
@@ -361,7 +361,7 @@ private theorem lintegral_rpow_translate_sub_le
       exact heq x
     rw [hcongr]
     have hf_meas : Measurable (fun x : E => (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr) :=
-      hφ_fderiv_cont.measurable.enorm.pow_const pr
+      hφ_fderiv_cont.measurable.eNorm.pow_const pr
     exact hMP_y.lintegral_comp hf_meas
   have hVol_unit :
       (volume : Measure ℝ) (Set.Ioc (0 : ℝ) 1) = 1 := by
@@ -431,17 +431,17 @@ theorem eLpNorm_sub_translate_le_norm_mul_eLpNorm_fderiv
     have hmeas : AEStronglyMeasurable (fun x : E => φ x - φ (x - h)) μ :=
       (hφ.continuous.sub
         (hφ.continuous.comp (continuous_id.sub (continuous_const (y := h))))).aestronglyMeasurable
-    rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr hmeas]
+    rw [hp_eq, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0_pr hp_top_pr hmeas]
     simp [hpr_toReal]
   have hRHS :
       eLpNorm (fun x => ‖fderiv ℝ φ x‖) p μ =
         (∫⁻ x : E, (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr ∂μ) ^ (1 / pr) := by
-    rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr
+    rw [hp_eq, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0_pr hp_top_pr
       (hφ.continuous_fderiv one_ne_zero).norm.aestronglyMeasurable]
     have hcongr :
         ∀ x : E, (‖‖fderiv ℝ φ x‖‖ₑ : ℝ≥0∞) = (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) := by
       intro x
-      rw [Real.enorm_eq_ofReal (norm_nonneg _), ofReal_norm]
+      rw [Real.eNorm_eq_ofReal (norm_nonneg _), ofReal_norm]
     rw [hpr_toReal]
     have hcongr_lint :
         (∫⁻ x : E, (‖‖fderiv ℝ φ x‖‖ₑ : ℝ≥0∞) ^ pr ∂μ) =

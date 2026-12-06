@@ -44,7 +44,7 @@ theorem chartGram_jets_continuousOn_of_metric_time_lipschitz
     (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
       (chartGramOnE (I := I) (g q.1) p i j) q.2) (J ×ˢ C) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   classical

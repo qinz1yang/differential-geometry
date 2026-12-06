@@ -87,7 +87,7 @@ private theorem prod_frame_contMDiffOn_of_joint
         (mfderiv (I.prod J) I Prod.fst p.2 (frame j p.2))) (A ×ˢ u) := by
     intro p hp
     have hs := hpg p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
     exact hs.2
   have hphscalar : ContMDiffOn (𝓘(ℝ, ℝ).prod (I.prod J)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × (M × N) => (h p.1).inner p.2.2
@@ -95,7 +95,7 @@ private theorem prod_frame_contMDiffOn_of_joint
         (mfderiv (I.prod J) J Prod.snd p.2 (frame j p.2))) (A ×ˢ u) := by
     intro p hp
     have hs := hph p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
     exact hs.2
   apply (hpgscalar.add hphscalar).congr
   intro p hp

@@ -8,8 +8,8 @@ import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Eq
@@ -496,7 +496,7 @@ theorem riemannianVolumeMeasure_image_le
       ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x)
         ∂(modelHaar (E := E)) := by
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ himg]
-  exact (ENNReal.tsum_le_tsum (fun a =>
+  exact (tsum_le_tsum (fun a =>
     pou_term_map_le (I := I) g hU hKmeas hKU hf himg a)).trans_eq
       (tsum_setLIntegral_paramDensity (I := I) g hU hKmeas hKU hf)
 

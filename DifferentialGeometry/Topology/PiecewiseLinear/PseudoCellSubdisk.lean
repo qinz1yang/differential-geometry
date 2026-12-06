@@ -231,7 +231,7 @@ theorem IsPseudoCell.subset_and_image_eq_inside {Ec Eint Ebd : Set E3} {P : E3}
     have h1 := hcont.mem_closure_image hpcl
     have himg : Φ '' Z = DJint ∩ Eint := by
       rw [hZdef, image_image]
-      exact image_congr (fun y hy => hΦΨ y hy.2) |>.trans (image_id _)
+      exact image_congr (fun y hy => by exact hΦΨ y hy.2) |>.trans (image_id _)
     rw [himg] at h1
     have hDJcl : closure (DJint ∩ Eint) ⊆ DJ :=
       closure_minimal (inter_subset_left.trans hintD) hDJc.isClosed

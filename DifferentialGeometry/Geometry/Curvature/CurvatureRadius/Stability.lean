@@ -115,7 +115,7 @@ theorem exists_pos_curvatureRadius_close_of_raw_pullback_derivatives
   refine ⟨min δρ (1 / 2), lt_min hδρ (by norm_num), ?_⟩
   intro E _ _ _ H _ I _ M _ _ _ _ F _ _ _ H' _ J _ N _ _ _ _ Φ G h c hc p
     hdim hcpt hsource hsmall hsec
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
   have hU : (U : Set M) ⊆ Φ.source := fun _ hx => hx
   have hκroot : 0 < Real.sqrt κ := Real.sqrt_pos.mpr hκ

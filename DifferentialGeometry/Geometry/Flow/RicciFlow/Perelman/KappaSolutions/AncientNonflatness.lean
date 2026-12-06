@@ -31,7 +31,7 @@ private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 theorem exists_rmNormSq_ne_zero_before
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (b : ℝ) :
     ∃ t : ℝ, t < b ∧ t ∈ D.carrier ∧ ∃ x : F.M, F.rmNormSq (I := I) t x ≠ 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨tw, htw, y, hy⟩ := hF.notFlat
   have htw0 : tw ≤ 0 := by
     simpa only [hF.carrier_eq, mem_Iic] using htw

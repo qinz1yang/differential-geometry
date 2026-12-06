@@ -28,7 +28,7 @@ theorem product_flow_metric_eq_of_terminal_scalar_constant
       ∀ (v w : TangentSpace I x) (c d : ℝ),
       (S.family.metric t).inner (x,z) (v,c) (w,d) =
         (1 + σ * (b - t)) * (S.family.metric b).inner (x,0) (v,0) (w,0) + c * d := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U := S.timeRestrict (RealTimeInterval.closed a b hab.le)
   have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS hcar hreg
   let T : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le) :=

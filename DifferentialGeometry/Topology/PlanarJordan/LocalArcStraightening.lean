@@ -105,7 +105,7 @@ theorem exists_homeomorph_polygonal_subarcs_at_interior_aux
     by_cases hxq : x = q
     · exact hxq ▸ (Plane.isClosed_closedSquare _ _).frontier_subset hqC
     · exact Plane.openSquare_subset_closedSquare _ _ (hBI ⟨hx, hxq⟩)
-  refine ⟨r, a, b, e, hr, hsub.trans inter_subset_left, ha0, hat, htb, hb1, ?_, ?_, ?_, het, hefix,
+  refine ⟨r, a, b, e, hr, hsub.trans sdiff_subset, ha0, hat, htb, hb1, ?_, ?_, ?_, het, hefix,
       hedist⟩
   · rw [← Icc_union_Icc_eq_Icc hat.le htb.le, image_union, ← hAeq, ← hBeq]
     exact union_subset hAC hBC

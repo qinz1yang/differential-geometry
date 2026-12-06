@@ -29,7 +29,7 @@ theorem ContDiffOn.starProjection_eigenspace_ball
     (hc : ∀ x ∈ s, sphere c r ⊆ resolventSet ℂ (f x)) :
     ContDiffOn ℝ n (fun x =>
       (⨆ μ ∈ ball c r, Module.End.eigenspace (f x).toLinearMap μ).starProjection) s := by
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have hi := hf.circleIntegral_resolvent c r (by simpa only [abs_of_nonneg hr] using hc)
   have hj := hi.const_smul ((2 * ↑Real.pi * I : ℂ)⁻¹)
   apply hj.congr
@@ -46,7 +46,7 @@ theorem DifferentiableAt.norm_fderiv_starProjection_eigenspace_ball_le
     ‖fderiv ℝ (fun y =>
       (⨆ μ ∈ ball c r, Module.End.eigenspace (f y).toLinearMap μ).starProjection) x‖ ≤
       r * (K : ℝ) ^ 2 * ‖fderiv ℝ f x‖ := by
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have hc' : sphere c |r| ⊆ resolventSet ℂ (f x) := by simpa only [abs_of_nonneg hr] using hc
   have hn := hf.continuousAt.eventually
     ((isOpen_setOf_circle_subset_resolventSet c r).mem_nhds hc')
@@ -72,7 +72,7 @@ theorem ContDiffOn.norm_iteratedFDeriv_starProjection_eigenspace_ball_le
       ‖iteratedFDeriv ℝ n (fun y =>
         (⨆ μ ∈ ball c r, Module.End.eigenspace (f y).toLinearMap μ).starProjection) x‖ ≤
         r * δ * resolventDerivativeBound K B n * σ ^ n := by
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have heq : Set.EqOn (fun y =>
       (⨆ μ ∈ ball c r, Module.End.eigenspace (f y).toLinearMap μ).starProjection)
       (fun y => (2 * ↑Real.pi * I : ℂ)⁻¹ • (∮ z in C(c, r), _root_.resolvent (f y) z)) U := by
@@ -112,7 +112,7 @@ theorem ContDiffOn.norm_iteratedFDeriv_starProjection_eigenspace_ball_sub_le
         (⨆ μ ∈ ball (1 : ℂ) (1 / 2), Module.End.eigenspace (f y).toLinearMap μ).starProjection -
           P.starProjection) x‖ ≤
         max 4 ((resolventDerivativeBound 4 B n : ℝ) / 2) * δ * σ ^ n := by
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have hgap {z : ℂ} (hz : z ∈ sphere (1 : ℂ) (1 / 2)) :
       1 / 2 ≤ min ‖z‖ ‖z - 1‖ := by
     rw [mem_sphere, dist_eq_norm] at hz

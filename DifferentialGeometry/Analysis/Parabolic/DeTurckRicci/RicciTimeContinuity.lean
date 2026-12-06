@@ -1539,7 +1539,7 @@ theorem ricci_continuous_in_metric_time
           (extChartAt I x q.2)) Sp := by
     intro a b k hk
     have hcont := hC2 x x hxgood a b k hk
-    refine (ContinuousOn.comp hcont continuousOn_fst (fun q hq => hq.1)).congr ?_
+    refine (ContinuousOn.comp hcont continuousOn_fst Set.mapsTo_fst_prod).congr ?_
     intro q hq
     have hq2 : q.2 = x := by simpa [Sp] using hq.2
     simp only [Function.comp_apply, hq2]

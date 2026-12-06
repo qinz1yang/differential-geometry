@@ -157,7 +157,7 @@ theorem evolvingCutoffMass_pos
   obtain ⟨x, hx⟩ := hne
   have hsq : cutoff x ^ 2 ≠ 0 := pow_ne_zero 2 hx
   simp only [evolvingCutoffMass, evolvingLocalizedIntegral, mul_one]
-  exact integral_pos_of_integrable_nonneg_nonzero
+  exact integral_pos_of_integrable_nonneg_ne_zero
     (hcutoff.pow 2)
     ((hcutoff.pow 2).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _))

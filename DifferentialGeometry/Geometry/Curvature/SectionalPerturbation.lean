@@ -112,7 +112,7 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_riemannOp_sub_le
     ∀ u v : V,
       c' * (g.inner x (e u) (e u) * g.inner x (e v) (e v) - (g.inner x (e u) (e v)) ^ 2) ≤
         metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
@@ -357,7 +357,7 @@ theorem metricRm04_lower_bound_of_small_metric_derivatives
     (c - 4 * eps * (c + 360 + K)) *
       (g.inner x u u * g.inner x v v - g.inner x u v ^ 2) ≤
       metricRm04StandardAt g x u v v u := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hlin : LinearIndependent ℝ ![u, v]
   · obtain ⟨a, b, ha, hb, hab, heq⟩ := exists_orthonormal_pair_sectional_quotient g x u v hlin
     have hh := metricRm04_unit_lower_bound_of_small_metric_derivatives g G x heps hc hK

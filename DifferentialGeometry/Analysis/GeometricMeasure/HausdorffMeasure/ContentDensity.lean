@@ -62,7 +62,7 @@ private theorem exists_countable_small_diameter_cover_of_content_finite
   · simpa only [hj, ediam_empty] using hδ
   · have hterm : realUnitBallVolume n * hausdorffCoverCost n δ (C j) < ∞ :=
       ((le_iSup (fun _ : (C j).Nonempty => _) hj).trans
-        (ENNReal.le_tsum (f := fun k => ⨆ _ : (C k).Nonempty,
+        (le_tsum (f := fun k => ⨆ _ : (C k).Nonempty,
           realUnitBallVolume n * hausdorffCoverCost n δ (C k)) j)).trans_lt hsum
     by_contra hnot
     rw [hausdorffCoverCost_eq_top_of_not_ediam_lt n hnot,
@@ -92,7 +92,7 @@ theorem hausdorffContentOuter_eq_zero_of_infinite_content_zero
     intro j hj
     have ht : w * hausdorffCoverCost n ∞ (C j) < min ε (w * (δ / 2) ^ n) :=
       ((le_iSup (fun _ : (C j).Nonempty => _) hj).trans
-        (ENNReal.le_tsum (f := fun k => ⨆ _ : (C k).Nonempty,
+        (le_tsum (f := fun k => ⨆ _ : (C k).Nonempty,
           w * hausdorffCoverCost n ∞ (C k)) j)).trans_lt hsum
     have htop : ediam (C j) < ∞ := by
       by_contra hnot

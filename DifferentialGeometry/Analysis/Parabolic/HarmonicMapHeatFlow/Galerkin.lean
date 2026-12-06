@@ -74,7 +74,7 @@ theorem exists_ballRetraction_lipschitz_continuous_affine_bound
   have hballLip : ∀ t ∈ Icc (0 : ℝ) T,
       LipschitzOnWith D (F t) (Metric.closedBall (0 : V) R) := by
     intro t ht
-    exact (convex_closedBall (0 : V) R).lipschitzOnWith_of_nnnorm_fderiv_le
+    exact (convex_closedBall (0 : V) R).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun v hv => hdiff t ht v hv) (hDbound t ht)
   have hret : LipschitzWith 2 (ballRetraction (X := V) R) :=
     lipschitzWith_ballRetraction hR
@@ -325,7 +325,7 @@ theorem exists_harmonic_map_flow_finite_dimensional_solution
 
 end FiniteHilbert
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [BoundarylessManifold I M] in
 theorem harmonic_map_flow_spectral_eigenvectors_orthonormal

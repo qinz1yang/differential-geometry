@@ -60,7 +60,7 @@ private theorem volume_le_mul_euclideanHausdorffMeasure_image_of_antilipschitzOn
     (univ : Set S)
   rw [image_univ, Subtype.range_coe] at h4
   rw [← EuclideanSpace.euclideanHausdorffMeasure_eq_volume, Measure.euclideanHausdorffMeasure_def,
-    Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, Measure.smul_apply, h4,
+    Measure.euclideanHausdorffMeasure_def, smul_apply, smul_apply, h4,
     ENNReal.smul_def, ENNReal.smul_def, smul_eq_mul, smul_eq_mul, mul_left_comm]
   gcongr
 
@@ -133,7 +133,7 @@ private theorem exists_coordinateProjection_image_pos_of_volume_pos :
     hD (hJinj (LinearMap.mem_range_self _ v) (LinearMap.mem_range_self _ w) hvw)
   have hΦ : HasStrictFDerivAt (coordinateProjection J ∘ ψ) A u₀ :=
     (coordinateProjection J).hasStrictFDerivAt.comp u₀
-      ((hψ.contDiffAt (hV.mem_nhds (hTV hu₀))).hasStrictFDerivAt one_ne_zero)
+      ((hψ.contDiffAt (hV.mem_nhds (hTV hu₀))).hasStrictFDerivAt_fderiv one_ne_zero)
   obtain ⟨s, hs, K, hK⟩ := exists_nhds_antilipschitz_of_hasStrictFDerivAt_injective
     n (n + ℓ) (coordinateProjection J ∘ ψ) A u₀ hΦ hA
   have hbound := volume_le_mul_euclideanHausdorffMeasure_image_of_antilipschitzOn

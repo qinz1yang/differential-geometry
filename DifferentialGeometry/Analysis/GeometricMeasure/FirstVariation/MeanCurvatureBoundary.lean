@@ -127,7 +127,7 @@ theorem nullMeasurableSet_generalizedBoundarySet
   let hs := Measure.mutuallySingular_singularPart (μ.map Subtype.val) V.weight
   apply hs.measurableSet_nullSet.compl.nullMeasurableSet.congr
   change ∀ᵐ x ∂μ.map Subtype.val,
-    (x ∈ hs.nullSetᶜ) = (x ∈ V.generalizedBoundarySet (μ.map Subtype.val))
+    (x ∈ hs.nullSetᶜ ↔ x ∈ V.generalizedBoundarySet (μ.map Subtype.val))
   rw [show ae (μ.map (Subtype.val : U → EuclideanSpace ℝ (Fin N))) =
     ae ((μ.map Subtype.val).singularPart V.weight +
       V.weight.withDensity ((μ.map Subtype.val).rnDeriv V.weight)) from
@@ -136,13 +136,13 @@ theorem nullMeasurableSet_generalizedBoundarySet
   · have hT : ∀ᵐ x ∂(μ.map Subtype.val).singularPart V.weight, x ∈ hs.nullSetᶜ :=
       measure_eq_zero_iff_ae_notMem.mp hs.measure_nullSet
     filter_upwards [hT, V.singularPart_ae_mem_generalizedBoundarySet μ] with x hx hz
-    exact propext (iff_of_true hx hz)
+    exact iff_of_true hx hz
   · apply (withDensity_absolutelyContinuous _ _).ae_le
     have hT : ∀ᵐ x ∂V.weight, x ∉ hs.nullSetᶜ :=
       measure_eq_zero_iff_ae_notMem.mp hs.measure_compl_nullSet
     have hZ := measure_eq_zero_iff_ae_notMem.mp (V.weight_generalizedBoundarySet μ)
     filter_upwards [hT, hZ] with x hx hz
-    exact propext (iff_of_false hx hz)
+    exact iff_of_false hx hz
 
 def generalizedBoundaryMeasure (V : Varifold n U)
     (μ : Measure (EuclideanSpace ℝ (Fin N))) : Measure (EuclideanSpace ℝ (Fin N)) :=

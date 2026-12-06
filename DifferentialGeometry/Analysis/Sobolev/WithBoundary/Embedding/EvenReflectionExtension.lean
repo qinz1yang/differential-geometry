@@ -601,7 +601,7 @@ theorem aestronglyMeasurable_evenReflectGrad_component_of_contDiff
         rw [evenReflectGrad_apply_lower_component_zero f hlt]
     rw [h_eq]
     refine AEStronglyMeasurable.piecewise (μ := volume)
-      Euclidean.measurableSet_closedHalfSpace ?_ ?_
+      Euclidean.measurableSet_closedHalfSpace.nullMeasurableSet ?_ ?_
     · exact h_uppercont.aestronglyMeasurable.restrict
     · exact h_lowercont.aestronglyMeasurable.restrict
   · exact (continuous_evenReflectGrad_component_of_contDiff_ne_zero hf hi).aestronglyMeasurable

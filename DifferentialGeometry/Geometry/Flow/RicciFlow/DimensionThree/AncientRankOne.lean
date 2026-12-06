@@ -27,8 +27,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -84,7 +84,7 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
     ∀ t ≤ T, ∀ x,
       Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) ≤ 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let D₀ := RealTimeInterval.infiniteClosed a a le_rfl
   let U := S.timeRestrict D₀
   have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS
@@ -177,7 +177,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_rank_one
     ∀ t ≤ T, ∀ x,
       Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) = 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hnonflat : ∃ t ≤ T, ∃ x : M, metricRm04At (S.base.metric t) x ≠ 0 := by
     refine ⟨s, hs, x₀, ?_⟩
     intro hz

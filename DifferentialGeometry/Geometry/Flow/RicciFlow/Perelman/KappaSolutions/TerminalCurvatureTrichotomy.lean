@@ -34,9 +34,9 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.Structures
@@ -166,7 +166,7 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_terminal_least_eigenvalue_eq_
       (metricAlgebraicCurvatureTensorAt (S.base.metric t) y)) ≤ 1 := by
   rcases lt_or_eq_of_le ht with hlt | rfl
   · exact curvature_rank_le_one_at_negative_time S hS hdim hcarrier hregular hR x hzero hlt y
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U := (S.timeShift (-1)).timeRestrict (RealTimeInterval.closed 0 1 (by norm_num))
   have hcar : (RealTimeInterval.closed 0 1 (by norm_num)).carrier ⊆
       (D.timeShift (-1)).carrier := by

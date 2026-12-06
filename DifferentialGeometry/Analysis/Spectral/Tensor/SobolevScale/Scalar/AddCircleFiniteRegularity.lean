@@ -18,7 +18,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
@@ -311,7 +311,7 @@ theorem contDiff_and_continuousOn_iteratedDeriv_scalarH1PiToContinuous
     exact contDiff_scalarH1PiToContinuous g n (w t)
   · have hW : ContinuousOn (fun p : X × ℝ => (w p.1, p.2))
         (s ×ˢ Set.univ) :=
-      (hw.comp continuousOn_fst (fun _ h => h.1)).prodMk continuousOn_snd
+      (hw.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk continuousOn_snd
     have h := (continuous_iteratedDeriv_scalarH1PiToContinuous g n).comp_continuousOn hW
     apply h.congr
     intro p hp

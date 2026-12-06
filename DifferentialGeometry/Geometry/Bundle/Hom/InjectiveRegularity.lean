@@ -48,7 +48,7 @@ theorem ContMDiffWithinAt.of_clm_bundle_apply_of_injective
   have hAB := (contMDiffWithinAt_hom_bundle _).mp hA
   have hB : ContMDiffWithinAt J 𝓘(𝕜, F →L[𝕜] G) n B u p := hAB.2
   have hBu : ContMDiffWithinAt J 𝓘(𝕜, G) n (fun q => B q (vcoord q)) u p := by
-    have h := (contMDiffWithinAt_totalSpace.mp hAs).2
+    have h := (contMDiffWithinAt_totalSpace_iff.mp hAs).2
     apply h.congr_of_eventuallyEq
     · filter_upwards [hAB.1.continuousWithinAt (e.open_baseSet.mem_nhds
           (mem_baseSet_trivializationAt F V (b p))),
@@ -71,7 +71,7 @@ theorem ContMDiffWithinAt.of_clm_bundle_apply_of_injective
     exact (f.continuousLinearEquivAt 𝕜 (b p) (mem_baseSet_trivializationAt G W (b p))).injective.comp
       (hinj.comp (e.continuousLinearEquivAt 𝕜 (b p)
         (mem_baseSet_trivializationAt F V (b p))).symm.injective)
-  rw [contMDiffWithinAt_totalSpace]
+  rw [contMDiffWithinAt_totalSpace_iff]
   exact ⟨hAB.1, hB.of_clm_apply_of_injective hBu hBi⟩
 
 theorem ContMDiffOn.of_clm_bundle_apply_of_injective

@@ -54,7 +54,7 @@ theorem rimQuadrant_subset_interior_region (h : Fin D.handleCount) (b : Bool) :
     D.rimQuadrant h b ⊆ interior D.circ.region := by
   have hq : IsOpen (D.rimQuadrant h b) := by
     apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
-      (fun p hp => hp.1)
+      (fun p hp => by exact hp.1)
     exact (D.rimChart h b).open_source.inter
       ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
         (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
@@ -70,7 +70,7 @@ theorem rimQuadrant_disjoint_vertex (h : Fin D.handleCount) (b : Bool) (k : Fin 
   obtain ⟨x, rfl⟩ := hzV
   have hq : IsOpen (D.rimQuadrant h b) := by
     apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
-      (fun p hp => hp.1)
+      (fun p hp => by exact hp.1)
     exact (D.rimChart h b).open_source.inter
       ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
         (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
@@ -88,7 +88,7 @@ theorem rimQuadrant_disjoint_handle (h : Fin D.handleCount) (b : Bool) (h' : Fin
     rw [Module.finrank_prod, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]
   have hq : IsOpen (D.rimQuadrant h b) := by
     apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
-      (fun p hp => hp.1)
+      (fun p hp => by exact hp.1)
     exact (D.rimChart h b).open_source.inter
       ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
         (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))

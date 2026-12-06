@@ -440,9 +440,9 @@ theorem morrey_forward_phase_scalar_continuation
     Geometry.exists_two_morrey_disk_graph_height_difference_linearization hq haOrig
       QOriginal A hQOriginal hA aOriginal (D (ψAlt 0)) hbase p B N hNN hPN hsplit
       hO hS hSO hSne rOuter rAlt (hrOuter.mono hSO) (hrAlt.mono hSO)
-      hUnit hInner (hSO.trans hchartOuter)
-      (hSO.trans hchartAlt)
-      (hSO.trans hrightOuter) (hSO.trans hrightAlt)
+      hUnit hInner (fun y hy => hchartOuter y (hSO hy))
+      (fun y hy => hchartAlt y (hSO hy))
+      (fun y hy => hrightOuter y (hSO hy)) (fun y hy => hrightAlt y (hSO hy))
       hhOuter hhAlt (fun y hy t ht => by
         rw [← hAltGraph y hy, ← hOuterGraph y hy]
         exact hsegment y hy t ht)

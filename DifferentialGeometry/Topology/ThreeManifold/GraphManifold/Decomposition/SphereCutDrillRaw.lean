@@ -106,8 +106,7 @@ theorem relativeRetainedQuotient_connected {W : CompactCarrier.{u}} [ConnectedSp
       let := D.connected (Fin.cast hc.symm j)
       have hcont : Continuous (fun z : D.piece (Fin.cast hc.symm j) => f (q z.val)) :=
         hf.comp (continuous_quotient_mk'.comp continuous_subtype_val)
-      exact (inferInstance : PreconnectedSpace (D.piece (Fin.cast hc.symm j))).constant
-        hcont (x := relComponentPoint D (Fin.cast hc.symm j)) (y := ⟨x, hx⟩)
+      exact hcont.isConst_of_preconnectedSpace (relComponentPoint D (Fin.cast hc.symm j)) ⟨x, hx⟩
     have hrel : ∀ x y, G.pairing.gluing.rel x y → l x = l y := by
       intro x y hxy
       rcases hxy with rfl | ⟨j, hx, hy⟩
@@ -130,8 +129,8 @@ theorem relativeRetainedQuotient_connected {W : CompactCarrier.{u}} [ConnectedSp
     obtain ⟨x', rfl⟩ := Quotient.exists_rep x
     obtain ⟨y', rfl⟩ := Quotient.exists_rep y
     rw [← hret, ← hret]
-    exact (inferInstance : PreconnectedSpace G.pairing.QuotientSpace).constant hold
-      (x := G.pairing.quotientMap (ι x')) (y := G.pairing.quotientMap (ι y'))
+    exact hold.isConst_of_preconnectedSpace (G.pairing.quotientMap (ι x'))
+      (G.pairing.quotientMap (ι y'))
   have hpre : PreconnectedSpace
       (Quotient (G.fibreRetainedGluing φ h3 hI K ι hι hrange).setoid) :=
     preconnectedSpace_of_forall_constant hconst

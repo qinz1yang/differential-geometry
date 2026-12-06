@@ -222,7 +222,7 @@ theorem exists_split_of_runs {m : ℕ} {B₁ : Set E3} (hB₁ : IsPLBall 3 B₁)
     (fun k l hkl => hrr hkl) (fun k l hkl => (hHdisj hkl).mono (hβH k) (hβH l))
     (fun k l h1 h2 => by
       rw [Set.disjoint_iff_inter_eq_empty]
-      exact subset_eq_empty (inter_subset_inter_right _ (hβH l)) (hfar k l h1 h2))
+      exact eq_empty_of_subset (inter_subset_inter_right _ (hβH l)) (hfar k l h1 h2))
   set J := (⋃ k, r k) ∪ ⋃ k, β k
   have hJS : J ⊆ frontier B₁ :=
     union_subset (iUnion_subset hrB) (iUnion_subset fun k => (hβH k).trans (hHB k))

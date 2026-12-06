@@ -152,7 +152,7 @@ theorem isPreconnected_preimage_terminalRegularOpen {P : OrientedThreeStage.{u}}
     · intro hz
       exact ⟨⟨z, hsub hz⟩, hz, rfl⟩
   have hind : Topology.IsInducing (Subtype.val : G.terminalRegularOpen → P.Carrier) :=
-    Topology.IsInducing.subtypeVal
+    Topology.IsEmbedding.subtypeVal.isInducing
   rw [← hind.isPreconnected_image, himg]
   exact hY
 

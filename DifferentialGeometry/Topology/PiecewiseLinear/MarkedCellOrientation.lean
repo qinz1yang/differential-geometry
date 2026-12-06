@@ -240,7 +240,7 @@ theorem IsPLBall.exists_disk_family_map_with_circle_parity
     refine ⟨N, hN, fun i => ((hNG.mono (hDP i)).image_eq).trans (hGD i), ?_⟩
     intro i
     have hJ : q i '' stdSimplexBoundary 2 ⊆ frontier P :=
-      (image_subset_iff.mpr fun _ hx => (hq i).bijOn.mapsTo hx.1).trans (hDP i)
+      (image_subset_iff.mpr fun _ hx => by exact (hq i).bijOn.mapsTo hx.1).trans (hDP i)
     rw [circleOrientationParity_congr (hNG.mono hJ)]
     simp [circleOrientationParity, hneg i]
 

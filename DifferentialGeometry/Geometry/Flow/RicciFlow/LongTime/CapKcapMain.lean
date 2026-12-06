@@ -277,9 +277,8 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   have hsubL := Geometry.Neck.StandardCap.ball_subset_image_window (scaleMetric q hq L.metric) _ hΞloc.1 hΞloc.2
     (fun w hw v => by
       have h := (hcontrol w hw v).1
-      first
-        | linarith only [h]
-        | (simp only [Function.comp_apply]; linarith only [h]))
+      simp only [Function.comp_apply]
+      linarith only [h])
     z (a := 2 * A) (by positivity) hroom
   have hmem' := hmemL
   rw [← hΞx] at hmem'

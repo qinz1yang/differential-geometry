@@ -196,7 +196,7 @@ theorem exists_eLpNorm_diffQuot_weakGrad_le
   let fGlobal : E → ℝ := Omega.indicator (fun x => rho⁻¹ * f x)
   have hfGlobal : MemLp fGlobal 2 (volume : Measure E) := by
     change MemLp (Omega.indicator (fun x => rho⁻¹ * f x)) 2 (volume : Measure E)
-    rw [MeasureTheory.memLp_indicator_iff_restrict hOmega.measurableSet]
+    rw [MeasureTheory.memLp_indicator_iff_restrict hOmega.measurableSet.nullMeasurableSet]
     simpa only [smul_eq_mul] using hf.const_mul (rho⁻¹)
   have hfGlobal_loc : ∀ {W : Set E}, IsCompact (closure W) →
       MemLp fGlobal 2 ((volume : Measure E).restrict W) := by

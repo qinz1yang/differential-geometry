@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 
@@ -150,7 +151,7 @@ theorem contMDiff_collarExtension [IsManifold I 1 M] {n : ℕ∞ω}
   have hR : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent n
       (fun p : M × ℝ ↦ (⟨p.2, (1 - ρ p.2) * b p.1 + ρ p.2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro p
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiff_snd p, ?_⟩
     convert hN p using 1
     simp

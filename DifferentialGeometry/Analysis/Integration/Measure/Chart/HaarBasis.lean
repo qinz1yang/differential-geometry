@@ -22,7 +22,7 @@ theorem det_smul_addHaar (b b' : Basis ι ℝ E) :
     ENNReal.ofReal |b.det b'| • b'.addHaar = b.addHaar := by
   change Real.toNNReal |b.det b'| • b'.addHaar = b.addHaar
   rw [eq_comm, b.addHaar_eq_iff]
-  simp only [Measure.smul_apply, Basis.coe_parallelepiped,
+  simp only [smul_apply, Basis.coe_parallelepiped,
     Measure.addHaar_parallelepiped,
     ENNReal.smul_def, smul_eq_mul, ENNReal.ofNNReal_toNNReal]
   rw [← ENNReal.ofReal_mul (abs_nonneg (b.det b')), ← abs_mul,

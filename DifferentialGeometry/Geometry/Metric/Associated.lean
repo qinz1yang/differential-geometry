@@ -15,8 +15,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Monoid.Defs
@@ -129,7 +129,7 @@ def associatedContMDiffRiemannianMetric
            isVonNBounded := g.isVonNBounded
            contMDiff := ?_ }
   intro x
-  simp only [contMDiffAt_section]
+  simp only [contMDiffAt_section_iff]
   let L : W →L[ℝ] W →L[ℝ] ℝ := innerSL ℝ
   apply (contMDiffAt_const (c := L)).congr_of_eventuallyEq
   filter_upwards [(e₀ x).open_baseSet.mem_nhds (hx₀ x)] with y hy

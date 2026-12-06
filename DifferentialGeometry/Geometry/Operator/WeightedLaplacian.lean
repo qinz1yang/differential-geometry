@@ -322,7 +322,7 @@ theorem weightedLaplacian_mul_inv_sq
   have h := weightedLaplacian_mul_rpow (I := I) g f u v (-2 : Real) hpos x
   change weightedLaplacian (I := I) g f (u * vInvSq) x = _ at h
   convert h using 1
-  all_goals ring_nf
+  ring_nf
 
 def weightedRoughLaplacian0S
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) {s : Nat}

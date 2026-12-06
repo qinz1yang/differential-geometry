@@ -10,8 +10,8 @@ import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Convex.Contractible
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -210,11 +210,12 @@ theorem injective_fundamentalGroup_map_domain {K : Set X} [PathConnectedSpace K]
   have hcomp := hA.comp hi
   intro p q hpq
   apply hcomp
-  change (Path.Homotopic.Quotient.map p i).map
+  apply CategoryTheory.End.ext
+  change (Path.Homotopic.Quotient.map p.toPath i).map
       (VanKampen.subsetToAmbient (c.domainNeighborhood K)) =
-    (Path.Homotopic.Quotient.map q i).map
+    (Path.Homotopic.Quotient.map q.toPath i).map
       (VanKampen.subsetToAmbient (c.domainNeighborhood K))
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
-  exact hpq
+  exact congrArg CategoryTheory.End.asHom hpq
 
 end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar

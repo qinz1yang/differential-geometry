@@ -86,7 +86,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
           ‖S.toCcTensor‖ = tensorL2Norm (I := I) (M := M) g r s S.toCcTensor.toFun :=
         SmoothCcTensor.norm_def (I := I) (M := M) S.toCcTensor
       rw [show ((‖S.toCcTensor‖₊ : ℝ≥0∞)) = ‖S.toCcTensor‖ₑ from
-        (enorm_eq_nnnorm _).symm, ← ofReal_norm _, h_norm_eq]
+        (eNorm_eq_nnNorm _).symm, ← ofReal_norm _, h_norm_eq]
     have h_l2_le_h1 : (‖S.toCcTensor‖₊ : ℝ≥0∞) ≤ (‖S‖₊ : ℝ≥0∞) := by
       have h_real : ‖S.toCcTensor‖ ≤ ‖S‖ :=
         SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S

@@ -467,13 +467,13 @@ theorem volumeMeasure_cross_le
     have h := lintComp gBase g₀ hdens_fwd (Set.indicator s (1 : M → ℝ≥0∞))
       (measurable_const.indicator hs)
     rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+    rwa [smul_apply, smul_eq_mul]
   · rw [Measure.le_iff]
     intro s hs
     have h := lintComp g₀ gBase hdens_rev (Set.indicator s (1 : M → ℝ≥0∞))
       (measurable_const.indicator hs)
     rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+    rwa [smul_apply, smul_eq_mul]
 
 end VolumeMeasure
 

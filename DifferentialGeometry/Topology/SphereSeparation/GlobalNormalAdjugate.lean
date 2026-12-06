@@ -63,7 +63,7 @@ theorem contDiff_matrixAdjugateNormal :
   change ContDiff ℝ ∞ fun p : Matrix (Fin 3) (Fin 3) ℝ × R3 ↦
     ∑ j, p.1.adjugate j i * p.2 j
   exact ContDiff.sum fun j _ ↦
-    (hadj j i).mul ((contDiff_apply ℝ ℝ j).comp contDiff_snd)
+    (hadj j i).mul ((contDiff_apply ℝ (fun _ => ℝ) j).comp contDiff_snd)
 
 noncomputable def adjugateNormal (A : R3 →ₗ[ℝ] R3) (x : R3) : R3 :=
   matrixAdjugateNormal (LinearMap.toMatrix' A) x

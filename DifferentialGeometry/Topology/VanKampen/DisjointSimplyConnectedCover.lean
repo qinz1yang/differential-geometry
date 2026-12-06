@@ -72,7 +72,7 @@ theorem isMulTorsionFree_fundamentalGroup_of_two_disjoint_families
     (hdV : Pairwise fun i j ↦ Disjoint (V i) (V j))
     (hscU : ∀ i, SimplyConnectedSpace (U i)) (hscV : ∀ j, SimplyConnectedSpace (V j))
     (hcover : (⋃ i, U i) ∪ (⋃ j, V j) = univ) (x₀ : X) :
-    IsMulTorsionFree (FundamentalGroup X x₀) :=
+    HasUniqueRoots (FundamentalGroup X x₀) :=
   isMulTorsionFree_fundamentalGroup_of_open_cover
     (⋃ i, U i) (⋃ j, V j) (isOpen_iUnion hU) (isOpen_iUnion hV) hcover
     (subsingleton_pathHomotopicQuotient_iUnion_of_pairwise_disjoint U hU hdU hscU)
@@ -84,7 +84,7 @@ theorem isMulTorsionFree_fundamentalGroup_of_open_chain
     (hsc : ∀ i, SimplyConnectedSpace (U i))
     (hd : ∀ i j, i.val + 1 < j.val → Disjoint (U i) (U j))
     (hcover : ⋃ i, U i = univ) (x₀ : X) :
-    IsMulTorsionFree (FundamentalGroup X x₀) := by
+    HasUniqueRoots (FundamentalGroup X x₀) := by
   classical
   let A := {i : Fin n // i.val % 2 = 0}
   let B := {i : Fin n // i.val % 2 ≠ 0}
@@ -118,7 +118,7 @@ theorem isMulTorsionFree_fundamentalGroup_iUnion_of_open_chain
     (hsc : ∀ i, SimplyConnectedSpace (U i))
     (hd : ∀ i j, i.val + 1 < j.val → Disjoint (U i) (U j))
     [PathConnectedSpace (↑(⋃ i, U i))] (x₀ : ↑(⋃ i, U i)) :
-    IsMulTorsionFree (FundamentalGroup (↑(⋃ i, U i)) x₀) := by
+    HasUniqueRoots (FundamentalGroup (↑(⋃ i, U i)) x₀) := by
   let V (i : Fin n) : Set (↑(⋃ i, U i)) := Subtype.val ⁻¹' U i
   have hVsc (i : Fin n) : SimplyConnectedSpace (V i) := by
     let _ : SimplyConnectedSpace (U i) := hsc i
@@ -245,7 +245,7 @@ private theorem simplyConnected_coverMembers_aux {X : Type*} [TopologicalSpace X
     have hA'pc : PathConnectedSpace ↥A' := pathConnectedSpace_of_subtype_preimage hAZ hApc
     have hY'pc : PathConnectedSpace ↥Y' := pathConnectedSpace_of_subtype_preimage hYZ hYpc
     have hIntSC : SimplyConnectedSpace ↥{x : ↥B | x.1 ∈ U ∩ Y} :=
-      simplyConnectedSpace_of_subtype_preimage (fun x hx => Or.inl (Or.inl hx.1)) hYint
+      simplyConnectedSpace_of_subtype_preimage (fun x hx => by exact Or.inl (Or.inl hx.1)) hYint
     have hIntSC' : SimplyConnectedSpace ↥(A' ∩ Y') := by
       have hset : A' ∩ Y' = {x : ↥B | x.1 ∈ U ∩ Y} := by
         rw [show A' ∩ Y' = {x : ↥B | x.1 ∈ (U ∪ ⋃ i : Fin n, W i) ∩ Y} from rfl,

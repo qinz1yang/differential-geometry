@@ -72,7 +72,7 @@ private theorem exists_local_section_eq_neg_one
     have htotal := ContMDiffAt.clm_bundle_apply
       (F₂ := ℝ) (E₂ := fun _ : M => ℝ) (b := id) (v := e.localFrame b i) (ϕ := φ)
       (hφ x) hframe
-    simpa [a] using (contMDiffAt_totalSpace.mp htotal).2
+    simpa [a] using (contMDiffAt_totalSpace_iff.mp htotal).2
   let U : Set M := e.baseSet ∩ {x | a x ≠ 0}
   have hUopen : IsOpen U := by
     rw [isOpen_iff_mem_nhds]

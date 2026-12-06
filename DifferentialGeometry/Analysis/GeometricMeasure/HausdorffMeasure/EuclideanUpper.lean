@@ -39,7 +39,7 @@ theorem outerMeasure_le_of_closedBall_le
     _ = μ (⋃ x : t, closedBall (x : E) (r x)) := by rw [biUnion_eq_iUnion]
     _ ≤ ∑' x : t, μ (closedBall (x : E) (r x)) := measure_iUnion_le _
     _ ≤ ∑' x : t, ν (closedBall (x : E) (r x)) :=
-      ENNReal.tsum_le_tsum fun x => hball x (r x) (hr x x.property)
+      tsum_le_tsum fun x => hball x (r x) (hr x x.property)
     _ ≤ ν s + ε := hsum
 
 theorem outerMeasure_eq_on_measurable_of_le_of_exhaustion
@@ -171,7 +171,7 @@ private theorem outerMeasure_le_of_small_closedBall_le
     _ = μ (⋃ x : t, closedBall (x : E) (r x)) := by rw [biUnion_eq_iUnion]
     _ ≤ ∑' x : t, μ (closedBall (x : E) (r x)) := measure_iUnion_le _
     _ ≤ ∑' x : t, ν (closedBall (x : E) (r x)) :=
-      ENNReal.tsum_le_tsum fun x => hball x (r x) (hr x x.property).1 (hr x x.property).2
+      tsum_le_tsum fun x => hball x (r x) (hr x x.property).1 (hr x x.property).2
     _ ≤ ν s + ε := hsum
 
 private theorem realUnitBallVolume_nat_eq (n : ℕ) :

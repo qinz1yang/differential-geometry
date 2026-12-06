@@ -744,7 +744,7 @@ theorem fChartEffectiveStep_memLp_two_weighted
   have hK_in : K ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α :=
     Kα_subset_target (I := I) (M := M) α
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   have h_double_restrict :
       ((chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid

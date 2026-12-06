@@ -128,7 +128,7 @@ theorem ContMDiffWithinAt.smul_bundle
       (fun y => TotalSpace.mk' F (b y) (s y)) U x) :
     ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n
       (fun y => TotalSpace.mk' F (b y) (f y • s y)) U x := by
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hs ⊢
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs ⊢
   refine ⟨hs.1, ?_⟩
   let e := trivializationAt F V (b x)
   have he : ∀ᶠ y in 𝓝[U] x, b y ∈ e.baseSet :=
@@ -171,7 +171,7 @@ theorem ContMDiffWithinAt.zero_bundle
     {b : M → B} {U : Set M} {x : M} (hb : ContMDiffWithinAt IM IB n b U x) :
     ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n
       (fun y => TotalSpace.mk' F (b y) (0 : V (b y))) U x := by
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hb, ?_⟩
   let e := trivializationAt F V (b x)
   have he : ∀ᶠ y in 𝓝[U] x, b y ∈ e.baseSet :=
@@ -210,7 +210,7 @@ theorem ContMDiffWithinAt.add_bundle
       (fun y => TotalSpace.mk' F (b y) (t y)) U x) :
     ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n
       (fun y => TotalSpace.mk' F (b y) (s y + t y)) U x := by
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hs ht ⊢
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs ht ⊢
   refine ⟨hs.1, ?_⟩
   let e := trivializationAt F V (b x)
   have he : ∀ᶠ y in 𝓝[U] x, b y ∈ e.baseSet :=
@@ -643,7 +643,7 @@ noncomputable def ContMDiffVectorBundleHom.ofLinearMapSection
   have Φ_smooth : ContMDiff (I.prod 𝓘(ℝ, F₁)) (I.prod 𝓘(ℝ, F₂)) n
       (fun p : TotalSpace F₁ E₁ => (⟨p.proj, φ p.proj p.2⟩ : TotalSpace F₂ E₂)) := by
     intro p₀
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨?_, ?_⟩
     · exact (contMDiff_proj E₁).contMDiffAt
     · let e₁ := trivializationAt F₁ E₁ p₀.proj
@@ -689,14 +689,14 @@ noncomputable def ContMDiffVectorBundleHom.ofLinearMapSection
       apply ContMDiffAt.smul (I := 𝓘(ℝ)) (I' := 𝓘(ℝ, F₂))
       · have h_e₁_snd : ContMDiffAt (I.prod 𝓘(ℝ, F₁)) 𝓘(ℝ, F₁) (↑n)
             (fun x => (e₁ x).2) p₀ :=
-          (contMDiffAt_totalSpace (f := _root_.id)).mp contMDiffAt_id |>.2
+          (contMDiffAt_totalSpace_iff (f := _root_.id)).mp contMDiffAt_id |>.2
         have hcl : ContDiff ℝ (↑n) (fun w : F₁ => b₁.repr w i) :=
           (ContinuousLinearMap.proj i |>.comp
             b₁.equivFun.toContinuousLinearEquiv.toContinuousLinearMap).contDiff
         exact hcl.contDiffAt.contMDiffAt.comp _ h_e₁_snd
       · have h_sect : ContMDiffAt I 𝓘(ℝ, F₂) (↑n)
             (fun q => (e₂ ⟨q, (F (σ' i)) q⟩).2) p₀.proj :=
-          (contMDiffAt_section p₀.proj).mp (F (σ' i)).contMDiff.contMDiffAt
+          (contMDiffAt_section_iff p₀.proj).mp (F (σ' i)).contMDiff.contMDiffAt
         exact h_sect.comp _ (contMDiff_proj E₁).contMDiffAt
   exact ⟨_root_.id, fun p => ⟨p.proj, φ p.proj p.2⟩, Φ_smooth, φ, fun _ _ => rfl⟩
 
@@ -785,7 +785,7 @@ noncomputable def ContMDiffVectorBundleHom.ofTensorialAt
   have Φ_smooth : ContMDiff (I.prod 𝓘(ℝ, F₁)) (I.prod 𝓘(ℝ, F₂)) n
       (fun p : TotalSpace F₁ E₁ => (⟨p.proj, φ p.proj p.2⟩ : TotalSpace F₂ E₂)) := by
     intro p₀
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨(contMDiff_proj E₁).contMDiffAt, ?_⟩
     let e₁ := trivializationAt F₁ E₁ p₀.proj
     let e₂ := trivializationAt F₂ E₂ p₀.proj
@@ -829,14 +829,14 @@ noncomputable def ContMDiffVectorBundleHom.ofTensorialAt
     apply ContMDiffAt.smul (I := 𝓘(ℝ)) (I' := 𝓘(ℝ, F₂))
     · have h_e₁_snd : ContMDiffAt (I.prod 𝓘(ℝ, F₁)) 𝓘(ℝ, F₁) (↑n)
           (fun x => (e₁ x).2) p₀ :=
-        (contMDiffAt_totalSpace (f := _root_.id)).mp contMDiffAt_id |>.2
+        (contMDiffAt_totalSpace_iff (f := _root_.id)).mp contMDiffAt_id |>.2
       have hcl : ContDiff ℝ (↑n) (fun w : F₁ => b₁.repr w i) :=
         (ContinuousLinearMap.proj i |>.comp
           b₁.equivFun.toContinuousLinearEquiv.toContinuousLinearMap).contDiff
       exact hcl.contDiffAt.contMDiffAt.comp _ h_e₁_snd
     · have h_sect : ContMDiffAt I 𝓘(ℝ, F₂) (↑n)
           (fun q => (e₂ ⟨q, Ψ (⇑(σ' i)) q⟩).2) p₀.proj :=
-        (contMDiffAt_section p₀.proj).mp (hΨ_smooth (σ' i)).contMDiffAt
+        (contMDiffAt_section_iff p₀.proj).mp (hΨ_smooth (σ' i)).contMDiffAt
       exact h_sect.comp _ (contMDiff_proj E₁).contMDiffAt
   exact ⟨_root_.id, fun p => ⟨p.proj, φ p.proj p.2⟩, Φ_smooth, φ, fun _ _ => rfl⟩
 

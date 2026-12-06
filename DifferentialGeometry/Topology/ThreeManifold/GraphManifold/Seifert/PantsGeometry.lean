@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+public import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import Mathlib.Topology.Compactness.LocallyCompact
@@ -10,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 public import DifferentialGeometry.Geometry.Hyperbolic.ModularGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 

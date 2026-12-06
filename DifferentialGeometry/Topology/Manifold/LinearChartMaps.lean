@@ -78,7 +78,7 @@ theorem surjective_mfderiv_of_val_ne_zero
   · push Not at hz
     obtain ⟨v, hv⟩ := hz
     intro e
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (mfderiv I 𝓘(ℝ, E) f x v) hv).mp hE e
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (mfderiv I 𝓘(ℝ, E) f x v) hv).mp hE e
     exact ⟨c • v, by rw [map_smul]; exact hc⟩
 
 

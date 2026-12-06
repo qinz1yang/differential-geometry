@@ -147,7 +147,7 @@ theorem gradientRicciSoliton_classification_of_nonnegative
   obtain ⟨C, ⟨hC, hn⟩, hu⟩ := gradientRicciSoliton_existsUnique_normalized hcomplete hsol hsigma
   have hcone' : ∀ x : M, metricAlgebraicCurvatureTensorAt (scaleMetric sigma hsigma g) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
-    let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     intro x
     rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
     exact algebraicCurvatureOperatorNonnegativeCone.smul_mem (hcone x) hsigma.le

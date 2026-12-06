@@ -99,7 +99,7 @@ private theorem tsum_rpow_le_of_disjoint_ball_subspace : ∀ (n N : ℕ) (W : Su
         exact ⟨hzW, by simpa [Metric.mem_ball, Subtype.dist_eq] using hz⟩
     rw [himg, isometry_subtype_coe.euclideanHausdorffMeasure_image,
       Measure.addHaar_ball_of_pos _ _ hr]
-  have hWclosed : IsClosed (W : Set (EuclideanSpace ℝ (Fin N))) := Submodule.closed_of_finiteDimensional W
+  have hWclosed : IsClosed (W : Set (EuclideanSpace ℝ (Fin N))) := Submodule.isClosed_of_finiteDimensional W
   have key : (∑' i : T, ENNReal.ofReal (ρ i ^ n)) * ω ≤ ENNReal.ofReal (R ^ n) * ω := by
     rw [← ENNReal.tsum_mul_right]
     calc ∑' i : T, ENNReal.ofReal (ρ i ^ n) * ω
@@ -192,7 +192,7 @@ private theorem euclideanHausdorffMeasure_ball_le_of_coneMass_le : ∀ (n ℓ : 
   choose h x' hhx using hslab
   have hsingle : ∀ x : EuclideanSpace ℝ (Fin (n + ℓ)), μHE[n] ({x} : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) = 0 := by
     intro x
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply]
     have := Measure.nullSingletonClass_hausdorff (EuclideanSpace ℝ (Fin (n + ℓ)))
       (show (0 : ℝ) < (n : ℝ) by exact_mod_cast hn)
     simp
@@ -289,7 +289,7 @@ private theorem euclideanHausdorffMeasure_ball_le_of_coneMass_le : ∀ (n ℓ : 
     _ ≤ μHE[n] (⋃ t ∈ T, B' ∩ {z | ‖P (z - t)‖ < s * h t / 4}) := measure_mono hcov
     _ ≤ ∑' t : T, μHE[n] (B' ∩ {z | ‖P (z - t)‖ < s * h t / 4}) := measure_biUnion_le _ hTc _
     _ ≤ ∑' t : T, ENNReal.ofReal (2 * 60 ^ n * c) * ENNReal.ofReal ((s * h t / 20) ^ n) :=
-        ENNReal.tsum_le_tsum fun t ↦ hmass t (hTB t.2)
+        tsum_le_tsum fun t ↦ hmass t (hTB t.2)
     _ = ENNReal.ofReal (2 * 60 ^ n * c) * ∑' t : T, ENNReal.ofReal ((s * h t / 20) ^ n) :=
         ENNReal.tsum_mul_left
     _ ≤ ENNReal.ofReal (2 * 60 ^ n * c) * ENNReal.ofReal ((δ / 4) ^ n) := by gcongr
@@ -528,7 +528,7 @@ private theorem euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zer
       _ = μHE[n] (⋃ i ∈ u, D i) := by rw [hnull, zero_add]
       _ ≤ ∑' i : u, μHE[n] (D i) := measure_biUnion_le _ hu _
       _ ≤ ∑' i : u, ω / ENNReal.ofReal K * μHE[n] (Sp i) :=
-          ENNReal.tsum_le_tsum fun i ↦ hDle i i.2
+          tsum_le_tsum fun i ↦ hDle i i.2
       _ = ω / ENNReal.ofReal K * ∑' i : u, μHE[n] (Sp i) := ENNReal.tsum_mul_left
       _ = ω / ENNReal.ofReal K * μHE[n] (⋃ i ∈ u, Sp i) := by
           rw [measure_biUnion hu hSdisj fun i _ ↦ hXmeas _ _ _]

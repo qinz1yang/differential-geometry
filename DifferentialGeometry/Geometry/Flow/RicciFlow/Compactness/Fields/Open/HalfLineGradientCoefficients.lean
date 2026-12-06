@@ -75,7 +75,7 @@ theorem continuousOn_chartGradientBilin
     exact continuousOn_chart_pullback (I := I) α _
       ((gramSmooth (I := I) (Φ := Φ) co hreg α i j).continuousOn)
   have hc := Geometry.Curvature.continuousOn_smul_chartGradientBilin G α
-    (fun z hz => hz.2) hgram (fun _ => (1 : ℝ)) continuousOn_const
+    (fun z hz => by exact hz.2) hgram (fun _ => (1 : ℝ)) continuousOn_const
   simpa only [one_smul, G, MetricConnectionFamily.restrict_metric, lcMetricFamily] using hc
 
 end HalfLineMetricConvergenceData

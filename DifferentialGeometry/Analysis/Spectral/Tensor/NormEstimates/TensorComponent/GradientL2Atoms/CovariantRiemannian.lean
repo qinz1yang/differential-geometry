@@ -406,7 +406,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
       eLpNorm (Cop • gM) 2 (riemannianVolumeMeasure (I := I) (M := M) g) =
         ENNReal.ofReal Cop *
           eLpNorm gM 2 (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [eLpNorm_const_smul Cop gM, Real.enorm_eq_ofReal hCop_nn]
+    rw [eLpNorm_const_smul Cop gM, Real.eNorm_eq_ofReal hCop_nn]
   have hG2' :
       eLpNorm gM 2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal Cg2 * (‖S‖₊ : ℝ≥0∞) := by

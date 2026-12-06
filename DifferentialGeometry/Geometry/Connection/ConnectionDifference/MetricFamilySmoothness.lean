@@ -181,7 +181,7 @@ private theorem connectionDifference_app_joint
   set e := trivializationAt (Tensor0SModel 2 ℝ E)
     (fun x : M => Tensor0SSpace 2 I x) α with he
   set Bcmm := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   have hαsource : α ∈ (chartAt H α).source := mem_chart_source H α
   have hαbase : α ∈ e.baseSet := by
@@ -253,7 +253,7 @@ private theorem connectionDifference_app_joint
           (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
             connectionDifferenceFib (I := I) (g_fam p.2) q p.1) (om p.1)⟩).2 σ)
       ((Set.univ : Set M) ×ˢ D.regular) p₀ :=
-    contMDiffWithinAt_pi_space.mpr (fun σ => hcoordEach σ)
+    contMDiffWithinAt_pi_module_iff.mpr (fun σ => hcoordEach σ)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ =>
         (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from

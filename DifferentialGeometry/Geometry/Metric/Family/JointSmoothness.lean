@@ -99,7 +99,7 @@ theorem chartGramMatrix_joint_contMDiffOn {n : ℕ∞}
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : P × M => p.2) hmetric hv hw
   intro p hp
   have h := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at h
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
   exact h.2
 
 end Parameter
@@ -166,7 +166,7 @@ private theorem metric_coeff_contDiffOn {n : ℕ∞ω}
       (fun t : ℝ => (g t).inner x X Y) J := by
     intro t ht
     have hpt := happ t ht
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
     exact hpt.2
   exact hscalar.contDiffOn
 
@@ -195,7 +195,7 @@ private theorem metric_frame_contMDiffOn
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : ℝ × M => p.2) hmetric hv hw
   intro p hp
   have hpt := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
   exact hpt.2
 
 theorem metricFamilySmoothOn_of_contMDiffOn
@@ -276,7 +276,7 @@ theorem chartGramMatrix_joint_contMDiffOn_of_parametric_pullback {n : ℕ∞}
         (mfderiv J I (Y p.1) p.2 (chartBasisVecFiber (I := J) x₀ j p.2)))
       (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet) := by
     intro p hp
-    exact (Bundle.contMDiffWithinAt_totalSpace.mp (happ p hp)).2
+    exact (Bundle.contMDiffWithinAt_totalSpace_iff.mp (happ p hp)).2
   exact hscalar.congr (fun p hp => hinner p.1 hp.1 p.2 _ _)
 
 omit [FiniteDimensional ℝ E] in

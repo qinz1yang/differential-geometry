@@ -28,7 +28,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Filter.AtTopBot.Basic
@@ -146,7 +146,7 @@ theorem exists_ancient_flow_limit_of_pointed_convergence_of_local_solutions
                   (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                   ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ∀ k n, SigmaCompactSpace (W k n) := fun k n =>
     isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I (W k n).isOpen)
   obtain ⟨Cd, hCd, href⟩ := exists_metricConvergenceData_canonicalSourceData F (by

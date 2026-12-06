@@ -154,8 +154,7 @@ def radialCapAttachmentHomeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB) ≃ₜ
       {x : RadialCap.E3 // ‖x‖ < L + B} := by
   letI : CompactSpace (RadialCap.Cap L) :=
-    isCompact_iff_compactSpace.mp (by
-      change IsCompact {x : RadialCap.E3 | ‖x‖ ≤ L}
+    (isCompact_iff_compactSpace (s := {x : RadialCap.E3 | ‖x‖ ≤ L})).mp (by
       have he : {x : RadialCap.E3 | ‖x‖ ≤ L} = Metric.closedBall (0 : RadialCap.E3) L := by
         ext x
         simp only [mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
@@ -165,7 +164,8 @@ def radialCapAttachmentHomeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
   let i := radialCapBoundary hL
   let φ := retainedBoundary hB
   let c := capInclusion (L := L) hB
-  let Q := adjunctionHomeomorphUnionImage i (H ∘ φ) c
+  let Q := adjunctionHomeomorphUnionImage (X₀ := {x : RadialCap.Ball L B | L ≤ ‖x.val‖})
+    i (H ∘ φ) c
     (retainedBoundary_capInclusion hL hB)
     (capInclusion_injective hB) (capInclusion_continuous hB)
     (capInclusion_boundary hL hB)
@@ -189,7 +189,7 @@ private theorem radialCapAttachmentHomeomorph_eq_attachment {L B : ℝ} (hL : 0 
     radialCapAttachmentHomeomorph hL hB =
       (DifferentialGeometry.Topology.Attachment.radialCapAttachmentHomeomorph
         (n := 3) hL hB).trans
-        (Homeomorph.setCongr (by
+        (Homeomorph.setCongr (s := {x : RadialCap.E3 | ‖x‖ < L + B}) (by
           ext x
           change ‖x‖ < L + B ↔ dist x 0 < L + B
           rw [dist_zero_right])).symm := by

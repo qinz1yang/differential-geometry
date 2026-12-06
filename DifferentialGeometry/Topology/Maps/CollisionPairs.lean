@@ -5,7 +5,7 @@ public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Sym.Sym2
-public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Order.Setoid.Basic
 
 @[expose] public section
 

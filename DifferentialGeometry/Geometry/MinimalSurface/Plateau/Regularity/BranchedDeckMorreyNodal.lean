@@ -930,7 +930,7 @@ private theorem morrey_nodal_deck_radius_of_scalar_equations
     · simp only [mem_singleton_iff] at hw ⊢
       exact mul_ne_zero hζ0 hw.2
   have hWsmooth : ContDiffOn ℝ ∞ (W ζ) (ball (0 : ℂ) ε \ {0}) :=
-    (hHsmooth.mono (fun w hw => ⟨hεRoot hw.1, hw.2⟩)).sub
+    (hHsmooth.mono (fun w hw => by exact ⟨hεRoot hw.1, hw.2⟩)).sub
       (hHsmooth.comp (contDiffOn_const.mul contDiffOn_id) hrot)
   obtain ⟨eIso, he0, heBall, hezero, heC1, heiC1, hedet,
       hv0, hDv0, hv, hsame, hnodal⟩ :=

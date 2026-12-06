@@ -199,7 +199,7 @@ theorem radialBandDirection_radialBandPush {P Q : E → ℝ} (ha : 0 < a)
   have hx0 : ‖x‖ ≠ 0 := (ha.trans hx).ne'
   have key : ∀ s t : ℝ, s ≠ 0 → t ≠ 0 → t⁻¹ • (t / s) • x = s⁻¹ • x := by
     intro s t hs ht
-    rw [smul_smul, inv_mul_eq_div, div_div_cancel_left' ht]
+    rw [smul_smul, inv_mul_eq_div, div_div_cancel_left₀ ht]
   rw [radialBandDirection_of_lt hy, hn, radialBandPush_of_lt hx hx0,
     key _ _ hx0 (ha.trans hpos).ne', radialBandDirection_of_lt hx]
 

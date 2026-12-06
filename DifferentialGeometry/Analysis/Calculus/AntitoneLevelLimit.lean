@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.Sequences
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Sequences
 
 public section
 

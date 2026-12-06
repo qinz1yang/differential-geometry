@@ -91,7 +91,7 @@ private theorem exists_smooth_scalar_root
     rwa [heSelf]
   have hψ : ContDiffOn ℝ ∞ ψ W :=
     (e.contMDiffOn_toFun.contDiffOn.comp
-      (contDiff_id.prodMk contDiff_const).contDiffOn (fun _ hx => hx.1)).snd
+      (contDiff_id.prodMk contDiff_const).contDiffOn (fun _ hx => by exact hx.1)).snd
   refine ⟨ψ, W, hW, huW, hψ, congrArg Prod.snd heSelf, ?_⟩
   intro x hx
   have hh : G (e (x, F u)) = (x, F u) := hl.localInverse_right_inv hx.1
@@ -125,7 +125,7 @@ private theorem exists_smooth_scalar_root_manifold
   have hA : IsOpen A := (isOpen_extChartAt_target q).prod isOpen_univ
   have hC : ContMDiffOn 𝓘(ℝ, E × ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ C A :=
     ((contMDiffOn_extChartAt_symm q).comp contDiffOn_fst.contMDiffOn
-      (fun _ hz => hz.1)).prodMk contDiffOn_snd.contMDiffOn
+      Set.mapsTo_fst_prod).prodMk contDiffOn_snd.contMDiffOn
   let D : Set (E × ℝ) := A ∩ C ⁻¹' U
   let K : E × ℝ → ℝ := fun z => F (C z)
   have hD : IsOpen D := hC.continuousOn.isOpen_inter_preimage hA hU

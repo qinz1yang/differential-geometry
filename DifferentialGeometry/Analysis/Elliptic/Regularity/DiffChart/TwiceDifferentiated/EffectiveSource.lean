@@ -739,7 +739,7 @@ theorem fChartEffectiveTwice_memLp_two_weighted
   have hK_compact : IsCompact K := Kα_compact (I := I) (M := M) α
   have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     Kα_subset_target (I := I) (M := M) α
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   have h_double_restrict :
       ((chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)).restrict K =

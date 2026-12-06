@@ -21,8 +21,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -90,7 +90,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar_on_closed_interval
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨L, hL, hEqInf⟩ := exists_metric_uniform_equivalent_on_compact co.gInf R
     isCompact_Icc hK (FlowMetricConvergenceData.metric_cont Φ hslab co)
   obtain ⟨Nlow, hNlow⟩ := FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn

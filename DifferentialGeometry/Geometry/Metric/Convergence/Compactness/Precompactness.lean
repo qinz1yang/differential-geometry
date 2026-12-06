@@ -157,7 +157,7 @@ theorem exists_sqrtInner_bound (gRef : SmoothRiemannianMetric I M)
       (ϕ := fun b => gRef.inner b (s b)) (v := fun b => s b) hgY s.contMDiff
   have hpair : ContMDiff I 𝓘(Real, Real) ∞ (fun b : M => gRef.inner b (s b) (s b)) := by
     intro b
-    exact (contMDiffAt_section (F := Real) (E := Bundle.Trivial M Real) b).mp (hap b)
+    exact (contMDiffAt_section_iff (F := Real) (E := Bundle.Trivial M Real) b).mp (hap b)
   have hcont : Continuous (fun y : M => Real.sqrt (gRef.inner y (s y) (s y))) :=
     Real.continuous_sqrt.comp hpair.continuous
   obtain ⟨C, hC⟩ := hKc.bddAbove_image hcont.continuousOn

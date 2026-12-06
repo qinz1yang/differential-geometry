@@ -53,7 +53,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
     (x y : M) :
     edist x y ≤ ENNReal.ofReal (Real.pi / Real.sqrt K) := by
   classical
-  have hCE : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hCE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [IsRiemannianManifold.out (I := I) x y]
   have hne_top : Manifold.riemannianEDist I x y ≠ (⊤ : ℝ≥0∞) :=
     DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top

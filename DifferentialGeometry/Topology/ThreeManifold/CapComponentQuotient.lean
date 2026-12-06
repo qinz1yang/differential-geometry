@@ -14,8 +14,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.BallSphere
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.BourbakiWitt
@@ -186,7 +186,9 @@ def puncturedCapComponentHomeomorph :
           ((capFlagMap_holes E ⟨K, x⟩).mp h)
     exact ⟨⟨K, ⟨x, hx⟩⟩, rfl⟩
   letI : ∀ K, CompactSpace (X K) := fun K => by
-    apply isCompact_iff_compactSpace.mp
+    apply (isCompact_iff_compactSpace (s := {x : (E.capped.component K).Carrier |
+        (⟨K, x⟩ : Σ K, (E.capped.component K).Carrier) ∈
+          ⋃ p, capFlagMap E p '' ball (0 : CapComponentQuotient.E3) 1}ᶜ)).mp
     apply IsClosed.isCompact
     have hopen : IsOpen {x : (E.capped.component K).Carrier |
         (⟨K, x⟩ : Σ K, (E.capped.component K).Carrier) ∈

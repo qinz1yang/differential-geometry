@@ -6,6 +6,8 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.Schoenflies.Strip
@@ -110,7 +112,7 @@ theorem vertex_notMem_edge (hj1 : j ≠ i - 1) (hj2 : j ≠ i) : P.vertex i ∉ 
 
 /-- The trimmed core of edge `i`: the points of the edge at distance at least `lam` from both
 of its endpoints. An edge block of `StripData` hugs this core. -/
-def trimmed (P : ClosedPolygon m) (i : ZMod (m + 3)) (lam : ℝ) : Set Plane :=
+noncomputable def trimmed (P : ClosedPolygon m) (i : ZMod (m + 3)) (lam : ℝ) : Set Plane :=
   P.pt i '' Set.Icc lam (P.len i - lam)
 
 theorem pt_mem_trimmed (hc : c ∈ Set.Icc lam (P.len i - lam)) : P.pt i c ∈ P.trimmed i lam :=

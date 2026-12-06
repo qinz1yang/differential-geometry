@@ -36,18 +36,18 @@ theorem contMDiffWithinAt_bundle_apply_of_pointwise {s : Set P} {p₀ : P} {w₀
   let e := Module.finBasis k W
   have hb : ContMDiffWithinAt IP IB n b s p₀ := by
     have h := hφ 0
-    rw [Bundle.contMDiffWithinAt_totalSpace] at h
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
     exact h.1
   have he (i) : ContMDiffWithinAt (IP.prod 𝓘(k, W)) (IB.prod 𝓘(k, F)) n
       (fun z : P × W => (⟨b z.1, φ z.1 (e i)⟩ : TotalSpace F V))
       (s ×ˢ univ) (p₀, w₀) :=
-    (hφ (e i)).comp (p₀, w₀) contMDiffWithinAt_fst (fun _ hz => hz.1)
+    (hφ (e i)).comp (p₀, w₀) contMDiffWithinAt_fst Set.mapsTo_fst_prod
   have hc (i) : ContMDiffWithinAt (IP.prod 𝓘(k, W)) 𝓘(k, k) n
       (fun z : P × W => e.equivFun z.2 i) (s ×ˢ univ) (p₀, w₀) := by
     let L : W →L[k] k := (ContinuousLinearMap.proj i).comp e.equivFunL.toContinuousLinearMap
     exact L.contDiff.contMDiff.contMDiffAt.comp_contMDiffWithinAt
       (p₀, w₀) contMDiffWithinAt_snd
-  have h := (hb.comp (p₀, w₀) contMDiffWithinAt_fst (fun _ hz => hz.1)).sum_bundle
+  have h := (hb.comp (p₀, w₀) contMDiffWithinAt_fst Set.mapsTo_fst_prod).sum_bundle
     Finset.univ (fun i _ => (hc i).smul_bundle (he i))
   have heq (z : P × W) :
       (⟨b z.1, φ z.1 z.2⟩ : TotalSpace F V) =

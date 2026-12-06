@@ -91,7 +91,7 @@ private theorem exists_local_horizontal_lift
       (E₁ := TangentSpace I) (E₂ := fun _ : M ↦ ℝ)
       (ϕ := fun x ↦ g.inner x (e.symmL ℝ x v)) (v := fun x ↦ e.symmL ℝ x w)
       h1 (hw x hx)
-    exact (contMDiffWithinAt_section (F := ℝ) (E := Bundle.Trivial M ℝ)).mp h2
+    exact (contMDiffWithinAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ)).mp h2
   have hpos : ∀ x ∈ U, ∀ v : E, v ≠ 0 → 0 < G x v v := by
     intro x hx v hv
     apply g.pos

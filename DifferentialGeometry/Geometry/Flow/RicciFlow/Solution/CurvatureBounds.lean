@@ -30,7 +30,7 @@ private theorem exists_curvature_bound_on_closed_interval_of_innerProductSpace
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ x : M,
       normSq0S (S.family.metric t) x 4 (metricRm04At (S.family.metric t) x) ≤ C := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (S.family.metric p.1).inner p.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)

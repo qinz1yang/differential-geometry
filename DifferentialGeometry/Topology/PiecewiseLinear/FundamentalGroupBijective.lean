@@ -76,7 +76,7 @@ theorem fundamentalGroup_map_bijective_of_isTube
   have hXcl : IsClosed XK.space := (isPolyhedron_space XK).isClosed
   let BX := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = BX.space := frontier_space_eq_boundaryComplex_space h2.isManifold
-  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BX :=
     isCombinatorialManifold_boundaryComplex XK h2.isManifold
   have hSc : IsCompact (frontier XK.space) :=
@@ -269,6 +269,7 @@ theorem fundamentalGroup_map_bijective_of_isTube
     obtain ⟨σ, hσ⟩ := exists_surface_path_homotopic_of_sides hWo hSc hSW isOpen_interior
       hXcl.isOpen_compl hdisj hWS h₁ h₂ (a := x) (b := x) γ
     refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk σ), ?_⟩
+    apply CategoryTheory.End.ext
     refine Eq.trans ?_ hγ
     exact (Path.Homotopic.Quotient.eq.mpr hσ).symm
   have hinjSW : Function.Injective (FundamentalGroup.map ιSW x) :=
@@ -284,7 +285,7 @@ theorem fundamentalGroup_map_bijective_of_isTube
       FundamentalGroup.map ιWM (ιSW x) (FundamentalGroup.map ιSW x g) := by
     intro g
     obtain ⟨γ, hγ⟩ := Path.Homotopic.Quotient.mk_surjective (FundamentalGroup.toPath g)
-    rw [show g = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ) from hγ.symm]
+    rw [show g = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ) from CategoryTheory.End.ext hγ.symm]
     rfl
   refine ⟨fun g₁ g₂ hg => hinjSW (hWMbij.1 ?_), fun g => ?_⟩
   · rw [← hcomp, ← hcomp]

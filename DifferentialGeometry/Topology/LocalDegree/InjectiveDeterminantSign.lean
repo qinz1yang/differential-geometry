@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.BoundaryHomotopy
 public import DifferentialGeometry.Topology.LocalDegree.Determinant
+public import Mathlib.Topology.LocallyConstant.Basic
 
 public section
 

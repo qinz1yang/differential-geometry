@@ -48,7 +48,7 @@ theorem lintegral_quadratic_substitution
       have hsub := hbase.const_sub T
       simpa only [HasDerivAt, HasDerivAtFilter, neg_toSpanSingleton_real, F] using hsub
     convert h.hasFDerivAt using 1
-    all_goals first | rfl | (ext; simp [smul_eq_mul])
+    ext; simp [smul_eq_mul]
   have hinj : InjOn F (Set.Ioo a c) := by
     intro r hr u hu heq
     dsimp only [F] at heq

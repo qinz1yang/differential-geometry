@@ -26,7 +26,7 @@ theorem ricciSharp_difference_bound_of_tensor_difference
     let d := ricciSharp g x v - b
     Real.sqrt (gRef.inner x d d) ≤
       (ρ * Real.sqrt (gRef.inner x v v) + δ * Real.sqrt (gRef.inner x b b)) / (1 - δ) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hρ : 0 ≤ ρ := (Real.sqrt_nonneg _).trans hRicci
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis gRef x
   have hcov (w : TangentSpace I x) :

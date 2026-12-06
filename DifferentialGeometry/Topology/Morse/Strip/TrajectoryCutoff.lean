@@ -362,7 +362,8 @@ theorem isOpen_throughBall (hf : Continuous f) (p : M) (hp : p ∈ crit) {r : �
 theorem throughBall_mono (p : M) (hp : p ∈ crit) {r r' : ℝ} (h : r ≤ r') (c : ℝ) :
     D.throughBall p hp r c ⊆ D.throughBall p hp r' c := by
   rintro x ⟨hx, s, hs, hmem⟩
-  exact ⟨hx, s, hs, image_mono (fun y (hy : morseNorm n y < r) => lt_of_lt_of_le hy h) hmem⟩
+  exact ⟨hx, s, hs,
+    image_mono (fun y (hy : y ∈ {y | morseNorm n y < r}) => lt_of_lt_of_le hy h) hmem⟩
 
 theorem mem_throughBall_of_mem_ball (p : M) (hp : p ∈ crit) {r c : ℝ}
     (hr : r ≤ (D.chart p hp).R') {x : M}
@@ -639,7 +640,7 @@ theorem exists_flow_mem_closedSmallBall_of_mem_rightTube (hf : ContMDiff I 𝓘(
     by_contra hcon
     push Not at hcon
     have hODE : ∀ t ∈ Icc 0 T, D.flow t x ∈ d.χ '' {w | morseNorm n w < D.rm p hp} :=
-      fun t ht => image_mono (fun w hw => lt_of_le_of_lt hw.1 hzrm) (hstay t ht.1)
+      fun t ht => image_mono (fun w hw => by exact lt_of_le_of_lt hw.1 hzrm) (hstay t ht.1)
     have hγ := hasDerivAt_symm_flow_Icc hp hODE
     have hrate : ∀ t ∈ Icc 0 T, m ≤ ModelField.theta d.r₀ (d.χ.symm (D.flow t x)) *
         morseNorm n (d.χ.symm (D.flow t x)) ^ 2 := by
@@ -752,7 +753,7 @@ theorem exists_flow_mem_closedSmallBall_of_mem_leftTube (hf : ContMDiff I 𝓘(�
     by_contra hcon
     push Not at hcon
     have hODE : ∀ t ∈ Icc (-T) 0, D.flow t x ∈ d.χ '' {w | morseNorm n w < D.rm p hp} :=
-      fun t ht => image_mono (fun w hw => lt_of_le_of_lt hw.1 hzrm) (hstay t ht.2)
+      fun t ht => image_mono (fun w hw => by exact lt_of_le_of_lt hw.1 hzrm) (hstay t ht.2)
     have hγ := hasDerivAt_symm_flow_Icc hp hODE
     have hrate : ∀ t ∈ Icc (-T) 0, m ≤ ModelField.theta d.r₀ (d.χ.symm (D.flow t x)) *
         morseNorm n (d.χ.symm (D.flow t x)) ^ 2 := by
@@ -939,9 +940,11 @@ theorem exists_trajectoryCutoff [T2Space M] [SigmaCompactSpace M] [I.Boundaryles
     obtain ⟨t', ht'⟩ := GradientLikeStrip.exists_flow_mem_closedSmallBall_of_mem_thick hf hq hε
       (hεr q hq).1 (hεr q hq).2 hxq
     have hmemp : D.flow t x ∈ (D.chart p hp).χ '' {y | morseNorm n y < r' p hp} :=
-      image_mono (fun y (hy : morseNorm n y ≤ _) => lt_of_le_of_lt hy (hr' p hp)) ht
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y ≤ (D.chart p hp).r₀}) =>
+        lt_of_le_of_lt hy (hr' p hp)) ht
     have hmemq : D.flow t' x ∈ (D.chart q hq).χ '' {y | morseNorm n y < r' q hq} :=
-      image_mono (fun y (hy : morseNorm n y ≤ _) => lt_of_le_of_lt hy (hr' q hq)) ht'
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y ≤ (D.chart q hq).r₀}) =>
+        lt_of_le_of_lt hy (hr' q hq)) ht'
     refine hnocommon p hp q hq hpP hqP _ hmemp (t' - t) ?_
     rw [GradientLikeStrip.flow_flow, add_sub_cancel]
     exact hmemq
@@ -1006,9 +1009,11 @@ theorem exists_trajectoryCutoff [T2Space M] [SigmaCompactSpace M] [I.Boundaryles
     obtain ⟨p, hp, hpP, -, s, -, hs⟩ := (hmemA₀ x).1 hx₀
     obtain ⟨q, hq, hqP, -, s', -, hs'⟩ := (hmemA₁ x).1 hx₁
     have hmemp : D.flow s x ∈ (D.chart p hp).χ '' {y | morseNorm n y < r' p hp} :=
-      image_mono (fun y (hy : morseNorm n y < _) => lt_of_lt_of_le hy (hρr' p hp)) hs
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y < ρ p hp}) =>
+        lt_of_lt_of_le hy (hρr' p hp)) hs
     have hmemq : D.flow s' x ∈ (D.chart q hq).χ '' {y | morseNorm n y < r' q hq} :=
-      image_mono (fun y (hy : morseNorm n y < _) => lt_of_lt_of_le hy (hρr' q hq)) hs'
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y < ρ q hq}) =>
+        lt_of_lt_of_le hy (hρr' q hq)) hs'
     refine hnocommon p hp q hq hpP hqP _ hmemp (s' - s) ?_
     rw [GradientLikeStrip.flow_flow, add_sub_cancel]
     exact hmemq
@@ -1082,11 +1087,13 @@ theorem exists_trajectoryCutoff [T2Space M] [SigmaCompactSpace M] [I.Boundaryles
   · intro p hp hpP x hx
     refine hμA₀ x ((hmemA₀ x).2 ⟨p, hp, hpP, ?_⟩)
     refine D.mem_throughBall_of_mem_ball p hp (hρR' p hp) ?_
-    exact image_mono (fun y (hy : morseNorm n y < _) => hy.trans (hρ₀ p hp)) hx
+    exact image_mono (fun y (hy : y ∈ {y | morseNorm n y < (D.chart p hp).r₀}) =>
+      hy.trans (hρ₀ p hp)) hx
   · intro p hp hpP x hx
     refine hμA₁ x ((hmemA₁ x).2 ⟨p, hp, hpP, ?_⟩)
     refine D.mem_throughBall_of_mem_ball p hp (hρR' p hp) ?_
-    exact image_mono (fun y (hy : morseNorm n y < _) => hy.trans (hρ₀ p hp)) hx
+    exact image_mono (fun y (hy : y ∈ {y | morseNorm n y < (D.chart p hp).r₀}) =>
+      hy.trans (hρ₀ p hp)) hx
 
 end
 

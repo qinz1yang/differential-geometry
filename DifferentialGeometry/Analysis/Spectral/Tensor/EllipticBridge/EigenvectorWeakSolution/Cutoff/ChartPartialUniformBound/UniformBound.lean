@@ -505,7 +505,7 @@ private lemma exists_const_eLpNorm_rawComponentCutoffM_le
           g r s b (S.toFun b) (S.toFun b)) := by
     intro b
     rw [show (‖f b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((f b) ^ 2) by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]]
     exact ENNReal.ofReal_le_ofReal (h_pt S Idx Jdx b)
   have h_inner_int := SmoothCcTensor.integrable_inner_cross
@@ -758,7 +758,7 @@ private theorem exists_const_eLpNorm_cutoffLeibnizCrossTerm_le_uniform
         (rawComponentCutoffM_measurable (I := I) (M := M)
           g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable)]
   have hCχ_enorm : ‖Cχ‖ₑ = ENNReal.ofReal Cχ := by
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hCχ_nn]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hCχ_nn]
   have h_bridge :
       eLpNorm (chartPushedRaw (I := I) (M := M) α
           (rawComponentCutoffM (I := I) (M := M) g r s S.toCcTensor α
@@ -784,7 +784,7 @@ private theorem exists_const_eLpNorm_cutoffLeibnizCrossTerm_le_uniform
     have hb := hC_cut S.toCcTensor Idx Jdx
     refine hb.trans (mul_le_mul_of_nonneg_left ?_ (zero_le))
     rw [show ((‖S‖₊ : ℝ≥0∞)) = ENNReal.ofReal ‖S‖ from by
-      rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm,
+      rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm,
         ← ofReal_norm S]]
     exact ENNReal.ofReal_le_ofReal
       (SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S)
@@ -918,7 +918,7 @@ private lemma exists_const_eLpNorm_cutoffCovDerivComponent_le_uniform
         ‖C_proj‖ₑ * eLpNorm (chartPushedRaw (I := I) (M := M) α v) 2 μ :=
     eLpNorm_const_smul C_proj (chartPushedRaw (I := I) (M := M) α v) 2 μ
   have hC_proj_enorm : ‖C_proj‖ₑ = ENNReal.ofReal C_proj := by
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hC_proj_nn]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hC_proj_nn]
   have hv_meas : Measurable v :=
     cutoffCovNormSumFun_measurable (I := I) (M := M) g r s S.toCcTensor α
   have hv_support : tsupport v ⊆ Kα :=
@@ -1206,7 +1206,7 @@ private lemma eLpNorm_coeff_mul_cutoffComponent_le
     _ = ‖(Ccoeff : ℝ)‖ₑ * eLpNorm comp 2 μ :=
         eLpNorm_const_smul (Ccoeff : ℝ) comp 2 _
     _ = ENNReal.ofReal Ccoeff * eLpNorm comp 2 μ := by
-        rw [Real.enorm_eq_ofReal hCcoeff_nn]
+        rw [Real.eNorm_eq_ofReal hCcoeff_nn]
 
 omit [CompleteSpace E] in
 private theorem exists_const_sum_eLpNorm_cutoffLowerOrderTerm_le_uniform
@@ -1269,7 +1269,7 @@ private theorem exists_const_sum_eLpNorm_cutoffLowerOrderTerm_le_uniform
       rw [chartLebesgueMeasure] at hb
       refine hb.trans (mul_le_mul_of_nonneg_left ?_ (zero_le))
       rw [show ((‖S‖₊ : ℝ≥0∞)) = ENNReal.ofReal ‖S‖ from by
-        rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm,
+        rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm,
           ← ofReal_norm S]]
       exact ENNReal.ofReal_le_ofReal
         (SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S)

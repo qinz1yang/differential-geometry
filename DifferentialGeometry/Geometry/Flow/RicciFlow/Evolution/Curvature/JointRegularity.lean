@@ -34,7 +34,7 @@ private theorem rm04_chart_contMDiffAt_of_solution
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => S.base.rm04 q.1 q.2
         (fun a : Fin 4 => chartBasisVecFiber (I := I) x (K a) q.2)) (t, x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨a, b, ⟨hat, htb⟩, hab⟩ :=
     mem_nhds_iff_exists_Ioo_subset.mp (D.regular_isOpen.mem_nhds ht)
   obtain ⟨c, hac, hct⟩ := exists_between hat
@@ -59,7 +59,7 @@ theorem contMDiffOn_regular_of_solution
           (Bundle.continuousMultilinearMap ℝ 4 E (TangentSpace I : M → Type _))))
       (D.regular ×ˢ (Set.univ : Set M)) := by
   intro p hp
-  rw [contMDiffWithinAt_totalSpace]
+  rw [contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_snd, ?_⟩
   let B := continuousMultilinearMapBasis (chartModelBasis E) 4
   let f := fun q : ℝ × M =>
@@ -72,7 +72,7 @@ theorem contMDiffOn_regular_of_solution
   rw [show f = fun q => B.equivFun.symm (B.equivFun (f q)) from
     funext fun q => (B.equivFun.symm_apply_apply (f q)).symm]
   refine B.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt.comp_contMDiffWithinAt p ?_
-  refine contMDiffWithinAt_pi_space.mpr fun K => ?_
+  refine contMDiffWithinAt_pi_module_iff.mpr fun K => ?_
   change ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
     (fun q => B.repr (f q) K) (D.regular ×ˢ (Set.univ : Set M)) p
   simp only [B, continuousMultilinearMap_basis_repr]

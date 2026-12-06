@@ -67,7 +67,7 @@ private theorem eventually_pullback_metric_quadratic_bounds
         (h k).inner (F k x) (mfderiv I I (F k) x v) (mfderiv I I (F k) x v) ∧
       (h k).inner (F k x) (mfderiv I I (F k) x v) (mfderiv I I (F k) x v) ≤
         (1 + eps) * g.inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let KU : Set U := Subtype.val ⁻¹' K
   have hKUcompact : IsCompact KU := by
     apply (Topology.IsEmbedding.subtypeVal.isCompact_iff).2

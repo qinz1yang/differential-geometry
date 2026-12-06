@@ -162,7 +162,7 @@ private theorem straightening_submersion_chart
   have haV' : a ∈ V' := ⟨ha, Φ', hΦ'd.fderiv.symm⟩
   have hΦs : HasStrictFDerivAt Φ (Φ' : EuclideanSpace ℝ (Fin (m + k)) →L[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k))) a :=
-    (hΦCA a ha).hasStrictFDerivAt' hΦ'd one_ne_zero
+    (hΦCA a ha).hasStrictFDerivAt hΦ'd one_ne_zero
   let h := hΦs.toOpenPartialHomeomorph Φ
   set V₁ : Set (EuclideanSpace ℝ (Fin (m + k))) := h.source ∩ V'
   have hV₁o : IsOpen V₁ := h.open_source.inter hV'o
@@ -989,7 +989,7 @@ private theorem critical_fibers_null_euclidean
     rintro x ⟨⟨hxV, hxs⟩, hxy⟩
     obtain ⟨n, hn⟩ := mem_iUnion.1 (hQV.symm ▸ hxV : x ∈ ⋃ n, Q n)
     exact mem_iUnion.2 ⟨n, ⟨hn, hxs⟩, hxy⟩
-  rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, hH, smul_zero]
+  rw [Measure.euclideanHausdorffMeasure_def, smul_apply, hH, smul_zero]
 
 theorem critical_fibers_null
     {N m k : ℕ} {M U : Set (EuclideanSpace ℝ (Fin N))}
@@ -1513,7 +1513,7 @@ private theorem submersion_level_set_chart
   have hΦs : HasStrictFDerivAt Φ
       (Φ' : EuclideanSpace ℝ (Fin (m + k)) →L[ℝ]
         EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k)) x₀ :=
-    (hΦCA x₀ hx₀).hasStrictFDerivAt' hΦ'd one_ne_zero
+    (hΦCA x₀ hx₀).hasStrictFDerivAt hΦ'd one_ne_zero
   let h := hΦs.toOpenPartialHomeomorph Φ
   set Vinv : Set (EuclideanSpace ℝ (Fin (m + k))) := V ∩ (fderiv ℝ Φ) ⁻¹'
     (range ((↑) : (EuclideanSpace ℝ (Fin (m + k)) ≃L[ℝ]
@@ -1779,7 +1779,7 @@ theorem regular_fiber_isEuclideanSubmanifold
     obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hl
     exact ⟨h1, h2, h3, h4, h5.trans hset, h6, h7⟩
   obtain ⟨W₁, -, hW₁img, hrep⟩ := localParametrization_comp
-    hψ (fun _ hx ↦ hx.1) (hV₁V'.trans hV'V) hl'
+    hψ (fun _ hx ↦ by exact hx.1) (hV₁V'.trans hV'V) hl'
   exact ⟨D, W₁, ψ ∘ l, (hW₁img.subset (mem_image_of_mem ψ hxpV₁)).1, hrep⟩
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Coarea

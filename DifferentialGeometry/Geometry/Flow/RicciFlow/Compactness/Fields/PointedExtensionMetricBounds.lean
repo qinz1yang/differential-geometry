@@ -23,7 +23,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -92,7 +92,7 @@ theorem exists_eventually_pointed_extension_metric_bounds
       (∀ q ≤ N, ∀ s ∈ Icc a 0, ∀ t ∈ Icc a 0,
         ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint A,
           metricDerivNorm q (G i s) (G i t) P.metric x ≤ L * |s - t|) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hdist : Continuous (fun x => riemannianEDistOf P.metric P.basepoint x) :=
     DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist P.metric P.basepoint
   let U : TopologicalSpace.Opens P.M :=

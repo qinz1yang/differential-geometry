@@ -133,8 +133,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -1219,11 +1219,12 @@ theorem restrictionCollarInv_continuous :
     ContinuousOn (restrictionCollarInv F φ B' b hinj γ)
       ((F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) := by
   have hg := γ.symm.contMDiffOn.continuousOn.comp
-    (F.fibrePullbackProjection B' b hinj).continuous.continuousOn (fun x hx => hx)
+    (F.fibrePullbackProjection B' b hinj).continuous.continuousOn
+      (fun x (hx : x ∈ (F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) => hx)
   have ht := φ.symm.contMDiffOn.continuousOn.comp
     (F.fibrePullbackInclusion B' b).continuous.continuousOn
-      (fun x hx => restrictionCollar_target_tube F β φ hβ hφ hsaturated
-        B' b hinj γ hγ hγradial hx)
+      (fun x (hx : x ∈ (F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) =>
+        restrictionCollar_target_tube F β φ hβ hφ hsaturated B' b hinj γ hγ hγradial hx)
   exact (hg.fst.prodMk ht.snd).prodMk hg.snd
 
 def restrictionCollarHomeomorph :
@@ -1259,8 +1260,8 @@ theorem restrictionCollarInv_smooth :
     (F.fibreRestrictionBaseProjection_smooth B' b hinj hsm hbij).contMDiffOn (fun x hx => hx)
   have ht := φ.symm.contMDiffOn.comp
     (F.fibreRestrictionInclusion_smooth B' b hinj hsm hbij).contMDiffOn
-      (fun x hx => restrictionCollar_target_tube F β φ hβ hφ hsaturated
-        B' b hinj γ hγ hγradial hx)
+      (fun x (hx : x ∈ (F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) =>
+        restrictionCollar_target_tube F β φ hβ hφ hsaturated B' b hinj γ hγ hγradial hx)
   exact fun x hx => ((hg x hx).fst.prodMk (ht x hx).snd).prodMk (hg x hx).snd
 
 private def restrictionOldAmbientCoordinate (y : B'.Carrier) :

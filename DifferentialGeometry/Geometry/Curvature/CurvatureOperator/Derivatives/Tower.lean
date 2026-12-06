@@ -134,7 +134,7 @@ noncomputable def curvOpN
 
 private noncomputable def curvOpNMap
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M) :
-    MultilinearMap Real
+    MultilinearMap (RingHom.id Real)
       (fun _ : Fin (k + 3) => TangentSpace I x) (TangentSpace I x) where
   toFun := curvOpN (I := I) g k x
   map_update_add' := by
@@ -237,6 +237,7 @@ private theorem curvOpN_expand
   apply Finset.sum_congr rfl
   intro r hr
   rw [MultilinearMap.map_smul_univ, curvOpNMap_apply]
+  simp only [RingHom.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
@@ -259,7 +260,7 @@ private theorem curvOpN_update_smul
     curvOpN (I := I) g k x (Function.update v i (c • y)) =
       c • curvOpN (I := I) g k x (Function.update v i y) := by
   change curvOpNMap (I := I) g k x (Function.update v i (c • y)) = _
-  rw [MultilinearMap.map_update_smul, curvOpNMap_apply]
+  rw [MultilinearMap.map_update_smul, curvOpNMap_apply, RingHom.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in

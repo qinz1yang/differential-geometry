@@ -414,7 +414,8 @@ theorem recentred_repr_normSq_le (hT : 0 < T)
     rw [intervalIntegral.integral_of_le ht.1]
     refine setIntegral_mono_set (u.integrableOn_energyBound)
       (ae_of_all _ (fun s => by positivity)) ?_
-    exact LE.le.eventuallyLE (fun x hx => ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩)
+    exact LE.le.eventuallySubset
+      (fun x (hx : x ∈ Set.Ioc (0 : ℝ) t) => ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩)
   refine le_trans hstep1 ?_
   have hyoung : ∀ s, 2 * (‖u.highRegularity s‖ * ‖u.lowRegularity.deriv s‖) ≤
       Real.sqrt T * ‖u.highRegularity s‖ ^ 2 + (Real.sqrt T)⁻¹ * ‖u.lowRegularity.deriv s‖ ^ 2 := by

@@ -243,7 +243,7 @@ theorem map_exteriorPower_selfAdjoint_hessian_conjugate
   have hd := hcov.pullbackFiberwiseLinearEquiv
     (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map (fun y v w => (φ y).inner_map_map v w)
   let : ContMDiffCovariantDerivative d ∞ := by
-    let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+    let : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
     have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) ∞
         (fun y => TotalSpace.mk' (F₂ →L[ℝ] F₁) y
           (φ y).symm.toContinuousLinearEquiv.toContinuousLinearMap) := by
@@ -294,7 +294,7 @@ theorem map_rawBundleConnLap_exteriorPower_selfAdjoint_conjugate
   have hd := hcov.pullbackFiberwiseLinearEquiv
     (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map (fun y v w => (φ y).inner_map_map v w)
   let : ContMDiffCovariantDerivative d ∞ := by
-    let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+    let : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
     have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) ∞
         (fun y => TotalSpace.mk' (F₂ →L[ℝ] F₁) y
           (φ y).symm.toContinuousLinearEquiv.toContinuousLinearMap) := by

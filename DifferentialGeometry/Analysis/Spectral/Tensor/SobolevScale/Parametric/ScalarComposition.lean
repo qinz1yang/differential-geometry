@@ -35,8 +35,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.ENNReal.Operations
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
@@ -394,7 +394,7 @@ private theorem mvfderiv_scalar_compOn
   classical
   let v : M → (ι → ℝ) := fun y i => TensorRSField.scalar0 (u i).toSection y
   have hv : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ v :=
-    contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)
+    contMDiff_pi_module_iff.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)
   have hFx : DifferentiableAt ℝ F (v x) :=
     (hF.contDiffAt (hU.mem_nhds (hu x))).differentiableAt (by simp)
   have hchain := _root_.mvfderiv_comp_apply x hFx.mdifferentiableAt
@@ -507,7 +507,7 @@ private noncomputable def scalarCompPartial
     C^∞⟮I, M; ℝ⟯ :=
   ⟨fun x => fderiv ℝ F (fun j => TensorRSField.scalar0 (u j).toSection x) (Pi.single i 1),
     ((hF.fderiv_of_isOpen hU (by simp : (∞ : ℕ∞ω) + 1 ≤ ∞)).contMDiffOn.comp_contMDiff
-      (contMDiff_pi_space.mpr (fun j => TensorRSField.scalar0_smooth (u j).toSection)) hu).clm_apply
+      (contMDiff_pi_module_iff.mpr (fun j => TensorRSField.scalar0_smooth (u j).toSection)) hu).clm_apply
         contMDiff_const⟩
 
 omit [BoundarylessManifold I M] [I.Boundaryless] in

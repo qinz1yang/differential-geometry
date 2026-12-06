@@ -186,7 +186,7 @@ theorem abs_sub_le_of_abs_deriv_le_rpow {u v : ℝ → ℝ} {Lm LM : ℝ}
     (by norm_num) (by norm_num) (by norm_num) hcont hderiv hint (by
       intro s hs
       convert hbound s hs using 1
-      all_goals ring)
+      ring)
   calc
     |u 1 - u 0| ≤
         ((8 + Real.sqrt 3) * Real.sqrt (Lm + 1) +

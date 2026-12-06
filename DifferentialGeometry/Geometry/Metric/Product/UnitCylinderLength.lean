@@ -42,7 +42,7 @@ theorem unitCylinder_axial_length_lower {γ : ℝ → SpatialNeckCylinder} {a b 
       metricPathELength (I := SpatialNeckCylinderModel) unitCylinderMetric γ a b := by
   have hc : ContDiffOn ℝ 1 (Prod.snd ∘ γ) (Icc a b) :=
     (contMDiff_snd.comp_contMDiffOn hγ).contDiffOn
-  have hlower := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hc hab
+  have hlower := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hc hab
   rw [← ofReal_norm, Real.norm_eq_abs, ← restrict_Ioo_eq_restrict_Icc] at hlower
   apply hlower.trans
   rw [metricPathELength_eq]

@@ -30,7 +30,7 @@ theorem curvatureOperatorImageAt_finrank_prod_real
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
           (g.prod (euclideanMetric (E := ℝ))) x⟩) =
       if metricScalarAt g x.1 = 0 then 0 else 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hdim3 : Module.finrank ℝ (E × ℝ) = 3 := by
     rw [Module.finrank_prod, hdim]
     norm_num
@@ -86,8 +86,8 @@ theorem curvatureOperatorImageAt_finrank_pullback_prod_real
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
           (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) =
       if metricScalarAt g (Φ x).1 = 0 then 0 else 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hdimprod : Module.finrank ℝ (TangentSpace (J.prod 𝓘(ℝ, ℝ)) (Φ x)) = 3 := by
     change Module.finrank ℝ (F × ℝ) = 3
     rw [Module.finrank_prod, hdim]

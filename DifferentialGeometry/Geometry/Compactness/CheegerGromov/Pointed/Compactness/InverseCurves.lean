@@ -75,7 +75,7 @@ theorem exists_compact_eventually_inverse_curve_bound_of_finite_radius_chain
               (B : ℝ≥0∞) * edist s t) ∧
           ∀ s ∈ Icc a b, Φ (Φ.symm (gamma m s)) = gamma m s := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
   let : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
   let : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth
@@ -273,7 +273,7 @@ theorem tendsto_dist_inverse_rescaled_segment_tail_of_finite_radius_chain
     (∀ j, ∀ K : Set (U j), IsCompact K → MetricCPConvergenceOn K 0
       (fun k => chainPullbackSeq Ψtail (fun n => (X.obj (σ (N + n))).metric)
         (U j) (hUtail j) (φ k - j)) (gInf j) (gRef j)) →
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     letI : LocallyCompactSpace H := I.locallyCompactSpace
     letI : LocallyCompactSpace S.toSeqSystem.Lim :=
       ChartedSpace.locallyCompactSpace H S.toSeqSystem.Lim
@@ -336,7 +336,7 @@ theorem tendsto_metricScalarAt_inverse_rescaled_segment_tail_sub_of_finite_radiu
     {L : ℝ} (δ : ℕ → ℝ)
     (hδ : ∀ j, δ j ≤ (1 / 2 : ℝ) ^ (j + 1)) :
     (show Prop from by
-      letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+      letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
       letI : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
       letI : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
       letI : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth
@@ -389,7 +389,7 @@ theorem tendsto_metricScalarAt_inverse_rescaled_segment_tail_sub_of_finite_radiu
             (start (φ k) + (length (φ k) - start (φ k)) * s / ell))))
         atTop (𝓝 (0 : ℝ))) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
   let : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
   let : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth

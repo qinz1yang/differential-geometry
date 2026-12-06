@@ -25,8 +25,10 @@ private theorem markedMap_comp {X : Type*} [TopologicalSpace X] (f g : C(X, X)) 
     DifferentialGeometry.Topology.markedMap (g.comp f) b (δ.trans (γ.map g.continuous)) =
       (DifferentialGeometry.Topology.markedMap g b δ).comp (DifferentialGeometry.Topology.markedMap f b γ) := by
   ext x
+  obtain ⟨x⟩ := x
+  change Path.Homotopic.Quotient b b at x
   simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply]
+    fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply_asHom]
   induction x using Path.Homotopic.Quotient.ind with | _ p => ?_
   have hq : ∀ {x y : X} (q : Path x y),
       (⟦q⟧ : Path.Homotopic.Quotient x y) = Path.Homotopic.Quotient.mk q := fun _ => rfl
@@ -39,6 +41,8 @@ private theorem markedMap_comp {X : Type*} [TopologicalSpace X] (f g : C(X, X)) 
 private theorem markedMap_refl {X : Type*} [TopologicalSpace X] (b : X) :
     DifferentialGeometry.Topology.markedMap (ContinuousMap.id X) b (Path.refl b) = MonoidHom.id _ := by
   ext x
+  obtain ⟨x⟩ := x
+  change Path.Homotopic.Quotient b b at x
   induction x using Path.Homotopic.Quotient.ind with | _ p => ?_
   change Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.trans
       (Path.Homotopic.Quotient.mk (Path.refl b)) (Path.Homotopic.Quotient.mk (p.map continuous_id)))

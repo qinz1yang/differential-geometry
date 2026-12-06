@@ -29,7 +29,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import all Mathlib.MeasureTheory.Measure.OpenPos
 import all Mathlib.Order.Notation

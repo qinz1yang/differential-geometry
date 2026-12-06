@@ -28,9 +28,9 @@ import all Mathlib.Analysis.Normed.Group.Submodule
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -177,7 +177,7 @@ private theorem exists_support_chart
   let W := Q ∩ Φ.source
   have hWopen : IsOpen W := hQopen.inter Φ.open_source
   have hpW : p ∈ W := ⟨hpQ, (hPQ (Set.mk_mem_prod hqPQ.1 hpQ)).1.1⟩
-  have hclosed : IsClosed (K : Set E) := K.closed_of_finiteDimensional
+  have hclosed : IsClosed (K : Set E) := K.isClosed_of_finiteDimensional
   have hxK : ∀ x ∈ W ∩ C, Φ x ∈ K := by
     rintro x ⟨hxW, hxC⟩
     have hxclos := subset_closure_maxSliceLocus hEnorm hC hconn hxC

@@ -196,7 +196,7 @@ private theorem roundThreeCylinder_product_basis_orthonormal
   have hbasisApply (i : Fin 3) :
       roundThreeCylinderProductBasis x basisM basisN i = basisSum (eSum.symm i) := by
     simp only [roundThreeCylinderProductBasis, Module.Basis.reindex_apply]
-    try rfl
+    rfl
   intro i j
   rw [hbasisApply i, hbasisApply j, hprod (eSum.symm i) (eSum.symm j)]
   by_cases h : i = j

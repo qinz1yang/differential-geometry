@@ -171,7 +171,7 @@ theorem cosh_dist_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper n
     cosh_dist_axis ξ η hne x _ (axisFoot_mem ξ η hne x)
 
 theorem isClosed_axis (ξ η : BoundaryH n) : IsClosed (axis ξ η) :=
-  (axisPlane ξ η).closed_of_finiteDimensional.preimage continuous_val
+  (axisPlane ξ η).isClosed_of_finiteDimensional.preimage continuous_val
 
 theorem isGeodesicallyConvex_axis (ξ η : BoundaryH n) :
     IsGeodesicallyConvex (axis ξ η) := by

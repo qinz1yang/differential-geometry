@@ -80,7 +80,7 @@ theorem sphereRadialHomeomorph_refl :
   by_cases hx : x = 0
   · simp [hx]
   · change LocalDegree.sphereRadialExtension
-      (toContinuousMap (Homeomorph.refl (sphere (0 : E) 1))) x = x
+      (ContinuousMap.ofClass (Homeomorph.refl (sphere (0 : E) 1))) x = x
     rw [LocalDegree.sphereRadialExtension_apply_of_ne_zero _ hx]
     change ‖x‖ • (((homeomorphUnitSphereProd E) ⟨x, hx⟩).1 : E) = x
     rw [homeomorphUnitSphereProd_apply_fst_coe, smul_inv_smul₀ (norm_ne_zero_iff.mpr hx)]

@@ -20,9 +20,9 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.Finset.Lattice.Basic
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.Prod.Lex
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Prod.Lex.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Tactic.NormNum.Basic
@@ -425,16 +425,16 @@ omit [FiniteDimensional ℝ E] [Finite K.faces] [TopologicalSpace X'] in
 private theorem coveringOrientationVertexOrder_lt_iff
     {x y : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))}
     (hxy : coveringBaseVertex K p x ≠ coveringBaseVertex K p y) :
-    let _ := coveringOrientationVertexOrder (K := K) (p := p)
-    x < y ↔
+    let r := coveringOrientationVertexOrder (K := K) (p := p)
+    @LT.lt _ r.toLT x y ↔
       let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
       coveringBaseVertex K p x < coveringBaseVertex K p y := by
-  let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
-  let _ : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
+  let oE : LinearOrder E := linearOrderOfSTO WellOrderingRel
+  let oX : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
     linearOrderOfSTO WellOrderingRel
-  change toLex (coveringBaseVertex K p x, x) <
-      toLex (coveringBaseVertex K p y, y) ↔ _
-  rw [Prod.Lex.toLex_lt_toLex]
+  change @LT.lt _ (@Prod.Lex.instLT _ _ oE.toLT oX.toLT) (toLex (coveringBaseVertex K p x, x))
+      (toLex (coveringBaseVertex K p y, y)) ↔ _
+  rw [@Prod.Lex.toLex_lt_toLex _ _ oE.toLT oX.toLT]
   constructor
   · rintro (h | ⟨h, -⟩)
     · exact h
@@ -467,8 +467,8 @@ private theorem coveringOrientationVertexOrder_lt_iff_of_mem_face
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) {x y : _}
     (hx : x ∈ q) (hy : y ∈ q) :
-    let _ := coveringOrientationVertexOrder (K := K) (p := p)
-    x < y ↔
+    let r := coveringOrientationVertexOrder (K := K) (p := p)
+    @LT.lt _ r.toLT x y ↔
       let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
       coveringBaseVertex K p x < coveringBaseVertex K p y := by
   by_cases hxy : x = y

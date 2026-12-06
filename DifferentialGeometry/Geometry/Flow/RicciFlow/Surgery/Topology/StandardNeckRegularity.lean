@@ -73,7 +73,7 @@ private def neckCoordFun (z : TubeDomain) : Fin 4 → ℝ :=
 
 private theorem contMDiff_neckCoordFun :
     ContMDiff ((𝓡 2).prod (𝓡∂ 1)) 𝓘(ℝ, (Fin 4 → ℝ)) ∞ neckCoordFun := by
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   refine Fin.lastCases ?_ ?_ i
   · simp only [neckCoordFun, snocR_last]

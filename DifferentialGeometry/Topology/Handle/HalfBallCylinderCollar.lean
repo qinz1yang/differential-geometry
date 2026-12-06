@@ -182,7 +182,7 @@ theorem exists_halfBall_cylinder_collar
       c.toOpenPartialHomeomorph.IsImage
         {p : E × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 ≤ 1 ∧ 0 ≤ p.2}
         {p : E × ℝ | ‖p.1‖ ^ 2 ≤ 1 ∧ 0 ≤ p.2} := by
-  let _ : CompleteSpace (E × ℝ) := FiniteDimensional.complete ℝ (E × ℝ)
+  let _ : CompleteSpace (E × ℝ) := FiniteDimensional.completeSpace ℝ (E × ℝ)
   let f := EuclideanGeometry.halfBallCylinderMap (E := E)
   let K := closedBall (0 : E) 1 ×ˢ {(0 : ℝ)}
   have hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, E × ℝ) 𝓘(ℝ, E × ℝ) ∞ f K := by

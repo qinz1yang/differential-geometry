@@ -1846,7 +1846,7 @@ private theorem positive_density_aux : ∀ (P m : ℕ), m + 2 ≤ P → (∀ (Yj
     intro x
     refine Eventually.of_forall fun y _ => ?_
     have h := norm_fderiv_le_of_lipschitz ℝ (LipschitzWith.dist_left x) (x₀ := y)
-    rw [← NNReal.coe_le_coe, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact_mod_cast h
   have hTfin2 : ∀ W, IsCompactlyContainedOpen W (univ : Set (EuclideanSpace ℝ (Fin P))) →
       T.massOn W < ∞ ∧ T.boundary.massOn W < ∞ :=

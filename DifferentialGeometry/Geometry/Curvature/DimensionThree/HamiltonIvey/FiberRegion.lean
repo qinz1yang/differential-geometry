@@ -168,7 +168,7 @@ theorem isClosed_fiberHamiltonIveyRegion
       InnerProductSpace.Core.toNormedSpace
     let _ : IsBoundedSMul ℝ (Tensor04At (I := I) (M := M) x) := inferInstance
     let _ : ContinuousSMul ℝ (Tensor04At (I := I) (M := M) x) := inferInstance
-    exact @Submodule.closed_of_finiteDimensional ℝ
+    exact @Submodule.isClosed_of_finiteDimensional ℝ
       (Tensor04At (I := I) (M := M) x) inferInstance inferInstance inferInstance
         metricTopology inferInstance inferInstance inferInstance inferInstance
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) inferInstance

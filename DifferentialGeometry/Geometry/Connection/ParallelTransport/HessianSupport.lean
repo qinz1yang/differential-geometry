@@ -163,7 +163,7 @@ theorem IsParallelSet.exists_projection_support_of_fiberInfDist_localMax
       rw [fiberInfDist, not_nonempty_iff_eq_empty.mp h, Metric.infDist_empty]
     exact hpos.ne' hz
   let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  let _ : CompleteSpace (V x) := FiniteDimensional.complete ℝ (V x)
+  let _ : CompleteSpace (V x) := FiniteDimensional.completeSpace ℝ (V x)
   obtain ⟨p, ⟨hp, hmin⟩, _⟩ :=
     existsUnique_norm_sub_eq_infDist hne hclosed.isComplete hconvex (σ x)
   let r := fiberInfDist K (⟨x, σ x⟩ : TotalSpace F V)

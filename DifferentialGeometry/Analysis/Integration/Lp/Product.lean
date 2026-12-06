@@ -26,7 +26,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Subgroup
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.MeasureTheory.Function.LpSpace.Complete
 import all Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
@@ -71,11 +71,11 @@ theorem aestronglyMeasurable_eLpNorm_prodMk_left {f : A × B → E}
     refine (aestronglyMeasurable_const (b := (0 : ℝ≥0∞))).congr ?_
     filter_upwards [hf.prodMk_left] with a ha
     exact (eLpNorm_exponent_zero ha).symm
-  have hm := ((hf.enorm.pow_const p.toReal).lintegral_prod_right').pow_const
+  have hm := ((hf.eNorm.pow_const p.toReal).lintegral_prod_right').pow_const
     (1 / p.toReal)
   refine hm.aestronglyMeasurable.congr ?_
   filter_upwards [hf.prodMk_left] with a ha
-  exact (eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp ha).symm
+  exact (eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp ha).symm
 
 theorem eLpNorm_eLpNorm {f : A × B → E}
     (hp : p ≠ (⊤ : ℝ≥0∞)) (hf : AEStronglyMeasurable f (μ.prod ν)) :
@@ -86,13 +86,13 @@ theorem eLpNorm_eLpNorm {f : A × B → E}
   · subst p
     rw [eLpNorm_exponent_zero hf, eLpNorm_exponent_zero hm]
   have hp' : p.toReal ≠ 0 := (ENNReal.toReal_pos hp₀ hp).ne'
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hm,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hf,
-    lintegral_prod _ (hf.enorm.pow_const p.toReal)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hm,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hf,
+    lintegral_prod _ (hf.eNorm.pow_const p.toReal)]
   congr 1
   apply lintegral_congr_ae
   filter_upwards [hf.prodMk_left] with a ha
-  rw [enorm_eq_self, eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp ha,
+  rw [eNorm_eq_self, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp ha,
     ← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hp', ENNReal.rpow_one]
 
 theorem MemLp.prodMk_left {f : A × B → E}
@@ -106,7 +106,7 @@ theorem MemLp.prodMk_left {f : A × B → E}
   have hnorm := eLpNorm_eLpNorm hp hf.aestronglyMeasurable
   have hfinite : (∫⁻ a, (eLpNorm (fun b => f (a, b)) p ν) ^ p.toReal ∂μ) < ⊤ := by
     apply (ENNReal.rpow_lt_top_iff_of_pos (one_div_pos.mpr (ENNReal.toReal_pos hp₀ hp))).mp
-    simpa only [eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hm, enorm_eq_self] using
+    simpa only [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hm, eNorm_eq_self] using
       (hnorm.trans_lt hf)
   have hmeas := hm.aemeasurable.pow_const p.toReal
   filter_upwards [ae_lt_top' hmeas hfinite.ne] with a ha
@@ -123,7 +123,7 @@ theorem MemLp.prodMk_left_top {f : A × B → E}
     exact ae_le_eLpNormEssSup
   filter_upwards [hf.aestronglyMeasurable.prodMk_left,
     Measure.ae_ae_of_ae_prod hbound] with a ha hb
-  exact memLp_top_of_bound_enorm ha _ hb
+  exact memLp_top_of_bound_eNorm ha _ hb
 
 theorem eLpNorm_eLpNorm_toReal {f : A × B → E}
     (hf : MemLp f p (μ.prod ν)) (hp : p ≠ (⊤ : ℝ≥0∞)) :
@@ -131,9 +131,9 @@ theorem eLpNorm_eLpNorm_toReal {f : A × B → E}
       eLpNorm f p (μ.prod ν) := by
   have hm := aestronglyMeasurable_eLpNorm_prodMk_left hp hf.aestronglyMeasurable
   rw [← eLpNorm_eLpNorm hp hf.aestronglyMeasurable]
-  apply eLpNorm_congr_enorm_ae hm.aemeasurable.ennreal_toReal.aestronglyMeasurable hm
+  apply eLpNorm_congr_eNorm_ae hm.aemeasurable.ennreal_toReal.aestronglyMeasurable hm
   filter_upwards [hf.prodMk_left hp] with a ha
-  rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal ha.ne, enorm_eq_self]
+  rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal ha.ne, eNorm_eq_self]
 
 theorem MemLp.eLpNorm_toReal {f : A × B → E}
     (hf : MemLp f p (μ.prod ν)) (hp : p ≠ (⊤ : ℝ≥0∞)) :
@@ -181,8 +181,8 @@ private theorem eLpNorm_uncurrySimple (f : SimpleFunc A (Lp E p ν))
     eLpNorm (uncurrySimple f) p (μ.prod ν) = eLpNorm f p μ := by
   rw [← eLpNorm_eLpNorm hp (stronglyMeasurable_uncurrySimple f).aestronglyMeasurable]
   change eLpNorm (fun a => eLpNorm (f a) p ν) p μ = _
-  simp_rw [← Lp.enorm_def]
-  exact eLpNorm_enorm f f.aestronglyMeasurable
+  simp_rw [← Lp.eNorm_def]
+  exact eLpNorm_eNorm f f.aestronglyMeasurable
 
 theorem memLp_uncurrySimple {f : SimpleFunc A (Lp E p ν)}
     (hf : MemLp f p μ) (hp : p ≠ (⊤ : ℝ≥0∞)) :

@@ -164,7 +164,7 @@ theorem exists_lipschitzOnWith_closedBall_of_contDiffOn_one
     let K : ℝ≥0 := ⟨C, norm_nonneg _⟩
     have hK : ∀ t ∈ Icc a b, LipschitzOnWith K (f t) (closedBall x₀ ρ) := by
       intro t ht
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
         (fun x _ => hdiff t x) ?_ (convex_closedBall x₀ ρ)
       intro x hx
       have hmem : ((t, x) : ℝ × E) ∈ (Icc a b) ×ˢ (closedBall x₀ ρ) :=

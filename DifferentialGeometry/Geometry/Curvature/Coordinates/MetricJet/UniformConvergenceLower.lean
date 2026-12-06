@@ -38,7 +38,7 @@ theorem tendstoUniformlyOn_coefficientGramDet (hL : IsCompact L) (hc₀ : Contin
     fun P => P.1 P.2.1 P.2.1 * P.1 P.2.2 P.2.2 - (P.1 P.2.1 P.2.2) ^ 2
   have hD : IsCompact D := hL.prod ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _))
   have hG₀ : ContinuousOn G₀ D :=
-    (hc₀.comp continuousOn_fst fun q hq => hq.1).prodMk continuousOn_snd
+    (hc₀.comp continuousOn_fst fun q hq => by exact hq.1).prodMk continuousOn_snd
   have hK : IsCompact (G₀ '' D) := hD.image_of_continuousOn hG₀
   have hΦ : ∀ P ∈ G₀ '' D, ContinuousAt Φ P := fun P _ => continuous_gramDet.continuousAt
   refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_

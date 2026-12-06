@@ -109,7 +109,7 @@ theorem is_geodesic_on
     {gamma : ℝ → N} {U : Set ℝ}
     (hgamma : ∀ t ∈ U, IsGeodesicAt (I := IN) gN gamma t) :
     IsGeodesicOn (I := I) gM (iota ∘ gamma) U := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro t ht
   exact (h gamma t (hgamma t ht)).hasGeodesicEquationAt gM
 
@@ -177,7 +177,7 @@ theorem exists_isGeodesicAt_on_ioo_at_velocity
         MDifferentiableAt 𝓘(ℝ, ℝ) IN eta t) ∧
       (∀ t ∈ Set.Ioo (-delta) delta,
         IsGeodesicAt (I := IN) gN eta t) := by
-  let _ : CompleteSpace EN := FiniteDimensional.complete ℝ EN
+  let _ : CompleteSpace EN := FiniteDimensional.completeSpace ℝ EN
   obtain ⟨eta, f, hf0, hetaProject, heta0, hfIntegral, _hgeodesic0⟩ :=
     exists_geodesic_with_initial_velocity_at (I := IN) gN y w
   subst hetaProject
@@ -246,7 +246,7 @@ private theorem exists_unit_speed_geodesic_data_at
   obtain ⟨w, hw⟩ := exists_unit_tangent_of_finrank_pos gN hdim y
   obtain ⟨eta, delta, hdelta, heta0, hvelocity, hmdiff, hgeodesicAt⟩ :=
     exists_isGeodesicAt_on_ioo_at_velocity gN y w
-  let _ : CompleteSpace EN := FiniteDimensional.complete ℝ EN
+  let _ : CompleteSpace EN := FiniteDimensional.completeSpace ℝ EN
   have hgeodesic : IsGeodesicOn (I := IN) gN eta
       (Set.Ioo (-delta) delta) := by
     intro t ht

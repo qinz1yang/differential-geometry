@@ -24,7 +24,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
@@ -184,7 +184,7 @@ theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval
     intro r i j K _hK hKW
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
-    rw [← Iio_insert, nhdsWithin_insert, eventually_sup, eventually_pure]
+    rw [← insert_Iio, nhdsWithin_insert, eventually_sup, eventually_pure]
     constructor
     · exact fun y _hy => by simpa only [dist_self] using hε
     · exact (Metric.tendstoUniformlyOn_iff.mp ((htime r i j).mono hKW)) ε hε

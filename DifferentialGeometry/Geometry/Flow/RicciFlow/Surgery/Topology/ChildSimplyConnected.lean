@@ -14,7 +14,7 @@ import all Mathlib.Algebra.Order.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Inv

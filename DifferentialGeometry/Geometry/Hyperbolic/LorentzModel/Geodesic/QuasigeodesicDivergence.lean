@@ -421,11 +421,11 @@ noncomputable def paramNet (A B : ℝ) : Finset ℝ :=
   (Finset.Icc (Int.ceil A) (Int.floor B)).image (fun m : ℤ => (m : ℝ)) ∪ {A, B}
 
 theorem left_mem_paramNet {A B : ℝ} : A ∈ paramNet A B := by
-  change A ∈ _ ∪ {A, B}
+  change A ∈ (_ : Finset ℝ) ∪ {A, B}
   exact Finset.mem_union_right _ (Finset.mem_insert_self A {B})
 
 theorem right_mem_paramNet {A B : ℝ} : B ∈ paramNet A B := by
-  change B ∈ _ ∪ {A, B}
+  change B ∈ (_ : Finset ℝ) ∪ {A, B}
   exact Finset.mem_union_right _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self B))
 
 theorem intCast_mem_paramNet {A B : ℝ} {m : ℤ}

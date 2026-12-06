@@ -260,11 +260,12 @@ theorem bijective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Bijective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
   let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.TorusPresentation.pieceInteriorHomotopyEquiv G i)
-  change Function.Bijective (E.functor.map :
+  have hb : Function.Bijective (E.functor.map :
     (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
       (E.functor.obj (FundamentalGroupoid.mk y) ⟶
-        E.functor.obj (FundamentalGroupoid.mk y)))
-  exact E.fullyFaithfulFunctor.map_bijective _ _
+        E.functor.obj (FundamentalGroupoid.mk y))) :=
+    E.fullyFaithfulFunctor.map_bijective _ _
+  exact End.homEquiv.symm.bijective.comp (hb.comp End.homEquiv.bijective)
 
 theorem bijective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
     (i : Fin G.components.count) (x : G.cutCarrier.pieceInterior (G.components.piece i)) :

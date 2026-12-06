@@ -81,7 +81,7 @@ private theorem continuousOn_circWideMap (b e : Bool) :
       (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)) (univ ×ˢ rimBox (5 / 2)) :=
     ((sphereCircleEquiv.symm.continuous.comp_continuousOn
       ((contDiffOn_circPlaneMapW b (b ^^ e)).continuousOn.comp continuous_snd.continuousOn
-        fun p hp => hp.2)).prodMk continuous_fst.continuousOn)
+        fun p hp => by exact hp.2)).prodMk continuous_fst.continuousOn)
   refine sphereCircleChart.contMDiffOn.continuousOn.comp h1 fun p hp => ?_
   rw [sphereCircleChart_source]
   exact ⟨circPlaneMap_mem_baseW hp.2, mem_univ _⟩

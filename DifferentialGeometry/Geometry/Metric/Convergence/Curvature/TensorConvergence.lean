@@ -29,7 +29,7 @@ theorem MetricCPConvergenceOn.tendsto_metricRm04StandardAt
     {x : M} (hx : x ∈ K) (v w u z : TangentSpace I x) :
     Tendsto (fun n => metricRm04StandardAt (G n) x v w u z) atTop
       (𝓝 (metricRm04StandardAt g x v w u z)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hc := hconv.change_reference hK g
@@ -113,7 +113,7 @@ theorem MetricCPConvergenceOn.eventually_curvDerivNorm_zero_le [BoundarylessMani
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
     {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ x ∈ K, curvDerivNorm 0 g x ≤ C) :
     ∀ᶠ k in atTop, ∀ x ∈ K, curvDerivNorm 0 (G k) x ≤ 4 * (C + 1) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   let delta := min (1 / 2 : ℝ) (1 / (n^2 * (C + 360) + 1))
   have hd : 0 < delta := by dsimp [delta]; positivity

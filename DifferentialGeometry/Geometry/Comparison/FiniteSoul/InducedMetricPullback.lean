@@ -69,8 +69,8 @@ theorem contMDiffAt_finiteImmersionInner
     (b := fun x : M => f x)
     (ψ := fun x : M => g.inner (f x))
     (hg x₀) (hY v) (hY w)
-  rw [contMDiffAt_totalSpace] at h_total
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_totalSpace_iff] at h_total
+  rw [contMDiffAt_section_iff]
   exact h_total.2
 
 def finiteImmersionPullbackMetric

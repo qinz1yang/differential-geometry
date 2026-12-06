@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 module
 
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.EuclideanCharts
 public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
@@ -132,8 +133,8 @@ theorem haar_orbit_embed_null_iff (ξ : BoundaryH (m + 1))
           (translation (fun i => x i) * g) • ξ ∉ U := by
       apply Eventually.of_forall
       intro g
-      apply measure_eq_zero_iff_ae_notMem.mp
-      change volume {x : Horizontal m | (translation (fun i => x i) * g) • ξ ∈ U} = 0
+      apply (measure_eq_zero_iff_ae_notMem
+        (s := {x : Horizontal m | (translation (fun i => x i) * g) • ξ ∈ U})).mp
       rw [hright, h]
       simp
     have hl := (ae_ae_comm hm.compl).mpr hr
@@ -195,10 +196,11 @@ theorem haar_orbit_ae_iff (ξ : BoundaryH (m + 1)) {P : BoundaryH (m + 1) → Pr
   haar_orbit_null_iff ξ hP.compl
 
 theorem quasiMeasurePreserving_orbit (ξ : BoundaryH (m + 1)) :
-    QuasiMeasurePreserving (fun g : IsometryGroup m => g • ξ) volume (boundaryMeasure m) := by
+    Measurable (fun g : IsometryGroup m => g • ξ) ∧
+      QuasiMeasurePreserving (fun g : IsometryGroup m => g • ξ) volume (boundaryMeasure m) := by
   have hm : Measurable (fun g : IsometryGroup m => g • ξ) :=
     (continuous_id.smul continuous_const).measurable
-  refine ⟨hm, AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
+  refine ⟨hm, hm.aemeasurable, AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
   rw [Measure.map_apply hm hU]
   exact (haar_orbit_null_iff ξ hU).mpr hzero
 
@@ -217,9 +219,11 @@ theorem boundaryMeasure_smul_null_iff (g : IsometryGroup m)
   rw [he']
 
 theorem quasiMeasurePreserving_smul (g : IsometryGroup m) :
-    QuasiMeasurePreserving (fun v : BoundaryH (m + 1) => g • v)
-      (boundaryMeasure m) (boundaryMeasure m) := by
-  refine ⟨(continuous_const_smul g).measurable, AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
+    Measurable (fun v : BoundaryH (m + 1) => g • v) ∧
+      QuasiMeasurePreserving (fun v : BoundaryH (m + 1) => g • v)
+        (boundaryMeasure m) (boundaryMeasure m) := by
+  refine ⟨(continuous_const_smul g).measurable, (continuous_const_smul g).measurable.aemeasurable,
+    AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
   rw [Measure.map_apply (continuous_const_smul g).measurable hU]
   exact (boundaryMeasure_smul_null_iff g hU).mpr hzero
 

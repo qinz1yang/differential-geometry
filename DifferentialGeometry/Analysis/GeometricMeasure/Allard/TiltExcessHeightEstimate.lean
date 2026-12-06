@@ -193,7 +193,7 @@ private theorem integral_cutoff_tilt_le {V : Varifold n U} {H : E → E}
     exact pow_le_pow_left₀ (norm_nonneg _) (hwB x hx) 2
   have hk2 : Integrable (fun x => ‖H x‖ ^ 2) (V.weight.restrict (closedBall ξ ρ)) := by
     refine ⟨hHint.aestronglyMeasurable.norm.pow 2, ?_⟩
-    simp only [HasFiniteIntegral, enorm_pow, enorm_norm]
+    simp only [HasFiniteIntegral, eNorm_pow, eNorm_norm]
     exact hHfin
   have hXcont : Continuous fun x => ζ x ^ 2 • T.toSubmoduleᗮ.starProjection (x - ξ) :=
     (hζcont.pow 2).smul hwcont
@@ -417,7 +417,7 @@ theorem tiltExcess_le_height_add_l2_meanCurvature (n : ℕ) :
             fun z hz => by rw [hζ1 z.1 hz.1]; ring
       _ ≤ _ := setIntegral_mono_set hzgint
           (ae_of_all _ fun z => mul_nonneg (sq_nonneg _) (hg0 z))
-          (prod_mono (closedBall_subset_closedBall (by linarith)) subset_rfl).eventuallyLE
+          (prod_mono (closedBall_subset_closedBall (by linarith)) subset_rfl).eventuallySubset
   have hperp : ∀ v : E, ‖T.toSubmoduleᗮ.starProjection v‖ =
       infDist v (T.toSubmodule : Set E) := fun v => by
     rw [Submodule.norm_starProjection_eq_infDist, Submodule.orthogonal_orthogonal]
@@ -431,7 +431,7 @@ theorem tiltExcess_le_height_add_l2_meanCurvature (n : ℕ) :
     hH.1.integrableOn_compact_subset hBU (isCompact_closedBall ξ ρ)
   have hk2 : Integrable (fun x => ‖H x‖ ^ 2) (V.weight.restrict (closedBall ξ ρ)) := by
     refine ⟨hHint.aestronglyMeasurable.norm.pow 2, ?_⟩
-    simp only [HasFiniteIntegral, enorm_pow, enorm_norm]
+    simp only [HasFiniteIntegral, eNorm_pow, eNorm_norm]
     exact hHfin
   have hk : ∫⁻ x in closedBall ξ ρ, ‖H x‖ₑ ^ 2 ∂V.weight =
       ENNReal.ofReal (∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight) := by

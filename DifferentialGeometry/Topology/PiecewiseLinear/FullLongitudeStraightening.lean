@@ -265,7 +265,7 @@ theorem IsPLHomeomorphOn.exists_crosscut_disk_with_cap_contact
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hσrim : σ '' (r '' stdSimplexBoundary 2) = J := by
     rw [← image_comp]
     exact (hr.trans hσ).image_stdSimplexBoundary.trans
@@ -422,7 +422,7 @@ theorem exists_lateral_disk_between_spanning_arcs
   obtain ⟨F, B, q, hq, hB, hFside, hqbd, hFb, hFa, havoid⟩ :=
     exists_lateral_disk_of_crosscut hr hab hγ hU hends
   have hrP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hUa' : ((T₀ ∪ (A ×ˢ ({a} : Set ℝ))) ∪ T₁) ∩ (P ×ˢ ({a} : Set ℝ)) =
       A ×ˢ ({a} : Set ℝ) := by
     apply Subset.antisymm
@@ -432,7 +432,7 @@ theorem exists_lateral_disk_between_spanning_arcs
       exact ⟨(hUa.symm.subset hz).1, hrP (hAP hz.1), hz.2⟩
   have hUF : (T₀ ∪ (A ×ˢ ({a} : Set ℝ))) ∪ T₁ ⊆ F :=
     (subset_union_left.trans hqbd.symm.subset).trans
-      ((image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset)
+      ((image_mono (fun _ hx => by exact hx.1)).trans hq.image_eq.subset)
   refine ⟨F, B, q, hq, hB, hFside, hqbd, hFb, hFa.trans hUa', ?_, havoid⟩
   rw [← hUb, ← hFb, ← inter_assoc, inter_eq_left.mpr hUF]
 
@@ -524,7 +524,7 @@ theorem exists_lateral_disk_with_matching_rim_arcs
     exists_lateral_disk_between_spanning_arcs hr hab hα hβ hδ hα₀ hα₁ hβ₀ hβ₁ hδ₀ hδ₁
       (hZside x) (hZside y) hAP (hZa x) (hZb x) (hZa y) (hZb y) (hdis hxy)
   have hrP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   obtain ⟨hB, hout⟩ := hδ.top_arc_eq_of_disjoint_spanning_family hrP hδ₀ hδ₁ hZ hZside hZa
     (fun z => ((hZb z).symm.subset rfl).1) hdis hF.isConnected.isPreconnected htop
     ((hcorners.symm.subset (Or.inl rfl)).2) ((hcorners.symm.subset (Or.inr rfl)).2) havoid
@@ -590,7 +590,7 @@ theorem exists_complementary_lateral_disks
       (hbd : q '' stdSimplexBoundary 2 =
         ((Z x ∪ (A ×ˢ ({a} : Set ℝ))) ∪ Z y) ∪ (A ×ˢ ({b} : Set ℝ))) : Z x ∪ Z y ⊆ F := by
     have hbF : q '' stdSimplexBoundary 2 ⊆ F :=
-      (image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset
+      (image_mono (fun _ hx => by exact hx.1)).trans hq.image_eq.subset
     rw [hbd] at hbF
     intro z hz
     exact hbF (Or.inl (hz.elim (fun hx => Or.inl (Or.inl hx)) Or.inr))

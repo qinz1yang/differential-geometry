@@ -305,7 +305,7 @@ theorem complete_at_earlier_time_of_ricci_nonnegative
     (hb : RiemannianMetricComplete (I := I) (S.base.metric b))
     (hs : s ∈ Set.Icc a b) :
     RiemannianMetricComplete (I := I) (S.base.metric s) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hcont : ∀ x : M, ∀ v : TangentSpace I x,
       ContinuousOn (fun r => (S.base.metric r).inner x v v) (Set.Icc s b) := by
@@ -366,7 +366,7 @@ theorem complete_of_abs_ricciTensor_le
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (hcomplete : RiemannianMetricComplete (S.base.metric t)) :
     RiemannianMetricComplete (S.base.metric s) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hpde := metricPDE_Icc S hS hslab hreg
   have hpde' : ∀ r ∈ Icc a b, ∀ x : M, ∀ v w : TangentSpace I x,
@@ -391,7 +391,7 @@ theorem complete_of_curvature_bound
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (hcomplete : RiemannianMetricComplete (S.base.metric t)) :
     RiemannianMetricComplete (S.base.metric s) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact complete_of_abs_ricciTensor_le S hS hslab hreg
     (fun r hr x v => ricci_quadratic_form_bound_of_solution_curvature_bound
       S x v (hcurv r hr x)) hs ht hcomplete

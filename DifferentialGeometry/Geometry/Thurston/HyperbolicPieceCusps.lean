@@ -46,7 +46,7 @@ def collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) :
 
 theorem collarDeckHom_inv_smul (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Topology.Torus t₀) :
     (collarDeckHom hp hsurj hφ s₀ t₀ e a)⁻¹ • (e : E3) =
-      hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a) e :=
+      hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a).toPath e :=
   fundamentalGroupEquivDeck'_smul hp hsurj e _
 
 private theorem connectedSpace_ioo : ContractibleSpace (Ioo (0 : ℝ) 1) :=

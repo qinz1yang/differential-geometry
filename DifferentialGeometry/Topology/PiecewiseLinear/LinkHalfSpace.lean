@@ -354,7 +354,7 @@ theorem exists_halfSimplex [FiniteDimensional ℝ E] [DecidableEq E] {n : ℕ}
   let A : LinearMap.ker ℓ →ᵃ[ℝ] E :=
     (LinearMap.ker ℓ).subtype.toAffineMap + AffineMap.const ℝ (LinearMap.ker ℓ) p
   have hA : ∀ w : LinearMap.ker ℓ, A w = p + w := fun w => by
-    simp only [A, AffineMap.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
+    simp only [A, FunLike.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
       Submodule.coe_subtype, AffineMap.const_apply, add_comm]
   have hAinj : Function.Injective A := fun w w' h => by
     rw [hA, hA] at h

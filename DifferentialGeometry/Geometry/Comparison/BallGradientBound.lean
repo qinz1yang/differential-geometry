@@ -55,7 +55,7 @@ private theorem abs_sub_le_of_hasDerivAt_of_lintegral_le
         ∫⁻ w in Set.Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w) := by
       refine lintegral_mono_ae ?_
       filter_upwards [self_mem_ae_restrict measurableSet_Ioc] with w hw
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hK]
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hK]
       exact ENNReal.ofReal_le_ofReal (hbd' w (Set.Ioc_subset_Icc_self hw))
     have h2 : (∫⁻ w in Set.Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w)) =
         ENNReal.ofReal K * ∫⁻ w in Set.Ioc a b, ENNReal.ofReal (v w) :=
@@ -68,7 +68,7 @@ private theorem abs_sub_le_of_hasDerivAt_of_lintegral_le
       _ = ENNReal.ofReal K * ∫⁻ w in Set.Ioc a b, ENNReal.ofReal (v w) := h2
       _ ≤ ENNReal.ofReal K * ENNReal.ofReal B := mul_le_mul' le_rfl h3
   have hfin : HasFiniteIntegral (deriv f) (volume.restrict (Set.Ioc a b)) := by
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     exact lt_of_le_of_lt hmono
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)
   have hintg : IntervalIntegrable (deriv f) volume a b :=

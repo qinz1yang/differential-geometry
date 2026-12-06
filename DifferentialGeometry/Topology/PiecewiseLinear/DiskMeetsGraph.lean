@@ -905,7 +905,7 @@ theorem disk_inter_graph_nonempty (h324 : PseudoCellLocalDisk)
       Uo = ⋃ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2 ∧ e ≠ e₁}, Ec e := ⟨_, rfl⟩
   have hUoc : IsClosed Uo := by
     rw [hUodef]
-    exact (ht.facesFinite.subset fun e he => he.1).isClosed_biUnion fun e he =>
+    exact (ht.facesFinite.subset fun e he => by exact he.1).isClosed_biUnion fun e he =>
       (hd.pseudoCell e he.1 he.2.1).isClosed
   have hE₁Uo : Disjoint (Ec e₁) Uo := by
     refine Set.disjoint_left.mpr fun z hz hzU => ?_

@@ -33,7 +33,7 @@ private theorem exists_extended_affine_periodic_lift
   let beta : ℝ → ℝ → ℝ := fun t x => g (x, t) - x
   have hbeta : ContDiffOn ℝ ∞ (Function.uncurry beta) (Icc a b ×ˢ univ) :=
     (hg.comp (contDiff_snd.prodMk contDiff_fst).contDiffOn
-      (fun p hp => ⟨hp.2, hp.1⟩)).sub contDiffOn_snd
+      (fun p hp => by exact ⟨hp.2, hp.1⟩)).sub contDiffOn_snd
   have hbper : ∀ t ∈ Icc a b, Periodic (beta t) 1 := by
     intro t ht x
     change g (x + 1, t) - (x + 1) = g (x, t) - x

@@ -15,6 +15,7 @@ public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 public import DifferentialGeometry.Topology.Homotopy.Map
 public import Mathlib.Data.List.Permutation
+public import Mathlib.Algebra.Module.BigOperators
 
 @[expose] public section
 
@@ -975,42 +976,42 @@ private theorem concatEnd_upper (k : Fin 6) :
     rw [concatEndValues_row_0, concatStaircaseValues_row_0]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals linarith
+    linarith
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 1 j i) =
       if i = 0 then (concatStaircaseValues 1 q 0 + 1) / 2
         else concatStaircaseValues 1 q i
     rw [concatEndValues_row_1, concatStaircaseValues_row_1]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals linarith
+    linarith
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 2 j i) =
       if i = 0 then (concatStaircaseValues 2 q 0 + 1) / 2
         else concatStaircaseValues 2 q i
     rw [concatEndValues_row_2, concatStaircaseValues_row_2]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals linarith
+    linarith
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 3 j i) =
       if i = 0 then (concatStaircaseValues 3 q 0 + 1) / 2
         else concatStaircaseValues 3 q i
     rw [concatEndValues_row_3, concatStaircaseValues_row_3]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals linarith
+    linarith
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 4 j i) =
       if i = 0 then (concatStaircaseValues 4 q 0 + 1) / 2
         else concatStaircaseValues 4 q i
     rw [concatEndValues_row_4, concatStaircaseValues_row_4]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals linarith
+    linarith
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 5 j i) =
       if i = 0 then (concatStaircaseValues 5 q 0 + 1) / 2
         else concatStaircaseValues 5 q i
     rw [concatEndValues_row_5, concatStaircaseValues_row_5]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals linarith
+    linarith
 
 private theorem concatEnd_full (k : Fin 6) :
     concatAffineSimplex (concatEndFaces ⟨6 + k.val, by omega⟩) =
@@ -1073,42 +1074,42 @@ private theorem concatEnd_lower (k : Fin 6) :
     rw [concatEndValues_row_12, concatStaircaseValues_row_0]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals ring
+    ring
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 13 j i) =
       if i = 0 then (concatStaircaseValues 1 q 0 + 0) / 2
         else concatStaircaseValues 1 q i
     rw [concatEndValues_row_13, concatStaircaseValues_row_1]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals ring
+    ring
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 14 j i) =
       if i = 0 then (concatStaircaseValues 2 q 0 + 0) / 2
         else concatStaircaseValues 2 q i
     rw [concatEndValues_row_14, concatStaircaseValues_row_2]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals ring
+    ring
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 15 j i) =
       if i = 0 then (concatStaircaseValues 3 q 0 + 0) / 2
         else concatStaircaseValues 3 q i
     rw [concatEndValues_row_15, concatStaircaseValues_row_3]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals ring
+    ring
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 16 j i) =
       if i = 0 then (concatStaircaseValues 4 q 0 + 0) / 2
         else concatStaircaseValues 4 q i
     rw [concatEndValues_row_16, concatStaircaseValues_row_4]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals ring
+    ring
   · change (∑ j : Fin 4, q.weights j * concatEndVertexValues 17 j i) =
       if i = 0 then (concatStaircaseValues 5 q 0 + 0) / 2
         else concatStaircaseValues 5 q i
     rw [concatEndValues_row_17, concatStaircaseValues_row_5]
     fin_cases i <;> simp only [Fin.sum_univ_four] <;>
       norm_num [Matrix.cons_val_two, Matrix.cons_val_three]
-    all_goals ring
+    ring
 
 private theorem concatAffineSimplex_constant_coordinate {n : ℕ}
     (v : Fin (n + 1) → ConcatVertex) (i : Fin 3) (b : I)

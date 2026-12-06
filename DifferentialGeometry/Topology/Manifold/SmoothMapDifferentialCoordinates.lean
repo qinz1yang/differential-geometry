@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 @[expose] public section
 

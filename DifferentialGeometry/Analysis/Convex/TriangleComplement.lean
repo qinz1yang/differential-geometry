@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 public section
 

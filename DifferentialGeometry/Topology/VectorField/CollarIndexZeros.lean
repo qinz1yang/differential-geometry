@@ -40,7 +40,7 @@ theorem HasContinuousIsolatedZero.collarExtension
     have hR : ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent 0
         (fun q : M × ℝ => (⟨q.2, (1 - collarTransition q.2) * b q.1 + collarTransition q.2⟩ :
           TangentBundle 𝓘(ℝ, ℝ) ℝ)) p := by
-      apply Bundle.contMDiffAt_totalSpace.mpr
+      apply Bundle.contMDiffAt_totalSpace_iff.mpr
       refine ⟨contMDiffAt_snd, ?_⟩
       convert hN using 1
       simp

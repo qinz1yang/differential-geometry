@@ -159,8 +159,7 @@ private theorem isPiecewiseAffineWithinAt_chart_symm_of_maximalAtlas
   have hsets : (d.symm ⁻¹' S : Set E3) =ᶠ[𝓝 (e y)]
       (e.target ∩ e.symm ⁻¹' S : Set E3) := by
     filter_upwards [hinv, e.open_target.mem_nhds (e.map_source hye)] with z hz hzt
-    change (d.symm z ∈ S) = (z ∈ e.target ∧ e.symm z ∈ S)
-    apply propext
+    change (d.symm z ∈ S) ↔ (z ∈ e.target ∧ e.symm z ∈ S)
     rw [hz]
     exact ⟨fun h => ⟨hzt, h⟩, fun h => h.2⟩
   have hfun : (g ∘ d.symm) =ᶠ[𝓝 (e y)] (g ∘ e.symm) := by

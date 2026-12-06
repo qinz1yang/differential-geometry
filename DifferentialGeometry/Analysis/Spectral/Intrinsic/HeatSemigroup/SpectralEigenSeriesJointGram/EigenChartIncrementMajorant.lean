@@ -28,7 +28,7 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Module.RCLike.Real
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -132,7 +132,7 @@ theorem eigenChartIncrementMode_contDiffOn
       (trivializationAt E (TangentSpace I) α).baseSet := by
     intro x hx
     have hpx := happ x hx
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
     exact hpx.2
   rw [Integral.Measure.trivializationAt_baseSet_eq_chartAt_source (I := I)] at hScal
   have hsource_eq : (chartAt H α).source = (extChartAt I α).source := by

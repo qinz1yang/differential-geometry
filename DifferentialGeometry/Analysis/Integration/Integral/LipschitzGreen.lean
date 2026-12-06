@@ -84,7 +84,7 @@ private theorem lipschitzWith_smul_const
   have h : dist (x • v) (y • v) = dist x y * ‖v‖ := by
     rw [dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs, dist_eq_norm,
       Real.norm_eq_abs]
-  rw [h, coe_nnnorm, mul_comm]
+  rw [h, coe_nnNorm, mul_comm]
 
 theorem ae_integral_lineDeriv_snd_smul_eq_sub
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

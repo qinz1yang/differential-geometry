@@ -41,7 +41,7 @@ theorem rawBundleConnLap_selfAdjoint_scaleMetric_const_smul
       (c⁻¹ * a) • rawBundleConnLap (F := Fin P.rank → ℝ) (V := fun y => P.fiber y)
         g (D.selfAdjoint hD) A x := by
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-  let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.complete ℝ (V y)
+  let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.completeSpace ℝ (V y)
   let P := selfAdjointSubbundle (I := I) (F := F)
     (V := V) (n := ∞)
   let := P.totalSpaceTopology

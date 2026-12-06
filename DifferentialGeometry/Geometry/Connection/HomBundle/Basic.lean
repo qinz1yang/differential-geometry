@@ -103,9 +103,9 @@ private theorem Psi_add_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   have hY'_T : MDiffAt (T% fun y => Y' y) x := hY'
   simp only [Psi]
-  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add hτY hτY']
+  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hτY hτY']
   rw [show (Y + Y' : Π x : M, U x) = (fun x => Y x) + (fun x => Y' x) from rfl,
-      cov_U.isCovariantDerivativeOn.add hY_T hY'_T]
+      cov_U.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hY_T hY'_T]
   simp only [add_apply, ContinuousLinearMap.map_add]
   abel
 
@@ -130,9 +130,9 @@ private theorem Psi_smul_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   simp only [Psi]
   rw [h_fun]
-  rw [cov_V.isCovariantDerivativeOn.leibniz hτY hf]
+  rw [cov_V.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hτY hf]
   rw [show (f • Y : Π x : M, U x) = f • (fun x => Y x) from rfl,
-      cov_U.isCovariantDerivativeOn.leibniz hY_T hf]
+      cov_U.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hY_T hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.map_add,
     ContinuousLinearMap.map_smul]
@@ -283,7 +283,7 @@ theorem homBundleCovariantDerivativeFun_isCovOn
     have hτ₂Y : MDiffAtV I M F V (fun y => τ₂ y (Y y)) x :=
       MDifferentiableAt.clm_bundle_apply (b := id) hτ₂' hY_diff
     simp only [Psi]
-    rw [h_funeq, cov_V.isCovariantDerivativeOn.add hτ₁Y hτ₂Y]
+    rw [h_funeq, cov_V.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hτ₁Y hτ₂Y]
     simp only [add_apply, Pi.add_apply]
     abel
   leibniz := by
@@ -313,7 +313,7 @@ theorem homBundleCovariantDerivativeFun_isCovOn
       MDifferentiableAt.clm_bundle_apply (b := id) hτ' hY_diff
     simp only [Psi]
     rw [h_funeq]
-    rw [cov_V.isCovariantDerivativeOn.leibniz hτY hg]
+    rw [cov_V.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hτY hg]
     have hgτ_apply : (g • τ) x = g x • τ x := rfl
     rw [hgτ_apply]
     simp only [add_apply, smul_apply,
@@ -600,13 +600,13 @@ theorem homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible) :
     letI : ∀ x, FiniteDimensional ℝ (V x) :=
       fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     Geometry.Connection.IsCovariantlyInvariantSubmoduleFamily
       (homBundleCovariantDerivativeGen I M F V F V cov cov)
       (fun x => selfAdjoint.submodule ℝ (V x →L[ℝ] V x)) := by
   let : ∀ x, FiniteDimensional ℝ (V x) :=
     fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   intro A U hU hA x hx v
   change IsSelfAdjoint (homBundleCovariantDerivativeGen I M F V F V cov cov A x v)
   apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr

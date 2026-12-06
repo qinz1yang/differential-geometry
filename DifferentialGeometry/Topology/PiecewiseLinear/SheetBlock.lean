@@ -262,14 +262,14 @@ theorem isStableCrossingBlock_of_sheets {f : EuclideanSpace ℝ (Fin 2) → M}
     intro x hx hin
     have hT := hSnbhd hH₁S hloc₁ x hx (hSA1 hx) hin
     refine ⟨hT, ?_⟩
-    rw [image_congr fun z hz => hΦ₁eq z hz.1, hΦ₁eq x hx.1]
+    rw [image_congr fun z hz => by exact hΦ₁eq z hz.1, hΦ₁eq x hx.1]
     exact hhalfimg hΦ₁S x (hSA1 hx) hT
   have hnB : ∀ x ∈ SB, f x ∈ innerChartBlock ec A r tlo → SB ∈ 𝓝[S] x ∧
       blockSheetProjB ec A f '' SB ∈ 𝓝[blockHalfPlane tlo] (blockSheetProjB ec A f x) := by
     intro x hx hin
     have hT := hSnbhd hH₂S hloc₂ x hx (hSB2 hx) hin
     refine ⟨hT, ?_⟩
-    rw [image_congr fun z hz => hΦ₂eq z hz.1, hΦ₂eq x hx.1]
+    rw [image_congr fun z hz => by exact hΦ₂eq z hz.1, hΦ₂eq x hx.1]
     exact hhalfimg hΦ₂S x (hSB2 hx) hT
   refine ⟨hr, hη, hLa, hLb, hLL, hcpt, hsrc, ?_, hpre, hdisj, fun x hx => hgraph₁ x hx.1,
     fun x hx => hgraph₂ x hx.1, hplA, hplB, hnA, hnB, hLipa, hLipb, hpa, hpb⟩

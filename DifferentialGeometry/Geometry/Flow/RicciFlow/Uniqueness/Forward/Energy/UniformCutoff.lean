@@ -169,7 +169,7 @@ theorem exists_uniform_forward_uniqueness_cutoff_energy_bound_on_Ioo
       (metricNabla0S (I := I) (g₂ t)
         (CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₂ t))
           (metricCov_smooth (I := I) (g₂ t))) x) ≤ n ^ 5 * D₁ := by
-    let : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     have hRic : metricRicci (g₂ t) =
         DifferentialGeometry.Tensor.RSTensor.metricTraceCovariantFourField (g₂ t) (metricRm04 (g₂ t)) := by
       simpa only [metricRicci, metricRm04, metricCov] using

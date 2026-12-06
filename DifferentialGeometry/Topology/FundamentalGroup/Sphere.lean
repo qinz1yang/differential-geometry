@@ -126,7 +126,7 @@ theorem simplyConnectedSpace_sphere_of_orthogonal_rank_gt_one
   exact DifferentialGeometry.Topology.VanKampen.simplyConnectedSpace_of_open_cover
     U V hU hV hcover x₀ hx₀
 
-abbrev SphereTwo := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+noncomputable abbrev SphereTwo := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 noncomputable abbrev sphereTwoNorthVector : EuclideanSpace ℝ (Fin 3) :=
   EuclideanSpace.single 0 1
@@ -182,7 +182,7 @@ noncomputable def fundamentalGroupProdSphereOneEquivInt
   (fundamentalGroupProdRightEquivOfSimplyConnected x y).trans
     (fundamentalGroupSphereOneEquivInt y)
 
-abbrev SphereThree := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
+noncomputable abbrev SphereThree := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 noncomputable abbrev sphereThreeNorthVector : EuclideanSpace ℝ (Fin 4) :=
   EuclideanSpace.single 0 1

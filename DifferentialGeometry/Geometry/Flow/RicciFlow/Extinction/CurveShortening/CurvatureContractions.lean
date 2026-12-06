@@ -90,7 +90,8 @@ private theorem curvature_forcing_increment_admissible (m : ℕ) (z : ℝ × Cur
   · simp [CurvatureContraction.Admissible, Fin.sum_univ_two, Fin.forall_fin_succ]
   all_goals
     refine ⟨sum_erase_le_of_sum_le _ _ ?_, ?_, by omega⟩
-    · simp [Fin.sum_univ_succ] <;> omega
+    · simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
+      omega
     · simp [Fin.forall_fin_succ]
 
 theorem curvature_forcing_expansion_admissible (m : ℕ) (z : ℝ × CurvatureContraction)

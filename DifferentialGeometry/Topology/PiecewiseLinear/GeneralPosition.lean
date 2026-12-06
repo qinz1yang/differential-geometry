@@ -156,7 +156,7 @@ theorem isPiecewiseAffineOn_norm_pi {ι : Type*} [Fintype ι] :
             isOpen_univ
       have h := hcoord.abs.max ih
       refine h.congr fun p _ => ?_
-      simp only [Finset.sup_insert, NNReal.coe_max, coe_nnnorm, Real.norm_eq_abs]
+      simp only [Finset.sup_insert, NNReal.coe_max, coe_nnNorm, Real.norm_eq_abs]
   exact (hs Finset.univ).congr fun p _ => Pi.norm_def p
 
 theorem exists_piecewiseAffine_lipschitz_cutoff_at [FiniteDimensional ℝ E] {p : E} {U : Set E}
@@ -208,7 +208,7 @@ theorem exists_piecewiseAffine_lipschitz_cutoff_at [FiniteDimensional ℝ E] {p 
     apply LipschitzWith.of_dist_le_mul
     intro x y
     have h := hψlip.dist_le_mul x y
-    simp only [dist_eq_norm, Real.norm_eq_abs, coe_nnnorm] at h
+    simp only [dist_eq_norm, Real.norm_eq_abs, coe_nnNorm] at h
     change |(2 - ψ x / r) - (2 - ψ y / r)| ≤ (‖L.toContinuousLinearMap‖ / r) * dist x y
     calc
       |(2 - ψ x / r) - (2 - ψ y / r)| = |ψ x - ψ y| / r := by
@@ -322,7 +322,7 @@ theorem exists_mem_ball_notMem_affineSubspaces [FiniteDimensional ℝ E] {ι : T
     ∃ y : E, dist y x < ε ∧ ∀ i, y ∉ s i := by
   classical
   have hclosed : ∀ i, IsClosed (s i : Set E) := fun i =>
-    ((s i).isClosed_direction_iff).mp ((s i).direction.closed_of_finiteDimensional)
+    ((s i).isClosed_direction_iff).mp ((s i).direction.isClosed_of_finiteDimensional)
   have hint : interior (⋃ i, (s i : Set E)) = ∅ :=
     interior_iUnion_eq_empty_of_finite hclosed fun i =>
       AffineSubspace.interior_eq_empty (hs i)
@@ -415,7 +415,7 @@ theorem exists_small_homeomorph_transverse_faces [FiniteDimensional ℝ E]
     intro x y
     rw [dist_eq_norm]
     change ‖φ x • a - φ y • a‖ ≤ (↑(k * ‖a‖₊) : ℝ) * dist x y
-    rw [← sub_smul, norm_smul, NNReal.coe_mul, coe_nnnorm]
+    rw [← sub_smul, norm_smul, NNReal.coe_mul, coe_nnNorm]
     have h := hφlip.dist_le_mul x y
     rw [dist_eq_norm] at h
     calc ‖φ x - φ y‖ * ‖a‖ ≤ ((k : ℝ) * dist x y) * ‖a‖ :=
@@ -1299,7 +1299,7 @@ theorem neighbors_eq_pair_of_finrank_inter_eq_one (K L G : Geometry.SimplicialCo
   have hd : d ≠ 0 := fun h => B.ne_zero 0 (Subtype.ext h)
   have hmultiple : ∀ q ∈ V, ∃ c : ℝ, c • d = q := by
     intro q hq
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (B 0) (B.ne_zero 0)).mp hdim ⟨q, hq⟩
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (B 0) (B.ne_zero 0)).mp hdim ⟨q, hq⟩
     exact ⟨c, congrArg Subtype.val hc⟩
   have hray : ∀ q ∈ V, ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • q ∈ G.space := by
     intro q hq
@@ -3514,7 +3514,8 @@ theorem exists_small_vertexMap_transverse_off_fixed {F : Type*} [NormedAddCommGr
       obtain ⟨φ, hfix, hclose, hgood⟩ := ih hUA'
       let I := {s : Finset E // s ∈ K.faces ∧ v ∈ s ∧
         (s.erase v : Set E) ⊆ A ∪ (U : Set E)}
-      have : Finite I := ((Set.toFinite K.faces).subset (fun _ hs => hs.1)).to_subtype
+      have : Finite I := ((Set.toFinite K.faces).subset (t := {s | s ∈ K.faces ∧ v ∈ s ∧
+        (s.erase v : Set E) ⊆ A ∪ (U : Set E)}) (fun _ hs => hs.1)).to_subtype
       have hold : ∀ s : I, good φ (s.val.erase v) := by
         intro s
         by_cases hne : (s.val.erase v).Nonempty
@@ -4090,7 +4091,7 @@ theorem existsUnique_neighbor_mem_preimage_transverse_coface {F : Type*}
       B.linear (simplicialMap K φ q - simplicialMap K φ x) = q - x := by
     intro q hq
     change B.linear (simplicialMap K φ q -ᵥ simplicialMap K φ x) = q - x
-    rw [B.linearMap_vsub, hB q hq, hB x hxws, vsub_eq_sub]
+    rw [B.linear_apply_vsub, hB q hq, hB x hxws, vsub_eq_sub]
   have hinj := injOn_simplicialMap_convexHull K φ hws hφ
   have hmem : ∀ q ∈ convexHull ℝ ((insert w s : Finset E) : Set E),
       simplicialMap K φ q ∈ convexHull ℝ ((insert (φ w) (s.image φ) : Finset F) : Set F) := by
@@ -4434,13 +4435,13 @@ theorem neighbors_eq_pair_of_preimage_finrank_inter_eq_one {F : Type*}
         simpa only [direction_affineSpan, vsub_eq_sub] using AffineSubspace.vsub_mem_direction
           (convexHull_subset_affineSpan _ hquv.2)
           (convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt))
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (b 0) (b.ne_zero 0)).mp hdim
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (b 0) (b.ne_zero 0)).mp hdim
       ⟨simplicialMap K φ q - simplicialMap K φ x, hdir⟩
     have hc' : c • d = simplicialMap K φ q - simplicialMap K φ x := congrArg Subtype.val hc
     have h := congrArg B.linear hc'
     rw [map_smul] at h
     change c • e = B.linear (simplicialMap K φ q -ᵥ simplicialMap K φ x) at h
-    rw [B.linearMap_vsub, hB q hquv.1, hB x (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx), vsub_eq_sub] at h
+    rw [B.linear_apply_vsub, hB q hquv.1, hB x (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx), vsub_eq_sub] at h
     exact ⟨c, h⟩
 
 open Classical in
@@ -4550,7 +4551,7 @@ theorem existsUnique_neighbor_mem_preimage_target_coface {F : Type*}
       B.linear (simplicialMap K φ q - simplicialMap K φ x) = q - x := by
     intro q hq
     change B.linear (simplicialMap K φ q -ᵥ simplicialMap K φ x) = q - x
-    rw [B.linearMap_vsub, hB q (hmem q hq), hB x (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx), vsub_eq_sub]
+    rw [B.linear_apply_vsub, hB q (hmem q hq), hB x (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx), vsub_eq_sub]
   have hinj := injOn_simplicialMap_convexHull K φ hs hφ
   refine ⟨y, ⟨hyx, hyface, hywt⟩, ?_⟩
   rintro z ⟨hzx, hzface, hzwt⟩

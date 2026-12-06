@@ -366,7 +366,7 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
       DifferentialGeometry.Geometry.Riemannian.Geodesic.inner_add_self_eq_finite G x Y Z]
     ring
   have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : CompleteSpace (TangentSpace I x) := FiniteDimensional.complete ℝ (TangentSpace I x)
+  have : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ (TangentSpace I x)
   set A : TangentSpace I x := (InnerProductSpace.toDual ℝ (TangentSpace I x)).symm a with hA
   have hAapp : ∀ Y : TangentSpace I x, inner ℝ A Y = a Y := fun Y =>
     InnerProductSpace.toDual_symm_apply

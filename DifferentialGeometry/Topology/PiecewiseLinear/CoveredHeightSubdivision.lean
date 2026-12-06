@@ -55,7 +55,7 @@ theorem exists_triangulation_union_with_face_cover_and_halfSpace_faces
     rintro ⟨j, b⟩
     cases b
     · exact (hA j).inter_affine_le a r
-    · simpa only [C, Bool.true_eq, ↓reduceIte, AffineMap.coe_neg, Pi.neg_apply,
+    · simpa only [C, Bool.true_eq, ↓reduceIte, FunLike.coe_neg, Pi.neg_apply,
         neg_le_neg_iff] using (hA j).inter_affine_le (-a) (-r)
   have hCA : ∀ j, C j ⊆ A j.1 := by
     rintro ⟨j, b⟩

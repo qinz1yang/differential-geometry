@@ -49,7 +49,7 @@ theorem FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, hbound⟩ :=
     exists_metricCovDerivNorm_bound_on_compact_regular co.gInf hG hreg R hK p
   obtain ⟨N, hN⟩ := co.convergencePt K hK p 1 zero_lt_one

@@ -12,7 +12,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Submodule
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Defs
@@ -73,7 +73,7 @@ theorem exists_coordinates_of_surjective_fderiv
       a ∈ Φ.source ∧ Φ.source ⊆ S ∧
       (∀ y, (Φ y).1 = g y) ∧ (Φ a).2 = 0 := by
   let L := fderiv ℝ g a
-  let d := ((hg.contDiffAt (hS.mem_nhds ha)).hasStrictFDerivAt hn).implicitFunctionDataOfComplemented g L
+  let d := ((hg.contDiffAt (hS.mem_nhds ha)).hasStrictFDerivAt_fderiv hn).implicitFunctionDataOfComplemented g L
     (LinearMap.range_eq_top.mpr hreg) hker
   have hd : ContDiffOn ℝ n d.prodFun S :=
     hg.prodMk (((Classical.choose hker).contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn)
@@ -95,7 +95,7 @@ theorem exists_continuousOn_section_of_surjective_fderiv
     ∃ V : Set F, IsOpen V ∧ g x ∈ V ∧ ∃ s : F → E, ContinuousOn s V ∧
       ∀ y ∈ V, s y ∈ N ∧ g (s y) = y := by
   obtain ⟨O, hON, hOo, hxO⟩ := mem_nhds_iff.mp hN
-  have hstrict : HasStrictFDerivAt g (fderiv ℝ g x) x := hg.hasStrictFDerivAt one_ne_zero
+  have hstrict : HasStrictFDerivAt g (fderiv ℝ g x) x := hg.hasStrictFDerivAt_fderiv one_ne_zero
   have hrange : (fderiv ℝ g x).range = ⊤ := LinearMap.range_eq_top.mpr hs
   let e := hstrict.implicitToOpenPartialHomeomorph g (fderiv ℝ g x) hrange
   have hxe : x ∈ e.source := hstrict.mem_implicitToOpenPartialHomeomorph_source hrange

@@ -7033,33 +7033,33 @@ private theorem aaKer_pair_h1
       4 * Q := by
     convert jet_add_bound_step_lip (I := I) (M := M) g 1
       (y0 - z0) (y1 - z1) 1 Q (by simpa using hx0) hb1 using 1
-    all_goals norm_num
+    norm_num
   have s02 : covariantJetNormSq (I := I) (M := M) g 1
       ((y0 - z0) + (y1 - z1) + (y2 - z2)) ≤ 10 * Q :=
     by
       convert jet_add_bound_step_lip (I := I) (M := M) g 1
         ((y0 - z0) + (y1 - z1)) (y2 - z2) 4 Q s01 hx2 using 1
-      all_goals norm_num
+      norm_num
   have s03 : covariantJetNormSq (I := I) (M := M) g 1
       ((y0 - z0) + (y1 - z1) + (y2 - z2) + (y3 - z3)) ≤ 22 * Q :=
     by
       convert jet_add_bound_step_lip (I := I) (M := M) g 1
         ((y0 - z0) + (y1 - z1) + (y2 - z2)) (y3 - z3) 10 Q s02 hb3 using 1
-      all_goals norm_num
+      norm_num
   have s04 : covariantJetNormSq (I := I) (M := M) g 1
       ((y0 - z0) + (y1 - z1) + (y2 - z2) + (y3 - z3) + (y4 - z4)) ≤
       46 * Q := by
     convert jet_add_bound_step_lip (I := I) (M := M) g 1
       ((y0 - z0) + (y1 - z1) + (y2 - z2) + (y3 - z3)) (y4 - z4) 22 Q s03 hx4
       using 1
-    all_goals norm_num
+    norm_num
   have s05 : covariantJetNormSq (I := I) (M := M) g 1
       ((y0 - z0) + (y1 - z1) + (y2 - z2) + (y3 - z3) + (y4 - z4) +
         (y5 - z5)) ≤ 94 * Q := by
     convert jet_add_bound_step_lip (I := I) (M := M) g 1
       ((y0 - z0) + (y1 - z1) + (y2 - z2) + (y3 - z3) + (y4 - z4))
       (y5 - z5) 46 Q s04 hb5 using 1
-    all_goals norm_num
+    norm_num
   refine s05.trans ?_
   simp only [B, hQ, hCI2, hCID, hZB, hZD, hVN, hVM, hpl2]
   apply le_of_eq

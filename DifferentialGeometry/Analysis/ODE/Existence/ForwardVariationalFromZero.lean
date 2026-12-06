@@ -384,7 +384,7 @@ theorem forward_flow_hasFDerivAt_initial
       LipschitzOnWith (Real.toNNReal K_lip) (f τ)
         (closedBall (Φ x₀ τ) δ_K_strict) := by
     intro τ hτ
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (fun z _ => hf_diff_pt τ z) ?_
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (fun z _ => hf_diff_pt τ z) ?_
       (convex_closedBall _ _)
     intro z hz
     have h_norm_le : ‖z - Φ x₀ τ‖ ≤ δ_K_strict := by

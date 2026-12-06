@@ -34,10 +34,10 @@ theorem exists_near_avoiding_affineSpans (s : Finset ι)
   let F (t : T) : Set (EuclideanSpace ℝ (Fin n)) :=
     (affineSpan ℝ (v '' (t.1 : Set ι)) : Set (EuclideanSpace ℝ (Fin n)))ᶜ
   have hopen (t : T) : IsOpen (F t) :=
-    (AffineSubspace.closed_of_finiteDimensional _).isOpen_compl
+    (AffineSubspace.isClosed_of_finiteDimensional _).isOpen_compl
   have hdense (t : T) : Dense (F t) := by
     apply dense_compl_affineSubspace
-    apply affineSpan_image_ne_top_of_encard_le_finrank ℝ t.1.finite_toSet
+    apply affineSpan_image_ne_top_of_encard_le_finrank ℝ
     have ht : t.1.card ≤ n := (Finset.mem_filter.mp t.2).2
     simpa using (show (t.1.card : ℕ∞) ≤ n by exact_mod_cast ht)
   obtain ⟨y, hball, hy⟩ := (dense_iInter_of_isOpen hopen hdense).inter_open_nonempty
@@ -161,7 +161,9 @@ theorem exists_generalPositionOn_relative [FiniteDimensional ℝ F]
     obtain ⟨φ, hfix, hfixB, hclose, hgood⟩ := ih hVB'
     let I := {s : Finset ι // s ⊆ V ∪ B ∧ s.card ≤ Module.finrank ℝ F ∧
       AffineIndependent ℝ (fun w : (s ∩ B : Finset ι) => φ₀ (w : ι))}
-    have : Finite I := (((V ∪ B).powerset.finite_toSet).subset
+    have : Finite I := (((V ∪ B).powerset.finite_toSet).subset (t := {s | s ⊆ V ∪ B ∧
+      s.card ≤ Module.finrank ℝ F ∧
+        AffineIndependent ℝ (fun w : (s ∩ B : Finset ι) => φ₀ (w : ι))})
       (fun s hs => Finset.mem_powerset.mpr hs.1)).to_subtype
     let A : I → AffineSubspace ℝ F := fun s => affineSpan ℝ (s.val.image φ : Set F)
     have hA : ∀ s, A s ≠ ⊤ := by

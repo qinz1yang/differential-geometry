@@ -110,11 +110,11 @@ noncomputable def annulusDeform (n : ℕ) (p : I × Disk n) : Disk n :=
           ‖(p.1 : ℝ) • radialProj (p.2 : EuclideanSpace ℝ (Fin n))‖ := norm_add_le _ _
       _ = (1 - (p.1 : ℝ)) * ‖(p.2 : EuclideanSpace ℝ (Fin n))‖ +
           (p.1 : ℝ) * ‖radialProj (p.2 : EuclideanSpace ℝ (Fin n))‖ := by
-        rw [norm_smul, norm_smul, Real.norm_of_nonneg (one_minus_nonneg _),
+        rw [norm_smul, norm_smul, Real.norm_of_nonneg (one_sub_nonneg _),
           Real.norm_of_nonneg (nonneg _)]
       _ ≤ (1 - (p.1 : ℝ)) * 1 + (p.1 : ℝ) * 1 := by
         gcongr
-        · exact one_minus_nonneg _
+        · exact one_sub_nonneg _
         · exact mem_closedBall_zero_iff.1 p.2.2
         · exact nonneg _
         · exact norm_radialProj_le_one _
@@ -138,7 +138,7 @@ theorem norm_annulusDeform (t : I) {v : Disk n} (hv : (v : EuclideanSpace ℝ (F
       (1 - (t : ℝ)) * ‖(v : EuclideanSpace ℝ (Fin n))‖ + t := by
   have hn : 0 < ‖(v : EuclideanSpace ℝ (Fin n))‖ := norm_pos_iff.2 hv
   have hnn : 0 ≤ (1 - (t : ℝ)) + (t : ℝ) * ‖(v : EuclideanSpace ℝ (Fin n))‖⁻¹ := by
-    have := one_minus_nonneg t
+    have := one_sub_nonneg t
     have := nonneg t
     positivity
   rw [coe_annulusDeform, radialProj, smul_smul, ← add_smul, norm_smul, Real.norm_of_nonneg hnn,

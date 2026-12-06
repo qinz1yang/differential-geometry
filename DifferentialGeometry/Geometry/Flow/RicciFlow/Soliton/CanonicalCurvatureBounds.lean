@@ -37,7 +37,7 @@ theorem canonicalMetric_riemannNormSq
         (metricRm04At g (canonicalFlowDiffeomorph g f sigma hcomplete hsol
           (canonicalFlowParameter sigma t) x)) := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Phi := canonicalFlowDiffeomorph g f sigma hcomplete hsol
     (canonicalFlowParameter sigma t)
   let gt := scaleMetric (I := I) (1 - sigma * t)

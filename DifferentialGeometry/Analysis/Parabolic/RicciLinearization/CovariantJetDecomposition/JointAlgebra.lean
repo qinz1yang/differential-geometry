@@ -9,7 +9,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.SMul
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.Order.Notation
@@ -108,12 +108,12 @@ theorem covariantJetJoint_smul
   let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) r 2
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (TensorRSModel r 2 ℝ E)
     (fun z : M => TensorRSSpace r 2 I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := TensorRSModel r 2 ℝ E)
     (E := fun z : M => TensorRSSpace r 2 I z)).mp (hA p₀ hp₀)
   refine ((contMDiffWithinAt_const

@@ -1523,7 +1523,7 @@ theorem parabolicCutoffFrozenSource_apply
         matrixLap A (cutoffJet2 (chi t) (dchi t) (d2chi t)
           (u t) (du t) (d2u t) x) := by
   simp only [parabolicCutoffFrozenSource,
-    BoundedContinuousFunction.sub_apply, matrixLapBoundedContinuousFunction_apply]
+    sub_apply, matrixLapBoundedContinuousFunction_apply]
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem parabolicVariableMatrixOperator_cutoff_eqOn_of_boundedContinuousFunction_jets

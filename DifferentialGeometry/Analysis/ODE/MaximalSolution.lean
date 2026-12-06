@@ -408,7 +408,7 @@ theorem contMDiffOn_maximalSolution (v : ℝ → E → E)
       (fun q : ℝ × E => (⟨q.2, (v q.1 q.2 : TangentSpace 𝓘(ℝ, E) q.2)⟩ :
         TangentBundle 𝓘(ℝ, E) E)) := by
     intro q
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     exact ⟨contMDiffAt_snd, by
       simpa only [trivializationAt_model_space_apply] using hmap.contMDiffAt⟩
   have hW := contMDiff_autonomizedFlowVF_section (fun s (z : E) => v s z) hV

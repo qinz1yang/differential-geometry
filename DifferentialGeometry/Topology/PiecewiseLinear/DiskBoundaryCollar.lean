@@ -30,7 +30,7 @@ theorem IsPLHomeomorphOn.exists_isPLHomeomorphOn_union_collar
   let _ : DecidableEq E := Classical.decEq _
   let J := r '' stdSimplexBoundary 2
   have hD : IsPLBall 2 D := ⟨r, hr⟩
-  have hJD : J ⊆ D := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJD : J ⊆ D := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   obtain ⟨K, hKfin, hKspace⟩ := hD.isPolyhedron.exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype
   have hK : IsPLBall 2 K.space := hKspace.symm ▸ hD

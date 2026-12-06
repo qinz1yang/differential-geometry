@@ -110,8 +110,10 @@ instance : CompactSpace (Grassmannian n E) := by
       exact ⟨⟨K, Nat.cast_injective htr'⟩, rfl⟩
   have hclosed : IsClosed (range (starProjection (n := n) (E := E))) := by
     rw [hrange]
-    refine (isClosed_eq (continuous_id.mul continuous_id) continuous_id).inter ?_
-    refine (isClosed_eq continuous_star continuous_id).inter ?_
+    refine (isClosed_eq (f := fun p : E →L[ℝ] E ↦ p * p) (continuous_id.mul continuous_id)
+      continuous_id).inter (s₂ := {p | star p = p ∧ traceLin p = (n : ℝ)}) ?_
+    refine (isClosed_eq (f := fun p : E →L[ℝ] E ↦ star p) continuous_star continuous_id).inter
+      (s₂ := {p | traceLin p = (n : ℝ)}) ?_
     exact isClosed_eq traceLin.continuous_of_finiteDimensional continuous_const
   have hbounded : Bornology.IsBounded (range (starProjection (n := n) (E := E))) := by
     rw [isBounded_iff_forall_norm_le]
@@ -548,7 +550,7 @@ def ofTangentField {M : Set E} {θ : E → ℝ}
             ≤ ∫⁻ a in M ∩ K, ENNReal.ofReal |θ a| ∂μHE[n] :=
               lintegral_mono fun a ↦ ENNReal.ofReal_le_ofReal (le_abs_self _)
           _ = ∫⁻ a in M ∩ K, ‖θ a‖ₑ ∂μHE[n] := by
-              simp_rw [Real.enorm_eq_ofReal_abs]
+              simp_rw [Real.eNorm_eq_ofReal_abs]
           _ < ∞ := hint.hasFiniteIntegral
       refine ⟨fun p ↦ ?_⟩
       obtain ⟨K, hKc, hKx⟩ := exists_compact_mem_nhds p

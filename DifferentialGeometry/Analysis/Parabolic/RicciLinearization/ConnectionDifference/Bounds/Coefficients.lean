@@ -72,7 +72,7 @@ private local instance tensorRSModelSMul_local (r s : ℕ) :
     SMul ℝ (Tensor0SBundle.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.mulAction.toSMul
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 section UniformBound
 

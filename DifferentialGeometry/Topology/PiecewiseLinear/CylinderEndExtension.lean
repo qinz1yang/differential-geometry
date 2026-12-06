@@ -815,7 +815,7 @@ theorem exists_homeomorph_extension_of_ends
     exact (hside q.val q.2).symm
   have h2c : ContinuousOn B0 CP := by
     have hc : ContinuousOn (fun q : EuclideanSpace ℝ (Fin 2) × ℝ => (gb q.1, (1 : ℝ))) CP :=
-      (hgbc.comp continuous_fst.continuousOn fun q hq =>
+      (hgbc.comp continuous_fst.continuousOn fun q (hq : q ∈ CP) =>
         mem_closedBall_zero_iff.mpr hq.1).prodMk continuousOn_const
     refine hc.congr fun q hq => ?_
     by_cases hs : q ∈ cylinderSide
@@ -824,7 +824,7 @@ theorem exists_homeomorph_extension_of_ends
     · exact hcapP q hs (by rw [hq.2]; norm_num)
   have h3c : ContinuousOn B0 CN := by
     have hc : ContinuousOn (fun q : EuclideanSpace ℝ (Fin 2) × ℝ => (ga q.1, (-1 : ℝ))) CN :=
-      (hgac.comp continuous_fst.continuousOn fun q hq =>
+      (hgac.comp continuous_fst.continuousOn fun q (hq : q ∈ CN) =>
         mem_closedBall_zero_iff.mpr hq.1).prodMk continuousOn_const
     refine hc.congr fun q hq => ?_
     by_cases hs : q ∈ cylinderSide

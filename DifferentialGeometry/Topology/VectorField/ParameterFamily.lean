@@ -71,7 +71,7 @@ theorem contDiffOn_parameterFamilyInCoordinates :
       _root_.VectorField.mpullback 𝓘(ℝ, E) I c.symm V q.2 +
         ∑ i, q.1 i • _root_.VectorField.mpullback 𝓘(ℝ, E) I c.symm (A i) q.2)
       (univ ×ˢ c.target) := by
-    apply (hv.comp contDiff_snd.contDiffOn (fun _ h => h.2)).add
+    apply (hv.comp contDiff_snd.contDiffOn Set.mapsTo_snd_prod).add
     apply ContDiffOn.sum
     intro i _
     exact (((ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ).contDiff.comp

@@ -315,7 +315,6 @@ theorem target_energy_weak_filling_limit_le
     apply Measure.restrict_congr_set
     have hnull := measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
     filter_upwards [hnull] with z hz
-    apply propext
     change dist z (0 : ℂ) < 1 ↔ dist z 0 ≤ 1
     exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hz⟩
   have houterEq (n : ℕ) :
@@ -327,7 +326,6 @@ theorem target_energy_weak_filling_limit_le
     have heqS : Metric.closedBall (0 : ℂ) 1 \ Metric.closedBall 0 r =ᵐ[volume] O := by
       have hnull := measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
       filter_upwards [hnull] with z hz
-      apply propext
       change (dist z (0 : ℂ) ≤ 1 ∧ z ∉ Metric.closedBall 0 r) ↔
         (dist z (0 : ℂ) < 1 ∧ z ∉ Metric.closedBall 0 r)
       exact and_congr_left fun _ => ⟨fun h => lt_of_le_of_ne h hz, le_of_lt⟩
@@ -500,7 +498,6 @@ theorem exists_original_weak_replacement_energy_le
     apply Measure.restrict_congr_set
     have hnull := measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
     filter_upwards [hnull] with z hz
-    apply propext
     change dist z (0 : ℂ) < 1 ↔ dist z 0 ≤ 1
     exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hz⟩
   have hboundn (n : ℕ) :

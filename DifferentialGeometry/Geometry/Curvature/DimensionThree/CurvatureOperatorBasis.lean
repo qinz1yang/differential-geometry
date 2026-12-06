@@ -84,7 +84,7 @@ noncomputable def fiberOperatorTensor
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (Rmat : Matrix (Fin 3) (Fin 3) ℝ) : Tensor04At (I := I) (M := M) x :=
-  { toMultilinearMap := MultilinearMap.mk' (R := ℝ) (M₁ := fun _ : Fin 4 => TangentSpace I x) (M₂ := ℝ)
+  { toMultilinearMap := MultilinearMap.mk' (R := ℝ) (σ := RingHom.id ℝ) (M := fun _ : Fin 4 => TangentSpace I x) (N := ℝ)
       (fun m : Fin 4 → TangentSpace I x =>
         ∑ p : Fin 3, ∑ q : Fin 3,
           Rmat p q * fiberBivectorTwoForm g basis p (m 0) (m 1) *
@@ -204,6 +204,10 @@ noncomputable def fiberOperatorTensor
           rw [fiberBivectorTwoForm_smul_left]
           ring)
     cont := by
+      change Continuous (fun m : Fin 4 → TangentSpace I x =>
+        ∑ p : Fin 3, ∑ q : Fin 3,
+          Rmat p q * fiberBivectorTwoForm g basis p (m 0) (m 1) *
+            fiberBivectorTwoForm g basis q (m 3) (m 2))
       unfold fiberBivectorTwoForm
       fun_prop }
 

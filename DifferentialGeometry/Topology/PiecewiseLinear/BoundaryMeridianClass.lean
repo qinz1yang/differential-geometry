@@ -38,8 +38,10 @@ private theorem fundamentalGroup_map_first_factor
       (⟨fun z => (z, y), continuous_id.prodMk continuous_const⟩ : C(X, X × Y)) x a =
       (fundamentalGroupProdEquiv x y).symm (a, 1) := by
   rw [fundamentalGroupProdEquiv_symm_apply]
-  induction a using Path.Homotopic.Quotient.ind with
+  obtain ⟨a⟩ := a
+  induction (a : Path.Homotopic.Quotient x x) using Path.Homotopic.Quotient.ind with
   | mk p =>
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (p.map (continuous_id.prodMk continuous_const)) =
       Path.Homotopic.prod (Path.Homotopic.Quotient.mk p)
         (Path.Homotopic.Quotient.mk (Path.refl y))

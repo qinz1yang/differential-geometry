@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
@@ -465,7 +467,7 @@ theorem tendsto_eLpNorm_indicator_diff_mul_of_tendsto_eLpNorm
     refine huiG.ae_mono hF_meas ?_
     intro n
     exact Eventually.of_forall fun x => by
-      simpa only [enorm_le_iff_norm_le] using hF_dom n x
+      simpa only [eNorm_le_iff_norm_le] using hF_dom n x
   have hutG : UnifTight (fun _ : ℕ => G) 2 μ := by
     exact MeasureTheory.unifTight_const (p := (2 : ℝ≥0∞)) (by simp) hG_memLp
   have hutF : UnifTight F 2 μ := by
@@ -795,7 +797,7 @@ noncomputable def MemW1pWitness.posPartOfAux
             (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i))
             2 μ ≤ _
           exact eLpNorm_indicator_le _
-            (isOpen_lt continuous_const (hψ_smooth n).continuous).measurableSet
+            (isOpen_lt continuous_const (hψ_smooth n).continuous).measurableSet.nullMeasurableSet
         have hnonneg :
             ∀ n,
               0 ≤ eLpNorm

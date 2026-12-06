@@ -107,7 +107,7 @@ theorem abs_norm_sub_le_riemannianEDistOf_of_radial_inner
         pathELength (𝓘(ℝ, E)) γ 0 1 := by
     have hc : ContDiff ℝ 1 (regularizedRadius ε ∘ γ) :=
       ((regularizedRadius_smooth hε).of_le (by simp)).comp hγ
-    have h := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hc.contDiffOn zero_le_one
+    have h := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hc.contDiffOn zero_le_one
     rw [pathELength_eq_lintegral_mfderiv_Icc]
     refine (show ENNReal.ofReal |regularizedRadius ε (γ 1) - regularizedRadius ε (γ 0)| ≤
         ∫⁻ t in Icc (0 : ℝ) 1, ‖deriv (regularizedRadius ε ∘ γ) t‖ₑ from by

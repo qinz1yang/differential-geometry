@@ -117,7 +117,7 @@ private theorem lWeakScal_dcont
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
   have hpair : ContinuousOn
@@ -157,7 +157,7 @@ private theorem lWeakScalLine_cont
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
   have hchart : ContinuousOn
@@ -268,7 +268,7 @@ private theorem bilin_cont_bound
       ((isCompact_closedBall (0 : E) 1).prod (isCompact_closedBall (0 : E) 1))
   have hEval : ContinuousOn
       (fun z : Q × (E × E) ↦ F z.1 z.2.1 z.2.2) K3 := by
-    exact ((hF.comp continuousOn_fst fun z hz ↦ hz.1).clm_apply
+    exact ((hF.comp continuousOn_fst fun z hz ↦ by exact hz.1).clm_apply
       ((continuous_fst.comp continuous_snd).continuousOn)).clm_apply
         ((continuous_snd.comp continuous_snd).continuousOn)
   obtain ⟨C₀, hC₀⟩ := hK3.exists_bound_of_continuousOn hEval
@@ -506,7 +506,7 @@ private theorem coeff_int_deriv
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
   have hpair : ContinuousOn
@@ -716,7 +716,7 @@ private theorem lWeakCoeff_line
   have hpair : ContinuousOn (fun q : Real × Real ↦ (tau q.2, pos q)) K :=
     (continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)).prodMk
-      ((u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+      ((u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ by exact hq.2).add
         (continuousOn_fst.smul
           (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2)))
   have hpair_mem : MapsTo (fun q : Real × Real ↦ (tau q.2, pos q)) K U := by

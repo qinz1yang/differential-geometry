@@ -6,8 +6,8 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
@@ -36,8 +36,8 @@ theorem divergence_metricCov_pullbackCross [T2Space M]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     divergence (metricCov (Diffeomorph.pullbackMetricCross g Φ)) X x =
       divergence (metricCov g) (pushFwdSectionCross Φ X) (Φ x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let e := Φ.mfderivToContinuousLinearEquiv (by simp : (∞ : WithTop ℕ∞) ≠ 0) x
   let A := (metricCov (Diffeomorph.pullbackMetricCross g Φ) X x).toLinearMap
   let B := (metricCov g (pushFwdSectionCross Φ X) (Φ x)).toLinearMap
@@ -55,7 +55,7 @@ theorem divergence_metricCov_restrictOpen [T2Space M]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : U) :
     divergence (metricCov (g.restrictOpen U)) (restrictOpenTangentSection U X) x =
       divergence (metricCov g) X x.1 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have he : metricCov (g.restrictOpen U) (restrictOpenTangentSection U X) x = metricCov g X x.1 := by
     ext v
     exact metricCov_restrictOpen_globalSection g U X x v

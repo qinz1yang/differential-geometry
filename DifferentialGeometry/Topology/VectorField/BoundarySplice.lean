@@ -27,11 +27,11 @@ private theorem contMDiff_affineSection
     ContMDiff ((𝓘(ℝ, ℝ)).prod I) I.tangent ∞
       (fun q : ℝ × M => (⟨q.2, affineSection I V W q.1 q.2⟩ : TangentBundle I M)) := by
   intro q
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_snd, ?_⟩
   let e := trivializationAt (EuclideanSpace ℝ (Fin (d + 1))) (TangentSpace I) q.2
-  have hv := (contMDiffAt_section q.2).mp (hV q.2)
-  have hw := (contMDiffAt_section q.2).mp (hW q.2)
+  have hv := (contMDiffAt_section_iff q.2).mp (hV q.2)
+  have hw := (contMDiffAt_section_iff q.2).mp (hW q.2)
   have hs : ContMDiffAt ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) ∞
       (fun z : ℝ × M => (1 - z.1) • (e ⟨z.2, V z.2⟩).2 + z.1 • (e ⟨z.2, W z.2⟩).2) q :=
     ((contMDiffAt_const.sub contMDiffAt_fst).smul (hv.comp q contMDiffAt_snd)).add

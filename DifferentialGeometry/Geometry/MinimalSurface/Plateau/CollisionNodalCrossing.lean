@@ -24,7 +24,7 @@ theorem exists_injOn_ball_of_injective_fderiv {X : ℂ → E} {z : ℂ}
     (hX : ContDiffAt ℝ 1 X z) (hD : Function.Injective (fderiv ℝ X z)) :
     ∃ r > 0, InjOn X (ball z r) := by
   have hstrict : HasStrictFDerivAt X (fderiv ℝ X z) z :=
-    hX.hasStrictFDerivAt (by norm_num)
+    hX.hasStrictFDerivAt_fderiv (by norm_num)
   obtain ⟨U, hU, hinj⟩ :=
     DifferentialGeometry.Analysis.HasStrictFDerivAt.locallyInjOn hstrict hD
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hU

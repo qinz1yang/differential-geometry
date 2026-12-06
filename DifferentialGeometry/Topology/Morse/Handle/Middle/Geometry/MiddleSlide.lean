@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
 public import DifferentialGeometry.Analysis.Calculus.ZeroSet
+public import Mathlib.Topology.Algebra.Order.Floor
 
 @[expose] public section
 
@@ -73,7 +74,7 @@ theorem exists_finger_isotopy (m ℓ : ℕ) (hℓ : 1 ≤ ℓ) (hℓm : ℓ + 2 
     ⟨_, rfl⟩
   have hPs : ContDiff ℝ ∞ P := by
     rw [hP]
-    exact contDiff_id.sub ((contDiff_apply ℝ ℝ (0 : Fin (k + 1))).smul contDiff_const)
+    exact contDiff_id.sub ((contDiff_apply ℝ (fun _ => ℝ) (0 : Fin (k + 1))).smul contDiff_const)
   have hP_line : ∀ (y : Fin (k + 1) → ℝ) (c : ℝ), P (y + c • e) = P y := by
     intro y c
     rw [hP]
@@ -167,7 +168,7 @@ theorem exists_finger_isotopy (m ℓ : ℕ) (hℓ : 1 ≤ ℓ) (hℓm : ℓ + 2 
     have hB : ContDiff ℝ ∞ (fun p : ℝ × (Fin (k + 1) → ℝ) => B (P p.2)) :=
       B.contDiff.comp (hPs.comp contDiff_snd)
     have h0 : ContDiff ℝ ∞ (fun p : ℝ × (Fin (k + 1) → ℝ) => p.2 0) :=
-      (contDiff_apply ℝ ℝ (0 : Fin (k + 1))).comp contDiff_snd
+      (contDiff_apply ℝ (fun _ => ℝ) (0 : Fin (k + 1))).comp contDiff_snd
     exact contDiff_snd.add ((((hσs.comp contDiff_fst).mul hB).mul
       ((hρs.comp h0).sub h0)).smul contDiff_const)
   have hSP : ∀ t w, S t (P w) = S t w := by
@@ -212,7 +213,7 @@ theorem exists_finger_isotopy (m ℓ : ℕ) (hℓ : 1 ≤ ℓ) (hℓm : ℓ + 2 
       ⟨_, rfl⟩
     have hgs : ContDiff ℝ ∞ g := by
       rw [hg, hS]
-      have h0 : ContDiff ℝ ∞ (fun y : Fin (k + 1) → ℝ => y 0) := contDiff_apply ℝ ℝ 0
+      have h0 : ContDiff ℝ ∞ (fun y : Fin (k + 1) → ℝ => y 0) := contDiff_apply ℝ (fun _ => ℝ) 0
       exact (contDiff_const.mul (B.contDiff.comp hPs)).mul ((hρs.comp h0).sub h0)
     have hgd : DifferentiableAt ℝ g y := (hgs.differentiable (by simp)) y
     have hHt : Hs t = fun y => y + g y • e := by rw [hHs, hg]
@@ -535,7 +536,7 @@ theorem disjoint_spheres_of_noCommon (D : GradientLikeStrip I f a b crit)
       have h1 : r ^ 2 * (2 * θ₀ * T) ≤ morseNorm n z₁ ^ 2 * (2 * θ₀ * T) :=
         mul_le_mul_of_nonneg_right hcon (by positivity)
       have hr2 : 0 < r ^ 2 := by positivity
-      first | nlinarith only [h1, hTr, hgrow, hr2, hwsq, hwn, hT0, hθ₀] | nlinarith
+      nlinarith
     exact lt_of_pow_lt_pow_left₀ 2 hr.le hlt
   have hback : D.flow (-T) (dx.χ w) ∈ dx.χ '' {z | morseNorm n z < r} :=
     ⟨z₁, hz₁r, hz₁x⟩
@@ -2127,7 +2128,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
     omega
   have hdetne : ∀ w : Fin m → (Fin m → ℝ), LinearIndependent ℝ w → (Matrix.of w).det ≠ 0 := by
     intro w hw
-    have hu : IsUnit (Matrix.of w) := Matrix.linearIndependent_rows_iff_isUnit.1 hw
+    have hu : IsUnit (Matrix.of w) := Matrix.linearIndependent_row_iff_isUnit.1 hw
     exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
   have hflip : ∀ (L : Matrix (Fin m) (Fin m) ℝ) (i : Fin m),
       (L.updateRow i (-(L i))).det = -L.det := by
@@ -2244,7 +2245,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
       intro x
       have hi := hcfi x x.2
       have hu : IsUnit (Matrix.of (Fin.cons (a x) (cf x) : Fin (m + 1) → Fin (m + 1) → ℝ)) :=
-        Matrix.linearIndependent_rows_iff_isUnit.1 hi
+        Matrix.linearIndependent_row_iff_isUnit.1 hi
       have h := ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
       simpa [Φ] using h
     have hev := (isCompact_univ (X := K)).eventually_forall_of_forall_eventually
@@ -2262,7 +2263,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
     have e : cf y + (c' - cf y) = c' := by abel
     have h' : (Matrix.of (Fin.cons (a y) c' : Fin (m + 1) → Fin (m + 1) → ℝ)).det ≠ 0 := by
       simpa only [Φ, e] using h
-    exact Matrix.linearIndependent_rows_iff_isUnit.2
+    exact Matrix.linearIndependent_row_iff_isUnit.2
       ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h'))
   have hψi : InjOn ψ K := by
     intro y hy y' hy' h
@@ -3274,7 +3275,7 @@ theorem CollarChart.exists_twist
     intro j
     unfold coordN
     split_ifs
-    · exact contDiff_apply ℝ ℝ _
+    · exact contDiff_apply ℝ (fun _ => ℝ) _
     · exact contDiff_const
   have hθs : ContDiff ℝ ∞ θ :=
     contDiff_const.mul (Real.smoothTransition.contDiff.comp
@@ -3288,7 +3289,7 @@ theorem CollarChart.exists_twist
         ((Real.contDiff_sin.comp hθs).mul (hcoord _))
     · exact ((Real.contDiff_sin.comp hθs).mul (hcoord 1)).add
         ((Real.contDiff_cos.comp hθs).mul (hcoord _))
-    · exact contDiff_apply ℝ ℝ _
+    · exact contDiff_apply ℝ (fun _ => ℝ) _
   have hGs : ContDiff ℝ ∞ G := by
     rw [contDiff_pi]
     intro i
@@ -3298,7 +3299,7 @@ theorem CollarChart.exists_twist
         ((Real.contDiff_sin.comp hθs).mul (hcoord _))
     · exact ((Real.contDiff_sin.comp hθs).mul (hcoord 1)).neg.add
         ((Real.contDiff_cos.comp hθs).mul (hcoord _))
-    · exact contDiff_apply ℝ ℝ _
+    · exact contDiff_apply ℝ (fun _ => ℝ) _
   have hmaps : ∀ y ∈ slideDom (n - 1) (η / 2), slideTwist (n - 1) y ∈ slideDom (n - 1) η := by
     intro y hy
     obtain ⟨h0, h3, hj⟩ := hy
@@ -3668,7 +3669,8 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
         rw [mem_uIcc] at hs'
         rcases hs' with h | h <;> constructor <;> linarith [hs.1, hs.2, h.1, h.2]
       exact Ch.avoid y hy s' hs'' p hp
-        (image_mono (fun z (hz : morseNorm n z < _) => hz.trans (D.r₀_lt_rm p hp)) hmem)
+        (image_mono (s := {z | morseNorm n z < (D.chart p hp).r₀})
+          (fun z (hz : morseNorm n z < _) => hz.trans (D.r₀_lt_rm p hp)) hmem)
     have := f_flow_eq_sub_of_avoid_uIcc (D := D) hf (x := Ch.φ y) (T := s)
       (by rw [hlev]; constructor <;> linarith) (by rw [hlev]; constructor <;> linarith [hs.1, hs.2])
       havoid s right_mem_uIcc
@@ -4490,7 +4492,8 @@ theorem slideAnnulus_det {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       have hs'' : s' ∈ Icc (-κ) κ :=
         uIcc_subset_Icc ⟨neg_nonpos.2 hκ.le, hκ.le⟩ hs hs'
       exact Ch.avoid y hy s' hs'' p hp
-        (image_mono (fun z (hz : morseNorm n z < _) => hz.trans (D.r₀_lt_rm p hp)) hmem)
+        (image_mono (s := {z | morseNorm n z < (D.chart p hp).r₀})
+          (fun z (hz : morseNorm n z < _) => hz.trans (D.r₀_lt_rm p hp)) hmem)
     have := f_flow_eq_sub_of_avoid_uIcc (D := D) hf (x := Ch.φ y) (T := s)
       (by rw [hlev]; exact ⟨by linarith only [hstrip.1, hκ], by linarith only [hstrip.2, hκ]⟩)
       (by rw [hlev]; exact ⟨by linarith only [hstrip.1, hs.2], by linarith only [hstrip.2, hs.1]⟩)
@@ -5038,7 +5041,7 @@ theorem slideAnnulus_det {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
         hHsC.comp (contDiff_id.prodMk contDiff_const)
       have h2 : ContDiff ℝ ∞ h := by
         rw [hhdef]
-        exact (contDiff_apply ℝ ℝ (⟨0, hn1⟩ : Fin (n - 1))).comp h1
+        exact (contDiff_apply ℝ (fun _ => ℝ) (⟨0, hn1⟩ : Fin (n - 1))).comp h1
       exact h2.contDiffAt.differentiableAt (by simp)
     have hlin : HasDerivAt (fun s : ℝ => t₀ + 3 * s) 3 0 := by
       simpa using ((hasDerivAt_id (0 : ℝ)).const_mul (3 : ℝ)).const_add t₀
@@ -5236,7 +5239,8 @@ theorem slideAnnulus_boundary {g : M → ℝ} (hg : MorseStrip I g a b)
       have hxU : x ∈ d.χ '' {y | morseNorm n y < d.R} := d.p_mem_image_lt hR
       have heq : g =ᶠ[𝓝 x] (morseNormalForm d.hk (g x) ∘ d.χ.symm) := by
         filter_upwards [hU.mem_nhds hxU] with w hw
-        exact d.f_eq_nf_symm (image_mono (fun y (hy : morseNorm n y < d.R) => hy.le) hw)
+        exact d.f_eq_nf_symm (image_mono (s := {y | morseNorm n y < d.R})
+          (fun y (hy : morseNorm n y < d.R) => hy.le) hw)
       have hsx : d.χ.symm x = 0 := by
         have h0 := d.χ.left_inv (d.hsrc 0 (by rw [morseNorm_zero]; exact hR.le))
         rwa [d.hχ0] at h0

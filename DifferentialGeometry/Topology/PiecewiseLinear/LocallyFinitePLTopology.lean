@@ -281,7 +281,6 @@ theorem isPLWithinAt_congr_of_isOpen_inter_eq {f : M → N} {K P O : Set M} {x :
     IsPLWithinAt n m f K x ↔ IsPLWithinAt n m f P x := by
   refine piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set ?_
   filter_upwards [hO.mem_nhds hx] with z hz
-  apply propext
   exact ⟨fun hzK => (hKP.subset ⟨hz, hzK⟩).2, fun hzP => (hKP.symm.subset ⟨hz, hzP⟩).2⟩
 
 theorem isPLOn_of_forall_exists_isOpen_inter_eq {f : M → N} {K : Set M}

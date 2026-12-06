@@ -45,7 +45,7 @@ theorem rawBundleConnLap_trivial_eq_laplacian
   let _ : NeZero (Module.finrank ℝ E) := ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
   have hX := (smoothOrthoFrame_smooth g x i).mdifferentiableAt (x := x) (by simp)
   have hfSection : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   have hθ := ((CovariantDerivative.trivial_contMDiff I M ℝ ∞).contMDiffAt
     (m := 1) hfSection (by norm_num)).mdifferentiableAt one_ne_zero
   change MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))

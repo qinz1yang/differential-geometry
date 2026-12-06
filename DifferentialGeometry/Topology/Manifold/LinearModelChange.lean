@@ -89,7 +89,7 @@ theorem contMDiff_toBase :
       (chartAt F x).source := by
     refine h3.comp (h2.comp_contMDiffOn h1) ?_
     intro y hy
-    change c.symm.source (L.symm (L (c y)))
+    change L.symm (L (c y)) ∈ c.symm.source
     rw [L.symm_apply_apply]
     exact c.map_source hy.1
   have hx : x ∈ (chartAt F x).source := mem_chart_source F x

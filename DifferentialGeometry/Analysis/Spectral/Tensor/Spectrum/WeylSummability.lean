@@ -250,7 +250,7 @@ theorem tensorEigen_one_add_lambda_growth (g : SmoothRiemannianMetric I M) :
         ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
           C * ((φ i : ℝ) + 1) ^ (1 / ((weylSobolevExp (E := E) : ℕ) : ℝ)) ≤
             1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set p : ℝ := ((weylSobolevExp (E := E) : ℕ) : ℝ) with hp_def
   have hp : 0 < p := by
     rw [hp_def]; unfold weylSobolevExp; positivity

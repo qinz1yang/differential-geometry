@@ -215,7 +215,7 @@ theorem contMDiffOn_localNormal
   have hy₀e : y₀ ∈ ep.baseSet := by
     change f y₀ ∈ e.baseSet
     exact mem_baseSet_trivializationAt F (TangentSpace J) (f y₀)
-  rw [ep.contMDiffWithinAt_section (R.baseSet i) hy₀e]
+  rw [ep.contMDiffWithinAt_section_iff (R.baseSet i) hy₀e]
   have ht₀ : t y₀ = ⟨f y₀, C.localNormal i y₀⟩ := by
     refine TotalSpace.ext (R.apply_zero i hy₀) ?_
     apply heq_of_eq

@@ -490,7 +490,7 @@ private theorem continuousOn_cocoreLevelChartInverse (hε : 0 < ε)
     (hb : ContDiffOn ℝ ∞ b.symm b.target) (x₀ : LevelSetSpace f (c - ε)) :
     ContinuousOn (cocoreLevelChartInverse hk c ε r data pole b x₀)
       (cocoreLevelChartTarget hk c ε r data pole b) := by
-  apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
   have hi : ContinuousOn (cocoreLevelChartInvPoint hk ε r pole b)
       (cocoreLevelChartTarget hk c ε r data pole b) :=
     (contDiffOn_cocoreLevelChartInvPoint hk ε r pole b hε hb).continuousOn.mono

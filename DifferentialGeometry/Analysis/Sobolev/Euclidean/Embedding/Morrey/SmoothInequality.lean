@@ -299,7 +299,7 @@ private theorem smooth_pointwise_holder_bound
             (volume.restrict (Metric.ball x₀ R))).toReal := by
         congr 1
         rw [hIint_def]
-        rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+        rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
           (by rw [Ne, ENNReal.ofReal_eq_zero]; exact not_le.mpr hp_pos)
           ENNReal.ofReal_ne_top hf_memLp.aestronglyMeasurable]
         rw [ENNReal.toReal_ofReal hp_pos.le]
@@ -311,7 +311,7 @@ private theorem smooth_pointwise_holder_bound
               ∫⁻ y in Metric.ball x₀ R, ENNReal.ofReal (‖fderiv ℝ u y‖ ^ p) ∂volume := by
             refine lintegral_congr_ae ?_
             filter_upwards with y
-            rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (norm_nonneg _)]
+            rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (norm_nonneg _)]
             rw [ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hp_pos.le]
           rw [h_lint_eq]
           exact (ofReal_integral_eq_lintegral_ofReal hf_p_int
@@ -658,7 +658,7 @@ theorem smooth_pointwise_holder_bound_explicit
             (volume.restrict (Metric.ball z r))).toReal := by
         congr 1
         rw [hIint_def]
-        rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+        rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
           (by rw [Ne, ENNReal.ofReal_eq_zero]; exact not_le.mpr hp_pos)
           ENNReal.ofReal_ne_top hf_memLp.aestronglyMeasurable]
         rw [ENNReal.toReal_ofReal hp_pos.le]
@@ -670,7 +670,7 @@ theorem smooth_pointwise_holder_bound_explicit
               ∫⁻ y in Metric.ball z r, ENNReal.ofReal (‖fderiv ℝ u y‖ ^ p) ∂volume := by
             refine lintegral_congr_ae ?_
             filter_upwards with y
-            rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (norm_nonneg _)]
+            rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (norm_nonneg _)]
             rw [ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hp_pos.le]
           rw [h_lint_eq]
           exact (ofReal_integral_eq_lintegral_ofReal hf_p_int
@@ -809,14 +809,14 @@ private lemma smooth_setIntegral_norm_le_eLpNorm
     exact h_int_compact.mono_set ball_subset_closedBall
   have h_eLp_one_eq :
       (eLpNorm u 1 μ).toReal = ∫ y in Metric.ball x₀ R, ‖u y‖ ∂volume := by
-    rw [eLpNorm_one_eq_lintegral_enorm hu_int.aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm hu_int.aestronglyMeasurable]
     have h_lint :
         ∫⁻ y, ‖u y‖ₑ ∂μ = ENNReal.ofReal (∫ y in Metric.ball x₀ R, ‖u y‖ ∂volume) := by
       have h_eq :
           ∫⁻ y, ‖u y‖ₑ ∂μ = ∫⁻ y, ENNReal.ofReal ‖u y‖ ∂μ := by
         refine lintegral_congr_ae ?_
         filter_upwards with y
-        rw [Real.enorm_eq_ofReal_abs, Real.norm_eq_abs]
+        rw [Real.eNorm_eq_ofReal_abs, Real.norm_eq_abs]
       rw [h_eq, hμ_def]
       exact (ofReal_integral_eq_lintegral_ofReal hu_int.norm
         (ae_of_all _ fun _ => norm_nonneg _)).symm

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Convex.PathConnected
 
 public section
 

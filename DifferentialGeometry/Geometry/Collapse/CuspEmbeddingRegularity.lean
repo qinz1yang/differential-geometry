@@ -349,9 +349,9 @@ theorem CuspEmbedding.contMDiffAt_tangent_pushforward (e : CuspEmbedding W g K �
   have he : ContMDiffAt halfCollarModel W.model 2 e.toFun p :=
     (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hp)).of_le
       (by exact_mod_cast Nat.add_le_add_right hK 1)
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨he.of_le one_le_two, ?_⟩
-  have hVc := (contMDiffAt_totalSpace.mp hV).2
+  have hVc := (contMDiffAt_totalSpace_iff.mp hV).2
   have hc := (he.mfderiv_const (m := 1) (by norm_num)).clm_apply hVc
   refine hc.congr_of_eventuallyEq ?_
   have hbp : p ∈ (trivializationAt Ec (TangentSpace halfCollarModel) p).baseSet :=
@@ -400,7 +400,7 @@ theorem CuspEmbedding.contMDiffAt_pullback_inner (e : CuspEmbedding W g K δ X) 
     (b := fun q => e.toFun q)
     (ψ := fun q => g.inner (e.toFun q))
     hg (e.contMDiffAt_tangent_pushforward hK hp hU) (e.contMDiffAt_tangent_pushforward hK hp hU')
-  rw [contMDiffAt_totalSpace] at h_total
+  rw [contMDiffAt_totalSpace_iff] at h_total
   exact h_total.2
 
 theorem CuspEmbedding.contMDiffAt_invFunOn_two (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)

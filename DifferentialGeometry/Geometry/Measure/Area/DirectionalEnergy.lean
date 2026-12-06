@@ -56,7 +56,8 @@ private theorem continuousOn_chartDirectionalEnergy (g : SmoothRiemannianMetric 
   have hv : Continuous (fun q : E × E =>
       (TotalSpace.mk' E q.1 q.2 : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp (s := Prod.fst ⁻¹' (chartAt E p).target) hv.continuousOn
+    (fun q hq => hq)
   have hd : ContinuousOn (fun q : E × E =>
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm q.1 q.2 :
         TotalSpace E (TangentSpace 𝓘(ℝ, E) : M → Type _)))

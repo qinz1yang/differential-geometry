@@ -18,8 +18,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Module.Connected
 import all Mathlib.CategoryTheory.FinCategory.Basic
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.LinearAlgebra.Ray
 import all Mathlib.Order.Notation
@@ -31,7 +31,6 @@ import all Mathlib.Topology.GDelta.MetrizableSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.NoetherianSpace
 import all Mathlib.Topology.Separation.CompletelyRegular
-import all Mathlib.Topology.Separation.Lemmas
 
 @[expose] public section
 

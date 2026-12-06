@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Ring

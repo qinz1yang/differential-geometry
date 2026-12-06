@@ -337,7 +337,7 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le
       (chartTargetEuclid (I := I) (M := M) α)] fK := hf_aeEq_fK
   have hf_eLpNorm_eq : eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) =
       ‖w‖ₑ := by
-    rw [hf_def, Lp.enorm_def]
+    rw [hf_def, Lp.eNorm_def]
   have hw_op : ‖w‖ ≤ Cop * ‖u‖ := by
     rw [hw_def, hCop_def,
       ← tensorL2ChartComponentCutoffCLM_apply (I := I) (M := M) g r s α P₀ u]
@@ -444,7 +444,7 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le_uniform
       (chartTargetEuclid (I := I) (M := M) α)] fK := hf_aeEq_fK
   have hf_eLpNorm_eq : eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) =
       ‖w‖ₑ := by
-    rw [hf_def, Lp.enorm_def]
+    rw [hf_def, Lp.eNorm_def]
   have hw_op : ‖w‖ ≤ Cop * ‖u‖ := by
     rw [hw_def, hCop_def,
       ← tensorL2ChartComponentCutoffCLM_apply (I := I) (M := M) g r s α P₀ u]

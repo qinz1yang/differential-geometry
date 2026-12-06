@@ -254,7 +254,7 @@ private theorem volume_ball_le_of_graph {v : EuclideanSpace ℝ (Fin (n + 1))} (
       DifferentialGeometry.Integral.Measure.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume b
     rw [← h, modelHaar, withDensity_const]
     rfl
-  rw [hvol, Measure.smul_apply, smul_eq_mul, ← setLIntegral_const]
+  rw [hvol, smul_apply, smul_eq_mul, ← setLIntegral_const]
   calc ∫⁻ _ in ball (0 : EuclideanSpace ℝ (Fin n)) 1,
         ENNReal.ofReal (Real.sqrt (Matrix.gram ℝ b).det) ∂modelHaar (E := EuclideanSpace ℝ (Fin n))
       ≤ ∫⁻ y in ball (0 : EuclideanSpace ℝ (Fin n)) 1,

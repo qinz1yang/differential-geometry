@@ -58,11 +58,11 @@ theorem interiorProductField_contMDiff (s : ℕ)
     (s + 1)
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
   intro x₀
-  rw [Bundle.contMDiffAt_section (F := Tensor0SBundle.Tensor0SModel s ℝ E)
+  rw [Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.Tensor0SModel s ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace s I z)]
-  have hα' := (Bundle.contMDiffAt_section (F := Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)
+  have hα' := (Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace (s + 1) I z) x₀).mp (hα x₀)
-  have hX' := (Bundle.contMDiffAt_section (F := E) (E := TangentSpace I) x₀).mp (X.contMDiff x₀)
+  have hX' := (Bundle.contMDiffAt_section_iff (F := E) (E := TangentSpace I) x₀).mp (X.contMDiff x₀)
   have h_combine :
       ContMDiffAt I 𝓘(ℝ, Tensor0SBundle.Tensor0SModel s ℝ E) ∞
         (fun x => Tensor0SBundle.modelInteriorBilinear ℝ E s
@@ -118,9 +118,9 @@ theorem contractTraceField_contMDiff (r s : ℕ)
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r
   intro x₀
-  rw [Bundle.contMDiffAt_section (F := Tensor0SBundle.TensorRSModel r s ℝ E)
+  rw [Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.TensorRSModel r s ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z)]
-  have hT' := (Bundle.contMDiffAt_section (F := Tensor0SBundle.TensorRSModel (1 + r) (s + 1) ℝ E)
+  have hT' := (Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.TensorRSModel (1 + r) (s + 1) ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace (1 + r) (s + 1) I z) x₀).mp (hT x₀)
   have hTrace : ContMDiffAt I 𝓘(ℝ, Tensor0SBundle.TensorRSModel r s ℝ E) ∞
       (fun x => Tensor0SBundle.modelContractTrace (𝕜 := ℝ) (E := E) r s

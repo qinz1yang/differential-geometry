@@ -205,7 +205,7 @@ theorem exists_faceBallNeighborhoods (hU : IsOpen U)
   have hObc : ∀ s : SimplexIndex 𝒦 3, IsClosed (⋃ w ∈ {w : VertexIndex 𝒦 𝒦' |
       ¬ Incident w.1 s.1 ∧ (vertexBallImage src f₁ w ∩ H (ts s).1).Nonempty},
       vertexBallImage src f₁ w) :=
-    fun s => ((hVnear s).subset fun w hw => hw.2).isClosed_biUnion fun w _ =>
+    fun s => ((hVnear s).subset fun w hw => by exact hw.2).isClosed_biUnion fun w _ =>
       ((hcell (.vertexBall w)).isCompact.image_of_continuousOn
         (hf₁.continuousOn.mono (hNV w))).isClosed
   have hOopen : ∀ s : SimplexIndex 𝒦 3,

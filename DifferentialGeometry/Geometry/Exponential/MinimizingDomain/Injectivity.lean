@@ -69,7 +69,7 @@ theorem injOn_expMap_extendibleMinimizingDomain
     Set.InjOn (fun v : E => expMap (I := I) g p
       (show TangentSpace I p from v)) (extendibleMinimizingDomain (I := I) g p) := by
   intro v hv w hw heq
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hvmin : v ∈ minimizingDomain (I := I) g p :=
     extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p hv
   have hwmin : w ∈ minimizingDomain (I := I) g p :=

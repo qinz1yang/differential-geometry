@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.Attachment.ClosedCellBall

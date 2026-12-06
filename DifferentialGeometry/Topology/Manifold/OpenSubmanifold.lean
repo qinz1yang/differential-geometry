@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 

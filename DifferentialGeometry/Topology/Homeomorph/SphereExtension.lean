@@ -18,27 +18,27 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem sphereRadialExtension_inverse
     (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) (x : E) :
-    LocalDegree.sphereRadialExtension (toContinuousMap f.symm)
-      (LocalDegree.sphereRadialExtension (toContinuousMap f) x) = x := by
+    LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f.symm)
+      (LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f) x) = x := by
   by_cases hx : x = 0
   · simp [hx]
-  have hy : LocalDegree.sphereRadialExtension (toContinuousMap f) x ≠ 0 := by
+  have hy : LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f) x ≠ 0 := by
     apply norm_ne_zero_iff.mp
     rw [LocalDegree.sphereRadialExtension_norm]
     exact norm_ne_zero_iff.mpr hx
   have hdir : ((homeomorphUnitSphereProd F)
-      ⟨LocalDegree.sphereRadialExtension (toContinuousMap f) x, hy⟩).1 =
+      ⟨LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f) x, hy⟩).1 =
       f ((homeomorphUnitSphereProd E) ⟨x, hx⟩).1 := by
     apply Subtype.ext
     rw [homeomorphUnitSphereProd_apply_fst_coe]
-    change ‖LocalDegree.sphereRadialExtension (toContinuousMap f) x‖⁻¹ •
-      LocalDegree.sphereRadialExtension (toContinuousMap f) x = _
+    change ‖LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f) x‖⁻¹ •
+      LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f) x = _
     rw [LocalDegree.sphereRadialExtension_norm,
       LocalDegree.sphereRadialExtension_apply_of_ne_zero _ hx]
     simp only [smul_smul, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
     rfl
   rw [LocalDegree.sphereRadialExtension_apply_of_ne_zero _ hy, hdir]
-  change ‖LocalDegree.sphereRadialExtension (toContinuousMap f) x‖ •
+  change ‖LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f) x‖ •
     (f.symm (f ((homeomorphUnitSphereProd E) ⟨x, hx⟩).1) : E) = x
   rw [f.symm_apply_apply, LocalDegree.sphereRadialExtension_norm,
     homeomorphUnitSphereProd_apply_fst_coe]
@@ -46,12 +46,12 @@ theorem sphereRadialExtension_inverse
 
 @[expose] noncomputable def sphereRadialHomeomorph
     (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) : E ≃ₜ F where
-  toFun := LocalDegree.sphereRadialExtension (toContinuousMap f)
-  invFun := LocalDegree.sphereRadialExtension (toContinuousMap f.symm)
+  toFun := LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f)
+  invFun := LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f.symm)
   left_inv := sphereRadialExtension_inverse f
   right_inv := sphereRadialExtension_inverse f.symm
-  continuous_toFun := (LocalDegree.sphereRadialExtension (toContinuousMap f)).continuous
-  continuous_invFun := (LocalDegree.sphereRadialExtension (toContinuousMap f.symm)).continuous
+  continuous_toFun := (LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f)).continuous
+  continuous_invFun := (LocalDegree.sphereRadialExtension (ContinuousMap.ofClass f.symm)).continuous
 
 @[simp]
 theorem sphereRadialHomeomorph_symm (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) :

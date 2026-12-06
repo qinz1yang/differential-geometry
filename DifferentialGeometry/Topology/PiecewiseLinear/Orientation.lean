@@ -5,9 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import Mathlib.Data.Fin.SuccPredOrder
-public import Mathlib.Data.Prod.Lex
-public import Mathlib.Data.Sum.Order
+public import Mathlib.Order.SuccPred.Fin
+public import Mathlib.Order.Sum.Order
 public import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
@@ -51,13 +50,13 @@ import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.Finset.BooleanAlgebra
 import all Mathlib.Data.Finset.Lattice.Basic
 import all Mathlib.Data.Finset.SDiff
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Embedding
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Embedding
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Basic
 import all Mathlib.Data.Int.Order.Basic
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Prod.Lex
+import all Mathlib.Order.Prod.Lex.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Data.ZMod.IntUnitsPower
@@ -4868,23 +4867,23 @@ theorem IsOrientable.double
   let oG₂ := o.mapGlued₂ K B
   let V₁ := complexVertexFinset G₁
   let V₂ := complexVertexFinset G₂
-  let A := @Inter.inter (Finset (E × E × ℝ))
-    (@Finset.instInter (E × E × ℝ)
+  let A := @Min.min (Finset (E × E × ℝ))
+    (@Finset.instMin (E × E × ℝ)
       (fun z w => oG₂.vertexOrder.toDecidableEq z w)) V₁ V₂
   have hagree : ∀ z ∈ A, ∀ w ∈ A,
       (@LT.lt (E × E × ℝ) oG₁.vertexOrder.toLT z w ↔
         @LT.lt (E × E × ℝ) oG₂.vertexOrder.toLT z w) := by
     intro z hz w hw
     have hzV : z ∈ V₁ ∧ z ∈ V₂ := by
-      change z ∈ @Inter.inter (Finset (E × E × ℝ))
-        (@Finset.instInter (E × E × ℝ)
+      change z ∈ @Min.min (Finset (E × E × ℝ))
+        (@Finset.instMin (E × E × ℝ)
           (fun a b => oG₂.vertexOrder.toDecidableEq a b)) V₁ V₂ at hz
       exact (@Finset.mem_inter (E × E × ℝ)
         (fun a b => oG₂.vertexOrder.toDecidableEq a b)
         z V₁ V₂).mp hz
     have hwV : w ∈ V₁ ∧ w ∈ V₂ := by
-      change w ∈ @Inter.inter (Finset (E × E × ℝ))
-        (@Finset.instInter (E × E × ℝ)
+      change w ∈ @Min.min (Finset (E × E × ℝ))
+        (@Finset.instMin (E × E × ℝ)
           (fun a b => oG₂.vertexOrder.toDecidableEq a b)) V₁ V₂ at hw
       exact (@Finset.mem_inter (E × E × ℝ)
         (fun a b => oG₂.vertexOrder.toDecidableEq a b)
@@ -4916,8 +4915,8 @@ theorem IsOrientable.double
     exact orderAmalgam_lt_iff_right (V₁ := V₁) (V₂ := V₂) (A := A)
       oG₁.vertexOrder oG₂.vertexOrder (by
         intro x hx
-        change x ∈ @Inter.inter (Finset (E × E × ℝ))
-          (@Finset.instInter (E × E × ℝ)
+        change x ∈ @Min.min (Finset (E × E × ℝ))
+          (@Finset.instMin (E × E × ℝ)
             (fun a b => oG₂.vertexOrder.toDecidableEq a b)) V₁ V₂
         exact hx) hagree hzV hwV
   let o₁ := oG₁.withVertexOrder r horder₁

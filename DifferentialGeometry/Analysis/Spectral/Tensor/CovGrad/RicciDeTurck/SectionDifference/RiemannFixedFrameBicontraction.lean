@@ -15,9 +15,9 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.Order.Notation
@@ -392,7 +392,7 @@ theorem riemannKernelBilin_homSection_contMDiff (g₁ : SmoothRiemannianMetric I
   intro W
   have h_scalar := kernelScalar_global (I := I) g₁ Y.contMDiff W.contMDiff hp hq
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change riemannKernelBilin (I := I) g₁ y (p y) (q y) (Y y) (W y) =
@@ -430,7 +430,7 @@ theorem contMDiff_bilinSection_of_homSection
     (b := id) happ1 hcf_1
   intro x hx
   have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -749,7 +749,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 noncomputable def symmAbsorbedPrincipalCoeffPure (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 4 2 :=

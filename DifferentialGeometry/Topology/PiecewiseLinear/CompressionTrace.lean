@@ -228,7 +228,7 @@ theorem exists_chart_faceBall (hh : IsEmbedding (U.domRestrict h))
       (vertexBallImage src f₁ w' ∩ H t.1).Nonempty ∧ ¬ Incident w'.1 s.1},
       vertexBallImage src f₁ w') :=
     ((finite_setOf_vertexBallImage_inter_nonempty hctrl hgraph t.2.1).subset
-      fun w' hw' => hw'.1).isClosed_biUnion fun w' _ => (hVcell w').isCompact.isClosed
+      fun w' hw' => by exact hw'.1).isClosed_biUnion fun w' _ => (hVcell w').isCompact.isClosed
   have hO₀o := isOpen_interior (s := H t.1) |>.sdiff hQc
   have hUO₀ : ∀ Y : Set M₂, Y = interior (H t.1) \ ⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
       (vertexBallImage src f₁ w' ∩ H t.1).Nonempty ∧ ¬ Incident w'.1 s.1},

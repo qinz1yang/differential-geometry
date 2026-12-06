@@ -198,9 +198,10 @@ theorem wkpNormChartWithPartition_add_le
       wkpNormChartWithPartition (I := I) (M := M) k p ρ u +
         wkpNormChartWithPartition (I := I) (M := M) k p ρ v := by
   unfold wkpNormChartWithPartition
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
+  rw [← tsum_add]
+  refine tsum_le_tsum ?_
   intro α
+  beta_reduce
   rw [chartPushed_add]
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_add_le
     (d := Module.finrank ℝ E) hp

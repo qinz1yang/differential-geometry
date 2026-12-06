@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.MeanCurvatureBoundary
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 public section
 

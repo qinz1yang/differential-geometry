@@ -504,7 +504,8 @@ theorem lRegularizedJacobi_unique
       ← Subtype.image_preimage_val J (closure ({s | za s = zb s} ∩ J)),
       inter_comm {s | za s = zb s} J,
       ← Subtype.image_preimage_val J {s | za s = zb s},
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
+      image_subset_image_iff Subtype.val_injective,
+      preimage_ofPred_eq (p := fun s => za s = zb s)]
     intro s hs
     rw [mem_preimage, ← closure_subtype] at hs
     revert hs s

@@ -197,7 +197,7 @@ theorem IsHPolytope.isPLBall_inter_fiber_of_affineDimension {C : Set E} (hC : Is
   have hlev (a : A) : ℓ (e.symm a) = l a - l p := by
     change l.linear (((e.symm a : V) : E)) = l a - l p
     have hsymm : ((e.symm a : V) : E) = (a : E) -ᵥ (pA : E) := rfl
-    rw [hsymm, l.linearMap_vsub]
+    rw [hsymm, l.linear_apply_vsub]
     rfl
   obtain ⟨z, hzint, hzr⟩ := hinter
   obtain ⟨zA, hzAint, hzAval⟩ := mem_intrinsicInterior.mp hzint

@@ -127,7 +127,7 @@ theorem exists_compact_isotopy_straightening_fiber_germ
     exact ⟨hz₀, hV₀⟩
   let g : ℂ → ℂ := fun z => f (A.symm z + z₀) - f z₀
   have hg : ContDiffOn ℝ ∞ g W :=
-    (hf.comp (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => hz.1)).sub
+    (hf.comp (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => by exact hz.1)).sub
       contDiffOn_const
   have hg0 : g 0 = 0 := by simp only [g, map_zero, zero_add, sub_self]
   have hgd : HasFDerivAt g (ContinuousLinearMap.id ℝ ℂ) 0 := by

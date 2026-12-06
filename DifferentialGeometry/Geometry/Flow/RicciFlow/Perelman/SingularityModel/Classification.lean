@@ -103,7 +103,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     (gaussian ∧ ¬ sphere ∧ ¬ cylinder) ∨
       (sphere ∧ ¬ gaussian ∧ ¬ cylinder) ∨
       (cylinder ∧ ¬ gaussian ∧ ¬ sphere) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -229,7 +229,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
         ∀ x, Fpot (e (cylinderDiagonalQuotientDiffeomorph x)) =
           cylinderDiagonalQuotientPotential x))
     ¬ gaussian ∧ ((sphere ∧ ¬ cylinder) ∨ (cylinder ∧ ¬ sphere)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -324,7 +324,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     (gaussian ∧ ¬ sphere ∧ ¬ cylinder) ∨
       (sphere ∧ ¬ gaussian ∧ ¬ cylinder) ∨
       (cylinder ∧ ¬ gaussian ∧ ¬ sphere) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth

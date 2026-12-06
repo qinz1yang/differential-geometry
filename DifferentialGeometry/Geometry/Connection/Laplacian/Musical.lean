@@ -66,7 +66,7 @@ private lemma cotCLM_smooth
       (fun b : M => TotalSpace.mk' ℝ (E := fun _ : M => ℝ) b
         (Tensor0SSpace.toModel (w b) (fun _ : Fin 1 => Z b))) := by
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mpr (hscalar x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := fun _ : M => ℝ) x).mpr (hscalar x)
   refine hmk.congr (fun b => ?_)
   change (⟨b, Tensor0SSpace.toModel (w b) (fun _ : Fin 1 => Z b)⟩ :
       TotalSpace ℝ (fun _ : M => ℝ)) =

@@ -73,7 +73,7 @@ private theorem contMDiffOn_laplacian_leviCivita_euclidean_prod
     simp only [Function.comp_apply, DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_extChartAt z.2 _ hsrc]
     exact (laplacian_levi_eq g (hfs r.1 hr.1) r.2).trans
       (voss_weyl_laplacian_formula_of_closed g z.2 (hfs r.1 hr.1)
-        (by rwa [extChartAt_source (I := I) z.2] at hsrc))
+        hsrc.1)
   · simp only [Function.comp_apply, DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_extChartAt z.2 _ (mem_extChartAt_source z.2)]
     exact (laplacian_levi_eq g (hfs z.1 hz.1) z.2).trans
       (voss_weyl_laplacian_formula_of_closed g z.2 (hfs z.1 hz.1) (mem_chart_source H z.2))
@@ -94,7 +94,7 @@ private theorem contMDiff_laplacian_leviCivita_prod
       (S ×ˢ univ) := by
     exact hf.comp_contMDiffOn
       (((contMDiffOn_extChartAt_symm (I := IP) z.1).comp contMDiffOn_fst
-        (fun r hr => hr.1)).prodMk contMDiffOn_snd)
+        Set.mapsTo_fst_prod).prodMk contMDiffOn_snd)
   have hL := contMDiffOn_laplacian_leviCivita_euclidean_prod g F
     (isOpen_extChartAt_target (I := IP) z.1) hF
   have hc : ContMDiffAt (IP.prod I) (𝓘(ℝ, EP).prod I) ∞

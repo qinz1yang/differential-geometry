@@ -137,8 +137,7 @@ theorem isom_jet_one
     hasFDerivAt_const (𝕜 := Real) v x
   have hleft := (hB.clm_apply hu).clm_apply hv
   have hCphi_raw : HasFDerivAt (C ∘ Phi) (DC.comp L) x := by
-    exact @HasFDerivAt.comp Real _ E _ _ F _ _
-      (F →L[Real] F →L[Real] Real) _ _ Phi L x C DC hC hPhi
+    exact HasFDerivAt.comp x hC hPhi
   have hCphi : HasFDerivAt (fun y : E => C (Phi y)) (DC.comp L) x := by
     exact hCphi_raw.congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ ↦ rfl)
@@ -197,8 +196,7 @@ theorem lowered_jet_next
   have hw : HasFDerivAt (fun _ : E => w) 0 x :=
     hasFDerivAt_const (𝕜 := Real) w x
   have hCphi_raw : HasFDerivAt (C ∘ Phi) (DC.comp L) x := by
-    exact @HasFDerivAt.comp Real _ E _ _ F _ _
-      (F →L[Real] F →L[Real] Real) _ _ Phi L x C DC hC hPhi
+    exact HasFDerivAt.comp x hC hPhi
   have hCphi : HasFDerivAt (fun y : E => C (Phi y)) (DC.comp L) x := by
     exact hCphi_raw.congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ ↦ rfl)

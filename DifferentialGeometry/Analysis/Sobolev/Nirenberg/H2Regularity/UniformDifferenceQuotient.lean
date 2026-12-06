@@ -43,7 +43,7 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
     intro x
     have h_lhs_eq :
         (‖f i x‖ₑ : ℝ≥0∞)^ 2 = ENNReal.ofReal ((f i x)^2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     rw [h_lhs_eq]
     exact ENNReal.ofReal_le_ofReal (Finset.single_le_sum (f := fun l => (f l x)^2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i))

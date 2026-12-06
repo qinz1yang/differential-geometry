@@ -40,8 +40,8 @@ private theorem koszulScalar_warpedProduct
         2 * f p.1 * (mvfderiv I f p.1 (X p.1) * h.inner p.2 (V p.2) (W p.2) +
           mvfderiv I f p.1 (Y p.1) * h.inner p.2 (W p.2) (U p.2) -
           mvfderiv I f p.1 (Z p.1) * h.inner p.2 (U p.2) (V p.2)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hm (A B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :=
     (contMDiff_metric_inner g A B).mdifferentiable (by simp) p.1
   have hn (A B : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) :=
@@ -94,8 +94,8 @@ theorem leviCivita_warpedProduct_productVectorField
           (@HAdd.hAdd F F F _ ((leviCivitaConnection h) V p.2 v.2)
             ((mvfderiv I f p.1 v.1 / f p.1) • V p.2))
           ((mvfderiv I f p.1 (Y p.1) / f p.1) • v.2)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let G := g.warpedProduct h f hf hpos
   apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq G
   intro w

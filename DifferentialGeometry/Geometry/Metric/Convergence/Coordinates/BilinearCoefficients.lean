@@ -59,7 +59,7 @@ theorem mapCPConvergence_chartGramOnE_of_metricCP
     (i j : Fin (Module.finrank ℝ E)) :
     MapCPConvergenceOn K p (fun k => chartGramOnE (g k) a i j)
       (chartGramOnE gInf a i j) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Kc : Set M := (extChartAt I a).symm '' K
   have hKc : IsCompact Kc :=
     hK.image_of_continuousOn ((continuousOn_extChartAt_symm a).mono hKt)

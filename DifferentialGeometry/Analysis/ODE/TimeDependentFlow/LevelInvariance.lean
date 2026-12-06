@@ -30,7 +30,7 @@ private theorem locally_constant_on_Icc_of_derivative_zero
   have huJ : u ∈ J := ⟨hu, hud⟩
   have hz : ‖f u - f t‖ ≤ 0 := by
     have hle := Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le
-      (fun v hv => (hd v hv.1 (hball hv.2)).hasFDerivWithinAt)
+      (fun v hv => by exact (hd v hv.1 (hball hv.2)).hasFDerivWithinAt)
       (fun _v _hv => by simp : ∀ v ∈ J, ‖(0 : ℝ →L[ℝ] F)‖ ≤ (0 : ℝ)) hJ htJ huJ
     simpa only [zero_mul] using hle
   exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hz (norm_nonneg _)))

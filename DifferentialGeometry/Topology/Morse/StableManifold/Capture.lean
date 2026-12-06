@@ -233,7 +233,7 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
           exact GradientLikeStrip.flow_mem_of_posPart_eq_zero hr hyrm hv0 hu
         have hODE : ∀ u ∈ Icc (-T) 0, D.flow u (D.flow s z) ∈ (D.chart r hr).χ ''
             {w | morseNorm n w < D.rm r hr} :=
-          fun u hu => image_mono (fun w hw => lt_of_le_of_lt hw.1 hyrm) (hstay u hu.2)
+          fun u hu => image_mono (fun w hw => by exact lt_of_le_of_lt hw.1 hyrm) (hstay u hu.2)
         have hγ := GradientLikeStrip.hasDerivAt_symm_flow_Icc hr hODE
         have hγeq : ∀ u, u ≤ 0 → ∃ w, morseNorm n w ≤ morseNorm n y ∧
             posPart (D.chart r hr).hk w = 0 ∧
@@ -320,7 +320,7 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
     have h1 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
       (tendsto_order.1 hd.tendsto_slope).2 0 (by norm_num)
     have h2 : ∀ᶠ t in 𝓝[<] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-      h1.filter_mono (nhdsWithin_mono _ fun t (ht : t < 0) => ht.ne)
+      h1.filter_mono (nhdsLT_le_nhdsNE 0)
     obtain ⟨t, ht, ht0⟩ := (h2.and self_mem_nhdsWithin).exists
     have ht0' : t < 0 := ht0
     rw [slope_def_field, sub_zero, D.flow_zero] at ht

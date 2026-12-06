@@ -360,6 +360,7 @@ private theorem existsUnique_isometry_of_normalized_cover_data
     a.edist_eq x y
   have hbb (x y : M) : riemannianEDistOf h (bb x) (bb y) = riemannianEDistOf g x y :=
     b.edist_eq x y
+  have hb' : ContinuousMap.Homotopic u ⟨bb, b.continuous⟩ := hb
   have hfun : (bb : M → N) = (aa : M → N) := by
     let _ : PseudoMetricSpace M := gN.toPseudoMetricSpace
     let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
@@ -388,7 +389,7 @@ private theorem existsUnique_isometry_of_normalized_cover_data
         u x₀ eM eN
         (fun x r _ => by simpa only [projM, hgball, IsometryEquiv.coe_toHomeomorph] using hpball x r)
         (fun x r _ => by simpa only [projN, hhball, IsometryEquiv.coe_toHomeomorph] using hqball x r)
-        ρ heM hthick hno bNorm aNorm hb hu
+        ρ heM hthick hno bNorm aNorm hb' hu
     exact funext fun x => congrArg (fun f : M ≃ᵢ N => f x) hba
   apply IsometryEquiv.ext
   exact congrFun hfun

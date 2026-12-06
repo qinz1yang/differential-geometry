@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Mass
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 public section
 
@@ -329,7 +330,7 @@ theorem exists_testFormOn_covectorEuclideanNorm_sub_le : ∀ (P n : ℕ) (U V : 
     exists_contDiff_tsupport_subset (n := ⊤) (ball_mem_nhds (0 : EuclideanSpace ℝ (Fin P)) hδ)
   have hφnn : ∀ y, 0 ≤ φ y := fun y => (hφr (mem_range_self y)).1
   have hφint : 0 < ∫ y, φ y :=
-    hφd.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hφc (fun y => hφnn y)
+    hφd.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hφc (fun y => hφnn y)
       (hφ0.symm ▸ one_ne_zero : φ 0 ≠ 0)
   set ψ : EuclideanSpace ℝ (Fin P) → ℝ := fun y => (∫ z, φ z)⁻¹ * φ y with hψ_def
   have hψd : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ := contDiff_const.mul hφd

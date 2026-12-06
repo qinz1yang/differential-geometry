@@ -65,7 +65,6 @@ theorem immersionSecondFundamental_inner_mfderiv_eq_zero [I.Boundaryless] {m : �
     g.inner (F x) (immersionSecondFundamental U F g h x X Y)
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x Z) = 0 := by
   have hchart := immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn U F hF g h
-  try simp only [← immersionSecondFundamental_eq_chartSecondFundamentalForm]
   rw [hchart x X Y, ← mfderiv_restrict_open F U x]
   exact IsRiemannianIsometricImmersion.secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero
     himmersion x X Y Z

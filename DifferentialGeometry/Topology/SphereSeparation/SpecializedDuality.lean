@@ -6,6 +6,7 @@ public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.Topology.Category.TopCat.EpiMono
+public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality.Defs
 public import DifferentialGeometry.Topology.Simplex.Coordinates

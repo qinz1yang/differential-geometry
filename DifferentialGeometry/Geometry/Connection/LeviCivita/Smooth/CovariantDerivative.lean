@@ -108,7 +108,7 @@ instance leviCivitaConnection_contMDiffCovariantDerivative
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-  haveI : CompleteSpace E := FiniteDimensional.complete Real E
+  haveI : CompleteSpace E := FiniteDimensional.completeSpace Real E
   ⟨leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
     isOpen_univ⟩
 

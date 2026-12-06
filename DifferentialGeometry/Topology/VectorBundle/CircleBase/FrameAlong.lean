@@ -34,11 +34,11 @@ theorem contMDiffAt_along_add_smul {σ τ : (t : ℝ) → V t} {a b : ℝ → �
     (ha : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ a t₀) (hb : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ b t₀) :
     ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), a t • σ t + b t • τ t⟩ : TotalSpace F V)) t₀ := by
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨AddCircle.contMDiff_coe t₀, ?_⟩
   let e := trivializationAt F V ((t₀ : ℝ) : AddCircle (1 : ℝ))
-  have hσ' := (Bundle.contMDiffAt_totalSpace.mp hσ).2
-  have hτ' := (Bundle.contMDiffAt_totalSpace.mp hτ).2
+  have hσ' := (Bundle.contMDiffAt_totalSpace_iff.mp hσ).2
+  have hτ' := (Bundle.contMDiffAt_totalSpace_iff.mp hτ).2
   have hsum : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, F) ∞
       (fun t => a t • (e (⟨t, σ t⟩ : TotalSpace F V)).2 +
         b t • (e (⟨t, τ t⟩ : TotalSpace F V)).2) t₀ :=

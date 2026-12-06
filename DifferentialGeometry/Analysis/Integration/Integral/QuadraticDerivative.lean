@@ -8,6 +8,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 public section
 

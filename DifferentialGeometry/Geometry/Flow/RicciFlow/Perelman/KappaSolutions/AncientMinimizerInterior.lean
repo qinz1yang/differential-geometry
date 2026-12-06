@@ -28,7 +28,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
@@ -105,7 +105,7 @@ theorem solution_chartGramOp_spatial_fderiv_continuousOn_carrier
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (fun y : E => chartGramOp S.family p (z.1, y)) z.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rintro ⟨t, x⟩ ⟨ht, hx⟩
   have ht1 : t - 1 < b := (sub_lt_self t (by norm_num : (0 : ℝ) < 1)).trans_le ht
   have hslab : Icc (t - 2) b ⊆ D.carrier := by

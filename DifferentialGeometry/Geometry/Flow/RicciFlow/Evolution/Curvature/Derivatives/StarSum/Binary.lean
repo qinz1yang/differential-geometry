@@ -884,7 +884,7 @@ theorem e0Field_cost (S : SolutionOn (I := I) (M := M) D) (t : Real) :
       (StarSum2Cost.base 0 0 0 0 σD3))
       (StarSum2Cost.base 0 0 0 0 driftTermFourStarPermutation) using 1
   all_goals try norm_num
-  all_goals infer_instance
+  infer_instance
 
 section ComponentIdentity
 

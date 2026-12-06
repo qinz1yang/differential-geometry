@@ -140,8 +140,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -323,7 +323,7 @@ theorem contMDiff_collarField (R : ℝ) :
   have hR : ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent ∞
       (fun p : Circle × ℝ => (⟨p.2, collarBump R p.2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro p
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiff_snd p, ?_⟩
     convert hρ p using 1
     simp

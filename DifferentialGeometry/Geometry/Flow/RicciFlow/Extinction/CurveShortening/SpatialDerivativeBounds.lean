@@ -120,7 +120,7 @@ theorem exists_iteratedDeriv_comp_lift_bounds_on_Ico_of_curvature_le
   have hv := c.exists_iteratedDeriv_speed_bounds_on_Ico_of_curvature_le B haT hTb hc hcurv s has
   intro j
   apply c.exists_iteratedDeriv_comp_lift_bound B.family.metric B.smooth isCompact_Icc
-    B.regular (fun t ht => ⟨has.le.trans ht.1, ht.2.le.trans hTb⟩)
+    B.regular (fun t ht => by exact ⟨has.le.trans ht.1, ht.2.le.trans hTb⟩)
     (hc.smooth.mono (prod_mono_right hsub)) (fun x t ht => hc.immersed x t (hsub ht))
     f hf hT j
   exact fun i _ => hv i

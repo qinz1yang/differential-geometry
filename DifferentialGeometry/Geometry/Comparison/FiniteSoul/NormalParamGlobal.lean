@@ -32,7 +32,7 @@ theorem contMDiffAt_along_add {v w : ∀ x, TangentSpace I (b x)}
     (hv : ContMDiffAt J I.tangent m (fun x => (⟨b x, v x⟩ : TangentBundle I M)) x₀)
     (hw : ContMDiffAt J I.tangent m (fun x => (⟨b x, w x⟩ : TangentBundle I M)) x₀) :
     ContMDiffAt J I.tangent m (fun x => (⟨b x, v x + w x⟩ : TangentBundle I M)) x₀ := by
-  rw [contMDiffAt_totalSpace] at hv hw ⊢
+  rw [contMDiffAt_totalSpace_iff] at hv hw ⊢
   refine ⟨hv.1, (hv.2.add hw.2).congr_of_eventuallyEq ?_⟩
   set e := trivializationAt E (TangentSpace I) (b x₀)
   filter_upwards [hv.1.continuousAt.preimage_mem_nhds
@@ -43,7 +43,7 @@ theorem contMDiffAt_along_smul {f : X → ℝ} {v : ∀ x, TangentSpace I (b x)}
     (hf : ContMDiffAt J 𝓘(ℝ, ℝ) m f x₀)
     (hv : ContMDiffAt J I.tangent m (fun x => (⟨b x, v x⟩ : TangentBundle I M)) x₀) :
     ContMDiffAt J I.tangent m (fun x => (⟨b x, f x • v x⟩ : TangentBundle I M)) x₀ := by
-  rw [contMDiffAt_totalSpace] at hv ⊢
+  rw [contMDiffAt_totalSpace_iff] at hv ⊢
   refine ⟨hv.1, (hf.smul hv.2).congr_of_eventuallyEq ?_⟩
   set e := trivializationAt E (TangentSpace I) (b x₀)
   filter_upwards [hv.1.continuousAt.preimage_mem_nhds
@@ -53,7 +53,7 @@ theorem contMDiffAt_along_smul {f : X → ℝ} {v : ∀ x, TangentSpace I (b x)}
 theorem contMDiffAt_along_zero (hb : ContMDiffAt J I m b x₀) :
     ContMDiffAt J I.tangent m (fun x => (⟨b x, (0 : TangentSpace I (b x))⟩ : TangentBundle I M))
       x₀ := by
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hb, (contMDiffAt_const (c := (0 : E))).congr_of_eventuallyEq ?_⟩
   set e := trivializationAt E (TangentSpace I) (b x₀)
   filter_upwards [hb.continuousAt.preimage_mem_nhds

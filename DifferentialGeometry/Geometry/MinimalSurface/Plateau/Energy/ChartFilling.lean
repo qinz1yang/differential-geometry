@@ -273,7 +273,7 @@ theorem exists_disk_filling_in_chart_of_intrinsic_boundary_energy_lt
       have ht : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
         simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
       exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t ht
-    apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
+    apply lipschitzWith_of_nnNorm_deriv_le (fun t => (hd t).differentiableAt)
     intro t
     change ‖deriv c t‖ ≤ 2 * Real.pi
     rw [(hd t).deriv]

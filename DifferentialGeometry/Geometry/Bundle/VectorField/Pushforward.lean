@@ -153,7 +153,7 @@ theorem Diffeomorph.pushforward_contMDiff
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (Diffeomorph.pushforward Φ Y)) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [Diffeomorph.pushforward_eq_mpullback_symm (I := I) Φ Y]
   have hinv : ∀ x, (mfderiv I I (⇑Φ.symm) x).IsInvertible := by
     intro x

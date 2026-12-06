@@ -1769,7 +1769,7 @@ theorem riemannMixedKernelBilin_homSection_contMDiff (g₀ g₁ : SmoothRiemanni
   intro W
   have h_scalar := CurvatureCoefficientDifferenceJetTower.riemannLoweredScalar_global (I := I) g₀ g₁ Y.contMDiff W.contMDiff hp hq
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change riemannMixedKernelBilin (I := I) g₀ g₁ y (p y) (q y) (Y y) (W y) =

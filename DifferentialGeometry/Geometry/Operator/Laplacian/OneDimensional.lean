@@ -25,7 +25,7 @@ private def lineField : ContMDiffSection 𝓘(ℝ) ℝ ∞ (TangentSpace 𝓘(�
   toFun t := (NormedSpace.fromTangentSpace (𝕜 := ℝ) (v := t)).symm (1 : ℝ)
   contMDiff_toFun := by
     intro t
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simp only [trivializationAt_model_space_apply]
     exact contMDiffAt_const

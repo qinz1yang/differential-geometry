@@ -26,7 +26,7 @@ theorem tensor0SFamilyContinuousOnSet.of_open_cover
       (fun t (x : U i) => A t (x : M))) :
     tensor0SFamilyContinuousOnSet (I := I) s K A := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   choose idx hidx using hcover
   let N (x : M) : Set M := (U (idx x) : Set M) ∩
     (trivializationAt E (TangentSpace I) x).baseSet
@@ -79,7 +79,7 @@ theorem MetricFamilySmoothOn.of_open_cover
     {ι : Type*} (U : ι → Opens M) (hcover : ∀ x : M, ∃ i, x ∈ U i)
     (hg : ∀ i, MetricFamilySmoothOn D (fun t => (g t).restrictOpen (U i))) :
     MetricFamilySmoothOn D g := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro x v w
     obtain ⟨i, hxi⟩ := hcover x
@@ -106,7 +106,7 @@ theorem chartGramMatrix_joint_contMDiffOn_of_restrict_open_cover
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => chartGramMatrix (g p.1) x p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x).baseSet) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro x i j
   apply contMDiffOn_of_open_cover_prod U hcover
   intro k
@@ -138,7 +138,7 @@ theorem chartGramMatrix_joint_contMDiffOn_of_restrict_open_cover
     (hm.mono (prod_mono Subset.rfl (subset_univ _))) hv hw
   intro p hp
   have h := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at h
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
   exact h.2
 
 end DifferentialGeometry.Geometry.Curvature

@@ -12,9 +12,9 @@ import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Abel
@@ -63,7 +63,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -109,11 +109,11 @@ private theorem tensorProdWithCLM_field_contMDiff (m k : ℕ)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace (m + k) I z) x
         (tensorProdWithCLM (I := I) m k x (P x) (Q x))) := by
   intro x₀
-  rw [Bundle.contMDiffAt_section (F := Tensor0SBundle.Tensor0SModel (m + k) ℝ E)
+  rw [Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.Tensor0SModel (m + k) ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace (m + k) I z)]
-  have hP' := (Bundle.contMDiffAt_section (F := Tensor0SBundle.Tensor0SModel m ℝ E)
+  have hP' := (Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.Tensor0SModel m ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace m I z) x₀).mp (hP x₀)
-  have hQ' := (Bundle.contMDiffAt_section (F := Tensor0SBundle.Tensor0SModel k ℝ E)
+  have hQ' := (Bundle.contMDiffAt_section_iff (F := Tensor0SBundle.Tensor0SModel k ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace k I z) x₀).mp (hQ x₀)
   have h_combine : ContMDiffAt I 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (m + k) ℝ E) ∞
       (fun x => Bundle.continuousMultilinearMap.modelProductL (𝕜 := ℝ) (F := E) m k

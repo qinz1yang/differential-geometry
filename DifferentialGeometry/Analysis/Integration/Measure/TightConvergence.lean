@@ -7,6 +7,7 @@ public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Topology.Order.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 public section
 

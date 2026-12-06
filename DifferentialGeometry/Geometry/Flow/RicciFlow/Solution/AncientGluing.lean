@@ -29,7 +29,7 @@ theorem exists_ancient_solution_of_compatible_open_cover
       IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       ∀ n t, t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0 → (G t).restrictOpen (U n) = g n t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨G, hG⟩ := exists_metric_family_of_compatible_open_covers
     U (fun n => Icc (-((n + 1 : ℕ) : ℝ)) 0) (Iic 0) ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩ g (by
       intro t ht x

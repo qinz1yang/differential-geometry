@@ -56,7 +56,7 @@ theorem metricCurvatureOperatorRankAt_scaleMetric
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
     metricCurvatureOperatorRankAt (scaleMetric c hc g) x hdim =
       metricCurvatureOperatorRankAt g x hdim := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb⟩ := exists_orthonormalBasisAt g x hdim
   rw [metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
     (scaleMetric c hc g) x hdim _ (orthonormalBasisAt_scaleMetric c hc g x b hb),

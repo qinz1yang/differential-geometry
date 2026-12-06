@@ -45,7 +45,7 @@ theorem isSymmetric_fderiv_gradient (hf : ContDiffAt ℝ 2 f x) :
 theorem contMDiffAt_gradient_section (hf : ContDiffAt ℝ 2 f x) :
     ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1
       (fun y : E => (⟨y, (gradient f y : E)⟩ : TangentBundle 𝓘(ℝ, E) E)) x := by
-  erw [contMDiffAt_section]
+  erw [contMDiffAt_section_iff]
   simpa only [trivializationAt_model_space_apply] using!
     (contDiffAt_gradient hf).contMDiffAt
 

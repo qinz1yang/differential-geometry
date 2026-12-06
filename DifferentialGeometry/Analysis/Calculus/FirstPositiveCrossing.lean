@@ -237,7 +237,7 @@ theorem firstPositiveCrossing_congr_of_eqOn_Ioc_of_le {V₁ V₂ F : ℝ → ℝ
     refine le_csInf ⟨r₀, hmem.1⟩ fun x hx => ?_
     rcases le_or_gt x r₀ with hxr | hxr
     · exact csInf_le ⟨0, fun r hr => hr.1.1.le⟩ ⟨hx, hxr⟩
-    · exact (csInf_le ⟨0, fun r hr => hr.1.1.le⟩ hmem).trans hxr.le
+    · exact (csInf_le ⟨0, fun r hr => by exact hr.1.1.le⟩ hmem).trans hxr.le
   rw [key V₁ (fun _ _ _ => rfl), key V₂ (fun r hr hle => (hagree r hr hle).symm)]
 
 end DifferentialGeometry.Analysis

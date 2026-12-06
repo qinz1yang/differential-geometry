@@ -155,7 +155,7 @@ theorem exists_round_sphere_cover_and_volume_eq_of_constant_positive_sectional_c
       (Nat.card (FundamentalGroup M x₀)) hcard
     have htotal := congrArg (fun μ : Measure M => μ Set.univ) hm
     rw [Measure.map_apply hsl.contMDiff.continuous.measurable MeasurableSet.univ,
-      preimage_univ, Measure.smul_apply, smul_eq_mul] at htotal
+      preimage_univ, smul_apply, smul_eq_mul] at htotal
     rw [ENNReal.eq_div_iff (by exact_mod_cast Nat.ne_of_gt hpos) (ENNReal.natCast_ne_top _)]
     exact htotal.symm
   exact ⟨p, hsl, hsurj, hcover, hpull, hcard, hfinite, hpos, hvol⟩

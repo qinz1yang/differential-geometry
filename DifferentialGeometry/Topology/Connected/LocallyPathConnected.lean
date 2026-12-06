@@ -24,24 +24,24 @@ theorem LocallyPathConnectedSpace.exists_uniform_path_diameter {α : Type*} [Uni
     [CompactSpace α] [LocallyPathConnectedSpace α] {U : Set (α × α)} (hU : U ∈ 𝓤 α) :
     ∃ V ∈ 𝓤 α, ∀ x y : α, (x, y) ∈ V → ∃ γ : Path x y, ∀ t, (x, γ t) ∈ U := by
   obtain ⟨W, hW, hWsymm, hWU⟩ := comp_symm_mem_uniformity_sets hU
-  have hneigh : ∀ x : α, ∃ N : Set α, N ∈ 𝓝 x ∧ IsPathConnected N ∧ N ⊆ UniformSpace.ball x W := by
+  have hneigh : ∀ x : α, ∃ N : Set α, N ∈ 𝓝 x ∧ IsPathConnected N ∧ N ⊆ SetRel.ball W x := by
     intro x
     obtain ⟨N, ⟨hN, hNpath⟩, hNW⟩ :=
-      (path_connected_basis x).mem_iff.mp (UniformSpace.ball_mem_nhds x hW)
+      (path_connected_basis x).mem_iff.mp (SetRel.ball_mem_nhds x hW)
     exact ⟨N, hN, hNpath, hNW⟩
   choose N hNmem hNpath hNW using hneigh
   obtain ⟨V, hV, hVcover⟩ := lebesgue_number_lemma (K := (univ : Set α))
     (U := fun x => interior (N x)) isCompact_univ (fun x => isOpen_interior)
     (fun x _ => mem_iUnion.mpr ⟨x, mem_interior_iff_mem_nhds.mpr (hNmem x)⟩)
   refine ⟨V, hV, fun x y hxy => ?_⟩
-  obtain ⟨z, hz⟩ := hVcover x (mem_univ x)
-  have hxV : x ∈ UniformSpace.ball x V := UniformSpace.mem_ball_self x hV
-  have hxN : x ∈ N z := interior_subset (hz hxV)
-  have hyN : y ∈ N z := interior_subset (hz hxy)
+  obtain ⟨z, hz⟩ := hVcover y (mem_univ y)
+  have hyV : y ∈ SetRel.ball V y := SetRel.mem_ball.mpr (refl_mem_uniformity hV)
+  have hxN : x ∈ N z := interior_subset (hz hxy)
+  have hyN : y ∈ N z := interior_subset (hz hyV)
   obtain ⟨γ, hγ⟩ := (hNpath z).joinedIn x hxN y hyN
   refine ⟨γ, fun t => ?_⟩
-  have hxW : (x, z) ∈ W := SetRel.symm W (hNW z hxN)
-  have htW : (z, γ t) ∈ W := hNW z (hγ t)
+  have hxW : (x, z) ∈ W := hNW z hxN
+  have htW : (z, γ t) ∈ W := SetRel.symm W (hNW z (hγ t))
   exact hWU ⟨z, hxW, htW⟩
 
 theorem not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial {X : Type*}

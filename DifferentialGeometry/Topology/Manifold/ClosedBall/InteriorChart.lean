@@ -59,7 +59,8 @@ private theorem cellInsertion_contMDiffAt {x : EuclideanSpace ℝ (Fin (m + 1))}
     ((isSmoothEmbedding_closedCell_inclusion m).isImmersion.isImmersionAt
       (cellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
+  exact _root_.Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
+    (continuousAt_id.congr hi.symm)
 
 private theorem cellInsertion_injective_mfderiv {x : EuclideanSpace ℝ (Fin (m + 1))} (hx : ‖x‖ < 1) :
     Injective (mfderiv (𝓡 (m + 1)) (𝓡∂ (m + 1)) cellInsertion x) := by

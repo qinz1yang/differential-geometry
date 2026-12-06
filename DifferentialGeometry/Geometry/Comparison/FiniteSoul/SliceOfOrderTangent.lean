@@ -39,7 +39,7 @@ theorem sliceTangent_eq_comap_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (hx : x
     (himage : c.toPartialEquiv.IsImage S (A : Set E)) :
     sliceTangent I S x = Submodule.comap (mfderiv I 𝓘(ℝ, E) c x).toLinearMap
       (show Submodule ℝ (TangentSpace 𝓘(ℝ, E) (c x)) from A.direction) := by
-  have hclosed : IsClosed (A.direction : Set E) := A.direction.closed_of_finiteDimensional
+  have hclosed : IsClosed (A.direction : Set E) := A.direction.isClosed_of_finiteDimensional
   have hcdiff : MDifferentiableAt I 𝓘(ℝ, E) c x := c.mdifferentiableAt hk hxc
   have hxA : c x ∈ A := (himage.apply_mem_iff hxc).2 hx
   have hcx : c x ∈ c.target := c.toPartialEquiv.map_source hxc

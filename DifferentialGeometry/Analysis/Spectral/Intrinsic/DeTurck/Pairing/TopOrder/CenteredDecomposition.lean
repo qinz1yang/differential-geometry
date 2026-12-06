@@ -32,7 +32,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 
 omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] in

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

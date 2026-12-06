@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
 public import DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 public section
 

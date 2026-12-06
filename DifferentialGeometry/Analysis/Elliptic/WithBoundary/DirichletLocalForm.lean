@@ -70,7 +70,7 @@ theorem exists_local_dirichlet_bilinear_form_family
     (hcstat t i j).memLp_top_of_subset_isCompact hΩc hΩ.measurableSet subset_closure
   have hcjoint (i j) : ContinuousOn (fun p : ℝ × EuStd => c p.1 i j p.2) (J ×ˢ closure Ω) :=
     (((densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-      (fun p hp => htarget hp.2)).mul
+      (fun p hp => by exact htarget hp.2)).mul
         (invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
   have hcmeas (i j) : AEStronglyMeasurable (fun p : ℝ × EuStd => c p.1 i j p.2)
       ((volume.restrict J).prod (volume.restrict Ω)) := by
@@ -116,7 +116,7 @@ private theorem exists_uniform_density_inv_gram_sum_lower_bound
     densityOnEuclid q α p.2 * invGramOnEuclid (G.metric p.1) α i j p.2)
   have hAcont (i j) : ContinuousOn (fun p => A p i j) (J ×ˢ K) := by
     exact (((densityOnEuclid_contDiffOn q α).continuousOn.comp
-      continuous_snd.continuousOn (fun p hp => hKs hp.2)).mul
+      continuous_snd.continuousOn (fun p hp => by exact hKs hp.2)).mul
       ((invGramOnEuclid_family_continuousOn hG hJ α i j).mono
         (prod_mono Subset.rfl hKs)))
   have hApos (p : ℝ × EuStd) (hp : p ∈ J ×ˢ K) : (A p).PosDef :=

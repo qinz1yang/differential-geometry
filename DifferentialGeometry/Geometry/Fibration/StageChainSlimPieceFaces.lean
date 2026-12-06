@@ -119,7 +119,7 @@ theorem slim_boundary_eq
   have hopen := hrc.isOpen_inter_preimage hO (isOpen_Iio (a := (0 : ℝ)))
   have hyint : y ∈ interior (zspDomain P.toLocalChartFamily P.zero k C.E) := by
     rw [mem_interior]
-    exact ⟨_, fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyO, hry⟩
+    exact ⟨_, fun z hz => by exact ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyO, hry⟩
   exact hyM (interior_mono (subset_iUnion (fun k : P.zero.finite_centres.toFinset =>
     zspDomain P.toLocalChartFamily P.zero k C.E) k) hyint)
 

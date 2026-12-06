@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
@@ -71,7 +71,7 @@ theorem eSupNormOn_comp_continuousLinearMap_le
       ENNReal.ofReal_le_ofReal (L.le_opNorm (f x))
     _ = (‖L‖₊ : ENNReal) * ENNReal.ofReal ‖f x‖ := by
       rw [ENNReal.ofReal_mul (norm_nonneg L), ofReal_norm,
-        enorm_eq_nnnorm]
+        eNorm_eq_nnNorm]
     _ ≤ (‖L‖₊ : ENNReal) * eSupNormOn Set.univ f :=
       mul_le_mul_right
         (norm_le_eSupNormOn Set.univ f x (Set.mem_univ x)) _
@@ -139,8 +139,8 @@ theorem norm_boundedHolderSpaceMapLinearMap_le
     ((‖L‖₊ : ENNReal) * eHolderGauge alpha (boundedHolderSpaceFun f)).toReal at hreal
   change (eHolderGauge alpha (fun x => L (f x))).toReal ≤
     ‖L‖ * (eHolderGauge alpha (fun x => f x)).toReal
-  simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnnorm,
-    ofReal_norm, enorm_eq_nnnorm]
+  simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnNorm,
+    ofReal_norm, eNorm_eq_nnNorm]
     using hreal
 
 def boundedHolderSpaceMap (alpha : NNReal) (L : F →L[Real] G) :
@@ -426,7 +426,7 @@ theorem eHolderGauge_contDiffHolderSpaceFun_le
     rw [ENNReal.ofReal_le_coe]
     simpa using norm_contDiffHolderSpace_apply_le f x
   have hlip : LipschitzWith ‖f‖₊ (contDiffHolderSpaceFun f) := by
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · exact fun x ↦ (contDiffHolderSpace_hasFDerivAt
         k alpha hk f x).differentiableAt
     · intro x
@@ -481,7 +481,7 @@ theorem norm_contDiffHolderSpaceValueHolderLinearMap_le
   change (eHolderGauge alpha (contDiffHolderSpaceFun f)).toReal ≤
     3 * (eContDiffHolderGaugeOn k alpha Set.univ (contDiffHolderSpaceFun f)).toReal
   simp only [ENNReal.coe_mul, ENNReal.toReal_mul,
-    ENNReal.coe_toReal, coe_nnnorm, norm_contDiffHolderSpace_eq] at hreal
+    ENNReal.coe_toReal, coe_nnNorm, norm_contDiffHolderSpace_eq] at hreal
   norm_num at hreal
   exact hreal
 
@@ -529,7 +529,7 @@ theorem eHolderGauge_contDiffHolderSpaceFDeriv_le
       LinearIsometryEquiv.norm_map]
     exact contDiffHolderSpace_iteratedFDeriv_norm_le f hk x
   have hlip : LipschitzWith ‖f‖₊ (df : V → V →L[Real] F) := by
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · exact fun x ↦ (contDiffHolderSpaceFDeriv_hasFDerivAt
         k alpha hk f x).differentiableAt
     · intro x
@@ -592,7 +592,7 @@ theorem norm_contDiffHolderSpaceFDerivHolderLinearMap_le
     ((by omega : 1 ≤ 2).trans hk) f)).toReal ≤
       3 * (eContDiffHolderGaugeOn k alpha Set.univ (contDiffHolderSpaceFun f)).toReal
   simp only [ENNReal.coe_mul, ENNReal.toReal_mul,
-    ENNReal.coe_toReal, coe_nnnorm, norm_contDiffHolderSpace_eq] at hreal
+    ENNReal.coe_toReal, coe_nnNorm, norm_contDiffHolderSpace_eq] at hreal
   norm_num at hreal
   exact hreal
 
@@ -966,7 +966,7 @@ theorem eHolderGauge_parabolicC2HolderSpaceValue_le
   have hgauge : eParabolicC2HolderGaugeOn alpha Set.univ
       (parabolicC2HolderSpaceFun u) ≤ (‖u‖₊ : ENNReal) := by
     rw [eParabolicC2HolderGaugeOn_eq_ofReal_norm]
-    simp only [ofReal_norm, enorm_eq_nnnorm]
+    simp only [ofReal_norm, eNorm_eq_nnNorm]
     exact le_rfl
   have hsup : eSupNormOn Set.univ
       (fun p : ParabolicPoint V ↦ u p.time p.space) ≤
@@ -1012,7 +1012,7 @@ theorem norm_parabolicC2HolderSpaceValueLinearMap_le
   have hreal := ENNReal.toReal_mono ENNReal.coe_ne_top
     (eHolderGauge_parabolicC2HolderSpaceValue_le halpha u)
   simp only [ENNReal.coe_mul, ENNReal.toReal_mul,
-    ENNReal.coe_toReal, coe_nnnorm, norm_parabolicC2HolderSpace_eq] at hreal
+    ENNReal.coe_toReal, coe_nnNorm, norm_parabolicC2HolderSpace_eq] at hreal
   norm_num at hreal
   exact hreal
 
@@ -1041,7 +1041,7 @@ theorem eHolderGauge_parabolicSpatialJet_one_le
   have hgauge : eParabolicC2HolderGaugeOn alpha Set.univ
       (parabolicC2HolderSpaceFun u) ≤ (‖u‖₊ : ENNReal) := by
     rw [eParabolicC2HolderGaugeOn_eq_ofReal_norm]
-    simp only [ofReal_norm, enorm_eq_nnnorm]
+    simp only [ofReal_norm, eNorm_eq_nnNorm]
     exact le_rfl
   have hsup : eSupNormOn Set.univ
       (parabolicSpatialJet 1 (parabolicC2HolderSpaceFun u)) ≤
@@ -1094,7 +1094,7 @@ theorem norm_parabolicC2HolderSpaceSpatialJetOneLinearMap_le
   have hreal := ENNReal.toReal_mono ENNReal.coe_ne_top
     (eHolderGauge_parabolicSpatialJet_one_le halpha u)
   simp only [ENNReal.coe_mul, ENNReal.toReal_mul,
-    ENNReal.coe_toReal, coe_nnnorm, norm_parabolicC2HolderSpace_eq] at hreal
+    ENNReal.coe_toReal, coe_nnNorm, norm_parabolicC2HolderSpace_eq] at hreal
   norm_num at hreal
   exact hreal
 

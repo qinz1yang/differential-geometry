@@ -78,7 +78,7 @@ theorem norm_raisedKoszulOp_sub_le {B B₀ : F →L[ℝ] F →L[ℝ] ℝ} {c : �
     (hBB : ‖B - B₀‖ ≤ δ) (hδc : δ ≤ c / 2) {D D₀ : F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ}
     (hDD : ‖D - D₀‖ ≤ δ) (hD₀ : ‖D₀‖ ≤ M) :
     ‖raisedKoszulOp B D - raisedKoszulOp B₀ D₀‖ ≤ (3 / c + 3 * M / c ^ 2) * δ := by
-  have : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hc2 : 0 < c / 2 := by positivity
   have hB : ∀ u : F, c / 2 * ‖u‖ * ‖u‖ ≤ B u u := by
     intro u

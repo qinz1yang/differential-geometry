@@ -181,7 +181,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
     rw [← self_sdiff_frontier]
     exact ⟨hσρ.bijOn.mapsTo (hCsΔ S hS.1 hy), fun hx =>
       Set.disjoint_left.mp hS.2.2 hy ((hbdry y (hCsΔ S hS.1 hy)).mpr hx)⟩
-  have hC'fin : ((fun S => σρ '' S) '' Circ).Finite := (hfin.subset fun S hS => hS.1).image _
+  have hC'fin : ((fun S => σρ '' S) '' Circ).Finite := (hfin.subset fun S hS => by exact hS.1).image _
   have hC'ne : ((fun S => σρ '' S) '' Circ).Nonempty := by
     obtain ⟨S, hS, hSs⟩ := hcirc
     exact ⟨_, S, ⟨hS, hSs⟩, rfl⟩
@@ -307,7 +307,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
   set Pc' := closure (Pl \ Qc) with hPc'def
   have hPc'Pl : Pc' ⊆ Pl := closure_minimal sdiff_subset hPlcl
   have hPc'int : Disjoint Pc' (interior Qc) :=
-    ((Set.disjoint_left.mpr fun x hx hx' => hx'.2 (interior_subset hx)).closure_right
+    ((Set.disjoint_left.mpr fun x hx hx' => by exact hx'.2 (interior_subset hx)).closure_right
       isOpen_interior).symm
   have hPc'Qc : Pc' ∩ Qc = σρ '' c := by
     apply Subset.antisymm

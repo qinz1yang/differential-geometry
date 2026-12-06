@@ -24,8 +24,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Order.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
@@ -48,9 +48,9 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def bandPos : Set (ℝ × ℝ) := Icc (15 / 16 : ℝ) (17 / 16) ×ˢ Icc (0 : ℝ) 1
+noncomputable def bandPos : Set (ℝ × ℝ) := Icc (15 / 16 : ℝ) (17 / 16) ×ˢ Icc (0 : ℝ) 1
 
-def bandNeg : Set (ℝ × ℝ) := Icc (-1 / 16 : ℝ) (1 / 16) ×ˢ Icc (0 : ℝ) 1
+noncomputable def bandNeg : Set (ℝ × ℝ) := Icc (-1 / 16 : ℝ) (1 / 16) ×ˢ Icc (0 : ℝ) 1
 
 noncomputable def bandAffinePos : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
   ((8 : ℝ) • (LinearMap.fst ℝ ℝ ℝ).toAffineMap - AffineMap.const ℝ _ (13 / 2)).prod
@@ -81,7 +81,11 @@ theorem isPLHomeomorphOn_bandAffinePos :
     refine ⟨((s + 13 / 2) / 8, 1 - t),
       ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩,
         ⟨by linarith [ht.2], by linarith [ht.1]⟩⟩, ?_⟩
-    ext <;> dsimp [bandAffinePos] <;> ring
+    ext
+    · change 8 * ((s + 13 / 2) / 8) - 13 / 2 = s
+      ring
+    · change 1 - (1 - t) = t
+      ring
 
 theorem isPLHomeomorphOn_bandAffineNeg :
     IsPLHomeomorphOn (⇑bandAffineNeg) bandNeg seamRectNeg := by
@@ -102,7 +106,10 @@ theorem isPLHomeomorphOn_bandAffineNeg :
   · rintro ⟨s, t⟩ ⟨hs, ht⟩
     refine ⟨((s - 7 / 2) / 8, t),
       ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, ht⟩, ?_⟩
-    (ext <;> dsimp [bandAffineNeg]); ring
+    ext
+    · change 8 * ((s - 7 / 2) / 8) + 7 / 2 = s
+      ring
+    · rfl
 
 noncomputable def sheetPos : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   seamSheetPos ∘ ⇑bandAffinePos
@@ -231,7 +238,7 @@ private theorem coord_neg {x : EuclideanSpace ℝ (Fin 2)}
   have h := mem_image_seamWitnessPlane.mp hx
   exact ite_eq_right (by linarith [h.1.2])
 
-def faceRect : Set (ℝ × ℝ) :=
+noncomputable def faceRect : Set (ℝ × ℝ) :=
   (Icc (-1 / 4 : ℝ) (-1 / 16) ×ˢ Icc (0 : ℝ) 1) ∪
     (Icc (1 / 16 : ℝ) (15 / 16) ×ˢ Icc (0 : ℝ) 1) ∪
       (Icc (17 / 16 : ℝ) (5 / 4) ×ˢ Icc (0 : ℝ) 1)

@@ -102,7 +102,7 @@ theorem cyclic_shiftHom_range (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hη : ∀ γ : Γ, (poBoundaryMulAction hn).smul (γ : PO n 1) η = η) :
     IsCyclic (shiftHom hn Γ ξ hξ).range := by
   let : OrderTopology (Multiplicative ℝ) := inferInstanceAs (OrderTopology ℝ)
-  exact Subgroup.discrete_iff_cyclic.mpr (discrete_shiftHom_range hn Γ hΓ ξ η hne hξ hη)
+  exact Subgroup.isCyclic_iff_discreteTopology.mpr (discrete_shiftHom_range hn Γ hΓ ξ η hne hξ hη)
 
 theorem exists_finiteIndex_zpowers_of_finite_ker_cyclic_range
     {G G' : Type*} [Group G] [Group G'] (f : G →* G')
@@ -112,7 +112,7 @@ theorem exists_finiteIndex_zpowers_of_finite_ker_cyclic_range
     DifferentialGeometry.Group.isVirtuallyCyclic_of_finite_ker_of_isCyclic_range f
   obtain ⟨C, hC, hfi⟩ :=
     Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex G
-  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq C).mp hC
   exact ⟨a, by simpa [ha] using hfi⟩
 
 theorem exists_finiteIndex_zpowers_of_two_fixed (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
@@ -133,7 +133,7 @@ theorem exists_finiteIndex_zpowers_of_mulEquiv {G G' : Type*} [Group G] [Group G
   let : Group.IsVirtuallyCyclic G' :=
     Group.IsVirtuallyCyclic.of_injective e.symm.toMonoidHom e.symm.injective
   obtain ⟨C, hC, hfi⟩ := Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex G'
-  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq C).mp hC
   exact ⟨a, by simpa [ha] using hfi⟩
 
 theorem exists_finiteIndex_zpowers_of_finiteIndex_subgroup
@@ -144,7 +144,7 @@ theorem exists_finiteIndex_zpowers_of_finiteIndex_subgroup
     obtain ⟨a, ha⟩ := h
     exact ⟨Subgroup.zpowers a, inferInstance, ha⟩
   obtain ⟨C, hC, hfi⟩ := Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex H
-  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq C).mp hC
   have hfi' : (Subgroup.zpowers a).FiniteIndex := by simpa [ha] using hfi
   refine ⟨a, ⟨?_⟩⟩
   change (Subgroup.zpowers (H.subtype a)).index ≠ 0
@@ -160,7 +160,7 @@ theorem exists_finiteIndex_zpowers_subgroup {G : Type*} [Group G]
   let : Group.IsVirtuallyCyclic H :=
     Group.IsVirtuallyCyclic.of_injective H.subtype H.subtype_injective
   obtain ⟨C, hC, hfi⟩ := Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex H
-  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq C).mp hC
   exact ⟨a, by simpa [ha] using hfi⟩
 
 theorem exists_finiteIndex_zpowers_of_pair (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))

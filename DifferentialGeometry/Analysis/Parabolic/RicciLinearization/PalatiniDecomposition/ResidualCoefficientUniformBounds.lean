@@ -53,7 +53,7 @@ private lemma real_sixteen_K_bound {S S12 S34 W1 W2 W3 W4 K : ℝ}
     (hs : S ≤ 2 * S12 + 2 * S34) : S ≤ 16 * K := by
   linarith
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

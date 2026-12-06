@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -105,7 +106,7 @@ private theorem lift_velocity_mem_range_fderiv
     hslope.sub (het.tendsto_inv_smul_nhds_zero.mono_left nhdsWithin_le_nhds)
   rw [sub_zero] at hlim
   refine SetLike.mem_coe.mp <|
-    (LinearMap.range A.toLinearMap).closed_of_finiteDimensional.mem_of_tendsto hlim ?_
+    (LinearMap.range A.toLinearMap).isClosed_of_finiteDimensional.mem_of_tendsto hlim ?_
   filter_upwards [hγψ.filter_mono nhdsWithin_le_nhds] with t ht
   have hAt : t⁻¹ • (γ t - γ 0) - t⁻¹ • (ψ (c t) - ψ x₀ - A (c t - x₀)) =
       A (t⁻¹ • (c t - x₀)) := by

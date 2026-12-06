@@ -351,10 +351,10 @@ theorem BallChart.simplyConnectedSpace_iff_punctured
       B.continuous_toFun hopen
     let _ : Nonempty (CellBoundary 3) := ⟨CellAttachment.cellBoundaryThreeNorth⟩
     let _ : PathConnectedSpace (ClosedCell 3) := by
-      apply isPathConnected_iff_pathConnectedSpace.mp
+      apply (isPathConnected_iff_pathConnectedSpace
+        (F := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1})).mp
       have hcell : ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) =
           Metric.closedBall 0 1 := by ext x; simp
-      change IsPathConnected {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}
       rw [hcell]
       exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1).isPathConnected
         ⟨0, by simp⟩

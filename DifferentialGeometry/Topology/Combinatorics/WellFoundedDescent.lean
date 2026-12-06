@@ -12,7 +12,7 @@ theorem exists_measure_eq_zero_of_step {α : Type*} (m : α → ℕ) (P : α →
   have h : ∀ n, ∀ a, m a = n → P a → ∃ b, m b = 0 ∧ P b := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a haeq ha
       by_cases hzero : m a = 0
       · exact ⟨a, hzero, ha⟩

@@ -4,8 +4,8 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation

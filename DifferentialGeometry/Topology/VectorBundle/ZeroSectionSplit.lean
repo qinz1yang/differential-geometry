@@ -69,7 +69,7 @@ private theorem contMDiff_fibreInclusion (y : B) :
     ContMDiff 𝓘(ℝ, V y) (IB.prod 𝓘(ℝ, F)) ∞
       (fun v : V y => (⟨y, v⟩ : TotalSpace F V)) := by
   intro v
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_const, ?_⟩
   have he : y ∈ (trivializationAt F V y).baseSet := mem_baseSet_trivializationAt F V y
   have hf : (fun w : V y => (trivializationAt F V y ⟨y, w⟩).2) =

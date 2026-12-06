@@ -29,8 +29,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.ENNReal.Operations
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.Instances.Quotient
@@ -150,7 +150,7 @@ theorem riemannianVolumeMeasure_scaleTwoRoundProjectiveMetric_univ_eq :
       ENNReal.ofReal (4 * Real.pi) := by
   rw [volume_scaleMetric (I := 𝓡 2) (M := RealProjectivePlane) 2 (by norm_num)
       (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
-    finrank_euclideanSpace_fin, Measure.smul_apply, smul_eq_mul,
+    finrank_euclideanSpace_fin, smul_apply, smul_eq_mul,
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_roundProjectiveMetric_univ_eq,
     ← ENNReal.ofReal_pow (Real.sqrt_nonneg 2) 2, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]

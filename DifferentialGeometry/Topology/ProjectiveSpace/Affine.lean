@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

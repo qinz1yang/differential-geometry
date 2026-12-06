@@ -164,9 +164,11 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_manifold_pair_of_map_eq_one
       ext x
       exact (congrArg Subtype.val (hf x)).symm
     rw [heq]
-    change Path.Homotopic.Quotient.map a _ = .refl _
+    apply CategoryTheory.End.ext
+    change Path.Homotopic.Quotient.map a.toPath (d.comp f) = Path.Homotopic.Quotient.refl _
     rw [Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map d _ (FundamentalGroup.map f s a) = 1
+    change (FundamentalGroup.map d _ (FundamentalGroup.map f s a)).asHom =
+      (1 : FundamentalGroup R.space (d (f s))).asHom
     rw [hfn, map_one]
   refine ⟨a, ha, ?_⟩
   rcases hside with hn | hp
@@ -328,7 +330,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_boundary_component_kernel_of_
     rw [← frontier_space_eq_boundaryComplex_space_of_finrank hdim K hK] at h
     exact not_not.mp (fun hn => h.2 ⟨subset_closure h.1, hn⟩)
   have htwo := (hL.isTwoSided L hdim hLc).preimage_of_isInducing
-    _root_.Topology.IsInducing.subtypeVal (by
+    _root_.Topology.IsEmbedding.subtypeVal.isInducing (by
       rw [Subtype.range_val]
       exact subset_interior_iff_mem_nhdsSet.mp hLi)
   obtain ⟨c, hc⟩ := hK.exists_twoSidedCollar_of_interior_surface hL hLK

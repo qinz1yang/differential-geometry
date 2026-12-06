@@ -44,7 +44,7 @@ theorem poleRescaledFlowSeq_redLength_one
     (i : ℕ) (p x : F.M) :
     redLength ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S 0 p x 1 =
       redLength F.S b p x (tau i + b) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   change redLength (parabolicSolution F.S b (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) hbmem)
     0 p x 1 = _
   have h := redLength_parabolic F.S b (tau i + b)⁻¹ b (tau i + b)

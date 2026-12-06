@@ -162,7 +162,7 @@ def affineZeroLevelChart (p₀ p : {q : M // b q = 0}) :
   · exact (e.continuous.comp P.continuous).comp_continuousOn
       (Φ.contMDiffOn_invFun.continuousOn.comp continuous_subtype_val.continuousOn
         (fun q hq => hq))
-  · apply _root_.Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  · apply _root_.Topology.IsEmbedding.subtypeVal.continuousOn_iff.mpr
     exact Φ.contMDiffOn_toFun.continuousOn.comp
       (continuous_subtype_val.comp e.symm.continuous).continuousOn (fun z hz => hz)
 
@@ -518,13 +518,13 @@ def immersionPullbackMetric
           (mfderiv I J f x (W x))) := by
       intro x
       have hx := ht x
-      rw [contMDiffAt_totalSpace] at hx
+      rw [contMDiffAt_totalSpace_iff] at hx
       exact hx.2
     have hp : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => localPullInner (I := I) (J := J) g f x (Y x) (W x)) := by
       simpa only [localPullInner_apply] using hs
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine hp.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl

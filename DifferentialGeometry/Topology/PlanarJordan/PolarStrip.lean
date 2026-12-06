@@ -208,7 +208,7 @@ theorem exists_openPartialHomeomorph_contDiffOn_symm {f : Plane → Plane} {V : 
       (((fderiv ℝ f x).toContinuousLinearEquivOfDetNeZero (hdet x hx) : Plane ≃L[ℝ] Plane) :
         Plane →L[ℝ] Plane) x := by
     rw [ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero]
-    exact hfx.hasStrictFDerivAt (by simp)
+    exact hfx.hasStrictFDerivAt_fderiv (by simp)
   let T := hstrict.toOpenPartialHomeomorph f
   let Λ := T.restr V
   have hΛs : Λ.source = T.source ∩ V := by

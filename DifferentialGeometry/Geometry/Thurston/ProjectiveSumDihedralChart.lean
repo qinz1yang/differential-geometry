@@ -39,8 +39,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.Ray

@@ -23,10 +23,10 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.CStarAlgebra.Classes
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Order.Basic
-import all Mathlib.Data.Int.Star
+import all Mathlib.Algebra.Order.Star.Int
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas

@@ -106,7 +106,7 @@ private theorem boundaryHopf_deriv_nonneg_at_right_endpoint
   have huniq : UniqueDiffWithinAt Real (Set.Icc 0 a) 0 :=
     (uniqueDiffOn_Icc ha).uniqueDiffWithinAt (left_mem_Icc.mpr ha.le)
   have hderivWithin : derivWithin f (Set.Icc 0 a) 0 = d := by
-    exact (hderiv.mono fun _ hx => hx.1).derivWithin huniq
+    exact (hderiv.mono fun _ hx => by exact hx.1).derivWithin huniq
   have hlin :
       (fderivWithin Real f (Set.Icc 0 a) 0 : Real →L[Real] Real) (a - 0) =
         (a - 0) * derivWithin f (Set.Icc 0 a) 0 := by

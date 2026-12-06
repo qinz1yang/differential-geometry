@@ -725,7 +725,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_strong
   have hsmall' : (Aconst : ℝ) * R * (1 + T) +
       (Bconst : ℝ) * Real.sqrt T * Real.sqrt (1 + T) +
         (Cconst : ℝ) * Real.sqrt (1 + T) * (‖field₁‖ + ‖field₂‖) < 1 := by
-    simpa only [Aconst, Bconst, Cconst, NNReal.coe_mul, NNReal.coe_add, coe_nnnorm] using hsmall
+    simpa only [Aconst, Bconst, Cconst, NNReal.coe_mul, NNReal.coe_add, coe_nnNorm] using hsmall
   exact strongPair_eq_of_tame_vector hT hR hzero N Aconst Bconst Cconst htame
     force₁ force₂ u₁ u₂ field₁ field₂ htrace hlink₁.symm hlink₂.symm heq₁ heq₂
     hstate₁ hstate₂ hforce₁ hforce₂ hsmall'
@@ -1131,7 +1131,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_exists
         (‖m‖ * (Ca : ℝ) * ‖Q‖) * Real.sqrt (1 + (δ - 0)) *
           (‖timeL2.slice field₁ 0 δ le_rfl hδT‖ +
             ‖timeL2.slice field₂ 0 δ le_rfl hδT‖) < 1 := by
-    simpa only [NNReal.coe_mul, NNReal.coe_add, coe_nnnorm] using
+    simpa only [NNReal.coe_mul, NNReal.coe_add, coe_nnNorm] using
       hcontract 0 δ le_rfl hδT (by simpa only [sub_zero] using hδ.le)
         (by simpa only [sub_zero] using hδη)
   refine ⟨δ, hδ, hδT, ?_⟩

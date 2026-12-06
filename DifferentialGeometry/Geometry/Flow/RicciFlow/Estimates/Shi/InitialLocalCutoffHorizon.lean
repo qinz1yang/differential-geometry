@@ -38,7 +38,8 @@ private theorem initial_laplacian_bound
         {y : M | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal R}
         r (-1) (shiLocalClap (Module.finrank ℝ E) T R)
         (shiLocalCconn (Module.finrank ℝ E) T) (nablaRmSupWeight S) := by
-  have hlap := initialDistanceFlowLaplacianBound_of_metric_regular (Ksec := -1) S hS p hT
+  have hlap := initialDistanceFlowLaplacianBound_of_metric_regular (Ksec := -1)
+    (B := {y : M | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal R}) S hS p hT
     hslab hreg hgram hu (show 0 < R/2 by positivity)
   intro r hr
   rw [← shiLocalClap_eq (Module.finrank ℝ E) T R (show Real.sqrt (-(-1:ℝ)) = 1 by norm_num),

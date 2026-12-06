@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 @[expose] public section
 

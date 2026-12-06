@@ -70,7 +70,7 @@ theorem exists_gauge_with_fixed_ricci_generator
     intro p
     exact (hΦglobal p).clm_bundle_comp ((hι₀.comp contMDiff_snd) p)
   refine ⟨ι, hιinit, hιsmooth, ?_, ?_⟩
-  · let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  · let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     simpa only [ContinuousLinearMap.inverse_equiv] using
       hιsmooth.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
   · intro x v t

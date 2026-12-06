@@ -403,7 +403,7 @@ theorem contMDiff_associatedCovariantDerivativeOfLocalSections
       unfold tangentMap tangentMapWithin
       rw [mfderivWithin_of_mem_nhds (e.open_baseSet.mem_nhds hy)]
     have hc := (hD _).comp z ht'
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_proj (TangentSpace I), ?_⟩
     apply hc.congr_of_eventuallyEq
     filter_upwards [hopen.mem_nhds hz] with y hy

@@ -98,9 +98,9 @@ theorem contMDiff_boundaryAugmentedMap [Fintype ι] [Fintype κ]
       BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.comp hF
   have hpi : ContMDiff I 𝓘(ℝ, ∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) ∞
       (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed (B b p))) := by
-    refine contMDiff_pi_space.2 fun t => ?_
+    refine contMDiff_pi_module_iff.2 fun t => ?_
     rcases t with i | b
-    · exact contMDiff_pi_space.1 hFpi i
+    · exact contMDiff_pi_module_iff.1 hFpi i
     · exact planeBlockEmbed.contMDiff.comp (hB b)
   exact ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.comp hpi

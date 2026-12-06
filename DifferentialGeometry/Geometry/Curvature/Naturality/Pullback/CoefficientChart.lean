@@ -138,7 +138,7 @@ private theorem metricRm04StandardAt_chartPullbackMetric
       metricRm04StandardAt g (Φ (α : E)) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) a)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) b) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) c)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) d) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold 𝓘(ℝ, E) 1 M := IsManifold.of_le (n := ∞) (by decide)
   let V : TopologicalSpace.Opens M :=
     ⟨(Φ : E → M) '' ((sourceOpens Φ : TopologicalSpace.Opens E) : Set E),

@@ -19,7 +19,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def backwardFlowSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) :
     PointedFlowSeq.{u, uE, uH} (I := I) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact { D := ancientTimeInterval
           term := fun i => curvatureNormalizedFlow F rfl rfl (-tau i) (tau i)⁻¹
             (inv_pos.mpr (htau i)) (neg_nonpos.mpr (htau i).le) (q i) }

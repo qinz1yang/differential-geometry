@@ -256,7 +256,7 @@ theorem exists_thin_annulus_recovery_maps_in_compact_neighborhood
   choose v Lv hv hveq using fun n => exists_lipschitz_inner_disk_rescaling hfD (ha n).1 (ha n).2
   let u : ℕ → ℂ → F := fun n => periodicLoopCone p (hb n)
   let W : ℕ → ℂ → F := fun n => attachThinAnnulus (u n) (v n) T 1 (1 - a n)
-  have hTLip : LipschitzWith LT T := lipschitzWith_of_nnnorm_fderiv_le hT hLT
+  have hTLip : LipschitzWith LT T := lipschitzWith_of_nnNorm_fderiv_le hT hLT
   have hau (n : ℕ) : 0 < 1 - a n := sub_pos.mpr (ha n).2
   have hal (n : ℕ) : 1 - a n < 1 := by linarith [(ha n).1]
   have huLip (n : ℕ) : ∃ L : ℝ≥0, LipschitzWith L (u n) :=
@@ -450,7 +450,7 @@ theorem tendsto_annulus_energy_attachThinAnnulus_of_scaled_boundary_rates
     change 1 / (2 * h n) * D n + h n / 2 * J n = _
     ring
   have hTl : LipschitzWith (Real.toNNReal L) T := by
-    apply lipschitzWith_of_nnnorm_fderiv_le hT
+    apply lipschitzWith_of_nnNorm_fderiv_le hT
     intro x
     change ‖fderiv ℝ T x‖ ≤ _
     exact (hL x).trans (Real.le_coe_toNNReal L)

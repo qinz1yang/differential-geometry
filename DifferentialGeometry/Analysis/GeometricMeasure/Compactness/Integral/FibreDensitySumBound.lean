@@ -831,20 +831,20 @@ private theorem abs_firstVariation_le_mul_totalVariationMeasure :
   have hrep : W.isFirstVariationPolarRepresentation μ ν :=
     W.isFirstVariationPolarRepresentation_polarField hW
   have hfv : W.firstVariation X = -∫ x, inner ℝ (ν x) (X x) ∂μ := (hrep.2.2 T).2
-  rw [hfv, abs_neg, ← Real.enorm_eq_ofReal_abs]
+  rw [hfv, abs_neg, ← Real.eNorm_eq_ofReal_abs]
   calc ‖∫ x, inner ℝ (ν x) (X x) ∂μ‖ₑ ≤ ∫⁻ x, ‖inner ℝ (ν x) (X x)‖ₑ ∂μ :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ x, K.indicator (fun _ ↦ ENNReal.ofReal B) x ∂μ := by
         apply lintegral_mono_ae
         filter_upwards [hrep.2.1] with x hx
         by_cases hxK : x ∈ K
-        · rw [indicator_of_mem hxK, Real.enorm_eq_ofReal_abs]
+        · rw [indicator_of_mem hxK, Real.eNorm_eq_ofReal_abs]
           apply ENNReal.ofReal_le_ofReal
           have hb := norm_inner_le_norm (𝕜 := ℝ) (ν x) (X x)
           rw [Real.norm_eq_abs, hx, one_mul] at hb
           exact hb.trans (hXB x)
         · have hz : X x = 0 := image_eq_zero_of_notMem_tsupport fun h ↦ hxK (hXK h)
-          simp only [hz, inner_zero_right, enorm_zero, indicator_of_notMem hxK, le_refl]
+          simp only [hz, inner_zero_right, eNorm_zero, indicator_of_notMem hxK, le_refl]
     _ = ENNReal.ofReal B * μ K := lintegral_indicator_const hK.measurableSet _
 
 private theorem tangentialDivergence_smul_sub :

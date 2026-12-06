@@ -49,7 +49,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 private theorem range_restrict_eq {α : Type*} {β : Type*}
     {f : α → β} {p : α → Prop} {q : β → Prop} (H : ∀ x, p x → q (f x))
     (H' : ∀ x, q (f x) → p x) :
-    range (MapsTo.restrict f p q H) = Subtype.val ⁻¹' range f := by
+    range (MapsTo.restrict f {x | p x} {y | q y} H) = Subtype.val ⁻¹' range f := by
   ext y
   constructor
   · rintro ⟨x, rfl⟩
@@ -63,23 +63,25 @@ private theorem image_connectedComponent_restrict {α : Type*} {β : Type*}
     [TopologicalSpace α] [TopologicalSpace β] {f : α → β} (hf : IsEmbedding f)
     {p : α → Prop} {q : β → Prop} (H : ∀ x, p x → q (f x)) (H' : ∀ x, q (f x) → p x)
     (hcl : IsClopen (range f)) (z : Subtype p) :
-    MapsTo.restrict f p q H '' connectedComponent z =
-      connectedComponent (MapsTo.restrict f p q H z) := by
-  have hT : IsClopen (range (MapsTo.restrict f p q H)) := by
+    MapsTo.restrict f {x | p x} {y | q y} H '' connectedComponent z =
+      connectedComponent (MapsTo.restrict f {x | p x} {y | q y} H z) := by
+  have hT : IsClopen (range (MapsTo.restrict f {x | p x} {y | q y} H)) := by
     rw [range_restrict_eq H H']
     exact hcl.preimage continuous_subtype_val
-  let phi : Subtype p ≃ₜ ↥(range (MapsTo.restrict f p q H)) := (hf.restrict H).toHomeomorph
+  let phi : Subtype p ≃ₜ ↥(range (MapsTo.restrict f {x | p x} {y | q y} H)) :=
+    (hf.restrict (s := {x | p x}) (t := {y | q y}) H).toHomeomorph
   have h1 : phi '' connectedComponent z = connectedComponent (phi z) := by
     simpa [phi, connectedComponentIn_univ] using
       Homeomorph.image_connectedComponentIn phi (mem_univ z)
   have h3 : Subtype.val '' connectedComponent (phi z) =
-      connectedComponent (MapsTo.restrict f p q H z) := by
-    have hphi : (⟨MapsTo.restrict f p q H z, mem_range_self z⟩ :
-        ↥(range (MapsTo.restrict f p q H))) = phi z := Subtype.ext rfl
-    rw [← hT.connectedComponentIn_eq (x := MapsTo.restrict f p q H z) (mem_range_self z),
-      connectedComponentIn_eq_image (F := range (MapsTo.restrict f p q H))
-        (x := MapsTo.restrict f p q H z) (mem_range_self z), hphi]
-  have h4 : MapsTo.restrict f p q H '' connectedComponent z =
+      connectedComponent (MapsTo.restrict f {x | p x} {y | q y} H z) := by
+    have hphi : (⟨MapsTo.restrict f {x | p x} {y | q y} H z, mem_range_self z⟩ :
+        ↥(range (MapsTo.restrict f {x | p x} {y | q y} H))) = phi z := Subtype.ext rfl
+    rw [← hT.connectedComponentIn_eq (x := MapsTo.restrict f {x | p x} {y | q y} H z)
+        (mem_range_self z),
+      connectedComponentIn_eq_image (F := range (MapsTo.restrict f {x | p x} {y | q y} H))
+        (x := MapsTo.restrict f {x | p x} {y | q y} H z) (mem_range_self z), hphi]
+  have h4 : MapsTo.restrict f {x | p x} {y | q y} H '' connectedComponent z =
       Subtype.val '' (phi '' connectedComponent z) := by
     change (fun a : Subtype p => (phi a).1) '' connectedComponent z =
       Subtype.val '' (phi '' connectedComponent z)
@@ -311,7 +313,6 @@ def toCollaredGluing (G : BinaryCollaredGluing I M N) : CollaredGluing I (M ⊕ 
     subst hij
     cases b <;> cases c <;> simp only [Bool.cond_true, Bool.cond_false] at h ⊢
     all_goals first
-      | rfl
       | exact absurd h (BoundaryComponent.sumInl_ne_sumInr (I := I) G.left G.right)
       | exact absurd h.symm (BoundaryComponent.sumInl_ne_sumInr (I := I) G.left G.right)
   ε _ := G.ε

@@ -49,7 +49,7 @@ theorem contDiff_metric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
   apply ContMDiff.contDiff
   intro x
   have hs := g.contMDiff x
-  rw [contMDiffAt_section] at hs
+  rw [contMDiffAt_section_iff] at hs
   have heq : (fun y : E =>
       ((trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
         (fun y => TangentSpace 𝓘(ℝ, E) y →L[ℝ]

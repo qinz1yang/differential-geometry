@@ -22,7 +22,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.MeasureTheory.Function.L2Space
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -339,14 +339,14 @@ private lemma exp_convolution_derivative_identity
     have harg : HasDerivAt (fun r : ℝ => -lam * (t - r)) lam s := by
       convert ((hasDerivAt_const s t).sub (hasDerivAt_id s)).const_mul (-lam) using 1
       all_goals (try rfl)
-      all_goals ring
+      ring
     have hexp := harg.exp
     simpa [phi, mul_comm] using hexp
   have hprod : ∀ s : ℝ, HasDerivAt (fun r => phi r * h r)
       (lam * (phi s * h s) + phi s * dh s) s := by
     intro s
     convert (hphi_deriv s).mul (hderiv s) using 1
-    all_goals ring
+    ring
   have hfirst : Continuous (fun s => lam * (phi s * h s)) :=
     continuous_const.mul (hphi.mul hh)
   have hsecond : Continuous (fun s => phi s * dh s) := hphi.mul hdh

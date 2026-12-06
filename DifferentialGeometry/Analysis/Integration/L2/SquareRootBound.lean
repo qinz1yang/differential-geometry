@@ -20,7 +20,7 @@ theorem eLpNorm_two_le_sqrt_mul_of_sq_le_mul
     eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt C) * ENNReal.ofReal N := by
   have hpt_enn : ∀ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal (C * q x) := by
     intro x
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
     exact ENNReal.ofReal_le_ofReal (hpt x)
   have hsq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal (C * N ^ 2) := by
     rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq f hf]

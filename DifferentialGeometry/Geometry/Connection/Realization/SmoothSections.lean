@@ -45,7 +45,7 @@ theorem contMDiff_dual_apply_section
       (fun y => TotalSpace.mk' ℝ (E := _root_.Bundle.Trivial M ℝ) y (α y (Y y))) :=
     ContMDiff.clm_bundle_apply (b := id) hα hY
   intro y
-  exact (contMDiffAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ) y).mp (hap y)
+  exact (contMDiffAt_section_iff (F := ℝ) (E := _root_.Bundle.Trivial M ℝ) y).mp (hap y)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem contMDiff_mvfderiv_section (h : C^∞⟮I, M; ℝ⟯) :

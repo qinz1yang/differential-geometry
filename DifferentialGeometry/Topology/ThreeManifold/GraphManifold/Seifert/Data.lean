@@ -72,7 +72,7 @@ theorem euler_ne_zero_of_three_cones (d : SeifertData) (hclosed : d.ports = 0)
   have h := Analysis.sum_div_ne_zero_of_three_cones _ _ hp hcop hsum
   norm_num [Fin.sum_univ_three] at h
   norm_num [euler, hl, hn]
-  contrapose! h
+  contrapose h
   linarith
 
 theorem modelOf_eq_spherical_of_three_cones (d : SeifertData) (hclosed : d.ports = 0)

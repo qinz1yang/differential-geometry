@@ -1422,7 +1422,7 @@ theorem volume_bad_periodic_tube_centers_le :
       _ ≤ ∑' b : u, volume (closedBall (b : EuclideanSpace ℝ ι) (5 * r b)) :=
           measure_biUnion_le _ hcount _
       _ ≤ ∑' b : u, ENNReal.ofReal (10 ^ Fintype.card ι) * ENNReal.ofReal (r b ^ Fintype.card ι) :=
-          ENNReal.tsum_le_tsum fun b => hball b b.2
+          tsum_le_tsum fun b => hball b b.2
       _ = ENNReal.ofReal (10 ^ Fintype.card ι) * ∑' b : u, ENNReal.ofReal (r b ^ Fintype.card ι) :=
           ENNReal.tsum_mul_left
       _ ≤ ENNReal.ofReal (10 ^ Fintype.card ι) * ENNReal.ofReal M := by gcongr
@@ -1448,7 +1448,7 @@ theorem volume_bad_periodic_tube_centers_le :
   have hsum : (∑' b : u, ENNReal.ofReal (β * r b ^ Fintype.card ι)) * μ univ ≤ 1 * μ univ := by
     rw [← ENNReal.tsum_mul_right, one_mul]
     calc ∑' b : u, ENNReal.ofReal (β * r b ^ Fintype.card ι) * μ univ
-        ≤ ∑' b : u, μ (A b) := ENNReal.tsum_le_tsum fun b => (hr b (hu b.2)).2.2.le
+        ≤ ∑' b : u, μ (A b) := tsum_le_tsum fun b => (hr b (hu b.2)).2.2.le
       _ ≤ μ (⋃ b, A b) := tsum_meas_le_meas_iUnion_of_disjoint μ hAm hAd
       _ ≤ μ univ := measure_mono (subset_univ _)
   have h1 := (ENNReal.mul_le_mul_iff_left h0 (measure_ne_top μ univ)).1 hsum
@@ -1587,9 +1587,9 @@ theorem CurrentOn.exists_weak_limit_of_summable_increments : ∀ (N k : ℕ) (A 
       intro W _
       simp only [Int.natAbs_one, Nat.cast_one, one_mul]
       calc ∑' μ, (B (μ + ν)).massOn W ≤ ∑' μ, (B (μ + ν)).mass :=
-            ENNReal.tsum_le_tsum fun μ => (B (μ + ν)).massOn_mono (subset_univ W)
+            tsum_le_tsum fun μ => (B (μ + ν)).massOn_mono (subset_univ W)
         _ ≤ ∑' μ, (B μ).mass :=
-            ENNReal.tsum_comp_le_tsum_of_injective (add_left_injective ν) fun μ => (B μ).mass
+            tsum_comp_le_tsum_of_injective (add_left_injective ν) fun μ => (B μ).mass
         _ < ∞ := hB
     obtain ⟨S, hsum, hmass⟩ := DifferentialGeometry.Analysis.GeometricMeasure.Currents.exists_series_current N k univ isOpen_univ
       (fun μ => B (μ + ν)) (fun _ => 1) hfin
@@ -1927,7 +1927,7 @@ private theorem tailSmall : ∀ {N k : ℕ} (A : ℕ → CurrentOn (univ : Set (
 private theorem tsumGeomLe : ∀ (f : ℕ → ℝ≥0∞) (A : ℝ), 0 ≤ A →
       (∀ ν, f ν ≤ ENNReal.ofReal (A * (1 / 2) ^ ν)) → ∑' ν, f ν ≤ ENNReal.ofReal (2 * A) := by
     intro f A hA hf
-    calc ∑' ν, f ν ≤ ∑' ν, ENNReal.ofReal (A * (1 / 2 : ℝ) ^ ν) := ENNReal.tsum_le_tsum hf
+    calc ∑' ν, f ν ≤ ∑' ν, ENNReal.ofReal (A * (1 / 2 : ℝ) ^ ν) := tsum_le_tsum hf
       _ = ENNReal.ofReal (∑' ν, A * (1 / 2 : ℝ) ^ ν) :=
           (ENNReal.ofReal_tsum_of_nonneg (fun ν => by positivity)
             (summable_geometric_two.mul_left A)).symm
@@ -1975,11 +1975,11 @@ private theorem nbNull : ∀ (_hSL : (∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen
         ‖fderiv ℝ f x‖₊ ≤ 1 := by
       refine Eventually.of_forall fun x _ => ?_
       have h := norm_fderiv_le_of_lipschitz ℝ hf (x₀ := x)
-      rw [← NNReal.coe_le_coe, coe_nnnorm]
+      rw [← NNReal.coe_le_coe, coe_nnNorm]
       exact_mod_cast h
     cases m with
     | zero =>
-      convert measure_empty (μ := (volume : Measure ℝ))
+      convert measure_empty (μ := (volume : Measure ℝ)) using 2
       ext t
       simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and, not_not]
       intro _ j Y hj
@@ -2379,7 +2379,7 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
       ‖fderiv ℝ (fun x : Eucl (m + 1 + ℓ) => infDist x La) x‖₊ ≤ 1 := by
     refine Eventually.of_forall fun x _ => ?_
     have h := norm_fderiv_le_of_lipschitz ℝ hd_lip (x₀ := x)
-    rw [← NNReal.coe_le_coe, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact_mod_cast h
   obtain ⟨Sl, hSlice, hSlsupp, -, hSlmaj⟩ := hSL (m + 1 + ℓ) m univ isOpen_univ T
     (fun W _ => ⟨(T.massOn_mono (subset_univ W)).trans_lt hTm,
@@ -2420,7 +2420,7 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
         hSlmaj univ isOpen_univ subset_rfl 1 hfd a b hab _ (hrT _ hAm).1
       refine ⟨g, hgm, hgmaj, hgint.trans ?_⟩
       rw [ENNReal.coe_one, one_mul, (hrT _ hAm).2.2.1 univ isOpen_univ, univ_inter]
-      exact (measure_mono fun x hx => hx.2.2).trans (hμTlt _ (ha.trans hab) hb))
+      exact (measure_mono fun x hx => by exact hx.2.2).trans (hμTlt _ (ha.trans hab) hb))
     (fun a b hab => nbNull hSL (m + 1 + ℓ) m T hTbm (fun x => infDist x La)
       hd_lip rB (fun A hA => ⟨(hrB A hA).1, (hrBm A hA).le.trans (by
         rw [← hμBu]; exact measure_mono (subset_univ A)), (hrB A hA).2.2.2.1⟩) hR0 a b hab)

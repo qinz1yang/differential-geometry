@@ -77,7 +77,7 @@ theorem continuousOn_continuousMultilinearMapCoordChange
         (fun _ : Fin s => L) : MLF →L[𝕜] MLF)) := by
     have h_bound := (ContinuousMultilinearMap.compContinuousLinearMapMultilinear 𝕜
       (fun _ : Fin s => F) (fun _ : Fin s => F) 𝕜 :
-      MultilinearMap 𝕜 (fun _ : Fin s => F →L[𝕜] F)
+      MultilinearMap (RingHom.id 𝕜) (fun _ : Fin s => F →L[𝕜] F)
         (MLF →L[𝕜] MLF)).continuous_of_bound 1
       (fun f => by simp only [one_mul]; exact
         ContinuousMultilinearMap.norm_compContinuousLinearMapL_le (G := 𝕜) f)
@@ -300,7 +300,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensio
 local notation "MLF" s => ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜
 
 noncomputable instance multilinearMap_finiteDimensional (s : ℕ) :
-    FiniteDimensional 𝕜 (MultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) := by
+    FiniteDimensional 𝕜 (MultilinearMap (RingHom.id 𝕜) (fun _ : Fin s => F) 𝕜) := by
   have : Module.Finite 𝕜 F := inferInstance
   have : Module.Free 𝕜 F := inferInstance
   have : Module.Finite 𝕜 𝕜 := inferInstance
@@ -309,7 +309,7 @@ noncomputable instance multilinearMap_finiteDimensional (s : ℕ) :
 
 noncomputable instance continuousMultilinearMap_finiteDimensional (s : ℕ) :
     FiniteDimensional 𝕜 (MLF s) := by
-  have : FiniteDimensional 𝕜 (MultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
+  have : FiniteDimensional 𝕜 (MultilinearMap (RingHom.id 𝕜) (fun _ : Fin s => F) 𝕜) :=
     multilinearMap_finiteDimensional s
   exact FiniteDimensional.of_injective
     ContinuousMultilinearMap.toMultilinearMapLinear
@@ -411,17 +411,17 @@ theorem contMDiff_multilinearSection_iff_coord {d : ℕ}
   set Bb := continuousMultilinearMapBasis b s
   constructor
   · intro hf σ x₀
-    have hsec := (contMDiffAt_section x₀).mp hf.contMDiffAt
+    have hsec := (contMDiffAt_section_iff x₀).mp hf.contMDiffAt
     exact (LinearMap.toContinuousLinearMap (Bb.coord σ)).contMDiffAt.comp x₀ hsec
   · intro hcoord x₀
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     let g := fun x => (trivializationAt (MLF s)
         (_root_.Bundle.continuousMultilinearMap 𝕜 s F E) x₀ ⟨x, f x⟩).2
     change ContMDiffAt IB 𝓘(𝕜, MLF s) n g x₀
     rw [show g = fun x => Bb.equivFun.symm (Bb.equivFun (g x)) from
         funext fun x => (Bb.equivFun.symm_apply_apply (g x)).symm]
     exact (Bb.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt).comp x₀
-      (contMDiffAt_pi_space.mpr fun σ => hcoord σ x₀)
+      (contMDiffAt_pi_module_iff.mpr fun σ => hcoord σ x₀)
 
 end smooth
 

@@ -18,8 +18,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
@@ -337,7 +337,7 @@ theorem exists_ordinary_metric_time_jets_on_closed_interval
       ∀ q t, t ∈ Icc c b → ∀ x,
         B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (Module.finBasis ℝ E).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm

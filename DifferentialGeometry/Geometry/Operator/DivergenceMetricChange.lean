@@ -32,7 +32,7 @@ theorem divergence_riemannianVolumeDensity_smul
     divergence (leviCivitaConnection q)
       (fun y => riemannianVolumeDensity q h y • X y) x =
       riemannianVolumeDensity q h x * divergence (leviCivitaConnection h) X x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Z := Connection.sectionSmul (riemannianVolumeDensity q h) (riemannianVolumeDensity_contMDiff q h) X
   have hint (z : M) (hz : z ∈ I.interior M) :
       divergence (leviCivitaConnection q) Z z =

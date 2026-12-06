@@ -296,7 +296,7 @@ theorem exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_t
               (linearizedRicciConnectionDifferenceOrder1CoeffField
                 (I := IU) (M := MU) g₀ g₁)‖ ^ 2) ≤
             (B0 R + B1 R * A) ^ 2 := by
-  let : CompleteSpace EU := FiniteDimensional.complete ℝ EU
+  let : CompleteSpace EU := FiniteDimensional.completeSpace ℝ EU
   classical
   have hΛ0 : 0 ≤ Λ := le_trans (by norm_num) hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
@@ -419,7 +419,7 @@ theorem exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_t
           (I := IU) g₀ g₁)‖ ^ 2) ≤
       (15 * (Bc0 R + Bc1 R * A)) ^ 2 := by
     convert hkernel using 1
-    all_goals ring
+    ring
   rw [linearizedRicciConnectionDifferenceOrder1CoeffField_eq_ccOperatorFieldComp
     (I := IU) (M := MU) g₀ g₁]
   have hout := happ g₀ hEq hjet1 hjet2

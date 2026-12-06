@@ -268,7 +268,7 @@ private lemma eLpNorm_two_sq_eq_ofReal_integral_sq
   have h_sq_lintegral :
       (eLpNorm h 2 (volume.restrict Ω)) ^ 2 =
         ∫⁻ x, (‖h x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume.restrict Ω) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
       hh_l2.aestronglyMeasurable]
     have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
@@ -283,8 +283,8 @@ private lemma eLpNorm_two_sq_eq_ofReal_integral_sq
   rw [h_sq_lintegral]
   have h_pt : ∀ x : EE, (‖h x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (h x ^ 2) := by
     intro x
-    rw [← Real.enorm_eq_ofReal (sq_nonneg _)]
-    rw [show h x ^ 2 = h x * h x from by ring, enorm_mul]
+    rw [← Real.eNorm_eq_ofReal (sq_nonneg _)]
+    rw [show h x ^ 2 = h x * h x from by ring, eNorm_mul]
     rw [show (‖h x‖ₑ : ℝ≥0∞) ^ 2 = ‖h x‖ₑ * ‖h x‖ₑ from by ring]
   rw [lintegral_congr (fun x => h_pt x)]
   have h_sq_int : Integrable (fun x => h x ^ 2) (volume.restrict Ω) := by

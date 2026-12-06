@@ -61,11 +61,11 @@ theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 
     rw [← sub_div, abs_div, abs_of_pos hR, mul_div_assoc']
     exact div_lt_div_of_pos_right hA hR
   have hq : P / R / (ρ / R) = P / ρ := by
-    first | exact div_div_div_cancel_right₀ (a := P) (b := R) (c := ρ) hR.ne' | field_simp
+    field_simp
   have hT : A / R / (s / R) = A / s := by
     rcases eq_or_ne s 0 with h0 | h0
     · simp only [h0, zero_div, div_zero]
-    · first | exact div_div_div_cancel_right₀ (a := A) (b := R) (c := s) hR.ne' | field_simp
+    · field_simp
   have h := edgeHeight_quotient_value_lt (p := P / R) (B := A / R) hρR hS hB (by rwa [hq])
     (by rwa [hq]) hΔ hκ hϑ
   rwa [hq, hT] at h

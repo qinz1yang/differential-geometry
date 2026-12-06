@@ -171,7 +171,7 @@ theorem tensor_nonnegative_on_of_barrier_continuation
       have hz_le_y : z ≤ y := by
         dsimp [z]
         exact min_le_left y (t + delta)
-      have hzP : P z :=
+      have hzP : z ∈ P :=
         hslab z ⟨le_of_lt htz, hz_le_delta⟩
       exact ⟨z, hzP, htz, hz_le_y⟩
   intro t ht

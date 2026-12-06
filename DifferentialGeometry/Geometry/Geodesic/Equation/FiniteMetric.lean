@@ -310,7 +310,7 @@ theorem contMDiff_geodesicSpray {r : ℕ∞}
     ContMDiff I.tangent I.tangent.tangent r
       (fun p : TangentBundle I M =>
         (⟨p, g.geodesicSpray p⟩ : TangentBundle I.tangent (TangentBundle I M))) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro p
   let e := DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ p.proj
   let b := pullbackCoefficients g e.symm
@@ -330,7 +330,7 @@ theorem contMDiff_geodesicSpray {r : ℕ∞}
   have hsection : ContMDiffAt 𝓘(ℝ, E × E) 𝓘(ℝ, E × E).tangent r
       (fun z : E × E => (⟨z, V z⟩ : TangentBundle 𝓘(ℝ, E × E) (E × E)))
       (extChartAt I.tangent p p) := by
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     apply hVAt.contMDiffAt.congr_of_eventuallyEq
     filter_upwards with z

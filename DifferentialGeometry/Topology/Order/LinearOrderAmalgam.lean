@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Data.Fin.SuccPredOrder
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.SuccPred.Fin
+public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Tactic
 
 @[expose] public section

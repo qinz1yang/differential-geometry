@@ -665,7 +665,7 @@ private lemma rescaledSection_fiberCoord_contMDiffAt
   have hcoord0 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × ℝ =>
         (trivializationAt E (TangentSpace I) (V₀ p₀.2).proj (V₀ p.2)).2) p₀ :=
-    (Bundle.contMDiffAt_totalSpace.mp hbase).2
+    (Bundle.contMDiffAt_totalSpace_iff.mp hbase).2
   have hbp : (V₀ p₀.2).proj = γ p₀.2 := hproj p₀.2
   rw [hbp] at hcoord0
   have hcoeff : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
@@ -955,9 +955,9 @@ theorem expMapIntrinsic_variation_contMDiffAt_of_smallField
       rw [heq]
       exact hγ.comp contMDiff_snd
     intro p₀
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     have hVcomp₀ :=
-      (contMDiffAt_totalSpace (f := fun p : ℝ × ℝ => V₀ p.2)).1 (hVcomp p₀)
+      (contMDiffAt_totalSpace_iff (f := fun p : ℝ × ℝ => V₀ p.2)).1 (hVcomp p₀)
     refine ⟨hbaseDiff p₀, ?_⟩
     have hsmul := contMDiffAt_fst.smul hVcomp₀.2
     refine hsmul.congr_of_eventuallyEq ?_

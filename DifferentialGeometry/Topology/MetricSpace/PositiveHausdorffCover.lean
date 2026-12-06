@@ -66,8 +66,8 @@ theorem exists_cover_by_positive_radii_of_hausdorffMeasure_zero
   · simp only [ENNReal.ofReal_toReal (hρfinite _)]
     calc
       (∑' i, ρ i ^ s) ≤ ∑' i, (ediam (U i) ^ s + (b i : ENNReal)) :=
-        ENNReal.tsum_le_tsum hρpow
-      _ = (∑' i, ediam (U i) ^ s) + ∑' i, (b i : ENNReal) := ENNReal.tsum_add
+        tsum_le_tsum hρpow
+      _ = (∑' i, ediam (U i) ^ s) + ∑' i, (b i : ENNReal) := tsum_add
       _ ≤ ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) :=
         add_le_add hsum'.le hbsum.le
       _ = ENNReal.ofReal ε := by

@@ -52,7 +52,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
@@ -499,13 +499,13 @@ theorem exists_riemannPalatini_curvatureDecomposition_with_bounds
       rw [Real.sq_sqrt hsum_nn]
       linarith
     · intro i s hs
-      try dsimp only
+      dsimp only
       have h := henvC0 i s hs
       have hX : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
       nlinarith [mul_nonneg (hKwin_nn i) hX]
     · intro i s hs
-      try dsimp only
+      dsimp only
       have h := henvC2 i s hs
       have hX : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity

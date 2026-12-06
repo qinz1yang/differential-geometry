@@ -37,7 +37,7 @@ theorem edistOf_iInf
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
   change Manifold.riemannianEDist I x y = _
-  rw [Manifold.riemannianEDist]
+  rw [Manifold.riemannianEDist_def]
   refine iInf_congr fun γ => ?_
   refine iInf_congr fun hγ => ?_
   refine lintegral_congr fun t => ?_

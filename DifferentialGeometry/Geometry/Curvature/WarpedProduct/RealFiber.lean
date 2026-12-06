@@ -173,7 +173,7 @@ private theorem leviCivita_warped_real_productField
         (realProductField Y b) p v =
       ((leviCivitaConnection g) Y p.1 v.1 - (f p.1 * v.2 * b) • gradFun g f p.1,
         (b * mvfderiv I f p.1 v.1 + v.2 * mvfderiv I f p.1 (Y p.1)) / f p.1) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos
   apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq G
   intro w
@@ -299,7 +299,7 @@ theorem metricRm04StandardAt_warpedProduct_real_mixed [I.Boundaryless]
     (x : M) (r : ℝ) (u : TangentSpace I x) :
     metricRm04StandardAt (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos)
       (x, r) (u, 0) (0, 1) (0, 1) (u, 0) = -f x * hessFun g f x u u := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x u
   let U := realProductField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) 1

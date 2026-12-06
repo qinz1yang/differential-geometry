@@ -19,7 +19,7 @@ theorem contMDiff_tangentCoordinateIcc_symm
   have hinput : ContMDiff ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent ∞
       (fun q : Icc a b × ℝ => (⟨q.1.val, q.2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro q
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨(contMDiff_subtypeVal_Icc.comp contMDiff_fst) q, ?_⟩
     convert (contMDiff_snd (I := 𝓡∂ 1) (J := 𝓘(ℝ, ℝ)) (M := Icc a b) (N := ℝ) q) using 1
     simp only [mfld_simps]

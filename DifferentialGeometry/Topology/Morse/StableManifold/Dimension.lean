@@ -35,7 +35,7 @@ theorem isThin_forall_flow_ne_level (hf : MorseStrip I f a b) (D : GradientLikeS
     refine contDiff_pi.2 fun i => ?_
     by_cases h : (i : ℕ) < k ∧ (i : ℕ) < kdn
     · simp only [L, dite_eq_left h]
-      exact contDiff_apply ℝ ℝ (⟨i, h.2⟩ : Fin kdn)
+      exact contDiff_apply ℝ (fun _ => ℝ) (⟨i, h.2⟩ : Fin kdn)
     · simp only [L, dite_eq_right h]
       exact contDiff_const
   let e := crit.equivFin

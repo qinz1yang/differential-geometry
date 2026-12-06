@@ -285,7 +285,6 @@ theorem exists_forwardPhase_pastedDisk
     filter_upwards [hnull] with z hz
     have hne : ‖z‖ ≠ b := by
       simpa only [Metric.mem_sphere, dist_zero_right] using hz
-    apply propext
     simp only [Set.mem_sdiff, Metric.mem_closedBall, dist_zero_right, annulus, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hzb, hzr⟩

@@ -268,11 +268,10 @@ private theorem sphereCutCapMarking_ball_opposite :
       (B.sphereCapOrientationData.ball (0 : Fin 2)).opposite := by
   let B := sphereCutMixedBoundary c hs hd hI E hE havoid
   let ballPreconnected : PreconnectedSpace (ClosedCell 3) := by
-    apply Subtype.preconnectedSpace
     have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) := by
       simpa only [Metric.closedBall, dist_zero_right] using
         (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ))
-    exact hconv.isPreconnected
+    exact Subtype.preconnectedSpace hconv.isPreconnected
   let z : ClosureSphere.{u} := Classical.choice inferInstance
   let p : ClosureSphere.{u} × ℝ := (z, -1 / 2)
   have hp : p ∈ MixedBoundaryCertificate.sphereCapBallTransition.source := by

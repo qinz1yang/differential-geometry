@@ -25,7 +25,7 @@ theorem SmoothRiemannianMetric.exists_sqrt_inner_le_of_compact
   have hc : Continuous fun m : M => g.inner m (V m) (V m) := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
     have hpx := happ x
-    rw [Bundle.contMDiffAt_totalSpace] at hpx
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hpx
     exact hpx.2.continuousAt
   obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn
     (Real.continuous_sqrt.comp hc).continuousOn

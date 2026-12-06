@@ -19,7 +19,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.OrdConnected
 import all Mathlib.Order.Notation
@@ -1204,7 +1204,7 @@ private theorem exists_stage_family_step
       (Kβ ∩ Ioo (H.regularizedStageStart T u i.castSucc) (H.regularizedStageEnd T v i.castSucc)) := by
     intro z hz
     apply IsLRegularizedGeodesicOn.congr_metric (by simpa only [hstart] using hβgeo z hz)
-      (fun r hr => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.castSucc hr.2)
+      (fun r hr => by exact H.mapsTo_regularizedStage_Ioo_Ioo T u v i.castSucc hr.2)
     intro r _
     rw [hGmetric]
     simp only [jo, stageMetric, Fin.lastCases_castSucc]
@@ -1212,7 +1212,7 @@ private theorem exists_stage_family_step
       (Kδ ∩ Ioo (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ)) := by
     intro z hz
     apply IsLRegularizedGeodesicOn.congr_metric (by simpa only [hend] using hδgeo z hz)
-      (fun r hr => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.succ hr.2)
+      (fun r hr => by exact H.mapsTo_regularizedStage_Ioo_Ioo T u v i.succ hr.2)
     intro r _
     exact (hG₁ _).trans (hGmetric jn _).symm
   have hδuniform : ∀ᶠ r in 𝓝 (H.regularizedStageStart T u i.succ),

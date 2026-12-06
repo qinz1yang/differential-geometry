@@ -239,7 +239,7 @@ theorem isPathConnected_level_diff_thin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) 
     have hpr_cd : ContDiff ℝ 1 pr := by
       apply contDiff_pi.2
       intro j
-      exact contDiff_apply ℝ ℝ (i₀.succAbove j)
+      exact contDiff_apply ℝ (fun _ => ℝ) (i₀.succAbove j)
     have hpr_e : ∀ y, pr (e y) = y := fun y => Fin.removeNth_insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) y
     have he_ball : ∀ y ∈ Metric.ball (0 : Fin m → ℝ) δ, e y ∈ Metric.ball (0 : Fin (m + 1) → ℝ) δ := by
       intro y hy
@@ -861,7 +861,8 @@ theorem exists_smooth_level_family (hf : MorseStrip I f a b)
   set O' : Set (M × M) :=
     {q | f q.1 ≠ c} ∪ {q | q.2 ∈ D.regularFlowDomain c ∧ (q.1, D.π c q.2) ∈ O} with hO'def
   have hO' : IsOpen O' := by
-    refine IsOpen.union ?_ (IsOpen.inter ?_ ?_)
+    refine IsOpen.union ?_ (IsOpen.inter (s := {q : M × M | q.2 ∈ D.regularFlowDomain c})
+      (t := {q : M × M | (q.1, D.π c q.2) ∈ O}) ?_ ?_)
     · exact isOpen_ne_fun (hfs.continuous.comp continuous_fst) continuous_const
     · exact (D.isOpen_regularFlowDomain hfs.continuous c).preimage continuous_snd
     · exact hO.preimage (continuous_fst.prodMk ((D.continuous_π hfs c).comp continuous_snd))

@@ -76,7 +76,7 @@ theorem localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTrans
     exact ⟨e, hex, hhom, ThreeManifold.localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
 
 def realizationSet (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (z : Topology.IntegralHomology M 3) : Set M :=
-  fun x => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x
+  {x | DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x}
 
 theorem localClassRealizationLocallyConstant_iff_forall_isClopen
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
@@ -85,40 +85,40 @@ theorem localClassRealizationLocallyConstant_iff_forall_isClopen
   classical
   constructor
   · intro h z
-    have hf : IsLocallyConstant (fun x => realizationSet o z x) :=
-      (IsLocallyConstant.iff_exists_open (fun x => realizationSet o z x)).2 fun x => by
+    have hf : IsLocallyConstant (fun x => x ∈ realizationSet o z) :=
+      (IsLocallyConstant.iff_exists_open (fun x => x ∈ realizationSet o z)).2 fun x => by
         obtain ⟨U, hU, hxU, hconst⟩ := h z x
         exact ⟨U, hU, hxU, fun y hy => propext (hconst y hy)⟩
-    have hset : realizationSet o z = {x | realizationSet o z x = True} := by
+    have hset : realizationSet o z = {x | (x ∈ realizationSet o z) = True} := by
       ext x
-      change realizationSet o z x ↔ realizationSet o z x = True
+      change x ∈ realizationSet o z ↔ (x ∈ realizationSet o z) = True
       exact ⟨fun h => eq_true_intro h, fun h => by rw [h]; exact trivial⟩
     rw [hset]
     exact hf.isClopen_fiber True
   · intro h z x
-    have hf : IsLocallyConstant (fun x => realizationSet o z x) := by
+    have hf : IsLocallyConstant (fun x => x ∈ realizationSet o z) := by
       rw [IsLocallyConstant.iff_isOpen_fiber]
       intro y
-      change IsOpen {x | realizationSet o z x = y}
+      change IsOpen {x | (x ∈ realizationSet o z) = y}
       by_cases hy : y
       · have hy' : y = True := propext ⟨fun _ => trivial, fun _ => hy⟩
-        have hset : {x | realizationSet o z x = y} = realizationSet o z := by
+        have hset : {x | (x ∈ realizationSet o z) = y} = realizationSet o z := by
           ext x
-          change realizationSet o z x = y ↔ realizationSet o z x
+          change (x ∈ realizationSet o z) = y ↔ x ∈ realizationSet o z
           rw [hy']
           exact ⟨fun h => by rw [h]; exact trivial, fun h => eq_true_intro h⟩
         rw [hset]
         exact (h z).isOpen
       · have hy' : y = False := propext ⟨fun h => absurd h hy, fun h => False.elim h⟩
-        have hset : {x | realizationSet o z x = y} = (realizationSet o z)ᶜ := by
+        have hset : {x | (x ∈ realizationSet o z) = y} = (realizationSet o z)ᶜ := by
           ext x
-          change realizationSet o z x = y ↔ ¬ realizationSet o z x
+          change (x ∈ realizationSet o z) = y ↔ x ∉ realizationSet o z
           rw [hy']
           exact ⟨fun h hx => by rw [h] at hx; exact hx, fun hx => eq_false_intro hx⟩
         rw [hset]
         exact (h z).isClosed.isOpen_compl
     obtain ⟨U, hU, hxU, hconst⟩ :=
-      (IsLocallyConstant.iff_exists_open (fun x => realizationSet o z x)).1 hf x
+      (IsLocallyConstant.iff_exists_open (fun x => x ∈ realizationSet o z)).1 hf x
     exact ⟨U, hU, hxU, fun y hy => Iff.of_eq (hconst y hy)⟩
 
 end DifferentialGeometry.Topology.ThreeManifold

@@ -29,7 +29,10 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
@@ -147,11 +150,11 @@ noncomputable def tensorRSFieldApplyInput
   refine ⟨tensorRSFieldApplyInputFun (𝕜 := 𝕜) (E := E) (H := H)
     (I := I) (M := M) (r := r) (s := s) (fun x => T x) (fun x => θ x), ?_⟩
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have hT := T.contMDiff x₀
-  rw [contMDiffAt_section] at hT
+  rw [contMDiffAt_section_iff] at hT
   have hθ := θ.contMDiff x₀
-  rw [contMDiffAt_section] at hθ
+  rw [contMDiffAt_section_iff] at hθ
   have hcombine :
       ContMDiffAt I 𝓘(𝕜, Tensor0SModel s 𝕜 E) n
         (fun x : M =>

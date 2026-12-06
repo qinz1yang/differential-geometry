@@ -107,7 +107,7 @@ theorem cyl2_chartGram_contDiffOn (x : SpatialNeckCylinder)
       ContDiffOn ℝ ∞ (fun q : (ℝ × ℝ) × (EuclideanSpace ℝ (Fin 2) × ℝ) =>
         chartGramOnE (cylFam σ₀) x i j q.2) ((Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)) ×ˢ V) :=
     ((cylFam_chartGram_contDiffOn x i j).comp
-      ((contDiff_const.prodMk contDiff_snd).contDiffOn) (fun q hq => ⟨h0, hq.2⟩)).congr
+      ((contDiff_const.prodMk contDiff_snd).contDiffOn) (fun q hq => by exact ⟨h0, hq.2⟩)).congr
       fun _ _ => rfl
   have hA : ContDiff ℝ ∞ (fun q : (ℝ × ℝ) × (EuclideanSpace ℝ (Fin 2) × ℝ) =>
       2 * (2 * (1 - q.1.1)) - q.1.2) := by fun_prop
@@ -136,7 +136,7 @@ theorem cyl2_metricDerivNorm_continuousOn (r : ℕ) :
     have hg : ContDiff ℝ ∞ (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) ×
         (EuclideanSpace ℝ (Fin 2) × ℝ) => (f q.1, q.2)) :=
       (hf.comp contDiff_fst).prodMk contDiff_snd
-    exact (hc.comp hg.contDiffOn (fun q hq => ⟨hfA q.1 hq.1, hq.2⟩)).congr fun _ _ => rfl
+    exact (hc.comp hg.contDiffOn (fun q hq => by exact ⟨hfA q.1 hq.1, hq.2⟩)).congr fun _ _ => rfl
   have hlocal : ∀ x ∈ (univ : Set SpatialNeckCylinder),
       ∃ V : Set (EuclideanSpace ℝ (Fin 2) × ℝ), IsOpen V ∧
         extChartAt SpatialNeckCylinderModel x x ∈ V ∧

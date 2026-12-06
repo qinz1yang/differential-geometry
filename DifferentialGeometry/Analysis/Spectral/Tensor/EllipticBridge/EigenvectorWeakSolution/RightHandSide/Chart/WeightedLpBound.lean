@@ -24,7 +24,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -918,7 +918,7 @@ theorem eigenvectorChartRHS_eLpNorm_le_uniform
       g r s i α P₀]
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (i.fst.val)⁻¹
       (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀)
-    rw [Real.enorm_of_nonneg hμ_inv_nn] at h
+    rw [Real.eNorm_of_nonneg hμ_inv_nn] at h
     exact h
   rw [h_smul_eq]
   have h_step :

@@ -1914,7 +1914,7 @@ theorem exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le
   rw [tensorPouSobolevHsNorm_eq, tensorPouSobolevHsNorm_eq]
   apply hsqrt
   rw [← ENNReal.tsum_mul_left]
-  exact ENNReal.tsum_le_tsum (hC T)
+  exact tsum_le_tsum (hC T)
 
 end RawConnLapOrderDrop
 

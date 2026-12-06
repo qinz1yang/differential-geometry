@@ -161,7 +161,7 @@ theorem lintegral_image_le_lintegral_paramDensity_mul
       lintegral_iUnion_le _ _
     _ ≤ ∑' n, ∫⁻ x in P n, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)
         ∂(modelHaar (E := E)) :=
-      ENNReal.tsum_le_tsum fun n =>
+      tsum_le_tsum fun n =>
         lintegral_image_le_of_injOn (I := I) g hU (hPmeas n) ((hPK n).trans hKU) hf
           (hPinj n) φ
     _ = ∫⁻ x in ⋃ n, P n, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)

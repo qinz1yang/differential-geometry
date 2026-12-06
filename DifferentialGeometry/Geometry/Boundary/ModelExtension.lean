@@ -63,8 +63,8 @@ theorem exists_contDiffOn_extension_of_model
     exact ⟨hpW, neg_neg_of_pos hρ, hρ⟩
   let g : E → F := fun z ↦ gext (e.symm z).2 (e.symm z).1
   have hg : ContDiffOn ℝ ∞ g V := by
-    exact hgext.comp ((hi.mono (fun z hz ↦ hz.1.1)).snd.prodMk
-      (hi.mono (fun z hz ↦ hz.1.1)).fst)
+    exact hgext.comp ((hi.mono (fun z hz ↦ by exact hz.1.1)).snd.prodMk
+      (hi.mono (fun z hz ↦ by exact hz.1.1)).fst)
       (fun z hz ↦ ⟨mem_univ _, hWW₀ hz.1.2.1⟩)
   refine ⟨V, hV, hyV, fun z hz ↦ hz.2, g, hg, ?_⟩
   intro z hz

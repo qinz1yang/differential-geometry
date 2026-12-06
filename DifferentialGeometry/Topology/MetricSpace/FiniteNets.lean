@@ -5,6 +5,7 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
 public section
 

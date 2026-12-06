@@ -139,13 +139,13 @@ def immersionInducedMetric [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M
           (mfderiv I J f x (Y x)) (mfderiv I J f x (W x))) := by
       intro x
       have hat := htotal x
-      rw [contMDiffAt_totalSpace] at hat
+      rw [contMDiffAt_totalSpace_iff] at hat
       exact hat.2
     have hpull : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => localPullInner (I := I) (J := J) g f x (Y x) (W x)) := by
       simpa only [localPullInner_apply] using hscalar
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine hpull.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl

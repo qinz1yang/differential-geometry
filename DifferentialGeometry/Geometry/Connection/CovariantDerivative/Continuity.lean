@@ -64,7 +64,7 @@ theorem continuousOn_covDerivAlong_of_contMDiff
     have h := (contMDiffAt_extChartAt (I := I) (x := α t) (n := 2)).comp t halphaAt
     exact contMDiffAt_iff_contDiffAt.mp h
   have hrep2 : ContDiffAt Real 2 rep t := by
-    have hcoord := (Bundle.contMDiffAt_totalSpace.mp hYAt).2
+    have hcoord := (Bundle.contMDiffAt_totalSpace_iff.mp hYAt).2
     have hcoord' : ContDiffAt Real 2
         (fun s : Real ↦ (e (TotalSpace.mk' E (α s) (Y s))).2) t :=
       contMDiffAt_iff_contDiffAt.mp hcoord

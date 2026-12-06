@@ -85,7 +85,7 @@ theorem exists_mem_frontier_of_mem_boundary_disk {B P R : Set E3} (hB : IsPLBall
   have hBc : IsClosed B := hB.isPolyhedron.isClosed
   have hyP : y ∈ P := by
     rw [← hq.image_eq]
-    exact image_mono (fun x hx => hx.1) hy
+    exact image_mono (fun x hx => by exact hx.1) hy
   constructor
   · have hcl : y ∈ closure (P \ q '' stdSimplexBoundary 2) := by
       rw [hq.closure_sdiff_image_stdSimplexBoundary (n := 1)]

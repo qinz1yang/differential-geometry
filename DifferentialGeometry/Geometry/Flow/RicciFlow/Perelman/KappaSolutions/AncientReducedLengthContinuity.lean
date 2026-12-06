@@ -70,7 +70,7 @@ private theorem redLength_curvatureNormalizedSolution_one
     {T : ℝ} (hT : T ∈ ancientTimeInterval.carrier) (p q : F.M) (tau : ℝ) :
     redLength (curvatureNormalizedSolution F.S T 1 zero_lt_one hT) 0 p q tau =
       redLength F.S T p q tau := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hd (gamma : ℝ → F.M) (s : ℝ) :
       lDensity (curvatureNormalizedSolution F.S T 1 zero_lt_one hT) 0 gamma s =
         lDensity F.S T gamma s := by
@@ -87,7 +87,7 @@ private theorem continuousOn_redLength_space_time_of_scalar_ne_zero
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {T : ℝ} (hT : T ≤ 0) (x : F.M) (hx : F.S.scalar T x ≠ 0) (p : F.M) :
     ContinuousOn (fun z : ℝ × F.M => redLength F.S T p z.2 z.1) (Ioi 0 ×ˢ univ) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq T 1 zero_lt_one hT x
   have hG : IsAncientKappaSolution kappa G :=
     isAncientKappaSolution_curvatureNormalizedFlow_of_scalar_ne_zero

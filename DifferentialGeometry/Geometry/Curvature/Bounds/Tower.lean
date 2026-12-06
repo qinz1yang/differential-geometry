@@ -97,7 +97,7 @@ theorem sqrt_normSq0S_ricCovTower_le_curvDerivNorm
     (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     Real.sqrt (normSq0S g x (2 + m) (ricCovTower g g m x)) ≤
       Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) * curvDerivNorm m g x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hric : ricCovTower (I := I) g g m =
       iterCov (I := I) g 2
         (DifferentialGeometry.Tensor.RSTensor.metricTraceCovariantFourField

@@ -245,7 +245,7 @@ theorem connectedSumLeftFactorHom_eq_inverseBallDeletion_then_inclusion
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -289,7 +289,7 @@ theorem connectedSumRightFactorHom_eq_inverseBallDeletion_then_inclusion
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -325,7 +325,7 @@ theorem fundamentalGroupEquiv_connectedSum_comp_left
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -364,7 +364,7 @@ theorem fundamentalGroupEquiv_connectedSum_comp_right
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -408,8 +408,8 @@ theorem connectedSumLeftTransportedFactorHom_apply
     (g : FundamentalGroup M m) :
     connectedSumLeftTransportedFactorHom BM BN glue b β g =
       connectedSumLeftFactorHom BM BN glue b
-        ((Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
-          (Path.Homotopic.Quotient.symm ⟦β⟧)) := by
+        (FundamentalGroup.fromPath ((Path.Homotopic.Quotient.trans ⟦β⟧ g.toPath).trans
+          (Path.Homotopic.Quotient.symm ⟦β⟧))) := by
   rfl
 
 theorem connectedSumLeftTransportedFactorHom_connector
@@ -456,8 +456,8 @@ theorem connectedSumRightTransportedFactorHom_apply
     (g : FundamentalGroup N n) :
     connectedSumRightTransportedFactorHom BM BN glue b β g =
       connectedSumRightFactorHom BM BN glue b
-        ((Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
-          (Path.Homotopic.Quotient.symm ⟦β⟧)) := by
+        (FundamentalGroup.fromPath ((Path.Homotopic.Quotient.trans ⟦β⟧ g.toPath).trans
+          (Path.Homotopic.Quotient.symm ⟦β⟧))) := by
   rfl
 
 theorem connectedSumRightTransportedFactorHom_connector

@@ -53,7 +53,7 @@ theorem contMDiffAt_totalSpace_add {V W : ∀ t, TangentSpace ThreeModel (α t)}
     ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel.tangent n
       (fun t => (TotalSpace.mk' ThreeSpace (α t) (V t + W t) : TangentBundle ThreeModel X))
       t₀ := by
-  rw [Bundle.contMDiffAt_totalSpace] at hV hW ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hV hW ⊢
   refine ⟨hV.1, (hV.2.add hW.2).congr_of_eventuallyEq ?_⟩
   filter_upwards [eventually_baseSet hV.1.continuousAt] with t ht
   change (trivializationAt ThreeSpace (TangentSpace ThreeModel) (α t₀)
@@ -71,7 +71,7 @@ theorem contMDiffAt_totalSpace_smul {ρ : ℝ → ℝ} {V : ∀ t, TangentSpace 
     ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel.tangent n
       (fun t => (TotalSpace.mk' ThreeSpace (α t) (ρ t • V t) : TangentBundle ThreeModel X))
       t₀ := by
-  rw [Bundle.contMDiffAt_totalSpace] at hV ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hV ⊢
   refine ⟨hV.1, (hρ.smul hV.2).congr_of_eventuallyEq ?_⟩
   filter_upwards [eventually_baseSet hV.1.continuousAt] with t ht
   change (trivializationAt ThreeSpace (TangentSpace ThreeModel) (α t₀)
@@ -84,7 +84,7 @@ theorem contMDiffAt_totalSpace_zero (hα : ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel
     ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel.tangent n
       (fun t => (TotalSpace.mk' ThreeSpace (α t) (0 : TangentSpace ThreeModel (α t)) :
         TangentBundle ThreeModel X)) t₀ := by
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨hα, (contMDiffAt_const (c := (0 : ThreeSpace))).congr_of_eventuallyEq ?_⟩
   filter_upwards [eventually_baseSet hα.continuousAt] with t ht
   change (trivializationAt ThreeSpace (TangentSpace ThreeModel) (α t₀)

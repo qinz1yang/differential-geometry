@@ -60,7 +60,7 @@ theorem IsCylindricalDiagram.exists_supported_crosscut_replacement
   have hLP : L ⊆ P := by
     rw [← hrim]
     exact (image_mono (show stdSimplexBoundary 2 ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) from
-      inter_subset_left)).trans hr.bijOn.mapsTo.image_subset
+      fun _ hx => hx.1)).trans hr.bijOn.mapsTo.image_subset
   obtain ⟨φ, hφ, hφfix, hφB⟩ := exists_isPLHomeomorphOn_map_crosscut_eqOn_boundary
     hr hrim hr hrim hγ hBP hBL hγ' hB'P hB'L hL.isPolyhedron.isPLHomeomorphOn_id hzero hone
   obtain ⟨H, hH, hoff, -, himage⟩ :=

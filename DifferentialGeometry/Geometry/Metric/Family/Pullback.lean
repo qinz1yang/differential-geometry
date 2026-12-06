@@ -14,8 +14,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -90,7 +90,7 @@ theorem MetricFamilySmoothOn.of_pullback
         (D.regular ×ˢ u) := by
       intro p hp
       have hs := happ p hp
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+      rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
       exact hs.2
     apply hscalar.congr
     intro p _

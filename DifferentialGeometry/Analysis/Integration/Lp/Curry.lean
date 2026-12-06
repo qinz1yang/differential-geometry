@@ -41,8 +41,8 @@ private theorem measurable_eLpNorm_slice (hp : p ≠ ⊤) {F : A × B → E}
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
   have hslice (a : A) : AEStronglyMeasurable (fun b => F (a, b)) ν :=
     (hF.comp_measurable (measurable_const.prodMk measurable_id)).aestronglyMeasurable
-  simp_rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp (hslice _)]
-  exact (hF.enorm.pow_const p.toReal).lintegral_prod_right'.pow_const _
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp (hslice _)]
+  exact (hF.eNorm.pow_const p.toReal).lintegral_prod_right'.pow_const _
 
 omit [SFinite ν] [Fact (1 ≤ p)] in
 open Classical in
@@ -89,8 +89,8 @@ private theorem memLp_slice (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν))
   rw [memLp_iff]
   have heq : (fun a => ‖slice f a‖ₑ) =ᵐ[μ] fun a => eLpNorm (fun b => f (a, b)) p ν := by
     filter_upwards [(Lp.memLp f).prodMk_left hp] with a ha
-    simp only [slice, dite_eq_left ha, Lp.enorm_toLp]
-  rw [← eLpNorm_enorm (slice f) hf]
+    simp only [slice, dite_eq_left ha, Lp.eNorm_toLp]
+  rw [← eLpNorm_eNorm (slice f) hf]
   rw [eLpNorm_congr_ae heq, eLpNorm_eLpNorm hp (Lp.stronglyMeasurable f).aestronglyMeasurable]
   exact Lp.memLp f
 
@@ -100,8 +100,8 @@ private theorem norm_curry (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν))
   congr 1
   have heq : (fun a => ‖slice f a‖ₑ) =ᵐ[μ] fun a => eLpNorm (fun b => f (a, b)) p ν := by
     filter_upwards [(Lp.memLp f).prodMk_left hp] with a ha
-    simp only [slice, dite_eq_left ha, Lp.enorm_toLp]
-  rw [← eLpNorm_enorm (slice f) hf.aestronglyMeasurable, eLpNorm_congr_ae heq,
+    simp only [slice, dite_eq_left ha, Lp.eNorm_toLp]
+  rw [← eLpNorm_eNorm (slice f) hf.aestronglyMeasurable, eLpNorm_congr_ae heq,
     eLpNorm_eLpNorm hp (Lp.stronglyMeasurable f).aestronglyMeasurable]
 
 variable [_root_.SecondCountableTopology (Lp E p ν)]

@@ -82,7 +82,7 @@ theorem continuousOn_chart_symm_derivative {e : OpenPartialHomeomorph M E}
       (TotalSpace.mk' E q.1 q.2 : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous.comp
       (continuous_fst.prodMk continuous_snd)
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp hv.continuousOn (fun q (hq : q ∈ Prod.fst ⁻¹' e.target) => hq)
   apply hcomp.congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin]

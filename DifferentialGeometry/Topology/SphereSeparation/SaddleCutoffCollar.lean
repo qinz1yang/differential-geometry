@@ -290,7 +290,7 @@ private theorem exists_isImage_actual_negative_saddle_lens
   have hsepP := disjoint_negative_saddle_projection_reference_cylinder_and_cap B G T Q hψ hs hτ hτδ hσ
     hh1 hkh hv₀.le hv₀τ hbaseb hψb hQheight
     (fun z hz => (hQcap.subset (mem_image_of_mem Q hz)).1) hupper hclear
-    (fun z hz => hz.1) (fun z hz => hz.2.1) hmodel hbottom henergy
+    (fun z hz => by exact hz.1) (fun z hz => by exact hz.2.1) hmodel hbottom henergy
     (show f '' R ⊆ K from subset_union_left) hproj
   have hsep : Disjoint (χ '' {z ∈ R | σ * z.2 ≤ 0}) N := by
     simpa only [hχP, N, N₀, P, f, q] using hsepP

@@ -31,7 +31,7 @@ private theorem forward_slope_error_le
       HasDerivWithinAt F (f' r - f' a) (Ici r) r := by
     have hr0 : 0 ≤ r := ha.trans hr.1
     have hrτ : r < τ := hr.2.trans_le hah
-    have hfr := (hd r ⟨hr0, hrτ⟩).mono (fun z hz => hr0.trans hz)
+    have hfr := (hd r ⟨hr0, hrτ⟩).mono (Ici_subset_Ici.mpr hr0)
     have hlin : HasDerivWithinAt (fun z : ℝ => (z - a) * f' a) (f' a) (Ici r) r := by
       exact ((((hasDerivAt_id r).sub_const a).mul_const (f' a)).congr_deriv
         (by ring)).hasDerivWithinAt

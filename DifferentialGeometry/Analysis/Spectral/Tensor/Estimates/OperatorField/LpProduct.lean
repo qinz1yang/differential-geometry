@@ -24,7 +24,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.ENNReal.Holder
 import all Mathlib.Basic.ENNReal.Operations
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
@@ -63,7 +63,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -180,7 +180,7 @@ theorem fiberLp_slotExtend
     rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g r s S x,
       Real.sqrt_mul (Nat.cast_nonneg (Module.finrank ℝ E))]
   rw [hfun, lpNorm_const_smul]
-  rw [coe_nnnorm, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+  rw [coe_nnNorm, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem fiberNorm_eLpNorm_three_le_six

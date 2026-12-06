@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Mass
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 public section
 
@@ -119,7 +120,7 @@ private theorem summable_of_le_mul_tsum : ∀ (a : ℕ → ℝ) (c : ℕ → ℤ
   have hle : ∑' r, ENNReal.ofReal |(c r : ℝ) * a r| ≤
       ENNReal.ofReal C * ∑' r, ((c r).natAbs : ℝ≥0∞) * m r := by
     rw [← ENNReal.tsum_mul_left]
-    exact ENNReal.tsum_le_tsum hterm
+    exact tsum_le_tsum hterm
   have hfin : ∑' r, ENNReal.ofReal |(c r : ℝ) * a r| ≠ ∞ :=
     (hle.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hsum)).ne
   have habs : Summable fun r => |(c r : ℝ) * a r| :=
@@ -256,12 +257,12 @@ private theorem blowup_setIntegral :
   have hmap : Measure.map η (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) =
       (‖r‖₊ ^ n) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
     ext F hF
-    rw [Measure.map_apply hemb.measurable hF, Measure.smul_apply, hpre]
+    rw [Measure.map_apply hemb.measurable hF, smul_apply, hpre]
   have h := hemb.setIntegral_map (μ := (μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) g (η '' S)
   rw [hmap, Measure.restrict_smul, integral_smul_nnreal_measure, preimage_image_eq S hinj,
     NNReal.smul_def, smul_eq_mul] at h
   have hc : ((‖r‖₊ ^ n : ℝ≥0) : ℝ) = r ^ n := by
-    rw [NNReal.coe_pow, coe_nnnorm, Real.norm_of_nonneg hr.le]
+    rw [NNReal.coe_pow, coe_nnNorm, Real.norm_of_nonneg hr.le]
   rw [hc] at h
   rw [← h, inv_mul_cancel_left₀ (pow_ne_zero n hr.ne')]
 
@@ -380,7 +381,7 @@ theorem mass_rectifiableCurrentIntegral : ∀ (P n : ℕ) (U : Set (EuclideanSpa
       exists_contDiff_tsupport_subset (n := ⊤) (ball_mem_nhds (0 : EuclideanSpace ℝ (Fin P)) hδ)
     have hφnn : ∀ y, 0 ≤ φ y := fun y => (hφr (mem_range_self y)).1
     have hφint : 0 < ∫ y, φ y :=
-      hφd.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hφc (fun y => hφnn y)
+      hφd.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hφc (fun y => hφnn y)
         (hφ0.symm ▸ one_ne_zero : φ 0 ≠ 0)
     set ψ : EuclideanSpace ℝ (Fin P) → ℝ := fun y => (∫ z, φ z)⁻¹ * φ y with hψ_def
     have hψd : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ := contDiff_const.mul hφd
@@ -771,7 +772,7 @@ theorem mass_rectifiableCurrentIntegral : ∀ (P n : ℕ) (U : Set (EuclideanSpa
           have hfγ₀ : AEStronglyMeasurable (f - γ₀) ν :=
             (hfM.mono_ac hνac).sub hγ₀c.aestronglyMeasurable
           have hγ₀ε' : ∫⁻ x, ‖f x - γ₀ x‖ₑ ∂ν ≤ ENNReal.ofReal ε₁ := by
-            rw [eLpNorm_one_eq_lintegral_enorm hfγ₀] at hγ₀ε
+            rw [eLpNorm_one_eq_lintegral_eNorm hfγ₀] at hγ₀ε
             exact hγ₀ε
           calc ∫⁻ x in M, ENNReal.ofReal ‖K.indicator θ x - θ x * ξ x (ω' x)‖ ∂H
               ≤ ∫⁻ x in M, K'.indicator
@@ -904,7 +905,7 @@ theorem simpleNVector_orthonormal_basis_eq_abs :
     intro ω
     have h := DFunLike.congr_fun
       ((ω.toAlternatingMap.compLinearMap Q.subtype).eq_smul_basis_det b) ⇑b'
-    rw [AlternatingMap.smul_apply, smul_eq_mul] at h
+    rw [smul_apply, smul_eq_mul] at h
     change ω (Q.subtype ∘ b') = ω (Q.subtype ∘ b) * b.det b' at h
     rw [hb, hb'] at h
     rw [h, mul_comm]
@@ -1076,7 +1077,7 @@ private theorem term_bound :
           have hub : |ξ x (ω x)| ≤ B := hsimple.trans (hB x)
           rw [Set.indicator_of_mem hxM, Set.indicator_of_mem (show x ∈ M ∩ W from ⟨hxM, hxW⟩)]
           change ‖θ x * ξ x (ω x)‖ₑ ≤ ENNReal.ofReal B * ENNReal.ofReal (θ x)
-          rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hB0, abs_mul, abs_of_pos hθx,
+          rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hB0, abs_mul, abs_of_pos hθx,
             mul_comm B]
           exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hub hθx.le)
         · simp [Set.indicator_of_mem hxM, hg0 x hxW]
@@ -1118,7 +1119,7 @@ private theorem tsum_rectifiableCurrentIntegral :
     term_bound P n U W (M r) (θ r) (ξ r) (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n)
       B (htri r) hW hωc hKW hB
   have hc : ∀ r, ‖(c r : ℝ)‖ₑ = ((c r).natAbs : ℝ≥0∞) := fun r => by
-    rw [Real.enorm_eq_ofReal_abs, ← Int.cast_abs, ← Nat.cast_natAbs, ENNReal.ofReal_natCast]
+    rw [Real.eNorm_eq_ofReal_abs, ← Int.cast_abs, ← Nat.cast_natAbs, ENNReal.ofReal_natCast]
   have hFm : ∀ r, AEStronglyMeasurable (F r) (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := fun r => by
     have : F r = fun x => (c r : ℝ) * G r x := funext (hFG r)
     rw [this]
@@ -1128,7 +1129,7 @@ private theorem tsum_rectifiableCurrentIntegral :
         ∫⁻ x in M r ∩ W, ENNReal.ofReal (θ r x) ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) := fun r =>
     calc ∫⁻ x, ‖F r x‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))
         = ∫⁻ x, ((c r).natAbs : ℝ≥0∞) * ‖G r x‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
-          simp_rw [hFG r, enorm_mul, hc]
+          simp_rw [hFG r, eNorm_mul, hc]
       _ = ((c r).natAbs : ℝ≥0∞) * ∫⁻ x, ‖G r x‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) :=
           lintegral_const_mul' _ _ (ENNReal.natCast_ne_top _)
       _ ≤ ((c r).natAbs : ℝ≥0∞) * (ENNReal.ofReal B *
@@ -1140,12 +1141,12 @@ private theorem tsum_rectifiableCurrentIntegral :
     refine ne_top_of_le_ne_top (ENNReal.mul_ne_top (ENNReal.ofReal_ne_top (r := B))
       (hsum W hW).ne) ?_
     rw [← ENNReal.tsum_mul_left]
-    exact ENNReal.tsum_le_tsum hFle
+    exact tsum_le_tsum hFle
   have hFi : ∀ r, Integrable (F r) (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := fun r =>
-    ⟨hFm r, (ENNReal.le_tsum (f := fun r => ∫⁻ x, ‖F r x‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) r).trans_lt
+    ⟨hFm r, (le_tsum (fun r => ∫⁻ x, ‖F r x‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) r).trans_lt
       (lt_top_iff_ne_top.2 hFsum)⟩
   have hFs : Summable fun r => ∫ x, ‖F r x‖ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) :=
-    (ENNReal.summable_toReal hFsum).congr fun r => (integral_norm_eq_lintegral_enorm (hFm r)).symm
+    (ENNReal.summable_toReal hFsum).congr fun r => (integral_norm_eq_lintegral_eNorm (hFm r)).symm
   have hint : ∀ r, ∫ x, F r x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) =
       (c r : ℝ) * rectifiableCurrentIntegral n (M r) (θ r) (ξ r) ω := fun r => by
     simp only [F]
@@ -1245,7 +1246,7 @@ theorem combine_integer_multiplicity : ∀ (P n : ℕ) (U : Set (EuclideanSpace 
     have h := AEStronglyMeasurable.piecewise
       (μ := (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))).restrict (M r))
       (s := t) (f := fun _ => (1 : ℝ)) (g := fun _ => (-1 : ℝ))
-      ht aestronglyMeasurable_const aestronglyMeasurable_const
+      ht.nullMeasurableSet aestronglyMeasurable_const aestronglyMeasurable_const
     refine h.congr ?_
     filter_upwards [hst] with x hx
     simp only [σ, Set.piecewise]
@@ -1310,7 +1311,7 @@ theorem combine_integer_multiplicity : ∀ (P n : ℕ) (U : Set (EuclideanSpace 
       _ = ∑ r ∈ hx.1.toFinset,
             ((c r).natAbs : ℝ≥0∞) * (M r).indicator (fun y => ENNReal.ofReal (θ r y)) x :=
           Finset.sum_congr rfl fun r _ => hterm x r
-      _ ≤ _ := ENNReal.sum_le_tsum _
+      _ ≤ _ := sum_le_tsum _
   set M' : Set (EuclideanSpace ℝ (Fin P)) := {x | x ∈ G ∧ θh x ≠ 0} with hM'
   set θ' : EuclideanSpace ℝ (Fin P) → ℝ := fun x => |θh x| with hθ'
   set ξ' : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) n := fun x => (θh x / |θh x|) • ξh x
@@ -1353,14 +1354,14 @@ theorem combine_integer_multiplicity : ∀ (P n : ℕ) (U : Set (EuclideanSpace 
       IntegrableOn θ' (M' ∩ K) (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
     intro K hK hKU
     refine ⟨(continuous_abs.comp_aestronglyMeasurable hθh).restrict, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     calc ∫⁻ x in M' ∩ K, ‖θ' x‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))
         ≤ ∫⁻ x in M' ∩ K, ∑' r, ((c r).natAbs : ℝ≥0∞) *
             (M r).indicator (fun y => ENNReal.ofReal (θ r y)) x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
           refine lintegral_mono_ae ?_
           filter_upwards [ae_restrict_mem₀
             (hM'nm.inter hK.isClosed.measurableSet.nullMeasurableSet)] with x hx
-          rw [Real.enorm_eq_ofReal_abs, hθ', abs_abs]
+          rw [Real.eNorm_eq_ofReal_abs, hθ', abs_abs]
           exact hΘx x hx.1.1
       _ ≤ ∫⁻ x in K, ∑' r, ((c r).natAbs : ℝ≥0∞) *
             (M r).indicator (fun y => ENNReal.ofReal (θ r y)) x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) :=
@@ -1490,12 +1491,12 @@ private theorem weighted_diff_bound :
   rw [hlin]
   calc ‖∫ z, φ z * (M₂.indicator θ₂ z - c * M₁.indicator θ₁ z) ∂μ‖ₑ
       ≤ ∫⁻ z, ‖φ z * (M₂.indicator θ₂ z - c * M₁.indicator θ₁ z)‖ₑ ∂μ :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ z, (closedBall x s).indicator
           (fun z => ENNReal.ofReal K * ‖M₂.indicator θ₂ z - c * M₁.indicator θ₁ z‖ₑ) z ∂μ := by
         refine lintegral_mono fun z => ?_
         by_cases hz : z ∈ closedBall x s
-        · rw [indicator_of_mem hz, enorm_mul]
+        · rw [indicator_of_mem hz, eNorm_mul]
           gcongr
           rw [← ofReal_norm]
           exact ENNReal.ofReal_le_ofReal (hφK z)
@@ -1621,7 +1622,7 @@ private theorem growth_bound :
           ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) :=
         setIntegral_mono_set hFi (by
           filter_upwards [ae_restrict_mem₀ hM] with z hz using mul_nonneg (hf₀nn _) (hθ z hz))
-          inter_subset_left.eventuallyLE
+          inter_subset_left.eventuallySubset
     _ = s ^ n * ∫ y in DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.blowUp x s '' M, f₀ y * θ (x + s • y)
           ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
         rw [hcv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hs0.ne'), one_mul]
@@ -1670,8 +1671,8 @@ private theorem tangent_transfer :
         rw [mem_closedBall, not_le] at hz
         rw [hnη, le_div_iff₀ hr0]
         exact hz.le)) hRr
-    rw [hcv₁, hcv₂, mul_left_comm c, ← mul_sub, enorm_mul,
-      Real.enorm_eq_ofReal (inv_nonneg.2 (pow_nonneg hr0.le n)), mul_assoc]
+    rw [hcv₁, hcv₂, mul_left_comm c, ← mul_sub, eNorm_mul,
+      Real.eNorm_eq_ofReal (inv_nonneg.2 (pow_nonneg hr0.le n)), mul_assoc]
     exact mul_le_mul_of_nonneg_left hA zero_le
   have h := hD.add ((hT.2 f).const_mul c)
   rw [zero_add, ← mul_assoc, ← hx] at h
@@ -1728,7 +1729,7 @@ private theorem weighted_lebesgue_point :
   have hfS : AEStronglyMeasurable f μS := hfν.1.mono_ac hac
   have hLeb : ∀ᵐ x ∂ν, Tendsto (fun s : ℝ =>
       (∫⁻ z in closedBall x s, ‖f z - f x‖ₑ ∂ν) / ν (closedBall x s)) (𝓝[>] 0) (𝓝 0) := by
-    filter_upwards [(Besicovitch.vitaliFamily ν).ae_tendsto_lintegral_enorm_sub_div
+    filter_upwards [(Besicovitch.vitaliFamily ν).ae_tendsto_lintegral_eNorm_sub_div
       hfν.locallyIntegrable] with x hx
     exact hx.comp (Besicovitch.tendsto_filterAt ν x)
   have hlam : μ.restrict (M ∩ ball y r) ≪ ν :=
@@ -1743,7 +1744,7 @@ private theorem weighted_lebesgue_point :
     ext z
     exact ⟨fun hz => ⟨hz.2.1, hz.1⟩, fun hz => ⟨hz.2, hz.1, hsub hz.2⟩⟩
   have hgm : AEMeasurable (fun z => ‖f z - f x‖ₑ) μS :=
-    (hfS.sub aestronglyMeasurable_const).enorm
+    (hfS.sub aestronglyMeasurable_const).eNorm
   have hnum : ∫⁻ z in closedBall x s, ‖f z - f x‖ₑ ∂ν =
       ∫⁻ z in M ∩ closedBall x s, ENNReal.ofReal (θ z) * ‖f z - f x‖ₑ ∂μ := by
     rw [hν, setLIntegral_withDensity_eq_lintegral_mul₀ hθm hgm measurableSet_closedBall,
@@ -1846,7 +1847,7 @@ private theorem local_differentiation :
       rw [IntegrableOn, Measure.restrict_restrict₀ hm]
       exact hθ₂i.mono_set fun z hz => ⟨hz.1.2, hz.2.2⟩
     exact hInt.integrable_indicator₀ hm
-  filter_upwards [ae_restrict_of_ae_restrict_of_subset
+  filter_upwards [ae_restrict_of_ae_restrict_of_subset (t := M₁ ∩ ball y r)
       (fun z hz => ⟨hz.1.1, hz.2⟩ : M₁ ∩ M₂ ∩ ball y r ⊆ M₁ ∩ ball y r)
       (weighted_lebesgue_point P (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) M₁ θ₁
         ((M₁ ∩ M₂).indicator fun w => θ₂ w / θ₁ w) y r hM₁ hθ₁ hθ₁i hθ₁g),
@@ -1938,10 +1939,10 @@ private theorem pointwise_estimate :
             _ ≤ ENNReal.ofReal (c * θ₁ z) + ENNReal.ofReal (θ₁ z * (θ₂ z / θ₁ z - c)) :=
                 ENNReal.ofReal_add_le
             _ ≤ ENNReal.ofReal c * ENNReal.ofReal (θ₁ z) + ‖θ₁ z * (θ₂ z / θ₁ z - c)‖ₑ := by
-                rw [ENNReal.ofReal_mul hc.le]; gcongr; exact Real.ofReal_le_enorm _
+                rw [ENNReal.ofReal_mul hc.le]; gcongr; exact Real.ofReal_le_eNorm _
             _ = ENNReal.ofReal c * ENNReal.ofReal (θ₁ z) +
                 ENNReal.ofReal (θ₁ z) * ‖θ₂ z / θ₁ z - c‖ₑ := by
-                rw [enorm_mul, Real.enorm_of_nonneg h1z.le]
+                rw [eNorm_mul, Real.eNorm_of_nonneg h1z.le]
       _ ≤ ∫⁻ z in M₁ ∩ B, (ENNReal.ofReal c * ENNReal.ofReal (θ₁ z) +
           ENNReal.ofReal (θ₁ z) * ‖(M₁ ∩ M₂).indicator (fun w => θ₂ w / θ₁ w) z - c‖ₑ) ∂H :=
           lintegral_mono_set fun z hz => ⟨hz.1.1, hz.2⟩
@@ -1959,23 +1960,23 @@ private theorem pointwise_estimate :
       simp only [indicator_of_mem h1, indicator_of_mem h2, indicator_of_mem (mem_inter h1 h2),
         indicator_of_notMem hn, add_zero]
       refine le_of_eq ?_
-      rw [show θ₂ z - c * θ₁ z = θ₁ z * (θ₂ z / θ₁ z - c) by rw [mul_sub, e]; ring, enorm_mul,
-        Real.enorm_of_nonneg h1z.le]
+      rw [show θ₂ z - c * θ₁ z = θ₁ z * (θ₂ z / θ₁ z - c) by rw [mul_sub, e]; ring, eNorm_mul,
+        Real.eNorm_of_nonneg h1z.le]
     · have h1z : 0 < θ₁ z := hθ₁ z h1
       have hn : z ∉ M₂ \ M₁ := fun h => h.2 h1
       have hn' : z ∉ M₁ ∩ M₂ := fun h => h2 h.2
       simp only [indicator_of_mem h1, indicator_of_notMem h2, indicator_of_notMem hn',
         indicator_of_notMem hn, add_zero]
       refine le_of_eq ?_
-      rw [show (0 : ℝ) - c * θ₁ z = θ₁ z * (0 - c) by ring, enorm_mul,
-        Real.enorm_of_nonneg h1z.le]
+      rw [show (0 : ℝ) - c * θ₁ z = θ₁ z * (0 - c) by ring, eNorm_mul,
+        Real.eNorm_of_nonneg h1z.le]
     · have h2z : 0 < θ₂ z := hθ₂ z h2
       simp only [indicator_of_notMem h1, indicator_of_mem h2,
         indicator_of_mem (show z ∈ M₂ \ M₁ from ⟨h2, h1⟩), mul_zero, sub_zero, zero_add]
-      exact (Real.enorm_of_nonneg h2z.le).le
+      exact (Real.eNorm_of_nonneg h2z.le).le
     · simp only [indicator_of_notMem h1, indicator_of_notMem h2,
         indicator_of_notMem (show z ∉ M₂ \ M₁ from fun h => h2 h.1), mul_zero, sub_zero,
-        enorm_zero, add_zero, le_refl]
+        eNorm_zero, add_zero, le_refl]
   have h5 : ∫⁻ z in B, ‖M₂.indicator θ₂ z - c * M₁.indicator θ₁ z‖ₑ ∂H ≤ I + d₂ := by
     have hGm : AEMeasurable ((M₂ \ M₁).indicator fun z => ENNReal.ofReal (θ₂ z))
         (H.restrict B) := by

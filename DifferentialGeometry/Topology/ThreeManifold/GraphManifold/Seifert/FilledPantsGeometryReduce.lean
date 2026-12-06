@@ -20,8 +20,8 @@ import all Mathlib.Analysis.CStarAlgebra.Classes
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Order.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core

@@ -149,7 +149,7 @@ private theorem exists_holderOnWith_normalTuple
     exact hC x hx y hy
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     intro hj
     by_cases hj2 : j ≤ 2
     · let a : Bool := decide (0 < j)

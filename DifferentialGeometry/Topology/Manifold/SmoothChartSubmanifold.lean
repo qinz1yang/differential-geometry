@@ -132,7 +132,7 @@ theorem linearIsManifold (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDi
   simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
     Function.comp_id, Function.id_comp, Set.preimage_id, Set.range_id, Set.inter_univ]
   refine ((hκs (continuousLinearChartIndex W O hcov y)).comp_contDiffOn
-    ((hφs (continuousLinearChartIndex W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
+    ((hφs (continuousLinearChartIndex W O hcov x)).mono fun b hb => by exact hb.1)).congr fun b hb => ?_
   exact congrArg (κ (continuousLinearChartIndex W O hcov y))
     (linearChartAt_symm_val W κ hκs φ O r hO hφs hφ hκ hcov x hb.1)
 

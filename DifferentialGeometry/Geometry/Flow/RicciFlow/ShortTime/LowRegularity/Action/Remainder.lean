@@ -514,7 +514,7 @@ private theorem daMono_cap
         (convexPerturbation (I := I) g T 0 s)) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hTδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hTcap : ∀ (y : M) (v w : TangentSpace I y),
       |ccTensorBilin (I := I) g T y v w| ≤
         δ * Real.sqrt (g.inner y v v) *
@@ -1073,7 +1073,7 @@ private theorem ricciTop_cap
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hTδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hA := ricciConnectionDifferenceDerivativeTransposedCoefficient_fiberNormSq_le (I := I) (M := M) g T hT
     hδ_lt hδ hTδ hδZ s hs x
   have hD := hDb gm P hδ_le hδ hP htie x
@@ -1470,12 +1470,12 @@ private theorem joint_param_smul
   let _ := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) r s
   intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x := p.1 with hx
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun z : M => TensorRSSpace r s I z) x with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := TensorRSModel r s ℝ E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hA p hp)
   refine (contMDiffWithinAt_snd.smul hA'.2).congr_of_eventuallyEq ?_ ?_
@@ -1512,10 +1512,10 @@ private theorem joint_curry {d : ℕ} {S : Set ℝ}
   let _ := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) (d + 1)
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SModel (d + 1) ℝ E)
     (E := fun z : M => Tensor0SSpace (d + 1) I z)).mp (hA p₀ hp₀)
   have hcurry : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
@@ -1585,10 +1585,10 @@ private theorem joint_uncurry {d : ℕ} {S : Set ℝ}
   let _ := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) (d + 1)
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
-  have hG' := (Bundle.contMDiffWithinAt_totalSpace
+  have hG' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := E →L[ℝ] Tensor0SModel d ℝ E)
     (E := fun z : M =>
       TangentSpace I z →L[ℝ] Tensor0SSpace d I z)).mp (hG p₀ hp₀)
@@ -2792,7 +2792,7 @@ private theorem secondOrderCoefficient_fibre_bound
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hL := lieDecomposition2_cap (I := I) (M := M)
     g T hδ_lt hδ0 hδ hδZ hs x
   have hP1 := hPb gm P hδ_lt hδ0 htie hP x
@@ -8707,7 +8707,7 @@ private theorem lieSecondOrderExpansion_sobolev_two_bound
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hcP : P = s • T := by
     simp only [P, convexPerturbation, smul_zero, zero_add]
   have hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -10033,7 +10033,7 @@ private theorem lieCov_h2_rf
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hcP : P = s • T := by
     simp only [P, convexPerturbation, smul_zero, zero_add]
   have hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -10149,7 +10149,7 @@ private theorem lieCov_h2_tame
       (ccTensorBilinSymm (I := I) g P) δ := by
     convert convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hδ hδZ hs.1 hs.2 using 1
-    all_goals ring
+    ring
   have hcP : P = s • T := by
     simp only [P, convexPerturbation, smul_zero, zero_add]
   have hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -12452,7 +12452,7 @@ theorem exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bo
         (ccTensorBilinSymm (I := I) g P) δ := by
       convert convexPerturbation_gFibreOpBound
         (I := I) (M := M) g T 0 hδ hδZ hs.1 hs.2 using 1
-      all_goals ring
+      ring
     have hcP : P = s • T := by
       simp only [P, convexPerturbation, smul_zero, zero_add]
     have hP : ∀ (x : M) (u v : TangentSpace I x),

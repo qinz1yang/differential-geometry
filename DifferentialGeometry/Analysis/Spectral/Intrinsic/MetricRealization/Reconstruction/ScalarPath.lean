@@ -41,8 +41,8 @@ import all Mathlib.Analysis.Normed.Module.RCLike.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
@@ -572,7 +572,7 @@ theorem scalarSpec_local
   have hf_smooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ × EuclN) (N : ℕ) f
       (Set.Icc a b ×ˢ (chartAt H α).source) := by
     refine ContMDiffOn.prodMk_space contMDiffOn_fst ?_
-    exact (hchart.comp contMDiffOn_snd (fun q hq => hq.2)).of_le
+    exact (hchart.comp contMDiffOn_snd Set.mapsTo_snd_prod).of_le
       (by exact_mod_cast le_top)
   have hmaps : Set.MapsTo f
       (Set.Icc a b ×ˢ (chartAt H α).source)

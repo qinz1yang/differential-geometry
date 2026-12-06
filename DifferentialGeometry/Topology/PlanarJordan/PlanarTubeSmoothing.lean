@@ -374,7 +374,7 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
         (((fderiv ℝ σ (Plane.mk t 0)).toContinuousLinearEquivOfDetNeZero (hdetcore t) :
           Plane ≃L[ℝ] Plane) : Plane →L[ℝ] Plane) (Plane.mk t 0) := by
       rw [ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero]
-      exact hσs.contDiffAt.hasStrictFDerivAt (by simp)
+      exact hσs.contDiffAt.hasStrictFDerivAt_fderiv (by simp)
     refine ⟨(hstrict.toOpenPartialHomeomorph σ).source,
       (hstrict.toOpenPartialHomeomorph σ).open_source.mem_nhds
         hstrict.mem_toOpenPartialHomeomorph_source, ?_⟩

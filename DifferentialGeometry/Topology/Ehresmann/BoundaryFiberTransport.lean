@@ -122,7 +122,7 @@ private theorem exists_boundary_interval_fiber_transport_by_flow
   let := hm
   have hsurj (q : IntervalCompletionSpace u a b) :
       Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ) (intervalCompletionHeight u a b) q) := by
-    apply surjective_of_nonzero_of_finrank_eq_one (K := ℝ)
+    apply surjective_of_ne_zero_of_finrank_eq_one (K := ℝ)
       (f := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ) (intervalCompletionHeight u a b) q).toLinearMap)
     · exact Module.finrank_self ℝ
     · intro hz

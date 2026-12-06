@@ -11,8 +11,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
@@ -511,7 +511,7 @@ theorem mvfderiv_apply_mlieBracket
         fderiv ℝ (fun y => fderiv ℝ ftilde y (Ychart y)) (φ x) (Xchart (φ x)) -
           fderiv ℝ (fun y => fderiv ℝ ftilde y (Xchart y)) (φ x) (Ychart (φ x)) :=
     VectorField.fderiv_apply_lieBracket_of_isSymmSndFDerivAt hftilde_cda hsymm
-      hYchart_diff hXchart_diff
+      hXchart_diff hYchart_diff
   have hf_mdiff : MDiffAt f x := hf.mdifferentiableAt (by simp)
   have hsub_X :
       tangentSpaceModelContinuousLinearEquiv (I := I) x (X x) = Xchart (φ x) :=

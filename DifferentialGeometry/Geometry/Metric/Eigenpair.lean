@@ -46,7 +46,7 @@ theorem exists_smooth_metric_normalized_eigenpair
         ContMDiffOn I I.tangent ∞ (fun x ↦ (⟨x, w x⟩ : TangentBundle I M)) V ∧
         μ x₀ = μ₀ ∧ w x₀ = w₀ ∧
         ∀ x ∈ V, g.inner x (w x) (w x) = 1 ∧ A x (w x) = μ x • w x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
   have hx : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
   let D := U ∩ e.baseSet
@@ -84,7 +84,7 @@ theorem exists_smooth_metric_normalized_eigenpair
       (E₃ := fun _ : M ↦ ℝ) (b := id) (ψ := g.inner)
       (v := fun x ↦ e.symmL ℝ x v) (w := fun x ↦ e.symmL ℝ x w) g.contMDiff.contMDiffOn hv hw
     intro x hx
-    exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+    exact (contMDiffWithinAt_totalSpace_iff.mp (ht x hx)).2
   let p := e.continuousLinearEquivAt ℝ x₀ hx
   have hp (v : TangentSpace I x₀) : e.symmL ℝ x₀ (p v) = v := by
     simpa only [p, Trivialization.symm_continuousLinearEquivAt_eq] using p.symm_apply_apply v

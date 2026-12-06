@@ -40,7 +40,7 @@ theorem curveEnergy_le_two_mul_lRegularizedAction
     (hscalar : ∀ r ∈ Icc 0 b, ∀ x : M, 0 ≤ S.scalar (-(r ^ 2)) x) :
     curveEnergy (S.base.metric (-(a ^ 2))) alpha a b ≤
       2 * lRegularizedAction S 0 alpha 0 b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hlag (r : ℝ) (hr : r ∈ Icc 0 b) : 0 ≤ lRegularizedLagrangian S 0 alpha r := by
     change 0 ≤ (1 / 2 : ℝ) * lRegularizedSpeedSq S 0 alpha r +
       2 * r ^ 2 * S.scalar (0 - r ^ 2) (alpha r)

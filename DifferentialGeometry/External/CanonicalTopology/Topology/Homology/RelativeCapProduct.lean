@@ -1,3 +1,5 @@
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
@@ -14,8 +16,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Basic.UnivLE
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 
 @[expose] public section
 

@@ -46,14 +46,15 @@ theorem circleToPath_homotopic_of_free
     (γ δ : basedCircleLoop x) (h : γ.val.Homotopic δ.val) :
     (circleToPath γ).Homotopic (circleToPath δ) := by
   obtain ⟨H⟩ := h
-  let r : FundamentalGroup X x := Path.Homotopic.Quotient.mk (basedCircleHomotopyTrack γ δ H)
-  let a : FundamentalGroup X x := Path.Homotopic.Quotient.mk (circleToPath γ)
-  let b : FundamentalGroup X x := Path.Homotopic.Quotient.mk (circleToPath δ)
-  have heq := Path.Homotopic.Quotient.eq.mpr (basedCircleHomotopyTrack_commutes γ δ H)
-  change r * a = b * r at heq
+  let r : FundamentalGroup X x :=
+    .fromPath (Path.Homotopic.Quotient.mk (basedCircleHomotopyTrack γ δ H))
+  let a : FundamentalGroup X x := .fromPath (Path.Homotopic.Quotient.mk (circleToPath γ))
+  let b : FundamentalGroup X x := .fromPath (Path.Homotopic.Quotient.mk (circleToPath δ))
+  have heq : r * a = b * r := CategoryTheory.End.ext
+    (Path.Homotopic.Quotient.eq.mpr (basedCircleHomotopyTrack_commutes γ δ H))
   rw [hcomm b r] at heq
   have hab : a = b := mul_left_cancel heq
-  exact Path.Homotopic.Quotient.eq.mp hab
+  exact Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom hab)
 
 theorem basedCircle_joined_of_free
     (hcomm : ∀ a b : FundamentalGroup X x, a * b = b * a)

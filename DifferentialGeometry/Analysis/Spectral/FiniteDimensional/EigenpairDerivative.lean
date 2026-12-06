@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 public section
 
@@ -52,7 +53,6 @@ theorem bijective_fderiv_bilinear_normalized_eigenpair
       (show HasFDerivAt (Prod.snd : ℝ × E → E) S (μ, w) from hasFDerivAt_snd)).clm_apply
       (show HasFDerivAt (Prod.snd : ℝ × E → E) S (μ, w) from hasFDerivAt_snd)).sub_const 1).mul_const (1 / 2 : ℝ)
     convert h using 1 <;> first
-      | rfl
       | (funext q; simp [div_eq_mul_inv])
       | (apply ContinuousLinearMap.ext
          intro q

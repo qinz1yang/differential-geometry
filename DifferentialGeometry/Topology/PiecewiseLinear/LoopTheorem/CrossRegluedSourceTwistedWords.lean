@@ -14,7 +14,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def horizontal (t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def horizontal (t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc (0 : ℝ) 1 ×ˢ {t})
 
 private theorem reflection_mapsTo_horizontal (t : ℝ) :

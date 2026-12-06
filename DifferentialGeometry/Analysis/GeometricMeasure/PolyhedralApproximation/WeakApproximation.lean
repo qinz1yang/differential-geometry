@@ -443,7 +443,7 @@ private theorem truncation_seq : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U �
   obtain ⟨_, _, ⟨_, μ, v, hμv, _⟩, _, _⟩ := hSsl 0
   have hDf : ∀ W : Set (Eucl P), ∀ᵐ x ∂(volume : Measure (Eucl P)), x ∈ W →
       ‖fderiv ℝ (-φ) x‖₊ ≤ 1 := fun W => Eventually.of_forall fun x _ => by
-    rw [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
     simpa using norm_fderiv_le_of_lipschitz ℝ (x₀ := x) hφL.neg
   have hlev : ∀ k : ℕ, ∃ s ∈ Ioo (-(1 / ((k : ℝ) + 1))) (-(1 / ((k : ℝ) + 2))),
       (S s).massOn {x | 1 / (2 * ((k : ℝ) + 2)) < φ x} < ∞ := by

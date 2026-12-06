@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -117,7 +117,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
     (hrad : 2 * Real.sqrt 2 * (C1 / Real.sqrt (metricScalarAt g (Fm z))) < r) :
     ∃ neck : SpatialLocalNeck g epsc (Fm z) W.domain.carrier,
       W.alternative = SpatialCanonicalAlternative.neck neck := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hsq2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
   have hlower : ∀ w : V, w.val ∈ riemannianClosedBallOf gY z.val r → ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel w,
       gY.inner w.val u u ≤ Real.sqrt 2 ^ 2 *

@@ -234,7 +234,7 @@ theorem IsCombinatorialManifold.exists_isPLHomeomorphOn_disk_neighborhood
   let J := r '' stdSimplexBoundary 2
   let B := closure (K.space \ D)
   have hJ : IsPLSphere 1 J := hr.isPLSphere_image_stdSimplexBoundary
-  have hJD : J ⊆ D := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJD : J ⊆ D := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hBK : B ⊆ K.space := closure_minimal sdiff_subset (isPolyhedron_space K).isClosed
   have hDB : D ∩ B = J := hK.inter_closure_sdiff_eq_image_stdSimplexBoundary K hr hDK
   have hcover : K.space ⊆ D ∪ B := fun y hy => by

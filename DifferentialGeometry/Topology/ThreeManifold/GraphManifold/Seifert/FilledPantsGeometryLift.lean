@@ -31,8 +31,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.GroupTheory.GroupAction.Ring

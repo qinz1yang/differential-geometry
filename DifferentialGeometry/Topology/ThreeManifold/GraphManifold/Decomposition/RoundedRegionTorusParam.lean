@@ -215,7 +215,7 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
     have hbcirc : b ∈ R.levelCircle c := ⟨(D z).1, (D z).2, rfl⟩
     let ι3 : {y : W.pieceInterior O // F y = 0} → W.Carrier := fun y => y.1.1
     have hind : Topology.IsInducing ι3 :=
-      Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+      Topology.IsInducing.subtypeVal.comp Topology.IsEmbedding.subtypeVal.isInducing
     have himg : ι3 '' (p ⁻¹' {z}) = Subtype.val '' (R.proj ⁻¹' {b}) := by
       ext x
       constructor

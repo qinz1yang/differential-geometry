@@ -122,11 +122,11 @@ private theorem area_comparison_of_injective_derivative
   · calc
       _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 *
           ∫⁻ x in s ∩ t i, ENNReal.ofReal (f' x).normDet ∂μHE[finrank ℝ E] :=
-        ENNReal.tsum_le_tsum (fun i ↦ (hpiece i).1)
+        tsum_le_tsum (fun i ↦ (hpiece i).1)
       _ = _ := ENNReal.tsum_mul_left
   · calc
       _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 * μHE[finrank ℝ E] (f '' (s ∩ t i)) :=
-        ENNReal.tsum_le_tsum (fun i ↦ (hpiece i).2)
+        tsum_le_tsum (fun i ↦ (hpiece i).2)
       _ = _ := ENNReal.tsum_mul_left
 
 theorem injective_area_formula_of_injective_derivative

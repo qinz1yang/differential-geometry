@@ -67,14 +67,14 @@ private theorem contMDiffWithinAt_curriedSection_prod {n : ℕ}
       (fun p : M × ℝ => TotalSpace.mk' (E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
         (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y) p.1
         (tensor0SCurry (I := I) (M := M) n p.1 (T p))) s p₀ := by
-  rw [Bundle.contMDiffWithinAt_totalSpace
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff
     (F := E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
     (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y)
     (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   have hT_total := hT
   with_unfolding_all
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hT_total
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hT_total
   have hT_at := hT_total.2
   have hcurry :
       ContMDiff 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
@@ -126,7 +126,7 @@ private theorem contMDiffWithinAt_tensor0S_eval : ∀ (n : ℕ)
     ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
       (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.eval (T p) (fun i => v i p)) s p₀
   | 0, s, p₀, T, hT, v, _hv => by
-    have hT_at := (Bundle.contMDiffWithinAt_totalSpace
+    have hT_at := (Bundle.contMDiffWithinAt_totalSpace_iff
       (F := Tensor0SBundle.Tensor0SModel 0 ℝ E)
       (E := fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y)
       (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))).mp hT |>.2
@@ -235,7 +235,7 @@ theorem deTurckRHSField_realizePath_jointContMDiffOn
     rw [Set.prod_inter_prod, Set.inter_univ, Set.univ_inter]
   rw [hinter]
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_snd, ?_⟩
   set α : M := p₀.2 with hα
   set Bb := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2 with hBb
@@ -309,7 +309,7 @@ theorem deTurckRHSField_realizePath_jointContMDiffOn
         (e ⟨q.2, deTurckRHSField (I := I) g_bg (gfam q.1) q.2⟩).2 :
           (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ))
       (Set.Icc (0 : ℝ) T ×ˢ (chartAt H x₀).source) p₀ :=
-    contMDiffWithinAt_pi_space.2 (fun σ => hcoord σ)
+    contMDiffWithinAt_pi_module_iff.2 (fun σ => hcoord σ)
   have hsymm : ContMDiff 𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ)
       𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
       (fun c : (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ => Bb.equivFun.symm c) :=
@@ -338,7 +338,7 @@ theorem contMDiff_constOfIsEmpty_tensor0S_section :
         (Tensor0SBundle.Tensor0SSpace.ofModel
           (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))) := by
   intro p₀
-  rw [Bundle.contMDiffAt_totalSpace
+  rw [Bundle.contMDiffAt_totalSpace_iff
     (F := Tensor0SBundle.Tensor0SModel 0 ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace 0 I z)
     (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))]

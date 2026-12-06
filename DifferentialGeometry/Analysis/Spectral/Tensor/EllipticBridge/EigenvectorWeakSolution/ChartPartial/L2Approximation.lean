@@ -81,7 +81,7 @@ noncomputable def eigenvectorResolvent
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     TensorH1Compl g r s :=
-  letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   tensorResolvent (I := I) (M := M) g r s
     (tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
@@ -90,13 +90,13 @@ open DifferentialGeometry.Analysis.Spectral in
 theorem eigenvector_eq_resolvent_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i =
       (i.fst.val)⁻¹ •
         TensorH1ComplToTensorL2 (I := I) (M := M) g r s
           (eigenvectorResolvent (I := I) (M := M) g r s i) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
     with hc_def
   have h_mem :
@@ -125,7 +125,7 @@ theorem eigenvector_chartComponent_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     tensorL2ChartComponent (I := I) (M := M) g r s
         (tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
@@ -134,7 +134,7 @@ theorem eigenvector_chartComponent_eq
         tensorL2ChartComponent (I := I) (M := M) g r s
           (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
             (eigenvectorResolvent (I := I) (M := M) g r s i)) α P₀ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [eigenvector_eq_resolvent_smul (I := I) (M := M) g r s i]
   exact tensorL2ChartComponent_smul (I := I) (M := M) g r s (i.fst.val)⁻¹
     (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
@@ -174,14 +174,14 @@ theorem eigenWeakEquation
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (S : SmoothCcTensorH1 g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     ⟪eigenvectorResolvent (I := I) (M := M) g r s i,
         (smoothToTensorH1Compl (I := I) (M := M) g r s S)⟫_ℝ =
       ⟪(S.toCcTensor : TensorL2 r s g),
         tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           i⟫_ℝ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_var := tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s
     (tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
@@ -326,14 +326,14 @@ open DifferentialGeometry.Analysis.Spectral in
 lemma resolventL2_eq_smul_eigenvector
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     TensorH1ComplToTensorL2 (I := I) (M := M) g r s
         (eigenvectorResolvent (I := I) (M := M) g r s i) =
       i.fst.val •
         tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           i := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_eq := eigenvector_eq_resolvent_smul (I := I) (M := M) g r s i
   have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
   rw [h_eq, smul_smul, mul_inv_cancel₀ hμ_ne, one_smul]
@@ -342,7 +342,7 @@ open DifferentialGeometry.Analysis.Spectral in
 private lemma smoothApprox_coe_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Filter.Tendsto
       (fun n => (((eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n).toCcTensor) : TensorL2 r s g))
@@ -351,7 +351,7 @@ private lemma smoothApprox_coe_tendsto
         tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           i)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_l2 :
       Filter.Tendsto
         (fun n => TensorH1ComplToTensorL2 (I := I) (M := M) g r s
@@ -380,7 +380,7 @@ open DifferentialGeometry.Analysis.Spectral in
 lemma eigenvectorSmoothApprox_inv_smul_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Filter.Tendsto
       (fun n => (i.fst.val)⁻¹ •
         (((eigenvectorSmoothApprox (I := I) (M := M)
@@ -389,7 +389,7 @@ lemma eigenvectorSmoothApprox_inv_smul_tendsto
       (𝓝 (tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         i)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_smul :=
     (smoothApprox_coe_tendsto (I := I) (M := M) g r s i).const_smul
       (i.fst.val)⁻¹
@@ -449,7 +449,7 @@ theorem eigenvectorChartComponentL2_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Filter.Tendsto
       (fun n => tensorL2ChartComponent (I := I) (M := M) g r s
         ((i.fst.val)⁻¹ •
@@ -460,7 +460,7 @@ theorem eigenvectorChartComponentL2_tendsto
         (tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           i) α P₀)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_clm :=
     ((tensorL2ChartComponentCLM (I := I) (M := M) g r s α P₀).continuous.tendsto
       _).comp
@@ -806,7 +806,7 @@ lemma smoothChartPartialLpLin_norm_le
     ENNReal.toReal_mono h_rhs_lt_top h_eLp
   refine h_toReal_le.trans ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC_nn,
-    ENNReal.coe_toReal, coe_nnnorm]
+    ENNReal.coe_toReal, coe_nnNorm]
 
 def smoothChartPartialLpCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)

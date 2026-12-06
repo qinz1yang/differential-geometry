@@ -21,7 +21,7 @@ theorem eSupNormOn_smul (s : Set X) (f : X → F) (c : Real) :
     eSupNormOn s (c • f) = (‖c‖₊ : ENNReal) * eSupNormOn s f := by
   unfold eSupNormOn
   simp_rw [Pi.smul_apply, norm_smul, ENNReal.ofReal_mul (norm_nonneg c),
-    ofReal_norm, enorm_eq_nnnorm]
+    ofReal_norm, eNorm_eq_nnNorm]
   rw [ENNReal.mul_iSup]
 
 theorem eHolderSeminormOn_smul

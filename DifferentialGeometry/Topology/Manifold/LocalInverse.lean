@@ -107,7 +107,7 @@ private theorem exists_local_left_inverse_core {A : ℝ × ℝ → M} {p : ℝ �
     exact P.hasFDerivAt.comp p hαd
   have hFs : HasStrictFDerivAt F
       ((ContinuousLinearEquiv.refl ℝ (ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℝ × ℝ)) p := by
-    have := (hFO.contDiffAt (hO.mem_nhds hpO)).hasStrictFDerivAt (by simp)
+    have := (hFO.contDiffAt (hO.mem_nhds hpO)).hasStrictFDerivAt_fderiv (by simp)
     rw [ContinuousLinearEquiv.coe_refl]
     rwa [hFd.fderiv] at this
   set h := hFs.toOpenPartialHomeomorph F with hhdef

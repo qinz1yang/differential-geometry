@@ -413,7 +413,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   have hΨsm' : ContDiffOn ℝ ∞ (fun q : ThreeSpace × ℝ => Ψ ((c₀, σ q.1), q.2))
       (V₂ ×ˢ Ioo (v - ε) (v + ε)) :=
     hΨsm.comp ((contDiffOn_const.prodMk ((hσ.mono inter_subset_left).comp contDiffOn_fst
-      fun q hq => hq.1)).prodMk contDiffOn_snd) fun q hq => ⟨hq.1.2, hq.2⟩
+      fun q hq => by exact hq.1)).prodMk contDiffOn_snd) fun q hq => ⟨hq.1.2, hq.2⟩
   have hOΨ := hΨsm'.continuousOn.fst.isOpen_inter_preimage (hV₂.prod isOpen_Ioo)
     (isOpen_interior (s := (extChartAt ThreeModel x0).target))
   have hZ₀v : ((Z₀, v) : ThreeSpace × ℝ) ∈ (V₂ ×ˢ Ioo (v - ε) (v + ε)) ∩

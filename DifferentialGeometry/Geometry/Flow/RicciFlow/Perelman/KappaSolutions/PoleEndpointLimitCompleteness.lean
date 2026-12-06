@@ -29,7 +29,7 @@ private theorem metric_zero_le_of_curvatureOperator_nonnegative
     letI : IsManifold I ∞ L.M := L.smooth
     ∀ (x : L.M) (v : TangentSpace I x),
       (L.S.base.metric 0).inner x v v ≤ (L.S.base.metric s).inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth

@@ -26,7 +26,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -293,7 +293,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
           (1+eta)*(scaleMetric (scale n) (hscale n) gW).inner y v v)
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q /
       (1 / Real.sqrt (scale n)) ∈ Icc lower upper) : False := by
-  let _ : CompleteSpace ThreeSpace := FiniteDimensional.complete ℝ ThreeSpace
+  let _ : CompleteSpace ThreeSpace := FiniteDimensional.completeSpace ℝ ThreeSpace
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have href : ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric := by
     intro n

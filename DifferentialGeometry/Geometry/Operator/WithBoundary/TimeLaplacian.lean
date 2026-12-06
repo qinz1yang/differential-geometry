@@ -84,7 +84,7 @@ theorem continuousOn_Δ_g_with_boundary_prod
     simp only [Function.comp_apply]
     rw [scalarOnE_extChartAt p.2 _ hr]
     exact voss_weyl_laplacian_with_boundary_formula g p.2 (hfs r.1) (hfint r.1)
-      (by rwa [extChartAt_source_eq_chartAt_source (I := I)] at hr) hi
+      (by rw [← extChartAt_source_eq_chartAt_source (I := I)]; exact hr) hi
   · apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
     filter_upwards [continuousAt_fst.eventually (hS.mem_nhds hp.1),
       continuousAt_snd.eventually (hK.isOpen_compl.mem_nhds hx)] with r hs hk

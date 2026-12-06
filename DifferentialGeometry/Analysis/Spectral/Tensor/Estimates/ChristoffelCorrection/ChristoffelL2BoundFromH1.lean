@@ -130,7 +130,7 @@ private lemma chartPou_mul_chart_christoffel_correction_sum_sq_le_const_mul_tens
 private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
     (x : X) :
     (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
+  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (eNorm_eq_nnNorm x).symm,
     ← ofReal_norm x]
 
 omit [CompactSpace M] in

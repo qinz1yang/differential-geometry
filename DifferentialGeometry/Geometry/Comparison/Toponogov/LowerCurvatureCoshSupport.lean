@@ -248,7 +248,7 @@ theorem calabiDist_sharp_hess_support_of_sectional_lower_bound_on_minimizing_len
     dsimp only [Vx, velocityE, velocityAtOne]
     with_unfolding_all
       convert h using 1
-      all_goals rfl
+      rfl
   have hspeed :
       g.inner x Vx Vx =
         g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
@@ -258,7 +258,7 @@ theorem calabiDist_sharp_hess_support_of_sectional_lower_bound_on_minimizing_len
     rw [← expMapIntrinsic_def, tail.exp_eq] at h
     dsimp only [Vx, velocityE, velocityAtOne]
     convert h using 1
-    all_goals rfl
+    rfl
   have hgrad_norm :
       g.inner x
           (gradientFun (I := I) g rho x)

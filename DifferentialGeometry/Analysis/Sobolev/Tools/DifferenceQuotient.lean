@@ -354,7 +354,7 @@ theorem memLp_diffQuot_restrict
   · subst s
     rw [diffQuot_zero_h]
     exact MemLp.zero
-  have hu0 := (memLp_indicator_iff_restrict hΩ).mpr hu
+  have hu0 := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hu
   have hdq : MemLp (diffQuot k s (Ω.indicator u)) p volume := by
     rw [diffQuot_eq_translate_sub_div k hs]
     convert ((memLp_translate k s hu0).sub hu0).const_mul s⁻¹ using 1
@@ -610,7 +610,7 @@ theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv
     hfd_cont.clm_apply continuous_const
   have hH_meas : Measurable H := by
     rw [hH_def]
-    exact h_partial_cont.measurable.enorm.pow_const 2
+    exact h_partial_cont.measurable.eNorm.pow_const 2
   have hPair_meas :
       Measurable (fun p : E × ℝ => H (p.1 + (p.2 * h) • e)) := by
     have h1 : Measurable (fun p : E × ℝ => p.1) := measurable_fst
@@ -630,7 +630,7 @@ theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv
     have hLHS_eq :
         (‖diffQuot i h v x‖ₑ : ℝ≥0∞) ^ 2 =
           ENNReal.ofReal ((diffQuot i h v x) ^ 2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     have hgamma_cont : Continuous (fun s : ℝ => x + (s * h) • e) :=
       continuous_const.add
@@ -653,7 +653,7 @@ theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv
       filter_upwards with s
       change ENNReal.ofReal (((fderiv ℝ v (x + (s * h) • e)) e) ^ 2) =
         (‖(fderiv ℝ v (x + (s * h) • e)) e‖ₑ : ℝ≥0∞) ^ 2
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     rw [hLHS_eq, ← hConvert]
     exact ENNReal.ofReal_le_ofReal hreal
@@ -717,9 +717,9 @@ theorem eLpNorm_diffQuot_le_eLpNorm_partialDeriv
         (fderiv ℝ v y) (EuclideanSpace.single i 1)) 2 (volume : Measure E) := by
   have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
   have h2_ne_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h2_ne_zero h2_ne_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h2_ne_zero h2_ne_top
       (continuous_diffQuot_of_continuous i h hv.continuous).aestronglyMeasurable,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal h2_ne_zero h2_ne_top
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal h2_ne_zero h2_ne_top
       ((hv.continuous_fderiv one_ne_zero).clm_apply continuous_const).aestronglyMeasurable]
   have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by
     show ENNReal.toReal 2 = 2
@@ -852,7 +852,7 @@ theorem eLpNorm_diffQuot_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     eLpNorm_sub_le hp
   rw [eLpNorm_translate_eq i h f] at hsub
   have hcoef : (‖(h⁻¹ : ℝ)‖ₑ : ℝ≥0∞) = (ENNReal.ofReal |h|)⁻¹ := by
-    rw [Real.enorm_eq_ofReal_abs, abs_inv]
+    rw [Real.eNorm_eq_ofReal_abs, abs_inv]
     exact ENNReal.ofReal_inv_of_pos (abs_pos.mpr hh)
   rw [hdq, eLpNorm_const_smul, hcoef]
   calc (ENNReal.ofReal |h|)⁻¹ * eLpNorm (Sobolev.translate i h f - f) p (volume : Measure E)

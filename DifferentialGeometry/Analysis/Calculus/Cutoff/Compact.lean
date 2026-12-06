@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

@@ -30,7 +30,7 @@ theorem ContMDiffOn.contDiffWithinAt_fixed_spatial
   have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt F V x
   have hcoord : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) n
       (fun p : M × ℝ => (e ⟨p.1, w p⟩).2) U (x, t) := by
-    have h := (Bundle.contMDiffWithinAt_totalSpace
+    have h := (Bundle.contMDiffWithinAt_totalSpace_iff
       (F := F) (E := V) (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))
       (f := fun p : M × ℝ => TotalSpace.mk' F p.1 (w p))
       (s := U) (x₀ := (x, t))).mp (hw (x, t) (hsU t ht)) |>.2

@@ -646,7 +646,7 @@ theorem exists_faceBalls (hU : IsOpen U)
       (hWbad s)
   have hV : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
       ¬ Incident w.1 s.1 → fbl s ∩ vertexBallImage src f₁ w = ∅ :=
-    fun s w hw => subset_eq_empty (inter_subset_inter_left _ (hFW s)) (hWV s w hw)
+    fun s w hw => eq_empty_of_subset (inter_subset_inter_left _ (hFW s)) (hWV s w hw)
   refine ⟨fbl, fblBd, hcellF, hrimF, hV, fun s s' hss' =>
     (inter_subset_inter (hFW s) (hFW s')).trans (hWW s s' hss'), h5, h6, h7, h8, h9, ?_⟩
   exact exterior_of_subset hh hcut hctrl hgraph (fun s => (hcellF s).isCompact.isClosed)

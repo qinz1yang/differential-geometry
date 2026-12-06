@@ -131,7 +131,7 @@ theorem branchHess_radial
     exact branchDeriv2_zero (I := I) B (t := (1 : Real)) zero_lt_one hu1
   rw [htrace] at hzero
   convert hzero using 1
-  all_goals rfl
+  rfl
 
 theorem branchLap_eq_mean
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -177,14 +177,14 @@ theorem branchLap_eq_mean
   have hZ : 0 < g.inner q Z Z := by
     rw [show g.inner q Z Z = g.inner p u u by
       convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 1 using 1
-      all_goals rfl]
+      rfl]
     exact hu_pos
   have hperp_end : ∀ i, g.inner q Z (V i 1) = 0 := by
     intro i
     have hp :
         g.inner q Z (V i 1) = g.inner p u (v i) := by
       convert intrinsicJacobi_perp (I := I) g hEnorm p u (v i) using 1
-      all_goals rfl
+      rfl
     exact hp.trans (hperp i)
   have hLI : LinearIndependent Real fun i => V i 1 := by
     simpa only [V] using intrinsicJacobi_li (I := I) B hu v hv

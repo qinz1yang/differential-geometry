@@ -83,7 +83,7 @@ theorem exists_collision_arcs_of_surjective [FiniteDimensional ℝ E]
   let P : ℂ × ℂ →L[ℝ] E := (fderiv ℝ X a).coprod (-(fderiv ℝ X b))
   let f : ℂ × ℂ → E := fun p => X p.1 - X p.2
   have hf : ContDiffOn ℝ ∞ f (s ×ˢ s) :=
-    (hX.comp contDiff_fst.contDiffOn (fun p hp => hp.1)).sub
+    (hX.comp contDiff_fst.contDiffOn Set.mapsTo_fst_prod).sub
       (hX.comp contDiff_snd.contDiffOn (fun p hp => hp.2))
   have hXa : HasFDerivAt X (fderiv ℝ X a) a :=
     ((hX.contDiffAt (hs.mem_nhds ha)).differentiableAt (by norm_num)).hasFDerivAt
@@ -180,13 +180,14 @@ theorem exists_collision_arcs_of_surjective [FiniteDimensional ℝ E]
     have : u.1 = 0 := hDa (by rw [map_zero]; exact hPu')
     exact hu0 (Prod.ext this h2)
   have hstrictb : HasStrictFDerivAt X (fderiv ℝ X b) b :=
-    (hX.contDiffAt (hs.mem_nhds hb)).hasStrictFDerivAt (by simp)
+    (hX.contDiffAt (hs.mem_nhds hb)).hasStrictFDerivAt_fderiv (by simp)
   obtain ⟨Uinj, hUinj, hinjU⟩ :=
     DifferentialGeometry.Analysis.HasStrictFDerivAt.locallyInjOn hstrictb hDb
   obtain ⟨rb, hrb, hballb⟩ := Metric.mem_nhds_iff.mp hUinj
   have hinjb : InjOn X (ball b rb) := hinjU.mono hballb
   have hγcont : ContinuousAt γ 0 := (hγsmooth 0 h0T0).continuousAt
   have hnbhd : {t : ℝ | ((0 : E), (t₀ + t) • κ) ∈ ε.target ∧ (γ t).2 ∈ ball b rb} ∈ 𝓝 (0 : ℝ) := by
+    rw [Set.ofPred_and]
     refine Filter.inter_mem (hT0open.mem_nhds h0T0) ?_
     have hc2 : ContinuousAt (fun t => (γ t).2) 0 := continuous_snd.continuousAt.comp hγcont
     have hball : ball b rb ∈ 𝓝 ((γ 0).2) := by
@@ -628,6 +629,7 @@ theorem exists_collision_arcs [FiniteDimensional ℝ E] (hd3 : Module.finrank �
     choose δm hδm hδmsub using hK
     obtain ⟨δ, hδ0, hδle⟩ := exists_pos_le_finite δm hδm
     have hnhd₁ : {z' | z' ∈ e₁.source ∧ e₁ z' ∈ V ∩ ball y₀ δ} ∈ 𝓝 a := by
+      rw [Set.ofPred_and, Set.ofPred_mem_eq]
       refine Filter.inter_mem (e₁.open_source.mem_nhds hae₁) ?_
       have hcont : ContinuousAt e₁ a := e₁.continuousAt hae₁
       refine hcont.preimage_mem_nhds ?_

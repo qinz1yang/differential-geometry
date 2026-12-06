@@ -103,7 +103,7 @@ theorem isCompact_collisionPairs [T2Space M] {F : ℂ → M}
   set D := Metric.closedBall (0 : ℂ) 1 with hD
   have hcont : ContinuousOn (fun p : ℂ × ℂ => (F p.1, F p.2))
       (D ×ˢ D ∩ {p | δ ≤ dist p.1 p.2}) :=
-    ((hFc.comp continuousOn_fst fun p hp => hp.1.1).prodMk
+    ((hFc.comp continuousOn_fst fun p hp => by exact hp.1.1).prodMk
       (hFc.comp continuousOn_snd fun p hp => hp.1.2))
   have hclosed : IsClosed ((D ×ˢ D ∩ {p | δ ≤ dist p.1 p.2}) ∩
       (fun p : ℂ × ℂ => (F p.1, F p.2)) ⁻¹' {q : M × M | q.1 = q.2}) :=
@@ -206,7 +206,7 @@ theorem locallyInjOn_of_closedDisk_immersion {f : C(closedDisk, M)} {F : ℂ →
     rw [← hmf]
     exact hrank z hz
   obtain ⟨U, hU, hinj⟩ := DifferentialGeometry.Analysis.HasStrictFDerivAt.locallyInjOn
-    (hgd.hasStrictFDerivAt (by simp)) hinjL
+    (hgd.hasStrictFDerivAt_fderiv (by simp)) hinjL
   exact ⟨U, hU, fun a ha b hb hab => hinj ha hb (by simp only [hg, Function.comp, hab])⟩
 
 end Immersion

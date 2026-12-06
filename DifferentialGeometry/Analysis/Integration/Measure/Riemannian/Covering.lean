@@ -10,7 +10,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Basic.Countable.Basic
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Nat.Find
 import all Mathlib.Data.Set.BooleanAlgebra
@@ -111,7 +111,7 @@ private theorem map_restrict_source_eq_restrict_target
         ψ.targetᶜ = 0 := by
       rw [Measure.restrict_apply ψ.open_target.measurableSet.compl]
       simp
-    exact measure_mono_null (fun z hz hzt => hz (hleft hzt)) hcompl
+    exact measure_mono_null (t := ψ.targetᶜ) (fun z hz hzt => hz (hleft hzt)) hcompl
   calc Measure.map p ((riemannianVolumeMeasure (I := I) (M := M) gM).restrict ψ.target)
       = Measure.map (fun z : M => ψ.invFun z)
           ((riemannianVolumeMeasure (I := I) (M := M) gM).restrict ψ.target) :=
@@ -417,7 +417,7 @@ theorem riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
         ∑' i, (p '' V i).indicator (1 : N → ENNReal) y = (k : ENNReal) :=
       tsum_indicator_image_eq_natCast hVsub hinjOn hVdisj hVcover k hcard
     refine Measure.ext fun A hA => ?_
-    rw [Measure.map_apply hpmeas hA, Measure.smul_apply]
+    rw [Measure.map_apply hpmeas hA, smul_apply]
     have hdisj' : Pairwise (Function.onFun Disjoint fun i : s => p ⁻¹' A ∩ V i) :=
       fun i j hij => (hVdisj hij).mono Set.inter_subset_right Set.inter_subset_right
     have hdecomp : (riemannianVolumeMeasure (I := I) (M := M) gM) (p ⁻¹' A) =

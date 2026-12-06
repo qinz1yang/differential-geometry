@@ -113,7 +113,7 @@ def MetricConvergenceData.scaleMetric
     {Phi : PointedRiemannianConvergenceMaps X L f}
     (C : MetricConvergenceData Phi) (c : ℝ) (hc : 0 < c) :
     MetricConvergenceData (Phi.scaleMetric c hc) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact {
     domain k := (C.domain k).scaleMetric c hc
     converges := by

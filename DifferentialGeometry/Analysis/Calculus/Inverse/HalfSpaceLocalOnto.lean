@@ -92,7 +92,7 @@ theorem image_mem_nhdsWithin_halfSpace {ℓ : E →L[ℝ] ℝ} {μ : F →L[ℝ]
       ‖f y - f x - (A : E →L[ℝ] F) (y - x)‖ ≤ ε * ‖y - x‖ := by
     intro x hx y hy
     refine Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le' (f' := f') (φ := (A : E →L[ℝ] F))
-      (fun z hz => (hf z (hballO hz.2) hz.1).mono inter_subset_left) (fun z hz => ?_)
+      (fun z hz => by exact (hf z (hballO hz.2) hz.1).mono inter_subset_left) (fun z hz => ?_)
       (hSc.inter (convex_ball x₀ r')) hx hy
     rw [← hA, ← dist_eq_norm]
     exact (hr₁d hz.1 (lt_of_lt_of_le (mem_ball.mp hz.2) (min_le_right _ _))).le

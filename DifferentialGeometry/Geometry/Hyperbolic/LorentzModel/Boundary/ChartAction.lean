@@ -5,6 +5,7 @@ Authors: Hongzhou Lin
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 
@@ -188,9 +189,11 @@ theorem ae_mem_chartDomain (g : IsometryGroup m) :
   simpa only [ae_iff, chartDomain, mem_ofPred_eq, mem_singleton_iff, not_not] using h
 
 theorem quasiMeasurePreserving_chartAction (g : IsometryGroup m) :
-    QuasiMeasurePreserving (chartAction g) volume volume :=
-  measurePreserving_coords.quasiMeasurePreserving.comp
-    ((quasiMeasurePreserving_smul g).comp measurePreserving_embed.quasiMeasurePreserving)
+    Measurable (chartAction g) ∧ QuasiMeasurePreserving (chartAction g) volume volume :=
+  ⟨measurePreserving_coords.measurable.comp
+      ((quasiMeasurePreserving_smul g).1.comp measurePreserving_embed.measurable),
+    measurePreserving_coords.quasiMeasurePreserving.comp
+      ((quasiMeasurePreserving_smul g).2.comp measurePreserving_embed.quasiMeasurePreserving)⟩
 
 omit [Nonempty (Fin m)] in
 theorem inverse_fderiv_chartAction (g : IsometryGroup m) {x : Horizontal m}
@@ -236,7 +239,7 @@ theorem ae_fderiv_conjugacy (g h : IsometryGroup m)
       (fderiv ℝ F (chartAction g x)).comp (fderiv ℝ (chartAction g) x) =
         (fderiv ℝ (chartAction h) (F x)).comp (fderiv ℝ F x) := by
   filter_upwards [ae_mem_chartDomain g, hdiff,
-    (quasiMeasurePreserving_chartAction g).ae hdiff] with x hx hdx hdgx
+    (quasiMeasurePreserving_chartAction g).2.ae hdiff] with x hx hdx hdgx
   have hc := chart_conjugacy g h ψ F hF heq hx
   have he : (fun y => F (chartAction g y)) =ᶠ[𝓝 x] (fun y => chartAction h (F y)) := by
     filter_upwards [(isOpen_chartDomain g).mem_nhds hx] with y hy

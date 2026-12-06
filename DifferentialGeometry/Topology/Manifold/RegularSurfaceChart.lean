@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Submodule
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Noetherian.Basic
@@ -106,11 +106,11 @@ theorem exists_level_chart_in_coordinates (hdim : Module.finrank ℝ F = 2)
     have hl : c.symm (c x) = x := c.left_inv hxc
     rw [hl]
     exact hxO
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let L := fderiv ℝ g (c x)
   have hker := L.ker_closedComplemented_of_finiteDimensional_range
   let P := Classical.choose hker
-  let data := (hgcx.hasStrictFDerivAt (by simp)).implicitFunctionDataOfComplemented g L
+  let data := (hgcx.hasStrictFDerivAt_fderiv (by simp)).implicitFunctionDataOfComplemented g L
     (LinearMap.range_eq_top.mpr hsurj) hker
   have hdata : ContDiffOn ℝ ∞ data.prodFun W :=
     (hg.mono inter_subset_left).prodMk

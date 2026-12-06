@@ -77,7 +77,7 @@ private theorem terminal_positive_of_energy_bounds
   have hNc1 : 0 ≤ N c + 1 := by linarith [hNnonneg c hcIoo]
   have hN_bound (t : ℝ) (ht : t ∈ Ioo c b) : N t ≤ bound := by
     have hncont : ContinuousOn (fun s => N s + 1) (Icc c t) :=
-      (hN.mono (fun s hs => ⟨hac.trans_le hs.1, hs.2.trans_lt ht.2⟩)).add continuousOn_const
+      (hN.mono (fun s hs => by exact ⟨hac.trans_le hs.1, hs.2.trans_lt ht.2⟩)).add continuousOn_const
     have hfreq' := le_exp_mul_of_deriv_le_mul (f := fun s => N s + 1) (f' := fun s => N' s)
       ht.1 hncont
       (fun s hs => (hNd s ⟨hac.trans hs.1, hs.2.trans ht.2⟩).add_const 1)

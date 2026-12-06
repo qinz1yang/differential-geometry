@@ -513,7 +513,7 @@ private theorem contDiff_standardNeckCapAmbientLast (side : Bool) :
 
 private theorem contMDiff_standardNeckCapCoordFun (side : Bool) :
     ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, (Fin 4 → ℝ)) ∞ (standardNeckCapCoordFun side) := by
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   refine Fin.lastCases ?_ ?_ i
   · simp only [standardNeckCapCoordFun, snocR_last]

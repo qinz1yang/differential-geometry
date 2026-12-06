@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
 public section
 

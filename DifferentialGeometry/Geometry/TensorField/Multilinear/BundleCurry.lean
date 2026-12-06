@@ -57,7 +57,7 @@ theorem ContMDiffWithinAt.multilinear_bundle_curry_left
       (fun p => (⟨b p, Bundle.continuousMultilinearMap.curryLeftEquiv (𝕜 := 𝕜) (F := F) (E := V) k (b p) (T p)⟩ : TotalSpace
         (F →L[𝕜] ContinuousMultilinearMap 𝕜 (fun _ : Fin k => F) 𝕜)
         (fun x => V x →L[𝕜] Bundle.continuousMultilinearMap 𝕜 k F V x))) s p₀ := by
-  rw [contMDiffWithinAt_totalSpace] at hT
+  rw [contMDiffWithinAt_totalSpace_iff] at hT
   rw [contMDiffWithinAt_hom_bundle]
   refine ⟨hT.1, ?_⟩
   let L : (ContinuousMultilinearMap 𝕜 (fun _ : Fin (k + 1) => F) 𝕜) →L[𝕜]
@@ -132,7 +132,7 @@ theorem ContMDiffWithinAt.multilinear_bundle_uncurry_left
         TotalSpace (ContinuousMultilinearMap 𝕜 (fun _ : Fin (k + 1) => F) 𝕜)
         (Bundle.continuousMultilinearMap 𝕜 (k + 1) F V))) s p₀ := by
   rw [contMDiffWithinAt_hom_bundle] at hA
-  rw [contMDiffWithinAt_totalSpace]
+  rw [contMDiffWithinAt_totalSpace_iff]
   refine ⟨hA.1, ?_⟩
   let L := (continuousMultilinearCurryLeftEquiv 𝕜 (fun _ : Fin (k + 1) => F) 𝕜).toContinuousLinearEquiv
   have hL : ContMDiff
@@ -335,7 +335,7 @@ theorem contMDiffWithinAt_multilinear_bundle_zero
         (Bundle.continuousMultilinearMap 𝕜 0 F V))) s p₀ ↔
       ContMDiffWithinAt J I n b s p₀ ∧
         ContMDiffWithinAt J 𝓘(𝕜, 𝕜) n (fun p => T p Fin.elim0) s p₀ := by
-  rw [contMDiffWithinAt_totalSpace]
+  rw [contMDiffWithinAt_totalSpace_iff]
   let L := (continuousMultilinearCurryFin0 𝕜 F 𝕜).toContinuousLinearEquiv
   have hL : ContMDiff 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin 0 => F) 𝕜)
       𝓘(𝕜, 𝕜) n L :=
@@ -496,7 +496,7 @@ theorem ContMDiff.multilinear_bundle_curry_zero
         (𝕜 := 𝕜) (F := F) (E := V) (b p) (T p)⟩ : TotalSpace 𝕜 (Bundle.Trivial M 𝕜))) := by
   obtain ⟨hb, hs⟩ := contMDiff_multilinear_bundle_zero.mp hT
   intro p
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hb p, ?_⟩
   simpa only [Bundle.Trivial.fiberBundle_trivializationAt',
     Bundle.Trivial.trivialization_apply, Bundle.continuousMultilinearMap.curryFin0Equiv_apply]
@@ -515,9 +515,9 @@ theorem ContMDiff.multilinear_bundle_uncurry_zero
   rw [contMDiff_multilinear_bundle_zero]
   constructor
   · intro p
-    exact (contMDiffAt_totalSpace.mp (hA p)).1
+    exact (contMDiffAt_totalSpace_iff.mp (hA p)).1
   · intro p
-    have h := (contMDiffAt_totalSpace.mp (hA p)).2
+    have h := (contMDiffAt_totalSpace_iff.mp (hA p)).2
     simpa only [Bundle.Trivial.fiberBundle_trivializationAt',
       Bundle.Trivial.trivialization_apply,
       Bundle.continuousMultilinearMap.curryFin0Equiv_symm_apply] using h

@@ -150,7 +150,7 @@ theorem LipschitzOnWith.euclideanHausdorffMeasure_image_le
     {A : Set X} {f : X → Y} {K : ℝ≥0} (n : ℕ)
     (hf : LipschitzOnWith K f A) :
     μHE[n] (f '' A) ≤ (K : ℝ≥0∞) ^ n * μHE[n] A := by
-  simp_rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply,
+  simp_rw [Measure.euclideanHausdorffMeasure_def, smul_apply,
     ENNReal.smul_def, smul_eq_mul]
   calc
     _ ≤ (Measure.addHaarScalarFactor
@@ -213,7 +213,7 @@ theorem LipschitzOnWith.nullMeasurableSet_image
         μHE[Module.finrank ℝ E] (f '' D) ≤
             (K : ℝ≥0∞) ^ Module.finrank ℝ E *
               μHE[Module.finrank ℝ E] D :=
-          (hf.mono inter_subset_left).euclideanHausdorffMeasure_image_le
+          (hf.mono sdiff_subset).euclideanHausdorffMeasure_image_le
             (Module.finrank ℝ E)
         _ = 0 := by rw [hDzero, mul_zero]
     · exact bot_le

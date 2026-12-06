@@ -499,7 +499,7 @@ lemma continuous_symm_of_fiberBijective'
         refine ContinuousAt.comp ?_ hcomp1
         exact he₂_at
       exact hcomp2.snd
-    have : CompleteSpace F₁ := FiniteDimensional.complete 𝕜 F₁
+    have : CompleteSpace F₁ := FiniteDimensional.completeSpace 𝕜 F₁
     have hA_inv_at_x : (A x : F₁ →L[𝕜] F₂).IsInvertible :=
       trivializationCoord_isInvertible (baseMap := baseMap) hφ_bij x x ⟨hx₁, hx₂⟩
     have hA_inv_cont : ContinuousAt (ContinuousLinearMap.inverse ∘ A) x :=
@@ -896,7 +896,7 @@ lemma contMDiff_symm_of_fiberBijective'
   intro ⟨y, w⟩
   obtain ⟨x, rfl⟩ : ∃ x, baseMap x = y :=
     ⟨baseMap.symm y, baseMap.apply_symm_apply y⟩
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · simp only [hproj]
     have hbm_symm : ContMDiff (IB.prod 𝓘(𝕜, F₂)) IB n
@@ -948,7 +948,7 @@ lemma contMDiff_symm_of_fiberBijective'
           (fun q => e₂ (Φ (e₁.toOpenPartialHomeomorph.symm (q, v)))) x := by
         refine he₂_at.comp x hcomp1
       exact hcomp2.snd
-    have : CompleteSpace F₁ := FiniteDimensional.complete 𝕜 F₁
+    have : CompleteSpace F₁ := FiniteDimensional.completeSpace 𝕜 F₁
     have hA_inv_at_x : (A x : F₁ →L[𝕜] F₂).IsInvertible :=
       trivializationCoord_isInvertible (baseMap := baseMap) hφ_bij x x ⟨hx₁, hx₂⟩
     have hA_inv_contMDiff : ContMDiffAt IB 𝓘(𝕜, F₂ →L[𝕜] F₁) n
@@ -1276,7 +1276,7 @@ theorem contMDiffOn_bundle_map_symm
     ((φ p₀).trans (e₂.continuousLinearEquivAt 𝕜 (b₂ p₀) he₂p₀))
   let : FiniteDimensional 𝕜 F₂ :=
     FiniteDimensional.of_injective L.symm.toLinearMap L.symm.injective
-  have : CompleteSpace F₁ := FiniteDimensional.complete 𝕜 F₁
+  have : CompleteSpace F₁ := FiniteDimensional.completeSpace 𝕜 F₁
   let K : Set P := {p | p ∈ s ∧ b₁ p ∈ e₁.baseSet ∧ b₂ p ∈ e₂.baseSet}
   have hK₀ : p₀ ∈ K := ⟨hp₀, he₁p₀, he₂p₀⟩
   let C (p : P) : F₁ →L[𝕜] F₂ :=

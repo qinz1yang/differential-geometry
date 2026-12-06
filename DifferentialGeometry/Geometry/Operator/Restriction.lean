@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Operator
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private theorem grad_restrict_identified (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) (F : M → ℝ) (x : U)

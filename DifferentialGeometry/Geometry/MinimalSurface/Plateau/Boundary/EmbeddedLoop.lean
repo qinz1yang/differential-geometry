@@ -70,7 +70,7 @@ theorem exists_lipschitz_antilipschitz_embedded_loop
   obtain ⟨B, hB, hb⟩ := Analysis.exists_bound_of_continuous_unit_periodic
     (hΓreal.continuous_fderiv (by simp)) hp.fderiv
   refine ⟨⟨B, hB.le⟩, J, ?_, hJ⟩
-  apply lipschitzWith_of_nnnorm_fderiv_le (hΓreal.differentiable (by simp))
+  apply lipschitzWith_of_nnNorm_fderiv_le (hΓreal.differentiable (by simp))
   intro t
   exact_mod_cast hb t
 

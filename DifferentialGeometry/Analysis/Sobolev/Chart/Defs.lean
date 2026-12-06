@@ -324,9 +324,10 @@ theorem wkpNormChart_add_le
       wkpNormChart (I := I) (M := M) k p u +
         wkpNormChart (I := I) (M := M) k p v := by
   unfold wkpNormChart
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
+  rw [← tsum_add]
+  refine tsum_le_tsum ?_
   intro α
+  beta_reduce
   rw [chartPushed_add]
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_add_le
     (d := Module.finrank ℝ E) hp

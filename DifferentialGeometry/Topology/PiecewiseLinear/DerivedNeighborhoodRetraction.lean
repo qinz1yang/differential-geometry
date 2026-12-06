@@ -522,7 +522,7 @@ theorem subcomplexBarycentricProjection_eq_self_on_subcomplex
   rwa [(barycentricSubdivision_isSubdivision L).space_eq]
 
 open Classical in
-abbrev derivedNeighborhoodSpace (K L : Geometry.SimplicialComplex ℝ E) :=
+noncomputable abbrev derivedNeighborhoodSpace (K L : Geometry.SimplicialComplex ℝ E) :=
   (derivedNeighborhood K L).space
 
 open Classical in
@@ -680,6 +680,7 @@ theorem derivedNeighborhoodFundamentalGroupInclusionEquiv_apply
       ((ContinuousMap.id (derivedNeighborhoodSpace K L)).restrict
         (derivedNeighborhoodSubcomplex K L)) rfl g = _
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     exact eq_of_heq (Path.Homotopic.Quotient.cast_heq rfl rfl)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

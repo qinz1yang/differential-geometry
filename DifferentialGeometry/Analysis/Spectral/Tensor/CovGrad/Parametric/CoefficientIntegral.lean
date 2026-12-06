@@ -167,7 +167,7 @@ theorem contMDiff_pathIntegralFib_of_jointContMDiff
         (E := fun z : M => TensorRSSpace r s I z) x
         (pathIntegralFib (I := I) (M := M) g₀ r s Φ x)) := by
   intro x₀
-  rw [Bundle.contMDiffAt_section]
+  rw [Bundle.contMDiffAt_section_iff]
   set e := trivializationAt (TensorRSModel r s ℝ E) (fun z : M => TensorRSSpace r s I z) x₀ with
     hedef
   set g : M × ℝ → TensorRSModel r s ℝ E :=

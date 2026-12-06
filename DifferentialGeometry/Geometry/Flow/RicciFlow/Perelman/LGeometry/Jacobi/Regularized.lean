@@ -270,7 +270,7 @@ private theorem lRegularized_chart_diff
     TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (gamma r) (V r)
   have hAt : ContMDiffAt 𝓘(Real, Real) (I.prod 𝓘(Real, E)) 1 Q t := by
     simpa only [Q] using hV
-  rw [Bundle.contMDiffAt_totalSpace] at hAt
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hAt
   have hbase := hAt.1
   have hfiber := hAt.2
   have hmem :

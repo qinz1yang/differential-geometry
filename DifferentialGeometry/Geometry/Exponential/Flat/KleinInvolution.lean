@@ -191,7 +191,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
     ((σc.continuous.comp σc.continuous).sub continuous_id).subtype_mk _
   obtain ⟨l₀, hl₀⟩ : ∃ l₀ : E2, l₀ = σ (σ 0) := ⟨_, rfl⟩
   have hσσ' : ∀ y, σ (σ y) = y + l₀ := fun y => by
-    have h := congrArg Subtype.val (PreconnectedSpace.constant inferInstance hkσ (x := y) (y := 0))
+    have h := congrArg Subtype.val (hkσ.isConst_of_preconnectedSpace y 0)
     change σ (σ y) - y = σ (σ 0) - 0 at h
     rw [sub_zero, ← hl₀] at h
     rw [← h]

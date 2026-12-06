@@ -65,7 +65,7 @@ theorem eLpNorm_iteratedFDeriv_mul_le
       (fun z => ‖iteratedFDeriv ℝ (j - i) f z‖) := by
     funext z; simp [hg, smul_eq_mul, mul_assoc]
   rw [h_smul, eLpNorm_const_smul,
-    Real.enorm_eq_ofReal (mul_nonneg (Nat.cast_nonneg _) hCχ)]
+    Real.eNorm_eq_ofReal (mul_nonneg (Nat.cast_nonneg _) hCχ)]
 
 end DifferentialGeometry.Analysis.Calculus
 
@@ -728,7 +728,7 @@ theorem exists_local_pointwise_sup_bound_of_iterated_eLpNorm
         ‖L i‖ • (fun z => ‖iteratedFDeriv ℝ j f z‖) := by
       funext z
       simp [smul_eq_mul]
-    rw [hsmul, eLpNorm_const_smul, Real.enorm_eq_ofReal (norm_nonneg _)]
+    rw [hsmul, eLpNorm_const_smul, Real.eNorm_eq_ofReal (norm_nonneg _)]
   have hreal : ∀ i : Fin n, ∀ j : ℕ,
       (eLpNorm (fun z => ‖iteratedFDeriv ℝ j (fun y => L i (f y)) z‖) 2
           (volume.restrict (Metric.ball x₀ R))).toReal ≤

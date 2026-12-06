@@ -481,7 +481,7 @@ theorem IsPLHomeomorphOn.exists_bicollar_inward_ambient {B W P Z O : Set E}
     exact hfix fun hmem => hx.2 (hOP hmem.1)
   obtain ⟨φ, hφ, hφf, hφoff⟩ := hf.exists_extension_of_eqOn_frontier hP hfront
   have hhalfP : ρ '' (B ×ˢ Icc (0 : ℝ) 1) ⊆ P := by
-    apply (image_subset_iff.mpr fun p hp => hρ.bijOn.mapsTo
+    apply (image_subset_iff.mpr fun p (hp : p ∈ B ×ˢ Icc (0 : ℝ) 1) => hρ.bijOn.mapsTo
       ⟨hp.1, by linarith [hp.2.1], hp.2.2⟩).trans
     exact hWP.trans interior_subset
   have hBP : B ⊆ P := hBW.trans (interior_subset.trans (hWP.trans interior_subset))
@@ -571,7 +571,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_inward_homeomorph
   have hBW : frontier A.space ⊆ interior W := by
     obtain ⟨V, hV, hBV, hVW⟩ := mem_nhdsSetWithin.mp hn
     exact fun x hx => interior_maximal
-      (fun y hy => hVW ⟨hy.1, interior_subset hy.2⟩)
+      (fun y hy => by exact hVW ⟨hy.1, interior_subset hy.2⟩)
       (hV.inter isOpen_interior) ⟨hBV hx, hBK hx⟩
   obtain ⟨φ, hφ, hfix, hmap, hpush, hboundary⟩ :=
     hρ.exists_bicollar_inward_preserving_region hBpoly hW (isPolyhedron_space K)

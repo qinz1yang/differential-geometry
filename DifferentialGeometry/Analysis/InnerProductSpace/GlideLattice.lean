@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.GroupTheory.Archimedean
+public import Mathlib.GroupTheory.ArchimedeanDensely
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Algebra.Module.ZLattice.Basic
 
@@ -26,15 +26,16 @@ theorem exists_pos_mem_iff_of_isolated_zero (P : AddSubgroup ℝ) {ε : ℝ} (h�
     have h := hdisc t ht (by rw [abs_of_pos h0]; exact h1)
     rw [h] at h0
     exact lt_irrefl 0 h0
-  obtain ⟨c, hc⟩ := AddSubgroup.cyclic_of_isolated_zero hε hd
+  obtain ⟨c, hc⟩ := (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq P).mp
+    (AddSubgroup.isAddCyclic_of_disjoint_Ioo_zero hε hd)
   have hc0 : c ≠ 0 := by
     rintro rfl
-    rw [hc, AddSubgroup.mem_closure_singleton] at ht₀
+    rw [← hc, AddSubgroup.mem_zmultiples_iff] at ht₀
     obtain ⟨n, hn⟩ := ht₀
     rw [smul_zero] at hn
     exact ht₀0 hn.symm
   refine ⟨|c|, abs_pos.mpr hc0, fun t => ?_⟩
-  rw [hc, AddSubgroup.mem_closure_singleton]
+  rw [← hc, AddSubgroup.mem_zmultiples_iff]
   constructor
   · rintro ⟨n, rfl⟩
     rcases abs_choice c with h | h

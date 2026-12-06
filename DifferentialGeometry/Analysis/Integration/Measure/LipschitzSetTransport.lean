@@ -57,7 +57,6 @@ theorem ae_eq_image_of_lipschitzOn
     rw [heq]
     exact hdiff t s ht hst.symm
   filter_upwards [hst', hts'] with y hst_y hts_y
-  apply propext
   constructor
   · intro hy
     by_contra hn

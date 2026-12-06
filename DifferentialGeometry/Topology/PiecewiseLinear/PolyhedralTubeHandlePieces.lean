@@ -287,7 +287,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
       · exact hzf.2
     have hFc : ∀ u', IsClosed u' → IsClosed (Fset u') := fun u' hu' =>
       ((hCc.inter isClosed_frontier).inter hu').union
-        ((hfin.subset fun f hf => hf.1).isClosed_biUnion fun f hf =>
+        ((hfin.subset fun f hf => by exact hf.1).isClosed_biUnion fun f hf =>
           (hd.pseudoCell f hf.1.1 hf.1.2).isClosed.inter hXc)
     have hdisF : ∀ u' w' : Set E3,
         (∀ y ∈ Cpp v ∩ frontier XK.space, y ∈ u' → y ∈ w' → False) →

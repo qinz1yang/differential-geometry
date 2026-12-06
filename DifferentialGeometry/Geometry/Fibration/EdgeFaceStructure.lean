@@ -657,10 +657,12 @@ theorem edge_zero_face_local_smooth_defining_function
     rw [hr] at hy
     obtain ⟨w, ⟨hw1, hw2⟩, -⟩ := hy
     exact ⟨w, hw1, hw2⟩
-  obtain ⟨w, hwc, hwT⟩ := hne c₀
-  obtain ⟨hq, hK⟩ := hk w hwc hwT
-  obtain ⟨N, hNo, hqN, hhN, hdef, hdF, hdFne⟩ :=
-    C.toStageChainWithPlanes.edge_zero_face_descent2 hεr K₃.isCompact_carrier.isClosed k hq hK
+  have hw := hne c₀
+  obtain ⟨w, hwc, hwT⟩ := hw
+  have hwk := hk w hwc hwT
+  obtain ⟨hq, hK⟩ := hwk
+  have hD := C.toStageChainWithPlanes.edge_zero_face_descent2 hεr K₃.isCompact_carrier.isClosed k hq hK
+  obtain ⟨N, hNo, hqN, hhN, hdef, hdF, hdFne⟩ := hD
   have hvx : C.edgeValB c₀ = C.edgeBlockProj w.1 := by
     rw [← hwc]
     exact C.toStageChainWithPlanes.edgeValB_edgeProj w

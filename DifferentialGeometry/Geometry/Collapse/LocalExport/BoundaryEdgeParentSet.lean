@@ -84,13 +84,13 @@ theorem edge_wholeDisk (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc
       (fun x : W.pieceInterior ⊤ × ℝ => (1 - x.2) * η x.1 + x.2 * (gq x.1 - a))
       ((O : Set (W.pieceInterior ⊤)) ×ˢ univ) :=
     ((contMDiff_const.sub hsnd).contMDiffOn.mul
-      (hηs.comp hfst.contMDiffOn (fun x hx => hx.1))).add
+      (hηs.comp hfst.contMDiffOn Set.mapsTo_fst_prod)).add
       (hsnd.contMDiffOn.mul (hgs.comp hfst).contMDiffOn)
   have hT : ContMDiffOn ((𝓡 3).prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun x : W.pieceInterior ⊤ × ℝ => (1 - x.2) * H₀ x.1 + x.2 * Tq x.1)
       ((O : Set (W.pieceInterior ⊤)) ×ˢ univ) :=
     ((contMDiff_const.sub hsnd).contMDiffOn.mul
-      (hHs.comp hfst.contMDiffOn (fun x hx => hx.1))).add
+      (hHs.comp hfst.contMDiffOn Set.mapsTo_fst_prod)).add
       (hsnd.contMDiffOn.mul (hTs.comp hfst).contMDiffOn)
   have hreg : ∀ τ' ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set (W.pieceInterior ⊤)),
       (1 - τ') * η y + τ' * (gq y - a) = 0 → (1 - τ') * H₀ y + τ' * Tq y ≤ 4 * Δ →

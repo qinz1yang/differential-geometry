@@ -82,7 +82,7 @@ theorem isPiecewiseParallelOn_map_continuousLinearEquiv_iff
   have hAd := hA.mdifferentiable (by simp)
   constructor
   · intro hZ
-    let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+    let : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
     have hAi : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) 1
         (fun x => TotalSpace.mk' (F₂ →L[ℝ] F₁) x (A x).symm.toContinuousLinearMap) := by
       simpa only [ContinuousLinearMap.inverse_equiv] using

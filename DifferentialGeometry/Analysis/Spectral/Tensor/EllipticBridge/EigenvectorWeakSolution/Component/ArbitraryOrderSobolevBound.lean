@@ -30,8 +30,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.Image
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
@@ -148,8 +148,8 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel_unifo
     · rw [Set.indicator_of_mem hyK]
     · rw [Set.indicator_of_notMem hyK, hy hyK]
   rw [eLpNorm_congr_ae h_ind_w, eLpNorm_congr_ae h_ind_v,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
+    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet,
+    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
   rw [Measure.restrict_restrict_of_subset hK_in,
     Measure.restrict_restrict_of_subset hK_in]
   have h_mono :

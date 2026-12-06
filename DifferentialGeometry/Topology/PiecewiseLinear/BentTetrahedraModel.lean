@@ -295,8 +295,7 @@ theorem bentTetrahedraVertex_injective : Function.Injective bentTetrahedraVertex
     first
       | rfl
       | (exfalso
-         simp [bentTetrahedraVertex] at h0 h1 h2
-         try norm_num at h0 h1 h2)
+         norm_num [bentTetrahedraVertex] at *)
 
 theorem bentTetrahedraTargetVertex_injective :
     Function.Injective bentTetrahedraTargetVertex := by
@@ -311,8 +310,7 @@ theorem bentTetrahedraTargetVertex_injective :
     first
       | rfl
       | (exfalso
-         simp [bentTetrahedraTargetVertex] at h0 h1 h2
-         try norm_num at h0 h1 h2)
+         norm_num [bentTetrahedraTargetVertex] at *)
 
 theorem bentTetrahedraVertex_height_base (i : Fin 5) (hi : i ∈ ({0, 1, 2} : Finset (Fin 5))) :
     (EuclideanSpace.proj (2 : Fin 3)).toLinearMap (bentTetrahedraVertex i) = 0 := by

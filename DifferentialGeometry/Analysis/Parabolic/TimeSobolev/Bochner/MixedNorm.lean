@@ -36,11 +36,11 @@ theorem timeL2_norm_le_of_ae_mixed_bound
   have hscaleP : eLpNorm (A • Pf) 2 (timeMeasure T) =
       ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable p),
-      Real.enorm_eq_ofReal hA]
+      Real.eNorm_eq_ofReal hA]
   have hscaleQ : eLpNorm (B • Qf) 2 (timeMeasure T) =
       ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable q),
-      Real.enorm_eq_ofReal hB]
+      Real.eNorm_eq_ofReal hB]
   have hfinal : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
       ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
         ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by

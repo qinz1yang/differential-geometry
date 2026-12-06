@@ -20,7 +20,7 @@ import all Mathlib.Analysis.Calculus.Implicit
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Noetherian.Basic
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -79,7 +79,7 @@ theorem map_nhds_eq_of_mfderiv_surjective_at {f : M → M'} {x : M}
     have hgL : HasFDerivAt g L (cM x) := by
       have hh := (hf.mdifferentiableAt (by norm_num)).hasMFDerivAt.2
       exact hh.hasFDerivAt (by rw [I.range_eq_univ]; exact univ_mem)
-    exact hgc.hasStrictFDerivAt' hgL (by norm_num)
+    exact hgc.hasStrictFDerivAt hgL (by norm_num)
   have hrange : L.range = ⊤ := LinearMap.range_eq_top.mpr hd
   have hgmap := hstrict.map_nhds_eq_of_surj hrange
   have hxM : x ∈ cM.source := mem_extChartAt_source x
@@ -176,7 +176,7 @@ theorem exists_localSection_of_mfderiv_surjective {f : M → M'} {U : Set M}
     have hgL : HasFDerivAt g L (cM x) := by
       have hh := (hfa.mdifferentiableAt (by norm_num)).hasMFDerivAt.2
       exact hh.hasFDerivAt (by rw [I.range_eq_univ]; exact univ_mem)
-    exact hgc.hasStrictFDerivAt' hgL (by norm_num)
+    exact hgc.hasStrictFDerivAt hgL (by norm_num)
   have hrange : L.range = ⊤ := LinearMap.range_eq_top.mpr hd
   let e := hstrict.implicitToOpenPartialHomeomorph g L hrange
   have hxM : x ∈ cM.source := mem_extChartAt_source x

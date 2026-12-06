@@ -186,7 +186,7 @@ private theorem nablaKRm04NormSqIntrinsic_one_of_finrank_two (hdim : Module.finr
     nablaKRm04NormSqIntrinsic S 1 t x =
       (S.family.metric t).inner x (gradientFun (S.family.metric t) (S.scalar t) x)
         (gradientFun (S.family.metric t) (S.scalar t) x) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h := normSq0S_covStep_metricRm04_of_finrank_two hdim (S.family.metric t)
     (scalarSmoothOfSolution S t) x
   rw [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov]
@@ -198,7 +198,7 @@ private theorem dTower_joint {Tm : ℝ} {hTm : 0 < Tm}
     (hS : IsSolutionOn S) (q : ℕ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => dTower S q p.1 p.2)
       (Ioo 0 Tm ×ˢ univ) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hlin : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => 2 * (Tm - p.1)) :=
@@ -286,7 +286,7 @@ private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
       d ≤ laplacianAt (flowG S) t (dTower S (q + 1) t) x +
         (-2 * dTower S (q + 1 + 1) t x +
           C * ∑ j ∈ Finset.range (q + 1 + 1), dTower S j t x) / (2 * (Tm - t)) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)

@@ -26,7 +26,7 @@ theorem continuousOn_pullback_metric_coefficients_of_contMDiffOn_one
   have h := DifferentialGeometry.Geometry.contMDiffAt_pullbackMetricCoefficients
     (I := 𝓘(ℝ, V)) (J := I) (M := V) (N := M) (n := ∞) (s := 1) (m := 0)
     g (by norm_num) (by norm_num) ((hf x hx).contMDiffAt (hU.mem_nhds hx))
-  rw [contMDiffAt_totalSpace] at h
+  rw [contMDiffAt_totalSpace_iff] at h
   refine (h.2.contDiffAt.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards with y
   ext v w

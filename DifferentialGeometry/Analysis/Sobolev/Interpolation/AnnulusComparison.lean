@@ -247,7 +247,7 @@ private theorem norm_sq_le_integral_norm_sq_add_deriv_of_lipschitz_real
           apply mul_le_mul_of_nonneg_left _ (by norm_num)
           exact setIntegral_mono_set hp
             (Eventually.of_forall fun t => mul_nonneg (norm_nonneg _) (norm_nonneg _))
-            hsub.eventuallyLE
+            hsub.eventuallySubset
     linarith [le_abs_self (q x - q y)]
   have hbound : q x ≤ (∫ t, q t ∂μ) + 2 * ∫ t, p t ∂μ := by
     have h := setIntegral_mono_on
@@ -374,7 +374,7 @@ private theorem lipschitzWith_circle_parameter (ρ : ℝ) :
     have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
       simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
     exact (hasDerivAt_circleMap 0 ρ (2 * Real.pi * t - Real.pi)).scomp t hθ
-  apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
+  apply lipschitzWith_of_nnNorm_deriv_le (fun t => (hd t).differentiableAt)
   intro t
   change ‖deriv (fun t : ℝ => circleMap 0 ρ (2 * Real.pi * t - Real.pi)) t‖ ≤ _
   rw [(hd t).deriv]
@@ -530,7 +530,7 @@ theorem exists_width_tendsto_annulus_energy_attachThinAnnulus_zero
     tendsto_energy_affineCylinderInterpolation_of_tendsto_integral_norm_sub_sq
       a b Ka Kb ha hb hgap hder
   have hTl : LipschitzWith (Real.toNNReal L) T := by
-    apply lipschitzWith_of_nnnorm_fderiv_le hT
+    apply lipschitzWith_of_nnNorm_fderiv_le hT
     intro x
     change ‖fderiv ℝ T x‖ ≤ _
     exact (hL x).trans (Real.le_coe_toNNReal L)
@@ -713,7 +713,6 @@ private theorem integral_closedBall_diff_eq_integral_norm_annulus
     rw [heq]
     exact Measure.addHaar_sphere (volume : Measure ℂ) (0 : ℂ) a
   filter_upwards [hnull] with z hz
-  apply propext
   change (z ∈ Metric.closedBall (0 : ℂ) R ∧ z ∉ Metric.closedBall (0 : ℂ) a) ↔
     (a ≤ ‖z‖ ∧ ‖z‖ ≤ R)
   simp only [Metric.mem_closedBall, dist_zero_right, not_le]

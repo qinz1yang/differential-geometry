@@ -12,9 +12,9 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.Order.Notation
@@ -85,6 +85,7 @@ def metricCcTensorFib (g : SmoothRiemannianMetric I M) (x : M) : Tensor0SSpace 2
             Function.update_of_ne, h01, h10, not_false_eq_true, map_add,
             add_apply]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have h01 : (0 : Fin 2) ≠ 1 := by decide
         have h10 : (1 : Fin 2) ≠ 0 := by decide
         intro _ m i c a

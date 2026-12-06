@@ -12,8 +12,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -52,8 +52,8 @@ variable {E F H H' M N : Type*}
 omit [Fact (Module.finrank ℝ E = 3)] [Fact (Module.finrank ℝ F = 3)] in
 theorem transported_scalar (D : M ≃ₘ⟮I, J⟯ N) (x : M) :
     metricScalarAt (Diffeomorph.pullbackMetricCross g D.symm) (D x) = metricScalarAt g x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   rw [metricScalar_cross (E := F) (F := E) (H := H') (G := H) (M := N) (N := M)
       (I := J) (J := I) g D.symm (D x),
     D.symm_apply_apply]

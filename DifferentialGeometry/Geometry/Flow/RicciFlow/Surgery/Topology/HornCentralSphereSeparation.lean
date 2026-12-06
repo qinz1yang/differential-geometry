@@ -231,7 +231,7 @@ theorem closure_positiveHornMap_image_subset (c : ConnectedComponents D.slab.ter
   have hF : IsClosedMap F := (P.horn_proper c e).isClosedMap
   have hιc : Continuous ι := continuous_subtype_val.subtype_mk _
   have hind : Topology.IsInducing ι :=
-    Topology.IsInducing.of_comp hιc continuous_subtype_val Topology.IsInducing.subtypeVal
+    Topology.IsInducing.of_comp hιc continuous_subtype_val Topology.IsEmbedding.subtypeVal.isInducing
   have himg : P.positiveHornMap c e '' A = F '' (ι '' A) := by
     rw [image_image]
     rfl

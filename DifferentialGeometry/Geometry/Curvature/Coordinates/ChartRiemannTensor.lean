@@ -80,7 +80,7 @@ theorem metricScalarAt_eq_zero_of_metricRm04At_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (hRm : metricRm04At (I := I) g x = 0) :
     metricScalarAt (I := I) g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hOp (u v w : TangentSpace I x) :
       riemannOp (leviCivitaConnection (I := I) g) x u v w = 0 := by
     let R := riemannOp (leviCivitaConnection (I := I) g) x u v w

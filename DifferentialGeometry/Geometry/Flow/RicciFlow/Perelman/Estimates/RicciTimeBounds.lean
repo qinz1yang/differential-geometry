@@ -151,7 +151,7 @@ private theorem ricciTensor_lipschitz_of_time_derivative_bound
           Real.sqrt (R.inner x w w) := by ring
       _ = A := by rw [Real.mul_self_sqrt hΛ]
   have hinterior : LipschitzOnWith ⟨A, hA⟩ f (Ioo a b) := by
-    apply (convex_Ioo a b).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    apply (convex_Ioo a b).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (fun r hr => (hdiff r hr).hasDerivWithinAt)
     intro r hr
     change ‖f' r‖ ≤ A
@@ -182,7 +182,7 @@ theorem IsSolutionOn.ricciTensor_lipschitz_of_curvature_derivative_bound [I.Boun
       exact Subsingleton.elim _ _
     simp only [hv, map_zero, zero_apply, sub_self, abs_zero, Real.sqrt_zero, mul_zero, zero_mul, le_refl]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact ricciTensor_lipschitz_of_time_derivative_bound S hS R x hΛ
     (ricciOrdinaryTimeBound_nonneg _ _ hC) hcarrier hregular hmetric
     (fun r hr => metricRicciAt_differentiableWithinAt S hS ⟨r, hregular hr⟩ x)

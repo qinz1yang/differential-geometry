@@ -58,7 +58,7 @@ theorem continuousOn_mfderiv_apply {r : F → M} {U : Set F}
       (TotalSpace.mk' F q.1 (q.2 v) : TangentBundle 𝓘(ℝ, F) F)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, F)).symm.continuous.comp
       (continuous_fst.prodMk (continuous_snd.clm_apply continuous_const))
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp hv.continuousOn (fun q (hq : q ∈ Prod.fst ⁻¹' U) => hq)
   apply hcomp.congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin]
@@ -90,7 +90,7 @@ theorem contMDiffOn_source_tangentMapWithin {r : V → M} {U : Set V}
   have hv : ContMDiff (𝓘(ℝ, V).prod 𝓘(ℝ, V)) (𝓘(ℝ, V).prod 𝓘(ℝ, V)) m
       (fun p : V × V => (TotalSpace.mk' V p.1 p.2 : TangentBundle 𝓘(ℝ, V) V)) := by
     intro p
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_fst, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_snd : ContMDiffAt (𝓘(ℝ, V).prod 𝓘(ℝ, V)) 𝓘(ℝ, V) m

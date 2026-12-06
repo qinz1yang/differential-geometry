@@ -16,7 +16,7 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.ENNReal.Holder
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -451,7 +451,7 @@ theorem eigenvectorChartRHSDiff_memLp_weighted
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
         rw [eigenvectorChartRHSDiff_succ]
-        rw [memLp_indicator_iff_restrict hK_meas]
+        rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
         have h_double : ((volume : Measure EuclN).restrict
               (chartTargetEuclid (I := I) (M := M) α)).restrict K =
             (volume : Measure EuclN).restrict K := by

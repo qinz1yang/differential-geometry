@@ -89,7 +89,7 @@ private theorem exists_isClosed_continuousOn_volume_sdiff_lt
         _ ≤ volume (E \ F0) + ∑' U, volume (E \ (A U ∪ B U)) := by
             gcongr; exact measure_iUnion_le _
         _ < δ / 2 + δ / 2 :=
-            ENNReal.add_lt_add hF0μ ((ENNReal.tsum_le_tsum fun U ↦ (hABμ U).le).trans_lt hηsum)
+            ENNReal.add_lt_add hF0μ ((tsum_le_tsum fun U ↦ (hABμ U).le).trans_lt hηsum)
         _ = δ := ENNReal.add_halves δ
   let P : ℕ → Set (EuclideanSpace ℝ (Fin n)) :=
     fun j ↦ ball (0 : EuclideanSpace ℝ (Fin n)) ((j : ℝ) + 1) \ ball 0 (j : ℝ)
@@ -124,7 +124,7 @@ private theorem exists_isClosed_continuousOn_volume_sdiff_lt
     exact mem_iUnion.2 ⟨j, ⟨hxS, hj⟩, fun h ↦ hxC (mem_iUnion.2 ⟨j, h⟩)⟩
   calc volume (S \ ⋃ j, C j) ≤ ∑' j, volume ((S ∩ P j) \ C j) :=
         (measure_mono hsub).trans (measure_iUnion_le _)
-    _ ≤ ∑' j, δ j := ENNReal.tsum_le_tsum fun j ↦ (hCμ j).le
+    _ ≤ ∑' j, δ j := tsum_le_tsum fun j ↦ (hCμ j).le
     _ < ENNReal.ofReal ε := hδsum
 
 private theorem measurable_remainder_modulus
@@ -212,7 +212,7 @@ private theorem exists_isClosed_tendstoUniformlyOn_of_ae_tendsto
       (measurableSet_lt measurable_norm measurable_const)
   have hCP (j : ℕ) : MeasurableSet (C ∩ P j) := hC.inter (hPmeas j)
   have hCPfin (j : ℕ) : volume (C ∩ P j) ≠ ∞ :=
-    ((measure_mono fun x hx ↦ mem_closedBall_zero_iff.2 hx.2.2.le).trans_lt
+    ((measure_mono fun x hx ↦ by exact mem_closedBall_zero_iff.2 hx.2.2.le).trans_lt
       measure_closedBall_lt_top).ne
   have hmemP (x : EuclideanSpace ℝ (Fin n)) : x ∈ P ⌊‖x‖⌋₊ :=
     ⟨Nat.floor_le (norm_nonneg x), Nat.lt_floor_add_one _⟩
@@ -254,7 +254,7 @@ private theorem exists_isClosed_tendstoUniformlyOn_of_ae_tendsto
     calc volume (C \ ⋃ j, Fc j)
         ≤ volume (⋃ j, (t j ∪ (((C ∩ P j) \ t j) \ Fc j))) := measure_mono hsub
       _ ≤ ∑' j, volume (t j ∪ (((C ∩ P j) \ t j) \ Fc j)) := measure_iUnion_le _
-      _ ≤ ∑' j, (η j + η j) := ENNReal.tsum_le_tsum fun j ↦
+      _ ≤ ∑' j, (η j + η j) := tsum_le_tsum fun j ↦
           (measure_union_le _ _).trans (add_le_add (htη j) (hFcη j).le)
       _ = ENNReal.ofReal (ε / 2) := hsum
       _ < ENNReal.ofReal ε := (ENNReal.ofReal_lt_ofReal_iff hε).2 (by linarith)
@@ -810,7 +810,7 @@ private theorem range_null_union_submanifolds : ∀ (n p : ℕ) (G : EuclideanSp
               exact image_mono (subset_inter subset_rfl t_cover)
           _ ≤ ∑' k, μHE[n] (G '' (C ∩ Metric.ball 0 m ∩ t k)) := measure_iUnion_le _
           _ ≤ ∑' k, (ε : ℝ≥0∞) * volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) m ∩ t k) :=
-              ENNReal.tsum_le_tsum hpiece
+              tsum_le_tsum hpiece
           _ = ε * volume (⋃ k, Metric.ball (0 : EuclideanSpace ℝ (Fin n)) m ∩ t k) := by
               rw [ENNReal.tsum_mul_left, measure_iUnion
                 (fun i j hij ↦ (t_disj hij).mono inter_subset_right inter_subset_right)

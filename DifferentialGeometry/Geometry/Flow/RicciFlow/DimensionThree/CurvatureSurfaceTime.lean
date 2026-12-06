@@ -100,9 +100,9 @@ theorem exists_positive_surface_local_product_on_ordConnected
     ext y
     simp only [Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨y, rfl⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace P :=
-    FiniteDimensional.complete ℝ P
+    FiniteDimensional.completeSpace ℝ P
   let _ : SigmaCompactSpace K := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp

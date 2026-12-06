@@ -110,7 +110,7 @@ theorem exists_complete_geodesic_at_velocity
     ∃ Γ : ℝ → M, IsGeodesic (I := I) g Γ ∧ Γ 0 = p ∧
       (mfderiv 𝓘(ℝ, ℝ) I Γ 0 (1 : ℝ) : E) = (v : E) ∧ Continuous Γ := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨η, δ, hδ, hη0, _hηcont0, hηv, hη_mdiff, _hη_source, hη_geo⟩ :=
     HopfRinow.exists_isGeodesicOn_Ioo_at_velocity (I := I) g p v
   have hη_cont : ContinuousOn η (Set.Ioo (-δ) δ) :=
@@ -743,7 +743,7 @@ theorem exists_maximalGeodesic_local_properties
         (∀ t ∈ Set.Ioo a b,
           maximalGeodesic (I := I) g q v t ∈ (chartAt H q).source) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨ρ₀, T, Φ, hρ₀_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF⟩ :=
     Exponential.exists_uniform_existence_interval (I := I) (g := g) (p := q)
   set t' : ℝ := T / 2 with ht'_def

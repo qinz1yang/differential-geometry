@@ -37,7 +37,7 @@ theorem integral_norm_Icc_le (f : timeL2 X T) {t : ℝ} (ht : t ∈ Set.Icc (0 :
   have hint : ∫ s in Set.Icc (0 : ℝ) t, ‖f s‖
       = (eLpNorm (fun s => f s) 1 (timeMeasure t)).toReal := by
     rw [show (∫ s in Set.Icc (0 : ℝ) t, ‖f s‖) = ∫ s, ‖f s‖ ∂(timeMeasure t) from rfl,
-      integral_norm_eq_lintegral_enorm haem, eLpNorm_one_eq_lintegral_enorm haem]
+      integral_norm_eq_lintegral_eNorm haem, eLpNorm_one_eq_lintegral_eNorm haem]
   have hholder := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
     (μ := timeMeasure t) (p := 1) (q := 2) (by norm_num) haem
   have hfin : eLpNorm (fun s => f s) 2 (timeMeasure t)
@@ -69,7 +69,7 @@ theorem norm_toFun_sub_initial_le (u : timeH1 X T) {t : ℝ} (ht : t ∈ Set.Icc
     ((TimeSobolev.integrableOn u.deriv).mono_set (Icc_subset_Icc le_rfl ht.2)).norm
   refine setIntegral_mono_set hintt ?_ ?_
   · filter_upwards with s using norm_nonneg _
-  · exact LE.le.eventuallyLE Ioc_subset_Icc_self
+  · exact LE.le.eventuallySubset Ioc_subset_Icc_self
 
 omit [CompleteSpace X] in
 theorem state_le_of_sqrt_floor (u : timeH1 X T) (hinit : u.initial = 0) {B : ℝ}

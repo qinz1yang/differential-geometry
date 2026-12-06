@@ -68,7 +68,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def metricCompactnessByComponents (S : PointedRiemannianSeq I)
     (hcomplete : SeqMetricComplete S) (hgeom : SeqBoundedGeometry S) (hinj : BaseInjBound S) :
     MetricCompactLimit S := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let R := S.connectedComponent
   let B := metricCompactnessOfBoundedGeometry R hcomplete.connectedComponent
     hgeom.connectedComponent (hinj.connectedComponent hcomplete)
@@ -91,7 +91,7 @@ def metricCompactness (S : PointedRiemannianSeq I)
     (hcomplete : SeqMetricComplete S) (hgeom : SeqBoundedGeometry S) (hinj : BaseInjBound S) :
     MetricCompactLimit S := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact if hconn : ∀ k : ℕ,
       letI : TopologicalSpace (S.obj k).M := (S.obj k).topology
       ConnectedSpace (S.obj k).M then

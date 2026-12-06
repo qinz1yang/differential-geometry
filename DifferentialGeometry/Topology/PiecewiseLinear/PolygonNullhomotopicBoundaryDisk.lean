@@ -261,7 +261,7 @@ theorem exists_isPLCell_frontier_of_polygon_nullhomotopic
   have hG : IsPLSphere 1 G := hGΔ.symm ▸ hr.isPLSphere_image_stdSimplexBoundary
   have hGsub : G ⊆ Δ := by
     rw [hGΔ]
-    exact (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    exact (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hsep := not_isPreconnected_of_disjoint_disk_firstHomology_carrier hS hG hGS ⟨r, hr⟩
     hGsub hΔZ hZ hZS hZgen htriv
   exact hS.isPLTorus_frontier.exists_isPLHomeomorphOn_disk_of_not_isPreconnected_sdiff hG hGS hsep

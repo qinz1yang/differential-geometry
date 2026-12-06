@@ -497,7 +497,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
       (fun s : ℝ ↦ (1 / 2 : ℝ) *
         curveEnergy (I := I) g (fun t : ℝ ↦ V.variation s t) 0 L) _ 0
     convert hfirst.const_mul (1 / 2 : ℝ) using 1
-    all_goals first | rfl | ring
+    ring
   have hpairZero : g.inner (V.variation 0 L)
       (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ V.variation u L) 0 (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ V.variation 0 u) L (1 : ℝ)) = 0 := by

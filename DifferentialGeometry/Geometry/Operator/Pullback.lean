@@ -13,8 +13,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
@@ -186,8 +186,8 @@ theorem hessFun_pullbackCross
       hessFun (I := J) g f (Φ x)
         (mfderiv I J (Φ : M → N) x v)
         (mfderiv I J (Φ : M → N) x w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   let gΦ := Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ
   let fΦ : C^∞⟮I, M; Real⟯ := f.comp Φ.toContMDiffMap
   let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)

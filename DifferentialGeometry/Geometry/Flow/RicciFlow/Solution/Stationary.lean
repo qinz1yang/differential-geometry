@@ -36,7 +36,7 @@ theorem isSolutionOn_const_of_ricciTensor_eq_zero
     (hric : ∀ x (v w : TangentSpace I x), ricciTensor g x v w = 0)
     (D : RealTimeInterval) :
     IsSolutionOn (SolutionOn.const g D) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply isSolutionOn_of_reg (fun _ => g)
   · exact metricFamilySmoothOn_stationary g D
   · intro t _ x v w

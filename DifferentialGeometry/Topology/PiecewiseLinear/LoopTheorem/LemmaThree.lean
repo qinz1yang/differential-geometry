@@ -125,7 +125,7 @@ theorem exists_nonsingular_cell_of_stallings_induction
         S.complexity = k → Nonempty (NonsingularCell S) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k inductionHypothesis =>
+    | ind k inductionHypothesis =>
         intro N S hcomplexity
         by_cases sphereBoundary : IsPLSphere 2 S.boundaryComponent
         · exact lemmaOne S sphereBoundary

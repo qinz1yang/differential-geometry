@@ -131,7 +131,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
         D.leftCoord q hq ε z ⟨(j : ℕ) - (D.chart p hp).k, h'⟩
       else f z - c, fun _ _ => rfl⟩
   have hΨsm : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ Ψ (OL ∩ OR) := by
-    refine contMDiffOn_pi_space.2 fun j => ?_
+    refine contMDiffOn_pi_module_iff.2 fun j => ?_
     simp_rw [hΨ]
     by_cases h : (j : ℕ) < (D.chart p hp).k
     · simp only [h, ↓reduceDIte]
@@ -399,7 +399,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
         ⟨hinj, hsurj⟩).toContinuousLinearEquiv, by ext1 v; rfl⟩
   have hstrict : HasStrictFDerivAt (Ψ ∘ (extChartAt I x).symm)
       (Aeq : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) (extChartAt I x x) := by
-    rw [hAeq]; exact (hΨc.contDiffAt hnx₀).hasStrictFDerivAt (by simp)
+    rw [hAeq]; exact (hΨc.contDiffAt hnx₀).hasStrictFDerivAt_fderiv (by simp)
   obtain ⟨h, hcoe, hx₀h⟩ : ∃ h : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ),
       (h : (Fin n → ℝ) → (Fin n → ℝ)) = Ψ ∘ (extChartAt I x).symm ∧
         extChartAt I x x ∈ h.source :=

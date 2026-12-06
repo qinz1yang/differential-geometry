@@ -153,8 +153,9 @@ theorem frontier_actualZeroDomain (k : S.ZeroIdx) {F : W.Carrier → ℝ}
   constructor
   · rintro ⟨hx, hxi⟩
     refine le_antisymm hx (not_lt.mp fun hlt => hxi ?_)
-    exact interior_mono (fun y (hy : F y < 0) => le_of_lt hy)
-      ((isOpen_lt hFc continuous_const).interior_eq ▸ hlt)
+    exact interior_mono (s := {y | F y < 0}) (t := {y | F y ≤ 0})
+      (fun y (hy : F y < 0) => le_of_lt hy)
+      (by rw [(isOpen_lt hFc continuous_const).interior_eq]; exact hlt)
   · intro hx
     have hx0 : F x = 0 := hx
     refine ⟨le_of_eq hx0, fun hint => ?_⟩

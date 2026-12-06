@@ -114,8 +114,7 @@ theorem connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpa
 theorem not_connectedSpace_bool : ¬ ConnectedSpace Bool := by
   intro hconn
   exact Bool.false_ne_true
-    (PreconnectedSpace.constant hconn.toPreconnectedSpace (f := id) continuous_id
-      (x := false) (y := true))
+    ((continuous_id : Continuous (id : Bool → Bool)).isConst_of_preconnectedSpace false true)
 
 theorem exists_exhaustsByOpen_not_connected :
     ∃ U : ℕ → Set Bool, ExhaustsByOpen U ∧ ¬ ConnectedSpace Bool :=

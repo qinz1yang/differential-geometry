@@ -37,8 +37,8 @@ import all Mathlib.Analysis.Normed.Module.Convex
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
@@ -103,7 +103,7 @@ theorem isConnected_diskInterior (n : ℕ) : IsConnected (diskInterior n) := by
     · intro hy
       exact ⟨⟨y, ball_subset_closedBall hy⟩, hy, rfl⟩
   have hind : Topology.IsInducing (Subtype.val : Disk n → EuclideanSpace ℝ (Fin n)) :=
-    Topology.IsInducing.subtypeVal
+    Topology.IsEmbedding.subtypeVal.isInducing
   refine ⟨⟨⟨0, by simp⟩, by simp [diskInterior]⟩, ?_⟩
   apply hind.isPreconnected_image.mp
   rw [himage]
@@ -120,7 +120,7 @@ theorem isConnected_diskSphere_two : IsConnected (diskSphere 2) := by
     · intro hy
       exact ⟨⟨y, sphere_subset_closedBall hy⟩, hy, rfl⟩
   have hind : Topology.IsInducing (Subtype.val : Disk 2 → EuclideanSpace ℝ (Fin 2)) :=
-    Topology.IsInducing.subtypeVal
+    Topology.IsEmbedding.subtypeVal.isInducing
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
     rw [← Module.finrank_eq_rank]
     simp
@@ -274,7 +274,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     have hc : IsConnected {x : Z | f x = s} := by
       rw [← hbd]
       exact isConnected_diskSphere_two.image φ hφ.continuousOn
-    have hind : Topology.IsInducing (Subtype.val : Wo → Z) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : Wo → Z) := Topology.IsEmbedding.subtypeVal.isInducing
     refine ⟨?_, ?_⟩
     · obtain ⟨y, hy⟩ := hc.nonempty
       exact ⟨⟨y, hlevW y hy⟩, hy⟩

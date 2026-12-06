@@ -113,7 +113,7 @@ private theorem compactSupportFlowDiffeomorph_eq_line (V : F → F) (hV : ContDi
     (hpath : ∀ s ∈ uIcc (0 : ℝ) t, V (x + s • v) = v) :
     compactSupportFlowDiffeomorph V (contMDiff_modelTangentSection_of_contDiff hV) hc t x =
       x + t • v := by
-  let completeF : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let completeF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let hg := exists_globalIntegralCurve_of_compactSupport V
     (contMDiff_modelTangentSection_of_contDiff hV) hc
   have hcurve := (curveAt_integralCurve V hg x).isMIntegralCurveOn (uIcc (0 : ℝ) t)

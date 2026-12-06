@@ -33,7 +33,7 @@ def interleavedJoinEquiv (N : ℕ) :
     rcases x with k | (k | k) <;> rcases y with l | (l | l)
     all_goals simp only [f] at hv
     all_goals simp only [Sum.inl.injEq, Sum.inr.injEq, Sum.inl_ne_inr, Sum.inr_ne_inl]
-    all_goals first | apply Fin.ext; omega | exact Subsingleton.elim _ _ | omega
+    all_goals first | apply Fin.ext; omega | omega
   · intro i
     by_cases hi : i.val = 2 * N
     · exact ⟨.inr (.inr 0), Fin.ext hi.symm⟩

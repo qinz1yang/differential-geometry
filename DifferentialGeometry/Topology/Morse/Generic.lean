@@ -27,7 +27,7 @@ private theorem isNondegenerateCriticalPointAt_of_injective_fderiv
     IsNondegenerateCriticalPointAt 𝓘(ℝ, E) f x := by
   have hsymm : ∀ u v, chartHessianBilinAt f x u v = chartHessianBilinAt f x v u := by
     intro u v
-    exact (hf.isSymmSndFDerivAt (by norm_num [minSmoothness])).eq u v
+    exact (hf.isSymmSndFDerivAt (by norm_num [minSmoothness_of_isRCLikeNormedField])).eq u v
   have hB : QuadraticMap.associated (R := ℝ) (chartHessianAt f x) =
       chartHessianBilinAt f x := QuadraticMap.associated_left_inverse ℝ hsymm
   refine ⟨?_, ?_⟩

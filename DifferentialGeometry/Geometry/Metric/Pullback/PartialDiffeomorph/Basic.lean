@@ -58,7 +58,7 @@ theorem PartialDiffeomorph.exists_cutoff_pullback_inner
     (V₂ := fun _ : M => ℝ)
     (φ := fun x => (χ x • Q x) (Y x))
   intro W x₀
-  rw [Bundle.contMDiffAt_section]
+  rw [Bundle.contMDiffAt_section_iff]
   have hval : ∀ x : M, (χ x • Q x) (Y x) (W x)
       = χ x * (h.inner (Φ x) (mfderiv I I Φ x (Y x)) (mfderiv I I Φ x (W x))) := by
     intro x
@@ -119,7 +119,7 @@ theorem PartialDiffeomorph.exists_cutoff_pullback_inner
           (fun x => h.inner ((Φ : M → N) x)
             (mfderiv I I (Φ : M → N) x (Y x))
             (mfderiv I I (Φ : M → N) x (W x))) x₀ := by
-        rw [contMDiffAt_totalSpace] at h_total
+        rw [contMDiffAt_totalSpace_iff] at h_total
         simpa using h_total.2
       have hmul := (hχ.contMDiffAt (x := x₀)).mul h_scalar
       refine hmul.congr_of_eventuallyEq ?_

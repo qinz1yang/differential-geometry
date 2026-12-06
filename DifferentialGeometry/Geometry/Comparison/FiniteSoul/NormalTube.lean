@@ -35,7 +35,7 @@ theorem contMDiffAt_inner_self_tube {n m : ℕ∞ω}
   have h := ContMDiffAt.clm_bundle_apply₂ (E₁ := TangentSpace I) (E₂ := TangentSpace I)
     (E₃ := Bundle.Trivial M ℝ) (b := fun y => (ψ y).proj) (ψ := fun y => g.inner (ψ y).proj)
     (v := fun y => (ψ y).snd) (w := fun y => (ψ y).snd) hG hψ hψ
-  exact (contMDiffAt_totalSpace.mp h).2
+  exact (contMDiffAt_totalSpace_iff.mp h).2
 
 end Inner
 

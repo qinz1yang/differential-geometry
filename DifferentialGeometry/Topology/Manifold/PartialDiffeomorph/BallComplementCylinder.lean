@@ -23,8 +23,8 @@ import all Mathlib.Analysis.Normed.Module.RCLike.Real
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -103,7 +103,7 @@ private theorem inwardRadialChart_source
   have hhi : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz.1
   refine ⟨⟨?_, mem_univ _⟩, ?_⟩
   · exact norm_ne_zero_iff.mp (by linarith)
-  · change T.source (sphereDirection v z, 2 * (1 - ‖z‖))
+  · change (sphereDirection v z, 2 * (1 - ‖z‖)) ∈ T.source
     exact hT ⟨mem_univ _, by constructor <;> linarith⟩
 
 private theorem inwardRadialChart_sphere
@@ -246,13 +246,13 @@ theorem exists_ball_complement_chart_of_ball_complement_and_cylinder
   have hJc : IsCompact J := by
     apply hLc.image_of_continuousOn
     exact (b.contMDiffOn_toFun.comp F.contMDiff.contMDiffOn
-      (fun z hz => hb (hFball ▸ mem_image_of_mem F hz.1))).continuousOn
+      (fun z hz => by exact hb (hFball ▸ mem_image_of_mem F hz.1))).continuousOn
   have hJs : J ⊆ Q.source := by
     rintro y ⟨z, hz, rfl⟩
     have hFb : F z ∈ b.source := hb (hFball ▸ mem_image_of_mem F hz.1)
     have hb' : b.symm (b (F z)) = F z := b.left_inv' hFb
     refine ⟨⟨b.map_source hFb, mem_univ _⟩, ?_⟩
-    change R.source (F.symm (b.symm (b (F z))))
+    change F.symm (b.symm (b (F z))) ∈ R.source
     rw [hb', F.symm_apply_apply]
     exact hRL hz
   have hQ (z : E3) (hz : z ∈ L) : Q (b (F z)) = R z := by

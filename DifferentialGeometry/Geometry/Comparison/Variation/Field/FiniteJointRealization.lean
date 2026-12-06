@@ -62,7 +62,7 @@ theorem exists_compact_exponential
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (χ • geodesicVectorField (I := I) g)
     exact hχc.smul_right
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hcomplete : ∀ z : TangentBundle I M,
       ∃ c : ℝ → TangentBundle I M, c 0 = z ∧ IsMIntegralCurve c X :=
     exists_globalIntegralCurve_of_compactSupport
@@ -197,7 +197,7 @@ theorem exists_joint_variation_of_linear_fields
           (hWopen.mem_nhds (hzeroW (gamma t) ⟨t, ht, rfl⟩))
       filter_upwards [hmem] with w hw
       exact (hexp (⟨gamma t, w⟩ : TangentBundle I M) hw).2
-    let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     have hGderiv : mfderiv 𝓘(ℝ, E) I G 0 = ContinuousLinearMap.id ℝ E := by
       rw [hGexp.mfderiv_eq]
       exact mfderiv_expMap_at_zero g (gamma t)

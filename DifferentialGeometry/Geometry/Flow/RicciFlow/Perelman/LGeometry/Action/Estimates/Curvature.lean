@@ -197,7 +197,7 @@ theorem lRegularizedMetric_le_rm
     (S.base.metric T).inner x v v ≤
       Real.exp (2 * lRmFactor E K * b ^ 2) *
         (S.base.metric (T - s ^ 2)).inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let A : Real := lRmFactor E K
   have hA : 0 ≤ A := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg K)
   have ht0 : T ∈ Icc (T - b ^ 2) T := by

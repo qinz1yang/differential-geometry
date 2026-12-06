@@ -504,7 +504,7 @@ theorem uniform_chart_bounds_from_compactness
   have h_main : tsumPou ≤ ENNReal.ofReal CE * tsumHs := by
     rw [htsumPou_def, htsumHs_def]
     rw [← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum (fun α => ?_)
+    refine tsum_le_tsum (fun α => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum (fun IJ _ => ?_)
     rw [Finset.mul_sum]

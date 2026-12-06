@@ -31,8 +31,8 @@ theorem continuousOn_linear_heat_operator (hU : ∀ z ∈ U, z.1 ≠ 0) (b : κ 
       ∑ i, ∑ j, w.1.1 i j * (w.2.2.2.2 (0, b i) (0, b j) -
         ∑ k, w.1.2 i j k * w.2.2.2.1 (0, b k))
   have hcoeff : ContinuousOn (fun z : Z => ((a z.1, beta z.1), z)) (U ×ˢ univ) :=
-    ((haa.comp continuous_fst.continuousOn (fun _ hz => hz.1)).prodMk
-      (hbb.comp continuous_fst.continuousOn (fun _ hz => hz.1))).prodMk continuousOn_id
+    ((haa.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).prodMk
+      (hbb.comp continuous_fst.continuousOn Set.mapsTo_fst_prod)).prodMk continuousOn_id
   intro z hz
   have ht := hU z.1 hz.1
   have hH : ContinuousAt H ((a z.1, beta z.1), z) := by
@@ -76,8 +76,8 @@ theorem tendstoLocallyUniformlyOn_linear_heat_operator (hU : ∀ z ∈ U, z.1 �
       ∑ i, ∑ j, w.1.1 i j * (w.2.2.2.2 (0, b i) (0, b j) -
         ∑ k, w.1.2 i j k * w.2.2.2.1 (0, b k))
   have hcoeff : ContinuousOn (fun z : Z => ((a z.1, beta z.1), z)) (U ×ˢ univ) :=
-    ((haa.comp continuous_fst.continuousOn (fun _ hz => hz.1)).prodMk
-      (hbb.comp continuous_fst.continuousOn (fun _ hz => hz.1))).prodMk continuousOn_id
+    ((haa.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).prodMk
+      (hbb.comp continuous_fst.continuousOn Set.mapsTo_fst_prod)).prodMk continuousOn_id
   have hH (z : Z) (hz : z ∈ U ×ˢ univ) : ContinuousAt H ((a z.1, beta z.1), z) := by
     have ht := hU z.1 hz.1
     dsimp only [H, Z]

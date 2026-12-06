@@ -162,7 +162,7 @@ lemma chartLocalMeasure_chart_boundary_zero
     have h_eq :=
       (modelHaar (E := E)).isAddLeftInvariant_eq_smul
         ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)
-    rw [h_eq, MeasureTheory.Measure.smul_apply, h_fb, smul_zero]
+    rw [h_eq, smul_apply, h_fb, smul_zero]
   exact MeasureTheory.measure_mono_null hsub h_mh_zero
 
 private lemma divergence_g_with_boundary_eq_localDivergenceWithin_ae_chartLocal

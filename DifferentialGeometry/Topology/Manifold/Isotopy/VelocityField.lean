@@ -48,7 +48,7 @@ private theorem smul_section_contMDiffWithinAt
     ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (ρ q • X q.1 q.2) : TangentBundle I M))
       u q₀ := by
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hX ⊢
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hX ⊢
   obtain ⟨hXproj, hXfib⟩ := hX
   refine ⟨hXproj, ?_⟩
   set e := trivializationAt E (TangentSpace I) (q₀.2) with he
@@ -230,7 +230,7 @@ theorem add_section_contMDiffWithinAt
     ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2 + Y q.1 q.2) : TangentBundle I M))
       u q₀ := by
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hX hY ⊢
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hX hY ⊢
   obtain ⟨hXproj, hXfib⟩ := hX
   obtain ⟨-, hYfib⟩ := hY
   refine ⟨hXproj, ?_⟩

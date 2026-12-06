@@ -623,14 +623,14 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
   refine ⟨ρ, hρ, hJρ, hρeq, hρR, ?_⟩
   intro alpha reaction K Params N
   have hsmall := scaled_coefficient_radius_bounds ‖m‖₊ ‖Q‖₊ ‖J‖₊ Ca hR hCa
-  simp only [coe_nnnorm] at hsmall
+  simp only [coe_nnNorm] at hsmall
   rw [← hρeq] at hsmall
   have halip' : ∀ f t, t ∈ Set.Icc (-ρ) ρ →
       LipschitzOnWith (Ca * ‖J‖₊) (alpha f t) (Metric.closedBall 0 ρ) := by
     intro f t ht
     apply LipschitzOnWith.of_dist_le_mul
     intro z hz w hw
-    simpa only [NNReal.coe_mul, coe_nnnorm, dist_eq_norm] using
+    simpa only [NNReal.coe_mul, coe_nnNorm, dist_eq_norm] using
       halip f t ht z (by simpa only [Metric.mem_closedBall, dist_zero_right] using hz)
         w (by simpa only [Metric.mem_closedBall, dist_zero_right] using hw)
   have hblip' : ∀ f t, t ∈ Set.Icc (-ρ) ρ →
@@ -638,7 +638,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
     intro f t ht
     apply LipschitzOnWith.of_dist_le_mul
     intro z hz w hw
-    simpa only [NNReal.coe_mul, coe_nnnorm, dist_eq_norm] using
+    simpa only [NNReal.coe_mul, coe_nnNorm, dist_eq_norm] using
       hblip f t ht z (by simpa only [Metric.mem_closedBall, dist_zero_right] using hz)
         w (by simpa only [Metric.mem_closedBall, dist_zero_right] using hw)
   have haparam' : ∀ f k t, t ∈ Set.Icc (-ρ) ρ →
@@ -667,13 +667,13 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
       alpha reaction P (2 * Ca * (1 + ‖J‖₊)) (Ca * ‖J‖₊) (Cb * ‖J‖₊)
       (2 * Cb * (1 + ‖J‖₊)) Ca Cb halip'
       (by simpa only [NNReal.coe_mul, NNReal.coe_add, NNReal.coe_ofNat, NNReal.coe_one,
-        coe_nnnorm] using haclose') hblip'
+        coe_nnNorm] using haclose') hblip'
       (fun f t ht => by
         simpa only [NNReal.coe_mul, NNReal.coe_add, NNReal.coe_ofNat, NNReal.coe_one,
-          coe_nnnorm] using hbclose' f t ht 0 (by simpa using hρ.le))
+          coe_nnNorm] using hbclose' f t ht 0 (by simpa using hρ.le))
       (by simpa only [NNReal.coe_mul, NNReal.coe_add, NNReal.coe_ofNat, NNReal.coe_one,
-        coe_nnnorm] using hsmall.2.2.2.1)
-      (by simpa only [NNReal.coe_mul, coe_nnnorm] using hsmall.2.2.2.2) hacont hbcont haparam'
+        coe_nnNorm] using hsmall.2.2.2.1)
+      (by simpa only [NNReal.coe_mul, coe_nnNorm] using hsmall.2.2.2.2) hacont hbcont haparam'
         hbparam'
   refine ⟨T₀, hT₀, ?_, ?_⟩
   · rw [hT₀eq]

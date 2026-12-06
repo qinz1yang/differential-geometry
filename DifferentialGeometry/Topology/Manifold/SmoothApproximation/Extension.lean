@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

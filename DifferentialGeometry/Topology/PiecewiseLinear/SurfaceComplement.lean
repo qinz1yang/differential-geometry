@@ -695,7 +695,7 @@ theorem exists_transverse_segment_at_openSimplex
     intro htop
     rw [htop, finrank_top, hdim] at hrank
     omega
-  obtain ⟨v, hv⟩ := SetLike.exists_not_mem_of_ne_top (vectorSpan ℝ (s : Set E)) hproper rfl
+  obtain ⟨v, hv⟩ := SetLike.exists_notMem_of_ne_top (vectorSpan ℝ (s : Set E)) hproper rfl
   have hsup : Submodule.span ℝ {v} ⊔ vectorSpan ℝ (s : Set E) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
     rw [sup_comm, Submodule.finrank_sup_span_singleton hv, hrank, hdim]

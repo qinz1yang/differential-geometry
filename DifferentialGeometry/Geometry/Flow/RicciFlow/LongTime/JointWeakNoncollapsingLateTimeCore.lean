@@ -619,7 +619,6 @@ theorem canonicalLateTimeCore_of_joint_weak_noncollapsing_uniform :
         (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh (φ k)).stageMetric
             ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
           W.capTubeHasNeckChart ε) → False := by
-    try clear_value evb
     as_aux_lemma =>
       intro φ hφ hcls
       have hφt := hφ.tendsto_atTop

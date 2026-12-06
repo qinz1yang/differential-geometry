@@ -104,7 +104,7 @@ theorem exists_redLength_minimizer_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) {tau : ℝ} (htau : 0 < tau) :
     ∃ q : F.M, ∀ y : F.M, redLength F.S 0 p q tau ≤ redLength F.S 0 p y tau := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat

@@ -401,7 +401,7 @@ theorem continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvat
       rw [hzero]
       exact hlim)
   exact (continuousWithinAt_Icc_iff_Ici hab).mpr (by
-    simpa only [Ioi_insert] using hi.insert)
+    simpa only [insert_Ioi] using hi.insert)
 
 end DifferentialGeometry.RicciFlow
 

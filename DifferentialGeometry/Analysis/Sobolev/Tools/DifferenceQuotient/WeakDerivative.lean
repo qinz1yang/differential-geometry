@@ -396,7 +396,7 @@ private lemma lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv_loc
     (‖(fderiv ℝ v y) e‖ₑ : ℝ≥0∞) ^ 2 with hFF_def
   have hFF_meas : Measurable FF := by
     rw [hFF_def]
-    exact h_partial_cont.measurable.enorm.pow_const 2
+    exact h_partial_cont.measurable.eNorm.pow_const 2
   have hFF_indicator_meas : Measurable (Ω'.indicator FF) :=
     hFF_meas.indicator hΩ'
   have hPoint_lint : ∀ x ∈ Ω'',
@@ -412,7 +412,7 @@ private lemma lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv_loc
     have hLHS_eq :
         (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 =
           ENNReal.ofReal ((diffQuot k h v x) ^ 2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     have hgam_cont : Continuous (fun s : ℝ => x + (s * h) • e) :=
       continuous_const.add
@@ -434,7 +434,7 @@ private lemma lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv_loc
         (Filter.Eventually.of_forall fun _ => sq_nonneg _)]
       refine lintegral_congr_ae ?_
       filter_upwards with s
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     have h_indicator_eq :
         ∫⁻ s in Set.Ioc (0 : ℝ) 1,
@@ -891,7 +891,7 @@ private lemma lintegral_enorm_sq_eq_eLpNorm_sq
     {μ : Measure EuclN} (f : EuclN → ℝ) (hf : AEStronglyMeasurable f μ) :
     ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ = (eLpNorm f 2 μ) ^ 2 := by
   classical
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ)
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (μ := μ)
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
   have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
   rw [h2]
@@ -1010,7 +1010,7 @@ private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
         (fun x : EuclN => x + h • EuclideanSpace.single k 1)
         (volume : Measure EuclN) (volume : Measure EuclN) :=
       measurePreserving_add_right (volume : Measure EuclN) _
-    have h_qmp : MeasureTheory.Measure.QuasiMeasurePreserving
+    have h_qmp : MeasureTheory.QuasiMeasurePreserving
         (fun x : EuclN => x + h • EuclideanSpace.single k 1)
         (volume : Measure EuclN) (volume : Measure EuclN) :=
       hMP.quasiMeasurePreserving
@@ -1036,7 +1036,7 @@ private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
         Filter.atTop (𝓝 ((‖diffQuot k h u x‖ₑ : ℝ≥0∞) ^ 2)) := by
     filter_upwards [h_ae_diffQuot] with x hx
     have h_norm_tendsto : Tendsto (fun n => ‖diffQuot k h (u_n n) x‖ₑ)
-        Filter.atTop (𝓝 ‖diffQuot k h u x‖ₑ) := hx.enorm
+        Filter.atTop (𝓝 ‖diffQuot k h u x‖ₑ) := hx.eNorm
     have h_pow_cont : ContinuousAt (fun y : ℝ≥0∞ => y ^ 2) ‖diffQuot k h u x‖ₑ :=
       (ENNReal.continuous_pow 2).continuousAt
     exact h_pow_cont.tendsto.comp h_norm_tendsto
@@ -1055,7 +1055,7 @@ private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
       intro n
       have h_cont : Continuous (diffQuot k h (u_n n)) :=
         continuous_diffQuot_of_continuous (d := d) k h (hu_n_C1 n).continuous
-      exact (h_cont.measurable.enorm.pow_const 2).aemeasurable
+      exact (h_cont.measurable.eNorm.pow_const 2).aemeasurable
     have h_lim_meas := h_ae_sq_restrict
     refine (lintegral_liminf_le' h_meas).trans_eq' ?_
     refine lintegral_congr_ae ?_
@@ -1273,7 +1273,7 @@ theorem integral_sq_diffQuot_le_integral_sq_weakPartial_meas
     refine congrArg ENNReal.toReal ?_
     refine lintegral_congr_ae ?_
     filter_upwards with x
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
   have h_RHS_eq :
       ∫ x in Ω', (g_k x) ^ 2 ∂(volume : Measure EuclN) =
         (∫⁻ y in Ω', (‖g_k y‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure EuclN)).toReal := by
@@ -1282,7 +1282,7 @@ theorem integral_sq_diffQuot_le_integral_sq_weakPartial_meas
     refine congrArg ENNReal.toReal ?_
     refine lintegral_congr_ae ?_
     filter_upwards with y
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
   rw [h_LHS_eq, h_RHS_eq]
   exact ENNReal.toReal_mono h_RHS_lint_lt_top.ne h_lint
 

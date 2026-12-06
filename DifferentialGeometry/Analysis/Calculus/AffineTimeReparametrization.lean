@@ -75,7 +75,7 @@ theorem hasDerivAt_rescale_time (q Q s τ v : ℝ) :
     HasDerivAt (fun v => q * (s + v / Q - τ)) (q / Q) v := by
   have hd : HasDerivAt (fun v : ℝ => s + v / Q - τ) (1 / Q) v := by
     convert ((hasDerivAt_id v).div_const Q).const_add s |>.sub_const τ using 1
-    all_goals rfl
+    rfl
   simpa only [mul_one_div] using hd.const_mul q
 
 theorem deriv_rescale_time (q Q s τ v : ℝ) :

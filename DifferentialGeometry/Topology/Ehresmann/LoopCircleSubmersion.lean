@@ -90,14 +90,14 @@ theorem exists_local_inverse {a : ℝ → ℝ} {t₀ : ℝ} (ha : ContDiffAt ℝ
       deriv e (a t₀) ≠ 0 := by
   have hn : (∞ : ℕ∞ω) ≠ 0 := by decide
   let i : ℝ ≃L[ℝ] ℝ := .unitsEquivAut ℝ (.mk0 _ hne)
-  have hfd : HasStrictFDerivAt a i.toContinuousLinearMap t₀ := ha.hasStrictDerivAt hn
+  have hfd : HasStrictFDerivAt a i.toContinuousLinearMap t₀ := ha.hasStrictDerivAt_deriv hn
   have hf' : HasFDerivAt a (i : ℝ →L[ℝ] ℝ) t₀ := hfd.hasFDerivAt
   refine ⟨ha.localInverse hf' hn, ha.to_localInverse hf' hn,
-    (ha.hasStrictFDerivAt' hf' hn).eventually_left_inverse, ?_⟩
+    (ha.hasStrictFDerivAt hf' hn).eventually_left_inverse, ?_⟩
   set e := ha.localInverse hf' hn with he
   have hed : DifferentiableAt ℝ e (a t₀) := (ha.to_localInverse hf' hn).differentiableAt hn
   have had : DifferentiableAt ℝ a t₀ := ha.differentiableAt hn
-  have hev : (∀ᶠ t in 𝓝 t₀, e (a t) = t) := (ha.hasStrictFDerivAt' hf' hn).eventually_left_inverse
+  have hev : (∀ᶠ t in 𝓝 t₀, e (a t) = t) := (ha.hasStrictFDerivAt hf' hn).eventually_left_inverse
   have hcomp : deriv (e ∘ a) t₀ = 1 := by
     have : (e ∘ a) =ᶠ[𝓝 t₀] id := hev
     rw [this.deriv_eq]

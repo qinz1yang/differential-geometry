@@ -43,9 +43,9 @@ theorem metric_hasDerivWithinAt_fst_of_prod
     (x : N) (y : P) (u v : TangentSpace J x) :
     HasDerivWithinAt (fun s => (g s).inner x u v)
       (-2 * ricciTensor (g t) x u v) A t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
-  let _ : CompleteSpace F' := FiniteDimensional.complete ℝ F'
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
+  let _ : CompleteSpace F' := FiniteDimensional.completeSpace ℝ F'
   let U : TangentSpace (J.prod K) (x, y) := (u, 0)
   let V : TangentSpace (J.prod K) (x, y) := (v, 0)
   have heq (s : ℝ) (hs : s ∈ A) :
@@ -84,9 +84,9 @@ theorem metric_hasDerivWithinAt_snd_of_prod
     (x : N) (y : P) (u v : TangentSpace K y) :
     HasDerivWithinAt (fun s => (h s).inner y u v)
       (-2 * ricciTensor (h t) y u v) A t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
-  let _ : CompleteSpace F' := FiniteDimensional.complete ℝ F'
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
+  let _ : CompleteSpace F' := FiniteDimensional.completeSpace ℝ F'
   let U : TangentSpace (J.prod K) (x, y) := (0, u)
   let V : TangentSpace (J.prod K) (x, y) := (0, v)
   have heq (s : ℝ) (hs : s ∈ A) :

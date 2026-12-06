@@ -386,7 +386,7 @@ private theorem measure_null_of_hausdorff_null_of_ball_bound :
     ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (A : Set (EuclideanSpace ℝ (Fin N))) (c : ℝ≥0∞) (δ : ℝ), c ≠ ∞ → 0 < δ → μHE[n] A = 0 → (∀ x ∈ A, ∀ ρ : ℝ, 0 < ρ → ρ ≤ δ → μ (closedBall x ρ) ≤ c * ENNReal.ofReal ρ ^ n) → μ A = 0 := by
   intro N n μ A c δ hc hδ hA hball
   have hH : (μH[(n : ℝ)] : Measure (EuclideanSpace ℝ (Fin N))) A = 0 := by
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul,
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul,
       mul_eq_zero] at hA
     rcases hA with h | h
     · exact absurd (by exact_mod_cast h) (Measure.addHaarScalarFactor_volume_hausdorffMeasure_ne_zero n)
@@ -455,7 +455,7 @@ private theorem measure_null_of_hausdorff_null_of_ball_bound :
           exact mem_iUnion.2 ⟨k, hk, hy⟩
       _ ≤ ∑' k, μ (t k ∩ A) := measure_iUnion_le _
       _ ≤ ∑' k, c * ⨆ (_ : (t k).Nonempty), ediam (t k) ^ n :=
-          ENNReal.tsum_le_tsum fun k => hone (t k) (hdiam k)
+          tsum_le_tsum fun k => hone (t k) (hdiam k)
       _ = c * ∑' k, ⨆ (_ : (t k).Nonempty), ediam (t k) ^ n := ENNReal.tsum_mul_left
       _ ≤ c * ζ := by gcongr
   refine nonpos_iff_eq_zero.1 ?_
@@ -547,7 +547,7 @@ private theorem exists_isOpen_superset_measure_lt :
       (ball_subset_closedBall.trans (hr _ (hTU i.2)).2)
   · calc μ (⋃ i : T, O' i ∩ ball (i : EuclideanSpace ℝ (Fin N)) (r i))
         ≤ ∑' i : T, μ (O' i ∩ ball (i : EuclideanSpace ℝ (Fin N)) (r i)) := measure_iUnion_le _
-      _ ≤ ∑' i : T, (ε i : ℝ≥0∞) := ENNReal.tsum_le_tsum fun i ↦ (hO' i).le
+      _ ≤ ∑' i : T, (ε i : ℝ≥0∞) := tsum_le_tsum fun i ↦ (hO' i).le
       _ < ζ := hεsum
 
 private theorem hausdorff_null_of_weight_null :

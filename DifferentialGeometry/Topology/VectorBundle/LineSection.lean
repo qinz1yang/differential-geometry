@@ -204,7 +204,7 @@ theorem exists_smooth_unit_section_of_sphere_not_preconnected
       (fun b => (⟨b, u₀⟩ : TotalSpace (EuclideanSpace ℝ (Fin 1))
         (Trivial B (EuclideanSpace ℝ (Fin 1))))) := by
     intro b
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     simpa only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply] using
       (contMDiffAt_const (c := u₀) (x := b))
   have h := Φ.contMDiff.comp hsec

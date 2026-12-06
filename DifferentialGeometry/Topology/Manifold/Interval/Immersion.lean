@@ -20,7 +20,7 @@ theorem isImmersion_Icc_of_injective_mfderiv
     IsImmersion (𝓡∂ 1) 𝓘(ℝ, F) ∞ f := by
   let _ : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Icc a b) :=
     inferInstanceAs (ChartedSpace (EuclideanHalfSpace 1) (Icc a b))
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hi : IsSmoothEmbedding (𝓡∂ 1) 𝓘(ℝ) ∞ (fun x : Icc a b => (x : ℝ)) :=
     isSmoothEmbedding_subtypeVal_Icc
   have hlocal (x : Icc a b) : IsImmersionAt (𝓡∂ 1) 𝓘(ℝ, F) ∞ f x := by

@@ -91,7 +91,7 @@ theorem parabolicDriftCoefficientRescale_holderWith_unitBall
   have hscaled := hadapt.smul (r : Real)
   have hrnorm : ‖(r : Real)‖₊ = r := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg r.coe_nonneg]
+    simp only [coe_nnNorm, Real.norm_of_nonneg r.coe_nonneg]
   rw [hrnorm] at hscaled
   let h : HolderWith (Kb i * r ^ (alpha : Real) * r) alpha
       ((Metric.ball (parabolicPoint 0 0) 1).domRestrict
@@ -111,7 +111,7 @@ theorem parabolicPotentialCoefficientRescale_holderWith_unitBall
   have hscaled := hadapt.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   let h : HolderWith (Kc * r ^ (alpha : Real) * r ^ 2) alpha

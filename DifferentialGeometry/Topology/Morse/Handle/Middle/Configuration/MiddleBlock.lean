@@ -947,7 +947,8 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       have hp'i : morseIndex I f p' = morseIndex I f q' := by
         rw [hmid p' hp' m₀ hm₀ q' hq' hfm hfq' hm₀i, hm₀i]
       have hp'A : p' ∈ A := Finset.mem_filter.2 ⟨hp', hp'i, (hm₀max q hqA).trans hfm.le, hfq', s,
-        hs.1, hp', image_mono (fun z (hz : morseNorm n z < _) => show morseNorm n z < ρ by
+        hs.1, hp', image_mono (fun z hz => by
+          have hz : morseNorm n z < (E.chart p' hp').r₀ := hz
           rw [hE2 p' hp'] at hz; exact hz.trans (half_lt_self hρ)) hmem'⟩
       exact absurd (hm₀max p' hp'A) (not_le.2 hfm)
     · have : 2 * ρ / 2 = ρ := by ring
@@ -1007,11 +1008,12 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       have h1 := GradientLikeStrip.flow_mem_of_negPart_eq_zero (D := E) hq hyrm hu0' ht
       have h2 : E.flow (-t) ((E.chart q hq).χ y) ∈
           (E.chart q hq).χ '' Metric.ball 0 (E.chart q hq).R' :=
-        image_mono (fun z hz => (E.chart q hq).mem_ball_of_le (hz.1.trans hyR)) h1
+        image_mono (fun z hz => by exact (E.chart q hq).mem_ball_of_le (hz.1.trans hyR)) h1
       have h3 : E.flow (-t) ((E.chart q hq).χ y) ∈
           (E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R' :=
-        image_mono (fun z (hz : morseNorm n z < ρ) =>
-          (E.chart p hp).mem_ball_of_le (hz.le.trans hρR')) hx
+        image_mono (fun z hz => by
+          have hz : morseNorm n z < ρ := hz
+          exact (E.chart p hp).mem_ball_of_le (hz.le.trans hρR')) hx
       exact Set.disjoint_left.1 (E.disjoint q hq p hp (Ne.symm hpq)) h2 h3
     obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ :=
       GradientLikeStrip.exists_exit_desc (D := E) hfs hq hε (y := y)
@@ -2042,7 +2044,9 @@ theorem sardMap_twisted_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hxO : D.flow (η - ε) x ∈ (D.chart q hq).χ '' {z | morseNorm n z < D.rm q hq} :=
     hball _ right_mem_uIcc
   have hxle : D.flow (η - ε) x ∈ (D.chart q hq).χ '' {z | morseNorm n z ≤ (D.chart q hq).R} :=
-    image_mono (fun z (hz : morseNorm n z < D.rm q hq) => hz.le.trans (D.hrm q hq).2) hxO
+    image_mono (fun z hz => by
+      have hz : morseNorm n z < D.rm q hq := hz
+      exact hz.le.trans (D.hrm q hq).2) hxO
   have hnf : morseNormalForm (D.chart q hq).hk (f q)
       (recombine (D.chart q hq).hk (l • negPart (D.chart q hq).hk y) (l⁻¹ • posPart (D.chart q hq).hk y)) = f q - η := by
     rw [← hscale, ← (D.chart q hq).f_eq_nf_symm hxle, hlevq]

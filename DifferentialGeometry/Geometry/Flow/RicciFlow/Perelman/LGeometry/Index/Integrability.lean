@@ -56,7 +56,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
   classical
   have halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 2 alpha Ω := by
     intro t ht
-    exact (Bundle.contMDiffWithinAt_totalSpace.mp (hY t ht)).1
+    exact (Bundle.contMDiffWithinAt_totalSpace_iff.mp (hY t ht)).1
   let K := uIcc a b
   let P := {s : Real // s ∈ K}
   let tau : P → Real := fun z ↦ T - (z : Real) ^ 2

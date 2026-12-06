@@ -217,8 +217,8 @@ theorem IsPolyhedralTubeNeighborhood.exists_localPush
       exact mem_singleton _
     exact Set.disjoint_left.mp hOK (hxP ▸ hxO) hmem.2
   set Uo := (⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2 ∧ f ≠ e}, Ec f)ᶜ with hUodef
-  have hUoo : IsOpen Uo := ((hfin.subset fun f hf => ⟨hf.1, hf.2.1⟩).isClosed_biUnion
-    fun f hf => (hd.pseudoCell f hf.1 hf.2.1).isClosed).isOpen_compl
+  have hUoo : IsOpen Uo := ((hfin.subset fun f hf => by exact ⟨hf.1, hf.2.1⟩).isClosed_biUnion
+    fun f hf => by exact (hd.pseudoCell f hf.1 hf.2.1).isClosed).isOpen_compl
   have hxUo : x ∈ Uo := by
     simp only [hUodef, mem_compl_iff, mem_iUnion, not_exists]
     intro f hf hxf

@@ -91,7 +91,7 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
       (fun y : E => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) y
         (show TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ from C y)) V := by
     intro y hy
-    apply (contMDiffWithinAt_section (IB := 𝓘(ℝ, E))
+    apply (contMDiffWithinAt_section_iff (IB := 𝓘(ℝ, E))
       (F := E →L[ℝ] E →L[ℝ] ℝ) (E := fun z : E => TangentSpace 𝓘(ℝ, E) z →L[ℝ]
         TangentSpace 𝓘(ℝ, E) z →L[ℝ] ℝ)).2
     convert hC.contMDiffOn y hy using 1

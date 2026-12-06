@@ -98,7 +98,7 @@ private theorem zero_face_pointwise_local {Y B ι : Type*}
       exact lt_of_not_ge hneg
     have hyint : y ∈ interior (Zs k) := by
       rw [mem_interior]
-      exact ⟨_, fun z hz => (hZ z hz.1).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
+      exact ⟨_, fun z hz => by exact (hZ z hz.1).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
     exact hyM (interior_mono (subset_iUnion Zs k) hyint)
   · intro hpos hyi
     have hry : 0 ≤ r y := (hbase y) ▸ hpos

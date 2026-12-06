@@ -954,7 +954,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
     gcongr
   refine h_chain.trans ?_
   have h_csqrt_enorm : ‖Csqrt‖ₑ = ENNReal.ofReal Csqrt :=
-    Real.enorm_eq_ofReal h_csqrt_nn
+    Real.eNorm_eq_ofReal h_csqrt_nn
   rw [h_csqrt_enorm]
   have h_d_eq : ((Module.finrank ℝ E : ℕ) : ℝ≥0∞) = ENNReal.ofReal (d_dim : ℝ) := by
     change ((d_dim : ℕ) : ℝ≥0∞) = ENNReal.ofReal (d_dim : ℝ)

@@ -46,7 +46,7 @@ theorem FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hLpos : 0 < L := lt_of_lt_of_le zero_lt_one hL
   have heps : 0 < (2 * L)⁻¹ :=
     inv_pos.mpr (mul_pos (by norm_num) hLpos)

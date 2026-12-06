@@ -59,7 +59,7 @@ theorem integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
   let φ := (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite a
   let zn : zmultiples (1 : ℝ) := ⟨(n : ℝ), intCast_mem_zmultiples_one (R := ℝ) n⟩
   have hmon : (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy
-      (FundamentalGroup.map ρ 0 s) a = b := by
+      (FundamentalGroup.map ρ 0 s).asHom a = b := by
     apply (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy_eq_of_map_eq
       (Path.Homotopic.Quotient.mk (unitRealPath.map F.continuous))
     change Path.Homotopic.Quotient.mk _ =
@@ -73,7 +73,7 @@ theorem integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
   have himage : φ (FundamentalGroup.map ρ 0 s) =
       MulOpposite.op (Multiplicative.ofAdd zn) := by
     apply
-      (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite_apply_eq_Iff.mpr
+      (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite_apply_eq_iff.mpr
     rw [hmon]
     change (n : ℝ) + F 0 = F 1
     have h := hshift 0

@@ -108,13 +108,13 @@ theorem ContMDiffWithinAt.multilinear_bundle_comp
       (fun p => (⟨b p, (T p).compContinuousLinearMap (fun i => A i p)⟩ : TotalSpace
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin k => F₁) 𝕜)
         (Bundle.continuousMultilinearMap 𝕜 k F₁ V₁))) s p₀ := by
-  rw [contMDiffWithinAt_totalSpace] at hT ⊢
+  rw [contMDiffWithinAt_totalSpace_iff] at hT ⊢
   refine ⟨hT.1, ?_⟩
   have hAc := fun i => ((contMDiffWithinAt_hom_bundle _).mp (hA i)).2
   let L := ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear
     𝕜 (fun _ : Fin k => F₁) (fun _ : Fin k => F₂) 𝕜
   have h := ((L.contDiff (n := n)).contMDiff.contMDiffAt.comp_contMDiffWithinAt p₀
-    (contMDiffWithinAt_pi_space.mpr hAc)).clm_apply hT.2
+    (contMDiffWithinAt_pi_module_iff.mpr hAc)).clm_apply hT.2
   let e := trivializationAt F₂ V₂ (b p₀)
   have hx : b p₀ ∈ e.baseSet := mem_baseSet_trivializationAt F₂ V₂ (b p₀)
   apply h.congr_of_eventuallyEq

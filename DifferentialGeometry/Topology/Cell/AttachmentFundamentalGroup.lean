@@ -214,7 +214,7 @@ theorem ker_fundamentalGroupMap_attachedCellOuter_at_eq_normalClosure
         FundamentalGroup.map
           (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
           (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀.1 x₀.2.1) := by
-    ext g
+    ext1 g
     exact eq_of_heq
       (VanKampen.fundamentalGroup_mapOfEq_heq_map
         (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
@@ -404,7 +404,7 @@ theorem surjective_fundamentalGroupMap_attachedCell
       (VanKampen.fundamentalGroupLeftToAmbient
         (attachedCellOuter (X := X) e) x₀.1 x₀.2.1).hom =
         FundamentalGroup.map jU xU₀ := by
-    ext g
+    ext1 g
     exact eq_of_heq
       (VanKampen.fundamentalGroup_mapOfEq_heq_map
         jU xU₀ x₀.1

@@ -401,7 +401,7 @@ lemma exists_uniform_bound (hT : 0 < T) :
           exact abs_of_nonneg (setIntegral_nonneg measurableSet_uIoc (fun τ _ => hdom_nonneg τ))
       _ ≤ ∫ τ in Set.Icc (0 : ℝ) T, dom τ :=
           setIntegral_mono_set hdom_set_int (ae_of_all _ hdom_nonneg)
-            (LE.le.eventuallyLE hsub)
+            (LE.le.eventuallySubset hsub)
       _ = C := by rw [hC_def, hdom_def, ← MeasureTheory.integral_const_mul]
   exact add_le_add hterm0 hterm1
 

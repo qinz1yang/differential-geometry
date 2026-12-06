@@ -124,7 +124,7 @@ theorem chartPushed_cauchy_of_wkpNormChart_cauchy
             (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α'
             (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x))
           (chartTargetEuclid (I := I) (M := M) α') :=
-    ENNReal.le_tsum (f := fun α' : M =>
+    le_tsum (f := fun α' : M =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M)

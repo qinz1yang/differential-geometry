@@ -140,11 +140,13 @@ theorem commute_of_cover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcov : U
   let c : FundamentalGroup ↑(U ∩ V) x := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)
   have hcW : FundamentalGroup.map (subsetToAmbient (U ∩ V)) x c =
       FundamentalGroup.map ((subsetToAmbient V).comp ιV) y (turnLoop H y) := by
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (subsetToAmbient (U ∩ V)).continuous) =
       Path.Homotopic.Quotient.mk ((H.evalAt y).map ((subsetToAmbient V).comp ιV).continuous)
     congr 1
   have hcR : FundamentalGroup.map (interToRight U V) x c =
       FundamentalGroup.map ιV y (turnLoop H y) := by
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (interToRight U V).continuous) =
       Path.Homotopic.Quotient.mk ((H.evalAt y).map ιV.continuous)
     congr 1
@@ -358,8 +360,9 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
     pi1PathConnectedSpace_preimage (B.isPathConnected_middle hmm hcov) hMR₁
   have i3 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set (G.rightRegion (B.seam m₁))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
-        G.rightRegion (B.seam m₁))) :=
-    pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+        G.rightRegion (B.seam m₁))) := by
+    rw [← preimage_inter]
+    exact pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
       (inter_subset_left.trans hL₀R₁)
   let ιV : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁)))) :=

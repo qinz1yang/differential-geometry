@@ -41,7 +41,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lowe
     riemannianVolumeMeasure I M (S.base.metric b) A ≤
       ENNReal.ofReal (Real.exp ((Module.finrank ℝ E : ℝ) * k * (b - a))) *
         riemannianVolumeMeasure I M (S.base.metric a) A := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hinner : ∀ x ∈ A, ∀ v : TangentSpace I x,
       (S.base.metric b).inner x v v ≤
         Real.exp (2 * k * (b - a)) * (S.base.metric a).inner x v v :=

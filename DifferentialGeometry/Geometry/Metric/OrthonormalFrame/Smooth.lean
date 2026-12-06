@@ -145,7 +145,7 @@ theorem contMDiffWithinAt_orthonormalFrame_of_symm {s : Set P} {z₀ : P}
   let := orthonormalFrameChartedSpace (F := F) V I n
   have hb : ContMDiffWithinAt IP I n b s z₀ := by
     have h := hq 0
-    rw [Bundle.contMDiffWithinAt_totalSpace] at h
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
     exact h.1
   obtain ⟨U, hU, hx, r, hr₀, hr⟩ :=
     LinearIsometryEquiv.exists_contMDiff_coframe (I := I) (n := n) (b z₀) (q z₀)
@@ -387,7 +387,7 @@ theorem contMDiffWithinAt_orthonormalFrame_of_symm_of_le {m : ℕ∞ω} (hmn : m
   let := orthonormalFrameChartedSpace (F := F) V I n
   have hb : ContMDiffWithinAt IP I m b s z₀ := by
     have h := hq 0
-    rw [Bundle.contMDiffWithinAt_totalSpace] at h
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
     exact h.1
   obtain ⟨U, hU, hx, r, hr₀, hr⟩ :=
     LinearIsometryEquiv.exists_contMDiff_coframe (I := I) (n := n) (b z₀) (q z₀)

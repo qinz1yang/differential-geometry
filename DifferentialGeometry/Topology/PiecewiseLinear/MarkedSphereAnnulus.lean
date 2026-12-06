@@ -62,9 +62,9 @@ theorem IsPLSphere.exists_annulus_avoiding_pair {S C : Set E}
     · exact hzA
   · refine disjoint_left.mpr ?_
     rintro z hz (hz₀ | hz₁)
-    · have hzD : z ∈ D₀ := hq₀.image_eq ▸ image_mono (fun _ h => h.1) hz₀
+    · have hzD : z ∈ D₀ := hq₀.image_eq ▸ image_mono (fun _ h => by exact h.1) hz₀
       exact disjoint_left.mp hD₀C hzD (Or.inl hz)
-    · have hzD : z ∈ D₁ := hq₁.image_eq ▸ image_mono (fun _ h => h.1) hz₁
+    · have hzD : z ∈ D₁ := hq₁.image_eq ▸ image_mono (fun _ h => by exact h.1) hz₁
       exact disjoint_left.mp hD₁C hzD (Or.inl hz)
   · exact fun hxA => hxBd₀ (hB₀ ▸ ⟨hxA, hxD₀⟩)
   · exact fun hyA => hyBd₁ (hB₁ ▸ ⟨hyA, hyD₁⟩)

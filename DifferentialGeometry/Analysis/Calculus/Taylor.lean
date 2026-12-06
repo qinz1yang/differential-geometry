@@ -457,7 +457,7 @@ theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
   have hzero : ∀ j < n, iteratedDeriv j f 0 = 0 := by
     intro j
     induction j using Nat.strong_induction_on with
-    | h j ih =>
+    | ind j ih =>
       intro hj
       have hbelow : ∀ i < j, iteratedDeriv i f 0 = 0 :=
         fun i hi => ih i hi (lt_trans hi hj)

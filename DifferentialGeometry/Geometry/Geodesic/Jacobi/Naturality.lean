@@ -11,8 +11,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Defs
@@ -110,8 +110,8 @@ theorem isJacobiAt_map_of_local_isometry
         riemannOp (leviCivitaConnection gN) (f (γ t))
           (mfderiv I J f (γ t) u) (mfderiv I J f (γ t) v) (mfderiv I J f (γ t) w) := by
     intro u v w
-    let : CompleteSpace E := FiniteDimensional.complete ℝ E
-    let : CompleteSpace F := FiniteDimensional.complete ℝ F
+    let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+    let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     let e := hf.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) (γ t)
     have he : ∀ z : TangentSpace I (γ t),
         e z = mfderiv I J f (γ t) z := by

@@ -1511,7 +1511,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
   refine ((PiLp.continuousLinearEquiv 2 ℝ fun _ : BI => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : BI, WithLp 2 (ℝ² × ℝ)) →L[ℝ]
       BlockSpace (fun _ : BI => ℝ²)).contMDiff.comp
-    (contMDiff_pi_space.2 fun t => ?_)
+    (contMDiff_pi_module_iff.2 fun t => ?_)
   rcases t with j | j | j | i | bb
   · simp only [intSlotW]
     have hj := (Set.Finite.mem_toFinset _).mp j.2

@@ -444,7 +444,7 @@ theorem sectionalCurvatureNumerator_eq_metricRm04StandardAt
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     sectionalCurvatureNumerator (I := I) g x v w =
       Curvature.metricRm04StandardAt (I := I) g x v w w v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hbas (i : Fin (Module.finrank Real E)) :
       chartBasisVecFiber (I := I) x i x = centeredChartTangentBasis (I := I) x i := by
     change (trivializationAt E (TangentSpace I) x).symmL Real x (chartModelBasis E i) =
@@ -527,7 +527,7 @@ theorem sectionalCurvature_scaleMetric
     (x : M) (v w : TangentSpace I x) :
     sectionalCurvature (I := I) (scaleMetric (I := I) c hc g) x v w =
       c⁻¹ * sectionalCurvature (I := I) g x v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have hd : sectionalCurvatureDenominator (I := I) (scaleMetric (I := I) c hc g) x v w =
       c ^ 2 * sectionalCurvatureDenominator (I := I) g x v w := by
@@ -548,7 +548,7 @@ theorem sectionalCurvature_pullback
     sectionalCurvature (I := I) (Diffeomorph.pullbackMetric g Φ) x v w =
       sectionalCurvature (I := I) g (Φ x)
         (mfderiv I I (Φ : M → N) x v) (mfderiv I I (Φ : M → N) x w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let _ : IsManifold I 1 N := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   simp only [sectionalCurvature_def, sectionalCurvatureNumerator_eq_metricRm04StandardAt,

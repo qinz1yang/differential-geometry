@@ -96,7 +96,7 @@ theorem ae_chartTensor_eq_id_of_frameTensor (F : Horizontal m → Horizontal m)
   have hg : ∀ᵐ g ∂(volume : Measure (IsometryGroup m)),
       chartTensor F (coords (g • embed (0 : Horizontal m))) =
         ContinuousLinearMap.id ℝ (Horizontal m) := by
-    filter_upwards [hT, ae_finiteFrames, quasiMeasurePreserving_framePoint.ae hF]
+    filter_upwards [hT, ae_finiteFrames, quasiMeasurePreserving_framePoint.2.ae hF]
       with g hg hfinite hnonzero
     exact (normalizedTensor_eq_id_iff _ hnonzero).mpr
       (conformal_of_frameTensor_eq_id F hfinite hnonzero hg)

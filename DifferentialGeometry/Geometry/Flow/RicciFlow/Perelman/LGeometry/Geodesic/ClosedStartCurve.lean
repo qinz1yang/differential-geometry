@@ -194,7 +194,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
   have hph : ContDiffOn ℝ ∞ ph (V₁ ×ˢ Ioo (v - ε) (v + ε)) := by
     have hin : ContDiffOn ℝ ∞ (fun p : E × ℝ => (((s₁, sd p.1) : ℝ × (E × E)), p.2))
         (V₁ ×ˢ Ioo (v - ε) (v + ε)) :=
-      ((contDiffOn_const.prodMk (hsd.comp contDiffOn_fst fun p hp => hp.1.1.1)).prodMk
+      ((contDiffOn_const.prodMk (hsd.comp contDiffOn_fst fun p hp => by exact hp.1.1.1)).prodMk
         contDiffOn_snd)
     exact hΨsm.comp hin fun p hp => ⟨hp.1.1.2, hp.2⟩
   let η : E × ℝ → M := fun p => (extChartAt I x0).symm (ph p).1

@@ -29,8 +29,8 @@ theorem metricDerivNorm_pullbackMetricOfInjectiveLocalDiffeomorph
       (pullbackMetricOfInjectiveLocalDiffeomorph h f hf hinj)
       (pullbackMetricOfInjectiveLocalDiffeomorph R f hf hinj) x =
       metricDerivNorm j g h R (f x) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace hf.image := by
     apply isSigmaCompact_univ_iff.mp
     have hs := isSigmaCompact_range (diffeomorphOntoImage f hf hinj).contMDiff.continuous

@@ -86,7 +86,7 @@ private theorem tangentialProjection_contMDiff
         (I := 𝓘(ℝ, ℂ)) α j q))
     (g.contMDiff.comp hf).contMDiffOn (hY.comp hf).contMDiffOn hdf
   intro q hq
-  exact (contMDiffWithinAt_totalSpace.mp (hpair q hq)).2
+  exact (contMDiffWithinAt_totalSpace_iff.mp (hpair q hq)).2
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem projection_covariant_pairing

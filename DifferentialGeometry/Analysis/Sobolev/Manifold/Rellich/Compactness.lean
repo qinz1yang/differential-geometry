@@ -674,7 +674,7 @@ lemma eLpNorm_chartPushed_le_wkpNormChart
           ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
             (chartTargetEuclid (I := I) (M := M) α)))]
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_zero]
-  exact hbound1.trans (ENNReal.le_tsum (f := fun α =>
+  exact hbound1.trans (le_tsum (f := fun α =>
     Euclidean.iteratedWeakSobolevNorm 1 p
       (chartPushed (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
       (chartTargetEuclid (I := I) α)) α)
@@ -779,7 +779,7 @@ lemma eLpNorm_rellich_chosenWeakGrad_le_wkpNormChart
     rw [← hf_α_i]
     exact Finset.single_le_sum (f := f)
       (fun α' _ => zero_le) (Finset.mem_univ α_i)
-  exact h_in_wkpNorm.trans (ENNReal.le_tsum (f := fun α =>
+  exact h_in_wkpNorm.trans (le_tsum (f := fun α =>
     Euclidean.iteratedWeakSobolevNorm 1 (ENNReal.ofReal p)
       (chartPushed (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
       (chartTargetEuclid (I := I) α)) α)
@@ -944,7 +944,7 @@ private lemma exists_chart_rellich_subseq
           rw [h_iter, hEquiv_app α']
       rw [← h_sum_eq]
     refine h_grad_sum_le_wkpNorm.trans ?_
-    exact ENNReal.le_tsum (f := fun α =>
+    exact le_tsum (f := fun α =>
       Euclidean.iteratedWeakSobolevNorm 1 (ENNReal.ofReal p)
         (chartPushed (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α (u (ψ n)))
         (chartTargetEuclid (I := I) α)) α

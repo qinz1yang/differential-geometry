@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapCompositio
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.Connected.Union
 public import Mathlib.Algebra.Group.Int.TypeTags
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 

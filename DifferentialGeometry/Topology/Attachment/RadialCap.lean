@@ -171,7 +171,7 @@ def radialCapAttachmentHomeomorph {n : ℕ} {L B : ℝ} (hL : 0 < L) (hB : 0 < B
   exact (((adjunctionHomeoOfLowerEquiv i φ H).symm.trans Q).trans
     ((Homeomorph.setCongr (shell_union_range_capInclusion (n := n) (L := L) hB)).trans
       (Homeomorph.Set.univ (Ball n L B)))).trans
-    (Homeomorph.setCongr (by
+    (Homeomorph.setCongr (s := {x : E n | ‖x‖ < L + B}) (by
       ext x
       change ‖x‖ < L + B ↔ dist x 0 < L + B
       rw [dist_zero_right]))

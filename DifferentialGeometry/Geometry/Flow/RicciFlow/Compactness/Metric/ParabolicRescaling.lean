@@ -20,7 +20,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
@@ -85,7 +85,7 @@ theorem parabolicRescale_metricDerivNormSupOn_tendsto_zero
     ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop, ∀ s ∈ Icc (-T) 0,
       metricDerivNormSupOn K order (scaleMetric (c i) (hc i) (S.base.metric (s / c i)))
         (S.base.metric s) R < eps := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   classical
   obtain ⟨L, hL, hlip⟩ := exists_metric_time_lipschitz_constant_on_compact_of_solution
     S hS (by linarith : -2 * T < 0) (by intro s hs; exact hs.2)

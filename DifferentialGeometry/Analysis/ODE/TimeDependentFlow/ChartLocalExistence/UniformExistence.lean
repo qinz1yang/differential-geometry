@@ -36,7 +36,7 @@ structure ChartLocalPicardData
         ((X t ((chartAt H α).symm (I.symm (flow y t)))) : E)
         (Set.Icc (0 : ℝ) T) t
 
-def ChartLocalPicardData.U
+noncomputable def ChartLocalPicardData.U
     {X : ℝ → ∀ x : M, TangentSpace I x} {α : M}
     (data : ChartLocalPicardData X α) : Set M :=
   (chartAt H α).source ∩

@@ -20,7 +20,7 @@ theorem exists_orthonormalBasis_head_eq_normalized
     Module.finrank_pos_iff_exists_ne_zero.mpr ⟨v, hv⟩
   let e0 : E := (‖v‖)⁻¹ • v
   let f : Fin (Module.finrank ℝ E) → E := fun i => if i = ⟨0, hpos⟩ then e0 else 0
-  let s : Set (Fin (Module.finrank ℝ E)) := fun i => i = ⟨0, hpos⟩
+  let s : Set (Fin (Module.finrank ℝ E)) := {i | i = ⟨0, hpos⟩}
   have hvnorm : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
   have he0_norm : ‖e0‖ = 1 := by
     dsimp [e0]

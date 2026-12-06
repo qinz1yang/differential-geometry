@@ -198,7 +198,7 @@ theorem exists_iteratedDeriv_bounds_of_weightedDeriv_and_deriv_eq_neg_mul
       (contDiffAt_id.prodMk contDiffAt_const)
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     have hqderiv (i : ℕ) (hi : i ≤ j) :
         ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ U, ∀ t ∈ Ico s T,
           ‖iteratedDeriv i (fun y => q y t) x‖ ≤ C := by

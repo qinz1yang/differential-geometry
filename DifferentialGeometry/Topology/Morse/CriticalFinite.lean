@@ -36,7 +36,7 @@ theorem exists_open_isolated_criticalPoint {f : M → ℝ} {x : M}
   let e : E ≃L[ℝ] (E →L[ℝ] ℝ) :=
     (LinearEquiv.ofBijective (fderiv ℝ (fderiv ℝ g) (c x)).toLinearMap hbij).toContinuousLinearEquiv
   have hd : HasStrictFDerivAt (fderiv ℝ g) (e : E →L[ℝ] (E →L[ℝ] ℝ)) (c x) :=
-    (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt one_ne_zero
+    (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt_fderiv one_ne_zero
   let d := hd.toOpenPartialHomeomorph (fderiv ℝ g)
   have hxd : c x ∈ d.source := hd.mem_toOpenPartialHomeomorph_source
   refine ⟨c.source ∩ c ⁻¹' d.source,

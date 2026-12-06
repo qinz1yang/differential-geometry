@@ -27,7 +27,7 @@ theorem RicciBackground.inner_le_exp_mul_inner
     (p : M) (v : TangentSpace I p) :
     (B.family.metric s).inner p v v ≤
       Real.exp (2 * B.B₀ * |s - t|) * (B.family.metric t).inner p v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply DifferentialGeometry.inner_le_exp_mul_inner_of_abs_deriv_le B.family.metric p v ?_ hs ht
   intro r hr
   refine ⟨-2 * B.family.ricciAt r p (vec2 v v), ?_, ?_⟩
@@ -73,7 +73,7 @@ theorem RicciBackground.leastArea_le_exp_mul_leastArea
     Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * |t - s|) *
         Geometry.Measure.Area.FreeLoop.leastArea (B.family.metric s) γ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let d : ℝ := |t - s|
   let A : ℝ := Real.exp (2 * B.B₀ * d)
   have hA : 0 < A := by

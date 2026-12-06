@@ -95,7 +95,7 @@ theorem exists_compactlySupported_ambientSection
     let l (a : A) : TangentSpace J a := e.symm a (g (r a))
     refine ⟨U, hU, l, ?_, ?_⟩
     · intro a ha
-      rw [e.contMDiffWithinAt_section U ha.1.2]
+      rw [e.contMDiffWithinAt_section_iff U ha.1.2]
       have hgr : ContMDiffOn J (modelWithCornersSelf ℝ F) (m : ℕ∞ω)
           (fun b ↦ g (r b)) U := hg.comp (hr.mono (fun _ hb ↦ hb.1.1.1))
             (fun _ hb ↦ hb.2)

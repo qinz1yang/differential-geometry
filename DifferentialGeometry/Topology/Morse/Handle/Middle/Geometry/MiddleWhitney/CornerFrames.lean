@@ -987,7 +987,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       linearIndependent_of_orthogonal_cons (m' := ℓ) hkq w u (Umat w u).col (fun i => by
         funext k
         by_cases h : (i : ℕ) = 0 <;> simp [Umat, h]) hw hwu hu
-    exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_cols_iff_isUnit.1 hcols)
+    exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_col_iff_isUnit.1 hcols)
       |>.ne_zero
   have hOU : ∀ y ∈ KD, ∀ w : Fin (D.chart q hq).k → ℝ, w ≠ 0 → Sg w = Wd.ψ y →
       ∃ u : Fin ℓ → (Fin (D.chart q hq).k → ℝ), (∀ j, w ⬝ᵥ u j = 0) ∧ LinearIndependent ℝ u ∧
@@ -1073,7 +1073,8 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       apply ModelField.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p)
       have hland2 : D.landing p hq ε c ε w ∈
           (D.chart p hp).χ '' {y | morseNorm n y ≤ (D.chart p hp).R} :=
-        image_mono (fun y (hy : morseNorm n y < (D.chart p hp).R) => le_of_lt hy) hland
+        image_mono (fun y (hy : y ∈ {y | morseNorm n y < (D.chart p hp).R}) =>
+          Set.mem_ofPred.2 (le_of_lt (Set.mem_ofPred.1 hy))) hland
       rw [← (D.chart p hp).f_eq_nf_symm hland2,
         GradientLikeStrip.f_landing hp hf hε hε hRq hc₁.le hc₂.le hU hw0']
       linarith only [hε]

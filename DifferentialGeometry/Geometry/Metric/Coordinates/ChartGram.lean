@@ -153,7 +153,7 @@ lemma chartGramMatrix_entry_contMDiffOn
       (b := id) hg hv hw
   intro x hx
   have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 private lemma chartGramMatrix_pair_entry_contMDiffOn

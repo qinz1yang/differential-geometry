@@ -235,8 +235,8 @@ theorem CompactCutFrame.residual_inter_splitDiskImage_eq_empty
       change (e.1 : Set E3) ⊆ _
       rw [habe]
       exact union_subset ha hb
-    · exact subset_eq_empty (inter_subset_inter_right _ inter_subset_right) (h7 b hb)
-  · exact subset_eq_empty (inter_subset_inter_right _ inter_subset_left) (h7 a ha)
+    · exact eq_empty_of_subset (inter_subset_inter_right _ inter_subset_right) (h7 b hb)
+  · exact eq_empty_of_subset (inter_subset_inter_right _ inter_subset_left) (h7 a ha)
 
 theorem CompactCutFrame.exists_mem_nhds_sdiff_iUnion_subset_residual
     (hcut : CompactCutFrame C K K' src srcBd)

@@ -317,7 +317,7 @@ theorem standard_uniform_exterior_volume_comparison
   have hμ := volumeMeasure_restrict_le (S.val.metric t) Geometry.Neck.StandardCap.metric
     (Real.exp_pos (1800 * K * T)) hA hquad
   have hmeas := hμ univ
-  simpa only [Measure.restrict_apply_univ, Measure.smul_apply, smul_eq_mul,
+  simpa only [Measure.restrict_apply_univ, smul_apply, smul_eq_mul,
     finrank_euclideanSpace, Fintype.card_fin, Λ] using hmeas
 
 theorem exists_standard_uniform_fixed_ball_volume_lower

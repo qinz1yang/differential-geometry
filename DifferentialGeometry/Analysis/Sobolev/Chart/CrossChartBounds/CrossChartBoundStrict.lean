@@ -39,8 +39,8 @@ lemma eLpNorm_restrict_eq_of_tsupport_subset
     {Ω Ω' : Set X} (hΩ_meas : MeasurableSet Ω) (hΩ'_meas : MeasurableSet Ω')
     (hΩΩ' : Ω' ⊆ Ω) (hf_support : tsupport f ⊆ Ω') :
     eLpNorm f p (μ.restrict Ω) = eLpNorm f p (μ.restrict Ω') := by
-  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas,
-      ← eLpNorm_indicator_eq_eLpNorm_restrict hΩ'_meas]
+  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet,
+      ← eLpNorm_indicator_eq_eLpNorm_restrict hΩ'_meas.nullMeasurableSet]
   rw [indicator_eq_indicator_of_tsupport_subset hΩΩ' hf_support]
 
 lemma wkpNorm_eq_of_compactSupport_smooth_subset

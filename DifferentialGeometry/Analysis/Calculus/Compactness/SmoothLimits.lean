@@ -175,7 +175,7 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
         with z hz hzb
       exact ⟨hz.1, hzb⟩
     · have h := ContinuousWithinAt.insert (hlimit x hx)
-      rwa [Ico_insert_right hab.le] at h
+      rwa [insert_right_Ico hab.le] at h
   simpa only [closure_Ico hab.ne] using
     contDiffOn_and_continuousOn_spatial_iteratedFDeriv_closure hU G hGc hGs hbdd
 

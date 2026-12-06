@@ -23,14 +23,12 @@ theorem contMDiff_restrictedCylinderAxis
     [FiniteDimensional ℝ E] (U : TopologicalSpace.Opens (M × ℝ)) :
     ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent ∞
       (fun x : U ↦ (⟨x, restrictedCylinderAxis U x⟩ : TangentBundle (I.prod 𝓘(ℝ)) U)) := by
-  let : CompleteSpace (E × ℝ) := FiniteDimensional.complete ℝ (E × ℝ)
+  let : CompleteSpace (E × ℝ) := FiniteDimensional.completeSpace ℝ (E × ℝ)
   let Y : ContMDiffSection (I.prod 𝓘(ℝ)) (E × ℝ) ∞ (TangentSpace (I.prod 𝓘(ℝ)) : M × ℝ → Type _) :=
     ⟨cylinderAxis, contMDiff_cylinderAxis⟩
   have h := contMDiff_restrictOpen_section (I := I.prod 𝓘(ℝ)) U Y
   convert h using 1
-  first
-    | rfl
-    | (funext x; rw [restrictOpenTangentField_apply]; rfl)
+  funext x; rw [restrictOpenTangentField_apply]; rfl
 
 theorem restrictedCylinderAxis_unit
     [FiniteDimensional ℝ E] [T2Space M]

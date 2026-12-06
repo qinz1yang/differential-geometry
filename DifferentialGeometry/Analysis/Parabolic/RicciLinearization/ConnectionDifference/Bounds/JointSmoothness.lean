@@ -24,7 +24,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Algebra.SMul
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -71,7 +71,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 section JointSmoothness
 
@@ -92,14 +92,14 @@ private theorem jointField_add {d : ℕ} {S : Set ℝ}
       ((Set.univ : Set M) ×ˢ S) := by
   let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
     (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel d ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
+  have hB' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel d ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
   refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
   · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
@@ -127,14 +127,14 @@ private theorem jointField_sub {d : ℕ} {S : Set ℝ}
       ((Set.univ : Set M) ×ˢ S) := by
   let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
     (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel d ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
+  have hB' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel d ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
   refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
   · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
@@ -159,12 +159,12 @@ private theorem jointField_smul {d : ℕ} {S : Set ℝ} (a : ℝ)
       ((Set.univ : Set M) ×ˢ S) := by
   let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
     (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := Tensor0SBundle.Tensor0SModel d ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
   refine ((contMDiffWithinAt_const (c := a)).smul (I := 𝓘(ℝ, ℝ))
     hA'.2).congr_of_eventuallyEq ?_ ?_

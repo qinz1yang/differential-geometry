@@ -17,8 +17,8 @@ import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Data.Finset.Lattice.Basic
 import all Mathlib.Data.Finset.SDiff
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Order.Basic
 import all Mathlib.Order.BooleanAlgebra.Basic
 import all Mathlib.Tactic.Linarith.Lemmas

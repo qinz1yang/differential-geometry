@@ -252,7 +252,7 @@ private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regul
   have hμ := volumeMeasure_restrict_le (S.metric t) (S.metric a) hΛ
     Metric.isOpen_ball.measurableSet hquad
   have hcomp : μ B ≤ ENNReal.ofReal V * riemannianVolumeMeasure (𝓡 3) StandardScalarBlowup.E3 (S.metric t) B := by
-    simpa only [Measure.restrict_apply_univ, Measure.smul_apply, smul_eq_mul,
+    simpa only [Measure.restrict_apply_univ, smul_apply, smul_eq_mul,
       finrank_euclideanSpace, Fintype.card_fin, V] using hμ univ
   rw [ENNReal.ofReal_div_of_pos hV]
   exact (ENNReal.div_le_iff (ENNReal.ofReal_pos.mpr hV).ne' ENNReal.ofReal_ne_top).mpr

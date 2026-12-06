@@ -54,7 +54,7 @@ theorem ContMDiffAt.alternating_pullback
         TotalSpace (E [⋀^Fin k]→L[Real] Real)
           (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace I)
             (Bundle.Trivial M Real)))) x := by
-  rw [contMDiffAt_section] at hα ⊢
+  rw [contMDiffAt_section_iff] at hα ⊢
   have hAc := hf.mfderiv_const (m := ∞) (by simp)
   have hαc := hα.comp x hf
   have hcomp := (ContinuousAlternatingMap.compContinuousLinearMapCLM_contMDiff_of_space_real

@@ -429,7 +429,7 @@ theorem norm_toFun_le (u : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
       (TimeSobolev.integrableOn u.deriv).norm
     refine setIntegral_mono_set hintT ?_ ?_
     · filter_upwards with s using norm_nonneg _
-    · refine LE.le.eventuallyLE ?_
+    · refine LE.le.eventuallySubset ?_
       intro s hs
       exact ⟨le_of_lt hs.1, le_trans hs.2 htT⟩
   have hCS : (∫ s in Icc (0 : ℝ) T, ‖u.deriv s‖) ≤ Real.sqrt T * ‖u.deriv‖ :=

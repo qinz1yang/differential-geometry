@@ -127,10 +127,10 @@ private theorem subtypeVal_image_centralSliceComplementUpper {a : ℝ}
     exact (ne_of_gt hx.2) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))
 
 theorem centralSliceComplementLower_isConnected {a : ℝ} (ha : 0 < a) :
-    IsConnected (centralSliceComplementLower ha) := by
+    _root_.IsConnected (centralSliceComplementLower ha) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨t, ht⟩ := (lowerAxis_connected (axialZero ha)).nonempty
-    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : _root_.IsConnected (Set.univ : Set SphereTwo)).nonempty
     exact ⟨⟨⟨p, t⟩, by
       intro hzero
       exact (ne_of_lt ht) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))⟩, ht⟩
@@ -140,10 +140,10 @@ theorem centralSliceComplementLower_isConnected {a : ℝ} (ha : 0 < a) :
       (lowerAxis_connected (axialZero ha))).isPreconnected
 
 theorem centralSliceComplementUpper_isConnected {a : ℝ} (ha : 0 < a) :
-    IsConnected (centralSliceComplementUpper ha) := by
+    _root_.IsConnected (centralSliceComplementUpper ha) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨t, ht⟩ := (upperAxis_connected (axialZero ha)).nonempty
-    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : _root_.IsConnected (Set.univ : Set SphereTwo)).nonempty
     exact ⟨⟨⟨p, t⟩, by
       intro hzero
       exact (ne_of_gt ht) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))⟩, ht⟩

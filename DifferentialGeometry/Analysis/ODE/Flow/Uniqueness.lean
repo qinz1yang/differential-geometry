@@ -24,7 +24,7 @@ theorem isMIntegralCurveOn_eqOn_of_contMDiff
     ⟨t₀, ht₀, h, ht₀⟩
   · rw [show s = {t | γ t = γ' t} ∩ K from rfl, inter_comm,
       ← Subtype.image_preimage_val, inter_comm, ← Subtype.image_preimage_val,
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
+      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq (p := fun t => γ t = γ' t)]
     intro t ht
     rw [mem_preimage, ← closure_subtype] at ht
     revert ht t

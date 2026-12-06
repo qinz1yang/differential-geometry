@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.MazurUlam
 public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+public import Mathlib.GroupTheory.ArchimedeanDensely
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
@@ -94,8 +95,9 @@ theorem coveringDeckGroup_translation_range_cyclic
       exact hg
     subst hg0
     simpa using hy.1
-  obtain ⟨c, hclosure⟩ := AddSubgroup.cyclic_of_isolated_zero hδ hdisj
-  exact ⟨τ, c, hτ, hclosure.trans (AddSubgroup.zmultiples_eq_closure c).symm⟩
+  obtain ⟨c, hc⟩ := τ.range.isAddCyclic_iff_exists_zmultiples_eq.mp
+    (AddSubgroup.isAddCyclic_of_disjoint_Ioo_zero hδ hdisj)
+  exact ⟨τ, c, hτ, hc.symm⟩
 
 theorem nonzero_translation_period_of_compact_base
     {X : Type*} [TopologicalSpace X] [CompactSpace X]

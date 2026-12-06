@@ -27,7 +27,7 @@ theorem metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonne
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := U) ↔
     metricAlgebraicCurvatureTensorAt (I := I) (M := M) g (x : M) ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hRm (X Y Z W : TangentSpace I x) :
       metricRm04StandardAt (I := I) (M := U) (g.restrictOpen (I := I) U) x X Y Z W =
         metricRm04StandardAt (I := I) (M := M) g (x : M) X Y Z W := by

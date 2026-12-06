@@ -93,7 +93,7 @@ theorem exists_lipschitz_retracted_disk_filling_energy_le
             (1 / 4) * ∫ t in Icc (0 : ℝ) 1,
               ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2) := by
   have hLp : 0 ≤ L := (norm_nonneg _).trans (hL 0)
-  have hTl : LipschitzWith ⟨L, hLp⟩ T := lipschitzWith_of_nnnorm_fderiv_le hT hL
+  have hTl : LipschitzWith ⟨L, hLp⟩ T := lipschitzWith_of_nnNorm_fderiv_le hT hL
   have hconst : LipschitzWith 0 (fun _ : ℂ => p) := LipschitzWith.const p
   have hTu : ∀ z : ℂ, ‖z‖ = 1 → T (u z) = u z := fun z hz => hfix _ (huK z hz)
   have hTp : ∀ z : ℂ, ‖z‖ = 1 → T p = p := fun _ _ => hfix _ hp
@@ -404,7 +404,7 @@ theorem exists_radius_retracted_filling_energy_le_annulus
     have hz := congrArg (fun m : Measure ℝ => m univ) hzero
     have hpos : 0 < volume (Icc r R) := by simp [Real.volume_Icc, hrR]
     exact hpos.ne' (by
-      simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
+      simpa only [μ, Measure.restrict_apply_univ, FunLike.coe_zero, Pi.zero_apply] using hz)
   have hnull : μ (Icc r R)ᶜ = 0 := by simp [μ]
   obtain ⟨ρ, hρ, hρD⟩ := exists_notMem_null_le_average hμ hi hnull
   have hρcc : ρ ∈ Icc r R := by simpa only [mem_compl_iff, not_not] using hρ
@@ -650,7 +650,7 @@ theorem integral_target_energy_le_of_exterior_eq_of_filling_bound
   have houter : (∫ z in Metric.closedBall (0 : ℂ) Q \ Metric.closedBall 0 ρ, eu z) ≤
       ∫ z in Metric.closedBall (0 : ℂ) Q \ Metric.closedBall 0 r, eu z :=
     setIntegral_mono_set (hiu.mono_set sdiff_subset)
-      (ae_restrict_of_ae_restrict_of_subset sdiff_subset hnonneg) hsub.eventuallyLE
+      (ae_restrict_of_ae_restrict_of_subset sdiff_subset hnonneg) hsub.eventuallySubset
   have hsplit := setIntegral_sdiff measurableSet_closedBall hif
     (Metric.closedBall_subset_closedBall hρQ)
   rw [hext] at hsplit

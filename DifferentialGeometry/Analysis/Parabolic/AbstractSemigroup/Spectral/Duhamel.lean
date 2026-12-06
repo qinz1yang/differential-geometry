@@ -155,7 +155,7 @@ theorem abstractSpectralDuhamel_hasDerivAt_repr_apply
     have hlin : HasDerivAt (fun s : ℝ => -eigenvalue * s) (-eigenvalue) t := by
       simpa using (hasDerivAt_id (𝕜 := ℝ) t).const_mul (-eigenvalue)
     convert hlin.exp using 1
-    all_goals ring
+    ring
   have hc₂raw := hexp.mul hG
   have hc₂ : HasDerivAt c₂ (-eigenvalue * c₂ t + f t) t := by
     have hcancel : Real.exp (-eigenvalue * t) *

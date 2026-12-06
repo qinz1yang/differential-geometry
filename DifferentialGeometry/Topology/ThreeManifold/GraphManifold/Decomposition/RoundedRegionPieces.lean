@@ -254,7 +254,7 @@ theorem image_val_roundedPieceOpens (j : ConnectedComponents R.roundedBase) :
 theorem connectedSpace_roundedPieceOpens (j : ConnectedComponents R.roundedBase) :
     ConnectedSpace (R.roundedPieceOpens j) := by
   have hind : Topology.IsInducing (fun q : R.roundedPieceOpens j => (q.1 : W.Carrier)) :=
-    Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+    Topology.IsEmbedding.subtypeVal.isInducing.comp Topology.IsInducing.subtypeVal
   have hconn : IsConnected ((fun q : R.roundedPieceOpens j => (q.1 : W.Carrier)) '' univ) := by
     rw [R.image_val_roundedPieceOpens j]
     exact (R.isConnected_proj_preimage_range_roundedBaseIncl j).image _
@@ -266,7 +266,7 @@ def roundedRegionPiece (j : ConnectedComponents R.roundedBase) : PieceEmbedding 
   haveI : CompactSpace (R.roundedPieceOpens j) :=
     isCompact_iff_compactSpace.mp (R.isClosed_roundedPieceOpens j).isCompact
   { Piece := R.roundedPieceOpens j
-    secondCountable := (Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal :
+    secondCountable := (Topology.IsEmbedding.subtypeVal.isInducing.comp Topology.IsInducing.subtypeVal :
       Topology.IsInducing (fun q : R.roundedPieceOpens j => (q.1 : W.Carrier))).secondCountableTopology
     connected := R.connectedSpace_roundedPieceOpens j
     map := fun q => (q.1 : W.Carrier)

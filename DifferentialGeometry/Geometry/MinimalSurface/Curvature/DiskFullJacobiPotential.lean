@@ -83,7 +83,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
               g.inner (U q) (II (b i) (b j)) (II (b i) (b j))) / 2) ∧
       ∀ q : N, VJ q ≤ scalarCurv gN q / 2 - scalarCurv g (U q) / 2 := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let gN := g.pullback (fun q : N => U q) hU hi
   have hRicSection := (ricciTensor_contMDiff g).comp hU
   have happ : ContMDiff 𝓘(ℝ, ℂ) ((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) ∞
@@ -95,7 +95,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       (fun q : N => ricciTensor g (U q) (ν q) (ν q)) := by
     intro q
     have hq := happ q
-    rw [Bundle.contMDiffAt_totalSpace] at hq
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hq
     exact hq.2
   let VJ : C^∞⟮𝓘(ℝ, ℂ), N; ℝ⟯ :=
     ⟨fun q => scalarCurv gN q - scalarCurv g (U q) +

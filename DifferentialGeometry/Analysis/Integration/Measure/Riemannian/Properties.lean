@@ -212,7 +212,7 @@ theorem vol_le_tsum_support
     riemannianVolumeMeasure (I := I) (M := M) g S ≤
       ∑' α : M, chartLocalMeasure (I := I) g α (S ∩ tsupport (chartAtlasPOU I M α)) := by
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ hS]
-  exact ENNReal.tsum_le_tsum
+  exact tsum_le_tsum
     (fun α => pou_term_le_chartLocalMeasure g (chartAtlasPOU I M) hS α)
 
 theorem vol_le_tsum_chart
@@ -222,7 +222,7 @@ theorem vol_le_tsum_chart
     riemannianVolumeMeasure (I := I) (M := M) g S ≤
       ∑' α : M, chartLocalMeasure (I := I) g α S :=
   (vol_le_tsum_support g hS).trans
-    (ENNReal.tsum_le_tsum (fun _ => measure_mono Set.inter_subset_left))
+    (tsum_le_tsum (fun _ => measure_mono Set.inter_subset_left))
 
 theorem riemannianMeasure_compact_lt_top
     [T2Space M]

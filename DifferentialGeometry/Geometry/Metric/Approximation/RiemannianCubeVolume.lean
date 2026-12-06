@@ -60,7 +60,7 @@ theorem volume_lower_of_subtype_image_cube
     have hiso := (isometry_subtype_coe (s := U)).hausdorffMeasure_image
       (Or.inl (by norm_num : (0 : ℝ) ≤ 3)) (univ : Set U)
     simp only [image_univ, Subtype.range_coe] at hiso
-    simp only [normalizedHausdorffMeasure, Measure.smul_apply]
+    simp only [normalizedHausdorffMeasure, smul_apply]
     norm_num only [Nat.cast_ofNat]
     rw [hiso]
   rw [← hsub, normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply

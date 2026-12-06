@@ -23,7 +23,7 @@ theorem exists_geodesic_with_initial_chart_velocity_at
     (hq : q ∈ (chartAt H p).source) (w : E) :
     ∃ γ : ℝ → M, γ 0 = q ∧ IsGeodesicAt (I := I) g γ 0 ∧
       deriv ((extChartAt I p) ∘ γ) 0 = w := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let v : TangentSpace I q := (trivializationAt E (TangentSpace I) p).symmL ℝ q w
   obtain ⟨γ, f, hfzero, hγf, hγzero, hf, hγ⟩ :=
     exists_geodesic_with_initial_velocity_at g q v

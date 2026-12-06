@@ -38,7 +38,7 @@ private theorem sigmaFinite_restrict_of_countablyRectifiable :
     have hle : (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) (C p) ≤
         (K p.1 : ℝ≥0∞) ^ (n : ℝ) * (μHE[n] : Measure (EuclideanSpace ℝ (Fin n)))
           (closedBall (0 : EuclideanSpace ℝ (Fin n)) p.2) := by
-      simp only [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def,
+      simp only [Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def,
         smul_eq_mul]
       rw [mul_left_comm]
       gcongr
@@ -74,7 +74,7 @@ private theorem hausdorff_null_of_weight_null_of_density_pos :
   intro N n μ Z θ hμK hμZ hZ
   have : IsFiniteMeasureOnCompacts μ := ⟨fun K hK ↦ (hμK K hK).lt_top⟩
   suffices hH : μH[(n : ℝ)] Z = 0 by
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, hH, smul_zero]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, hH, smul_zero]
   have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 :=
     (realUnitBallVolume_pos (by positivity)).ne'
   have hωt : realUnitBallVolume (n : ℝ) ≠ ∞ := (realUnitBallVolume_ne_top _)
@@ -130,7 +130,7 @@ private theorem hausdorff_null_of_weight_null_of_density_pos :
       intro m
       calc ∑' b : u m, ediam (closedBall (b : EuclideanSpace ℝ (Fin N)) (4 * r m b)) ^ (n : ℝ)
           ≤ ∑' b : u m, 8 ^ n * c⁻¹ * μ (closedBall (b : EuclideanSpace ℝ (Fin N)) (r m b)) := by
-            refine ENNReal.tsum_le_tsum fun b ↦ ?_
+            refine tsum_le_tsum fun b ↦ ?_
             obtain ⟨hb0, -, -, hbμ⟩ := hr m b (huA m b.2)
             have hd : ediam (closedBall (b : EuclideanSpace ℝ (Fin N)) (4 * r m b)) ≤
                 8 * ENNReal.ofReal (r m b) := by
@@ -205,7 +205,7 @@ private theorem weight_eq_setLIntegral_of_density :
       _ ≤ H (Bs ∩ (D ∩ B) ∩ M) + H (M \ Bs) := measure_union_le _ _
       _ = ν (Bs ∩ (D ∩ B)) := by
           rw [hHZ, add_zero, hν, Measure.restrict_apply (hBs.inter hDB)]
-      _ = ν (E ∩ (D ∩ B)) := Measure.measure_toMeasurable_inter_of_sFinite hDB E
+      _ = ν (E ∩ (D ∩ B)) := Measure.measure_toMeasurable_inter_of_sfinite hDB E
       _ = H (E ∩ (D ∩ B)) := Measure.restrict_eq_self H fun x hx ↦ hEM hx.1
       _ = H (D ∩ (E ∩ B)) := by rw [inter_left_comm]
   rw [hrep B hB, hres]
@@ -217,10 +217,10 @@ private theorem lintegral_dilation_hausdorff :
   have hmap : (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).map σ =
       ENNReal.ofReal s⁻¹ ^ n • (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
     ext E hE
-    rw [Measure.map_apply σ.measurable hE, Measure.smul_apply, smul_eq_mul,
+    rw [Measure.map_apply σ.measurable hE, smul_apply, smul_eq_mul,
       show (σ : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)) ⁻¹' E = s⁻¹ • E from Set.preimage_smul₀ hs.ne' E,
       Measure.euclideanHausdorffMeasure_smul₀ n (inv_ne_zero hs.ne'), ENNReal.smul_def,
-      smul_eq_mul, ENNReal.coe_pow, ← enorm_eq_nnnorm, Real.enorm_eq_ofReal (inv_nonneg.2 hs.le)]
+      smul_eq_mul, ENNReal.coe_pow, ← eNorm_eq_nnNorm, Real.eNorm_eq_ofReal (inv_nonneg.2 hs.le)]
   have hH : (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) =
       ENNReal.ofReal s ^ n • (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).map σ := by
     rw [hmap, smul_smul, ← mul_pow, ← ENNReal.ofReal_mul hs.le, mul_inv_cancel₀ hs.ne',
@@ -239,7 +239,7 @@ private theorem rescaled_measure_eq_lintegral :
     rw [ENNReal.ofReal_pow (inv_nonneg.2 hs.le), ← mul_pow,
       ← ENNReal.ofReal_mul (inv_nonneg.2 hs.le), inv_mul_cancel₀ hs.ne', ENNReal.ofReal_one,
       one_pow]
-  rw [Measure.smul_apply, smul_eq_mul, Measure.map_apply hΦ hA]
+  rw [smul_apply, smul_eq_mul, Measure.map_apply hΦ hA]
   rw [hrep _ (hΦ hA), lintegral_dilation_hausdorff N n s _ g hs,
     ← mul_assoc, hconst, one_mul]
   congr 2
@@ -321,7 +321,7 @@ private theorem setLIntegral_congr_off_null :
     · exact Or.inr ⟨hxG, hxZ⟩
     · exact Or.inl ⟨hxD, hxG⟩
   have hfg_ae : f =ᵐ[μ.restrict D] g :=
-    ae_iff.2 (measure_mono_null (fun x hx hxZ ↦ hx (hfg x (hZG hxZ))) hZc)
+    ae_iff.2 (measure_mono_null (by exact fun x hx hxZ ↦ hx (hfg x (hZG hxZ))) hZc)
   exact (lintegral_congr_ae hfg_ae).trans (setLIntegral_congr hDeq)
 
 private theorem plane_eq_of_setIntegral_eq :
@@ -451,7 +451,7 @@ private theorem le_densityQuotient_of_mem_support :
         HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ z θ ∧ a ≤ θ := by
       by_contra hcon
       have h0 : μ (ball y (1 / ((k : ℝ) + 1))) = 0 :=
-        measure_mono_null (fun z hz hzθ ↦ hcon ⟨z, hz, hzθ⟩) (ae_iff.1 hae)
+        measure_mono_null (by exact fun z hz hzθ ↦ hcon ⟨z, hz, hzθ⟩) (ae_iff.1 hae)
       exact ((Measure.mem_support_iff_forall y).1 hy _ (ball_mem_nhds y hr)).ne' h0
     rw [← ENNReal.le_div_iff_mul_le (Or.inl hc0) (Or.inl hct)]
     calc a ≤ θ := haθ
@@ -602,7 +602,7 @@ private theorem eq_smul_planeVarifoldMeasure_of_stationary_cone :
   have hcθ : ((c : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal θ₀ := rfl
   have hsmul : ∀ s : Set (EuclideanSpace ℝ (Fin N)), (c • HT) s = (c : ℝ≥0∞) * HT s := fun s ↦ rfl
   have hTm : MeasurableSet (T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) :=
-    T.toSubmodule.closed_of_finiteDimensional.measurableSet
+    T.toSubmodule.isClosed_of_finiteDimensional.measurableSet
   have hplaneBall : ∀ y ∈ (T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), ∀ r : ℝ, 0 ≤ r →
       HT (closedBall y r) = realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n := by
     intro y hy r hr
@@ -671,7 +671,7 @@ private theorem eq_smul_planeVarifoldMeasure_of_stationary_cone :
       rw [← hball_eq 0 h0 _ hR0, hrep]
     have hadd : (c • HT) (closedBall 0 (‖w‖ + δ) ∩ C.weight.support) +
         (c • HT) (closedBall w (δ / 2)) ≤ (c • HT) (closedBall 0 (‖w‖ + δ)) := by
-      rw [← measure_union (Set.disjoint_left.2 fun v hv1 hv2 ↦ (hsub hv2).2 hv1.2)
+      rw [← measure_union (Set.disjoint_left.2 fun v hv1 hv2 ↦ by exact (hsub hv2).2 hv1.2)
         measurableSet_closedBall]
       exact measure_mono (union_subset inter_subset_left (hsub.trans sdiff_subset))
     rw [← heq] at hadd
@@ -711,9 +711,8 @@ private theorem eq_smul_planeVarifoldMeasure_of_stationary_cone :
     obtain ⟨x, S⟩ := z
     dsimp only at hz
     subst hz
-    apply propext
     simp
-  rw [measure_congr hAe, ← C.weight_apply (hg hA), hweight, Measure.smul_apply, Measure.smul_apply,
+  rw [measure_congr hAe, ← C.weight_apply (hg hA), hweight, smul_apply, smul_apply,
     Varifold.planeVarifoldMeasure,
     Measure.map_apply hg hA, smul_eq_mul]
   rfl
@@ -1305,7 +1304,7 @@ private theorem tangent_plane_dilation :
   have hmap : C.weight.map (fun z : EuclideanSpace ℝ (Fin N) ↦ s⁻¹ • z) = ENNReal.ofReal s ^ n • C.weight := by
     ext A hA
     rw [Measure.map_apply (measurable_const_smul s⁻¹) hA, Set.preimage_smul_inv₀ hs0, hhom,
-      Measure.smul_apply, smul_eq_mul]
+      smul_apply, smul_eq_mul]
   have hblow : ∀ (g : C_c(EuclideanSpace ℝ (Fin N), ℝ)) (t : ℝ),
       (s * t)⁻¹ ^ n * ∫ z, g ((s * t)⁻¹ • (z - s • y)) ∂C.weight =
         t⁻¹ ^ n * ∫ z, g (t⁻¹ • (z - y)) ∂C.weight := by

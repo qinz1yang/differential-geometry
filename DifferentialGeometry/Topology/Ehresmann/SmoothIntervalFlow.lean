@@ -47,7 +47,7 @@ theorem exists_interval_transport_of_proper
       (∀ s, (D s).symm = D (-s)) ∧
       ∀ x, f x ∈ Icc a b → ∀ t ∈ Icc a b, f (D (t - f x) x) = t := by
   have hsurj (x : M) : Function.Surjective (mfderiv I 𝓘(ℝ) f x) := by
-    apply surjective_of_nonzero_of_finrank_eq_one (K := ℝ)
+    apply surjective_of_ne_zero_of_finrank_eq_one (K := ℝ)
       (f := (mfderiv I 𝓘(ℝ) f x).toLinearMap)
     · exact Module.finrank_self ℝ
     · intro h

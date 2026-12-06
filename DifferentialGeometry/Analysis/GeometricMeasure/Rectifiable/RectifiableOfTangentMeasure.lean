@@ -108,7 +108,7 @@ private theorem HasApproxTangentPlaneWithMultiplicity.eventually_cone_measure_le
   have hν0 : ν {0} = 0 := by
     rw [hν, Measure.restrict_apply (measurableSet_singleton 0)]
     apply measure_mono_null Set.inter_subset_left
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply]
     have := Measure.nullSingletonClass_hausdorff (X := EuclideanSpace ℝ (Fin N)) (d := (n : ℝ))
       (by exact_mod_cast hn)
     simp [measure_singleton]
@@ -197,7 +197,7 @@ private theorem HasApproxTangentPlaneWithMultiplicity.eventually_cone_measure_le
     · exact (integrable_indicator_iff measurableSet_closedBall).mpr
         (integrableOn_const (isCompact_closedBall _ _).measure_lt_top.ne)
     · rw [hν]
-      filter_upwards [ae_restrict_mem P.closed_of_finiteDimensional.measurableSet] with y hyP
+      filter_upwards [ae_restrict_mem P.isClosed_of_finiteDimensional.measurableSet] with y hyP
       by_cases hy0 : f0 y = 0
       · rw [hf, hy0]
         exact Set.indicator_nonneg (fun _ _ => zero_le_one) _

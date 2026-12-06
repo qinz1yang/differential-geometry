@@ -75,7 +75,7 @@ theorem circleIntegral_resolvent_eq_starProjection (A : H →L[ℂ] H)
     (2 * ↑Real.pi * I : ℂ)⁻¹ • (∮ z in C(c, r), resolvent A z) =
       (⨆ μ ∈ ball c r, Module.End.eigenspace A.toLinearMap μ).starProjection := by
   classical
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have hcont : ContinuousOn (resolvent A) (sphere c r) := by
     intro z hz
     exact (spectrum.hasDerivAt_resolvent_const_left (hc hz)).continuousAt.continuousWithinAt

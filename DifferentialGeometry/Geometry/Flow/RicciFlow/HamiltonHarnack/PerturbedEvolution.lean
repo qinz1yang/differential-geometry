@@ -421,11 +421,11 @@ private theorem perturbation_reaction_w_coefficient_le
   have hpsiBtau :
       psi * (B / tau) <= B * S * (psi / tau ^ 2) := by
     have hscaled := mul_le_mul_of_nonneg_left hpsiTau hB
-    convert hscaled using 1 <;> first | rfl | ring
+    convert hscaled using 1 <;> ring
   have hpsiB :
       psi * B <= B * S ^ 2 * (psi / tau ^ 2) := by
     have hscaled := mul_le_mul_of_nonneg_left hpsiZero hB
-    convert hscaled using 1 <;> first | rfl | ring
+    convert hscaled using 1 <;> ring
   have hpair := add_le_add_left hpsiBtau (B * (phi / tau))
   have hfirst := add_le_add hpair hpsiPhi
   have hscaleFirst : 0 <= 2 * N ^ 3 :=
@@ -434,7 +434,7 @@ private theorem perturbation_reaction_w_coefficient_le
   have hfirstScaled := mul_le_mul_of_nonneg_right hfirst hscaleFirst
   have hsecondScaled := mul_le_mul_of_nonneg_right hpsiB hscaleSecond
   have htotal := add_le_add hfirstScaled hsecondScaled
-  convert htotal using 1 <;> first | rfl | ring
+  convert htotal using 1 <;> ring
 
 private theorem perturbation_reaction_u_coefficient_le
     (B N psi : Real)
@@ -448,7 +448,7 @@ private theorem perturbation_reaction_u_coefficient_le
   have hscaled := mul_le_mul_of_nonneg_right hpsiSq hscale
   have htotal := add_le_add_left hscaled
     (4 * psi * B * N ^ 3 + 8 * B * psi * N ^ 4)
-  convert htotal using 1 <;> first | rfl | ring
+  convert htotal using 1 <;> ring
 
 private theorem perturbation_jet_coefficient_le
     (tau S B N psi : Real)
@@ -474,7 +474,7 @@ private theorem perturbation_jet_coefficient_le
     mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg B)) (sq_nonneg N)
   have hscaled := mul_le_mul_of_nonneg_right hpsiZero hscale
   have htotal := add_le_add_right hscaled (N ^ 2 * (psi / tau ^ 2))
-  convert htotal using 1 <;> first | rfl | ring
+  convert htotal using 1 <;> ring
 
 theorem hamiltonPerturbedBlock_heat_product_eq_exact
     (clock : HarnackClock)
@@ -871,7 +871,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
     have hscale : 0 <= B * N ^ 2 := mul_nonneg hB (sq_nonneg N)
     have hscaled := mul_le_mul_of_nonneg_right hpsiClock hscale
     dsimp [cSigmaW]
-    convert hscaled using 1 <;> first | rfl | ring
+    convert hscaled using 1 <;> ring
   have hQerr :
       |Qh - Q0| <=
         cSigmaW * (psi / clock.elapsed ^ 2) * W2 +
@@ -916,7 +916,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
           (cPsiJ + cSigmaW + cJet) *
             (psi / clock.elapsed ^ 2) * W2 +
           (cUJ + cSigmaU) * psi * U2 := by
-    convert htotal using 1; first | rfl | ring
+    convert htotal using 1; ring
   have hCphi' : cPhi <= C := by
     simpa only [cPhi, N] using hCphi
   have hCpsiW' : cPsiJ + cSigmaW + cJet <= C := by
@@ -961,7 +961,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
           psi' * U2 - 2 * psi * D2 := by
     rw [← sub_nonneg]
     convert hnonneg using 1
-    all_goals first | rfl | ring
+    ring
   exact hfinal
 
 theorem hamiltonBlock_coefficient_bounds

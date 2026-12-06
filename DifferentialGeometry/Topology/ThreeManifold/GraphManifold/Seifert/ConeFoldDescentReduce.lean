@@ -269,7 +269,7 @@ theorem exists_wallSide_eq_zero (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.tr
   have hdet := (D.det_fderiv_pos z hU hv hv2).ne'
   have hcd : ContDiffAt ℝ ∞ D.f z := D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hU)
   have himg : D.f '' σ.triangle ∈ 𝓝 (D.f z) := by
-    have hstrict := hcd.hasStrictFDerivAt (by decide)
+    have hstrict := hcd.hasStrictFDerivAt_fderiv (by decide)
     have hrange : LinearMap.range (fderiv ℝ D.f z : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
       have hu : IsUnit ((fderiv ℝ D.f z) : ℂ →ₗ[ℝ] ℂ) :=
         (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hdet)

@@ -48,10 +48,10 @@ theorem contDiff_scalarJetComposition (n : ℕ) {m : ℕ∞ω} :
   apply ContDiff.smul
   · apply contDiff_prod
     intro j _
-    exact (contDiff_apply 𝕜 𝕜
+    exact (contDiff_apply 𝕜 (fun _ => 𝕜)
       (⟨c.partSize j, Nat.lt_succ_of_le (c.partSize_le j)⟩ : Fin (n + 1))).comp
       contDiff_fst
-  · exact (contDiff_apply 𝕜 F
+  · exact (contDiff_apply 𝕜 (fun _ => F)
       (⟨c.length, Nat.lt_succ_of_le c.length_le⟩ : Fin (n + 1))).comp
       contDiff_snd
 
@@ -213,21 +213,21 @@ private theorem contDiff_scalarFlowJetTimeLift (n : ℕ) :
     apply ContDiff.prodMk
     · apply contDiff_pi.mpr
       intro i
-      exact (contDiff_apply ℝ ℝ
+      exact (contDiff_apply ℝ (fun _ => ℝ)
         (Fin.castLE (by omega : j.val + 1 ≤ (n + 1) + 1) i)).comp contDiff_fst
     · apply contDiff_pi.mpr
       intro i
-      exact ((contDiff_apply ℝ ℝ
+      exact ((contDiff_apply ℝ (fun _ => ℝ)
         (Fin.castLE (by omega : j.val + 1 ≤ (n + 1) + 1) i)).comp
-          (contDiff_apply ℝ (Fin ((n + 1) + 1) → ℝ) 0)).comp contDiff_snd
+          (contDiff_apply ℝ (fun _ => Fin ((n + 1) + 1) → ℝ) 0)).comp contDiff_snd
   · apply contDiff_pi.mpr
     intro k
     apply contDiff_pi.mpr
     intro j
     have hEval (r s : Fin ((n + 1) + 1)) :
         ContDiff ℝ ∞ (fun v : ScalarFlowJetState (n + 1) => v.2 r s) :=
-      ((contDiff_apply ℝ ℝ s).comp
-        (contDiff_apply ℝ (Fin ((n + 1) + 1) → ℝ) r)).comp contDiff_snd
+      ((contDiff_apply ℝ (fun _ => ℝ) s).comp
+        (contDiff_apply ℝ (fun _ => Fin ((n + 1) + 1) → ℝ) r)).comp contDiff_snd
     exact (hEval k.succ (Fin.castLE (Nat.le_succ (n + 1)) j)).add
       ((hEval (Fin.castLE (Nat.le_succ (n + 1)) k) j.succ).mul (hEval 0 0))
 
@@ -346,7 +346,7 @@ theorem continuousOn_iteratedDerivWithin_iteratedDeriv_of_scalar_ode
       (hode q.1 hq.1) n ht hq.2
   let Fproj : ScalarFlowJetState j → ℝ := fun v => v.1 ⟨j, Nat.lt_succ_self j⟩
   have hproj : ContDiffOn ℝ ∞ Fproj univ :=
-    ((contDiff_apply ℝ ℝ (⟨j, Nat.lt_succ_self j⟩ : Fin (j + 1))).comp
+    ((contDiff_apply ℝ (fun _ => ℝ) (⟨j, Nat.lt_succ_self j⟩ : Fin (j + 1))).comp
       contDiff_fst).contDiffOn
   have hh : ContinuousOn
       (fun q : (P × ℝ) × ℝ => iteratedDerivWithin k

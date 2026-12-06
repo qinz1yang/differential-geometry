@@ -96,7 +96,7 @@ theorem memLp_norm_sub_rpow_ball
         ∫⁻ y in Metric.ball z R, ENNReal.ofReal (‖x - y‖ ^ (α * q)) ∂μ := by
       refine lintegral_congr_ae ?_
       filter_upwards with y
-      rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _),
+      rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _),
         ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _) hq.le]
       congr 1
       rw [← Real.rpow_mul (norm_nonneg _)]
@@ -105,7 +105,7 @@ theorem memLp_norm_sub_rpow_ball
     exact ENNReal.ofReal_ne_top
   change eLpNorm (fun y : E => ‖x - y‖ ^ α) (ENNReal.ofReal q)
       (μ.restrict (Metric.ball z R)) < ⊤
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hq_ne_zero ENNReal.ofReal_ne_top haesm,
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hq_ne_zero ENNReal.ofReal_ne_top haesm,
     ENNReal.toReal_ofReal hq.le]
   refine ENNReal.rpow_lt_top_of_nonneg ?_ ?_
   · positivity
@@ -307,7 +307,7 @@ theorem integral_norm_sub_rpow_ball_at_other_center
       ≤ ∫ y in Metric.ball x R', ‖x - y‖ ^ α ∂volume := by
         apply setIntegral_mono_set hint_origin
         · exact ae_of_all _ hnonneg
-        · exact hsub.eventuallyLE
+        · exact hsub.eventuallySubset
     _ = (d : ℝ) * (volume (Metric.ball (0 : E) 1)).toReal *
           R' ^ ((d : ℝ) + α) / ((d : ℝ) + α) :=
         integral_norm_sub_rpow_ball_of_gt_neg_dim (d := d) hα hR'_pos x

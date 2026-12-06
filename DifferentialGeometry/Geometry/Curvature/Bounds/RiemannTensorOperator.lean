@@ -198,7 +198,7 @@ theorem sqrt_inner_riemannOp_le [BoundarylessManifold I M]
       (riemannOp (leviCivitaConnection g) x v w u)) ≤
       Real.sqrt (normSq0S g x 4 (metricRm04At g x)) *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) * Real.sqrt (g.inner x u u) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   let V := riemannOp (leviCivitaConnection g) x v w u
   have h := abs_apply_le_sqrt_normSq0S g x 4 basis hON (metricRm04At g x) (vec4 v w u V)

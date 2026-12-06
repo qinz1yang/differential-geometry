@@ -38,7 +38,7 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.MeasureTheory.Measure.RegularityCompacts
 import all Mathlib.Order.Notation

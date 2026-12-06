@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

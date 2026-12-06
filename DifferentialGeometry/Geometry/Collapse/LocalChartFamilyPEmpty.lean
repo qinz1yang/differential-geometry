@@ -72,7 +72,6 @@ theorem nonempty_localChartFamilyWithZeroCurvatureAndEdgeSections_pempty
     edge_section := ?_ }⟩
   all_goals repeat' (first
     | (intros; exact (‹PEmpty.{1}›).elim)
-    | exact (∅ : Set PEmpty.{1})
     | exact Set.finite_empty
     | (intro x; exact x.elim)
     | constructor)

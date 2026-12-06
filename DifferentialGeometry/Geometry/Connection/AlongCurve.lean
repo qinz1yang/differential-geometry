@@ -417,7 +417,7 @@ theorem parallel_piecewise_on_Icc
   · have hts : t ∈ Icc a c := ⟨ht.1, htc.le⟩
     have hdom : Icc a c =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [Iio_mem_nhds htc] with s hs
-      exact propext ⟨fun h => ⟨h.1, h.2.trans hc.2⟩, fun h => ⟨h.1, hs.le⟩⟩
+      exact ⟨fun h => ⟨h.1, h.2.trans hc.2⟩, fun h => ⟨h.1, hs.le⟩⟩
     have hZfull : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
         (fun s => (⟨γ s, Z s⟩ : TotalSpace F V)) (Icc a b) t :=
       (mdifferentiableWithinAt_congr_set hdom).mp (hZ t hts)
@@ -441,7 +441,7 @@ theorem parallel_piecewise_on_Icc
   · have hts : t ∈ Icc c b := ⟨hct.le, ht.2⟩
     have hdom : Icc c b =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [Ioi_mem_nhds hct] with s hs
-      exact propext ⟨fun h => ⟨hc.1.trans h.1, h.2⟩, fun h => ⟨hs.le, h.2⟩⟩
+      exact ⟨fun h => ⟨hc.1.trans h.1, h.2⟩, fun h => ⟨hs.le, h.2⟩⟩
     have hWfull : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
         (fun s => (⟨γ s, W s⟩ : TotalSpace F V)) (Icc a b) t :=
       (mdifferentiableWithinAt_congr_set hdom).mp (hW t hts)

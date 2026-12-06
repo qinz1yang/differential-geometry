@@ -7,8 +7,8 @@ import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Basic.UnivLE
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CategoryTheory.Reassoc
 

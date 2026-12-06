@@ -254,7 +254,7 @@ theorem exists_euclid_ratio
         (MeasureTheory.volume : MeasureTheory.Measure E) (ball (0 : E) 1) := by
     have h := congrArg (fun μ : MeasureTheory.Measure E => μ (ball (0 : E) 1))
       (framedDens_haar (I := I) g p)
-    simpa only [MeasureTheory.Measure.smul_apply, smul_eq_mul, hc] using h
+    simpa only [smul_apply, smul_eq_mul, hc] using h
   have hoflow : ENNReal.ofReal ((1 - ε) * c) =
       ENNReal.ofReal (1 - ε) * ENNReal.ofReal c :=
     ENNReal.ofReal_mul (sub_nonneg.mpr hε1.le)

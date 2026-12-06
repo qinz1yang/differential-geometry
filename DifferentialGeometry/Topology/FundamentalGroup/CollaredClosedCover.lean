@@ -94,13 +94,15 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
         (FundamentalGroup.map z s g)) = 1 := by
     have h := hnull
     rw [← hcomp] at h
-    change Path.Homotopic.Quotient.map g _ = .refl _ at h
+    replace h := congrArg CategoryTheory.End.asHom h
+    change Path.Homotopic.Quotient.map g.toPath
+      ((subsetToAmbient U).comp ((interToLeft U V).comp z)) = .refl _ at h
     rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp] at h
     change FundamentalGroup.mapOfEq (subsetToAmbient U) rfl
       (FundamentalGroup.mapOfEq (interToLeft U V) rfl (FundamentalGroup.map z s g)) = 1
     rw [eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl _),
       eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl _)]
-    exact h
+    exact CategoryTheory.End.ext h
   have hPcomp : (d.domainRetraction hdP).comp ((interToLeft U V).comp z) =
       c.domainBoundaryInclusion (hmeet.symm.subset.trans inter_subset_left) := by
     apply ContinuousMap.ext
@@ -124,10 +126,11 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
     obtain ⟨a, ha⟩ := hzbij.2 q
     refine ⟨a, fun h => hq (ha.symm.trans (h ▸ map_one _)), ?_⟩
     rw [← hf]
-    change Path.Homotopic.Quotient.map a _ = .refl _
+    apply CategoryTheory.End.ext
+    change Path.Homotopic.Quotient.map a.toPath (r.comp (i.comp z)) = .refl _
     rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map r _ (FundamentalGroup.map i (z s)
-      (FundamentalGroup.map z s a)) = 1
+    change (FundamentalGroup.map r _ (FundamentalGroup.map i (z s)
+      (FundamentalGroup.map z s a))).asHom = (1 : FundamentalGroup Z _).asHom
     rw [ha, hqn, map_one]
   rcases exists_nontrivial_fundamentalGroup_kernel_of_open_cover U V hU hV hUV
       (z s).val (z s).property (FundamentalGroup.map z s g) hzg hzgnull with

@@ -26,7 +26,7 @@ private theorem metricRm04StandardAt_eq_of_metric_eventuallyEq
   let U : Opens M :=
     ⟨s ∩ (chartAt H x).source, hs.inter (chartAt H x).open_source⟩
   let xu : U := ⟨x, hxs, mem_chart_source H x⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : SecondCountableTopology H := I.secondCountableTopology
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M

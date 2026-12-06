@@ -70,7 +70,7 @@ theorem holderWith_iteratedFDeriv_of_norm_le {E F : Type*}
     hu.differentiable_iteratedFDeriv (n := ((m + 1 : ℕ) : ℕ∞))
       (by exact_mod_cast Nat.lt_succ_self m)
   have hlip : LipschitzWith C (iteratedFDeriv ℝ m u) := by
-    refine lipschitzWith_of_nnnorm_fderiv_le hdiff ?_
+    refine lipschitzWith_of_nnNorm_fderiv_le hdiff ?_
     intro x
     change ‖fderiv ℝ (iteratedFDeriv ℝ m u) x‖ ≤ (C : ℝ)
     rw [norm_fderiv_iteratedFDeriv]

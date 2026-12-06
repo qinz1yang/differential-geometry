@@ -180,7 +180,7 @@ private lemma spectralMassProjection_eq_sdiff_add_inter
   rw [← spectralMassProjection_union e f μ (s := s \ r) (r := s ∩ r)]
   · congr 1
     ext i
-    by_cases hi : i ∈ s <;> by_cases hir : i ∈ r <;> simp [hi, hir]
+    by_cases hi : i ∈ s <;> by_cases hir : i ∈ r <;> simp [hi]
   · rw [Finset.disjoint_left]
     intro i hi hir
     exact (Finset.mem_sdiff.mp hi).2 (Finset.mem_inter.mp hir).2

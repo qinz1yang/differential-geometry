@@ -471,7 +471,7 @@ private theorem hausdorff_null_of_weight_null :
     intro ε hε
     obtain ⟨O, hO, hAO, -, hOε⟩ := exists_open_superset_measure_lt N μ
       (W i) A ε (hW i).1 (hW i).2.2 (fun x hx ↦ hx.2.1)
-      ((measure_mono_null (fun x hx ↦ hx.1) hZ).trans_lt hε)
+      ((measure_mono_null (fun x hx ↦ by exact hx.1) hZ).trans_lt hε)
     have hden : ∀ x ∈ A, ((k : ℝ≥0∞) + 1)⁻¹ ≤
         dimensionalUpperDensity μ.toOuterMeasure (n : ℝ) O x := by
       intro x hx
@@ -648,7 +648,7 @@ private theorem eventually_weight_closedBall_le :
     obtain ⟨s, hs, hs01⟩ := (hev.and (Ioo_mem_nhdsGT one_pos)).exists
     exact ⟨s, hs01.1, hs01.2, hs⟩
   have hD : IsCompact ((P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ closedBall 0 1) :=
-    (isCompact_closedBall 0 1).inter_left (Submodule.closed_of_finiteDimensional _)
+    (isCompact_closedBall 0 1).inter_left (Submodule.isClosed_of_finiteDimensional _)
   obtain ⟨t, htD, htfin, hcover⟩ := finite_cover_balls_of_compact hD hη'0
   have hl : ∀ al ∈ t, ∀ᶠ k in atTop,
       (W k).weight (closedBall al (1 + η')) < ENNReal.ofReal ((θ₀ + η) * ω) := by
@@ -745,7 +745,7 @@ private theorem tangent_tilt_le :
   have ht0 : ∀ S, 0 ≤ t S := fun S ↦ norm_nonneg _
   have h0T : (0 : EuclideanSpace ℝ (Fin N)) ∈ T.toSubmodule := T.toSubmodule.zero_mem
   have hTmeas : MeasurableSet (T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) :=
-    (Submodule.closed_of_finiteDimensional _).measurableSet
+    (Submodule.isClosed_of_finiteDimensional _).measurableSet
   have hκ : ∀ κ : ℝ, 0 < κ → κ < 1 → t T * (ω * κ ^ n) ≤ ε := by
     intro κ hκ0 hκ1
     set χ : EuclideanSpace ℝ (Fin N) → ℝ := fun z ↦ max 0 (min 1 ((1 - ‖z‖) / (1 - κ))) with hχdef
@@ -943,7 +943,7 @@ private theorem besicovitch_cover_measure_le :
     _ ≤ ∑ i, ∑' x : s i, μ (B x) :=
         Finset.sum_le_sum fun i _ ↦ measure_biUnion_le μ (hcount i) B
     _ ≤ ∑ i, ∑' x : s i, t * ν (B x) :=
-        Finset.sum_le_sum fun i _ ↦ ENNReal.tsum_le_tsum fun x ↦ hσ _ x.1.2
+        Finset.sum_le_sum fun i _ ↦ tsum_le_tsum fun x ↦ hσ _ x.1.2
     _ = ∑ i, t * ν (⋃ x ∈ s i, B x) := by
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         rw [ENNReal.tsum_mul_left,
@@ -976,7 +976,7 @@ private theorem bad_set_measure_le :
   obtain ⟨ν, hν⟩ : ∃ ν : Measure (EuclideanSpace ℝ (Fin N)), ∀ A, ν A =
       ENNReal.ofReal (1 / ε) * W.totalVariationMeasure hW A + ENNReal.ofReal (Real.exp 1 * Λ / ε) * τ A :=
     ⟨ENNReal.ofReal (1 / ε) • W.totalVariationMeasure hW + ENNReal.ofReal (Real.exp 1 * Λ / ε) • τ,
-      fun A ↦ by rw [Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul,
+      fun A ↦ by rw [add_apply, smul_apply, smul_apply, smul_eq_mul,
         smul_eq_mul]⟩
   refine le_trans (hC W.weight ν _ (ball 0 3) 1 1 ?_) ?_
   · rintro y ⟨hy, -, hbad⟩
@@ -1068,7 +1068,7 @@ theorem integrality_lemma :
             ENNReal.ofReal (1 / 2) := by
           rw [hωW]
           gcongr
-          all_goals first | exact hμ | linarith
+          linarith
       _ = ENNReal.ofReal (3 / 2 * Λ / ω + 1 / 2) := by
           rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_div_of_pos hω,
             ENNReal.ofReal_add (div_nonneg (mul_nonneg (by norm_num) hΛ0) hω.le) (by norm_num)]
@@ -1152,7 +1152,7 @@ private theorem hausdorff_le_projection_of_graph :
       _ = ENNReal.ofReal ((1 + L ^ 2) ^ ((n : ℝ) / 2)) *
             (μH[(n : ℝ)] : Measure (EuclideanSpace ℝ (Fin N))) (P.starProjection '' A) := by
           rw [hpow]
-  simp only [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def,
+  simp only [Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def,
     smul_eq_mul]
   calc _ ≤ (Measure.addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin n))) μH[n] :
           ℝ≥0∞) * (ENNReal.ofReal ((1 + L ^ 2) ^ ((n : ℝ) / 2)) *
@@ -1202,7 +1202,7 @@ private theorem nullMeasurableSet_projection_of_graph :
       simpa using hlip.hausdorffMeasure_image_le (Nat.cast_nonneg n) (A \ B)
     have hle : (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) (P.starProjection '' (A \ B)) ≤
         μHE[n] (A \ B) := by
-      rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, Measure.smul_apply,
+      rw [Measure.euclideanHausdorffMeasure_def, smul_apply, smul_apply,
         ENNReal.smul_def, ENNReal.smul_def, smul_eq_mul, smul_eq_mul]
       gcongr
     exact nonpos_iff_eq_zero.mp (hle.trans_eq hY)
@@ -1227,7 +1227,7 @@ private theorem lintegral_le_fibre_sum_of_graph :
   have hmem : ∀ y, P.starProjection y ∈ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) :=
     fun y ↦ P.toSubmodule.starProjection_apply_mem y
   have hplane : MeasurableSet (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) :=
-    (Submodule.closed_of_finiteDimensional P.toSubmodule).measurableSet
+    (Submodule.isClosed_of_finiteDimensional P.toSubmodule).measurableSet
   have key : ∀ s : SimpleFunc (EuclideanSpace ℝ (Fin N)) ℝ≥0∞, ⇑s ≤ g →
       s.lintegral (μ.restrict A) ≤ C * ∫⁻ a in (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), F a ∂μ := by
     intro s hsg
@@ -1258,7 +1258,7 @@ private theorem lintegral_le_fibre_sum_of_graph :
             exact hc hyc
         rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq_of_mem _ _ _ (s.mem_range_self y₀),
           Set.indicator_of_mem (hmem y₀)]
-        exact (hsg y₀).trans (ENNReal.le_tsum (f := fun y : {y : EuclideanSpace ℝ (Fin N) //
+        exact (hsg y₀).trans (le_tsum (f := fun y : {y : EuclideanSpace ℝ (Fin N) //
           y ∈ A ∧ P.starProjection y = P.starProjection y₀} ↦ g y) ⟨y₀, hy₀, rfl⟩)
       · have hzero : ∀ c ∈ s.range,
             (P.starProjection '' (s ⁻¹' {c} ∩ A)).indicator (fun _ ↦ c) a = 0 :=
@@ -1283,7 +1283,7 @@ private theorem lintegral_le_fibre_sum_of_graph :
           rw [lintegral_indicator hplane]
   calc ∫⁻ y in A, g y ∂μ
       = ⨆ (s : SimpleFunc (EuclideanSpace ℝ (Fin N)) ℝ≥0∞) (_ : ⇑s ≤ g), s.lintegral (μ.restrict A) := by
-        rw [MeasureTheory.lintegral]
+        rw [MeasureTheory.lintegral_def]
     _ ≤ C * ∫⁻ a in (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), F a ∂μ := iSup₂_le key
 
 private theorem lintegral_le_fibre_sum_of_graph_cover :
@@ -1306,7 +1306,7 @@ private theorem lintegral_le_fibre_sum_of_graph_cover :
     intro ν f
     rw [ENNReal.tsum_eq_iSup_nat]
     refine iSup_le fun m ↦ le_trans ?_
-      (lintegral_mono fun a ↦ ENNReal.sum_le_tsum (f := fun i ↦ f i a) (Finset.range m))
+      (lintegral_mono fun a ↦ sum_le_tsum (f := fun i ↦ f i a) (Finset.range m))
     induction m with
     | zero => simp
     | succ m ih =>
@@ -1330,14 +1330,14 @@ private theorem lintegral_le_fibre_sum_of_graph_cover :
         exact Set.disjoint_left.1 (hAd hij) hyi hzj
       rfl
     calc ∑' i, ∑' y : {y : EuclideanSpace ℝ (Fin N) // y ∈ A i ∧ P.starProjection y = a}, g y
-        = ∑' q, g (φ q) := (ENNReal.tsum_sigma' fun q ↦ g (φ q)).symm
+        = ∑' q, g (φ q) := (tsum_sigma' fun q ↦ g (φ q)).symm
       _ ≤ ∑' y : {y : EuclideanSpace ℝ (Fin N) // y ∈ G ∧ P.starProjection y = a}, g y :=
-        ENNReal.tsum_comp_le_tsum_of_injective hφ fun y ↦ g y
+        tsum_comp_le_tsum_of_injective hφ fun y ↦ g y
   calc ∫⁻ y in G, g y ∂μ = ∑' i, ∫⁻ y in A i, g y ∂μ := by
         rw [← lintegral_iUnion₀ hAm hAd.aedisjoint g, hAU]
     _ ≤ ∑' i, C * ∫⁻ a in (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))),
           (∑' y : {y : EuclideanSpace ℝ (Fin N) // y ∈ A i ∧ P.starProjection y = a}, g y) ∂μ :=
-        ENNReal.tsum_le_tsum fun i ↦ lintegral_le_fibre_sum_of_graph N n P L
+        tsum_le_tsum fun i ↦ lintegral_le_fibre_sum_of_graph N n P L
           (A i) g hL (fun y hy z hz ↦ hΓL i y (hAΓ i hy) z (hAΓ i hz)) (hAm i)
     _ = C * ∑' i, ∫⁻ a in (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))),
           (∑' y : {y : EuclideanSpace ℝ (Fin N) // y ∈ A i ∧ P.starProjection y = a}, g y) ∂μ :=
@@ -1371,7 +1371,7 @@ private theorem good_mass_estimate :
     unfold Grassmannian.starProjection
     exact (P.starProjection).continuous_of_finiteDimensional
   have hplane_meas : MeasurableSet (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) :=
-    (Submodule.closed_of_finiteDimensional _).measurableSet
+    (Submodule.isClosed_of_finiteDimensional _).measurableSet
   obtain ⟨hbad, hfib⟩ := hAL δ ε hδ hδδ hε hεδ U W P hU hlbfv hmass hvar htilt
   set good : EuclideanSpace ℝ (Fin N) → Prop := fun y ↦
     (∀ ρ : ℝ, 0 < ρ → ρ < 1 →
@@ -1624,7 +1624,7 @@ private theorem flat_claim :
     simp only [hψdef]
     rw [min_eq_left (by linarith), max_eq_right zero_le_one]
   have hplane_meas : MeasurableSet (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) :=
-    (Submodule.closed_of_finiteDimensional _).measurableSet
+    (Submodule.isClosed_of_finiteDimensional _).measurableSet
   have h0mem : (0 : EuclideanSpace ℝ (Fin N)) ∈ P.toSubmodule := P.toSubmodule.zero_mem
   have hballfin : ∀ r : ℝ, 0 < r →
       (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ closedBall 0 r) ≠ ∞ := by

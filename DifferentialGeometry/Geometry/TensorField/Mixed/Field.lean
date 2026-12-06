@@ -77,8 +77,8 @@ noncomputable def fromMultilinearSection {s : ℕ}
     MixedSection 𝕜 F IB E n 0 s :=
   ⟨fun x => (eval₀ (F := F) (E := E) x).smulRight (α x), by
     intro x₀
-    rw [contMDiffAt_section x₀]
-    have hα := (contMDiffAt_section x₀).mp α.contMDiff.contMDiffAt
+    rw [contMDiffAt_section_iff x₀]
+    have hα := (contMDiffAt_section_iff x₀).mp α.contMDiff.contMDiffAt
     refine ((contMDiffAt_const
       (c := ContinuousLinearMap.smulRightL 𝕜
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin 0 => F) 𝕜)

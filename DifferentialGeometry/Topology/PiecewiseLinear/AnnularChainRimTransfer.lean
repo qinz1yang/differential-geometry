@@ -37,7 +37,7 @@ theorem surjective_of_fundamentalGroup_map_surjective_to_circle
   let : ContractibleSpace P := s.contractibleSpace
   have hnull (g : FundamentalGroup X x) : FundamentalGroup.map f x g = 1 := by
     rw [← hfac]
-    change Path.Homotopic.Quotient.map g _ = .refl _
+    change FundamentalGroup.fromPath (Path.Homotopic.Quotient.map g.toPath _) = 1
     rw [Path.Homotopic.Quotient.map_comp]
     change FundamentalGroup.map j (f' x) (FundamentalGroup.map f' x g) = 1
     rw [Subsingleton.elim (FundamentalGroup.map f' x g) 1, map_one]
@@ -76,7 +76,7 @@ theorem surjective_fundamentalGroup_map_comp_of_surjective_comp
     intro z
     obtain ⟨w, hw⟩ := hfa z
     refine ⟨FundamentalGroup.map a x w, ?_⟩
-    change Path.Homotopic.Quotient.map w (f.comp a) = z at hw
+    change FundamentalGroup.fromPath (Path.Homotopic.Quotient.map w.toPath (f.comp a)) = z at hw
     rw [Path.Homotopic.Quotient.map_comp] at hw
     exact hw
   let p := PathConnectedSpace.somePath (g y) (a x)
@@ -92,7 +92,7 @@ theorem surjective_fundamentalGroup_map_comp_of_surjective_comp
   obtain ⟨w, hw⟩ := hbase' z
   obtain ⟨v, hv⟩ := hg w
   refine ⟨v, ?_⟩
-  change Path.Homotopic.Quotient.map v (f.comp g) = z
+  change FundamentalGroup.fromPath (Path.Homotopic.Quotient.map v.toPath (f.comp g)) = z
   rw [Path.Homotopic.Quotient.map_comp]
   change FundamentalGroup.map f (g y) (FundamentalGroup.map g y v) = z
   rw [hv, hw]
@@ -116,7 +116,7 @@ theorem surjective_of_fundamentalGroup_map_surjective_to_homeomorphic_circle
     obtain ⟨w, hw⟩ := ha z
     obtain ⟨v, hv⟩ := h w
     refine ⟨v, ?_⟩
-    change Path.Homotopic.Quotient.map v (a.comp f) = z
+    change FundamentalGroup.fromPath (Path.Homotopic.Quotient.map v.toPath (a.comp f)) = z
     rw [Path.Homotopic.Quotient.map_comp]
     change FundamentalGroup.map a (f x) (FundamentalGroup.map f x v) = z
     rw [hv, hw]

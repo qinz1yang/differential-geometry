@@ -30,7 +30,7 @@ private theorem differentiableAt_diskMapMetricPairing
         (((hU z hz).contMDiffAt (hs.mem_nhds hz)).of_le (by norm_num))
     · exact (hp v z hz).contMDiffAt (hs.mem_nhds hz)
     · exact (hp w z hz).contMDiffAt (hs.mem_nhds hz)
-  exact (Bundle.contMDiffAt_totalSpace.mp h).2.contDiffAt.differentiableAt (by decide)
+  exact (Bundle.contMDiffAt_totalSpace_iff.mp h).2.contDiffAt.differentiableAt (by decide)
 
 private theorem hasDerivAt_diskMapMetricPairing_add_smul
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

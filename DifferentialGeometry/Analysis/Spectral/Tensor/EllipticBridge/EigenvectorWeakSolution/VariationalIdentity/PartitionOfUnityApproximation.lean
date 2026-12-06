@@ -22,8 +22,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.ENNReal.Holder
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.MeasureTheory.Function.L2Space

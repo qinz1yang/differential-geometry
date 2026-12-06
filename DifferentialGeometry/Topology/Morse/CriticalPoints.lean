@@ -65,7 +65,7 @@ theorem isNondegenerateCriticalPointAt_model_iff
       fderiv ℝ f x = 0 ∧ Function.Injective (fderiv ℝ (fderiv ℝ f) x) := by
   have hsymm : ∀ u v : E, chartHessianBilinAt f x u v = chartHessianBilinAt f x v u := by
     intro u v
-    exact hf.isSymmSndFDerivAt (by norm_num [minSmoothness]) |>.eq u v
+    exact hf.isSymmSndFDerivAt (by norm_num [minSmoothness_of_isRCLikeNormedField]) |>.eq u v
   have hassociated : QuadraticMap.associated (R := ℝ) (chartHessianAt f x) =
       chartHessianBilinAt f x :=
     QuadraticMap.associated_left_inverse (S := ℝ) hsymm
@@ -95,7 +95,7 @@ private theorem eventually_fderiv_eq_zero_imp_eq (g : E → ℝ) (x : E)
   let D : E →L[ℝ] (E →L[ℝ] ℝ) := fderiv ℝ (fderiv ℝ g) x
   have hsymm : ∀ u v : E, chartHessianBilinAt g x u v = chartHessianBilinAt g x v u := by
     intro u v
-    exact hg.isSymmSndFDerivAt (by norm_num [minSmoothness]) |>.eq u v
+    exact hg.isSymmSndFDerivAt (by norm_num [minSmoothness_of_isRCLikeNormedField]) |>.eq u v
   have hassociated :
       QuadraticMap.associated (R := ℝ) (chartHessianAt g x) =
         chartHessianBilinAt g x :=

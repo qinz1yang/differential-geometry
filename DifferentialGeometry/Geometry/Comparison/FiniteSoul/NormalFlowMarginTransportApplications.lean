@@ -44,7 +44,7 @@ theorem inner_le_carrierMargin
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    (e : TotalSpace F V ≃ₘ^((r - 2 : ℕ∞) : ℕ∞ω)⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), I⟯ M)
+    (e : TotalSpace F V ≃ₘ^((r - (2 : ℕ∞) : ℕ∞) : ℕ∞ω)⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), I⟯ M)
     [RiemannianBundle (fun y : TransportedCarrier e.toHomeomorph =>
       TangentSpace (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) y)]
     [IsRiemannianManifold (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TransportedCarrier e.toHomeomorph)]

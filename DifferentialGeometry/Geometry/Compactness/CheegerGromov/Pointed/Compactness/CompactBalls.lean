@@ -132,7 +132,7 @@ theorem exists_pointed_convergence_of_eventually_compact_balls
         ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
           riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint R ⊆ F.target n := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨sigma, hsigma, g, U, hc, hU, hKU, heq, hmono, hopen, hclosed⟩ :=
     exists_complete_extensions_on_growing_balls X hcompact
   let Y : PointedRiemannianSeq.{u, uE, uH} I :=

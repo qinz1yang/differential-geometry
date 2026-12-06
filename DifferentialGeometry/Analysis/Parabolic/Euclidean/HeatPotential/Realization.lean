@@ -84,7 +84,7 @@ theorem heatSupGradient_holderWith {alpha : NNReal} (halpha : alpha ≤ 1)
     let L : NNReal := ⟨t⁻¹ * heatC2 V * ‖u‖, by positivity⟩
     let epsilon : NNReal := ⟨heatScale t, (heatScale_pos ht).le⟩
     have hlip : LipschitzWith L (heatSupGradient t u) := by
-      apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+      apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
       · exact fun x => (heatSupGradient_hasFDerivAt ht u x).differentiableAt
       · intro x
         rw [(heatSupGradient_hasFDerivAt ht u x).fderiv]

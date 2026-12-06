@@ -30,8 +30,8 @@ private theorem metricDerivNormSupOn_model_change
         (gk.transContinuousLinearEquiv e) (gInf.transContinuousLinearEquiv e)
         (gRef.transContinuousLinearEquiv e) =
       metricDerivNormSupOn (I := I) K p gk gInf gRef := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   change metricDerivNormSupOn (I := I.transContinuousLinearEquiv e) K p
       (Diffeomorph.pullbackMetricCross gk
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm)
@@ -56,8 +56,8 @@ theorem canonicalSourceData_derivNormSupOn_transContinuousLinearEquiv
     (CanonicalMetricCompactness.canonicalSourceData
         (Phi.transContinuousLinearEquiv e) k).derivNormSupOn K p =
       (CanonicalMetricCompactness.canonicalSourceData Phi k).derivNormSupOn K p := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let J := I.transContinuousLinearEquiv e
   let Psi := Phi.transContinuousLinearEquiv e
   let U : TopologicalSpace.Opens P.M := metricSourceOpenSubset Phi k
@@ -101,7 +101,7 @@ theorem MetricConvergenceData.exists_transContinuousLinearEquiv
         letI : IsManifold (I.transContinuousLinearEquiv e) ∞
           (MetricSourceDomain (Phi.transContinuousLinearEquiv e) k) := D.smooth
         D.referenceMetric = D.limitMetric) := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   apply exists_metricConvergenceData_canonicalSourceData (Phi.transContinuousLinearEquiv e)
   intro K hK p epsilon hepsilon
   obtain ⟨N, hN⟩ := C.converges K hK p epsilon hepsilon
@@ -133,7 +133,7 @@ theorem exists_canonicalMetricConvergenceData_of_transContinuousLinearEquiv
       (∀ k, C'.domain k = CanonicalMetricCompactness.canonicalSourceData
         (Phi.ofTransContinuousLinearEquiv e) k) ∧
       (∀ k, (C'.domain k).referenceMetric = (C'.domain k).limitMetric) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply exists_metricConvergenceData_canonicalSourceData (Phi.ofTransContinuousLinearEquiv e)
   intro K hK p epsilon hepsilon
   obtain ⟨N, hN⟩ := C.converges K hK p epsilon hepsilon

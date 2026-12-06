@@ -423,7 +423,7 @@ theorem exists_tensorPouSobolevHsNorm_le_mul_tensorPouSobolevNorm
   have h_main : tsumHs ≤ ENNReal.ofReal D * tsumPou := by
     rw [htsumHs_def, htsumPou_def]
     rw [← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum (fun α => ?_)
+    refine tsum_le_tsum (fun α => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum (fun IJ _ => ?_)
     rw [Finset.mul_sum]

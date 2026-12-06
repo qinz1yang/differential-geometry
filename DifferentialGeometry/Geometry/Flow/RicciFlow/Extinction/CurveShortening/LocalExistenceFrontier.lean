@@ -31,7 +31,7 @@ theorem CurveMap.velocity_Icc_of_lt {c : CurveMap M} {t₀ σ τ : ℝ}
   · rw [mfderivWithin_congr_set' (I := 𝓘(ℝ, ℝ)) (I' := I) t₀ ?_]
     refine eventually_nhdsWithin_iff.mpr ?_
     filter_upwards [isOpen_Iio.mem_nhds (by linarith : t₀ < t₀ + σ)] with u hu hune
-    exact propext ⟨fun h' => ⟨h'.1, le_trans h'.2 (by linarith)⟩, fun h' => ⟨h'.1, le_of_lt hu⟩⟩
+    exact ⟨fun h' => ⟨h'.1, le_trans h'.2 (by linarith)⟩, fun h' => ⟨h'.1, le_of_lt hu⟩⟩
   · by_cases hright : t = t₀ + σ
     · subst hright
       have hfar : t₀ + σ < t₀ + τ := by linarith

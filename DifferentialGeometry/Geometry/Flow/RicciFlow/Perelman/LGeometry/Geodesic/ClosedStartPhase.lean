@@ -279,7 +279,7 @@ theorem exists_lPhaseFlow_of_start (S : SolutionOn (I := I) (M := M) D) {a c : �
           HasDerivAt (fun r => Ψ (p, r)) (lPhaseField S T x0 s (Ψ (p, s))) s ∧
             T - s ^ 2 ∈ Ico a c ∧ (Ψ (p, s)).1 ∈ interior (extChartAt I x0).target := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Ω : Set (ℝ × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ Ico a c ∧ p.2.1 ∈ interior (extChartAt I x0).target}
   have hF : ContDiffOn ℝ ∞ (Function.uncurry (lPhaseField S T x0)) Ω :=

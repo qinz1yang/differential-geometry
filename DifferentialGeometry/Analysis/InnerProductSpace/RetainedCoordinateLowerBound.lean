@@ -65,7 +65,7 @@ theorem exists_bounded_preimage_line {V H : Type*} [AddCommGroup V] [Module ℝ 
     rw [h', norm_zero] at hP₀
     linarith
   intro v hv
-  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' (⟨Pm w₀, hPL w₀⟩ : L) hne).mp hL ⟨v, hv⟩
+  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_ne_zero' (⟨Pm w₀, hPL w₀⟩ : L) hne).mp hL ⟨v, hv⟩
   have hvt : t • Pm w₀ = v := congrArg Subtype.val ht
   refine ⟨t • w₀, by rw [map_smul, hvt], ?_, ?_⟩
   · rw [hN, hN₀, mul_one, ← hvt, norm_smul, Real.norm_eq_abs]
@@ -112,7 +112,7 @@ theorem retained_coordinate_of_pp_line {H E : Type*} [NormedAddCommGroup H]
     rw [h', norm_zero] at hv
     linarith
   intro v hv
-  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' (⟨v₀, hv₀L⟩ : L) hne).mp hL ⟨v, hv⟩
+  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_ne_zero' (⟨v₀, hv₀L⟩ : L) hne).mp hL ⟨v, hv⟩
   have hvt : v = t • v₀ := (congrArg Subtype.val ht).symm
   rw [hvt, norm_smul, map_smul, norm_smul]
   have := norm_nonneg t

@@ -40,6 +40,6 @@ theorem ricciSharp_contMDiff
       (w := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)
       (ricciTensor_contMDiff g).contMDiffOn Y.contMDiff.contMDiffOn hb
   intro x hx
-  exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+  exact (contMDiffWithinAt_totalSpace_iff.mp (ht x hx)).2
 
 end DifferentialGeometry.Geometry.Curvature

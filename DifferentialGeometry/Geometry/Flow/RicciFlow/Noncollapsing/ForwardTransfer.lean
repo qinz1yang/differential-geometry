@@ -109,7 +109,7 @@ theorem volume_riemannianBallOf_le_exp_mul_of_rmNormSq_le
     (Q := Real.exp (2 * A)) (Real.exp_pos (2 * A)) hmeas hdown
   have hvol := Measure.le_iff.mp hrestrict
     (riemannianBallOf (S.base.metric T) x ρ) hmeas
-  simp only [Measure.restrict_apply hmeas, Measure.smul_apply, smul_eq_mul,
+  simp only [Measure.restrict_apply hmeas, smul_apply, smul_eq_mul,
     inter_self] at hvol
   rw [hsqrtPow] at hvol
   exact hvol.trans (mul_le_mul' le_rfl (measure_mono hsub))

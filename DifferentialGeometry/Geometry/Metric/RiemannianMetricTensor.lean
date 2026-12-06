@@ -25,7 +25,10 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
@@ -135,11 +138,11 @@ theorem contMDiffOn_toTensor0S {S : Set ℝ}
   let := Tensor0SBundle.tensor0SBundleTopology
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   intro p₀ hp₀
-  rw [_root_.Bundle.contMDiffWithinAt_totalSpace]
+  rw [_root_.Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   let eCLM := ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)
   let uCLM := ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)
-  have htriv := (_root_.Bundle.contMDiffWithinAt_totalSpace
+  have htriv := (_root_.Bundle.contMDiffWithinAt_totalSpace_iff
     (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)).mp
       (hA p₀ hp₀)
@@ -190,10 +193,10 @@ def _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S
     have := Tensor0SBundle.tensor0SBundle_smooth
       (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := n) 2
     intro x₀
-    refine (contMDiffAt_section (F := Tensor0SModel 2 ℝ E)
+    refine (contMDiffAt_section_iff (F := Tensor0SModel 2 ℝ E)
       (E := fun x : M => Tensor0SSpace 2 I x)
       (s := fun x => toTensor02Fiber (I := I) (M := M) (gI x)) x₀).mpr ?_
-    have hTriv := (contMDiffAt_section (F := E →L[ℝ] E →L[ℝ] ℝ)
+    have hTriv := (contMDiffAt_section_iff (F := E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ)
         (s := gI) (x₀ := x₀)).mp (g.contMDiff.contMDiffAt (x := x₀))
     have hCurried :

@@ -143,7 +143,7 @@ private theorem restriction_cutoff_estimate :
     · exact ⟨hxW, hxa.trans has⟩
   have hfin : ∀ t : ℝ, μ {x | x ∈ W ∧ φ x < t} < ∞ := fun t => by
     rw [← hYmass _ (hWt t) (hWtU t)]
-    exact (Y.massOn_mono fun x hx => hx.1).trans_lt hYW
+    exact (Y.massOn_mono fun x hx => by exact hx.1).trans_lt hYW
   have hfinD : μ ({x | x ∈ W ∧ a < φ x} ∩ {x | x ∈ U ∧ φ x < s}) < ∞ :=
     (le_self_add.trans hadd).trans_lt (hfin s)
   have hreal : (μ ({x | x ∈ W ∧ a < φ x} ∩ {x | x ∈ U ∧ φ x < s})).toReal ≤

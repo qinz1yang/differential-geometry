@@ -60,7 +60,7 @@ private theorem contDiff_multilinearMap_eval
       have hx : ContDiff 𝕜 ⊤
           (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
             (Fin (s + 1) → F) => p.2 0) :=
-        (contDiff_apply 𝕜 F (0 : Fin (s + 1))).comp contDiff_snd
+        (contDiff_apply 𝕜 (fun _ => F) (0 : Fin (s + 1))).comp contDiff_snd
       have hfirst : ContDiff 𝕜 ⊤
           (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
             (Fin (s + 1) → F) => (C p.1) (p.2 0)) :=
@@ -70,7 +70,7 @@ private theorem contDiff_multilinearMap_eval
       have htail : ContDiff 𝕜 ⊤
           (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
             (Fin (s + 1) → F) => fun i : Fin s => p.2 i.succ) :=
-        contDiff_pi.2 fun i => (contDiff_apply 𝕜 F i.succ).comp contDiff_snd
+        contDiff_pi.2 fun i => (contDiff_apply 𝕜 (fun _ => F) i.succ).comp contDiff_snd
       exact hfirst.prodMk htail
 
 private theorem contMDiffAt_multilinearSection_apply
@@ -95,12 +95,12 @@ private theorem contMDiffAt_multilinearSection_apply
   let e := trivializationAt F E x0
   let eT := trivializationAt P M x0
   have hT' : ContMDiffAt IB 𝓘(𝕜, P) n (fun x => (eT ⟨x, T x⟩).2) x0 :=
-    (Bundle.contMDiffAt_section (F := P) (E := M) (IB := IB) (n := n) x0).mp hT
+    (Bundle.contMDiffAt_section_iff (F := P) (E := M) (IB := IB) (n := n) x0).mp hT
   have hv' : ∀ i, ContMDiffAt IB 𝓘(𝕜, F) n (fun x => (e ⟨x, v i x⟩).2) x0 :=
-    fun i => (Bundle.contMDiffAt_section (F := F) (E := E) (IB := IB) (n := n) x0).mp (hv i)
+    fun i => (Bundle.contMDiffAt_section_iff (F := F) (E := E) (IB := IB) (n := n) x0).mp (hv i)
   have hw : ContMDiffAt IB 𝓘(𝕜, Fin s → F) n
       (fun x => fun i => (e ⟨x, v i x⟩).2) x0 :=
-    contMDiffAt_pi_space.mpr hv'
+    contMDiffAt_pi_module_iff.mpr hv'
   have hmodel : ContDiff 𝕜 n (fun p : P × (Fin s → F) => p.1 p.2) :=
     (contDiff_multilinearMap_eval (𝕜 := 𝕜) (F := F) s).of_le le_top
   have hjoint : ContMDiffAt IB 𝓘(𝕜, 𝕜) n
@@ -341,9 +341,9 @@ private theorem contMDiff_curriedSection_of_contMDiff_section {n : ℕ}
           (curriedSection T b)) := by
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n + 1)
   intro x
-  rw [Bundle.contMDiffAt_section (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
+  rw [Bundle.contMDiffAt_section_iff (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
     (E := fun y : M => TangentSpace I y →L[𝕜] Tensor0SSpace n I y)]
-  have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel (n + 1) 𝕜 E)
+  have hT_at := (Bundle.contMDiffAt_section_iff (F := Tensor0SModel (n + 1) 𝕜 E)
     (E := fun y : M => Tensor0SSpace (n + 1) I y) x).mp (hT x)
   have hcurry :
       ContMDiff 𝓘(𝕜, Tensor0SModel (n + 1) 𝕜 E) 𝓘(𝕜, E →L[𝕜] Tensor0SModel n 𝕜 E)
@@ -667,7 +667,7 @@ private theorem contMDiff_section_apply_aux : ∀ (n : ℕ)
       (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b))
   | 0, T, hT, v, _hv => by
     intro x
-    have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
+    have hT_at := (Bundle.contMDiffAt_section_iff (F := Tensor0SModel 0 𝕜 E)
       (E := fun y : M => Tensor0SSpace 0 I y) x).mp (hT x)
     have hcurry :
         ContMDiff 𝓘(𝕜, Tensor0SModel 0 𝕜 E) 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
@@ -768,12 +768,12 @@ private theorem
         (tensor0SCurry (I := I) (M := M) n (b p) (T p))) s p₀ := by
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H)
     (I := I) (M := M) (n + 1)
-  rw [Bundle.contMDiffWithinAt_totalSpace
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff
     (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
     (E := fun y : M => TangentSpace I y →L[𝕜] Tensor0SSpace n I y)
     (IB := I) (IM := IP)]
   refine ⟨hb, ?_⟩
-  have hT_at := (Bundle.contMDiffWithinAt_totalSpace
+  have hT_at := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SModel (n + 1) 𝕜 E)
     (E := fun y : M => Tensor0SSpace (n + 1) I y)
     (IB := I) (IM := IP)).mp hT |>.2
@@ -827,7 +827,7 @@ theorem contMDiffWithinAt_section_apply_base
     ContMDiffWithinAt IP 𝓘(𝕜, 𝕜) ∞
       (fun p : P => Tensor0SSpace.eval (T p) (fun i => v i p)) s p₀
   | 0, s, p₀, b, _hb, T, hT, v, _hv => by
-    have hT_at := (Bundle.contMDiffWithinAt_totalSpace
+    have hT_at := (Bundle.contMDiffWithinAt_totalSpace_iff
       (F := Tensor0SModel 0 𝕜 E)
       (E := fun y : M => Tensor0SSpace 0 I y)
       (IB := I) (IM := IP)).mp hT |>.2
@@ -973,9 +973,9 @@ theorem contMDiffAt_curriedSection_of_contMDiffAt_section {n : ℕ}
           (E := fun y : M => TangentSpace I y →L[𝕜] Tensor0SSpace n I y) b
           (curriedSection T b)) x₀ := by
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n + 1)
-  rw [Bundle.contMDiffAt_section (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
+  rw [Bundle.contMDiffAt_section_iff (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
     (E := fun y : M => TangentSpace I y →L[𝕜] Tensor0SSpace n I y)]
-  have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel (n + 1) 𝕜 E)
+  have hT_at := (Bundle.contMDiffAt_section_iff (F := Tensor0SModel (n + 1) 𝕜 E)
     (E := fun y : M => Tensor0SSpace (n + 1) I y) x₀).mp hT
   have hcurry :
       ContMDiff 𝓘(𝕜, Tensor0SModel (n + 1) 𝕜 E) 𝓘(𝕜, E →L[𝕜] Tensor0SModel n 𝕜 E)
@@ -1009,7 +1009,7 @@ private theorem contMDiffAt_section_apply_aux : ∀ (n : ℕ) (x₀ : M)
     ContMDiffAt I 𝓘(𝕜, 𝕜) ∞
       (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀
   | 0, x₀, T, hT, v, _hv => by
-    have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
+    have hT_at := (Bundle.contMDiffAt_section_iff (F := Tensor0SModel 0 𝕜 E)
       (E := fun y : M => Tensor0SSpace 0 I y) x₀).mp hT
     have hcurry :
         ContMDiff 𝓘(𝕜, Tensor0SModel 0 𝕜 E) 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
@@ -1103,9 +1103,9 @@ theorem contMDiffAt_curriedSection_of_contMDiffAt_section_one {n : ℕ}
           (E := fun y : M => TangentSpace I y →L[𝕜] Tensor0SSpace n I y) b
           (curriedSection T b)) x₀ := by
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n + 1)
-  rw [Bundle.contMDiffAt_section (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
+  rw [Bundle.contMDiffAt_section_iff (F := E →L[𝕜] Tensor0SModel n 𝕜 E)
     (E := fun y : M => TangentSpace I y →L[𝕜] Tensor0SSpace n I y)]
-  have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel (n + 1) 𝕜 E)
+  have hT_at := (Bundle.contMDiffAt_section_iff (F := Tensor0SModel (n + 1) 𝕜 E)
     (E := fun y : M => Tensor0SSpace (n + 1) I y) x₀).mp hT
   have hcurry :
       ContMDiff 𝓘(𝕜, Tensor0SModel (n + 1) 𝕜 E)
@@ -1146,7 +1146,7 @@ private theorem contMDiffAt_section_apply_one_aux : ∀ (n : ℕ) (x₀ : M)
     ContMDiffAt I 𝓘(𝕜, 𝕜) (1 : WithTop ℕ∞)
       (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀
   | 0, x₀, T, hT, v, _hv => by
-    have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
+    have hT_at := (Bundle.contMDiffAt_section_iff (F := Tensor0SModel 0 𝕜 E)
       (E := fun y : M => Tensor0SSpace 0 I y) x₀).mp hT
     have hcurry :
         ContMDiff 𝓘(𝕜, Tensor0SModel 0 𝕜 E) 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)

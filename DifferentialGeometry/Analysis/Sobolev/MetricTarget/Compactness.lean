@@ -49,7 +49,7 @@ private theorem exists_seq_tendsto_ae_nat
     rw [pow_add]
     exact mul_le_of_le_one_right zero_le (pow_le_one₀ zero_le (by norm_num))
   have hsum : (∑' n, μ (S n)) ≠ ⊤ := by
-    apply ne_top_of_le_ne_top _ (ENNReal.tsum_le_tsum hS)
+    apply ne_top_of_le_ne_top _ (tsum_le_tsum hS)
     simpa only [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv] using
       ENNReal.ofNat_ne_top (n := 2)
   have hpow : Tendsto (fun n : ℕ => (2 : ℝ≥0∞)⁻¹ ^ (n + i)) atTop (𝓝 0) :=

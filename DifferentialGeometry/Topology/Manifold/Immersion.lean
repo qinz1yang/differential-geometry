@@ -255,8 +255,8 @@ private def ambientYChart (C' : SmoothBoundaryAtlas I₂ 2 Y) (P : PartialDiffeo
         fun y hy => hy.1) fun y hy => hy.2
     contMDiffOn_invFun := by
       refine (C'.contMDiffOn_iff_subtype_val _ _).mpr ?_
-      refine (P.contMDiffOn.comp (A.symm.contMDiffOn.mono fun v hv => hv.1)
-        fun v hv => hv.2).congr fun v hv => ?_
+      refine (P.contMDiffOn.comp (A.symm.contMDiffOn.mono fun v hv => by exact hv.1)
+        fun v hv => by exact hv.2).congr fun v hv => ?_
       exact hval v hv }
 
 omit [IsManifold I₁ ∞ M₁] [IsManifold I₂ ∞ M₂] in

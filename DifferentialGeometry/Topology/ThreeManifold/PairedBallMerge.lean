@@ -329,12 +329,17 @@ def mergePuncturedFactorHomeomorph
   let h : ∀ v, X v ≃ₜ Y v := fun v => by
     cases v with
     | none =>
-      apply Homeomorph.setCongr
+      apply Homeomorph.setCongr (s := {x : (N' none).Carrier | Sigma.mk none x ∉
+          ⋃ p, flagMap N' ep' ch' p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
+        (t := {q : (N' none).Carrier | q ∉ ⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
       ext x
       exact not_congr (Set.ext_iff.mp
         (mergeFlag_holes_none N endpoint chart s a b hends (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)) x)
     | some v =>
-      apply Homeomorph.setCongr
+      apply Homeomorph.setCongr (s := {x : (N' (some v)).Carrier | Sigma.mk (some v) x ∉
+          ⋃ p, flagMap N' ep' ch' p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
+        (t := {x : (N v.val).Carrier | Sigma.mk v.val x ∉
+          ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
       ext x
       exact not_congr (Set.ext_iff.mp
         (mergeFlag_holes_some N endpoint chart s a b v (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)) x)

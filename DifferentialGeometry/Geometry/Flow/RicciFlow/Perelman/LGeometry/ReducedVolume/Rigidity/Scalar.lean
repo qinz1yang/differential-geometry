@@ -67,7 +67,7 @@ theorem scalar_eq_zero_of_redVolume_eq_one
   by_cases hdim : Module.finrank ℝ E = 0
   · exact metricScalarAt_eq_zero_of_finrank_eq_zero (S.base.metric (T - s)) hdim y
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : PseudoMetricSpace M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric M
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=

@@ -355,7 +355,7 @@ private theorem memLp_spatial_indicator {Ω : Set E} (hΩ : MeasurableSet Ω)
     {w : Z × E → ℝ} (hw : MemLp w 2 (μ.prod (volume.restrict Ω))) :
     MemLp (fun p : Z × E => Ω.indicator (fun x => w (p.1, x)) p.2) 2 ν := by
   rw [spatial_indicator_eq_indicator_prod]
-  apply (memLp_indicator_iff_restrict (MeasurableSet.univ.prod hΩ)).mpr
+  apply (memLp_indicator_iff_restrict (MeasurableSet.univ.prod hΩ).nullMeasurableSet).mpr
   simpa only [← Measure.prod_restrict, Measure.restrict_univ] using hw
 
 private theorem eLpNorm_spatial_indicator {Ω : Set E} (hΩ : MeasurableSet Ω)
@@ -363,7 +363,7 @@ private theorem eLpNorm_spatial_indicator {Ω : Set E} (hΩ : MeasurableSet Ω)
     eLpNorm (fun p : Z × E => Ω.indicator (fun x => w (p.1, x)) p.2) 2 ν =
       eLpNorm w 2 (μ.prod (volume.restrict Ω)) := by
   rw [spatial_indicator_eq_indicator_prod,
-    eLpNorm_indicator_eq_eLpNorm_restrict (MeasurableSet.univ.prod hΩ),
+    eLpNorm_indicator_eq_eLpNorm_restrict (MeasurableSet.univ.prod hΩ).nullMeasurableSet,
     ← Measure.prod_restrict, Measure.restrict_univ]
 
 private theorem cutoff_mul_diffQuot_indicator_eq {Ω : Set E} {η w : E → ℝ}

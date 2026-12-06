@@ -53,7 +53,7 @@ theorem integral_affine_le_of_convex {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fi
     exact ((measurePreserving_add_left volume ((1 - t) • x)).setIntegral_image_emb
       (MeasurableEquiv.addLeft ((1 - t) • x)).measurableEmbedding h (t • Ω)).symm
   have hsmall : (∫ z in S, h z) ≤ ∫ z in Ω, h z :=
-    setIntegral_mono_set hi ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos)) hS.eventuallyLE
+    setIntegral_mono_set hi ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos)) hS.eventuallySubset
   rw [heq]
   exact mul_le_mul_of_nonneg_left hsmall (inv_nonneg.mpr (pow_nonneg ht0.le d))
 

@@ -22,8 +22,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Submodule
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Noetherian.Basic
@@ -103,7 +103,7 @@ private def heightSplitDiffeomorph (m : ℕ) (a : ℝ) :
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     change ContMDiff 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ × MorseModel m) ∞
       (fun v => (-v (Fin.last m) + a, levelSetSplitFst m v))
-    exact (((contDiff_apply ℝ ℝ (Fin.last m)).neg.add contDiff_const).prodMk
+    exact (((contDiff_apply ℝ (fun _ => ℝ) (Fin.last m)).neg.add contDiff_const).prodMk
       (levelSetSplitFst m).contDiff).contMDiff
 
 private theorem heightSplitDiffeomorph_last (m : ℕ) (a : ℝ) (z : ℝ × MorseModel m) :

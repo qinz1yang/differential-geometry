@@ -72,8 +72,9 @@ theorem mem_interior_of_homeomorph_closedBall_prod_sphere
   let M := B × Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
-  let _ : ChartedSpace H M := inferInstanceAs
-    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 1))) M)
+  let _ : ChartedSpace H M :=
+    (inferInstance :
+      ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 1))) M)
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) H := e.symm.toHomeomorph.chartedSpace
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M :=
     ChartedSpace.comp (EuclideanSpace ℝ (Fin 3)) H M
@@ -184,8 +185,12 @@ theorem IsPLTorus.exists_nontrivial_fundamentalGroup_kernel_in_solidTorus
     apply eC.injective
     rw [map_one]
     simpa using hfk
-  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective (eT.symm k)
-  rw [← hp] at hq ⊢
+  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective (eT.symm k).asHom
+  have hp' : eT.symm k = CategoryTheory.End.of (Path.Homotopic.Quotient.mk p) :=
+    CategoryTheory.End.ext hp.symm
+  rw [hp'] at hq ⊢
+  replace hq := congrArg CategoryTheory.End.asHom hq
+  apply CategoryTheory.End.ext
   apply Path.Homotopic.Quotient.eq.mpr
   apply (pathToCircle_nullhomotopic_iff (p.map i.continuous)).mp
   rw [pathToCircle_natural]

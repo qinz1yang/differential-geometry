@@ -35,8 +35,8 @@ private theorem contMDiffAt_scaled_tangent_curve
     (hζ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1 ζ t) (a : ℝ) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨(ζ s).proj, a • (ζ s).snd⟩ : TangentBundle I M)) t := by
-  have hs := Bundle.contMDiffAt_totalSpace.mp hζ
-  rw [Bundle.contMDiffAt_totalSpace]
+  have hs := Bundle.contMDiffAt_totalSpace_iff.mp hζ
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨hs.1, ?_⟩
   have hcoord : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1
       (fun s => a • (trivializationAt E (TangentSpace I) (ζ t).proj (ζ s)).2) t := by
@@ -145,7 +145,7 @@ theorem exists_intrinsicGeodesic_interpolation_at_zero
     change expMapIntrinsic g hEnorm p (c • (0 : TangentSpace I p)) = p
     rw [smul_zero, expMapIntrinsic_zero]
   have hbase : ∀ᶠ t in 𝓝 (0 : ℝ), (ζ t).proj ∈ (chartAt H p).source := by
-    have hproj := (Bundle.contMDiffAt_totalSpace.mp hζ).1.continuousAt
+    have hproj := (Bundle.contMDiffAt_totalSpace_iff.mp hζ).1.continuousAt
     apply hproj.preimage_mem_nhds
     simpa only [hζ0, p₀] using
       (chartAt H p).open_source.mem_nhds (mem_chart_source H p)

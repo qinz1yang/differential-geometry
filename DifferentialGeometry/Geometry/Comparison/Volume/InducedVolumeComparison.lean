@@ -67,7 +67,7 @@ theorem ballVolume_le_modelVolume_of_sectional_lower_on_ball
     (hdim : Module.finrank ℝ E = 3) (x : M) {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
     (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
     ballVolume g x s ≤ ENNReal.ofReal (modelVolume (-κ) 3 s) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let C := connectedComponentOpen (I := I) x
   have : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := I) x

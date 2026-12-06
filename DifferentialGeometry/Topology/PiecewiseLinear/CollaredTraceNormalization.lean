@@ -30,7 +30,7 @@ theorem HasFiniteCollaredTrace.exists_nullTraceCount_eq_zero
       nullTraceCount L' T = 0 := by
   generalize hn : nullTraceCount L T = n
   induction n using Nat.strong_induction_on generalizing L with
-  | h n ih =>
+  | ind n ih =>
     by_cases hzero : n = 0
     · exact ⟨L, h, hC, hCI, ⟨rfl, rfl⟩, rfl, subset_rfl, hn.trans hzero⟩
     have hnull : ∃ G ∈ traceCircles L T, boundsDiskIn G T := by

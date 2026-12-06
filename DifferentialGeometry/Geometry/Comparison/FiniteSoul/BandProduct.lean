@@ -156,7 +156,7 @@ theorem exists_flow_infDist_halfBand_product [CompleteSpace M]
       g.inner y (V y) u < -(κ / 2)} ∩ Sᶜ with hUdef
     refine ⟨U, isOpen_interior.inter hS.isClosed.isOpen_compl, fun x hx => ⟨?_, ?_⟩, κ / 2,
       half_pos hκ, infDist_add_mul_le_flow g hr hnorm hS.isClosed hSne hΦ.continuous hΦ0 V hder
-        (fun x hx => hx.2) (fun x hx u hu => (interior_subset hx.1 u hu).le)⟩
+        (fun x hx => by exact hx.2) (fun x hx u hu => (interior_subset hx.1 u hu).le)⟩
     · rw [mem_interior_iff_mem_nhds]
       exact eventually_forall_inner_lt g (fun x => g.finiteMinimizingDirectionsTo S x) hDbdd
         hDclosed V isOpen_univ hVc.continuousOn (mem_univ x) (fun u hu => by

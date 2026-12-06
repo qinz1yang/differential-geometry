@@ -77,7 +77,7 @@ def fundamentalGroupEquivDeck' (hp : IsCoveringMap p) (hsurj : Function.Surjecti
 
 theorem fundamentalGroupEquivDeck'_smul (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
     {x : N} (e : p ⁻¹' {x}) (γ : FundamentalGroup N x) :
-    (fundamentalGroupEquivDeck' hp hsurj e γ)⁻¹ • (e : E3) = hp.monodromy γ e := by
+    (fundamentalGroupEquivDeck' hp hsurj e γ)⁻¹ • (e : E3) = hp.monodromy γ.toPath e := by
   have h := (isQuotientCoveringMap_coveringDeckGroup hp hsurj).unop_fundamentalGroupToMulOpposite_smul
     (e := e) (γ := γ)
   simp only [fundamentalGroupEquivDeck', MulEquiv.trans_apply, MulEquiv.inv'_symm_apply]

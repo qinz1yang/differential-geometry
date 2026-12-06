@@ -20,8 +20,8 @@ import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Nontrivial.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
@@ -532,7 +532,7 @@ theorem setLIntegral_expJacobian_normalFrame
     (fun v => W v * ENNReal.ofReal (Dt v)) K).symm
   with_unfolding_all
     convert hchange using 1
-    all_goals rfl
+    rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

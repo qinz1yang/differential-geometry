@@ -118,7 +118,7 @@ theorem eLpNorm_weighted_contDiffOn_mul_le
       eLpNorm (fun y => (C : ℝ) • w y) 2 μw
         = ENNReal.ofReal C * eLpNorm w 2 μw := by
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
       ENNReal.ofReal C * eLpNorm w 2 μw at h
     exact h
@@ -178,7 +178,7 @@ theorem eLpNorm_weighted_contDiffOn_mul_le_uniform
       eLpNorm (fun y => (C : ℝ) • w y) 2 μw
         = ENNReal.ofReal C * eLpNorm w 2 μw := by
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
       ENNReal.ofReal C * eLpNorm w 2 μw at h
     exact h

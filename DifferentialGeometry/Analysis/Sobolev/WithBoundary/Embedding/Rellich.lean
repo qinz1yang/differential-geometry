@@ -291,7 +291,7 @@ private lemma exists_eLpNorm_chartPushedRaw_le_const_mul_chartSmoothExt
           eLpNorm ((Metric.ball (0 : EuN) R).indicator ext) 2 volume := by
         rw [← heq]
       _ = eLpNorm ext 2 (volume.restrict (Metric.ball (0 : EuN) R)) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_ball
+        eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_ball.nullMeasurableSet
   refine (eLpNorm_mono_measure raw Measure.restrict_le_self).trans ?_
   rw [hfull, hμe, eLpNorm_smul_measure_of_ne_zero' hc, hrestrict]
   rfl

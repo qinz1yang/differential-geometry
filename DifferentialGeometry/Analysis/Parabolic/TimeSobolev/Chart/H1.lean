@@ -166,7 +166,7 @@ theorem curve_mdiff_local
   have hshift : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s ↦ alpha (a + s)) r := by
     have hpre : u.toFun ⁻¹' range I ∈ 𝓝 r :=
       Filter.mem_of_superset
-        (Filter.mem_of_superset hIcc fun s hs ↦ by
+        (Filter.mem_of_superset (y := u.toFun ⁻¹' (extChartAt I p).target) hIcc fun s hs ↦ by
           change u.toFun s ∈ (extChartAt I p).target
           rw [hrep hs]
           exact (extChartAt I p).map_source (by

@@ -52,7 +52,7 @@ private theorem curvature_section_apply_contMDiffAt
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨γ s, riemannOp (leviCivitaConnection g) (γ s) (X s) (Y s) (Z s)⟩ :
         TangentBundle I M)) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
@@ -90,7 +90,7 @@ private theorem curvature_contraction_contMDiffAt
     ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
       (fun s => (⟨γ s, ((riemannOp (leviCivitaConnection g) (γ s)).flip (Y s)).flip (Z s)⟩ :
         TotalSpace (E →L[ℝ] E) (fun x => TangentSpace I x →L[ℝ] TangentSpace I x))) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
@@ -111,7 +111,7 @@ private theorem curvature_contraction_contMDiffAt
       e.continuousLinearMapAt_symmL hx]
   have hR3 := curvature_section_apply_contMDiffAt g
     (fun s => e.symmL ℝ (γ s) v) Y Z hγ (hv.comp t hγ) hY hZ
-  have hc := (Bundle.contMDiffAt_totalSpace.mp hR3).2
+  have hc := (Bundle.contMDiffAt_totalSpace_iff.mp hR3).2
   apply hc.congr_of_eventuallyEq
   filter_upwards [hpre] with s hs
   rw [ContinuousLinearMap.inCoordinates_eq hs hs]

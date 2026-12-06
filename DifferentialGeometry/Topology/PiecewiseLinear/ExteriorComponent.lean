@@ -46,7 +46,7 @@ theorem exists_mem_frontier_connectedComponentIn_of_joinedIn {X : Type*} [Topolo
       · have hcl : s ∈ closure (Ico 0 s) := by
           rw [closure_Ico hpos.ne]
           exact ⟨hs0, le_rfl⟩
-        exact closure_minimal (fun r hr => show γ.extend r ∈ A from
+        exact closure_minimal (fun r (hr : r ∈ Ico 0 s) => show γ.extend r ∈ A from
           interior_subset (hbefore r hr.1 (hr.2.trans_le heq.le)))
           (hA.preimage γ.continuous_extend) hcl
       · rw [← h0, Path.extend_zero]

@@ -54,7 +54,7 @@ theorem chain_metric_approximation_on_finite_radii
         (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ j l)
         (X.obj (σ j)).metric (X.obj (σ (j + l))).metric) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
   let : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
   let : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth
@@ -142,7 +142,7 @@ theorem exists_subsequence_directed_metric_approximation_below_radius
               (finiteStageRadius L j)) η p (chainComp Ψ j l)
             (X.obj (σ j)).metric (X.obj (σ (j + l))).metric) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨σ, hσ, δ, hδ, Ψ, hbase, hdata, hmap, hsource⟩ :=
     exists_subsequence_metric_approximation_chain_on_radii X hcomplete hconn
       (finiteStageRadius L) (finiteComparisonRadius L) (finiteOuterRadius L) ε

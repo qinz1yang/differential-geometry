@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.ENat.BigOperators
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 public section
 

@@ -369,8 +369,8 @@ theorem integral_chartDensity_mul_localDivergenceWithin_add_tangentSectionAction
     rw [htarget]
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hzero] with y hy
     change y 0 ≠ 0 at hy
-    change (y ∈ U ∧ 0 ≤ y 0) = (y ∈ U ∧ 0 < y 0)
-    exact propext (and_congr_right fun _ => ⟨fun h => lt_of_le_of_ne h (Ne.symm hy), le_of_lt⟩)
+    change (y ∈ U ∧ 0 ≤ y 0) ↔ (y ∈ U ∧ 0 < y 0)
+    exact and_congr_right fun _ => ⟨fun h => lt_of_le_of_ne h (Ne.symm hy), le_of_lt⟩
   rw [setIntegral_congr_set hae]
   calc
     _ = ∫ y in U ∩ {y : V | 0 < y 0},

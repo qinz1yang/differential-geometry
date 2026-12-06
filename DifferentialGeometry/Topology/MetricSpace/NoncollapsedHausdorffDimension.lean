@@ -121,7 +121,7 @@ theorem dimH_gt_two_of_noncollapsed
         ring
       _ ≤ ENNReal.ofReal (64 * C) * ∑' j, (ENNReal.ofReal (r j)) ^ 3 := by
         gcongr
-        exact ENNReal.sum_le_tsum F
+        exact sum_le_tsum F
       _ ≤ ENNReal.ofReal (64 * C) * ENNReal.ofReal (v / (128 * C)) := by
         gcongr
         simpa only [ENNReal.rpow_ofNat] using hsum

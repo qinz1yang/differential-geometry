@@ -99,7 +99,7 @@ theorem exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
       LipschitzOnWith L
         (fun v => redLength ((U).term (phi (co.φ k))).S 0 p
           (Phi.map (co.φ k) ((extChartAt I a).symm v)) t) s := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
@@ -213,7 +213,7 @@ theorem exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact
         (fun r => redLength ((U).term (phi (co.φ k))).S 0 p
           (Phi.map (co.φ k) ((extChartAt I a).symm (extChartAt I a y + r • w))) t)
           ≤ᶠ[𝓝 (0 : ℝ)] ψ ∧ deriv (deriv ψ) 0 ≤ D * ‖w‖ ^ 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨m, hm⟩ := exists_nat_gt T
   have hsub : Icc (1 - T) (-(δ - 1) / 2) ⊆ Icc (-(m : ℝ)) 0 := by
     intro t ht
@@ -969,7 +969,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
     have hgram := continuousOn_chartGramOp_gSeqExt
       Phi R bf hsrc htgt (co.φ (rho k)) x hKT
     have h := (Geometry.Curvature.continuousOn_chartDensity_smul_chartGradientBilin
-      Gk x (fun z hz => hKT hz.2) (hgram.mono hTcarrier) w' hw').comp
+      Gk x (fun z hz => by exact hKT hz.2) (hgram.mono hTcarrier) w' hw').comp
         hr.continuousOn hrC
     simp only [hGk, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] at h
     exact h

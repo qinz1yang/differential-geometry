@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
 public import DifferentialGeometry.Analysis.Calculus.IntermediateValue
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialScaling
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
 

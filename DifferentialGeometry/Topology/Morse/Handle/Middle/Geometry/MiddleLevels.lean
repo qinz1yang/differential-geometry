@@ -163,7 +163,7 @@ theorem exists_pushOff_chart {m : ℕ} {F : (Fin m → ℝ) → M} (hF : Continu
       obtain ⟨j, hj⟩ := Function.ne_iff.1 hne
       exact ⟨fun z : S => (z : Fin m → ℝ) j,
         ⟨⟨fun z : S => (z : Fin m → ℝ) j, (continuous_apply j).comp continuous_subtype_val⟩,
-          ⟨fun y => y j, contDiff_apply ℝ ℝ j, fun z => rfl⟩, rfl⟩, hj⟩
+          ⟨fun y => y j, contDiff_apply ℝ (fun _ => ℝ) j, fun z => rfl⟩, rfl⟩, hj⟩
     obtain ⟨h, hh⟩ := ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints B
       hsep (fun z : S => g z) (continuousOn_iff_continuous_domRestrict.1 hg) η hη
     obtain ⟨Φ, hΦ, hhΦ⟩ := h.2
@@ -2155,7 +2155,7 @@ theorem CollarChart.exists_boxInverse (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hn0 : (∞ : WithTop ℕ∞) ≠ 0 := by simp
     have hΨ : ContDiffAt ℝ ∞ (hgAt.localInverse hgd hn0) (g p₀) := hgAt.to_localInverse hgd hn0
     have hs : HasStrictFDerivAt g (F' : ((Fin (n - 1) → ℝ) × ℝ) →L[ℝ] (Fin n → ℝ)) p₀ :=
-      hgAt.hasStrictFDerivAt' hgd hn0
+      hgAt.hasStrictFDerivAt hgd hn0
     refine ⟨hgAt.localInverse hgd hn0, ?_, ?_⟩
     · exact hΨ.contMDiffAt.comp x₀ contMDiffAt_extChartAt
     · intro N hN
@@ -2199,7 +2199,7 @@ theorem CollarChart.exists_comp_diffeomorph {D : GradientLikeStrip I f a b crit}
     rintro _ ⟨y, hyV, rfl⟩
     have hyU : y ∈ U' := hVU hyV
     have hstrict : HasStrictFDerivAt T (fderiv ℝ T y) y :=
-      (hTs.contDiffAt).hasStrictFDerivAt (by simp)
+      (hTs.contDiffAt).hasStrictFDerivAt_fderiv (by simp)
     have hbij : Function.Bijective (fderiv ℝ T y) := by
       refine ⟨hTinj y hyU, ?_⟩
       exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
@@ -2600,7 +2600,8 @@ theorem CollarChart.realizes_of_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         · exact ⟨by linarith, by linarith [hu.2]⟩
         · exact ⟨by linarith [hu.1], by linarith⟩
       refine Ch.avoid k hk s hsI p hp ?_
-      exact image_mono (fun z (hz : morseNorm n z < (D.chart p hp).r₀) =>
+      exact image_mono (s := {z | morseNorm n z < (D.chart p hp).r₀})
+        (fun z (hz : morseNorm n z < (D.chart p hp).r₀) =>
         (show morseNorm n z < D.rm p hp from lt_trans hz (D.r₀_lt_rm p hp))) hmem
     have := f_flow_eq_sub_of_avoid_uIcc (D := D) hf hx hxT havoid u right_mem_uIcc
     rw [this, hfk]
@@ -3294,7 +3295,7 @@ theorem exists_injOn_nhds_of_immersion {m : ℕ} {Φ : (Fin m → ℝ) → M} {W
     have hinjy : Function.Injective (fderiv ℝ (e ∘ Φ) y) := (hiff y hyW₁).mpr (himm y hy)
     have hcd : ContDiffAt ℝ 1 (e ∘ Φ) y := hg.contDiffAt (hW₁o.mem_nhds hyW₁)
     have hstrict : HasStrictFDerivAt (e ∘ Φ) (fderiv ℝ (e ∘ Φ) y) y :=
-      hcd.hasStrictFDerivAt one_ne_zero
+      hcd.hasStrictFDerivAt_fderiv one_ne_zero
     obtain ⟨A, hA0, hA⟩ :=
       ((fderiv ℝ (e ∘ Φ) y : (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ))).injective_iff_antilipschitz.mp hinjy
     obtain ⟨s, hs, hsapprox⟩ :=
@@ -3332,7 +3333,7 @@ theorem exists_injOn_nhds_of_immersion {m : ℕ} {Φ : (Fin m → ℝ) → M} {W
   have hNo : IsOpen N := by
     refine (isOpen_biUnion fun y hy => (hVo y hy).prod (hVo y hy)).union ?_
     refine ContinuousOn.isOpen_inter_preimage ?_ (hW.prod hW) isClosed_diagonal.isOpen_compl
-    exact (hΦc.comp continuousOn_fst (fun p hp => hp.1)).prodMk
+    exact (hΦc.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk
       (hΦc.comp continuousOn_snd (fun p hp => hp.2))
   have hKN : K ×ˢ K ⊆ N := by
     rintro ⟨a, b⟩ ⟨ha, hb⟩
@@ -3526,9 +3527,9 @@ theorem exists_collarChart_of_injOn (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have := hy.2
       rwa [he, extChartAt_source] at this
     have hGstrict : HasStrictFDerivAt G (fderiv ℝ G y₀) y₀ :=
-      (hGs.contDiffAt (hOo.mem_nhds hy₀O)).hasStrictFDerivAt (by simp)
+      (hGs.contDiffAt (hOo.mem_nhds hy₀O)).hasStrictFDerivAt_fderiv (by simp)
     have hFstrict : HasStrictFDerivAt F (fderiv ℝ F (e x₀)) (e x₀) :=
-      (hFs.contDiffAt (hte.mem_nhds hx₀t)).hasStrictFDerivAt (by simp)
+      (hFs.contDiffAt (hte.mem_nhds hx₀t)).hasStrictFDerivAt_fderiv (by simp)
     have hΦmd : MDifferentiableAt 𝓘(ℝ, Fin (n - 1) → ℝ) I Φ y₀ :=
       (hΦ.contMDiffAt (hW.mem_nhds hy₀W)).mdifferentiableAt (by simp)
     have hmΦ : ∀ v, (mfderiv 𝓘(ℝ, Fin (n - 1) → ℝ) I Φ y₀ v : Fin n → ℝ) = fderiv ℝ G y₀ v := by

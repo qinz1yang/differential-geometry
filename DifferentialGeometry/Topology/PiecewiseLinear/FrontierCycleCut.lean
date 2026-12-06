@@ -763,7 +763,7 @@ theorem exists_cycle_frontier_of_boundary_difference {S A : Set E}
   rw [frontier_eq_closure_inter_closure]
   refine ⟨subset_closure (hLS hxL), ?_⟩
   rw [hMC] at hxM
-  exact closure_mono (fun _ hy => hy.2) hxM
+  exact closure_mono (fun _ hy => by exact hy.2) hxM
 
 namespace SpineCarrier
 

@@ -797,7 +797,7 @@ theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ) :
             (fun x => Bundle.continuousMultilinearMap 𝕜 r
               (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x))) := by
   intro p₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜)).contMDiffAt
@@ -808,7 +808,7 @@ theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ) :
           (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
           (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine ((contMDiffAt_const
       (c := Bundle.continuousMultilinearMap.modelDualUnliftCLM 𝕜 F r)).clm_apply
         h_fiber).congr_of_eventuallyEq ?_
@@ -842,7 +842,7 @@ theorem dualMultilinearFiberwiseEquiv_symm_smooth (r : ℕ)
     SmoothVectorBundle.continuousMultilinearMap
       (𝕜 := 𝕜) (F := F →L[𝕜] 𝕜) (E := Bundle.dual 𝕜 E) (IB := IB) (s := r) n
   intro q₀
-  refine contMDiffAt_totalSpace.mpr ⟨?_, ?_⟩
+  refine contMDiffAt_totalSpace_iff.mpr ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜)
         (Bundle.dual 𝕜 E) x)).contMDiffAt
@@ -853,7 +853,7 @@ theorem dualMultilinearFiberwiseEquiv_symm_smooth (r : ℕ)
           (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
           (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜)
             (Bundle.dual 𝕜 E) x) q₀.proj q).2) q₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine ((contMDiffAt_const
       (c := Bundle.continuousMultilinearMap.modelDualLiftCLM 𝕜 F r)).clm_apply
         h_fiber).congr_of_eventuallyEq ?_
@@ -972,7 +972,7 @@ private theorem contMDiff_mkPiAlgebra_bundle (k : ℕ) (n : WithTop ℕ∞) :
       (fun y => (⟨y, ContinuousMultilinearMap.mkPiAlgebra 𝕜 (Fin k) 𝕜⟩ :
         TotalSpace (ContinuousMultilinearMap 𝕜 (fun _ : Fin k => 𝕜) 𝕜)
           (Bundle.continuousMultilinearMap 𝕜 k 𝕜 (Bundle.Trivial M 𝕜)))) x := by
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     have heq : (fun y => (trivializationAt
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin k => 𝕜) 𝕜)

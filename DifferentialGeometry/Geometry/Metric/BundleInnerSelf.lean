@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 public section
 
@@ -29,7 +30,7 @@ theorem contMDiffAt_trivializationAt_symmL_section (b₀ : B) (u : F) :
       (fun b => TotalSpace.mk' F b ((trivializationAt F V b₀).symmL ℝ b u)) b₀ := by
   let e := trivializationAt F V b₀
   have hb₀ : b₀ ∈ e.baseSet := mem_baseSet_trivializationAt F V b₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   apply (contMDiffAt_const (c := u)).congr_of_eventuallyEq
   filter_upwards [e.open_baseSet.mem_nhds hb₀] with b hb
   rw [← Trivialization.continuousLinearMapAt_apply_of_mem ℝ e hb]

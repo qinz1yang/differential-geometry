@@ -227,7 +227,7 @@ theorem contDiffOn_of_continuousOn_weighted_weak_equation
     (volume.restrict (Icc a b)) volume z hr.ne' Ω
   have hUlocal : (fun q : ℝ × W => U (q.1, z + r • q.2)) =ᵐ[ν]
       fun q => u (q.1, z + r • q.2) :=
-    (hmap.ae hU).filter_mono (ae_mono hν)
+    (hmap.2.ae hU).filter_mono (ae_mono hν)
   have hulocal : ContinuousOn (fun q : ℝ × W => u (q.1, z + r • q.2))
       (Ioo a' b' ×ˢ Ω₀) := by
     apply hu.comp (by fun_prop)

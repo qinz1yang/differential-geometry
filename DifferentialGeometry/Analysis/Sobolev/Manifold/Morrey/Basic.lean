@@ -404,7 +404,7 @@ private lemma eLpNorm_chartSmoothExt_eq_restrict_target
   calc eLpNorm h q volume
       = eLpNorm (Ω.indicator h) q volume := by rw [← h_eq]
     _ = eLpNorm h q (volume.restrict Ω) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet
 
 omit [I.Boundaryless] in
 private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_eq_restrict_target
@@ -443,7 +443,7 @@ private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_eq_restrict_target
   calc eLpNorm fnNorm q volume
       = eLpNorm (Ω.indicator fnNorm) q volume := by rw [← h_eq]
     _ = eLpNorm fnNorm q (volume.restrict Ω) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet
 
 omit [I.Boundaryless] in
 private lemma eLpNorm_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_target
@@ -490,11 +490,11 @@ private lemma eLpNorm_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_target
       exact chartSmoothExt_apply_of_notMem_chartTargetEuclid (I := I) (M := M) α _ hy
   calc eLpNorm h q (volume.restrict BR)
       = eLpNorm (BR.indicator h) q volume :=
-        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
+        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas.nullMeasurableSet).symm
     _ = eLpNorm h q volume := by rw [← h_eq_BR]
     _ = eLpNorm (Ω.indicator h) q volume := by rw [← h_eq_Ω]
     _ = eLpNorm h q (volume.restrict Ω) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet
 
 omit [I.Boundaryless] in
 private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_target
@@ -548,11 +548,11 @@ private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_restrict_ball_eq_restri
       rw [h_fderiv_zero, norm_zero]
   calc eLpNorm fnNorm q (volume.restrict BR)
       = eLpNorm (BR.indicator fnNorm) q volume :=
-        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
+        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas.nullMeasurableSet).symm
     _ = eLpNorm fnNorm q volume := by rw [← h_eq_BR]
     _ = eLpNorm (Ω.indicator fnNorm) q volume := by rw [← h_eq_Ω]
     _ = eLpNorm fnNorm q (volume.restrict Ω) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet
 
 omit [I.Boundaryless] in
 lemma chartSmoothExt_ae_eq_chartPushed
@@ -925,7 +925,7 @@ private lemma wkpNorm_chartPushed_target_le_wkpNormChart
   classical
   let _ := g
   unfold wkpNormChart
-  exact ENNReal.le_tsum (f := fun β : M =>
+  exact le_tsum (f := fun β : M =>
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) 1 q
       (chartPushed (I := I) (M := M)

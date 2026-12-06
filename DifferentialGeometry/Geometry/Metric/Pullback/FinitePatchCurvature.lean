@@ -14,8 +14,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -181,7 +181,7 @@ theorem finitePatchPullbackMetric_numerator
   rw [finitePatchPullbackMetric_inner, finitePatchPullbackMetric_inner,
     finitePatchPullbackMetric_inner]
   change _ = _ at h
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hrestrict := Curvature.metricRm04StandardAt_restrictOpen g
     (⟨Φ.target, Φ.open_target⟩ : Opens N) (finitePatchDiffeomorph Φ x)
     (mfderiv I J₀ Φ (x : M) v) (mfderiv I J₀ Φ (x : M) w)

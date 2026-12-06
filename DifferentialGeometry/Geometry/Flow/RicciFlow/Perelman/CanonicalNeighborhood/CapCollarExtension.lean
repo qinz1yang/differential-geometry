@@ -231,10 +231,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_
       tube_eq := by rw [hL₀tube, htube']
       union_eq := L₀.union_eq
       overlap_eq := L₀.overlap_eq
-      inner_boundary := (image_congr fun z hz =>
+      inner_boundary := (image_congr fun z (hz : z ∈ (univ : Set (Sphere 2)) ×ˢ ({0} : Set ℝ)) =>
           (key z ⟨hz.1, by rw [hz.2]; exact ⟨le_rfl, zero_le_one⟩⟩).symm).trans
         L₀.inner_boundary
-      outer_boundary := (image_congr fun z hz =>
+      outer_boundary := (image_congr fun z (hz : z ∈ (univ : Set (Sphere 2)) ×ˢ ({1} : Set ℝ)) =>
           (key z ⟨hz.1, by rw [hz.2]; exact ⟨zero_le_one, le_rfl⟩⟩).symm).trans
         L₀.outer_boundary
       boundary_eq := L₀.boundary_eq

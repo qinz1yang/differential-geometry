@@ -407,10 +407,10 @@ theorem exists_equivariant_pseudoIsometry_mobius_boundary
     filter_upwards [hFinverseDiff, hFinverseRank,
       measure_eq_zero_iff_ae_notMem.mp hFinverseZeroNull] with x hx hrank hnonzero
     exact hrank.resolve_left (fun hzero => hnonzero ⟨hx, hzero⟩)
-  have hFmap : Measure.QuasiMeasurePreserving F volume volume :=
-    MetricDifferentiability.quasiMeasurePreserving_symm_of_image_null volume F.symm hFinverseN
-  have hFinverseMap : Measure.QuasiMeasurePreserving F.symm volume volume :=
-    MetricDifferentiability.quasiMeasurePreserving_symm_of_image_null volume F hFN
+  have hFmap : MeasureTheory.QuasiMeasurePreserving F volume volume :=
+    (MetricDifferentiability.quasiMeasurePreserving_symm_of_image_null volume F.symm hFinverseN).2
+  have hFinverseMap : MeasureTheory.QuasiMeasurePreserving F.symm volume volume :=
+    (MetricDifferentiability.quasiMeasurePreserving_symm_of_image_null volume F hFN).2
   have hFderivativeInverse := MetricDifferentiability.ae_inverse_fderiv_comp
     volume F hFmap hFdiff hFinverseDiff
   have hFinverseDerivativeInverse := MetricDifferentiability.ae_inverse_fderiv_comp
@@ -464,16 +464,19 @@ theorem exists_equivariant_pseudoIsometry_mobius_boundary
     NormalizedDerivative.ae_normalizedTensor_conjugacy (γ : PO (m + 1) 1)
       (a * (f γ : PO (m + 1) 1) * a⁻¹) ψ F hψchart (hψequivariant γ) hFdiff
   have hFtensorEquivariantAll := ae_all_iff.mpr hFtensorEquivariant
-  have hFframeMap : Measure.QuasiMeasurePreserving
+  have hFframeMap : MeasureTheory.QuasiMeasurePreserving
       (fun g : PO (m + 1) 1 =>
         EuclideanBoundary.coords (g • EuclideanBoundary.embed (0 : Horospherical.Horizontal m)))
       volume volume :=
     BoundaryChartAction.measurePreserving_coords.quasiMeasurePreserving.comp
-      (BoundaryMeasure.quasiMeasurePreserving_orbit _)
+      (BoundaryMeasure.quasiMeasurePreserving_orbit _).2
   have hFframeDiff := hFframeMap.ae hFdiff
   have hFframeInjective := hFframeMap.ae hFinjective
   have hFframeDerivativeInverse := hFframeMap.ae hFderivativeInverse
-  have hFtensorHaarMeasurable := hFtensorMeasurable.comp hFframeMap.measurable
+  have hFtensorHaarMeasurable := hFtensorMeasurable.comp
+    (BoundaryChartAction.measurable_coords.comp (BoundaryMeasure.quasiMeasurePreserving_orbit _).1 :
+      Measurable (fun g : PO (m + 1) 1 =>
+        EuclideanBoundary.coords (g • EuclideanBoundary.embed (0 : Horospherical.Horizontal m))))
   have hFframeFinite : ∀ᵐ g ∂(volume : Measure (PO (m + 1) 1)),
       (0 : Horospherical.Horizontal m) ∈ BoundaryChartAction.chartDomain g := by
     have h := BoundaryMeasure.haar_orbit_infty_null

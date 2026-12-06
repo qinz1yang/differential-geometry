@@ -712,7 +712,7 @@ theorem hurewiczOneLoopGeneration_punit (x : PUnit.{u + 1}) : HurewiczOneLoopGen
 
 noncomputable def abelianizationEquivOfSurjectiveKerEqCommutator {G : Type*} [Group G]
     {A : Type*} [CommGroup A] (f : G →* A) (hsurj : Function.Surjective f)
-    (hker : f.ker = commutator G) : Abelianization G ≃* A :=
+    (hker : f.ker = commutator G) : Group.Abelianization G ≃* A :=
   QuotientGroup.liftEquiv (commutator G) hsurj hker.symm
 
 def hurewiczSphereMonoidHom (x : X)
@@ -731,14 +731,14 @@ theorem abelianizationHomotopyGroupOne_equiv_of_hurewiczOne (x : X)
     (hsurj : Function.Surjective (sphereHurewicz 0 x c))
     (hker : ∀ a : HomotopyGroup (Fin 1) X x, sphereHurewicz 0 x c a = 0 →
       a ∈ commutator (HomotopyGroup (Fin 1) X x)) :
-    Nonempty (Abelianization (HomotopyGroup (Fin 1) X x) ≃*
+    Nonempty (Group.Abelianization (HomotopyGroup (Fin 1) X x) ≃*
       Multiplicative (integralSingularHomology 1 X)) := by
   refine ⟨abelianizationEquivOfSurjectiveKerEqCommutator
     (hurewiczSphereMonoidHom x c hmul) ?_ ?_⟩
   · intro y
     obtain ⟨a, ha⟩ := hsurj (Multiplicative.toAdd y)
     exact ⟨a, by simpa [hurewiczSphereMonoidHom] using congrArg Multiplicative.ofAdd ha⟩
-  · refine le_antisymm ?_ (Abelianization.commutator_subset_ker _)
+  · refine le_antisymm ?_ (Group.Abelianization.commutator_le_ker _)
     intro a ha
     rw [MonoidHom.mem_ker] at ha
     exact hker a (by simpa [hurewiczSphereMonoidHom] using ha)

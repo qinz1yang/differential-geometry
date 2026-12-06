@@ -181,7 +181,7 @@ private lemma memLp_of_withDensity_lower_bound
     · simp only [Set.indicator_of_notMem hx, Pi.smul_apply, smul_eq_mul]
       exact zero_le
   have hlocal : MemLp f p (μ.restrict s) := hf.of_measure_le_smul (by simpa using hc) hmeasure
-  apply ((memLp_indicator_iff_restrict hs).2 hlocal).ae_eq
+  apply ((memLp_indicator_iff_restrict hs.nullMeasurableSet).2 hlocal).ae_eq
   filter_upwards [hzero] with x hx
   by_cases hxs : x ∈ s
   · exact Set.indicator_of_mem hxs f
@@ -210,7 +210,7 @@ theorem memLp_scalarOnE_of_support [CompactSpace M] [T2Space M]
     have hlocal : MemLp f p ((chartLocalMeasure g α).restrict (chartAt H α).source) := by
       rw [← Chart.volume_restrict_eq g α]
       exact hf.restrict _
-    apply ((memLp_indicator_iff_restrict (chartAt H α).open_source.measurableSet).2 hlocal).ae_eq
+    apply ((memLp_indicator_iff_restrict (chartAt H α).open_source.measurableSet.nullMeasurableSet).2 hlocal).ae_eq
     filter_upwards [] with x
     by_cases hx : x ∈ (chartAt H α).source
     · exact Set.indicator_of_mem hx f

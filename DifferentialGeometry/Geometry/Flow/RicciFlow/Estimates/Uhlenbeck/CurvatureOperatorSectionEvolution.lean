@@ -74,7 +74,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
     (leviCivitaConnection (S.family.metric t))
   let hcovsmooth : ContMDiffCovariantDerivative cov ∞ := by
-    let _ := FiniteDimensional.complete ℝ F
+    let _ := FiniteDimensional.completeSpace ℝ F
     have hiinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
         (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι t y).symm.toContinuousLinearMap) := by
       simpa only [ContinuousLinearMap.inverse_equiv] using

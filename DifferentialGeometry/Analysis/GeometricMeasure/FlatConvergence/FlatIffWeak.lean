@@ -1256,23 +1256,23 @@ private theorem flat_localization : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U
           exact mul_le_mul_of_nonneg_left ((hx _).trans (hc x)) hϑ.le
         by_cases hxS : x ∈ S
         · have hχx : χ x = 1 := hχ1 x hxS
-          rw [indicator_of_mem hxS, hχx, one_mul, sub_self, enorm_zero]
+          rw [indicator_of_mem hxS, hχx, one_mul, sub_self, eNorm_zero]
           exact zero_le
-        · rw [indicator_of_notMem hxS, zero_sub, enorm_neg]
+        · rw [indicator_of_notMem hxS, zero_sub, eNorm_neg]
           have hxs : φ x < s := not_le.1 hxS
           by_cases hxq : φ x ≤ q
-          · rw [hχ0 x hxq, zero_mul, enorm_zero]
+          · rw [hχ0 x hxq, zero_mul, eNorm_zero]
             exact zero_le
           · have hxB : x ∈ B := ⟨not_le.1 hxq, hxs⟩
-            rw [indicator_of_mem hxB, Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hc0]
+            rw [indicator_of_mem hxB, Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hc0]
             apply ENNReal.ofReal_le_ofReal
             rw [abs_mul, abs_of_nonneg (hχ01 x).1]
             calc χ x * |g x| ≤ 1 * |g x| := mul_le_mul_of_nonneg_right (hχ01 x).2 (abs_nonneg _)
               _ = |g x| := one_mul _
               _ ≤ c * ϑ x := hg
-      rw [hdiff, ← Real.enorm_eq_ofReal_abs]
+      rw [hdiff, ← Real.eNorm_eq_ofReal_abs]
       calc ‖∫ x in N, (S.indicator g x - χ x * g x) ∂H‖ₑ
-          ≤ ∫⁻ x in N, ‖S.indicator g x - χ x * g x‖ₑ ∂H := enorm_integral_le_lintegral_enorm _
+          ≤ ∫⁻ x in N, ‖S.indicator g x - χ x * g x‖ₑ ∂H := eNorm_integral_le_lintegral_eNorm _
         _ ≤ ∫⁻ x in N, B.indicator (fun x => ENNReal.ofReal c * ENNReal.ofReal (ϑ x)) x ∂H :=
             lintegral_mono_ae hpt
         _ = ∫⁻ x in N ∩ B, ENNReal.ofReal c * ENNReal.ofReal (ϑ x) ∂H := by
@@ -1589,7 +1589,7 @@ private theorem flat_localization : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U
     rw [mass_rectifiableCurrentIntegral P (m + 1) U hU (T'j k) _ _ _ (htriK k) (hT'j k) U hU]
     calc _ ≤ ∫⁻ x in Mj (ψ k) ∩ W', ENNReal.ofReal (θj (ψ k) x)
             ∂(μHE[m + 1] : Measure (Eucl P)) :=
-          lintegral_mono_set fun x hx => ⟨hx.1.1, hKW' hx.1.2⟩
+          lintegral_mono_set fun x hx => by exact ⟨hx.1.1, hKW' hx.1.2⟩
       _ = (Tj (ψ k)).massOn W' := (hmf _ W' hW'o).symm
       _ ≤ B' := hmassW' _
   have hmassbT' : ∀ k, (T'j k).boundary.mass ≤ B' + L := by
@@ -1602,7 +1602,7 @@ private theorem flat_localization : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U
           rw [mass_rectifiableCurrentIntegral P m U hU (Y'j k) _ _ _ (htriK' k) (hY'j k) U hU]
           calc _ ≤ ∫⁻ x in M'j (ψ k) ∩ W', ENNReal.ofReal (θ'j (ψ k) x)
                   ∂(μHE[m] : Measure (Eucl P)) :=
-                lintegral_mono_set fun x hx => ⟨hx.1.1, hKW' hx.1.2⟩
+                lintegral_mono_set fun x hx => by exact ⟨hx.1.1, hKW' hx.1.2⟩
             _ = (Tj (ψ k)).boundary.massOn W' := (hmf' _ W' hW'o).symm
             _ ≤ B' := hbmassW' _
   have hIMT' : ∀ k, CurrentOn.IsIntegerMultiplicity (T'j k) := fun k =>
@@ -1814,9 +1814,9 @@ private theorem flat_cauchy_limit :
   refine ⟨φ, hφ, fun ℓ => ?_⟩
   have htail : ∑' k, (R (ℓ + k)).mass + ∑' k, (S (ℓ + k)).mass ≤ 2 * 2⁻¹ ^ ℓ :=
     calc ∑' k, (R (ℓ + k)).mass + ∑' k, (S (ℓ + k)).mass
-        = ∑' k, ((R (ℓ + k)).mass + (S (ℓ + k)).mass) := ENNReal.tsum_add.symm
+        = ∑' k, ((R (ℓ + k)).mass + (S (ℓ + k)).mass) := tsum_add.symm
       _ ≤ ∑' k, (2⁻¹ : ℝ≥0∞) ^ ℓ * 2⁻¹ ^ k :=
-          ENNReal.tsum_le_tsum fun k => (hRSmass (ℓ + k)).le.trans_eq (pow_add _ _ _)
+          tsum_le_tsum fun k => (hRSmass (ℓ + k)).le.trans_eq (pow_add _ _ _)
       _ = 2 * 2⁻¹ ^ ℓ := by
           rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv,
             mul_comm]
@@ -1825,13 +1825,13 @@ private theorem flat_cauchy_limit :
   obtain ⟨X, hX, hXmass, hXim⟩ := integer_multiplicity_tsum P (n + 1) U hU
     (fun k => R (ℓ + k)) (fun _ => 1) (fun k => hR (ℓ + k)) fun W hW => by
       simp only [Int.natAbs_one, Nat.cast_one, one_mul]
-      exact (ENNReal.tsum_le_tsum fun k =>
+      exact (tsum_le_tsum fun k =>
         (R (ℓ + k)).massOn_mono (subset_closure.trans hW.2.2)).trans_lt
         ((le_self_add.trans htail).trans_lt hfin)
   obtain ⟨Y, hY, hYmass, hYim⟩ := integer_multiplicity_tsum P n U hU
     (fun k => S (ℓ + k)) (fun _ => 1) (fun k => hS (ℓ + k)) fun W hW => by
       simp only [Int.natAbs_one, Nat.cast_one, one_mul]
-      exact (ENNReal.tsum_le_tsum fun k =>
+      exact (tsum_le_tsum fun k =>
         (S (ℓ + k)).massOn_mono (subset_closure.trans hW.2.2)).trans_lt
         ((le_add_self.trans htail).trans_lt hfin)
   refine ⟨X, Y, hXim, hYim, telescope_limit P n U (fun r => Tj (φ r)) T R S

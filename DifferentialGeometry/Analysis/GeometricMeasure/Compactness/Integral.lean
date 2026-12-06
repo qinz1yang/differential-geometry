@@ -49,7 +49,7 @@ private theorem measure_le_of_ball_ratio_le :
     _ ≤ ∑ i, ∑' x : s i, μ (B x) :=
         Finset.sum_le_sum fun i _ ↦ measure_biUnion_le μ (hcount i) B
     _ ≤ ∑ i, ∑' x : s i, t * ν (B x) :=
-        Finset.sum_le_sum fun i _ ↦ ENNReal.tsum_le_tsum fun x ↦ hσ _ x.1.2
+        Finset.sum_le_sum fun i _ ↦ tsum_le_tsum fun x ↦ hσ _ x.1.2
     _ = ∑ i, t * ν (⋃ x ∈ s i, B x) := by
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         rw [ENNReal.tsum_mul_left,
@@ -103,7 +103,7 @@ private theorem ae_liminf_ball_le_of_cover :
               exact (hk i le_rfl).le
       refine (hH _ i _ hcov).trans ?_
       gcongr
-      exact (measure_mono (thickening_subset_of_subset r fun x hx ↦ hx.1)).trans
+      exact (measure_mono (thickening_subset_of_subset r fun x hx ↦ by exact hx.1)).trans
         (le_iSup (fun k ↦ ν k (thickening r W)) i)
     calc μ E ≤ μ (⋃ i, A i) := measure_mono hEA
       _ = ⨆ i, μ (A i) := hA.measure_iUnion
@@ -357,7 +357,7 @@ private theorem exists_dense_seq_ball :
           ∃ t ⊆ T, t.Finite ∧ (∀ V ∈ t, V ⊆ U) ∧ f '' K ⊆ ⋃₀ t := by
         rw [hT.open_eq_sUnion' hU, mapsTo_iff_image_subset, sUnion_eq_biUnion] at hfKU
         obtain ⟨t, ht, hfin, htK⟩ :=
-          (hK.image (map_continuous f)).elim_finite_subcover_image (fun V hV ↦ hT.isOpen hV.1)
+          (hK.image (map_continuous f)).elim_finite_subcover_image (fun V hV ↦ by exact hT.isOpen hV.1)
             hfKU
         refine ⟨t, fun _ h ↦ (ht h).1, hfin, fun _ h ↦ (ht h).2, ?_⟩
         rwa [sUnion_eq_biUnion]
@@ -383,7 +383,7 @@ private theorem exists_dense_seq_ball :
       exact ⟨hst.mono_left (subset_sUnion_of_mem hL), mem_image2_of_mem (hsS hL) ⟨htf, htT⟩⟩
   have hcount : (Set.image2 (fun K t ↦ {f : C(X, ℝ) | MapsTo f K (⋃₀ t)}) S
       {t : Set (Set ℝ) | t.Finite ∧ t ⊆ T}).Countable :=
-    (((TopologicalSpace.countable_countableBasis X).mono fun _ hB => hB.1).image _).image2
+    (((TopologicalSpace.countable_countableBasis X).mono fun _ hB => by exact hB.1).image _).image2
       (countable_ofPred_finite_subset (TopologicalSpace.countable_countableBasis ℝ)) _
   have : SecondCountableTopology C(X, ℝ) := ⟨⟨_, hcount, hkey⟩⟩
   obtain ⟨d, hd⟩ : ∃ d : ℕ → C(X, ℝ), DenseRange d :=
@@ -395,8 +395,8 @@ private theorem exists_dense_seq_ball :
         (p.1 x, p.2 x) ∈ {q : ℝ × ℝ | dist q.1 q.2 < η}} ∈ uniformity C(X, ℝ) :=
       ContinuousMap.hasBasis_compactConvergenceUniformity.mem_of_mem
         (i := (L, {q : ℝ × ℝ | dist q.1 q.2 < η})) ⟨hL, Metric.dist_mem_uniformity hη⟩
-    obtain ⟨_, ⟨i, rfl⟩, hi⟩ := hd.inter_nhds_nonempty (UniformSpace.ball_mem_nhds h hW)
-    exact ⟨i, fun x hx => by simpa [Real.dist_eq] using hi x hx⟩
+    obtain ⟨_, ⟨i, rfl⟩, hi⟩ := hd.inter_nhds_nonempty (SetRel.ball_mem_nhds h hW)
+    exact ⟨i, fun x hx => by rw [abs_sub_comm]; simpa [Real.dist_eq] using hi x hx⟩
   set r : ℕ → ℝ := fun m ↦ R * ((m + 1 : ℝ) / (m + 2)) with hr
   have hrpos : ∀ m, 0 < r m := fun m ↦ by positivity
   have hrlt : ∀ m, r m < R := by
@@ -530,7 +530,7 @@ private theorem exists_blowup_variation_le :
       finite_on_compact := by
         intro K hK hKO
         apply ne_top_of_le_ne_top _ (Measure.restrict_apply_le _ _)
-        rw [Measure.smul_apply,
+        rw [smul_apply,
           Measure.map_apply hΦc.measurable (hK.measurableSet.prod MeasurableSet.univ), smul_eq_mul]
         apply ENNReal.mul_ne_top ENNReal.ofReal_ne_top
         have he : (fun z : EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)) ↦ (t⁻¹ • (z.1 - ξ), z.2)) ⁻¹'
@@ -775,9 +775,9 @@ private theorem restrict_similarity_image :
     rw [← Set.image_image (fun z : EuclideanSpace ℝ (Fin N) ↦ ξ + z) (fun y : EuclideanSpace ℝ (Fin N) ↦ t • y) S,
       Set.image_smul, (isometry_add_left ξ).euclideanHausdorffMeasure_image,
       Measure.euclideanHausdorffMeasure_smul₀ n ht.ne' S, ENNReal.smul_def, smul_eq_mul,
-      ← ENNReal.ofReal_coe_nnreal, NNReal.coe_pow, coe_nnnorm, Real.norm_of_nonneg ht.le]
+      ← ENNReal.ofReal_coe_nnreal, NNReal.coe_pow, coe_nnNorm, Real.norm_of_nonneg ht.le]
   ext B hB
-  rw [Measure.restrict_apply hB, Measure.smul_apply, Measure.map_apply hσ hB,
+  rw [Measure.restrict_apply hB, smul_apply, Measure.map_apply hσ hB,
     Measure.restrict_apply (hσ hB), smul_eq_mul, ← hscale, Set.image_preimage_inter]
 
 private theorem countablyRectifiable_similarity_preimage :
@@ -788,7 +788,7 @@ private theorem countablyRectifiable_similarity_preimage :
   choose K hK using hF
   have hη : LipschitzWith ‖t⁻¹‖₊ (fun x : EuclideanSpace ℝ (Fin N) ↦ t⁻¹ • (x - ξ)) := by
     refine LipschitzWith.of_dist_le_mul fun x x' ↦ ?_
-    rw [dist_eq_norm, dist_eq_norm, ← smul_sub, sub_sub_sub_cancel_right, norm_smul, coe_nnnorm]
+    rw [dist_eq_norm, dist_eq_norm, ← smul_sub, sub_sub_sub_cancel_right, norm_smul, coe_nnNorm]
   have hset : (fun y : EuclideanSpace ℝ (Fin N) ↦ ξ + t • y) ⁻¹' M₀ =
       t⁻¹ • ((fun x : EuclideanSpace ℝ (Fin N) ↦ -ξ + x) '' M₀) := by
     ext y
@@ -874,7 +874,7 @@ private theorem sigmaFinite_restrict_of_integrableOn :
     (((countable_range Z).union (countable_range S)).insert _) ?_ ?_
   · rintro s (rfl | ⟨i, rfl⟩ | ⟨⟨i, k⟩, rfl⟩)
     · rw [Measure.restrict_apply hU.isClosed_compl.measurableSet]
-      exact (measure_mono_null (fun y hy ↦ hy.1 (hMU hy.2)) measure_empty).trans_lt
+      exact (measure_mono_null (fun y hy ↦ by exact hy.1 (hMU hy.2)) measure_empty).trans_lt
         ENNReal.zero_lt_top
     · rw [Measure.restrict_apply ((hKm i).inter (measurableSet_le (hgm i) measurable_const))]
       have hnull : μ ({y | θ y ≠ g i y} ∩ (M ∩ K i)) = 0 :=
@@ -929,9 +929,9 @@ private theorem withDensity_preimage_graph_eq {N n : ℕ} {M : Set (EuclideanSpa
   conv_rhs => rw [← Measure.restrict_restrict_of_subset hsub]
   refine congrArg (fun μ' ↦ ∫⁻ x, ENNReal.ofReal (θ x) ∂μ') (Measure.restrict_congr_set ?_)
   filter_upwards [htan, ae_restrict_mem₀ hM] with x hx hxM
-  change ((x, P x) ∈ A) = (x ∈ M ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)),
+  change ((x, P x) ∈ A) ↔ (x ∈ M ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)),
     HasWeightedApproximateTangentSpaceAt n M θ x S.toSubmodule ∧ (x, S) ∈ A)
-  refine propext ⟨fun h ↦ ⟨hxM, P x, hx, h⟩, ?_⟩
+  refine ⟨fun h ↦ ⟨hxM, P x, hx, h⟩, ?_⟩
   rintro ⟨-, S, hS, hSA⟩
   have hPS : P x = S :=
     Grassmannian.ext (HasWeightedApproximateTangentSpaceAt.unique (hθ x hxM).ne' hx hS)
@@ -987,14 +987,14 @@ private theorem isIntegral_of_rescaled_restriction :
     ((Homeomorph.smulOfNeZero t ht0).trans (Homeomorph.addLeft ξ)).measurableEmbedding
   have hc0 : ENNReal.ofReal (t ^ n) ≠ 0 := (ENNReal.ofReal_pos.2 (pow_pos ht n)).ne'
   have hrestr := restrict_similarity_image N n ξ t
-  have hqmp : Measure.QuasiMeasurePreserving (fun y : EuclideanSpace ℝ (Fin N) ↦ ξ + t • y)
+  have hqmp : MeasureTheory.QuasiMeasurePreserving (fun y : EuclideanSpace ℝ (Fin N) ↦ ξ + t • y)
       (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) μHE[n] := by
     have h := hrestr univ ht
     rw [image_univ_of_surjective hσsurj, Measure.restrict_univ] at h
     have hac := Measure.absolutelyContinuous_smul (μ := (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).map
       (fun y : EuclideanSpace ℝ (Fin N) ↦ ξ + t • y)) hc0
     rw [← h] at hac
-    exact ⟨hσemb.measurable, hac⟩
+    exact ⟨hσemb.measurable.aemeasurable, hac⟩
   have htan : ∀ y ∈ O, ∀ P : Submodule ℝ (EuclideanSpace ℝ (Fin N)),
       HasWeightedApproximateTangentSpaceAt n (O ∩ (fun w : EuclideanSpace ℝ (Fin N) ↦ ξ + t • w) ⁻¹' M)
           (fun w : EuclideanSpace ℝ (Fin N) ↦ θ (ξ + t • w)) y P ↔
@@ -1023,12 +1023,12 @@ private theorem isIntegral_of_rescaled_restriction :
       ← ENNReal.ofReal_mul (pow_nonneg (inv_nonneg.2 ht.le) n), ← mul_pow, inv_mul_cancel₀ ht0,
       one_pow, ENNReal.ofReal_one, one_mul]
   set σ : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N) := fun y ↦ ξ + t • y with hσdef
-  have hqmpM : Measure.QuasiMeasurePreserving σ
+  have hqmpM : MeasureTheory.QuasiMeasurePreserving σ
       ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (σ ⁻¹' M))
       ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M) := by
     have h := hrestr (σ ⁻¹' M) ht
     rw [image_preimage_eq M hσsurj] at h
-    refine ⟨hσemb.measurable, ?_⟩
+    refine ⟨hσemb.measurable.aemeasurable, ?_⟩
     rw [h]
     exact Measure.absolutelyContinuous_smul hc0
   have hM'meas : NullMeasurableSet (O ∩ σ ⁻¹' M) (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) :=
@@ -1077,7 +1077,7 @@ private theorem isIntegral_of_rescaled_restriction :
       hA.inter (W.isOpen_domain.measurableSet.prod MeasurableSet.univ)
     have hΦ : Measurable (fun z : EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)) ↦ (t⁻¹ • (z.1 - ξ), z.2)) := by
       fun_prop
-    rw [hW, Measure.restrict_apply hA, Measure.smul_apply,
+    rw [hW, Measure.restrict_apply hA, smul_apply,
       Measure.map_apply hΦ hOA, smul_eq_mul, hVrep _ (hΦ hOA), hchange]
     refine congrArg (fun s ↦ ENNReal.ofReal (t⁻¹ ^ n) * ∫⁻ x in s, ENNReal.ofReal (θ x) ∂μHE[n])
       ((image_preimage_eq _ hσsurj).symm.trans (congrArg _ ?_))

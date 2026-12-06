@@ -58,9 +58,9 @@ def intervalTranslationHomeomorph (a b : ℝ) :
   let hcollar := levelSetCollarHomeomorph I f hf v hv hsupp hdfOn hrate
   let htarget : {x : M // x ∈ sublevel f b ∧ a ≤ f x} ≃ₜ
       (f ⁻¹' Set.Icc a b) :=
-    Homeomorph.setCongr (by
+    Homeomorph.setCongr (s := {x | x ∈ sublevel f b ∧ a ≤ f x}) (by
       ext x
-      simp only [sublevel, Set.mem_preimage, Set.mem_Icc]
+      simp only [sublevel, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_Icc, Set.mem_Iic]
       exact and_comm)
   exact hshift.trans (hcollar.trans htarget)
 
@@ -245,7 +245,7 @@ theorem nonempty_regularBandHomeomorph
       convert
         ((contMDiff_const.mul
           (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1))).add contMDiff_const) using 1
-      first | rfl | infer_instance
+      infer_instance
   · rw [contMDiff_iff_comp_subtypeVal_Icc]
     constructor
     · exact e.symm.continuous

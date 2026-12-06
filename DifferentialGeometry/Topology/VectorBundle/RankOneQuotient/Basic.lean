@@ -24,7 +24,7 @@ theorem eq_inner_smul_of_finrank_eq_one (hW : finrank ℝ W = 1) (x u : W) (hu :
     intro h
     rw [h, norm_zero] at hu
     exact zero_ne_one hu
-  obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_nonzero' u hu0).mp hW x
+  obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' u hu0).mp hW x
   rw [real_inner_smul_left, real_inner_self_eq_norm_sq, hu, one_pow, mul_one]
 
 theorem eq_or_eq_neg_of_finrank_eq_one (hW : finrank ℝ W = 1) {u v : W} (hu : ‖u‖ = 1)

@@ -103,7 +103,7 @@ theorem support_tangentialDivergence_subset (X : E → E) :
       tsupport X ×ˢ (Set.univ : Set (Grassmannian n E)) := by
   intro z hz
   refine ⟨?_, Set.mem_univ _⟩
-  contrapose! hz
+  contrapose hz
   rw [Function.mem_support]
   simp only [tangentialDivergence, fderiv_of_notMem_tsupport ℝ hz,
     ContinuousLinearMap.toLinearMap_zero, LinearMap.zero_comp, map_zero]

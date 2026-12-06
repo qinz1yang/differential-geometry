@@ -167,7 +167,7 @@ private theorem ae_tendsto_setIntegral_div_of_nonneg_integrable
     ∀ᵐ x ∂μ, Tendsto (fun r : ℝ => (∫ y in closedBall x r, f y ∂μ) /
       (μ (closedBall x r)).toReal) (𝓝[>] (0 : ℝ)) (𝓝 (f x)) := by
   have hfin : ∫⁻ x, ENNReal.ofReal (f x) ∂μ ≠ ∞ :=
-    ((lintegral_ofReal_le_lintegral_enorm f).trans_lt hf.2).ne
+    ((lintegral_ofReal_le_lintegral_eNorm f).trans_lt hf.2).ne
   filter_upwards [ae_tendsto_setLIntegral_div_of_aemeasurable μ hopen hV
     hf.aestronglyMeasurable.aemeasurable.ennreal_ofReal hfin] with x hx
   have ht := (ENNReal.tendsto_toReal ENNReal.ofReal_ne_top).comp hx

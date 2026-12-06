@@ -105,7 +105,7 @@ theorem exists_loop_neighborhood_embedding_retraction
     (hGs.continuous_deriv (by simp)) hdper
   let Cγ : ℝ≥0 := ⟨B, hB.le⟩
   have hCγ : LipschitzWith Cγ G :=
-    lipschitzWith_of_nnnorm_deriv_le (hGs.differentiable (by simp))
+    lipschitzWith_of_nnNorm_deriv_le (hGs.differentiable (by simp))
       (fun t => by exact_mod_cast hbound t)
   exact ⟨N, n, e, r, U, Ce, Cγ, J, hN, he, hesupp, hU, heU, hr, hleft, hCe, hCγ, hJ⟩
 

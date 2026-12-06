@@ -282,7 +282,7 @@ theorem kochLammBasisPot_norm {T t : ℝ} {A₁ A_q A₂ Aₚ : ℝ≥0}
   let e := stdOrthonormalBasis ℝ V
   have hzero :
       ‖kochLammHeat0 t f₀ x‖ₑ ≤ kochLammVal0Bound (V := V) A₁ A_q := by
-    simpa only [enorm_eq_nnnorm, kochLammVal0Bound] using
+    simpa only [eNorm_eq_nnNorm, kochLammVal0Bound] using
       (kochLammHeat0_norm (V := V) ht htT f₀ x h₀)
   have hone (i : Fin (Module.finrank ℝ V)) :
       ‖kochLammHeat1 t (e i) (fun z ↦ f₁ z (e i)) x‖ₑ ≤
@@ -291,7 +291,7 @@ theorem kochLammBasisPot_norm {T t : ℝ} {A₁ A_q A₂ Aₚ : ℝ≥0}
     have hi := kochLammHeat1_norm (V := V) ht htT (e i)
       (fun z ↦ f₁ z (e i)) x
       (by simpa only [e] using kochLammFluxComp (V := V) f₁ h₁ i)
-    simpa only [enorm_eq_nnnorm, kochLammVal1Bound, hei, ENNReal.ofReal_one,
+    simpa only [eNorm_eq_nnNorm, kochLammVal1Bound, hei, ENNReal.ofReal_one,
       one_mul] using hi
   have hsum :
       ‖∑ i : Fin (Module.finrank ℝ V),
@@ -303,7 +303,7 @@ theorem kochLammBasisPot_norm {T t : ℝ} {A₁ A_q A₂ Aₚ : ℝ≥0}
           kochLammHeat1 t (e i) (fun z ↦ f₁ z (e i)) x‖ₑ ≤
           ∑ i : Fin (Module.finrank ℝ V),
             ‖kochLammHeat1 t (e i) (fun z ↦ f₁ z (e i)) x‖ₑ := by
-              simpa using enorm_sum_le Finset.univ
+              simpa using eNorm_sum_le Finset.univ
                 (fun i : Fin (Module.finrank ℝ V) ↦
                   kochLammHeat1 t (e i) (fun z ↦ f₁ z (e i)) x)
       _ ≤ ∑ _i : Fin (Module.finrank ℝ V),
@@ -317,7 +317,7 @@ theorem kochLammBasisPot_norm {T t : ℝ} {A₁ A_q A₂ Aₚ : ℝ≥0}
     ‖kochLammHeat0 t f₀ x +
       ∑ i : Fin (Module.finrank ℝ V),
         kochLammHeat1 t (e i) (fun z ↦ f₁ z (e i)) x‖ₑ ≤ _
-  exact (enorm_add_le _ _).trans (add_le_add hzero hsum)
+  exact (eNorm_add_le _ _).trans (add_le_add hzero hsum)
 
 end Euclidean
 end Parabolic

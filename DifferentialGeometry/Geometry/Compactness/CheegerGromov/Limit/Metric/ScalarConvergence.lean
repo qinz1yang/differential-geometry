@@ -46,7 +46,7 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
     {K : Set M0} (hconv : MetricCPConvergenceOn K 2 gSeq gInf gRef) (hK : IsCompact K) :
     TendstoUniformlyOn (fun n x => metricScalarAt (I := I) (gSeq n) x)
       (fun x => metricScalarAt (I := I) gInf x) atTop K := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hzero : MetricCPConvergenceOn K 0 gSeq gInf gRef := by
     intro ε hε
     obtain ⟨n₀, hn₀⟩ := hconv (ε / 2) (by positivity)

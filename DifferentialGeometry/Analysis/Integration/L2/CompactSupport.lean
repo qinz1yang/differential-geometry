@@ -381,7 +381,7 @@ private lemma eLpNorm_le_of_bound_and_support_le_measure
     have := eLpNorm_indicator_const_le (μ := μ) (s := K) (c := δ) p hKmeas.nullMeasurableSet
     simpa [one_div] using this
   have hδ_enorm : ‖(δ : ℝ)‖ₑ = ENNReal.ofReal δ := by
-    rw [Real.enorm_eq_ofReal hδ]
+    rw [Real.eNorm_eq_ofReal hδ]
   calc
     eLpNorm (K.indicator h) p μ ≤ eLpNorm (K.indicator (fun _ : M => δ)) p μ := h1
     _ ≤ ‖(δ : ℝ)‖ₑ * μ K ^ (p.toReal⁻¹) := h2

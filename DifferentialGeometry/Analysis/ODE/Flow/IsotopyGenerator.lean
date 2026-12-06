@@ -30,7 +30,7 @@ theorem exists_time_dependent_vector_field_of_isotopy
   set Φ : ℝ × E → ℝ × E := fun p => (p.1, F p) with hΦdef
   have hΦsmooth : ContDiff ℝ ∞ Φ := contDiff_fst.prodMk hH
   have hFstrict : ∀ p, HasStrictFDerivAt F (fderiv ℝ F p) p := fun p =>
-    hH.contDiffAt.hasStrictFDerivAt (by simp)
+    hH.contDiffAt.hasStrictFDerivAt_fderiv (by simp)
   have hΦstrict : ∀ p, HasStrictFDerivAt Φ
       ((ContinuousLinearMap.fst ℝ ℝ E).prod (fderiv ℝ F p)) p := fun p =>
     hasStrictFDerivAt_fst.prodMk (hFstrict p)

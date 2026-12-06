@@ -236,7 +236,7 @@ private theorem constancy_topForm_scalar_reduction
       rw [Module.Basis.det_apply, hdx_apply]
       congr 1
     have h := congrArg (fun f ↦ f v) (AlternatingMap.eq_smul_basis_det B alpha.toAlternatingMap)
-    simp only [AlternatingMap.smul_apply, ContinuousAlternatingMap.coe_toAlternatingMap, hB,
+    simp only [smul_apply, ContinuousAlternatingMap.coe_toAlternatingMap, hB,
       hdet] at h
     simpa using h
   set L : ℝ →L[ℝ] Covector (EuclideanSpace ℝ (Fin (m + 1))) (m + 1) :=

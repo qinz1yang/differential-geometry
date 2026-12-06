@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Data.ENat.BigOperators
-public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Order.SuccPred.Fin
 public import Mathlib.Topology.Instances.ENat
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary

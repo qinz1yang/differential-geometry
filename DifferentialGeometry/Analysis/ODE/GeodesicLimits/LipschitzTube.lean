@@ -119,7 +119,7 @@ theorem tendstoUniformlyOn_of_christoffel_tendsto
   have hSU : cthickening r (zInf '' Icc a b) ⊆ U ×ˢ (univ : Set F) :=
     fun q hq => ⟨hrU (hSfst q hq), mem_univ _⟩
   have hvInf : ContDiffOn ℝ 1 vInf (U ×ˢ (univ : Set F)) :=
-    contDiffOn_snd.prodMk (((hΓInf.comp contDiffOn_fst (fun q hq => hq.1)).clm_apply
+    contDiffOn_snd.prodMk (((hΓInf.comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd).neg
   obtain ⟨L, hL⟩ := hvInf.exists_lipschitzOnWith_of_isCompact (hU.prod isOpen_univ) hS hSU
   have hconvM : ∀ ε > 0, ∀ᶠ n in atTop, ∀ x ∈ cthickening r (c '' Icc a b),

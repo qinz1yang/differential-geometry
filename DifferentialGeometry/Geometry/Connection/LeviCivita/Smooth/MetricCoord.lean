@@ -78,7 +78,7 @@ theorem metric_coordinateFrame_component_contMDiffAt_of_mem
               (coordinateFrameAt (I := I) x₀ j p)⟩ :
             TotalSpace Real (Bundle.Trivial M Real))) x :=
     ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hg hi hj
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in

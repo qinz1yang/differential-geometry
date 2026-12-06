@@ -531,13 +531,13 @@ lemma smooth_extract_of_sequence
     have hm : MemLp (v n) 2 (volume.restrict Ω) := by
       have hinner : ContDiff ℝ (⊤ : ℕ∞) (v n) := hv_smooth n
       exact (hinner.continuous.memLp_of_hasCompactSupport (hv_support n)).restrict Ω
-    exact (memLp_indicator_iff_restrict (μ := volume) (s := Ω) (f := v n) (p := 2) hΩ_meas).mpr hm
+    exact (memLp_indicator_iff_restrict (μ := volume) (s := Ω) (f := v n) (p := 2) hΩ_meas.nullMeasurableSet).mpr hm
   have hu_ext_eLp : ∀ n,
       eLpNorm (u_ext n) 2 volume = eLpNorm (v n) 2 (volume.restrict Ω) := by
     intro n
     rw [hu_ext_def]
     exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := volume) (s := Ω)
-      (f := v n) (p := 2) hΩ_meas
+      (f := v n) (p := 2) hΩ_meas.nullMeasurableSet
   have hu_ext_bdd : ∀ n, eLpNorm (u_ext n) 2 volume ≤ ENNReal.ofReal R := by
     intro n
     rw [hu_ext_eLp n]

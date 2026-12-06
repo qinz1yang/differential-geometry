@@ -95,6 +95,7 @@ theorem baseComponentEquiv_val {B : Type u} [TopologicalSpace B] (S : Set B)
     (C : Component S) : (baseComponentEquiv S C).1 = Subtype.val ⁻¹' C.1 := by
   change Subtype.val ⁻¹' (actualComponentEquivOfEq _ C).1 = _
   rw [actualComponentEquivOfEq_val]
+  rfl
 
 def frontierOpensEquiv {B : Type u} [TopologicalSpace B] (S : Set B) :
     {c : B // c ∈ frontier S} ≃

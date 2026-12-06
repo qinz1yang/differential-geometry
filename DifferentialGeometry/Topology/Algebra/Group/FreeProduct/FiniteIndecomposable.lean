@@ -28,7 +28,7 @@ theorem finiteIndecomposablePresentation_of_fg (G : Type u)
       Group.rank X = n → HasFiniteIndecomposablePresentation X := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X hX hFX hn
       by_cases hs : Subsingleton X
       · let := hs

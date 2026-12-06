@@ -513,7 +513,7 @@ private theorem vec_iteratedPartialSnd_contMDiffOn_Icc
     intro i
     have hfi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ => A (Vf p.1 p.2) i) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.1 hAVf i
+      contMDiffOn_pi_module_iff.1 hAVf i
     exact iteratedPartialSnd_contMDiffOn_Icc (fun x s => A (Vf x s) i) hfi j
   have hkey : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, V) ∞
       (fun p : M × ℝ => A.symm
@@ -522,7 +522,7 @@ private theorem vec_iteratedPartialSnd_contMDiffOn_Icc
     have hpi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, (Module.Basis.ofVectorSpaceIndex ℝ V → ℝ)) ∞
         (fun p : M × ℝ => (fun i => iteratedDerivWithin j (fun s => A (Vf p.1 s) i)
           (Set.Icc (0 : ℝ) T) p.2)) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.2 hcoord
+      contMDiffOn_pi_module_iff.2 hcoord
     exact A.symm.toContinuousLinearMap.contMDiff.comp_contMDiffOn hpi
   refine hkey.congr ?_
   intro p hp
@@ -826,7 +826,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc
     intro i
     have hfi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ => A (Vf p.1 p.2) i) (U ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.1 hAVf i
+      contMDiffOn_pi_module_iff.1 hAVf i
     exact iteratedPartialSnd_set_contMDiffOn_Icc (fun x s => A (Vf x s) i) U hfi j
   have hkey : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, V) ∞
       (fun p : M × ℝ => A.symm
@@ -835,7 +835,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc
     have hpi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, (Module.Basis.ofVectorSpaceIndex ℝ V → ℝ)) ∞
         (fun p : M × ℝ => (fun i => iteratedDerivWithin j (fun s => A (Vf p.1 s) i)
           (Set.Icc (0 : ℝ) T) p.2)) (U ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.2 hcoord
+      contMDiffOn_pi_module_iff.2 hcoord
     exact A.symm.toContinuousLinearMap.contMDiff.comp_contMDiffOn hpi
   refine hkey.congr ?_
   intro p hp

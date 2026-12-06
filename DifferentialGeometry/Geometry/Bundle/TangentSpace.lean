@@ -190,7 +190,7 @@ open scoped ContDiff in
 theorem contMDiff_tangentFiber [IsManifold I 1 M] {n : ℕ∞ω} (p : M) :
     ContMDiff 𝓘(𝕜, E) I.tangent n (fun v : E => (⟨p, v⟩ : TangentBundle I M)) := by
   intro v
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_const, ?_⟩
   have hp : p ∈ (trivializationAt E (TangentSpace I) p).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]

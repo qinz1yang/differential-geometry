@@ -637,6 +637,7 @@ theorem hasMFDerivAt_comp_neg {γ : ℝ → M} {X : E}
     ext; simp
   exact h.congr_mfderiv e
 
+open scoped Pointwise in
 theorem hasDerivWithinAt_Iic_infDist_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

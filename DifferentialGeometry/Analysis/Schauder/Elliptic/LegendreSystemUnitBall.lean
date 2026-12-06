@@ -1506,12 +1506,12 @@ private theorem iterated_dirDeriv_eq_zero_of_caccioppoli : ∀ (n ℓ : ℕ) (α
   have hρy : 0 < ‖y‖ + 1 := by positivity
   have hE0 := hEn (‖y‖ + 1) hρy
   have hmeas : Measurable (fun x => ‖fderiv ℝ (U n) x‖ₑ ^ 2) :=
-    ((ENNReal.continuous_pow 2).comp hcont.enorm).measurable
+    ((ENNReal.continuous_pow 2).comp hcont.eNorm).measurable
   simp only [hE] at hE0
   rw [lintegral_eq_zero_iff hmeas] at hE0
   have hEq : EqOn (fun x => ‖fderiv ℝ (U n) x‖ₑ ^ 2) 0 (ball (0 : EuclideanSpace ℝ (Fin n)) (‖y‖ + 1)) :=
     Measure.eqOn_open_of_ae_eq hE0 isOpen_ball
-      ((ENNReal.continuous_pow 2).comp hcont.enorm).continuousOn continuousOn_const
+      ((ENNReal.continuous_pow 2).comp hcont.eNorm).continuousOn continuousOn_const
   have hy : y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (‖y‖ + 1) := by simp
   have := hEq hy
   simp only [Pi.zero_apply, pow_eq_zero_iff two_ne_zero] at this

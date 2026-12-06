@@ -36,7 +36,7 @@ theorem exists_circle_of_regular_level [T2Space Z] (hE : Module.finrank ℝ E = 
     rw [Subtype.isCompact_iff, hLimage]
     exact hcpt
   have hLconn : IsConnected {x : W | fW x = s} := by
-    have hind : Topology.IsInducing (Subtype.val : W → Z) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : W → Z) := Topology.IsEmbedding.subtypeVal.isInducing
     refine ⟨?_, ?_⟩
     · obtain ⟨y, hy⟩ := hconn.nonempty
       exact ⟨⟨y, hsub y hy⟩, hy⟩

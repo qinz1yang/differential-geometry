@@ -8,8 +8,8 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -52,7 +52,7 @@ theorem exists_pointed_metric_convergence_of_pullback_on_open
       (∀ i (x : U), Psi.map i x = F i (x : L.M)) ∧
       ∃ C : MetricConvergenceData Psi,
         ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Q : PointedRiemannianManifold I := { L.restrictOpen U hpU with metric := g }
   let V (i : ℕ) : TopologicalSpace.Opens (X.obj (f i)).M :=
     ⟨F i '' (U : Set L.M), image_opens_isOpen (F i) (hsource i)⟩

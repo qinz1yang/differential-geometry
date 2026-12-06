@@ -18,8 +18,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Flat.TorsionFree
@@ -154,7 +154,7 @@ theorem metric_time_jet_errors_uniform_on_compacts_of_closed_interval {D : RealT
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b, ∀ x ∈ K,
       tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
         (S₀.base.metric t) (S₀.base.metric t) x ≤ ε := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (Module.finBasis ℝ E).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm

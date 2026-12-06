@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
+public import Mathlib.MeasureTheory.Measure.Prod
 
 @[expose] public section
 
@@ -157,7 +158,7 @@ theorem cusp_measure_le_torusArea_mul (Hc : HyperbolicCusp) {S : Set (Topology.T
       ≤ μ₀.withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) T := measure_mono hST
     _ ≤ μ₀ T := hgen
     _ ≤ riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ *
-          volume (Ioo a b ∩ Ici 0) := Measure.prod_prod_le _ _
+          volume (Ioo a b ∩ Ici 0) := (Measure.prod_prod _ _).le
     _ ≤ riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ * ENNReal.ofReal (b - a) := by
         gcongr
         exact (measure_mono inter_subset_left).trans (Real.volume_Ioo).le

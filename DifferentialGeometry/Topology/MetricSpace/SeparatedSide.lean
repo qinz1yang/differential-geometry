@@ -54,7 +54,7 @@ theorem exists_mem_eq_edist_of_ball_diff_subset
       exact ha
     · have htend : Tendsto φ (𝓝[>] s0) (𝓝 (φ s0)) :=
         ((hφ s0 hs0I).mono_of_mem_nhdsWithin
-          (mem_nhdsWithin.mpr ⟨Iio 1, isOpen_Iio, h1, fun s hs =>
+          (mem_nhdsWithin.mpr ⟨Iio 1, isOpen_Iio, h1, fun s (hs : s ∈ Iio 1 ∩ Ioi s0) =>
             ⟨hs0I.1.trans hs.2.le, hs.1.le⟩⟩)).tendsto
       refine ge_of_tendsto htend ?_
       filter_upwards [Ioo_mem_nhdsGT h1] with s hs

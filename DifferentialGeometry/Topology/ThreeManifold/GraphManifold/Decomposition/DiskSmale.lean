@@ -102,8 +102,8 @@ theorem contMDiffOn_closedDiskPlanarChart :
       (OpenPartialHomeomorph.univUnitBall.symm : EuclideanSpace ℝ (Fin 2) → _)
       (ball (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
     (OpenPartialHomeomorph.contDiffOn_univUnitBall_symm (n := ⊤)).contMDiffOn
-  have hcomp := hball.comp hval.contMDiffOn
-    (fun x (hx : ‖x.val‖ < 1) => mem_ball_zero_iff.mpr hx)
+  have hcomp := hball.comp (s := {x : ClosedCell 2 | ‖x.val‖ < 1}) hval.contMDiffOn
+    (fun x (hx : x ∈ {x : ClosedCell 2 | ‖x.val‖ < 1}) => mem_ball_zero_iff.mpr hx)
   exact Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp_contMDiffOn
     hcomp
 

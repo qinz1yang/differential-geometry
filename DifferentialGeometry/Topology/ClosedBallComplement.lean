@@ -54,7 +54,7 @@ theorem isPathConnected_compl_image_closedBall
     (fun _ : Unit => K) (fun _ : Unit => V) (fun _ => hK.isClosed) (fun _ => hV)
     (fun _ => hKV) (fun i j hij => False.elim (hij (Subsingleton.elim i j))) (fun _ => hconn)
   have hpre' : IsPreconnected (Kᶜ : Set M) := by simpa only [iUnion_const] using hpre
-  have hne : (Kᶜ : Set M).Nonempty := hconn.nonempty.mono (fun _ hx => hx.2)
+  have hne : (Kᶜ : Set M).Nonempty := hconn.nonempty.mono (fun _ hx => by exact hx.2)
   exact hK.isClosed.isOpen_compl.isConnected_iff_isPathConnected.mp ⟨hne, hpre'⟩
 
 end DifferentialGeometry.Topology

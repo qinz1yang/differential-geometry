@@ -624,7 +624,7 @@ private theorem ae_tendsto_hilbertSchmidt_average : ∀ (n m k : ℕ) (G : Eucli
     apply ENNReal.ofReal_le_ofReal
     have hm : (0 : ℝ) ≤ m * ‖G x - G z‖ := mul_nonneg (Nat.cast_nonneg m) (norm_nonneg _)
     nlinarith [mul_le_mul_of_nonneg_left hT hm]
-  filter_upwards [(IsUnifLocDoublingMeasure.vitaliFamily (volume : Measure (EuclideanSpace ℝ (Fin n))) 1).ae_tendsto_lintegral_enorm_sub_div hloc] with z hz
+  filter_upwards [(IsUnifLocDoublingMeasure.vitaliFamily (volume : Measure (EuclideanSpace ℝ (Fin n))) 1).ae_tendsto_lintegral_eNorm_sub_div hloc] with z hz
   have hballs : Tendsto (fun t : ℝ => closedBall z t) (𝓝[>] 0)
       ((IsUnifLocDoublingMeasure.vitaliFamily (volume : Measure (EuclideanSpace ℝ (Fin n))) 1).filterAt z) :=
     IsUnifLocDoublingMeasure.tendsto_closedBall_filterAt (volume : Measure (EuclideanSpace ℝ (Fin n)))
@@ -1131,7 +1131,7 @@ private theorem line_integral_rep : ∀ (n ℓ : ℕ) (f : EuclideanSpace ℝ (F
             hf.dist_le_mul _ (hseg t ht) _ (hseg t' ht')
         _ = ↑(K * ‖y - x‖₊) * dist t t' := by
             rw [dist_add_left, dist_eq_norm, ← sub_smul, norm_smul, Real.dist_eq,
-              Real.norm_eq_abs, NNReal.coe_mul, coe_nnnorm]
+              Real.norm_eq_abs, NNReal.coe_mul, coe_nnNorm]
             ring
     have hk : ContinuousOn k (Icc 0 1) :=
       (hg.comp (by fun_prop : Continuous fun t : ℝ => x + w + t • (y - x)).continuousOn
@@ -1777,7 +1777,7 @@ private theorem campanato_from_tilt {n ℓ : ℕ} {U : Set (EuclideanSpace ℝ (
     by_cases hw : w.1 ∈ closedBall ζ s
     · rw [Set.indicator_of_mem (mk_mem_prod hw (mem_univ w.2))]
       simp only [Φ, Set.indicator_of_mem hw]
-    · rw [Set.indicator_of_notMem (fun h => hw h.1)]
+    · rw [Set.indicator_of_notMem (fun h => by exact hw h.1)]
       simp only [Φ, Set.indicator_of_notMem hw]
 
 theorem graph_c1_holder_of_tiltExcess_decay {n ℓ : ℕ} (hn : 1 ≤ n) {p : ℝ} (hp : (n : ℝ) < p) :

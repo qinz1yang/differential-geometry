@@ -25,7 +25,7 @@ private theorem metric_eq_on_earlier_strip
       (S (n + 1)).base.metric t = (S n).base.metric t)
     {n m : ℕ} (hnm : n ≤ m) {t : ℝ} (ht : t ∈ Icc (-depth n) 0) :
     (S m).base.metric t = (S n).base.metric t := by
-  apply Nat.le_induction (P := fun j _ => (S j).base.metric t = (S n).base.metric t)
+  apply Nat.le_induction (motive := fun j _ => (S j).base.metric t = (S n).base.metric t)
     rfl (fun j hnj ih => ?_) m hnm
   exact (hnext j t ⟨(neg_le_neg (hmono hnj)).trans ht.1,ht.2⟩).trans ih
 

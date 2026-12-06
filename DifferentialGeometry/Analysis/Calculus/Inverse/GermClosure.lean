@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Instances.Complex
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
 public section

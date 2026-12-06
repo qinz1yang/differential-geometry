@@ -291,7 +291,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeSphere {Λ : Set E} {Λ' : Set F} {t : 
     · simp only [Function.comp_apply, hδ0]
     · simp only [Function.comp_apply, hδ1]
     · rw [← image_union, hABu, hσC, hfr]
-    · rw [← hσ.bijOn.injOn.image_inter (fun x hx => hCsub hx.1) (fun x hx => hCsub hx.1), hAB,
+    · rw [← hσ.bijOn.injOn.image_inter (fun x hx => by exact hCsub hx.1) (fun x hx => by exact hCsub hx.1), hAB,
         image_pair, hα0, hα1]
   obtain ⟨ΦP, hΦP, hΦPγ, hΦPQ, hΦPm⟩ := exists_isPLHomeomorphOn_of_fourSpokeChart
     (T₀ := fun i => σ '' m i) (T₀' := fun i => σ' '' m' i) (v₀ := fun i => σ (β i 1))

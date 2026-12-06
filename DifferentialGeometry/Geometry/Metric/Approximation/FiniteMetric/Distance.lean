@@ -32,7 +32,7 @@ theorem riemannianEDistOf_le_ofReal_mul_edist {n : ℕ∞ω}
     riemannianEDistOf (I := I) h x y ≤ ENNReal.ofReal c * edist x y := by
   have ha0 : ENNReal.ofReal c ≠ 0 := (ENNReal.ofReal_pos.mpr hc).ne'
   have hatop : ENNReal.ofReal c ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
-  rw [IsRiemannianManifold.out (I := I) x y, edistOf_iInf, Manifold.riemannianEDist,
+  rw [IsRiemannianManifold.out (I := I) x y, edistOf_iInf, Manifold.riemannianEDist_def,
     ENNReal.mul_iInf_of_ne ha0 hatop]
   refine iInf_mono fun γ => ?_
   rw [ENNReal.mul_iInf_of_ne ha0 hatop]
@@ -56,7 +56,7 @@ theorem ofReal_mul_edist_le_riemannianEDistOf {n : ℕ∞ω}
     ENNReal.ofReal c * edist x y ≤ riemannianEDistOf (I := I) h x y := by
   have ha0 : ENNReal.ofReal c ≠ 0 := (ENNReal.ofReal_pos.mpr hc).ne'
   have hatop : ENNReal.ofReal c ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
-  rw [IsRiemannianManifold.out (I := I) x y, edistOf_iInf, Manifold.riemannianEDist,
+  rw [IsRiemannianManifold.out (I := I) x y, edistOf_iInf, Manifold.riemannianEDist_def,
     ENNReal.mul_iInf_of_ne ha0 hatop]
   refine iInf_mono fun γ => ?_
   rw [ENNReal.mul_iInf_of_ne ha0 hatop]

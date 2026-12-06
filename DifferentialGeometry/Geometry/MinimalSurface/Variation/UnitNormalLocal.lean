@@ -60,9 +60,9 @@ theorem exists_local_transverse (hdim : Module.finrank ℝ E = 3) {U : ℂ → M
   have hQQ' : ∀ x : Fin 3 → ℝ, Q (Q' x) = x := fun x => B₀.equivFun.apply_symm_apply x
   let c : ℂ → (Fin 3 → ℝ) := fun z => crossProduct (Q (α z)) (Q (β z))
   have hA : ∀ i, ContDiffOn ℝ ∞ (fun z => Q (α z) i) s₀ :=
-    fun i => (contDiff_apply ℝ ℝ i).comp_contDiffOn (Q.contDiff.comp_contDiffOn hα)
+    fun i => (contDiff_apply ℝ (fun _ => ℝ) i).comp_contDiffOn (Q.contDiff.comp_contDiffOn hα)
   have hB : ∀ i, ContDiffOn ℝ ∞ (fun z => Q (β z) i) s₀ :=
-    fun i => (contDiff_apply ℝ ℝ i).comp_contDiffOn (Q.contDiff.comp_contDiffOn hβ)
+    fun i => (contDiff_apply ℝ (fun _ => ℝ) i).comp_contDiffOn (Q.contDiff.comp_contDiffOn hβ)
   have hc : ContDiffOn ℝ ∞ c s₀ := by
     rw [contDiffOn_pi]
     intro k

@@ -207,9 +207,9 @@ noncomputable def tubeMeridianHeight (t : ℝ) : ℝ :=
 noncomputable def tubeMeridianParam (v : ℝ × ℝ) (t : ℝ) : (ℝ × ℝ) × ℝ :=
   (tubeMeridianCoeff t • v, tubeMeridianHeight t)
 
-def tubeMeridian (v : ℝ × ℝ) : Set ((ℝ × ℝ) × ℝ) := tubeMeridianParam v '' Icc 0 1
+noncomputable def tubeMeridian (v : ℝ × ℝ) : Set ((ℝ × ℝ) × ℝ) := tubeMeridianParam v '' Icc 0 1
 
-def tubeCellArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) := tubeMeridian (fourSpokeModelLeaf k)
+noncomputable def tubeCellArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) := tubeMeridian (fourSpokeModelLeaf k)
 
 theorem tubeMeridianCoeff_of_le {t : ℝ} (h : t ≤ 1 / 4) : tubeMeridianCoeff t = 4 * t :=
   ite_eq_left h

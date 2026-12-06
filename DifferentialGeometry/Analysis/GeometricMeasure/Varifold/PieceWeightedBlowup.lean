@@ -97,7 +97,7 @@ theorem ae_tendsto_density_compl_zero : ∀ (n ℓ : ℕ) (ν : Measure (Euclide
           exact mem_iUnion.2 ⟨⟨b, hbu⟩, hb (mem_closedBall_self hr0.le)⟩
         · calc ∑' p : u, ENNReal.ofReal p.1.2 ^ n
               ≤ ∑' p : u, (k : ℝ≥0∞) * ν (S ∩ closedBall p.1.1 p.1.2) :=
-                ENNReal.tsum_le_tsum fun p ↦ (hut p.2).2.2
+                tsum_le_tsum fun p ↦ (hut p.2).2.2
             _ = (k : ℝ≥0∞) * ν (⋃ p ∈ u, S ∩ closedBall p.1 p.2) := by
                 rw [ENNReal.tsum_mul_left, measure_biUnion hucount
                   (hudisj.mono fun p ↦ inter_subset_right)
@@ -117,7 +117,7 @@ theorem ae_tendsto_density_compl_zero : ∀ (n ℓ : ℕ) (ν : Measure (Euclide
       · refine hH.trans (liminf_le_of_frequently_le' (Frequently.of_forall fun j ↦ ?_))
         calc ∑' p : ↥(u j), Metric.ediam (closedBall p.1.1 (4 * p.1.2)) ^ (n : ℝ)
             ≤ ∑' p : ↥(u j), 8 ^ n * ENNReal.ofReal p.1.2 ^ n := by
-              refine ENNReal.tsum_le_tsum fun p ↦ ?_
+              refine tsum_le_tsum fun p ↦ ?_
               rw [ENNReal.rpow_natCast, ← mul_pow]
               gcongr
               calc Metric.ediam (closedBall p.1.1 (4 * p.1.2)) ≤ ENNReal.ofReal (8 * p.1.2) := by
@@ -166,7 +166,7 @@ theorem ae_tendsto_density_compl_zero : ∀ (n ℓ : ℕ) (ν : Measure (Euclide
     calc r ^ n = ε⁻¹ * (ε * r ^ n) := by field_simp
       _ ≤ ε⁻¹ * ν.real (A ∩ closedBall x r) := by gcongr
       _ ≤ k * ν.real (A ∩ closedBall x r) := by gcongr
-  · rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, hTnull k m, smul_zero]
+  · rw [Measure.euclideanHausdorffMeasure_def, smul_apply, hTnull k m, smul_zero]
 theorem ae_density_one_of_lipschitz_image : ∀ (n ℓ : ℕ) (C : Set (EuclideanSpace ℝ (Fin n))) (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))), MeasurableSet C → (∃ K : NNReal, LipschitzWith K F) → ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))), ∀ w ∈ C, F w = x → Tendsto (fun r : ℝ ↦ volume (C ∩ closedBall w r) / volume (closedBall w r)) (𝓝[>] 0) (𝓝 1) := by
   intro n ℓ C F hC ⟨κ, hF⟩
   set Z : Set (EuclideanSpace ℝ (Fin n)) := {w | ¬ Tendsto (fun r : ℝ ↦ volume (C ∩ closedBall w r) / volume (closedBall w r)) (𝓝[>] 0) (𝓝 1)} ∩ C with hZ
@@ -240,7 +240,7 @@ theorem setIntegral_linearMap_range : ∀ (n ℓ : ℕ) (A : EuclideanSpace ℝ 
   have hmeas : (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict (LinearMap.range A.toLinearMap) =
       (ENNReal.ofReal j • (volume : Measure (EuclideanSpace ℝ (Fin n)))).map A := by
     ext T hT
-    rw [Measure.restrict_apply hT, Measure.map_apply A.measurable hT, Measure.smul_apply,
+    rw [Measure.restrict_apply hT, Measure.map_apply A.measurable hT, smul_apply,
       smul_eq_mul, ← hA, LinearMap.coe_range, ContinuousLinearMap.coe_coe,
       Set.image_preimage_eq_inter_range]
   rw [hmeas, integral_map A.measurable.aemeasurable (map_continuous f).aestronglyMeasurable,
@@ -606,7 +606,7 @@ theorem ofTangentField_weight_isFiniteMeasureOnCompacts
   have hint := hθ.integrableOn_inter_compact hK
   rw [inter_comm] at hint
   calc ∫⁻ x in K ∩ M, ENNReal.ofReal (θ x) ∂μHE[n]
-      ≤ ∫⁻ x in K ∩ M, ‖θ x‖ₑ ∂μHE[n] := lintegral_mono fun x ↦ Real.ofReal_le_enorm _
+      ≤ ∫⁻ x in K ∩ M, ‖θ x‖ₑ ∂μHE[n] := lintegral_mono fun x ↦ Real.ofReal_le_eNorm _
     _ < ⊤ := hint.2
 theorem integral_ofTangentField_weight
     {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))}

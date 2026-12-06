@@ -23,15 +23,14 @@ def pathArrow {a b : X} (p : Path a b) :
   Path.Homotopic.Quotient.mk p
 
 def basedPathClass {a : X} (p : Path a a) : FundamentalGroup X a :=
-  pathArrow p
+  FundamentalGroup.fromArrow (pathArrow p)
 
 theorem basedPathClass_boundaryWord_caseThree {a b : X} (c σ υ : Path a b) (τ φ : Path b a) :
     basedPathClass (σ.trans (τ.trans (υ.trans φ))) =
       basedPathClass (c.trans φ) * basedPathClass (υ.trans c.symm) *
         basedPathClass (c.trans τ) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (pathArrow τ ≫ (pathArrow υ ≫ pathArrow φ))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       ((pathArrow c ≫ pathArrow τ) ≫
@@ -43,8 +42,7 @@ theorem basedPathClass_firstCandidate_caseThree {a b : X} (c σ υ : Path a b) :
     basedPathClass (σ.trans υ.symm) =
       (basedPathClass (υ.trans c.symm))⁻¹ * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
-    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow υ) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       CategoryTheory.Groupoid.inv
@@ -57,8 +55,7 @@ theorem basedPathClass_secondCandidate_caseThree {a b : X} (c σ υ : Path a b)
       basedPathClass (c.trans τ) * basedPathClass (υ.trans c.symm) *
         basedPathClass (c.trans φ) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (pathArrow φ ≫ (pathArrow υ ≫ pathArrow τ))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       ((pathArrow c ≫ pathArrow φ) ≫
@@ -72,8 +69,7 @@ theorem basedPathClass_boundaryWord_caseFour {a b : X} (c σ : Path a b) (τ : P
       basedPathClass φ * basedPathClass (c.trans υ) *
         basedPathClass (c.trans (τ.trans c.symm)) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (pathArrow τ ≫ (pathArrow υ ≫ pathArrow φ))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       ((pathArrow c ≫
@@ -85,8 +81,7 @@ theorem basedPathClass_firstCandidate_caseFour {a b : X} (c σ : Path a b) (υ :
     basedPathClass (σ.trans υ) =
       basedPathClass (c.trans υ) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change pathArrow σ ≫ pathArrow υ =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       (pathArrow c ≫ pathArrow υ)
@@ -99,8 +94,7 @@ theorem basedPathClass_secondCandidate_caseFour {a b : X} (c σ : Path a b) (τ 
         (basedPathClass (c.trans (τ.trans c.symm)))⁻¹ *
         basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
-    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (CategoryTheory.Groupoid.inv (pathArrow τ) ≫
       (pathArrow υ ≫ CategoryTheory.Groupoid.inv (pathArrow φ)))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫

@@ -14,8 +14,8 @@ import all Mathlib.Algebra.Order.Monoid.Defs
 import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.MinMax
 import all Mathlib.Order.Notation

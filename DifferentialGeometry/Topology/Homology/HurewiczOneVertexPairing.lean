@@ -143,7 +143,7 @@ theorem hurewiczPairing_range_le_ker [PathConnectedSpace X] (x : X) :
     integralSingularBoundaryToCycles_coe, hurewiczPairing_boundary]
 
 def hurewiczPairingHomology [PathConnectedSpace X] (x : X) :
-    integralSingularHomology 1 X →+ Additive (Abelianization (FundamentalGroup X x)) :=
+    integralSingularHomology 1 X →+ Additive (Group.Abelianization (FundamentalGroup X x)) :=
   AddMonoidHom.mk' (fun y =>
     (Submodule.liftQ (LinearMap.range (integralSingularBoundaryToCycles 0 X))
       ((hurewiczPairing x).comp (Submodule.subtype (integralSingularCycles 0 X)))

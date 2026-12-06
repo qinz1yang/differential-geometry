@@ -160,7 +160,7 @@ theorem beltrami_eq_iff_oriented_conformal_gram
       L 1 + Complex.I * L Complex.I =
         beltramiCoefficient a b c * (L 1 - Complex.I * L Complex.I) := by
     rw [complexAntilinearPart, complexLinearPart, ← mul_div_assoc]
-    exact div_left_inj' (by norm_num : (2 : ℂ) ≠ 0)
+    exact div_left_inj₀ (by norm_num : (2 : ℂ) ≠ 0)
   rw [heq, beltrami_eq_iff_metric_columns ha hdet]
   exact metric_columns_iff_oriented_conformal_gram ha hdet (L 1) (L Complex.I)
 

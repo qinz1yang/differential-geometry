@@ -703,7 +703,6 @@ theorem lintegral_redDensity_le_one_of_compact_action_sublevel
   have hsub : (fun Z : E => lExp S T x Z τ) '' V ⊆ U := by rintro y ⟨Z, hZ, rfl⟩; exact hZ.2.2.2.1
   have haecover : U =ᵐ[volume] (fun Z : E => lExp S T x Z τ) '' V := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hmult, measure_eq_zero_iff_ae_notMem.mp hconj] with y hym hyc
-    apply propext
     constructor
     · intro hy
       obtain ⟨Z, hZ, hZy⟩ := hexists y hy

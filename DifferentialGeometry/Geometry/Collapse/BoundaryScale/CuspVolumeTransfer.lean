@@ -176,7 +176,7 @@ theorem CuspEmbedding.volume_transfer_of_pos (e : CuspEmbedding W g K δ X) (hδ
   have hKm : MeasurableSet KS := measurableSet_cuspAngleSet hS
   have hΨ : ContMDiffOn 𝓘(ℝ, E₃) W.model 1 (e.toFun ∘ cuspAngleParam) U :=
     (e.contMDiffOn.of_le (by exact_mod_cast Nat.le_add_left 1 K)).comp
-      ((contMDiffOn_cuspAngleParam.mono fun v hv => hv.1.le).of_le (by exact_mod_cast le_top))
+      ((contMDiffOn_cuspAngleParam.mono fun v hv => by exact hv.1.le).of_le (by exact_mod_cast le_top))
       fun v hv => cuspAngleParam_mem_cuspDomain hv.2
   have hinj : InjOn (e.toFun ∘ cuspAngleParam) KS := by
     intro v hv v' hv' h

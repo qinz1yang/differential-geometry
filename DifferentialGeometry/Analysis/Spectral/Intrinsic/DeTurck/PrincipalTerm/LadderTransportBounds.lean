@@ -165,7 +165,7 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
         simp
     | succ k ih =>
         intro T
-        rw [pow_succ', Module.End.mul_apply, ih, hL, oneMinusConnLapSmoothIter_succ]
+        rw [pow_succ', mul_apply_eq_comp, ih, hL, oneMinusConnLapSmoothIter_succ]
   have hLsa : ∀ X Y : SmoothCcTensor g 0 σ, inner ℝ (L X) Y = inner ℝ X (L Y) := by
     intro X Y
     rw [hL X, hL Y]

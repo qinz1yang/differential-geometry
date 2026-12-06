@@ -31,7 +31,7 @@ theorem inner_le_exp_of_ricci_lower
       -k * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v) :
     (S.base.metric b).inner x v v ≤
       Real.exp (2 * k * (b - a)) * (S.base.metric a).inner x v v := by
-  let _ : CompleteSpace ThreeSpace := FiniteDimensional.complete ℝ ThreeSpace
+  let _ : CompleteSpace ThreeSpace := FiniteDimensional.completeSpace ℝ ThreeSpace
   exact DifferentialGeometry.RicciFlow.metric_inner_le_exp_mul_of_ricci_lower_bound
     (I := ThreeModel) (M := M) S hS hab hcar hreg x v
     (fun t ht => by

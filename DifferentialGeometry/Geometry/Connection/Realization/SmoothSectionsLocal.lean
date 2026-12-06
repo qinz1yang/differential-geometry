@@ -61,7 +61,7 @@ theorem contMDiffAt_mvfderiv_apply
         (fun y => TotalSpace.mk' ℝ (E := _root_.Bundle.Trivial M ℝ) y (dα y (V y))) u :=
       ContMDiffOn.clm_bundle_apply (b := id) hα hV
     intro y hy
-    exact (contMDiffWithinAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
+    exact (contMDiffWithinAt_section_iff (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
   have hAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun y => mvfderiv (I := I) ftil y (V y)) x :=
     hpair.contMDiffAt (hu.mem_nhds hx)

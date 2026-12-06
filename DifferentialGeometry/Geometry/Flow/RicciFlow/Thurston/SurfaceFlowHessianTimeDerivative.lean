@@ -89,7 +89,7 @@ theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
           mvfderiv (I := I) (f t) x v * mvfderiv (I := I) (S.scalar t) x w -
           mvfderiv (I := I) (S.scalar t) x (gradFun (S.family.metric t) (f t) x) *
             (S.family.metric t).inner x v w) / 2) t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
   have hregN : (RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
     (RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg

@@ -21,8 +21,8 @@ theorem IsPosSemidef.abs_apply_le_mul_self_add_inv_mul_self
     |B x y| ≤ (η * B x x + η⁻¹ * B y y) / 2 := by
   have hp := hB.nonneg (η • x + y)
   have hm := hB.nonneg (η • x - y)
-  simp only [map_add, map_sub, map_smul, add_apply, sub_apply, smul_apply,
-    smul_eq_mul] at hp hm
+  simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply,
+    LinearMap.smul_apply, smul_eq_mul] at hp hm
   rw [show B y x = B x y from hB.eq y x] at hp hm
   apply (mul_le_mul_iff_right₀ hη).mp
   calc
@@ -47,7 +47,7 @@ theorem IsPosSemidef.abs_apply_sub_apply_le_energy
     (show (0 : ℝ) < 1 by norm_num)
   have hid : B x₁ x₂ - B y₁ y₂ = B x₁ (x₂ - y₂) + B x₂ (x₁ - y₁) -
       B (x₁ - y₁) (x₂ - y₂) := by
-    simp only [map_sub, sub_apply]
+    simp only [map_sub, LinearMap.sub_apply]
     rw [show B x₂ x₁ = B x₁ x₂ from hB.eq x₂ x₁,
       show B x₂ y₁ = B y₁ x₂ from hB.eq x₂ y₁]
     ring

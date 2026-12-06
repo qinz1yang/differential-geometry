@@ -1195,7 +1195,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     set O : Set (Fin n → ℝ) := {y | morseNorm n y < Real.sqrt (2 * c.ε) ∧
         morseNormalForm c.dp.hk (f p) y < c.fb - 3 * β / 2} with hO_def
     have hOo : IsOpen (c.dp.χ '' O) := by
-      rw [c.dp.χ.isOpen_image_iff_of_subset_source (fun y hy => hsrc y (hy.1.trans hrrm))]
+      rw [c.dp.χ.isOpen_image_iff_of_subset_source (fun y hy => by exact hsrc y (hy.1.trans hrrm))]
       exact (isOpen_morseNorm_lt _).inter
         (isOpen_lt (ModelField.contDiff_nf c.dp.hk (f p)).continuous continuous_const)
     have hmem : ∀ y : Fin n → ℝ, morseNorm n y < Real.sqrt (2 * c.ε) → x = c.dp.χ y →

@@ -69,7 +69,6 @@ theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
     apply derivWithin_congr_set
     filter_upwards [Ioi_mem_nhds hbc] with t ht
     have hbt : b < t := ht
-    apply propext
     change (a ≤ t ∧ t ≤ c) ↔ (b ≤ t ∧ t ≤ c)
     simp only [(hab.trans hbt).le, hbt.le, true_and]
   · have hsin : s ∈ Ioo a c := ⟨hab.trans_le hs.1, hlt⟩

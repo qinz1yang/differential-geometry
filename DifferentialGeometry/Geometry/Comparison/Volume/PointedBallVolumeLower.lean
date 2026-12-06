@@ -32,7 +32,7 @@ import all Mathlib.Algebra.Ring.Rat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.CompleteLattice.Basic
 import all Mathlib.Order.Filter.AtTopBot.Basic

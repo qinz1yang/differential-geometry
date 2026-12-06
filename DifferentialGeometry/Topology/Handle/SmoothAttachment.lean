@@ -18,8 +18,8 @@ open DifferentialGeometry.Topology.Manifold.Attachment (adjunctionLower_injectiv
 
 theorem continuousOn_toHalfSpace :
     ContinuousOn toHalfSpace {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0} := by
-  refine (Topology.IsInducing.subtypeVal
-    (t := {x : EuclideanSpace ℝ (Fin 3) | 0 ≤ x 0})).continuousOn_iff.mpr ?_
+  refine (Topology.IsEmbedding.subtypeVal
+    (p := fun x : EuclideanSpace ℝ (Fin 3) => 0 ≤ x 0)).isInducing.continuousOn_iff.mpr ?_
   exact continuousOn_id.congr fun v hv => toHalfSpace_val hv
 
 theorem contMDiffAt_toHalfSpace_comp {EN HN N : Type*} [NormedAddCommGroup EN]
@@ -33,8 +33,8 @@ theorem contMDiffAt_toHalfSpace_comp {EN HN N : Type*} [NormedAddCommGroup EN]
     exact toHalfSpace_val hx'
   rw [contMDiffAt_iff_target]
   refine ⟨?_, ?_⟩
-  · refine (Topology.IsInducing.subtypeVal
-      (t := {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0})).continuousAt_iff.mpr ?_
+  · refine (Topology.IsEmbedding.subtypeVal
+      (p := fun v : EuclideanSpace ℝ (Fin 3) => 0 ≤ v 0)).isInducing.continuousAt_iff.mpr ?_
     exact hg.continuousAt.congr heq.symm
   · simp only [extChartAt_self_eq]
     exact hg.congr_of_eventuallyEq heq

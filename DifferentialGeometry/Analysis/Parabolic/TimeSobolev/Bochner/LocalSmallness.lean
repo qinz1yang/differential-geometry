@@ -29,8 +29,8 @@ private theorem exists_pos_eLpNorm_two_Icc_lt {E : Type*} [NormedAddCommGroup E]
       _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal
         (hlength.trans (min_le_left _ _))
       _ ≤ η := by simpa only [ENNReal.ofReal_coe_nnreal] using hrη.le
-  have hnorm := hsmall (Icc s t) measurableSet_Icc hmeasure
-  rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc,
+  have hnorm := hsmall (Icc s t) measurableSet_Icc.nullMeasurableSet hmeasure
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hsub] at hnorm
   exact hnorm.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hε).2 (half_lt_self hε))
 

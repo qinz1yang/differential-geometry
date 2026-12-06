@@ -71,7 +71,7 @@ theorem riemannianEDistOf_eq_riemannianEDist
     (x y : M) :
     riemannianEDistOf (I := I) g x y = riemannianEDist I x y := by
   rw [edistOf_iInf (I := I) g x y]
-  rw [Manifold.riemannianEDist]
+  rw [Manifold.riemannianEDist_def]
   refine iInf_congr fun γ => ?_
   refine iInf_congr fun hγ => ?_
   refine lintegral_congr fun t => ?_

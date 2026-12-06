@@ -49,7 +49,7 @@ private theorem forward_unique_on_Ioo_of_complete_bounded_curvature_of_buffered_
       normSq0S (S₂.base.metric t) x 4 (S₂.base.rm04 t x) ≤ R₂)
     (hinit : S₁.base.metric a = S₂.base.metric a) :
     ∀ t ∈ Ioo a b, S₁.base.metric t = S₂.base.metric t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hsub : Icc a b ⊆ Icc a₀ b := fun _ ht => ⟨hbuffer.le.trans ht.1, ht.2⟩
   have hsubreg : Ioc a b ⊆ Ioc a₀ b := fun _ ht => ⟨hbuffer.trans ht.1, ht.2⟩
   have hcarrier₂' : Icc a b ⊆ D₂.carrier := hsub.trans hcarrier₂

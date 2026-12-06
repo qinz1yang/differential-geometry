@@ -19,7 +19,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.DedekindDomain.Basic
@@ -54,7 +54,7 @@ private theorem rm04_eq_zero_of_image_finrank_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hzero : Module.finrank ℝ (curvatureOperatorImageAt g x
       (metricAlgebraicCurvatureTensorAt g x)) = 0) : metricRm04At g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply DimensionThree.metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero g x hdim
   let _ : FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
@@ -82,7 +82,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_line [ConnectedSpace M]
       ENNReal.ofReal |s - t|) (x : M) :
     Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
       (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hb : b ∈ Icc a b := ⟨hab.le, le_rfl⟩
   have hle (y : M) :
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) y

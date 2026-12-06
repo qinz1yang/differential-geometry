@@ -44,7 +44,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -550,15 +550,15 @@ lemma contract_chartBasis_contMDiffOn
   intro x₀ hx₀
   refine ContMDiffWithinAt.mono ?_ (Set.subset_univ _)
   refine ContMDiffAt.contMDiffWithinAt ?_
-  rw [Bundle.contMDiffAt_section (F := TensorRSModel 0 s ℝ E)
+  rw [Bundle.contMDiffAt_section_iff (F := TensorRSModel 0 s ℝ E)
     (E := fun z : M => TensorRSSpace 0 s I z)]
   have hV_at := (hV_on x₀ hx₀).contMDiffAt
     ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
   have hX_at := (hX_on x₀ hx₀).contMDiffAt
     ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
-  have hV' := (Bundle.contMDiffAt_section (F := TensorRSModel 0 (s + 1) ℝ E)
+  have hV' := (Bundle.contMDiffAt_section_iff (F := TensorRSModel 0 (s + 1) ℝ E)
     (E := fun z : M => TensorRSSpace 0 (s + 1) I z) x₀).mp hV_at
-  have hX' := (Bundle.contMDiffAt_section (F := E) (E := TangentSpace I) x₀).mp hX_at
+  have hX' := (Bundle.contMDiffAt_section_iff (F := E) (E := TangentSpace I) x₀).mp hX_at
   have h_combine :
       ContMDiffAt I 𝓘(ℝ, TensorRSModel 0 s ℝ E) ∞
         (fun b : M => modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s

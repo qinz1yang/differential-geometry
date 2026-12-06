@@ -326,10 +326,10 @@ theorem segmentBall_vol_rel_of_ricciBoundedBelowOn
                   Set.indicator_of_mem hrt,
                   Set.indicator_of_mem hrS]
               · rw [Set.indicator_of_notMem
-                    (fun h => hrt ((hball r).mp h.2)),
+                    (fun h => by exact hrt ((hball r).mp h.2)),
                   Set.indicator_of_notMem hrt]
             · rw [Set.indicator_of_notMem
-                  (fun h => hrS (hseg.mpr h.1))]
+                  (fun h => by exact hrS (hseg.mpr h.1))]
               by_cases hrt : r ∈
                   Set.Iio (⟨t, ht⟩ : Set.Ioi (0 : ℝ))
               · rw [Set.indicator_of_mem hrt,

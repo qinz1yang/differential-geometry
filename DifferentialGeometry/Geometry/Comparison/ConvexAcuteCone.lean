@@ -441,7 +441,7 @@ private theorem exists_mem_of_acute_unit
     intro u
     rw [hKdef]
     simp [Submodule.mem_map_equiv]
-  have hKclosed : IsClosed (K : Set E) := K.closed_of_finiteDimensional
+  have hKclosed : IsClosed (K : Set E) := K.isClosed_of_finiteDimensional
   have hKmem : ∀ y' ∈ maxSliceLocus I C ∩ (P ∩ Q), (Φ.symm y' : E) ∈ K := by
     rintro y' ⟨hy'N, hy'P, hy'Q⟩
     obtain ⟨⟨-, hchart⟩, -⟩ := hPQ (Set.mk_mem_prod hyP hy'Q)

@@ -103,7 +103,7 @@ theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentS
     exact Measure.addHaar_sphere (modelHaar (E := E)) (0 : E) R
   have hlevel_zero : (modelHaar (E := E)) level = 0 := by
     change b.addHaar level = 0
-    rw [← Module.Basis.det_smul_addHaar b b', Measure.smul_apply,
+    rw [← Module.Basis.det_smul_addHaar b b', smul_apply,
       hlevel_map, smul_zero]
   have hmeasure (t : Real) (ht : 0 < t) :
       μ {v | q v < t} =

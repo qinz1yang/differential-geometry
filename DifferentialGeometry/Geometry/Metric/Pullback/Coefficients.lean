@@ -73,7 +73,7 @@ theorem contDiffOn_pullback_metric_coefficients (g : SmoothRiemannianMetric I M)
   have hB := hG.clm_bundle_bilinearComp
     (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
     (U₄ := Bundle.Trivial M V) (U₅ := Bundle.Trivial M V) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
+  have h := (contMDiffAt_totalSpace_iff.mp hB).2.contDiffAt
   refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [] with y
   ext v w

@@ -25,11 +25,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem chartChristoffelContraction_eq_koszulVec (g : SmoothRiemannianMetric I M) (α : M)
     (v : E) :
-    have : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     chartChristoffelContraction g α v v (extChartAt I α α) =
       koszulVec (g.isCoercive_chartInner α (mem_extChartAt_target α))
         (fderiv ℝ (g.chartInner α) (extChartAt I α α)) v v := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h := congrArg Prod.snd
     (ContMDiffRiemannianMetric.geodesicSpray_eq_geodesicVectorField g
       (⟨α, v⟩ : TangentBundle I M))
@@ -53,7 +53,7 @@ theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
     (hd' : HasDerivAt γ' (-(raisedKoszulOp (pullbackMetricCoefficients g F (γ t))
       (fderiv ℝ (pullbackMetricCoefficients g F) (γ t)) (γ' t) (γ' t))) t) :
     HasGeodesicEquationAt g (fun s => F (γ s)) t := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set α : M := F (γ t) with hα
   set e := extChartAt I α with he
   set U' : Set E := U ∩ F ⁻¹' e.source with hU'

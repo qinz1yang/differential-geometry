@@ -142,7 +142,7 @@ theorem exists_uniform_metric_equivalence_on_closed_interval_of_curvature_bound
       normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ R) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t ∈ Icc a b,
       MetricUniformEquivalentOn (I := I) univ (S.base.metric a) (S.base.metric t) C := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt R
   have hA : 0 ≤ A := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   let C : ℝ := Real.exp (2 * A * (b - a))

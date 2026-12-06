@@ -38,7 +38,7 @@ theorem continuous_regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hB : Continuous B := continuous_const.mul hjet.snd.norm
   have hlength (γ : regularContractibleLoop E M) :
       riemannianCurveLength g (fun t : ℝ => γ.val.val (t : loopCircle)) 0 1 ≤ B γ := by
-    simpa only [B, NNReal.coe_mul, coe_nnnorm] using
+    simpa only [B, NNReal.coe_mul, coe_nnNorm] using
       loop_arclength_le_of_riemannian_lipschitz g (hCr γ.val)
   apply continuous_iff_continuousAt.mpr
   intro γ₀

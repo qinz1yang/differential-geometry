@@ -50,7 +50,7 @@ theorem exists_contMDiffMetric_of_contDiffOn_bilinearField
     exact NormedSpace.isVonNBounded_of_isBounded ℝ
       ((hc.isBounded_le 1).subset (fun v hv => show B x.1 v v ≤ 1 from le_of_lt hv))
   · intro x₀
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     have hb : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) n
         (fun x : U => B x.1) := by
       exact hB.contMDiffOn.comp_contMDiff (contMDiff_subtype_val (I := 𝓘(ℝ, E)) (U := U))

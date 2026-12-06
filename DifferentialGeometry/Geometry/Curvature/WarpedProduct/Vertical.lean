@@ -38,7 +38,7 @@ private theorem vertical_metric_identity
       mvfderiv J (fun y => h.inner y (U y) (W y)) x (V x) -
         h.inner x (V x) ((leviCivitaConnection h) W x (U x)) -
         h.inner x (_root_.VectorField.mlieBracket J U V x) (W x) = 0 := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hfirst := (leviCivitaConnection_isMetricCompatible h).mvfderiv_inner
     (U x) V.mdifferentiableAt W.mdifferentiableAt
   have hsecond := (leviCivitaConnection_isMetricCompatible h).mvfderiv_inner
@@ -130,8 +130,8 @@ private theorem vertical_second_derivative
         (leviCivitaConnection h) (fun y => (leviCivitaConnection h) W y (V y)) p.2 (U p.2) -
           (h.inner p.2 (V p.2) (W p.2) *
             g.inner p.1 (gradFun g f p.1) (gradFun g f p.1)) • U p.2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let C := leviCivitaConnection (g.warpedProduct h f hf hpos)
   let A := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) U
   let G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -251,8 +251,8 @@ theorem metricRm04StandardAt_warpedProduct_vertical
           h.inner p.2 t u +
         (h.inner p.2 u w * g.inner p.1 (gradFun g f p.1) (gradFun g f p.1)) *
           h.inner p.2 t v) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨U, hU⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
     (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) p.2 u
   obtain ⟨V, hV⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)

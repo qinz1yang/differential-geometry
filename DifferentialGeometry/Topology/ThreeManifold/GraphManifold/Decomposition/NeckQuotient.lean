@@ -81,7 +81,7 @@ private theorem exists_handleLift {Φ : EuclideanSpace ℝ (Fin 2) × ℝ → Eu
   · have himm := (isSmoothEmbedding_closedCell_inclusion 1).isImmersion.isImmersionAt (Ψ₁ q)
     refine (ContMDiffAt.iff_comp_isImmersionAt (f := Ψ₁) (x := q) himm).mpr
       ⟨?_, hs₁.congr_of_eventuallyEq hev₁⟩
-    exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr
+    exact Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
       (hs₁.continuousAt.congr hev₁.symm)
   · have himm := (isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
       (n := ∞)).isImmersion.isImmersionAt (Ψ₂ q)

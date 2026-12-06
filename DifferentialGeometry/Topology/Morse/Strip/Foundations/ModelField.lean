@@ -171,8 +171,8 @@ theorem posPart_modelDesc (y : Fin n → ℝ) : posPart hk (modelDesc k y) = -po
 theorem contDiff_modelDesc : ContDiff ℝ ∞ (modelDesc (n := n) k) := by
   refine contDiff_pi.2 fun i => ?_
   by_cases h : i.val < k
-  · simp only [modelDesc, h, ite_true]; exact contDiff_apply ℝ ℝ i
-  · simp only [modelDesc, h, ite_false]; exact (contDiff_apply ℝ ℝ i).neg
+  · simp only [modelDesc, h, ite_true]; exact contDiff_apply ℝ (fun _ => ℝ) i
+  · simp only [modelDesc, h, ite_false]; exact (contDiff_apply ℝ (fun _ => ℝ) i).neg
 
 theorem modelDesc_zero : modelDesc k (0 : Fin n → ℝ) = 0 := by
   ext i; simp [modelDesc]

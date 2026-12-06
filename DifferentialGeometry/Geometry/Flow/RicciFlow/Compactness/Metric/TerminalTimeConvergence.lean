@@ -40,7 +40,7 @@ theorem metricCPConvergenceOn_at_terminal_times_of_finite_ricci_bounds
       metricDerivNorm q (g s) (g t) R x ≤ L * |s - t|)
     (hconv : ∀ t ∈ Ico 0 b, MetricCPConvergenceOn V N (fun i => (S i).base.metric t) (g t) R) :
     MetricCPConvergenceOn V N (fun i => (S i).base.metric (age i)) (g b) R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨B, hB, hbound⟩ := exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
     U hU R N T Λ K hT hΛ hK A hA
   exact metricCPConvergenceOn_at_terminal_times_of_time_lipschitz

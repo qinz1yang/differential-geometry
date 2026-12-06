@@ -53,7 +53,7 @@ theorem familyInner_contMDiff
         (contMDiff_tangent_section_comp_inclusion (le_iSup U i) Z)
     intro x
     have hat := htotal x
-    rw [contMDiffAt_totalSpace] at hat
+    rw [contMDiffAt_totalSpace_iff] at hat
     simp only [familyInner_on U g heq]
     simpa using! hat.2
   have hscalar : ContMDiff I 𝓘(ℝ) ∞ (fun x => familyInner U g x (Y x) (Z x)) := by
@@ -62,7 +62,7 @@ theorem familyInner_contMDiff
     exact contMDiffAt_of_comp_inclusion (I := I) (U := U i) (V := ⨆ i, U i)
       (le_iSup U i) _ ⟨x.val, hi⟩ (hlocal i).contMDiffAt
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with y
   rfl

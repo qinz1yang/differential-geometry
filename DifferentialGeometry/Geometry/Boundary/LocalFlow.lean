@@ -210,7 +210,7 @@ private theorem exists_inward_localFlow_of_model_strong
       have hwmap : MapsTo (fun s ↦ Φ (w, s)) (Ioo (-ε₀) ε₀) Ω :=
         fun u hu => hΦΩ₀ ⟨hWV₀ hw, hu⟩
       have heqOn := DifferentialGeometry.Analysis.ODE.Flow.orbit_unique_on hΩ
-        ((hg.mono (fun z hz => hz.1.2)).of_le (by norm_num)) htI hzcurve hwcurve hzmap heq
+        ((hg.mono (fun z hz => by exact hz.1.2)).of_le (by norm_num)) htI hzcurve hwcurve hzmap heq
       have hzeroeq := heqOn h0
       simpa only [hzero₀ z (hWV₀ hz), hzero₀ w (hWV₀ hw)] using hzeroeq
   · intro z hz s hs t ht
@@ -250,7 +250,7 @@ private theorem exists_inward_localFlow_of_model_strong
         have hinit : Φ (Φ (z, s), (0 : ℝ)) = Φ (z, s + 0) := by
           rw [hzero₀ (Φ (z, s)) haV, add_zero]
         have heqI := DifferentialGeometry.Analysis.ODE.Flow.orbit_unique_on hΩ
-          ((hg.mono (fun z hz => hz.1.2)).of_le (by norm_num)) h0ε hcurve₁ hcurve₂ hmap₁ hinit
+          ((hg.mono (fun z hz => by exact hz.1.2)).of_le (by norm_num)) h0ε hcurve₁ hcurve₂ hmap₁ hinit
         exact heqI ⟨by linarith [ht.1], htlt⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -313,7 +313,7 @@ theorem exists_inward_localFlow
         simpa only [c, extChartAt_source] using hy.1)
     have hmap : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, E × ℝ) ∞
         (fun z : M × ℝ ↦ (c z.1, z.2)) (V ×ˢ Ico 0 ε) :=
-      (hc.comp contMDiffOn_fst (fun z hz ↦ hz.1)).prodMk_space contMDiffOn_snd
+      (hc.comp contMDiffOn_fst Set.mapsTo_fst_prod).prodMk_space contMDiffOn_snd
     exact (contMDiffOn_extChartAt_symm x.1).comp
       (hΨ.contMDiffOn.comp hmap (fun z hz ↦ ⟨hz.1.2, by
         exact ⟨by linarith [hz.2.1], hz.2.2⟩⟩))
@@ -419,7 +419,7 @@ theorem exists_boundary_local_flow
         simpa only [c, extChartAt_source] using hy.1)
     have hmap : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, E × ℝ) ∞
         (fun z : M × ℝ ↦ (c z.1, z.2)) (V ×ˢ Icc 0 ε) :=
-      (hc.comp contMDiffOn_fst (fun z hz ↦ hz.1)).prodMk_space
+      (hc.comp contMDiffOn_fst Set.mapsTo_fst_prod).prodMk_space
         contMDiffOn_snd
     exact (contMDiffOn_extChartAt_symm x.1).comp
       (hΨ.contMDiffOn.comp hmap (fun z hz ↦ ⟨hOK hz.1.2, by

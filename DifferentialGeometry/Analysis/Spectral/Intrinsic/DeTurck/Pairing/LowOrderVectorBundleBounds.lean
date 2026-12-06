@@ -70,10 +70,10 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_lowOrderVectorBundle : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 private local instance instCompleteSpaceE_linearTerms : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 lemma mul_mul_mul_mul_mul_comm (c v i p : ℝ) :
     c * (v * p) * (i * p) = (c * v * i) * (p * p) := by

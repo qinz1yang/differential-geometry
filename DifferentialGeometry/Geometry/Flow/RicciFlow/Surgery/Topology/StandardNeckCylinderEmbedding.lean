@@ -173,7 +173,7 @@ private def satCylCoordFun (q : ↥satBand) : Fin 4 → ℝ :=
 
 private theorem contMDiff_satCylCoordFun :
     ContMDiff ((𝓡 2).prod 𝓘(ℝ)) 𝓘(ℝ, Fin 4 → ℝ) ∞ satCylCoordFun := by
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   refine Fin.lastCases ?_ ?_ i
   · simp only [satCylCoordFun, snocR_last]
@@ -243,7 +243,7 @@ private theorem contMDiff_satInitCoord :
         (fun i : Fin 3 => (z.1 : FourSpace).ofLp i.castSucc)) :=
     ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 3)).symm :
       (Fin 3 → ℝ) →L[ℝ] ThreeSpace).contMDiff.comp <|
-      contMDiff_pi_space.mpr fun i =>
+      contMDiff_pi_module_iff.mpr fun i =>
         ((EuclideanSpace.proj i.castSucc).contMDiff).comp
           (contMDiff_coe_sphere (n := 3) (E := FourSpace))
   refine hE.congr ?_

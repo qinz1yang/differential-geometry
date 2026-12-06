@@ -139,7 +139,7 @@ theorem diskRegularizerPotential_eq_kernel_integral {κ : ℂ → ℝ}
   have himage_support : HasCompactSupport (fun w : ℂ => κ w * diskImageLogKernel w z) := by
     refine hc.mono ?_
     intro w
-    contrapose!
+    contrapose
     intro hw
     simp [hw]
   have himage : Integrable (fun w : ℂ => κ w * diskImageLogKernel w z) :=

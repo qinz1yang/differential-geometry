@@ -310,7 +310,7 @@ private theorem exists_lCost_time_upper_support_exponential_of_ancient_of_innerP
       (∀ u, lCost F.S 0 p q ((c + Real.exp u * (b - c)) ^ 2) ≤ phi u) ∧
       HasDerivAt phi ((b - c) * d) 0 ∧
       -(3 * lCost F.S 0 p q (b ^ 2)) / b ≤ d := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   obtain ⟨alpha, halpha, hstart, hend, hgeo, hcost⟩ :=
@@ -424,7 +424,7 @@ theorem exists_lCost_time_upper_support_exponential_of_ancient
       (∀ u, lCost F.S 0 p q ((c + Real.exp u * (b - c)) ^ 2) ≤ phi u) ∧
       HasDerivAt phi ((b - c) * d) 0 ∧
       -(3 * lCost F.S 0 p q (b ^ 2)) / b ≤ d := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
   let J := I.transContinuousLinearEquiv e
   let Phi : F.M ≃ₘ⟮I, J⟯ F.M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I F.M e
@@ -497,7 +497,7 @@ private theorem ancient_metric_inner_antitone
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x : F.M) (v : TangentSpace I x) :
     AntitoneOn (fun t ↦ (F.S.base.metric t).inner x v v) (Iic 0) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro s hs t ht hst
   have hRic : ∀ r ∈ Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
       0 ≤ F.S.ricciAt r y (vec2 w w) := by
@@ -596,7 +596,7 @@ private theorem ancient_sqrt_lCost_le_mul_of_le
       (1 + (Real.sqrt (2 * a) * Real.sqrt 3 / (2 * a)) *
         Real.sqrt (b - a) * Real.sqrt 2) *
         Real.sqrt (lCost F.S 0 p q (b ^ 2)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
     exact ⟨finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric t) x
@@ -683,7 +683,7 @@ private theorem ancient_scalar_le_of_time_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {s t : ℝ} (hst : s ≤ t) (ht : t < 0) (q : F.M) :
     F.S.scalar s q ≤ F.S.scalar t q := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨r, hr, x, hx⟩ := hF.notFlat
     exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric r) x
@@ -730,7 +730,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
     a ^ 3 * lCost F.S 0 p q (b ^ 2) ≤ b ^ 3 * lCost F.S 0 p q (a ^ 2) := by
   rcases hab.eq_or_lt with rfl | hab
   · exact le_rfl
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   have hb : 0 < b := ha.trans hab
@@ -824,7 +824,7 @@ private theorem ancient_lCost_mul_cube_le_of_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     a ^ 3 * lCost F.S 0 p q (b ^ 2) ≤ b ^ 3 * lCost F.S 0 p q (a ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
   let J := I.transContinuousLinearEquiv e
   let Phi : F.M ≃ₘ⟮I, J⟯ F.M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I F.M e
@@ -936,7 +936,7 @@ private theorem ancient_redLength_continuousOn_time
     ContinuousOn (fun tau ↦ redLength F.S 0 p q tau) (Ioi 0) := by
   have hcost : ContinuousOn (fun tau ↦ lCost F.S 0 p q tau) (Ioi 0) := by
     have hcomp := (ancient_lCost_continuousOn F hF p q).comp
-      Real.continuous_sqrt.continuousOn (fun t ht ↦ Real.sqrt_pos.mpr ht)
+      Real.continuous_sqrt.continuousOn (fun t (ht : t ∈ Ioi (0 : ℝ)) ↦ Real.sqrt_pos.mpr ht)
     apply hcomp.congr
     intro t ht
     have htpos : 0 < t := ht
@@ -989,7 +989,7 @@ private theorem ancient_cube_mul_lCost_le_of_le
       filter_upwards [hupper', hpos'] with r hr hrpos
       exact mul_le_mul_of_nonneg_left hr (pow_nonneg hrpos.le 3)
     · convert! ((hasDerivAt_id t).pow 3).mul hderiv using 1
-      all_goals norm_num
+      norm_num
     · rw [htouch]
       have htd := (div_le_iff₀ htpos).mp hbound
       have hp := mul_le_mul_of_nonneg_left htd (sq_nonneg t)

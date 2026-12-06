@@ -244,7 +244,7 @@ theorem TriangleRegularBaseFundamentalGroup.quotient_symm_trans_cancel {X : Type
 def TriangleRegularBaseFundamentalGroup.basedLoop {X : Type*} [TopologicalSpace X] {o : X}
     (F : ∀ x, Path.Homotopic.Quotient o x) {x y : X} (p : Path.Homotopic.Quotient x y) :
     FundamentalGroup X o :=
-  ((F x).trans p).trans (F y).symm
+  FundamentalGroup.fromPath (((F x).trans p).trans (F y).symm)
 
 @[simp]
 theorem TriangleRegularBaseFundamentalGroup.basedLoop_refl {X : Type*} [TopologicalSpace X]
@@ -257,8 +257,10 @@ theorem TriangleRegularBaseFundamentalGroup.basedLoop_trans {X : Type*} [Topolog
     {o x y z : X} (F : ∀ x, Path.Homotopic.Quotient o x) (p : Path.Homotopic.Quotient x y)
     (q : Path.Homotopic.Quotient y z) : TriangleRegularBaseFundamentalGroup.basedLoop F (p.trans q) = TriangleRegularBaseFundamentalGroup.basedLoop F q * TriangleRegularBaseFundamentalGroup.basedLoop F p :=
   by
-  simp only [TriangleRegularBaseFundamentalGroup.basedLoop, FundamentalGroup.mul_def, Path.Homotopic.Quotient.trans_assoc,
-    quotient_symm_trans_cancel]
+  apply CategoryTheory.End.ext
+  change ((F x).trans (p.trans q)).trans (F z).symm =
+    (((F x).trans p).trans (F y).symm).trans (((F y).trans q).trans (F z).symm)
+  simp only [Path.Homotopic.Quotient.trans_assoc, quotient_symm_trans_cancel]
 
 theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalSpace X]
     {G : Type*} [Group G] (D : FundamentalGroupVanKampen.TwoOpenCover X)
@@ -281,21 +283,24 @@ theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalS
     let l' : Path (D.baseChart i) (D.baseChart i) :=
       FundamentalGroupVanKampen.pathIn l (D.base_mem_chart i) (D.base_mem_chart i) hl
     have hmap :
-      (Path.Homotopic.Quotient.mk l').map
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(D.chart i, X)) =
+      FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(D.chart i, X))
+          (D.baseChart i) (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk l')) =
         TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p) := by
+      apply CategoryTheory.End.ext
       change
         Path.Homotopic.Quotient.mk (l'.map continuous_subtype_val) =
-          TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p)
+          ((F x).trans (Path.Homotopic.Quotient.mk p)).trans (F y).symm
       rw [show l'.map continuous_subtype_val = l from
           FundamentalGroupVanKampen.pathIn_map _ _ _ _]
       rfl
     cases i with
     | false =>
-      have h := DFunLike.congr_fun hU (Path.Homotopic.Quotient.mk l')
+      have h := DFunLike.congr_fun hU
+        (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk l') : D.UGroup)
       exact (congrArg f hmap).symm.trans (h.trans (congrArg g hmap))
     | true =>
-      have h := DFunLike.congr_fun hV (Path.Homotopic.Quotient.mk l')
+      have h := DFunLike.congr_fun hV
+        (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk l') : D.VGroup)
       exact (congrArg f hmap).symm.trans (h.trans (congrArg g hmap))
   have hall :
     ∀ {x y : X} (q : Path.Homotopic.Quotient x y),
@@ -317,12 +322,12 @@ theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalS
     simp only [F, D.pathTo_base, Path.Homotopic.Quotient.mk_refl]
   have hsymm : (Path.Homotopic.Quotient.refl D.base).symm = Path.Homotopic.Quotient.refl D.base :=
     by
-    change (1 : FundamentalGroup X D.base)⁻¹ = 1
-    exact inv_one
+    change (1 : FundamentalGroup X D.base)⁻¹.asHom = (1 : FundamentalGroup X D.base).asHom
+    rw [inv_one]
   apply MonoidHom.ext
   intro q
   simpa only [TriangleRegularBaseFundamentalGroup.basedLoop, hbase,
-    Path.Homotopic.Quotient.refl_trans, hsymm, Path.Homotopic.Quotient.trans_refl] using hall q
+    Path.Homotopic.Quotient.refl_trans, hsymm, Path.Homotopic.Quotient.trans_refl] using hall q.toPath
 
 theorem fundamentalGroup_eq_one_of_path {X : Type*} [TopologicalSpace X] {x y : X} (p : Path x y)
     (hx : ∀ g : FundamentalGroup X x, g = 1) (g : FundamentalGroup X y) : g = 1 := by
@@ -350,11 +355,11 @@ theorem SphereHomology.twoOpenCover_fundamentalGroup_eq_one {X : Type*} [Topolog
     apply D.hom_ext
     · ext a
       have ha : a = 1 := Subsingleton.elim _ _
-      change D.inclusionHomU a = 1
+      change (D.inclusionHomU a).asHom = (1 : FundamentalGroup X D.base).asHom
       rw [ha, map_one]
     · ext a
       have ha : a = 1 := Subsingleton.elim _ _
-      change D.inclusionHomV a = 1
+      change (D.inclusionHomV a).asHom = (1 : FundamentalGroup X D.base).asHom
       rw [ha, map_one]
   exact DFunLike.congr_fun h g
 

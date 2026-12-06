@@ -30,7 +30,7 @@ lemma contMDiffWithinAt_clm_of_pointwise
     (ContinuousLinearEquiv.piRing (Fin d))
   rw [← id_comp A, ← e₂.symm_comp_self]
   exact e₂.symm.contDiff.contMDiff.contMDiffAt.comp_contMDiffWithinAt _
-    (contMDiffWithinAt_pi_space.mpr fun _ => h _)
+    (contMDiffWithinAt_pi_module_iff.mpr fun _ => h _)
 
 lemma contMDiffAt_clm_of_pointwise
     {A : X → (F₁ →L[𝕜] F₂)} {x : X}

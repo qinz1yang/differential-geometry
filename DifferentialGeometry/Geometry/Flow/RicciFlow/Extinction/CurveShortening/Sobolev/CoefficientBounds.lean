@@ -1651,7 +1651,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   rw [← tensorHsCongrL_ccTensorToHs g₀
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ)), ← hbase,
     ← map_sub, tensorHsCongrL_apply, norm_tensorHsCongr]
-  simpa only [NNReal.coe_mul, NNReal.coe_max, NNReal.coe_one, coe_nnnorm, mul_assoc]
+  simpa only [NNReal.coe_mul, NNReal.coe_max, NNReal.coe_one, coe_nnNorm, mul_assoc]
     using hbound
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion

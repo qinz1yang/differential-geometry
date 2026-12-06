@@ -170,7 +170,7 @@ theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
         (S.base.metric (T - p.2 ^ 2)).inner (F p)
           (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
           (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)) q := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     have h := htotal.2
     change ContMDiffAt J (modelWithCornersSelf Real Real) ∞
       (fun p : E × Real ↦

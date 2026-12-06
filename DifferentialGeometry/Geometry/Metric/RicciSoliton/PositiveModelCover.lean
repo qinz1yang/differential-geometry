@@ -41,7 +41,7 @@ private theorem normalizedGradientRicciSoliton_potential_eq_one_of_compact_of_fi
         (1 / 2 : Real) * (g.inner x v v * g.inner x w w -
           g.inner x v w * g.inner x v w)) :
     ∀ x : M, f x = 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : NeZero (Module.finrank Real E) := ⟨by omega⟩
   have hscalar : ∀ x : M,
       metricScalarAt (I := I) (M := M) g x = 1 := by

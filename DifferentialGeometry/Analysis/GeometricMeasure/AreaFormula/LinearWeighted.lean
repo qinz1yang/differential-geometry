@@ -30,7 +30,7 @@ theorem measurePreserving_linearMap_normDet_smul
     (LinearMap.isClosedEmbedding_of_injective hker).measurableEmbedding
   refine ⟨hemb.measurable, ?_⟩
   ext s hs
-  rw [Measure.map_apply hemb.measurable hs, Measure.smul_apply,
+  rw [Measure.map_apply hemb.measurable hs, smul_apply,
     Measure.restrict_apply hs]
   simp only [smul_eq_mul]
   rw [← L.euclideanHausdorffMeasure_image (L ⁻¹' s)]

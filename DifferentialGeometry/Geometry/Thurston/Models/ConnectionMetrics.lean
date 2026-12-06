@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
 @[expose] public section
 
@@ -1156,10 +1157,8 @@ theorem connectionInner_reflect (m : ConnectionModel) :
       connectionInner m.base ((-1 : ℝ) • m.form) (L p) (L v) (L w) =
         connectionInner m.base m.form p v w := by
   cases m
-  all_goals first
-    | exact ⟨ContinuousLinearEquiv.refl ℝ _, fun p v w => by
-        simp only [ConnectionModel.form, FibreConnection.smul_zero']; rfl⟩
-    | skip
+  all_goals try exact ⟨ContinuousLinearEquiv.refl ℝ _, fun p v w => by
+      simp only [ConnectionModel.form, FibreConnection.smul_zero']; rfl⟩
   · refine ⟨diagonalEquiv 1 (-1) 1 one_ne_zero (by norm_num) one_ne_zero, fun p v w => ?_⟩
     simp [connectionInner, connectionCoframe, ConnectionModel.base, ConnectionModel.form,
       BaseCoframe.flat, FibreConnection.nil, Fin.sum_univ_three]

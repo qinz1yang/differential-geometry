@@ -38,7 +38,7 @@ theorem DiskSmoothUpToBoundary.exists_within_speed_bound
     uniqueDiffOn_convex (convex_closedBall (0 : ℂ) 1) ⟨0, by
       rw [interior_closedBall (0 : ℂ) (by norm_num : (1 : ℝ) ≠ 0)]
       exact Metric.mem_ball_self (by norm_num)⟩
-  have hcomplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hcomplete : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hquad : Continuous (metricTimeBundleQuad (fun _ : ℝ => g) ({0} : Set ℝ)) :=
     (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp continuous_snd
   obtain ⟨L, hL, hbound⟩ := exists_sqrt_inner_mfderivWithin_le_of_isCompact
@@ -55,7 +55,7 @@ theorem DiskSmoothUpToBoundary.exists_lipschitz
     (hu : DiskSmoothUpToBoundary (E := E) u) :
     ∃ L : ℝ≥0, ∀ z w : closedDisk,
       riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w := by
-  have hcomplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hcomplete : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hud : UniqueMDiffOn 𝓘(ℝ, ℂ) (Metric.closedBall (0 : ℂ) 1) :=
     fun z hz => diskClosedBall_uniqueMDiffWithinAt ⟨z, hz⟩
   obtain ⟨C, hC⟩ := exists_compact_convex_source_riemannian_lipschitz

@@ -34,6 +34,7 @@ theorem ClosedChainOrientedRowsSource.zero_eq_ratio {K : ℕ}
       ((S.chain.toStageChainWithPlanes.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (S.chain.toStageChainWithPlanes.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 := by
   unfold ClosedChainOrientedRowsSource.zero StageChainWithPlanes.E
+  generalize S.chain.toChain.E z = e
   rfl
 
 def ClosedChainOrientedRowsSource.zeroDomainExitOfExits {K : ℕ}

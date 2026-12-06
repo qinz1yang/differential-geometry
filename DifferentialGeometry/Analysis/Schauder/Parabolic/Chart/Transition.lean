@@ -112,7 +112,7 @@ theorem exists_chart_transition_lower_jet_gauge_bound
         (parabolicEuclideanChartRepresentation I delta u)
   rw [eParabolicC2HolderGaugeWithLowerJetsOn_congr_of_eqOn_open
     (isOpen_parabolicCylinder isOpen_univ hOverlapOpen)
-    (fun p hp ↦ ⟨Set.mem_univ p.time, hsOverlap hp.2⟩)
+    (fun p hp ↦ by exact ⟨Set.mem_univ p.time, hsOverlap hp.2⟩)
     (parabolicEuclideanChartRepresentation_eq_parabolicSpatialPullback_chartTransitionEuclid
       gamma delta u Set.univ) beta]
   exact hpull hmap hu
@@ -286,7 +286,7 @@ theorem isBoundedParabolicC2HolderOn_chart_transition_of_nested_balls
       (parabolicEuclideanChartRepresentation I delta u) := by
     apply IsBoundedParabolicC2HolderOn.mono
       (R := parabolicCylinder J (Metric.ball sourceCenter R))
-      (fun p hp ↦ ⟨hp.1, hrRsubset hp.2⟩)
+      (fun p hp ↦ by exact ⟨hp.1, hrRsubset hp.2⟩)
     exact hsource
   have hOverlapOpen : IsOpen
       (chartOverlapEuclid (I := I) (M := M) gamma delta) :=
@@ -314,7 +314,7 @@ theorem isBoundedParabolicC2HolderOn_chart_transition_of_nested_balls
       (parabolicEuclideanChartRepresentation I gamma u) := by
     apply isParabolicC2On_congr_of_eqOn_open
       (isOpen_parabolicCylinder isOpen_univ hOverlapOpen)
-      (fun p hp ↦ ⟨Set.mem_univ p.time, hsOverlap hp.2⟩)
+      (fun p hp ↦ by exact ⟨Set.mem_univ p.time, hsOverlap hp.2⟩)
       (parabolicEuclideanChartRepresentation_eq_parabolicSpatialPullback_chartTransitionEuclid
         gamma delta u Set.univ).symm
     exact hpullC2

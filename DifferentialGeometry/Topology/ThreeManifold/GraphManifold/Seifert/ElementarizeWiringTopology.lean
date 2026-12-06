@@ -287,7 +287,8 @@ theorem exists_isBoundaryPoint_mem_component (hUc : IsClosed (U : Set C.Carrier)
   refine ⟨y, ?_, ?_⟩
   · exact (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (x := y)).mp hyb
   · exact image_val_subset_component (F := F) (D := D)
-      isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _)
+      isPreconnected_connectedComponentIn
+      (connectedComponentIn_subset {z : U | portHeight F D z ≤ D.level 0} x)
       (mem_connectedComponentIn hx) (mem_connectedComponentIn (val_mem_lowSet.mpr hx))
       ⟨y, hyC, rfl⟩
 

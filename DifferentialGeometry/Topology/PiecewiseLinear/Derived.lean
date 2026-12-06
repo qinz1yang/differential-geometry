@@ -340,7 +340,7 @@ theorem eq_zero_of_sum_smul_eq_zero {d : Finset (Finset E)} (hd : IsFlag K d) (h
     have hab₀ : a s₀ / W = b s₀ / W := mul_right_cancel₀ hpos.ne' hkey
     have hms₀ : m s₀ = 0 := by
       rw [← hab s₀, sub_eq_zero]
-      exact (div_left_inj' hWpos.ne').mp hab₀
+      exact (div_left_inj₀ hWpos.ne').mp hab₀
     exact absurd hms₀ (Finset.mem_filter.mp hs₀).2
 
 theorem affineIndependent_image [DecidableEq E] {d : Finset (Finset E)} (hd : IsFlag K d)

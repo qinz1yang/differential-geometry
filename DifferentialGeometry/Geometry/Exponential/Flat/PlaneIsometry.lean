@@ -64,7 +64,7 @@ theorem linearIsometryEquiv_eq_refl_of_fixed_vector (hV : finrank ℝ V = 2) (L 
     have h0 : inner ℝ v (w₀ : V) = 0 :=
       (Submodule.mem_orthogonal_singleton_iff_inner_right).mp w₀.2
     rw [← hLv, LinearIsometryEquiv.inner_map_map, h0]
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' w₀ hw₀ne).mp hK ⟨L w₀, hLK⟩
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' w₀ hw₀ne).mp hK ⟨L w₀, hLK⟩
   have hc' : L (w₀ : V) = c • (w₀ : V) := by
     have := congrArg Subtype.val hc
     simpa using this.symm

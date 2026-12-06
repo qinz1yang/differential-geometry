@@ -84,7 +84,7 @@ theorem timeResponse_norm_le
   apply (timeOpL2_norm_le A hA (fun t => J (L f t))
     (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable (L f)))
     (C * ‖f‖₊) (hC f)).trans_eq
-  simp only [NNReal.coe_mul, coe_nnnorm]
+  simp only [NNReal.coe_mul, coe_nnNorm]
   ring
 
 theorem exists_fixed_timeResponse

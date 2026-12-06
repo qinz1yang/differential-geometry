@@ -19,8 +19,8 @@ theorem finrank_tensorProduct_abelianization_fundamentalGroup_of_isSphereTwoTime
     {F : ConnectedClosedOrientedManifold.{u} 3} (hF : isSphereTwoTimesCircleFactor F)
     (x : F.Carrier) :
     Module.finrank ℚ (ℚ ⊗[ℤ] Additive
-      (Abelianization (FundamentalGroup F.Carrier x))) = 1 := by
-  have e : Abelianization (FundamentalGroup F.Carrier x) ≃* Multiplicative ℤ :=
+      (Group.Abelianization (FundamentalGroup F.Carrier x))) = 1 := by
+  have e : Group.Abelianization (FundamentalGroup F.Carrier x) ≃* Multiplicative ℤ :=
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x
       (chosenPoint F)).abelianizationCongr).trans
       (abelianization_fundamentalGroup_of_isSphereTwoTimesCircleFactor hF).some
@@ -32,16 +32,16 @@ theorem finrank_tensorProduct_abelianization_fundamentalGroup_of_isSphereTwoTime
 theorem finrank_tensorProduct_abelianization_fundamentalGroup_finiteConnectedSum_append
     (L K : List (ConnectedClosedOrientedManifold.{u} 3))
     (hK : ∀ F ∈ K, isSphereTwoTimesCircleFactor F)
-    (hfin : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup
+    (hfin : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup
       (finiteConnectedSum L).Carrier (chosenPoint (finiteConnectedSum L)))))) :
-    Module.finrank ℚ (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup
+    Module.finrank ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup
         (finiteConnectedSum (L ++ K)).Carrier
         (chosenPoint (finiteConnectedSum (L ++ K)))))) =
-      Module.finrank ℚ (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup
+      Module.finrank ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup
         (finiteConnectedSum L).Carrier (chosenPoint (finiteConnectedSum L))))) + K.length := by
-  have e : Abelianization (FundamentalGroup (finiteConnectedSum (L ++ K)).Carrier
+  have e : Group.Abelianization (FundamentalGroup (finiteConnectedSum (L ++ K)).Carrier
       (chosenPoint (finiteConnectedSum (L ++ K)))) ≃*
-      Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
+      Group.Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
         (chosenPoint (finiteConnectedSum L))) × (Fin K.length → Multiplicative ℤ) :=
     (abelianization_fundamentalGroup_finiteConnectedSum_append L K).some.trans
       ((MulEquiv.refl _).prodCongr
@@ -51,24 +51,24 @@ theorem finrank_tensorProduct_abelianization_fundamentalGroup_finiteConnectedSum
     (AddEquiv.toIntLinearEquiv (MulEquiv.toAdditive e))).finrank_eq
   rw [h]
   exact DifferentialGeometry.Algebra.Module.finrank_tensorProduct_prod_fin_int
-    (Additive (Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
+    (Additive (Group.Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
       (chosenPoint (finiteConnectedSum L))))) K.length
 
 def RationalFiniteAbelianizationFundamentalGroupClosedThreeManifold : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3) (p : M.Carrier),
-    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup M.Carrier p)))
+    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup M.Carrier p)))
 
 theorem rationalFiniteAbelianizationFundamentalGroupClosedThreeManifold_of_finitelyGenerated
     (h : FinitelyGeneratedAbelianizationFundamentalGroupClosedThreeManifold.{u}) :
     RationalFiniteAbelianizationFundamentalGroupClosedThreeManifold.{u} :=
   fun M p => Module.Finite.base_change (R := ℤ) (A := ℚ)
-    (M := Additive (Abelianization (FundamentalGroup M.Carrier p))) (h := h M p)
+    (M := Additive (Group.Abelianization (FundamentalGroup M.Carrier p))) (h := h M p)
 
 theorem rationalFiniteAbelianizationFundamentalGroupClosedThreeManifold_of_finitelyGeneratedFundamentalGroup
     (h : FinitelyGeneratedFundamentalGroupClosedThreeManifold.{u}) :
     RationalFiniteAbelianizationFundamentalGroupClosedThreeManifold.{u} :=
   fun M p => Module.Finite.base_change (R := ℤ) (A := ℚ)
-    (M := Additive (Abelianization (FundamentalGroup M.Carrier p)))
+    (M := Additive (Group.Abelianization (FundamentalGroup M.Carrier p)))
     (h := moduleFinite_int_additive_abelianization_of_fg (h M p))
 
 private theorem forall_mem_cons_cons_of_isSphereTwoTimesCircleFactor

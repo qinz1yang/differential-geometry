@@ -170,7 +170,7 @@ private theorem tendsto_pullback_inner_self
     Tendsto (fun k => (X.obj (subseq k)).metric.inner (Φ.map k x)
       (mfderiv I I (Φ.map k) x v) (mfderiv I I (Φ.map k) x v)) atTop
         (𝓝 (L.metric.inner x v v)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hv : 0 ≤ L.metric.inner x v v := by
     by_cases h : v = 0
     · simp only [h, map_zero, le_refl]

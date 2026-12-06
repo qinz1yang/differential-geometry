@@ -53,7 +53,7 @@ theorem exists_contMDiffOn_extension_across_product_boundary
     exact φ.contMDiffOn_toFun
   have hfc : ContMDiffOn 𝓘(ℝ, F × ℝ) I ∞ (f ∘ φ.invFun)
       (A ∩ (univ ×ˢ Ici (0 : ℝ))) := by
-    apply hf.comp (hφi.mono (fun _ hx => hx.1.1))
+    apply hf.comp (hφi.mono (fun _ hx => by exact hx.1.1))
     intro x hx
     exact ⟨hx.1.2, hx.2⟩
   obtain ⟨W, hW, hpW, hWA, g, hg, heq⟩ :=

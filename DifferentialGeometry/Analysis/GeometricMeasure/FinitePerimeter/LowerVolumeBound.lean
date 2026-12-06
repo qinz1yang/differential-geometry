@@ -17,6 +17,8 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.Calculus.Monotone
 
 public section
 
@@ -653,7 +655,7 @@ private theorem eLpNorm_le_const_mul_integral_fderiv : ∀ (n : ℕ), 0 < n → 
     have hInt : Integrable (fun y => ‖fderiv ℝ v y‖) volume :=
       hcont.integrable_of_hasCompactSupport hsupp
     have hnorm : eLpNorm (fderiv ℝ v) 1 volume = ENNReal.ofReal (∫ y, ‖fderiv ℝ v y‖) := by
-      rw [eLpNorm_one_eq_lintegral_enorm hDv.aestronglyMeasurable,
+      rw [eLpNorm_one_eq_lintegral_eNorm hDv.aestronglyMeasurable,
         ofReal_integral_eq_lintegral_ofReal hInt (ae_of_all _ fun y => norm_nonneg _)]
       simp only [ofReal_norm]
     rw [hp_eq]
@@ -1254,7 +1256,7 @@ private theorem ball_volume_rpow_le_of_isoperimetric : ∀ (n : ℕ), ∃ c : �
     have hlow : volume (G ∩ Metric.ball x s) ^ ((n : ℝ) / (n + 1)) ≤
         eLpNorm (G.indicator ζ) ((n + 1 : ℝ≥0∞) / n) volume := by
       have h1 := eLpNorm_indicator_const' (c := (1 : ℝ)) hGs hVs.ne' hp0
-      rw [hpa, enorm_one, one_mul] at h1
+      rw [hpa, eNorm_one, one_mul] at h1
       rw [← h1]
       refine eLpNorm_mono (aestronglyMeasurable_const.indicator₀ hGs) fun y ↦ ?_
       by_cases hy : y ∈ G ∩ Metric.ball x s
@@ -1270,8 +1272,7 @@ private theorem ball_volume_rpow_le_of_isoperimetric : ∀ (n : ℕ), ∃ c : �
   have hcont : Tendsto V (𝓝[<] ρ) (𝓝 (V ρ)) :=
     hderiv.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hslope : Tendsto (fun s ↦ (V ρ - V s) / (ρ - s)) (𝓝[<] ρ) (𝓝 d) :=
-    ((hasDerivAt_iff_tendsto_slope.1 hderiv).mono_left
-      (nhdsWithin_mono _ fun s (hs : s < ρ) ↦ hs.ne)).congr fun s ↦ by
+    ((hasDerivAt_iff_tendsto_slope.1 hderiv).mono_left (nhdsLT_le_nhdsNE ρ)).congr fun s ↦ by
         rw [slope_comm, slope_def_field]
   change V ρ ^ ((n : ℝ) / (n + 1)) ≤ c * ((μ (Metric.ball x ρ)).toReal + d)
   refine le_of_tendsto_of_tendsto (hcont.rpow_const (Or.inl hVρ.ne'))

@@ -341,7 +341,7 @@ theorem lReducedJacobian_deriv_le0
     have hc : ContMDiffAt (modelWithCornersSelf Real Real)
         (modelWithCornersSelf Real Real) 8 (fun r : Real ↦ r / b) s :=
       (contMDiff_id.div_const b).contMDiffAt
-    rw [Bundle.contMDiffAt_totalSpace] at hsec ⊢
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hsec ⊢
     refine ⟨hsec.1, ?_⟩
     let e := trivializationAt E (TangentSpace I) (alpha s)
     apply (hc.smul hsec.2).congr_of_eventuallyEq

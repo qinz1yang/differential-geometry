@@ -309,7 +309,7 @@ theorem IsOpenTopologicalCell.exists_local_chart
   let S : Set E := W ∩ A
   let V : Set (EuclideanSpace ℝ (Fin 2)) := Ψ '' S
   have hV : IsOpen V := hΨo W hW
-  have hbij : BijOn Ψ S V := (hΨi.mono fun y hy => hy.2).bijOn_image
+  have hbij : BijOn Ψ S V := (hΨi.mono fun y hy => by exact hy.2).bijOn_image
   let f : S → V := fun s => ⟨Ψ s.1, ⟨s.1, s.2, rfl⟩⟩
   have hVball : V ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
     rintro _ ⟨y, hyS, rfl⟩

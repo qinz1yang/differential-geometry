@@ -781,7 +781,7 @@ theorem tensorComponentWeakRHS_wkpNorm_le
     MemWkp.add (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''_open
       h12_mem hnG3_mem
   have h_enorm_negOne : ‖(-1 : ℝ)‖ₑ = 1 := by
-    rw [show (-1 : ℝ) = -(1 : ℝ) from rfl, enorm_neg, enorm_one]
+    rw [show (-1 : ℝ) = -(1 : ℝ) from rfl, eNorm_neg, eNorm_one]
   have hnG2_norm : iteratedWeakSobolevNorm (d := dimE) m 2 (fun y => -G2 y) Ω'' =
       iteratedWeakSobolevNorm (d := dimE) m 2 G2 Ω'' := by
     rw [show (fun y => -G2 y) = (fun y => (-1 : ℝ) * G2 y) by funext y; ring,

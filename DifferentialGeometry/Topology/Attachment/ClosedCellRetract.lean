@@ -21,12 +21,12 @@ def closedBallCenter (E : Type u) [NormedAddCommGroup E] :
 def closedBallRadialStep (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (t : I) (x : {x : E | ‖x‖ ≤ 1}) : {x : E | ‖x‖ ≤ 1} :=
   ⟨(1 - (t : ℝ)) • (x : E), by
-    have ht₀ : 0 ≤ 1 - (t : ℝ) := unitInterval.one_minus_nonneg t
+    have ht₀ : 0 ≤ 1 - (t : ℝ) := unitInterval.one_sub_nonneg t
     have hnorm : ‖(1 - (t : ℝ)) • (x : E)‖ = (1 - (t : ℝ)) * ‖(x : E)‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]
     change ‖(1 - (t : ℝ)) • (x : E)‖ ≤ 1
     rw [hnorm]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (unitInterval.one_minus_le_one t)).trans x.2⟩
+    exact (mul_le_of_le_one_left (norm_nonneg _) (unitInterval.one_sub_le_one t)).trans x.2⟩
 
 @[simp]
 theorem closedBallRadialStep_zero (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,7 +49,7 @@ theorem closedBallRadialStep_center (E : Type u) [NormedAddCommGroup E] [NormedS
 theorem closedBallRadialStep_norm (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (t : I) (x : {x : E | ‖x‖ ≤ 1}) :
     ‖(closedBallRadialStep E t x : E)‖ = (1 - (t : ℝ)) * ‖(x : E)‖ := by
-  simp [closedBallRadialStep, norm_smul, Real.norm_eq_abs, unitInterval.one_minus_nonneg t]
+  simp [closedBallRadialStep, norm_smul, Real.norm_eq_abs, unitInterval.one_sub_nonneg t]
 
 theorem continuous_closedBallRadialStep (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     Continuous (fun p : I × {x : E | ‖x‖ ≤ 1} => closedBallRadialStep E p.1 p.2) := by
@@ -58,13 +58,13 @@ theorem continuous_closedBallRadialStep (E : Type u) [NormedAddCommGroup E] [Nor
       (continuous_subtype_val.comp continuous_snd))
     (by
       intro p
-      have ht₀ : 0 ≤ 1 - (p.1 : ℝ) := unitInterval.one_minus_nonneg p.1
+      have ht₀ : 0 ≤ 1 - (p.1 : ℝ) := unitInterval.one_sub_nonneg p.1
       have hnorm : ‖(1 - (p.1 : ℝ)) • (p.2 : E)‖ =
           (1 - (p.1 : ℝ)) * ‖(p.2 : E)‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]
       simpa using hnorm.trans_le
         ((mul_le_of_le_one_left (norm_nonneg _)
-          (unitInterval.one_minus_le_one p.1)).trans p.2.2))
+          (unitInterval.one_sub_le_one p.1)).trans p.2.2))
 
 theorem continuous_closedBallRadialStep_left (E : Type u) [NormedAddCommGroup E]
     [NormedSpace ℝ E] (t : I) : Continuous (closedBallRadialStep E t) :=

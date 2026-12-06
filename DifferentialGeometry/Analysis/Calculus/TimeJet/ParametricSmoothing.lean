@@ -107,7 +107,7 @@ theorem continuousOn_iteratedDerivWithin_iteratedDeriv_of_jet_equation [Complete
         ((S ×ˢ V) ×ˢ Icc a b) (S ×ˢ Icc a b ×ˢ V) :=
       fun q hq => ⟨hq.1.1, hq.2, hq.1.2⟩
     apply ContinuousOn.prodMk
-    · exact (hσ.comp (by fun_prop) (fun q hq => hq.1.1)).add (by fun_prop)
+    · exact (hσ.comp (by fun_prop) (fun q hq => by exact hq.1.1)).add (by fun_prop)
     apply ContinuousOn.prodMk (by fun_prop)
     exact continuousOn_pi.mpr fun i => (hjets i.val).comp hperm hmaps
   have huΩ (n : ℕ) (q : P × ℝ) (hq : q ∈ S ×ˢ V) (t : ℝ)
@@ -148,7 +148,7 @@ theorem continuousOn_iteratedDerivWithin_iteratedDeriv_of_jet_equation [Complete
     exact hd
   let Fproj : ScalarState F j → F := fun v => v.2.2 ⟨j, by omega⟩
   have hproj : ContDiffOn ℝ ∞ Fproj (Ωn j) := by
-    exact ((contDiff_apply ℝ F (⟨j, by omega⟩ : Fin (3 + j))).comp
+    exact ((contDiff_apply ℝ (fun _ => F) (⟨j, by omega⟩ : Fin (3 + j))).comp
       (contDiff_snd.comp contDiff_snd)).contDiffOn
   have hh := continuousOn_iteratedDerivWithin_of_smooth_lifts
     (X := ScalarState F) (next := fun n => n + 2) π (scalarTimeLift Φ) Ωn hΩn

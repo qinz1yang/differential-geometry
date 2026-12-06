@@ -119,7 +119,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] {U : Set M₁}
 
-def traceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+noncomputable def traceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) :
     Set (Set M₂) :=

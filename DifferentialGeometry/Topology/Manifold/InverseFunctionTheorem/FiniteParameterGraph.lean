@@ -31,8 +31,8 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_slice_bijective_two
       (mfderiv 𝓘(ℝ, P) I (fun w => alpha (w, b)) z)) :
     IsLocalDiffeomorphAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) 2
       (fun q : P × ℝ => (alpha q, q.2)) (z, b) := by
-  let _ : CompleteSpace P := FiniteDimensional.complete ℝ P
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace P := FiniteDimensional.completeSpace ℝ P
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let J := 𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)
   let K := I.prod 𝓘(ℝ, ℝ)
   let F : P × ℝ → M × ℝ := fun q => (alpha q, q.2)
@@ -86,7 +86,7 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
     alpha (0, b) = q ∧
       IsLocalDiffeomorphAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) 2
         (fun z : P × ℝ => (alpha z, z.2)) (0, b) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hcenter : alpha (0, b) = q := by
     have hh := hexp.self_of_nhds
     have hzero : (show TangentSpace I q from B (0 : P)) =

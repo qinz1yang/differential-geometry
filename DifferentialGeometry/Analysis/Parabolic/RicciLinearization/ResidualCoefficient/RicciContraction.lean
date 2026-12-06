@@ -201,7 +201,7 @@ theorem ricciContractionKernelBilin_homSection_contMDiff (g₀ : SmoothRiemannia
               (riemannSec (leviCivitaConnection (I := I) g₀) V0 p W x))) :=
     contMDiff_const.mul (hs1.add hs2)
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change ricciContractionKernelBilin (I := I) g₀ S y (p y) (q y) (V0 y) (W y) =

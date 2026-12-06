@@ -78,7 +78,7 @@ theorem exists_diffeomorph_graph_of_positive_tangent_sectional_curvature
       dsimp only [z]
       rw [map_sub, hvw, sub_self]
     rw [hAz] at hp
-    let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+    let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     have hzero := Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent
       (g.prod (euclideanMetric (E := ℝ))) (e p) 0
       (mfderiv I (J.prod 𝓘(ℝ)) e p uT) (by
@@ -105,7 +105,7 @@ theorem exists_diffeomorph_graph_of_nonzero_tangent_sectional_curvature
   let _ : LocallyPathConnectedSpace M :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hproj (p : M) : Function.Injective
       ((ContinuousLinearMap.fst ℝ F ℝ).comp (mfderiv I (J.prod 𝓘(ℝ)) e p)) := by
     let A : E →L[ℝ] F × ℝ := mfderiv I (J.prod 𝓘(ℝ)) e p

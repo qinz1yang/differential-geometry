@@ -365,7 +365,7 @@ def overlapDomain {X : Type u} (n : ℕ)
     (φ : CellBoundary n → X) : Set (CellInterior n) :=
   cellInteriorMap n φ ⁻¹' (outer n φ ∩ inner n φ)
 
-abbrev shellInterval := Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)
+noncomputable abbrev shellInterval := Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)
 
 theorem overlapDomain_norm_lower {X : Type u} (n : ℕ)
     (φ : CellBoundary n → X) (d : overlapDomain n φ) :

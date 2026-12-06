@@ -343,8 +343,8 @@ theorem sliceLocalization_of_hdistC {Lp Ls : ℕ → ℝ} (hR : ∀ᶠ n in atTo
   intro Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hT0 : 0 < T := by linarith
-  filter_upwards [hdistC φ hφ Dw T K hDw hT0 hK htr, hφt.eventually hR,
-    hφt.eventually (hLp.eventually_ge_atTop 0), hφt.eventually (hgap Dd)]
+  filter_upwards [hdistC φ hφ Dw T K hDw hT0 hK htr, hφt hR,
+    hφt (hLp.eventually_ge_atTop 0), hφt (hgap Dd)]
     with n hn hRn hLpn hgapn
   intro x₁ hx₁ v hav hvt hv tr₁ w hw
   have hvT : (σ n : ℝ) - T / R n ≤ v := by
@@ -405,7 +405,7 @@ theorem hgood_slice_of_localization {Cg : ℝ} {Ls : ℕ → ℝ} (hR : ∀ n, 0
   intro Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   filter_upwards [hloc Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr,
-    hφt.eventually (hL.eventually_ge_atTop (max T 1))] with n hn hLn
+    hφt (hL.eventually_ge_atTop (max T 1))] with n hn hLn
   intro x₁ hx₁ v hav hvt hv tr₁ w hw hCg
   have hRn := hR n
   have hL1 : 1 ≤ L n := le_trans (le_max_right _ _) hLn

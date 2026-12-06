@@ -35,8 +35,8 @@ theorem canonicalFlowMap_prod
       (f.comp ContMDiffMap.fst + k.comp ContMDiffMap.snd) σ
       (RiemannianMetricComplete.prod hg hh) (gradientRicciSoliton_prod hsolg hsolh) s x =
       (canonicalFlowMap g f σ hg hsolg s x.1, canonicalFlowMap h k σ hh hsolh s x.2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   let u := f.comp ContMDiffMap.fst + k.comp ContMDiffMap.snd
   let V := fun q : M × N => gradFun (g.prod h) u q
   have hcurve : IsMIntegralCurve

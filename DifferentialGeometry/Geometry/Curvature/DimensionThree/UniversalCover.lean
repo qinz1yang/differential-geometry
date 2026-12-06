@@ -26,7 +26,7 @@ theorem metricCurvatureOperatorRankAt_lifted_eq
     (hdim : Module.finrank ℝ E = 3) :
     metricCurvatureOperatorRankAt (liftedMetric (I := I) g) x' hdim =
       metricCurvatureOperatorRankAt g (proj x') hdim := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [DifferentialGeometry.Geometry.universalCover_liftedMetric_eq_localPull (I := I) (M := M) g]
   exact metricCurvatureOperatorRankAt_localPull g (proj : UniversalCover M → M)
     (proj_localDiffeo (I := I) (M := M)) x' hdim hdim

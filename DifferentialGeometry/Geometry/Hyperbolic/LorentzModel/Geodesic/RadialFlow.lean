@@ -21,12 +21,12 @@ variable {n : ℕ}
 private theorem contMDiff_upper_val (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, LorVec n) r
       (fun y : HUpper n => y.val) := by
-  apply contMDiff_pi_space.mpr
+  apply contMDiff_pi_module_iff.mpr
   intro i
   cases i with
   | inl j =>
       have hc : ContDiff ℝ r (fun v : EuclideanSpace ℝ (Fin n) => v j) :=
-        (contDiff_apply ℝ ℝ j).comp
+        (contDiff_apply ℝ (fun _ => ℝ) j).comp
           (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).contDiff
       exact hc.contMDiff.comp
         (Hyperboloid.contMDiff_space.comp (Hyperboloid.hUpperDiffeomorph n r).contMDiff)
@@ -46,7 +46,7 @@ private theorem contMDiff_upper_of_val {r : ℕ∞ω} (f : M → HUpper n)
     ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) r f := by
   have hcoords : ContMDiff I 𝓘(ℝ, Fin n → ℝ) r
       (fun y => fun j : Fin n => (f y).val (Sum.inl j)) :=
-    contMDiff_pi_space.mpr fun j => contMDiff_pi_space.mp hf (Sum.inl j)
+    contMDiff_pi_module_iff.mpr fun j => contMDiff_pi_module_iff.mp hf (Sum.inl j)
   have hs := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).symm.contDiff.contMDiff.comp hcoords
   have h := (Hyperboloid.hUpperDiffeomorph n r).symm.contMDiff.comp
     (Hyperboloid.contMDiff_ofSpace.comp hs)
@@ -65,8 +65,8 @@ private theorem contMDiff_lorB {r : ℕ∞ω} {f g : M → LorVec n}
     ContMDiff I 𝓘(ℝ, ℝ) r (fun y => lorB (f y) (g y)) := by
   unfold lorB sdot tc
   exact (ContMDiff.sum fun j _ =>
-    (contMDiff_pi_space.mp hf (Sum.inl j)).mul (contMDiff_pi_space.mp hg (Sum.inl j))).sub
-      ((contMDiff_pi_space.mp hf (Sum.inr 0)).mul (contMDiff_pi_space.mp hg (Sum.inr 0)))
+    (contMDiff_pi_module_iff.mp hf (Sum.inl j)).mul (contMDiff_pi_module_iff.mp hg (Sum.inl j))).sub
+      ((contMDiff_pi_module_iff.mp hf (Sum.inr 0)).mul (contMDiff_pi_module_iff.mp hg (Sum.inr 0)))
 
 private theorem contMDiff_planeProject {r : ℕ∞ω} (ξ η : BoundaryH n) {f : M → LorVec n}
     (hf : ContMDiff I 𝓘(ℝ, LorVec n) r f) :

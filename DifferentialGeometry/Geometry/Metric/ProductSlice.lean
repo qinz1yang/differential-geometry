@@ -92,7 +92,7 @@ noncomputable def SmoothRiemannianMetric.sliceFst
           (mfderiv I (I.prod J) f x (W x))) := by
       intro x
       have hx := htotal x
-      rw [contMDiffAt_totalSpace] at hx
+      rw [contMDiffAt_totalSpace_iff] at hx
       simpa using hx.2
     have hderiv (x : M) (u : TangentSpace I x) :
         mfderiv I (I.prod J) f x u = (u, 0) := by
@@ -109,7 +109,7 @@ noncomputable def SmoothRiemannianMetric.sliceFst
       rw [sliceFstInner_apply, hderiv, hderiv]
       rfl
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine hsmooth.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with z
     rfl

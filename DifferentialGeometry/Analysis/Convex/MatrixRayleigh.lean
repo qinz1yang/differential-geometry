@@ -992,7 +992,7 @@ theorem euclideanMatrixSymmetrization_diag_eigenvalues₀ (ν : Fin 3 → ℝ) (
     ext i j
     dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
     by_cases h : i = j
-    · simp [h, matrixToEuclidean, Matrix.diagonal]
+    · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
       ring
     · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
   have hchar : (euclideanMatrixSymmetrization

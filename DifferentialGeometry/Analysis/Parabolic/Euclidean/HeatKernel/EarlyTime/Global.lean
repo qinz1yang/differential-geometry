@@ -329,7 +329,7 @@ theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
           ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
       ∫⁻ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
         ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
-      enorm_integral_le_lintegral_enorm _
+      eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ z in (⋃ k : ℕ, shellCylinder t x k), q z
         ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_mono_set (earlySlab_sub ht x)
@@ -340,7 +340,7 @@ theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
     _ ≤ ∑' k : ℕ,
         nearHeatC V * C *
           ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
-      exact ENNReal.tsum_le_tsum (shellMass_le ht htT f x hsrc)
+      exact tsum_le_tsum (shellMass_le ht htT f x hsrc)
     _ = earlyHeatC V * C := by
       rw [ENNReal.tsum_mul_left]
       unfold earlyHeatC shellSeries

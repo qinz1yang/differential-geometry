@@ -43,7 +43,7 @@ protected theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPo
       exact ⟨y, hyO, interior_subset hyint, hyP⟩
     · rintro x ⟨hxP, hxc⟩
       rw [frontier_eq_closure_inter_closure]
-      exact ⟨subset_closure hxP, closure_mono (fun y hy => hy.2) hxc⟩
+      exact ⟨subset_closure hxP, closure_mono (fun y hy => by exact hy.2) hxc⟩
   rw [heq]
   exact hP.inter (hΔ.closure_sdiff hP)
 

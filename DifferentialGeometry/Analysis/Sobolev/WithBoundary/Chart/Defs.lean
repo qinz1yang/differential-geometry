@@ -333,9 +333,8 @@ theorem wkpNormChart_add_le
       wkpNormChart (n := n) (M := M) k p u +
         wkpNormChart (n := n) (M := M) k p v := by
   unfold wkpNormChart
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
-  intro α
+  rw [← tsum_add]
+  refine tsum_le_tsum fun α => ?_
   rw [chartPushed_add]
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace_add_le
     (d := n) hp

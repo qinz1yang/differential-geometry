@@ -23,9 +23,9 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Data.Finsupp.SMulWithZero
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -84,7 +84,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 
 section NormedLinearizedKoszulCovector
@@ -96,7 +96,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def ccTensorRetagMetric (g' : SmoothRiemannianMetric I M) {g : SmoothRiemannianMetric I M}
     (S : SmoothCcTensor g 0 2) : SmoothCcTensor g' 0 2 :=
@@ -245,7 +245,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 variable (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
 
@@ -732,7 +732,7 @@ private lemma continuousAt_leviCivita_toFun_slice
           ((extChartAt I x).symm q.2) (Φ (((extChartAt I x).symm q.2), q.1)))
         (s₀, xhat) :=
       (hcomp (s₀, xhat) hq₀U).contMDiffAt (hUopen.mem_nhds hq₀U)
-    rw [Bundle.contMDiffAt_totalSpace] at hcompAt
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hcompAt
     have hfib : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
         (fun q : ℝ × E =>
           (trivializationAt E (TangentSpace I) ((extChartAt I x).symm xhat)

@@ -42,6 +42,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import Mathlib.Analysis.Normed.Module.HahnBanach
 
 public section
 

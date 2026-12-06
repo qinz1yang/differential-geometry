@@ -183,7 +183,7 @@ theorem contMDiff_diffeomorphList_univ_diagonal (d : ι → ℝ → Diffeomorph 
         diffeomorphList d (Finset.univ : Finset ι).toList (fun _ ↦ q.1) q.2) := by
   have hdiag : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ι → ℝ) ∞
       (fun q : ℝ × M ↦ (fun _ : ι ↦ q.1 : ι → ℝ)) := by
-    rw [contMDiff_pi_space]
+    rw [contMDiff_pi_module_iff]
     exact fun _ ↦ contMDiff_fst
   exact (contMDiff_diffeomorphList d hd _).comp (hdiag.prodMk contMDiff_snd)
 
@@ -195,7 +195,7 @@ theorem contMDiff_diffeomorphList_univ_diagonal_symm (d : ι → ℝ → Diffeom
         (diffeomorphList d (Finset.univ : Finset ι).toList (fun _ ↦ q.1)).symm q.2) := by
   have hdiag : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ι → ℝ) ∞
       (fun q : ℝ × M ↦ (fun _ : ι ↦ q.1 : ι → ℝ)) := by
-    rw [contMDiff_pi_space]
+    rw [contMDiff_pi_module_iff]
     exact fun _ ↦ contMDiff_fst
   exact (contMDiff_diffeomorphList_symm d hdi _).comp (hdiag.prodMk contMDiff_snd)
 

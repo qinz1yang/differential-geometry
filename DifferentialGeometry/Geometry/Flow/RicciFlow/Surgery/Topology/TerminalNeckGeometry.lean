@@ -29,8 +29,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Order.Notation
@@ -273,7 +273,7 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
         {t : DifferentialGeometry.Topology.symmetricOpenInterval col.radius | (t : ℝ) < 0} := by
       have hind : Topology.IsInducing (Subtype.val :
           DifferentialGeometry.Topology.symmetricOpenInterval col.radius → ℝ) :=
-        Topology.IsInducing.subtypeVal
+        Topology.IsEmbedding.subtypeVal.isInducing
       apply hind.isPreconnected_image.mp
       convert (isPreconnected_Ioo : IsPreconnected (Ioo (-col.radius) (0 : ℝ))) using 1
       ext r

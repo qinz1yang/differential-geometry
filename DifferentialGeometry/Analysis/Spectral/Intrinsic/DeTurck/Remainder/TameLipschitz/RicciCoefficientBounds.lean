@@ -86,7 +86,7 @@ lemma covariantJetCoeffSum_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetr
   nlinarith [hadd, hR, hL]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in

@@ -66,7 +66,7 @@ theorem loopBallAnnulus_end (b : Bool) (θ : Circle) :
       norm_num [GraphManifold.latitudeHeight,iccEnd]
     rw [he]
     convert hp.symm using 1
-    all_goals norm_num
+    norm_num
 
 theorem loopBallArcBase_end (b : Bool) : loopBallArcBase (iccEnd b) = loopBaseCorner b (0,0) := by
   have hs : (0,0) ∈ rimBox 2 := by constructor <;> norm_num

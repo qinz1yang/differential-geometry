@@ -41,14 +41,14 @@ theorem childCore_nonempty (c : ConnectedComponents Q.Carrier) : Nonempty (E.Chi
   exact ⟨⟨x, hx⟩⟩
 
 theorem childCore_connected (c : ConnectedComponents Q.Carrier) : ConnectedSpace (E.ChildCore c) := by
-  apply isConnected_iff_connectedSpace.mp
+  apply (isConnected_iff_connectedSpace
+    (s := {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c})).mp
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
   have he : {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c} =
       connectedComponent x := by
     ext y
     rw [← hx]
     exact ConnectedComponents.coe_eq_coe'
-  change IsConnected {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c}
   rw [he]
   exact isConnected_connectedComponent
 

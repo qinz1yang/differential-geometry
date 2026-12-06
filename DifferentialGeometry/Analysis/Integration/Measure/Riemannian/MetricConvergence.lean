@@ -55,7 +55,7 @@ private theorem eventually_riemannianVolumeDensity_le
       (fun _ => 0) l s) :
     ∀ᶠ i in l, ∀ x ∈ s,
       riemannianVolumeDensity g (gs i) x ≤ Real.sqrt ((2 : ℝ) ^ Module.finrank ℝ E) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := by dsimp only [n]; positivity
   have hδ : 0 < 1 / (n + 1) := by positivity

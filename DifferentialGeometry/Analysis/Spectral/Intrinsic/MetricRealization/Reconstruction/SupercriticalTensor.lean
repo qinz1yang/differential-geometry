@@ -18,8 +18,8 @@ import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Finset.Lattice.Basic
 import all Mathlib.Data.Finset.SDiff
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.MeasureTheory.Measure.Filter
 import all Mathlib.MeasureTheory.OuterMeasure.Defs
 import all Mathlib.Order.Notation
@@ -72,7 +72,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private lemma chartTargetEuclid_sdiff_chartPouKernel_isOpen' (α : M) :
     IsOpen (chartTargetEuclid (I := I) (M := M) α \

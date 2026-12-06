@@ -1243,7 +1243,7 @@ theorem exists_jacobi_zero
             (expMap (I := I) g p (show TangentSpace I p from (v • (x + s • w))) : M)) 0
               (1 : ℝ))
         0 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨jacobiVarRadius (I := I) g p, jacobiVarRadius_pos (I := I) g p, ?_⟩
   intro x w hx hw
   exact jacobi_zero_of_lt (I := I) g p hx hw

@@ -482,7 +482,7 @@ theorem lRegularizedIndex_piecewise_nonneg
     lRegularizedAction S T (f0 u) a c + lRegularizedAction S T (f1 u) c b
   have hgammaAll : ContMDiff (modelWithCornersSelf Real Real) I (8 : Nat) gamma := by
     intro s
-    exact (Bundle.contMDiffAt_totalSpace.mp (hY0.contMDiffAt (x := s))).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp (hY0.contMDiffAt (x := s))).1
   have hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     exact (hgeo.2.2 s (by

@@ -55,7 +55,7 @@ private theorem differential_field_derivative
       (fun y => g.inner y (gradFun g F y) (Y y)) := by
     funext y
     exact (gradFun_metricDual_mvfderiv g F y (Y y)).symm
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [heq]
   change mfderiv I 𝓘(ℝ) (fun y => g.inner y (gradFun g F y) (Y y)) x u = _
   rw [(leviCivitaConnection_isMetricCompatible g).apply hG hY u,
@@ -102,7 +102,7 @@ private theorem inner_cov_difference_field
       g.inner x (Y x) (Z x) * hessFun g F x u w -
       (g.inner x ((leviCivitaConnection g).toFun Y x u) (Z x) +
         g.inner x (Y x) ((leviCivitaConnection g).toFun Z x u)) * mvfderiv (I := I) F x w := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
     ⟨gradFun g F, gradFun_contMDiff_total g hF⟩
   let dY := fun y => mvfderiv (I := I) F y (Y y)
@@ -168,7 +168,7 @@ private theorem inner_covDerivDiff_conformalMetric
       hessFun g F x (X x) (Y x) * g.inner x w (Z x) +
       hessFun g F x (X x) (Z x) * g.inner x w (Y x) -
       g.inner x (Y x) (Z x) * hessFun g F x (X x) w := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hA : CovariantDerivative.difference (leviCivitaConnection (conformalMetricOfContDiff g F hF)) (leviCivitaConnection g) =
       RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
   rw [covDerivDiff, conformal_diffSec]
@@ -195,7 +195,7 @@ theorem metricRm04StdAt_conformalMetric_plane
           2 * mvfderiv (I := I) F x u * mvfderiv (I := I) F x v * g.inner x u v -
           g.inner x (gradFun g F x) (gradFun g F x) *
             (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let uu : C^∞⟮I, M; Real⟯ := ⟨F, hF⟩
   have hm : conformalMetricOfContDiff g F hF = conformalMetric g uu := rfl
   rw [hm, DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
@@ -228,7 +228,7 @@ theorem sectionalCurvature_conformalMetric_of_unit_orthogonal
           hessFun g F x u u - hessFun g F x v v +
           (mvfderiv (I := I) F x u) ^ 2 + (mvfderiv (I := I) F x v) ^ 2 -
           g.inner x (gradFun g F x) (gradFun g F x)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_smul_smul _ _
     (Real.exp_ne_zero _) (Real.exp_ne_zero _),
     DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,

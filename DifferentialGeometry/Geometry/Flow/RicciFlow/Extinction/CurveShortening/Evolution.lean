@@ -633,7 +633,7 @@ theorem CurveMap.contDiffWithinAt_ricciTensor_slice
     (ψ := fun y : ℝ => ricciTensor (I := I) g (c.lift y t))
     (v := fun y : ℝ => V y t) (w := fun y : ℝ => W y t)
     (hsec x).contMDiffWithinAt (hV x).contMDiffWithinAt (hW x).contMDiffWithinAt
-  rw [Bundle.contMDiffWithinAt_totalSpace] at happ
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at happ
   rw [← contMDiffWithinAt_iff_contDiffWithinAt]
   exact happ.2
 

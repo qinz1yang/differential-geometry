@@ -58,7 +58,7 @@ theorem cheeger_gromoll_splitting
     rw [Subsingleton.elim (gamma 0) (gamma 1), riemannianEDistOf_self] at hh
     norm_num at hh
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
@@ -171,7 +171,7 @@ private theorem metricRm04At_eq_zero_of_finrank_image_eq_zero
     (hzero : Module.finrank ℝ
       (curvatureOperatorImageAt g x (metricAlgebraicCurvatureTensorAt g x)) = 0) :
     metricRm04At g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply DifferentialGeometry.Geometry.Curvature.DimensionThree.metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
     g x hdim
   let _ : FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=

@@ -141,7 +141,7 @@ theorem criticalTimeKernel_integral_right_eq_left {t : ℝ} :
         intervalIntegral.integral_comp_sub_left (f := criticalTimeKernel t)
           (a := 0) (b := t / 2) t
       convert hreflect using 1
-      all_goals simp [hhalf]
+      simp [hhalf]
     _ = ∫ s : ℝ in 0..t / 2, criticalTimeKernel t s := by
       apply intervalIntegral.integral_congr
       intro s _

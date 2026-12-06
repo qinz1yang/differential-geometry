@@ -23,7 +23,7 @@ theorem exists_mul_le_integral_div_log_notMem_null
   let c := (∫ x in Icc r R, g x) / Real.log (R / r)
   have hlog : 0 < Real.log (R / r) := Real.log_pos ((one_lt_div hr).mpr hrR)
   have hinv : IntegrableOn (fun x : ℝ => x⁻¹) (Icc r R) :=
-    (continuousOn_id.inv₀ (fun x hx => ne_of_gt (hr.trans_le hx.1))).integrableOn_compact
+    (continuousOn_id.inv₀ (fun x hx => by exact ne_of_gt (hr.trans_le hx.1))).integrableOn_compact
       isCompact_Icc
   have hg' : IntegrableOn g (Ioo r R) := hg.mono_set Ioo_subset_Icc_self
   have hinv' : IntegrableOn (fun x : ℝ => x⁻¹) (Ioo r R) :=

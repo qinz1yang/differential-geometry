@@ -227,7 +227,7 @@ theorem circle_descent
   · refine ((hTsm.sub contDiffOn_const).contMDiffOn.comp hval.contMDiffOn ?_)
     intro cc hcc
     exact (hUV hcc).1
-  · refine ((hhN.comp Q2.contDiff.contDiffOn (fun w hw => hw)).contMDiffOn.comp
+  · refine ((hhN.comp (s := Q2 ⁻¹' N) Q2.contDiff.contDiffOn (fun w hw => hw)).contMDiffOn.comp
       hval.contMDiffOn ?_)
     intro cc hcc
     exact (hUV hcc).2

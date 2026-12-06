@@ -122,7 +122,7 @@ noncomputable def fundamentalGroupEquivDeck (hp : IsCoveringMap p)
 private theorem fundamentalGroupEquivDeck_inv_smul (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {x : X} (e : p ⁻¹' {x})
     (γ : FundamentalGroup X x) :
-    (fundamentalGroupEquivDeck hp hsurj e γ)⁻¹ • (e : E) = hp.monodromy γ e := by
+    (fundamentalGroupEquivDeck hp hsurj e γ)⁻¹ • (e : E) = hp.monodromy γ.toPath e := by
   have h := (isQuotientCoveringMap_coveringDeckGroup hp hsurj).unop_fundamentalGroupToMulOpposite_smul
     (e := e) (γ := γ)
   simp only [fundamentalGroupEquivDeck, MulEquiv.trans_apply, MulEquiv.inv'_symm_apply]
@@ -139,7 +139,7 @@ theorem collarDeckHom_inv_smul (hp : IsCoveringMap p) (hsurj : Function.Surjecti
     {φ : Y × Ioo (0 : ℝ) 1 → X} (hφ : IsOpenEmbedding φ) (s₀ : Ioo (0 : ℝ) 1)
     (y₀ : Y) (e : p ⁻¹' {φ (y₀, s₀)}) (a : FundamentalGroup Y y₀) :
     (collarDeckHom hp hsurj hφ s₀ y₀ e a)⁻¹ • (e : E) =
-      hp.monodromy (FundamentalGroup.map (collarMap hφ s₀) y₀ a) e :=
+      hp.monodromy (FundamentalGroup.map (collarMap hφ s₀) y₀ a).toPath e :=
   fundamentalGroupEquivDeck_inv_smul hp hsurj e _
 
 theorem collarDeckHom_mem_stabilizer (hp : IsCoveringMap p)
@@ -156,6 +156,7 @@ theorem collarDeckHom_mem_stabilizer (hp : IsCoveringMap p)
       rw [e.2]
       exact ⟨_, rfl⟩),
     collarDeckHom_inv_smul]
+  obtain ⟨a⟩ := a
   induction a using Path.Homotopic.Quotient.ind with
   | mk α =>
     change (hp.monodromy (Path.Homotopic.Quotient.mk (α.map (collarMap hφ s₀).continuous))
@@ -211,10 +212,10 @@ theorem mem_range_collarDeckHom (hp : IsCoveringMap p)
     have h := congrArg Subtype.val (H.apply_symm_apply ⟨β t, hδW t⟩)
     exact h
   let a : FundamentalGroup Y y₀ :=
-    Path.Homotopic.Quotient.mk (γ'.map continuous_fst)
+    FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (γ'.map continuous_fst))
   refine ⟨a, ?_⟩
   have hβ : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
-      FundamentalGroup.map (collarMap hφ s₀) y₀ a := by
+      (FundamentalGroup.map (collarMap hφ s₀) y₀ a).toPath := by
     have h1 : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
         (Path.Homotopic.Quotient.mk γ').map ⟨φ, hφ.continuous⟩ := by
       apply congrArg Path.Homotopic.Quotient.mk
@@ -225,10 +226,8 @@ theorem mem_range_collarDeckHom (hp : IsCoveringMap p)
         Path.Homotopic.Quotient.mk (Path.refl s₀) := Subsingleton.elim _ _
     rw [h2]
     rfl
-  have hmono : (hp.monodromy (FundamentalGroup.map (collarMap hφ s₀) y₀ a) e : E) =
+  have hmono : (hp.monodromy (FundamentalGroup.map (collarMap hφ s₀) y₀ a).toPath e : E) =
       e' := by
-    change (hp.monodromy (FundamentalGroup.toPath
-      (FundamentalGroup.map (collarMap hφ s₀) y₀ a)) e : E) = _
     rw [← hβ]
     exact monodromy_val_of_lift hp β e δ rfl δ.source ▸ δ.target
   rw [← collarDeckHom_inv_smul hp hsurj hφ s₀ y₀ e a] at hmono

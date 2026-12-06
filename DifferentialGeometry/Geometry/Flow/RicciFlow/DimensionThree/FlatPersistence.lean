@@ -63,7 +63,7 @@ private theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_r
       ∀ (x : M) (u v w : TangentSpace I x),
         riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hzeroPast (t : ℝ) (ht : t ∈ Ioo a b) (hts : t ≤ s) (x : M) :
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
@@ -131,7 +131,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_
       ∀ (x : M) (u v w : TangentSpace I x),
         riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hzeroPast (t : ℝ) (ht : t ∈ Ioo a b) (hts : t ≤ s) (x : M) :
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
@@ -284,7 +284,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_compact
       ∀ (x : M) (u v w : TangentSpace I x),
         riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hzeroPast (t : ℝ) (ht : t ∈ Ioo a b) (hts : t ≤ s) (x : M) :
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,

@@ -103,7 +103,7 @@ theorem exists_freezeFirstTwo0S {x : M} {s : ℕ}
   let Traw :
       ContinuousMultilinearMap Real (fun _ : Fin (s + 2) => TangentSpace I x) Real :=
     (tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) (s + 2) x) T
-  let L : MultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real :=
+  let L : MultilinearMap (RingHom.id Real) (fun _ : Fin 2 => TangentSpace I x) Real :=
     { toFun := fun v => Traw (metricTraceInput (I := I) (v 0) (v 1) tail)
       map_update_add' := by
         intro _ v i X Y

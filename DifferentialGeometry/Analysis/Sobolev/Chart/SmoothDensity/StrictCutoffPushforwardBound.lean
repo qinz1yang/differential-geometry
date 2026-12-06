@@ -977,7 +977,7 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
   rw [← Finset.mul_sum]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   unfold wkpNormChart
-  exact ENNReal.sum_le_tsum S
+  exact sum_le_tsum S
 
 end Chart
 end Sobolev

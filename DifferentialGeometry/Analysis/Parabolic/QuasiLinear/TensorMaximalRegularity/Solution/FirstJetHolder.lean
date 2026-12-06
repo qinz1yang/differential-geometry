@@ -28,7 +28,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.NNReal.Basic
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Inv
@@ -71,7 +71,7 @@ theorem holderOnWith_toFun (u : timeH1 X T) :
   change (nndist (u.toFun x) (u.toFun y) : ℝ) ≤
     (‖u.deriv‖₊ * nndist x y ^ ((1 / 2 : ℝ≥0) : ℝ) : ℝ≥0)
   simp only [coe_nndist, NNReal.coe_mul, NNReal.coe_rpow, NNReal.coe_div,
-    NNReal.coe_one, NNReal.coe_ofNat, coe_nnnorm, dist_eq_norm, Real.norm_eq_abs,
+    NNReal.coe_one, NNReal.coe_ofNat, coe_nnNorm, dist_eq_norm, Real.norm_eq_abs,
     ← Real.sqrt_eq_rpow]
   simpa only [mul_comm] using u.toFun_sub_le hy hx
 

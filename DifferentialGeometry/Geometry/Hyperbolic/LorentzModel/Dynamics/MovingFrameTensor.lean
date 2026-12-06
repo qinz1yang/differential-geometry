@@ -150,9 +150,11 @@ theorem ae_finiteFrames :
   simpa only [ae_iff, finiteFrames, chartDomain, mem_ofPred_eq, not_not] using h
 
 theorem quasiMeasurePreserving_framePoint :
-    Measure.QuasiMeasurePreserving (fun g : IsometryGroup m => chartAction g 0) volume volume :=
-  measurePreserving_coords.quasiMeasurePreserving.comp
-    (BoundaryMeasure.quasiMeasurePreserving_orbit _)
+    Measurable (fun g : IsometryGroup m => chartAction g 0) ∧
+      MeasureTheory.QuasiMeasurePreserving (fun g : IsometryGroup m => chartAction g 0) volume volume :=
+  ⟨measurePreserving_coords.measurable.comp (BoundaryMeasure.quasiMeasurePreserving_orbit _).1,
+    measurePreserving_coords.quasiMeasurePreserving.comp
+      (BoundaryMeasure.quasiMeasurePreserving_orbit _).2⟩
 
 theorem ae_frameTensor_left (g h : IsometryGroup m)
     (ψ : BoundaryH (m + 1) → BoundaryH (m + 1)) (F : Horizontal m → Horizontal m)
@@ -160,7 +162,7 @@ theorem ae_frameTensor_left (g h : IsometryGroup m)
     (heq : ∀ v, ψ (g • v) = h • ψ v)
     (hdiff : ∀ᵐ x ∂(volume : Measure (Horizontal m)), DifferentiableAt ℝ F x) :
     (fun k : IsometryGroup m => frameTensor F (g * k)) =ᵐ[volume] frameTensor F := by
-  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.ae
+  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.2.ae
     (ae_fderiv_conjugacy g h ψ F hF heq hdiff)] with k hk hchain
   have hgk : g * k ∈ finiteFrames := mem_chartDomain_mul g k hk hchain.1
   rw [frameTensor_eq F hgk, frameTensor_eq F hk,
@@ -218,7 +220,7 @@ theorem frameTensor_right_isometry (F : Horizontal m → Horizontal m)
 theorem ae_norm_frameTensor (F : Horizontal m → Horizontal m)
     (hF : ∀ᵐ x ∂(volume : Measure (Horizontal m)), fderiv ℝ F x ≠ 0) :
     ∀ᵐ g ∂(volume : Measure (IsometryGroup m)), ‖frameTensor F g‖ = 1 := by
-  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.ae hF] with g hg hnonzero
+  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.2.ae hF] with g hg hnonzero
   rw [frameTensor_eq F hg]
   apply norm_normalizedTensor
   have hC := isConformalMap_fderiv_chartAction g hg

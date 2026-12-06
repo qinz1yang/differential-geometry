@@ -9,6 +9,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import Mathlib.Topology.MetricSpace.Algebra
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Module.Convex
 
 @[expose] public section
 

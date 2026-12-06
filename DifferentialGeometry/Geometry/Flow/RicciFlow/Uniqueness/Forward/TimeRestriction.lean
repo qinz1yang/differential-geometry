@@ -42,7 +42,7 @@ theorem metric_eq_on_closedOpen_of_complete_forward_uniqueness_on_closed
       ∀ t ∈ Icc a c, T₁.solution.base.metric t = T₂.solution.base.metric t)
     (hinitial : S₁.solution.base.metric a = S₂.solution.base.metric a) :
     ∀ t ∈ Ico a b, S₁.solution.base.metric t = S₂.solution.base.metric t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro t ht
   obtain ⟨c, htc, hcb⟩ := exists_between ht.2
   have hac : a < c := ht.1.trans_lt htc

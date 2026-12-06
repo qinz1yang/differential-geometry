@@ -2625,8 +2625,8 @@ theorem contMDiffAt_manifoldSublevelBoundaryMap [I.Boundaryless]
           simp
         rw [hval]
         exact Metric.ball_mem_nhds ((extChartAt I x₂.1) x₂.1) b₂.rIn_pos)
-    have hpre₃ : (fun z : MorseModel (m + 1) =>
-          Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source) ∈
+    have hpre₃ : {z : MorseModel (m + 1) |
+          Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source} ∈
         nhds (extChartAt (morseModelWithCornersHalfSpace m) x x) := by
       let z₀ : MorseModel (m + 1) := extChartAt (morseModelWithCornersHalfSpace m) x x
       have hφ₁ : ContinuousAt (fun z : MorseModel (m + 1) =>
@@ -2650,8 +2650,8 @@ theorem contMDiffAt_manifoldSublevelBoundaryMap [I.Boundaryless]
     have hnhd : D₁ ∩ (ψ₁ ⁻¹' Metric.ball ((extChartAt I x.1) x.1) b₁.rIn) ∩
         (((fun z : MorseModel (m + 1) => Φc (ψ₁ z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source)) ∩
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source}) ∩
         Set.range (morseModelWithCornersHalfSpace m) ∈
         nhdsWithin (extChartAt (morseModelWithCornersHalfSpace m) x x)
           (Set.range (morseModelWithCornersHalfSpace m)) := by
@@ -2668,8 +2668,8 @@ theorem contMDiffAt_manifoldSublevelBoundaryMap [I.Boundaryless]
     have hval : ∀ z ∈ D₁ ∩ (ψ₁ ⁻¹' Metric.ball ((extChartAt I x.1) x.1) b₁.rIn) ∩
         (((fun z : MorseModel (m + 1) => Φc (ψ₁ z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source)) ∩
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source}) ∩
         Set.range (morseModelWithCornersHalfSpace m),
         (extChartAt (morseModelWithCornersHalfSpace m) x₂ ∘
           (fun y : SublevelSpace g₁ a₁ => (⟨Φ y.1, hmap y.1 y.2⟩ : SublevelSpace g₂ a₂)) ∘
@@ -2757,8 +2757,8 @@ theorem contMDiffAt_manifoldSublevelBoundaryMap [I.Boundaryless]
       refine Filter.eventuallyEq_of_mem (s := D₁ ∩ (ψ₁ ⁻¹' Metric.ball ((extChartAt I x.1) x.1) b₁.rIn) ∩
         (((fun z : MorseModel (m + 1) => Φc (ψ₁ z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source)) ∩
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source}) ∩
         Set.range (morseModelWithCornersHalfSpace m)) hnhd ?_
       intro z hz
       exact hval z hz
@@ -2956,10 +2956,10 @@ theorem contMDiffAt_manifoldSublevelBoundaryToInteriorMap [I.Boundaryless]
           simp
         rw [hval]
         exact Metric.ball_mem_nhds ((extChartAt I x₂.1) x₂.1) b₂.rIn_pos)
-    have hpre₂r : (fun z : MorseModel (m + 1) =>
+    have hpre₂r : {z : MorseModel (m + 1) |
           Φc (ψ₁ z) ∈ Metric.ball p₂.1
             (sublevelInteriorRadius g₂c a₂ p₂
-              (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c)) ∈
+              (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c)} ∈
         nhds (extChartAt (morseModelWithCornersHalfSpace m) x x) :=
       (ContDiffAt.continuousAt hmidAt).preimage_mem_nhds (by
         change Metric.ball p₂.1 (sublevelInteriorRadius g₂c a₂ p₂
@@ -2977,8 +2977,8 @@ theorem contMDiffAt_manifoldSublevelBoundaryToInteriorMap [I.Boundaryless]
           exact (Classical.choose_spec (Metric.mem_nhds_iff.mp ((isOpen_Iio.preimage hg₂c.continuous).mem_nhds
             (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt')))).1
         exact Metric.ball_mem_nhds p₂.1 hρpos)
-    have hpre₃ : (fun z : MorseModel (m + 1) =>
-          Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source) ∈
+    have hpre₃ : {z : MorseModel (m + 1) |
+          Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source} ∈
         nhds (extChartAt (morseModelWithCornersHalfSpace m) x x) := by
       let z₀ : MorseModel (m + 1) := extChartAt (morseModelWithCornersHalfSpace m) x x
       have hφ₁ : ContinuousAt (fun z : MorseModel (m + 1) =>
@@ -3002,12 +3002,12 @@ theorem contMDiffAt_manifoldSublevelBoundaryToInteriorMap [I.Boundaryless]
     have hnhd : D₁ ∩ (ψ₁ ⁻¹' Metric.ball ((extChartAt I x.1) x.1) b₁.rIn) ∩
         (((fun z : MorseModel (m + 1) => Φc (ψ₁ z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source) ∩
-          (fun z : MorseModel (m + 1) =>
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source} ∩
+          {z : MorseModel (m + 1) |
             Φc (ψ₁ z) ∈ Metric.ball p₂.1
               (sublevelInteriorRadius g₂c a₂ p₂
-                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c))) ∩
+                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c)}) ∩
         Set.range (morseModelWithCornersHalfSpace m) ∈
         nhdsWithin (extChartAt (morseModelWithCornersHalfSpace m) x x)
           (Set.range (morseModelWithCornersHalfSpace m)) := by
@@ -3026,12 +3026,12 @@ theorem contMDiffAt_manifoldSublevelBoundaryToInteriorMap [I.Boundaryless]
     have hval : ∀ z ∈ D₁ ∩ (ψ₁ ⁻¹' Metric.ball ((extChartAt I x.1) x.1) b₁.rIn) ∩
         (((fun z : MorseModel (m + 1) => Φc (ψ₁ z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source) ∩
-          (fun z : MorseModel (m + 1) =>
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source} ∩
+          {z : MorseModel (m + 1) |
             Φc (ψ₁ z) ∈ Metric.ball p₂.1
               (sublevelInteriorRadius g₂c a₂ p₂
-                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c))) ∩
+                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c)}) ∩
         Set.range (morseModelWithCornersHalfSpace m),
         (extChartAt (morseModelWithCornersHalfSpace m) x₂ ∘
           (fun y : SublevelSpace g₁ a₁ => (⟨Φ y.1, hmap y.1 y.2⟩ : SublevelSpace g₂ a₂)) ∘
@@ -3127,12 +3127,12 @@ theorem contMDiffAt_manifoldSublevelBoundaryToInteriorMap [I.Boundaryless]
       refine Filter.eventuallyEq_of_mem (s := D₁ ∩ (ψ₁ ⁻¹' Metric.ball ((extChartAt I x.1) x.1) b₁.rIn) ∩
         (((fun z : MorseModel (m + 1) => Φc (ψ₁ z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source) ∩
-          (fun z : MorseModel (m + 1) =>
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (ψ₁ z)) ∈ (extChartAt I x₂.1).source} ∩
+          {z : MorseModel (m + 1) |
             Φc (ψ₁ z) ∈ Metric.ball p₂.1
               (sublevelInteriorRadius g₂c a₂ p₂
-                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c))) ∩
+                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt') hg₂c)}) ∩
         Set.range (morseModelWithCornersHalfSpace m)) hnhd ?_
       intro z hz
       exact hval z hz
@@ -3303,10 +3303,10 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
         exact (Classical.choose_spec (Metric.mem_nhds_iff.mp ((isOpen_Iio.preimage hg₁c.continuous).mem_nhds
           (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx)))).1
       exact Metric.mem_ball_self hρpos
-    have hpre₁ : (fun z : MorseModel (m + 1) =>
+    have hpre₁ : {z : MorseModel (m + 1) |
           morseHalfSpaceShift (-s₁) z ∈ Metric.ball ((extChartAt I x.1) x.1) b₁.rIn ∧
           dist (morseHalfSpaceShift (-s₁) z) p₁.1 < sublevelInteriorRadius g₁c a₁ p₁
-            (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx) hg₁c) ∈
+            (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx) hg₁c} ∈
         nhds (extChartAt (morseModelWithCornersHalfSpace m) x x) := by
       have hcont₁ : Continuous (fun z : MorseModel (m + 1) =>
           morseHalfSpaceShift (-s₁) z) :=
@@ -3316,11 +3316,11 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
         have hshift : Continuous (fun z : MorseModel (m + 1) => morseHalfSpaceShift (-s₁) z) :=
           (contDiff_morseHalfSpaceShift (m := m) (-s₁)).continuous
         exact continuous_dist.comp (hshift.prodMk continuous_const)
-      exact Filter.inter_mem
+      exact Filter.Eventually.and
         (hcont₁.continuousAt.preimage_mem_nhds (by
           rw [hψ₁z₀]
           exact Metric.ball_mem_nhds ((extChartAt I x.1) x.1) b₁.rIn_pos))
-        (hcont₂.continuousAt.preimage_mem_nhds (by
+        (hcont₂.continuousAt.preimage_mem_nhds (t := Set.Iio _) (by
           exact (isOpen_Iio.mem_nhds hmem₀)))
     have hpre₂ : (fun z : MorseModel (m + 1) => Φc (morseHalfSpaceShift (-s₁) z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn ∈
@@ -3335,10 +3335,10 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
           simp
         rw [hval]
         exact Metric.ball_mem_nhds ((extChartAt I x₂.1) x₂.1) b₂.rIn_pos)
-    have hpre₂r : (fun z : MorseModel (m + 1) =>
+    have hpre₂r : {z : MorseModel (m + 1) |
           Φc (morseHalfSpaceShift (-s₁) z) ∈ Metric.ball p₂.1
             (sublevelInteriorRadius g₂c a₂ p₂
-              (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c)) ∈
+              (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c)} ∈
         nhds (extChartAt (morseModelWithCornersHalfSpace m) x x) :=
       (ContDiffAt.continuousAt hmidAt).preimage_mem_nhds (by
         change Metric.ball p₂.1 (sublevelInteriorRadius g₂c a₂ p₂
@@ -3356,8 +3356,8 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
           exact (Classical.choose_spec (Metric.mem_nhds_iff.mp ((isOpen_Iio.preimage hg₂c.continuous).mem_nhds
             (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt)))).1
         exact Metric.ball_mem_nhds p₂.1 hρpos)
-    have hpre₃ : (fun z : MorseModel (m + 1) =>
-          Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source) ∈
+    have hpre₃ : {z : MorseModel (m + 1) |
+          Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source} ∈
         nhds (extChartAt (morseModelWithCornersHalfSpace m) x x) := by
       let z₀ : MorseModel (m + 1) := extChartAt (morseModelWithCornersHalfSpace m) x x
       have hφ₁ : ContinuousAt (fun z : MorseModel (m + 1) =>
@@ -3385,12 +3385,12 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
             (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx) hg₁c} ∩
         (((fun z : MorseModel (m + 1) => Φc (morseHalfSpaceShift (-s₁) z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source) ∩
-          (fun z : MorseModel (m + 1) =>
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source} ∩
+          {z : MorseModel (m + 1) |
             Φc (morseHalfSpaceShift (-s₁) z) ∈ Metric.ball p₂.1
               (sublevelInteriorRadius g₂c a₂ p₂
-                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c))) ∩
+                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c)}) ∩
         Set.range (morseModelWithCornersHalfSpace m) ∈
         nhdsWithin (extChartAt (morseModelWithCornersHalfSpace m) x x)
           (Set.range (morseModelWithCornersHalfSpace m)) := by
@@ -3409,12 +3409,12 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
             (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx) hg₁c} ∩
         (((fun z : MorseModel (m + 1) => Φc (morseHalfSpaceShift (-s₁) z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source) ∩
-          (fun z : MorseModel (m + 1) =>
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source} ∩
+          {z : MorseModel (m + 1) |
             Φc (morseHalfSpaceShift (-s₁) z) ∈ Metric.ball p₂.1
               (sublevelInteriorRadius g₂c a₂ p₂
-                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c))) ∩
+                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c)}) ∩
         Set.range (morseModelWithCornersHalfSpace m),
         (extChartAt (morseModelWithCornersHalfSpace m) x₂ ∘
           (fun y : SublevelSpace g₁ a₁ => (⟨Φ y.1, hmap y.1 y.2⟩ : SublevelSpace g₂ a₂)) ∘
@@ -3502,18 +3502,18 @@ theorem contMDiffAt_manifoldSublevelInteriorMap [I.Boundaryless]
           (extChartAt (morseModelWithCornersHalfSpace m) x).symm) =ᶠ[
           nhdsWithin (extChartAt (morseModelWithCornersHalfSpace m) x x)
             (Set.range (morseModelWithCornersHalfSpace m))] F := by
-      refine Filter.eventuallyEq_of_mem (s := (fun z : MorseModel (m + 1) =>
+      refine Filter.eventuallyEq_of_mem (s := {z : MorseModel (m + 1) |
           morseHalfSpaceShift (-s₁) z ∈ Metric.ball ((extChartAt I x.1) x.1) b₁.rIn ∧
           dist (morseHalfSpaceShift (-s₁) z) p₁.1 < sublevelInteriorRadius g₁c a₁ p₁
-            (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx) hg₁c) ∩
+            (sublevelPullbackCutoffPoint_value_lt I g₁ a₁ x b₁ hx) hg₁c} ∩
         (((fun z : MorseModel (m + 1) => Φc (morseHalfSpaceShift (-s₁) z)) ⁻¹'
           Metric.ball ((extChartAt I x₂.1) x₂.1) b₂.rIn) ∩
-          (fun z : MorseModel (m + 1) =>
-            Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source) ∩
-          (fun z : MorseModel (m + 1) =>
+          {z : MorseModel (m + 1) |
+            Φ ((extChartAt I x.1).symm (morseHalfSpaceShift (-s₁) z)) ∈ (extChartAt I x₂.1).source} ∩
+          {z : MorseModel (m + 1) |
             Φc (morseHalfSpaceShift (-s₁) z) ∈ Metric.ball p₂.1
               (sublevelInteriorRadius g₂c a₂ p₂
-                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c))) ∩
+                (sublevelPullbackCutoffPoint_value_lt I g₂ a₂ x₂ b₂ hx₂lt) hg₂c)}) ∩
         Set.range (morseModelWithCornersHalfSpace m)) hnhd ?_
       intro z hz
       exact hval z hz
@@ -3677,10 +3677,10 @@ theorem contMDiffAt_sublevelCorestrictInterior [I.Boundaryless]
     have hS : S ∈ nhds x := by
       have hcf : ContinuousAt (fun y : X => (extChartAt I x₂.1) (f y)) x :=
         ((contMDiffAt_extChartAt (I := I) (x := x₂.1)).comp x (hf x)).continuousAt
-      refine Filter.inter_mem ?_ ?_
+      refine Filter.Eventually.and ?_ ?_
       · exact hf.continuous.continuousAt.preimage_mem_nhds
           ((isOpen_extChartAt_source (I := I) x₂.1).mem_nhds hsrcx₂)
-      · exact Filter.inter_mem
+      · exact Filter.Eventually.and
           (hcf.preimage_mem_nhds (Metric.ball_mem_nhds ((extChartAt I x₂.1) x₂.1) b₂.rIn_pos))
           (hcf.preimage_mem_nhds (Metric.ball_mem_nhds p₂.1 hρpos))
     refine Filter.eventually_of_mem hS ?_
@@ -3779,7 +3779,7 @@ theorem contMDiffAt_sublevelCorestrictBoundary [I.Boundaryless]
     have hS : S ∈ nhds x := by
       have hcf : ContinuousAt (fun y : X => (extChartAt I x₂.1) (f y)) x :=
         ((contMDiffAt_extChartAt (I := I) (x := x₂.1)).comp x (hf x)).continuousAt
-      refine Filter.inter_mem ?_ ?_
+      refine Filter.Eventually.and ?_ ?_
       · exact hf.continuous.continuousAt.preimage_mem_nhds
           ((isOpen_extChartAt_source (I := I) x₂.1).mem_nhds hsrcx₂)
       · exact hcf.preimage_mem_nhds (Metric.ball_mem_nhds ((extChartAt I x₂.1) x₂.1) b₂.rIn_pos)

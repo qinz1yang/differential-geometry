@@ -55,7 +55,7 @@ theorem exists_contMDiffOn_section_extension_across_boundary
   have hW₀ : IsOpen W₀ := (isOpen_extChartAt_target q.1).prod isOpen_univ
   have hK : ContMDiffOn 𝓘(ℝ, E × ℝ) (I.prod 𝓘(ℝ)) ∞ K W₀ :=
     (((contMDiffOn_extChartAt_symm (I := I) q.1).comp
-      contDiff_fst.contMDiff.contMDiffOn (fun y hy => hy.1)).prodMk
+      contDiff_fst.contMDiff.contMDiffOn Set.mapsTo_fst_prod).prodMk
       contDiff_snd.contMDiff.contMDiffOn)
   have hKP (y : S × ℝ) (hy : y ∈ O) : K (P y) = y := by
     apply Prod.ext
@@ -94,7 +94,7 @@ theorem exists_contMDiffOn_section_extension_across_boundary
     dsimp only [s']
     exact congrArg Prod.snd (e.apply_mk_symm hy.1.1.2 (g (P y)))
   refine ⟨U, hqU, fun y hy => hy.1.2, s', ?_, ?_⟩
-  · apply (e.contMDiffOn_iff (fun y hy => e.mem_source.mpr hy.1.1.2)).mpr
+  · apply (e.contMDiffOn_iff (fun y hy => by exact e.mem_source.mpr hy.1.1.2)).mpr
     refine ⟨contMDiffOn_id, ?_⟩
     exact (hg.contMDiffOn.comp (hP.mono inter_subset_left) (fun y hy => hy.2)).congr
       (fun y hy => hcoord y hy)

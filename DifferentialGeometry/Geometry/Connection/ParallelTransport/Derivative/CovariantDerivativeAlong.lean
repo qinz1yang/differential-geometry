@@ -74,7 +74,7 @@ theorem contMDiffAt_tangentField_iff
         ContDiffAt ℝ n (chartRepAt (I := I) γ V t) t := by
   let F : ℝ → TangentBundle I M := fun s =>
     TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s)
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   change ContMDiffAt 𝓘(ℝ, ℝ) I n γ t ∧
     ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) n
       (fun s => ((trivializationAt E (TangentSpace I) (γ t)) (F s)).2) t ↔ _
@@ -1285,7 +1285,7 @@ theorem chartRepAtBase_differentiableWithinAt
   classical
   let β : M := γ t
   let e := trivializationAt E (TangentSpace I) β
-  have hpair := Bundle.contMDiffWithinAt_totalSpace.mp hV
+  have hpair := Bundle.contMDiffWithinAt_totalSpace_iff.mp hV
   have hmem : γ t ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)
   have hpre : γ ⁻¹' (trivializationAt E (TangentSpace I) (γ t)).baseSet ∈ 𝓝[J] t :=

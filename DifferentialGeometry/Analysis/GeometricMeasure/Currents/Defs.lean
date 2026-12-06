@@ -23,7 +23,7 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def testFormSubmodule (n : ℕ) : Submodule ℝ (EuclideanForm E n) where
-  carrier := IsTestForm
+  carrier := {omega | IsTestForm omega}
   zero_mem' := by
     change IsSmoothForm (0 : EuclideanForm E n) ∧
       HasCompactSupport (0 : EuclideanForm E n)
@@ -72,7 +72,7 @@ instance {n : ℕ} : CoeFun (Current E n) (fun _ ↦ TestForm E n → ℝ) :=
 
 def testFormOnSubmodule (U : Set E) (n : ℕ) :
     Submodule ℝ (EuclideanForm E n) where
-  carrier := fun omega ↦ IsTestForm omega ∧ tsupport omega ⊆ U
+  carrier := {omega | IsTestForm omega ∧ tsupport omega ⊆ U}
   zero_mem' := by
     constructor
     · change IsSmoothForm (0 : EuclideanForm E n) ∧

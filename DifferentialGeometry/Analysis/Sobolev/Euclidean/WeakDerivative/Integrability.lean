@@ -7,6 +7,7 @@ public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 public section
 

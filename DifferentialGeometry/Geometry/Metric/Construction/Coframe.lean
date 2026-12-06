@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 @[expose] public section
 

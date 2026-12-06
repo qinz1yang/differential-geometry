@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.PUnit
 public import Mathlib.CategoryTheory.Countable
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.Separation.Lemmas
+public import Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Algebra.Group.Action.Units
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.CategoryTheory.FinCategory.Basic
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Immersion
@@ -45,7 +45,6 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.NoetherianSpace
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.CompletelyRegular
-import all Mathlib.Topology.Separation.Lemmas
 
 @[expose] public section
 

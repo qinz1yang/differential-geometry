@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 @[expose] public section
 

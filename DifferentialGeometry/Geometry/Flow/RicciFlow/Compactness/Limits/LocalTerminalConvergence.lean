@@ -15,8 +15,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -66,7 +66,7 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
           metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) R < epsilon := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hM : Nonempty M
   swap
   · let _ : IsEmpty M := not_nonempty_iff.mp hM

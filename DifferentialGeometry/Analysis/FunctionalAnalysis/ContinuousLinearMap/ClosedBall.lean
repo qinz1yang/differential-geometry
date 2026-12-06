@@ -79,7 +79,7 @@ theorem prod_precomp_closedBall (hN : LipschitzWith C N)
     _ ≤ C * ((1 + ‖J‖) * max (dist p.1 q.1) (dist p.2 q.2)) :=
       mul_le_mul_of_nonneg_left (max_le ht hu) C.coe_nonneg
     _ = (C * (1 + ‖J‖₊)) * dist p q := by
-      simp only [coe_nnnorm, Prod.dist_eq, mul_assoc]
+      simp only [coe_nnNorm, Prod.dist_eq, mul_assoc]
 
 end LipschitzWith
 

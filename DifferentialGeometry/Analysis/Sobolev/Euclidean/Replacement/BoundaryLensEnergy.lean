@@ -46,8 +46,8 @@ theorem Homeomorph.integral_norm_fderiv_comp_sq_le
   have ha : AntilipschitzWith K e := by
     intro x y
     simpa only [e.symm_apply_apply] using hei (e x) (e y)
-  have hq : Measure.QuasiMeasurePreserving e μ μ :=
-    ⟨e.continuous.measurable,
+  have hq : MeasureTheory.QuasiMeasurePreserving e μ μ :=
+    ⟨e.continuous.measurable.aemeasurable,
       Measure.absolutelyContinuous_of_le_smul (ha.map_addHaar_le μ e.continuous.measurable)⟩
   have hpre : μ (e ⁻¹' s) ≠ ∞ :=
     ne_top_of_le_ne_top (by finiteness) (ha.addHaar_preimage_le μ s)
@@ -216,7 +216,7 @@ theorem Differentiable.integral_plane_dirichlet_energy_comp_le
       (L : ℝ) ^ 2 * ∫ x in s,
         (‖fderiv ℝ f x 1‖ ^ 2 + ‖fderiv ℝ f x Complex.I‖ ^ 2) / 2 := by
   have hLip : LipschitzWith L T :=
-    lipschitzWith_of_nnnorm_fderiv_le hT hL
+    lipschitzWith_of_nnNorm_fderiv_le hT hL
   rw [← integral_const_mul]
   apply integral_mono_ae (integrable_plane_energy_of_lipschitz (hLip.comp hf) hs)
     ((integrable_plane_energy_of_lipschitz hf hs).const_mul ((L : ℝ) ^ 2))
@@ -343,7 +343,7 @@ theorem retracted_periodicLoopCone_homeomorph_filling
     have hz1 : ‖z‖ ≤ 1 := by simpa only [mem_closedBall, dist_zero_right] using hz
     exact (mul_le_mul_of_nonneg_left (hcircle _) (norm_nonneg _)).trans
       (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hz1 hε)
-  have hTLip : LipschitzWith LT T := lipschitzWith_of_nnnorm_fderiv_le hT hLT
+  have hTLip : LipschitzWith LT T := lipschitzWith_of_nnNorm_fderiv_le hT hLT
   let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
   refine ⟨(hTLip.comp hcone).comp hei, ?_, ?_, ?_, ?_⟩
   · rintro z ⟨y, hy, rfl⟩

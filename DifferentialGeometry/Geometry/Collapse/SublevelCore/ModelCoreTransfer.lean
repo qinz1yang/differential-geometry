@@ -47,8 +47,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -111,7 +111,7 @@ theorem modelPushedField_contMDiffOn (j : PartialDiffeomorph I I N M ∞)
     ContMDiffOn I I.tangent ∞
       (fun y => (⟨y, modelPushedField j V y⟩ : TangentBundle I M))
       ((j : N → M) '' (U ∩ j.source)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro y hy
   obtain ⟨x, hx, rfl⟩ := hy
   have ht := j.map_source hx.2

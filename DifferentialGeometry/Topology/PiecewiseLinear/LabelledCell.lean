@@ -44,15 +44,15 @@ theorem IsPLOn.union_of_isClosed {f : M → N} {s t : Set M} (hs : IsPLOn n m f 
         filter_upwards [htc.isOpen_compl.mem_nhds hxt] with y hy
         apply propext
         exact ⟨Or.inl, fun h => h.resolve_right hy⟩
-      exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp
-        (hs x hxs)
+      exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set
+        (Filter.eventuallyEqSet_iff'.mpr hset)).mp (hs x hxs)
   · have hxt : x ∈ t := hx.resolve_left hxs
     have hset : (fun y => y ∈ t) =ᶠ[𝓝 x] (fun y => y ∈ s ∪ t) := by
       filter_upwards [hsc.isOpen_compl.mem_nhds hxs] with y hy
       apply propext
       exact ⟨Or.inr, fun h => h.resolve_left hy⟩
-    exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp
-      (ht x hxt)
+    exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set
+      (Filter.eventuallyEqSet_iff'.mpr hset)).mp (ht x hxt)
 
 theorem IsPLOn.union_biUnion_finset {ι : Type*} {f : M → N} {s : Set M} {S : ι → Set M}
     (hs : IsPLOn n m f s) (hsc : IsClosed s) (hS : ∀ i, IsPLOn n m f (S i))
@@ -93,7 +93,8 @@ theorem isPLOn_union_iUnion_of_locallyFinite {ι : Type*} {f : M → N} {s : Set
       · exact Or.inl h
       · obtain ⟨i, hzi⟩ := mem_iUnion.mp h
         exact Or.inr (mem_iUnion₂.mpr ⟨i, hfin.mem_toFinset.mpr ⟨z, hzi, hz⟩, hzi⟩)
-  exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hbase
+  exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set
+    (Filter.eventuallyEqSet_iff'.mpr hset)).mp hbase
 
 end Union
 

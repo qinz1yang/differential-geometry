@@ -741,12 +741,12 @@ lemma lintegral_enorm_pow_riemannianMeasure_eq_chartLocalMeasure_of_supportIn
         ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α) := by
   classical
   apply riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn (I := I) (M := M) g α
-  · exact (hu_meas.enorm).pow_const p
+  · exact (hu_meas.eNorm).pow_const p
   · intro x hx
     have hx_notsupp : x ∉ tsupport u := fun hcontra => hx (hu_support hcontra)
     have hu_x_zero : u x = 0 := image_eq_zero_of_notMem_tsupport hx_notsupp
     rw [hu_x_zero]
-    rw [enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+    rw [eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
 
 lemma lintegral_enorm_pow_riemannianMeasure_eq_const_mul_chartTargetEuclid
     [T2Space M] [CompactSpace M]
@@ -768,7 +768,7 @@ lemma lintegral_enorm_pow_riemannianMeasure_eq_const_mul_chartTargetEuclid
   rw [lintegral_enorm_pow_riemannianMeasure_eq_chartLocalMeasure_of_supportIn
       (I := I) (M := M) g α hu_meas hu_support hp_pos]
   rw [chartLocalMeasure_lintegral_eq_chartTargetEuclid (I := I) (M := M) g α
-    (F := fun x => ‖u x‖ₑ ^ p) ((hu_meas.enorm).pow_const p)]
+    (F := fun x => ‖u x‖ₑ ^ p) ((hu_meas.eNorm).pow_const p)]
   congr 1
   refine MeasureTheory.setLIntegral_congr_fun
     (chartTargetEuclid_measurableSet (I := I) (M := M) α) ?_
@@ -838,7 +838,7 @@ theorem lintegral_riemannianMeasure_le_const_mul_lintegral_chartPushedRaw
       · have hpr_zero : chartPushedRaw I α u y = 0 :=
           chartPushedRaw_eq_zero_off_image_tsupport
             (I := I) (M := M) (u := u) α hy_target hy_K
-        rw [hpr_zero, enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+        rw [hpr_zero, eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
         simp
     calc (euclideanHaarFactor E : ℝ≥0∞) *
           ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
@@ -889,7 +889,7 @@ theorem lintegral_riemannianMeasure_le_const_mul_lintegral_chartPushedRaw
     refine ⟨1, one_pos, ?_⟩
     rw [hu_zero]
     have h_pt : (‖(0 : ℝ)‖ₑ : ℝ≥0∞) ^ p = 0 := by
-      rw [enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+      rw [eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
     have hLHS_zero : (∫⁻ _ : M, (‖(0 : ℝ)‖ₑ : ℝ≥0∞) ^ p
         ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))) = 0 := by
@@ -925,7 +925,7 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw
     lintegral_riemannianMeasure_le_const_mul_lintegral_chartPushedRaw
       (I := I) (M := M) g α hu_meas hu_support hp_toReal_pos
   refine ⟨C ^ (1 / p.toReal), Real.rpow_pos_of_pos hC_pos _, ?_⟩
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     hu_meas.aestronglyMeasurable]
   have h_lint_bound :
       ∫⁻ x, ‖u x‖ₑ ^ p.toReal
@@ -957,7 +957,7 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw
     positivity
   refine h_pow_le.trans ?_
   rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / p.toReal)]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     (chartPushedRaw_measurable α hu_meas).aestronglyMeasurable]
   gcongr
   rw [← ENNReal.ofReal_rpow_of_pos hC_pos]
@@ -1025,7 +1025,7 @@ theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure
       · have hpr_zero : chartPushedRaw I α u y = 0 :=
           chartPushedRaw_eq_zero_off_image_tsupport
             (I := I) (M := M) (u := u) α hy_target hy_K
-        rw [hpr_zero, enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+        rw [hpr_zero, eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
         simp
     have h_int_le : (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
           ENNReal.ofReal M_inf * ‖chartPushedRaw I α u y‖ₑ ^ p
@@ -1100,7 +1100,7 @@ theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure
         · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α (0 : M → ℝ) hy]
       have hpw : ∀ y : EuclN E, ‖chartPushedRaw I α (0 : M → ℝ) y‖ₑ ^ p = 0 := by
         intro y
-        rw [hcp_zero y, enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+        rw [hcp_zero y, eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
       simp_rw [hpw]
       simp [MeasureTheory.lintegral_const]
     rw [hLHS_zero]
@@ -1128,7 +1128,7 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure
     lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure
       (I := I) (M := M) g α hu_meas hu_support hp_toReal_pos
   refine ⟨C ^ (1 / p.toReal), Real.rpow_pos_of_pos hC_pos _, ?_⟩
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     (chartPushedRaw_measurable α hu_meas).aestronglyMeasurable]
   have h_LHS_eq :
       (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
@@ -1152,7 +1152,7 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure
     positivity
   refine h_pow_le.trans ?_
   rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / p.toReal)]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     hu_meas.aestronglyMeasurable]
   gcongr
   rw [← ENNReal.ofReal_rpow_of_pos hC_pos]
@@ -1216,7 +1216,7 @@ theorem lintegral_riemannianMeasure_le_const_mul_lintegral_chartPushedRaw_unifor
     · have hpr_zero : chartPushedRaw I α u y = 0 :=
         chartPushedRaw_eq_zero_off_image_tsupport
           (I := I) (M := M) (u := u) α hy_target hy_K_eucl
-      rw [hpr_zero, enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+      rw [hpr_zero, eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
       simp
   calc (euclideanHaarFactor E : ℝ≥0∞) *
         ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
@@ -1294,7 +1294,7 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
             ∫⁻ y, ‖chartPushedRaw I α u y‖ₑ ^ p.toReal
               ∂((volume : Measure (EuclN E)).restrict
                 (chartTargetEuclid (I := I) (M := M) α)) := h_lint
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     hu_meas.aestronglyMeasurable]
   have h_pow_le :
       (∫⁻ x, ‖u x‖ₑ ^ p.toReal
@@ -1310,7 +1310,7 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
     positivity
   refine h_pow_le.trans ?_
   rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / p.toReal)]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     (chartPushedRaw_measurable α hu_meas).aestronglyMeasurable]
   gcongr
   rw [← ENNReal.ofReal_rpow_of_pos hC_pos]
@@ -1398,7 +1398,7 @@ theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure_unifor
     · have hpr_zero : chartPushedRaw I α u y = 0 :=
         chartPushedRaw_eq_zero_off_image_tsupport
           (I := I) (M := M) (u := u) α hy_target hy_K_eucl
-      rw [hpr_zero, enorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
+      rw [hpr_zero, eNorm_zero, ENNReal.zero_rpow_of_pos hp_pos]
       simp
   have h_int_le :
       (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
@@ -1487,7 +1487,7 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
   refine ⟨C ^ (1 / p.toReal), Real.rpow_pos_of_pos hC_pos _, ?_⟩
   intro u hu_meas hu_support hu_K
   have h_lint := hC_bnd hu_meas hu_support hu_K hp_toReal_pos
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     (chartPushedRaw_measurable α hu_meas).aestronglyMeasurable]
   have h_LHS_eq :
       (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
@@ -1511,7 +1511,7 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
     positivity
   refine h_pow_le.trans ?_
   rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / p.toReal)]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top
     hu_meas.aestronglyMeasurable]
   gcongr
   rw [← ENNReal.ofReal_rpow_of_pos hC_pos]
@@ -1549,7 +1549,7 @@ private lemma chartPushedRaw_aeEq_zero_of_ae_zero_riemannianMeasure
   set F : M → ℝ≥0∞ := fun x =>
     (chartAt H α).source.indicator (fun x => ‖d x‖ₑ ^ (2 : ℝ)) x with hF_def
   have hF_meas : Measurable F :=
-    ((hd_meas.enorm).pow_const _).indicator h_chartSource_meas
+    ((hd_meas.eNorm).pow_const _).indicator h_chartSource_meas
   have hF_zero_off : ∀ x, x ∉ (chartAt H α).source → F x = 0 := fun x hx =>
     Set.indicator_of_notMem hx _
   have h_lint_F_riemannian_zero :
@@ -1563,7 +1563,7 @@ private lemma chartPushedRaw_aeEq_zero_of_ae_zero_riemannianMeasure
       change (chartAt H α).source.indicator (fun x => ‖d x‖ₑ ^ (2 : ℝ)) x = 0
       by_cases hxsrc : x ∈ (chartAt H α).source
       · rw [Set.indicator_of_mem hxsrc]
-        rw [hxz, enorm_zero, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
+        rw [hxz, eNorm_zero, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
       · rw [Set.indicator_of_notMem hxsrc]
     rw [MeasureTheory.lintegral_congr_ae h_F_ae_zero]
     simp
@@ -1601,7 +1601,7 @@ private lemma chartPushedRaw_aeEq_zero_of_ae_zero_riemannianMeasure
     rw [← MeasureTheory.lintegral_congr_ae h_F_eq_norm_sq_ae]
     exact h_lint_F_chartLocal_zero
   have h_norm_sq_meas : Measurable (fun x : M => ‖d x‖ₑ ^ (2 : ℝ)) :=
-    (hd_meas.enorm).pow_const _
+    (hd_meas.eNorm).pow_const _
   have h_bridge :=
     chartLocalMeasure_lintegral_eq_chartTargetEuclid (I := I) (M := M) g α h_norm_sq_meas
   rw [h_lint_d_chartLocal_zero] at h_bridge
@@ -1658,7 +1658,7 @@ private lemma chartPushedRaw_aeEq_zero_of_ae_zero_riemannianMeasure
         (toEuclidean (E := E)).symm.continuous.measurable)
     have h_d_global_aem : AEMeasurable (fun y : EuclN E =>
         ‖d (extChartAtSymmGlobal (I := I) (M := M) α ((toEuclidean (E := E)).symm y))‖ₑ
-          ^ (2 : ℝ)) := (h_d_symm_meas.enorm.pow_const _).aemeasurable
+          ^ (2 : ℝ)) := (h_d_symm_meas.eNorm.pow_const _).aemeasurable
     have h_d_norm_aem : AEMeasurable
         (fun y : EuclN E => ‖d ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ
           ^ (2 : ℝ))
@@ -1700,7 +1700,7 @@ private lemma chartPushedRaw_aeEq_zero_of_ae_zero_riemannianMeasure
     filter_upwards [h_d_norm_ae_zero] with y hy
     have h_pow := ENNReal.rpow_eq_zero_iff.mp hy
     rcases h_pow with ⟨h1, _⟩ | ⟨_, h2⟩
-    · exact (enorm_eq_zero (a :=
+    · exact (eNorm_eq_zero (a :=
         d ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))).mp h1
     · exact absurd h2 (by norm_num)
   rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' h_chartTarget_meas]
@@ -1878,7 +1878,7 @@ private lemma lintegral_density_chartPushedRaw_pow_le
     rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α F hy]
   rw [h_rewrite]
   have h_G_meas : Measurable (fun x : M => ‖F x‖ₑ ^ p) :=
-    (hF_meas.enorm).pow_const p
+    (hF_meas.eNorm).pow_const p
   have h_bridge :
       ∫⁻ x, ‖F x‖ₑ ^ p ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure
         (I := I) g α) =
@@ -1930,9 +1930,9 @@ theorem eLpNorm_chartPushedRaw_le
       ((((volume : Measure (EuclN E)).withDensity d).restrict
         (chartTargetEuclid (I := I) (M := M) α))) :=
     (chartPushedRaw_measurable α hF_meas).aestronglyMeasurable
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_two_ne_zero h_two_ne_top h_raw_meas]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h_two_ne_zero h_two_ne_top h_raw_meas]
   rw [h_two_toReal]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_two_ne_zero h_two_ne_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h_two_ne_zero h_two_ne_top
     hF_meas.aestronglyMeasurable]
   rw [h_two_toReal]
   have h_lint_eq :

@@ -48,9 +48,9 @@ import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
@@ -9479,7 +9479,7 @@ theorem contDiff_morseFarExpandLevelInverse {c ε δ ρ ρ' : ℝ} (hρ : 0 < ρ
     have hmain : ContDiffAt ℝ (⊤ : ℕ∞) (hLcontAt.localInverse hLfderiv (by decide)) (L a) :=
       hLcontAt.to_localInverse hLfderiv (by decide)
     simpa [hLa] using hmain
-  have hstrictfd := hLcontAt.hasStrictFDerivAt' hLfderiv (by decide)
+  have hstrictfd := hLcontAt.hasStrictFDerivAt hLfderiv (by decide)
   have hleft : ∀ᶠ x in nhds a, s (L x) = x := by
     filter_upwards [Filter.univ_mem] with x hx
     exact hstrict.injective (by rw [hspec (L x)])
@@ -15575,7 +15575,7 @@ theorem continuousOn_morseSharpUnionUnround {m k : ℕ} (hk : k ≤ m + 1) (c ε
       rw [nhdsWithin_eq_iff_eventuallyEqSet]
       refine hUev.mono ?_
       intro y hyU
-      exact propext (by
+      exact (by
         constructor
         · intro hy
           exact ⟨hyU, hy⟩

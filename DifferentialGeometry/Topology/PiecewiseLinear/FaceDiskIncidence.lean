@@ -82,7 +82,7 @@ theorem FaceDiskFamily.faceDisk_inter_splitDisk_eq_empty
     (hse : ¬ Incident e.1 s.1) : tgtD s ∩ tgtE e = ∅ := by
   have hsub := hdisk.faceDisk_inter_splitDisk_subset hdata s e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hP, -⟩ := hdisk
-  exact subset_eq_empty hsub (hP s e hse)
+  exact eq_empty_of_subset hsub (hP s e hse)
 
 omit [FiniteDimensional ℝ Ea] in
 theorem FaceDiskFamily.faceDisk_inter_vertexBall_eq

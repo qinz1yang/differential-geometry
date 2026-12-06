@@ -322,7 +322,8 @@ theorem contDiffOn_quadraticBoundaryLifting
     {b : ℝ → F} (hb : LocallyIntegrable b volume) :
     ContDiffOn ℝ n (quadraticBoundaryLifting ρ b) {z : ℂ | 0 < z.im} := by
   have h := ((Complex.imCLM.contDiff.div_const 2).contDiffOn).smul
-    ((contDiffOn_integral_scaled_kernel hρ hc hb).mono (fun z hz => ne_of_gt hz))
+    ((contDiffOn_integral_scaled_kernel hρ hc hb).mono (t := {z : ℂ | 0 < z.im})
+      (fun z hz => ne_of_gt hz))
   exact h.congr (fun z hz => quadraticBoundaryLifting_of_im_pos ρ b hz)
 
 theorem continuous_quadraticBoundaryLifting

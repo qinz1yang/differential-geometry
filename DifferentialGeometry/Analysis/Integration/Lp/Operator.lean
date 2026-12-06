@@ -35,7 +35,7 @@ theorem aestronglyMeasurable_apply_of_ae_continuous
       induction s with
       | const y => exact hF y
       | @pcw s t A hA hs ht =>
-        have hh := AEStronglyMeasurable.piecewise hA hs.restrict ht.restrict
+        have hh := AEStronglyMeasurable.piecewise hA.nullMeasurableSet hs.restrict ht.restrict
         simpa only [SimpleFunc.coe_piecewise, Set.apply_piecewise] using hh
     apply aestronglyMeasurable_of_tendsto_ae (u := atTop)
       (fun n => hs (hf.stronglyMeasurable_mk.approx n))

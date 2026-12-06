@@ -31,7 +31,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
@@ -806,7 +806,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
           ((X.term (phi (co.φ k))).S.base.metric t)) atTop
         (𝓝 (∫⁻ y, ENNReal.ofReal (densityLim y)
           ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace E := inferInstance
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M

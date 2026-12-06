@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

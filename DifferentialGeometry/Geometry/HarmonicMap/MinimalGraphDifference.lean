@@ -170,7 +170,7 @@ private theorem graph_jet_residual_smooth
     dsimp [graphJetTangent]
     fun_prop
   have hH (i j : Fin 2) : ContDiffOn ℝ ∞ (fun t => H t i j) D :=
-    graph_jet_gram_smooth g p hY.contDiffOn (fun _ ht => ht.2)
+    graph_jet_gram_smooth g p hY.contDiffOn (fun _ ht => by exact ht.2)
       (fun k => (hV k).contDiffOn) i j
   have hHpos (t : ℂ × GraphJet) (ht : t ∈ D) : (H t).PosDef := by
     have hx : (extChartAt 𝓘(ℝ, E) p).symm (Y t) ∈ (chartAt E p).source := by
@@ -187,7 +187,7 @@ private theorem graph_jet_residual_smooth
     (hh₂.fderiv_of_isOpen (m := ∞) hO (by simp)).fderiv_of_isOpen (m := ∞) hO (by simp)
   have hK (i j : Fin 2) : ContDiffOn ℝ ∞ (fun t : ℂ × GraphJet =>
       fderiv ℝ (fderiv ℝ h₂) t.1 (![1, Complex.I] i) (![1, Complex.I] j)) D :=
-    ((hHess.comp contDiffOn_fst (fun _ ht => ht.1.1)).clm_apply
+    ((hHess.comp contDiffOn_fst (fun _ ht => by exact ht.1.1)).clm_apply
       contDiffOn_const).clm_apply contDiffOn_const
   have hGamma (i j : Fin 2) : ContDiffOn ℝ ∞ (fun t =>
       chartChristoffelContraction g p (graphJetTangent L N t.2.2 i)

@@ -11,9 +11,9 @@ open Metric
 
 abbrev Disk (n : ℕ) : Type := closedBall (0 : EuclideanSpace ℝ (Fin n)) 1
 
-def diskSphere (n : ℕ) : Set (Disk n) := Subtype.val ⁻¹' sphere (0 : EuclideanSpace ℝ (Fin n)) 1
+noncomputable def diskSphere (n : ℕ) : Set (Disk n) := Subtype.val ⁻¹' sphere (0 : EuclideanSpace ℝ (Fin n)) 1
 
-def diskInterior (n : ℕ) : Set (Disk n) := Subtype.val ⁻¹' ball (0 : EuclideanSpace ℝ (Fin n)) 1
+noncomputable def diskInterior (n : ℕ) : Set (Disk n) := Subtype.val ⁻¹' ball (0 : EuclideanSpace ℝ (Fin n)) 1
 
 theorem mem_diskSphere {n : ℕ} {x : Disk n} :
     x ∈ diskSphere n ↔ ‖(x : EuclideanSpace ℝ (Fin n))‖ = 1 := by

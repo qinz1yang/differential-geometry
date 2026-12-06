@@ -662,7 +662,7 @@ private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
   classical
   have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
   have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
   have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
   rw [h2_toReal]
   have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
@@ -718,7 +718,7 @@ private lemma exists_const_eLpNorm_rawComponentCutoff_le
           g r s b (S.toFun b) (S.toFun b)) := by
     intro b
     rw [show (‖f b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((f b) ^ 2) by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]]
     exact ENNReal.ofReal_le_ofReal (h_pt S Idx Jdx b)
   have h_inner_int := SmoothCcTensor.integrable_inner_cross
@@ -960,7 +960,7 @@ private theorem exists_const_eLpNorm_leibnizCrossTerm_le_uniform
         (rawComponentCutoff_measurable (I := I) (M := M)
           g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable)]
   have hCχ_enorm : ‖Cχ‖ₑ = ENNReal.ofReal Cχ := by
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hCχ_nn]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hCχ_nn]
   have h_bridge :
       eLpNorm (chartPushedRaw (I := I) (M := M) α
           (rawComponentCutoff (I := I) (M := M) g r s S.toCcTensor α Idx Jdx)) 2 μ ≤
@@ -982,7 +982,7 @@ private theorem exists_const_eLpNorm_leibnizCrossTerm_le_uniform
     have hb := hC_cut S.toCcTensor Idx Jdx
     refine hb.trans (mul_le_mul_of_nonneg_left ?_ (zero_le))
     rw [show ((‖S‖₊ : ℝ≥0∞)) = ENNReal.ofReal ‖S‖ from by
-      rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm,
+      rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm,
         ← ofReal_norm S]]
     exact ENNReal.ofReal_le_ofReal
       (SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S)

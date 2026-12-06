@@ -76,7 +76,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
       ((S.family.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ))) :
     IsSolutionOn ({ base := { metric := fun t =>
       (S.family.metric t).sliceFst (0 : ℝ) } } : SolutionOn (I := I) (M := M) D) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g : ℝ → SmoothRiemannianMetric I M :=
     fun t => (S.family.metric t).sliceFst (0 : ℝ)
   let Y : M → M × ℝ := fun x => (x, 0)
@@ -104,7 +104,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
   · have hmap : Continuous (fun p : ℝ × M => (p.1, Y p.2)) :=
       continuous_fst.prodMk (hY.continuous.comp continuous_snd)
     apply (hS.scalarCont.comp hmap.continuousOn
-      (fun p hp => ⟨hp.1, mem_univ _⟩)).congr
+      (fun p hp => by exact ⟨hp.1, mem_univ _⟩)).congr
     intro p hp
     exact (hscalar p.1 hp.1 p.2).symm
   · intro t ht x

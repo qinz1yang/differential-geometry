@@ -41,10 +41,10 @@ theorem contDiffOn_pullback_inner {n r s : ℕ∞ω}
     (hrn : r ≤ n) (hrs : r + 1 ≤ s) {f : V → M} {U : Set V} (hU : IsOpen U)
     (hf : ContMDiffOn 𝓘(ℝ, V) I s f U) :
     ContDiffOn ℝ r
-      (fun y => (g.inner (f y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-        (E := E) (F := E) (E' := V) (F' := V)
-        (mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
-        (mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)) U := by
+      (fun y => (by exact g.inner (f y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (E' := E) (F' := E) (E'' := V) (F'' := V)
+        (by exact mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
+        (by exact mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)) U := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro x hx
   have hfx := (hf x hx).contMDiffAt (hU.mem_nhds hx)
@@ -54,7 +54,7 @@ theorem contDiffOn_pullback_inner {n r s : ℕ∞ω}
   have hB := hG.clm_bundle_bilinearComp
     (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
     (U₄ := Bundle.Trivial M V) (U₅ := Bundle.Trivial M V) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
+  have h := (contMDiffAt_totalSpace_iff.mp hB).2.contDiffAt
   refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [] with y
   ext v w

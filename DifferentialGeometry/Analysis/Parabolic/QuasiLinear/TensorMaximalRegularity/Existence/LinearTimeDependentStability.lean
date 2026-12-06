@@ -778,7 +778,7 @@ theorem tendsto_heatVectorForcingResidualL_of_tendsto_lp
     filter_upwards [hQ p, hQ0, Lp.coeFn_sub (Q p) Q0,
       ae_norm_le_lpTop_norm (Q p - Q0)] with t ht ht0 hsub hbound
     rw [hsub] at hbound
-    simpa only [Pi.sub_apply, ht, ht0, D, coe_nnnorm] using hbound
+    simpa only [Pi.sub_apply, ht, ht0, D, coe_nnNorm] using hbound
   · exact tendsto_iff_norm_sub_tendsto_zero.mp hQlim
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

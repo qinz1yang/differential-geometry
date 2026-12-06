@@ -49,7 +49,7 @@ private theorem contMDiff_ricciTensor_grad_grad
       (b := id) hRic hG hG
   intro m
   have hpm := happ m
-  rw [Bundle.contMDiffAt_totalSpace] at hpm
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hpm
   exact hpm.2
 
 theorem continuous_ricciTensor_grad_grad

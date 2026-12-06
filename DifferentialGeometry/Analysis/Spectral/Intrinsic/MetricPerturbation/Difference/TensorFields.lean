@@ -105,7 +105,7 @@ private theorem tensor02_pairing_contMDiff
       (E₂ := fun _ : M => ℝ)
       (b := fun b : M => b) (ϕ := fun b => S b (Y b)) (v := fun b => Z b) h1 hZ
   intro x
-  exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mp (h2 x)
+  exact (contMDiffAt_section_iff (F := ℝ) (E := fun _ : M => ℝ) x).mp (h2 x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in

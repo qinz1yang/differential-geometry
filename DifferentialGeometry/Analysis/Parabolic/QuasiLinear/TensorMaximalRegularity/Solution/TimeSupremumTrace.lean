@@ -75,7 +75,7 @@ private theorem integral_sq_Icc_le_norm_sq (f : timeL2 ℝ T) {t : ℝ}
     _ ≤ ∫ s in Set.Icc (0 : ℝ) T, (f s) ^ 2 := by
         refine setIntegral_mono_set hintT
           (Eventually.of_forall fun s => sq_nonneg _) ?_
-        exact LE.le.eventuallyLE hsub
+        exact LE.le.eventuallySubset hsub
     _ = ‖f‖ ^ 2 := hnorm'.symm
 
 private theorem perModeConvolution_endpoint_sq_le_timeL2 (lam : ℝ) (f : timeL2 ℝ T)

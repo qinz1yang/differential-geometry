@@ -302,7 +302,8 @@ theorem ModelCycleNormalForm.contMDiffAt_ballInv {k : Fin len} {p : solidTorusSe
   have himm := (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
     2).isImmersion.isImmersionAt (N₀.ballInv k p)
   refine (ContMDiffAt.iff_comp_isImmersionAt himm).mpr ⟨?_, hsm.congr_of_eventuallyEq hev⟩
-  exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (hsm.continuousAt.congr hev.symm)
+  exact Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
+    (hsm.continuousAt.congr hev.symm)
 
 theorem ModelCycleNormalForm.contMDiffAt_handleInv {k : Fin len} {p : solidTorusSet.{u}}
     (hp : ∀ᶠ p' in 𝓝 p, (p' : solidTorusSet.{u}).1 ∈ range (N₀.handle k)) :
@@ -336,7 +337,8 @@ theorem ModelCycleNormalForm.contMDiffAt_handleInv {k : Fin len} {p : solidTorus
       1).isImmersion.isImmersionAt (N₀.handleInv k p).1
     refine (ContMDiffAt.iff_comp_isImmersionAt (f := fun p' => (N₀.handleInv k p').1) (x := p)
       himm).mpr ⟨?_, h1.congr_of_eventuallyEq hev⟩
-    exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (h1.continuousAt.congr hev.symm)
+    exact Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
+      (h1.continuousAt.congr hev.symm)
   · have hev : (Subtype.val ∘ fun p' => (N₀.handleInv k p').2) =ᶠ[𝓝 p]
         fun p' : solidTorusSet.{u} => ((N₀.handleChart k).symm p'.1).2 := by
       filter_upwards [hsymm] with p' hp'

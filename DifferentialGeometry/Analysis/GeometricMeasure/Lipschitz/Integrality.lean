@@ -10,6 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuali
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LocalEquality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 public section
 
@@ -234,9 +235,9 @@ private theorem signed_fibre_sum :
   obtain ⟨hNp_meas, hNp_eq⟩ := harea _ hp_meas
   obtain ⟨hNm_meas, hNm_eq⟩ := harea _ hm_meas
   have hp_le : ∀ x, ENNReal.ofReal (g x) ≤ ‖g x‖ₑ := fun x => by
-    rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal (le_abs_self _)
+    rw [Real.eNorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal (le_abs_self _)
   have hm_le : ∀ x, ENNReal.ofReal (-g x) ≤ ‖g x‖ₑ := fun x => by
-    rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal (neg_le_abs _)
+    rw [Real.eNorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal (neg_le_abs _)
   have hIp_lt : ∫⁻ x in A, ENNReal.ofReal (g x) * J x ∂μ < ∞ :=
     lt_of_le_of_lt (lintegral_mono fun x => mul_le_mul' (hp_le x) le_rfl) hfin
   have hIm_lt : ∫⁻ x in A, ENNReal.ofReal (-g x) * J x ∂μ < ∞ :=
@@ -292,18 +293,18 @@ private theorem signed_fibre_sum :
         (∫⁻ x in A, ENNReal.ofReal (-g x) * J x ∂μ).toReal := by
     rw [integral_congr_ae hae_eq, integral_sub hintp hintm, integral_toReal hNp_meas hNp_ae,
       integral_toReal hNm_meas hNm_ae, ← hNp_eq, ← hNm_eq]
-  have hgJ_meas : AEMeasurable (fun x => ‖g x‖ₑ * J x) (μ.restrict A) := hg.enorm.mul hJ
+  have hgJ_meas : AEMeasurable (fun x => ‖g x‖ₑ * J x) (μ.restrict A) := hg.eNorm.mul hJ
   have hgJ_fin : ∀ᵐ x ∂(μ.restrict A), ‖g x‖ₑ * J x < ∞ := ae_lt_top' hgJ_meas hfin.ne
   have hG_int : Integrable (fun x => g x * (J x).toReal) (μ.restrict A) := by
     refine ⟨hg.mul hJ.ennreal_toReal.aestronglyMeasurable, ?_⟩
     change ∫⁻ x, ‖g x * (J x).toReal‖ₑ ∂(μ.restrict A) < ∞
     refine lt_of_le_of_lt (lintegral_mono fun x => ?_) hfin
-    rw [enorm_mul, Real.enorm_eq_ofReal_abs ((J x).toReal), abs_of_nonneg ENNReal.toReal_nonneg]
+    rw [eNorm_mul, Real.eNorm_eq_ofReal_abs ((J x).toReal), abs_of_nonneg ENNReal.toReal_nonneg]
     exact mul_le_mul' le_rfl ENNReal.ofReal_toReal_le
   have hg0 : ∀ᵐ x ∂(μ.restrict A), J x = ∞ → g x = 0 := by
     filter_upwards [hgJ_fin] with x hx hJx
     by_contra hne
-    have h1 : ‖g x‖ₑ ≠ 0 := enorm_ne_zero.mpr hne
+    have h1 : ‖g x‖ₑ ≠ 0 := eNorm_ne_zero.mpr hne
     rw [hJx, ENNReal.mul_top h1] at hx
     exact lt_irrefl _ hx
   have hpos : ∀ᵐ x ∂(μ.restrict A),
@@ -445,7 +446,7 @@ private theorem source_charts : ((∀ (P n : ℕ) (v : Fin n → EuclideanSpace 
     apply le_antisymm _ zero_le
     calc (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (Φ j '' {w | w ∈ Ω' j ∧ Φ j w ∈ M ∧ ¬ good (Φ j w)})
         ≤ (K : ℝ≥0∞) ^ n * μHE[n] {w | w ∈ Ω' j ∧ Φ j w ∈ M ∧ ¬ good (Φ j w)} :=
-          (hK.mono fun w hw => hΩ'sub j hw.1).euclideanHausdorffMeasure_image_le n
+          (hK.mono fun w hw => by exact hΩ'sub j hw.1).euclideanHausdorffMeasure_image_le n
       _ = 0 := by rw [EuclideanSpace.euclideanHausdorffMeasure_eq_volume, hbad j, mul_zero]
   have hio := induced_orientation hsna
   obtain ⟨Φ, Ω, hΩo, hΦc, hΦlip, hΦanti, hcover⟩ := CRC P n M htri.countablyRectifiable
@@ -674,12 +675,12 @@ private theorem image_density :
     calc (∞ : ℝ≥0∞) = ∑' x : {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y}, (1 : ℝ≥0∞) :=
           (ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero).symm
       _ ≤ ∑' x : {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y}, ENNReal.ofReal (θ x) := by
-          refine ENNReal.tsum_le_tsum fun x => ?_
+          refine tsum_le_tsum fun x => ?_
           rw [← ENNReal.ofReal_one]
           exact ENNReal.ofReal_le_ofReal (hθ1 x (hMpM x.2.1))
   have hempty : ∀ y, N y = 0 → IsEmpty {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y} := by
     intro y hy
-    rw [hNy, ENNReal.tsum_eq_zero] at hy
+    rw [hNy, tsum_eq_zero_iff] at hy
     refine ⟨fun x => ?_⟩
     have h1 := hy x
     rw [ENNReal.ofReal_eq_zero] at h1
@@ -690,11 +691,11 @@ private theorem image_density :
     obtain ⟨x, hx⟩ : ∃ x : {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y}, ENNReal.ofReal (θ x) ≠ 0 := by
       by_contra h
       push Not at h
-      exact hy (ENNReal.tsum_eq_zero.2 h)
+      exact hy (tsum_eq_zero_iff.2 h)
     calc (1 : ℝ≥0∞) ≤ ENNReal.ofReal (θ x) := by
           rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (hθ1 x (hMpM x.2.1))
       _ ≤ ∑' x : {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y}, ENNReal.ofReal (θ x) :=
-          ENNReal.le_tsum (f := fun x : {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y} => ENNReal.ofReal (θ x)) x
+          le_tsum (fun x : {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y} => ENNReal.ofReal (θ x)) x
   have hnotV : ∀ y, y ∉ V → IsEmpty {x : EuclideanSpace ℝ (Fin P) // x ∈ Mp ∧ f x = y} := by
     intro y hy
     refine ⟨fun x => hy ?_⟩
@@ -811,7 +812,7 @@ private theorem image_density :
           refine lintegral_mono_ae ?_
           filter_upwards [ae_restrict_mem₀ (hYnm.inter hK.measurableSet.nullMeasurableSet)]
             with y hy
-          rw [Real.enorm_eq_ofReal (norm_nonneg (Ψ y)), Set.indicator_of_mem hy.2]
+          rw [Real.eNorm_eq_ofReal (norm_nonneg (Ψ y)), Set.indicator_of_mem hy.2]
           exact hΨnorm y hy.1
       _ ≤ ∫⁻ y, K.indicator N y ∂ν := setLIntegral_le_lintegral _ _
       _ < ∞ := hNK K hK hKV
@@ -893,7 +894,7 @@ private theorem image_density :
       refine setIntegral_congr_fun₀ hMpnm fun x hx => ?_
       obtain ⟨hxM, hΞx⟩ := (hMp_mem x).1 hx
       have hpos : ‖Ξ x‖ ≠ 0 := fun h => hΞx ((norm_eq_zero (E := NVector (EuclideanSpace ℝ (Fin Q)) n)).1 h)
-      rw [hgx, hϑx, toReal_enorm, smul_apply, smul_eq_mul]
+      rw [hgx, hϑx, toReal_eNorm, smul_apply, smul_eq_mul]
       field_simp
     have hωf : AEStronglyMeasurable (fun x => (ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) n) (f x))
         (μ.restrict Mp) := by
@@ -916,7 +917,7 @@ private theorem image_density :
             by_cases hxC : x ∈ Cl
             · rw [Set.indicator_of_mem hxC]
               have hgle : ‖g x‖ₑ ≤ ENNReal.ofReal Cω * ENNReal.ofReal (θ x) := by
-                rw [← ENNReal.ofReal_mul hCω0, hgx, Real.enorm_eq_ofReal_abs]
+                rw [← ENNReal.ofReal_mul hCω0, hgx, Real.eNorm_eq_ofReal_abs]
                 refine ENNReal.ofReal_le_ofReal ?_
                 rw [← Real.norm_eq_abs]
                 calc ‖ϑ x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) n) (f x))‖
@@ -931,7 +932,7 @@ private theorem image_density :
             · have hfx : f x ∉ tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) n) :=
                 fun h => hxC ((hCl_iff x hxM).2 h)
               have : g x = 0 := by rw [hgx, image_eq_zero_of_notMem_tsupport hfx, map_zero]
-              rw [this, enorm_zero, zero_mul]
+              rw [this, eNorm_zero, zero_mul]
               exact zero_le
         _ = ENNReal.ofReal Cω *
               ∫⁻ x in Mp, Cl.indicator (fun x => ENNReal.ofReal (θ x) * ‖Ξ x‖ₑ) x ∂μ :=
@@ -1084,8 +1085,7 @@ private theorem integer_multiplicity_of_chart_density : (∀ (Q n : ℕ) (V M : 
     have h2 : NullMeasurableSet (Y ∩ {y | ‖Ψ y‖ ≠ 0}) μ := by
       refine h1.congr ?_
       filter_upwards [hae] with y hy
-      change (y ∈ Y ∧ hg.mk _ y ≠ 0) = (y ∈ Y ∧ ‖Ψ y‖ ≠ 0)
-      apply propext
+      change (y ∈ Y ∧ hg.mk _ y ≠ 0) ↔ (y ∈ Y ∧ ‖Ψ y‖ ≠ 0)
       constructor
       · rintro ⟨h1, h2⟩; exact ⟨h1, by rwa [hy h1]⟩
       · rintro ⟨h1, h2⟩; exact ⟨h1, by rwa [← hy h1]⟩
@@ -1179,7 +1179,7 @@ private theorem exists_covector_separating_family : ∀ (P n : ℕ), ∃ (N : �
         β.toContinuousMultilinearMap.toMultilinearMap :=
       Module.Basis.ext_multilinear (fun _ => e) (fun r => congrFun h r)
     ext v
-    exact congrArg (fun m : MultilinearMap ℝ (fun _ : Fin n => EuclideanSpace ℝ (Fin P)) ℝ => m v) hm
+    exact congrArg (fun m : MultilinearMap (RingHom.id ℝ) (fun _ : Fin n => EuclideanSpace ℝ (Fin P)) ℝ => m v) hm
   have : FiniteDimensional ℝ (Covector (EuclideanSpace ℝ (Fin P)) n) := FiniteDimensional.of_injective Φ hΦ
   let b := Module.finBasis ℝ (Covector (EuclideanSpace ℝ (Fin P)) n)
   refine ⟨Module.finrank ℝ (Covector (EuclideanSpace ℝ (Fin P)) n), b, ?_⟩
@@ -1256,7 +1256,7 @@ theorem simple_nvector_algebra : (∀ (P n : ℕ) (v : Fin n → EuclideanSpace 
     have h2 : f (Pi.basisFun ℝ (Fin n)) = α τ := by
       simp [hf, Fintype.linearCombination_apply_single]
     rw [← h1, AlternatingMap.eq_smul_basis_det (Pi.basisFun ℝ (Fin n)) f,
-      AlternatingMap.smul_apply, h2, Pi.basisFun_det, smul_eq_mul, mul_comm]
+      smul_apply, h2, Pi.basisFun_det, smul_eq_mul, mul_comm]
     rfl
   refine ⟨fun P n v => ?_, hframe⟩
   by_cases hv : LinearIndependent ℝ v
@@ -1378,7 +1378,7 @@ private theorem locally_lipschitz_image_null : ∀ (P Q n : ℕ) (U : Set (Eucli
     refine measure_mono_null hcover (measure_iUnion_null fun i => nonpos_iff_eq_zero.1 ?_)
     calc (μHE[n] : Measure (EuclideanSpace ℝ (Fin Q))) (f '' (Z ∩ O i))
         ≤ (K i : ℝ≥0∞) ^ n * (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (Z ∩ O i) :=
-          ((hK i).mono fun x hx => ⟨hx.2, hZU hx.1⟩).euclideanHausdorffMeasure_image_le n
+          ((hK i).mono fun x hx => by exact ⟨hx.2, hZU hx.1⟩).euclideanHausdorffMeasure_image_le n
       _ = 0 := by rw [measure_mono_null inter_subset_left hZ, mul_zero]
   refine ⟨hnull, fun A hAU hA hσ => ?_⟩
   obtain ⟨C, hCc, hCA, hAC⟩ := locally_lipschitz_image_inner_compact_approx P _ A hA hσ
@@ -1454,7 +1454,7 @@ private theorem chart_preimage_null : ∀ (P n : ℕ) (Φ : EuclideanSpace ℝ (
     rintro w ⟨hw, hwZ⟩
     exact ⟨Φ w, ⟨⟨w, hw, rfl⟩, hwZ⟩, hleft hw⟩
   have himg : (μHE[n] : Measure (EuclideanSpace ℝ (Fin n))) (Ψ '' (Φ '' Ω ∩ Z)) = 0 := by
-    have h1 := (hlip.mono fun _ hy => hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
+    have h1 := (hlip.mono fun _ hy => by exact hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
     have h2 : (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (Φ '' Ω ∩ Z) = 0 :=
       measure_mono_null (fun _ hy => hy.2) hZ
     rw [h2, mul_zero] at h1
@@ -1578,7 +1578,7 @@ private theorem fiber_sum_glue : ∀ (X Y : Type) [MeasurableSpace X] [Measurabl
     change ∑' x : ({x | x ∈ A ∧ f x = y} : Set X), h x =
       ∑' m, ∑' x : ({x | x ∈ B m ∧ f x = y} : Set X), h x
     rw [he]
-    exact ENNReal.tsum_biUnion hd
+    exact tsum_iUnion hd
   have hae : (fun y => ∑' x : {x : X // x ∈ A ∧ f x = y}, h x) =ᵐ[ν]
       fun y => ∑' m, ∑' x : {x : X // x ∈ B m ∧ f x = y}, h x := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hfZ] with y hy using hpt y hy
@@ -1609,7 +1609,7 @@ private theorem ae_eq_of_hasFDerivWithinAt {E F : Type*}
       (fun y _ => (sub_self (f y)).symm) (sub_self (f x)).symm)
   filter_upwards [hz] with x hx
   have hn : ‖L x - Q x‖₊ = 0 := le_antisymm (by simpa only [sub_zero] using hx) bot_le
-  exact sub_eq_zero.mp (nnnorm_eq_zero.mp hn)
+  exact sub_eq_zero.mp (nnNorm_eq_zero.mp hn)
 
 private theorem ae_fderivWithin_eq_of_lipschitz_extension {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -2093,7 +2093,7 @@ theorem countably_rectifiable_c1_cover : ∀ (P n : ℕ) (M : Set (EuclideanSpac
     have hlip : LipschitzOnWith (‖A‖₊ + t) (f ∘ T') (T '' S) := by
       apply LipschitzOnWith.of_dist_le_mul
       rintro _ ⟨x, hx, rfl⟩ _ ⟨x', hx', rfl⟩
-      simp only [Function.comp_apply, hT'T, dist_eq_norm, NNReal.coe_add, coe_nnnorm]
+      simp only [Function.comp_apply, hT'T, dist_eq_norm, NNReal.coe_add, coe_nnNorm]
       have h1 : ‖f x - f x' - A (x - x')‖ ≤ (t : ℝ) ^ 2 * ‖x - x'‖ := by
         simpa using happ x hx x' hx'
       have hxx : x - x' = T' (T x - T x') := by rw [map_sub, hT'T, hT'T]
@@ -2153,7 +2153,7 @@ theorem countably_rectifiable_c1_cover : ∀ (P n : ℕ) (M : Set (EuclideanSpac
             rw [hAy]
             exact hy.1.2
           have hAn : ‖A i‖₊ ≤ L := by
-            rw [hAy, ← NNReal.coe_le_coe, coe_nnnorm]
+            rw [hAy, ← NNReal.coe_le_coe, coe_nnNorm]
             exact norm_fderiv_le_of_lipschitz ℝ hf
           calc (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (f '' (C ∩ ball 0 m ∩ T i))
               ≤ ((‖A i‖₊ + t : ℝ≥0) : ℝ≥0∞) ^ n *
@@ -2173,7 +2173,7 @@ theorem countably_rectifiable_c1_cover : ∀ (P n : ℕ) (M : Set (EuclideanSpac
           _ ≤ ∑' i, (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (f '' (C ∩ ball 0 m ∩ T i)) :=
               measure_iUnion_le _
           _ ≤ ∑' i, ((L + 1 : ℝ≥0) : ℝ≥0∞) ^ n * t * volume (ball (0 : EuclideanSpace ℝ (Fin n)) m ∩ T i) :=
-              ENNReal.tsum_le_tsum hpi
+              tsum_le_tsum hpi
           _ = ((L + 1 : ℝ≥0) : ℝ≥0∞) ^ n * t * volume (⋃ i, ball (0 : EuclideanSpace ℝ (Fin n)) m ∩ T i) := by
               rw [ENNReal.tsum_mul_left, measure_iUnion]
               · exact fun i j hij => (hTdisj hij).mono inter_subset_right inter_subset_right
@@ -2225,9 +2225,9 @@ theorem countably_rectifiable_c1_cover : ∀ (P n : ℕ) (M : Set (EuclideanSpac
     intro Ψ hΨ r
     obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin n)) r).exists_bound_of_continuousOn
       (hΨ.continuous_fderiv one_ne_zero).continuousOn
-    refine ⟨C.toNNReal, (convex_ball (0 : EuclideanSpace ℝ (Fin n)) r).lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+    refine ⟨C.toNNReal, (convex_ball (0 : EuclideanSpace ℝ (Fin n)) r).lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
       (fun x _ => hΨ.differentiable one_ne_zero x) fun x hx => ?_⟩
-    rw [← NNReal.coe_le_coe, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact (hC x (ball_subset_closedBall hx)).trans (Real.le_coe_toNNReal C)
   let e : ℕ ≃ ℕ × ℕ × ℕ := (Denumerable.eqv (ℕ × ℕ × ℕ)).symm
   refine ⟨fun l => G (e l).1 (e l).2.1, fun l => O (e l).1 (e l).2.1 ∩ ball 0 ((e l).2.2 : ℝ),

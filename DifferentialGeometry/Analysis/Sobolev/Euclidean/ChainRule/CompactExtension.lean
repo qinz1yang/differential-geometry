@@ -59,7 +59,7 @@ private lemma exists_open_injOn_det_ne_zero_of_compact
       rw [hL]
       exact (hTx.differentiableAt (by simp)).hasFDerivAt
     have hstrict : HasStrictFDerivAt T (L : E →L[ℝ] E) x :=
-      hTx.hasStrictFDerivAt' hderiv (by simp)
+      hTx.hasStrictFDerivAt hderiv (by simp)
     let e := hstrict.toOpenPartialHomeomorph T
     refine ⟨e.source, e.open_source.mem_nhds ?_, ?_⟩
     · simpa [e] using hstrict.mem_toOpenPartialHomeomorph_source

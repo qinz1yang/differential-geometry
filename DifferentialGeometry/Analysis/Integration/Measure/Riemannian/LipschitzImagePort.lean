@@ -274,7 +274,7 @@ theorem riemannianVolumeMeasure_image_le_of_locally_nonexpanding
       (isClosed_iInter fun j => isClosed_iInter fun _ => (hV (enum j)).isClosed_compl)
     have heq : P n = A n ∩ C := by
       ext x
-      simp only [P, C, disjointed_eq_inf_compl, Set.inf_eq_inter,
+      simp only [P, C, disjointed_eq_inf_compl,
         Set.iInf_eq_iInter, Set.mem_inter_iff,
         Set.mem_iInter, Set.mem_compl_iff]
       tauto
@@ -285,7 +285,7 @@ theorem riemannianVolumeMeasure_image_le_of_locally_nonexpanding
         riemannianVolumeMeasure (I := J) (M := N) h (⋃ n, f '' P n) := by rw [← image_iUnion, hPK]
     _ ≤ ∑' n, riemannianVolumeMeasure (I := J) (M := N) h (f '' P n) := measure_iUnion_le _
     _ ≤ ∑' n, riemannianVolumeMeasure (I := I) (M := M) g (P n) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro n
       exact hvolume (enum n) (P n) (hPσ n)
         (fun _ hx => disjointed_subset A n hx.2)

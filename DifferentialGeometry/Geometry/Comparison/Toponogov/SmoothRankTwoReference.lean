@@ -667,7 +667,7 @@ theorem edgeReferenceCoordinates_smooth {f : Fin 2 → M → ℝ} {U : Set M}
     (hf : ∀ j, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (f j) U) :
     ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ (edgeReferenceCoordinates f) U :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _j : Fin 2 => ℝ)).symm.contDiff.contMDiff.comp_contMDiffOn
-    ((contMDiffOn_pi_space).2 hf)
+    ((contMDiffOn_pi_module_iff).2 hf)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem edgeReferenceCoordinates_derivative {f : Fin 2 → M → ℝ} {x : M}
@@ -679,7 +679,7 @@ theorem edgeReferenceCoordinates_derivative {f : Fin 2 → M → ℝ} {x : M}
   have hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
       (edgeReferenceCoordinates f) x :=
     (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 2 => ℝ)).symm.differentiableAt.mdifferentiableAt
-      |>.comp x (((contMDiffAt_pi_space).2 hf).mdifferentiableAt (by simp))
+      |>.comp x (((contMDiffAt_pi_module_iff).2 hf).mdifferentiableAt (by simp))
   have hprojection : projection ∘ edgeReferenceCoordinates f = f j := rfl
   have hh := _root_.mvfderiv_comp_apply x projection.differentiableAt.mdifferentiableAt hχ v
   rw [hprojection, mvfderiv_eq_fderiv, projection.fderiv] at hh
@@ -723,7 +723,7 @@ theorem edgeReferenceCoordinates_covector_gradient
   have hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
       (edgeReferenceCoordinates f) x :=
     (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 2 => ℝ)).symm.differentiableAt.mdifferentiableAt
-      |>.comp x (((contMDiffAt_pi_space).2 hf).mdifferentiableAt (by simp))
+      |>.comp x (((contMDiffAt_pi_module_iff).2 hf).mdifferentiableAt (by simp))
   apply (DifferentialGeometry.Geometry.Connection.gradFun_unique g _ ?_).symm
   intro v
   have hh := _root_.mvfderiv_comp_apply x P.differentiableAt.mdifferentiableAt hχ v

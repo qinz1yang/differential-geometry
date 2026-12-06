@@ -57,7 +57,7 @@ theorem affineMap_mul_neg_of_distinct_cofaces
     AffineMap.eqOn_affineSpan (g := AffineMap.const ℝ E 0) hzero hxspan
   have hlinear : ∀ z : E, ℓ.linear (z - x) = ℓ z := by
     intro z
-    simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linearMap_vsub z x
+    simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linear_apply_vsub z x
   simpa only [hlinear] using
     linearMap_mul_neg_of_distinct_cofaces K hx ha hb hab haK hbK ℓ.linear hspan
 

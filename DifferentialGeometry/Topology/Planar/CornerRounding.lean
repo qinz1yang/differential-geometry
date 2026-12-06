@@ -151,7 +151,7 @@ private theorem image_local_replacement_of_eqOn_compl
     (hfix : EqOn e id Nᶜ) (hAB : e '' A = B) :
     e '' ((D \ N) ∪ (K ∩ A)) = (D \ N) ∪ (K ∩ B) := by
   have hout : e '' (D \ N) = D \ N :=
-    (hfix.mono (fun _ hp => hp.2)).image_eq_self
+    (hfix.mono (fun _ hp => by exact hp.2)).image_eq_self
   have hc : e '' Kᶜ = Kᶜ := (hfix.mono (compl_subset_compl.mpr hNK)).image_eq_self
   have hK : e '' K = K := by
     apply compl_injective
@@ -350,7 +350,7 @@ private theorem image_indexed_replacement_of_local_eq
     g '' ((D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ A i) =
       (D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ B i := by
   have hout : g '' (D \ ⋃ i, N i) = D \ ⋃ i, N i :=
-    (hfix.mono (fun _ hp => hp.2)).image_eq_self
+    (hfix.mono (fun _ hp => by exact hp.2)).image_eq_self
   have hlocal (i : ι) : g '' (K i ∩ A i) = K i ∩ B i := by
     have hc : e i '' (K i)ᶜ = (K i)ᶜ :=
       ((hfixe i).mono (compl_subset_compl.mpr (hNK i))).image_eq_self
@@ -538,7 +538,7 @@ private theorem normalized_corner_common_direction
     (ha : e a = Plane.mk (-1) 0) (hb : e b = Plane.mk r r) (hc : e c = 0) :
     e.linear ((a - c) + (b - c)) = Plane.mk (r - 1) r := by
   have hv (q : Plane) : e.linear (q - c) = e q - e c :=
-    e.toAffineMap.linearMap_vsub q c
+    e.toAffineMap.linear_apply_vsub q c
   rw [map_add, hv, hv, ha, hb, hc, sub_zero, sub_zero]
   ext i
   fin_cases i <;> simp [PiLp.add_apply, Plane.mk]
@@ -710,9 +710,9 @@ private theorem normalized_corner_face_coordinates
     (e₁ p) 1 = (r₁ / r₀) * (e₀ p) 1 ∧
       (e₁ p) 1 - (e₁ p) 0 = (e₀ p) 1 - (e₀ p) 0 := by
   have hv₀ (q : Plane) : e₀.linear (q - c) = e₀ q - e₀ c :=
-    e₀.toAffineMap.linearMap_vsub q c
+    e₀.toAffineMap.linear_apply_vsub q c
   have hv₁ (q : Plane) : e₁.linear (q - c) = e₁ q - e₁ c :=
-    e₁.toAffineMap.linearMap_vsub q c
+    e₁.toAffineMap.linear_apply_vsub q c
   have hva₀ : e₀.linear (a - c) = Plane.mk (-1) 0 := by
     rw [hv₀, ha₀, hc₀, sub_zero]
   have hvb₀ : e₀.linear (b - c) = Plane.mk r₀ r₀ := by
@@ -1498,9 +1498,9 @@ private theorem normalized_corner_straight_of_straight
     (ha₁ : e₁ a = Plane.mk (-1) 0) (hb₁ : e₁ b = Plane.mk r₁ (d * r₁))
     (hc₁ : e₁ c = 0) : d = 0 := by
   have hv₀ (q : Plane) : e₀.linear (q - c) = e₀ q - e₀ c :=
-    e₀.toAffineMap.linearMap_vsub q c
+    e₀.toAffineMap.linear_apply_vsub q c
   have hv₁ (q : Plane) : e₁.linear (q - c) = e₁ q - e₁ c :=
-    e₁.toAffineMap.linearMap_vsub q c
+    e₁.toAffineMap.linear_apply_vsub q c
   have hline : b - c = (-r₀) • (a - c) := by
     apply e₀.linear.injective
     rw [map_smul, hv₀, hv₀, ha₀, hb₀, hc₀, sub_zero, sub_zero]

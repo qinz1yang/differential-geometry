@@ -163,7 +163,7 @@ theorem IsCombinatorialManifold.exists_graphDualCell_piercing
   obtain ⟨q, hq, hJ, hqopen, hJouter⟩ := hr.exists_inner_triangle
   let J := q '' stdSimplexBoundary 2
   have hJD : J ⊆ D.space := by
-    exact (image_mono fun _ hx => hx.1).trans <|
+    exact (image_mono fun _ hx => by exact hx.1).trans <|
       hqopen.trans <|
         (image_mono openSimplex_stdVertices_subset_stdSimplex).trans hr.image_eq.subset
   have hJbd : J ⊆ (boundaryComplex 3 Cw).space := hJD.trans hDbd

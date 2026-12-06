@@ -648,7 +648,7 @@ theorem isPiecewiseAffineOn_chart_symm_limitMap : ∀ e ∈ atlas (EuclideanSpac
   have hc : ContinuousWithinAt e.symm (e.target ∩ e.symm ⁻¹' U) y :=
     (e.continuousOn_symm y hy.1).mono inter_subset_left
   have hpre : e.symm ⁻¹' T.coreSpace (i + 2) ∈ 𝓝[e.target ∩ e.symm ⁻¹' U] y :=
-    hc.preimage_mem_nhdsWithin' (nhdsWithin_mono _ (image_subset_iff.mpr fun _ hy' => hy'.2) hW)
+    hc.preimage_mem_nhdsWithin' (nhdsWithin_mono _ (image_subset_iff.mpr fun _ hy' => by exact hy'.2) hW)
   refine ((hP y ⟨hy.1, hiW⟩).congr
     (g := Function.invFunOn (T.limitMap hcard) (T.limitComplex hcard).space ∘ e.symm)
     fun y' hy' => ?_).of_subset_of_mem_nhdsWithin

@@ -52,7 +52,7 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
               (∀ t < T, Diffeomorph.pullbackMetricCross (S.family.metric t) Phi =
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t < T, ∀ y : N, 0 < metricScalarAt (h t) y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] MorseModel 3 := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [MorseModel, Module.finrank_fin_fun] using hdim)
   obtain ⟨P, _htopP, _hcsP, _hmanP, ⟨e⟩⟩ :=

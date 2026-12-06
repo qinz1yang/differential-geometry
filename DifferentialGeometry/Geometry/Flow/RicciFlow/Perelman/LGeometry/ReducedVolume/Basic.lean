@@ -377,7 +377,7 @@ theorem redVolume_lint
         (fun μ : Measure M ↦
           ∫⁻ y, ENNReal.ofReal (redDensity S T x y tau) ∂μ)
         (Measure.restrict_eq_self_of_ae_mem
-          (lExp_inj_ae S hS T x tau htau hslab)).symm
+          (Filter.eventually_mem_set.mpr (lExp_inj_ae S hS T x tau htau hslab))).symm
     _ = ∫⁻ Z in lInjDomain S T x tau,
         ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) :=

@@ -39,7 +39,7 @@ theorem nablaRS_regularity (r s : ℕ)
       nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s cov X T p
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   let e := trivializationAt (TensorRSModel r s 𝕜 E)
     (fun p : M => TensorRSSpace r s I p) x₀
   have hx₀ : x₀ ∈ e.baseSet := by

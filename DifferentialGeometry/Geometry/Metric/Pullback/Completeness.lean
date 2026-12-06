@@ -32,7 +32,7 @@ private theorem pullback_path_length_symm
         (mfderiv% (γ.map Φ.symm.continuous) t 1)))) =
     (∫⁻ t, ENNReal.ofReal (Real.sqrt
       (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1)))) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hγ' : CMDiff 1 (γ.map Φ.symm.continuous) := by
     simpa only [Path.map_coe, Function.comp_def] using
       (Φ.symm.contMDiff.of_le (by norm_num : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))).comp hγ
@@ -73,7 +73,7 @@ private theorem pullback_path_length
       (g.inner ((γ.map Φ.continuous) t)
         (mfderiv% (γ.map Φ.continuous) t 1)
         (mfderiv% (γ.map Φ.continuous) t 1)))) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hγ' : CMDiff 1 (γ.map Φ.continuous) := by
     simpa only [Path.map_coe, Function.comp_def] using
       (Φ.contMDiff.of_le (by norm_num : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))).comp hγ
@@ -99,7 +99,7 @@ theorem Diffeomorph.pullbackMetric_edist
     (x y : M) :
     riemannianEDistOf (I := I) (Diffeomorph.pullbackMetric g Φ) x y =
       riemannianEDistOf (I := I) g (Φ x) (Φ y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   rw [edistOf_iInf, edistOf_iInf]
   apply le_antisymm
   · refine le_iInf fun γ => ?_
@@ -145,7 +145,7 @@ theorem RiemannianMetricComplete.pullbackMetric
     (g : SmoothRiemannianMetric I M) (Φ : Diffeomorph I I M M ∞)
     (hg : RiemannianMetricComplete (I := I) g) :
     RiemannianMetricComplete (I := I) (Diffeomorph.pullbackMetric g Φ) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))

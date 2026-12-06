@@ -56,16 +56,16 @@ private lemma abs_integral_mul_le_eLpNorm_mul_eLpNorm
       ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := by
     rw [← Real.norm_eq_abs]
     have hint : ‖∫ x, f x * g x ∂μ‖ₑ ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ :=
-      enorm_integral_le_lintegral_enorm _
+      eNorm_integral_le_lintegral_eNorm _
     have hofreal : ENNReal.ofReal ‖∫ x, f x * g x ∂μ‖ = ‖∫ x, f x * g x ∂μ‖ₑ :=
       ofReal_norm _
     rw [hofreal]
     exact hint
   have h_lintegral_eq :
       ∫⁻ x, ‖f x * g x‖ₑ ∂μ = eLpNorm (fun x => g x * f x) 1 μ := by
-    rw [eLpNorm_one_eq_lintegral_enorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
+    rw [eLpNorm_one_eq_lintegral_eNorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
     refine lintegral_congr (fun x => ?_)
-    simp [enorm_mul, mul_comm]
+    simp [eNorm_mul, mul_comm]
   have h_smul_bound :
       eLpNorm (fun x => g x * f x) 1 μ ≤ eLpNorm g q μ * eLpNorm f p μ := by
     have h_mul_eq :

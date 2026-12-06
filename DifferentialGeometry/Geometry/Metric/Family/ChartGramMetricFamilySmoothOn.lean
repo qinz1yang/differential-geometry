@@ -75,7 +75,7 @@ theorem metricFamilySmoothOn_of_chartGram
         (fun t : ℝ => (g t).inner x X Y) (Set.Ioo a b) := by
       intro t ht
       have hpt := happ t ht
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+      rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
       exact hpt.2
     exact hscalar.contDiffOn
   · intro x X Y

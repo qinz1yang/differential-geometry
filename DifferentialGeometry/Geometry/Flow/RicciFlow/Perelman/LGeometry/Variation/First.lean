@@ -87,7 +87,7 @@ theorem lSpeedSq_contDiffOn
       (𝓘(Real, Real).prod 𝓘(Real, Real)) 𝓘(Real, Real)
       (1 : WithTop ℕ∞)
       (fun q : Real × Real => lSpeedSq S T (f q.1) q.2) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     simpa only [lSpeedSq, Bundle.Trivial.fiberBundle_trivializationAt',
       Bundle.Trivial.trivialization_apply] using htotal.2
   have hcd : ContDiffAt Real 1
@@ -201,7 +201,7 @@ private theorem lSpeedSq_c2
       (𝓘(Real, Real).prod 𝓘(Real, Real)) 𝓘(Real, Real)
       (2 : WithTop ℕ∞)
       (fun q : Real × Real => lSpeedSq S T (f q.1) q.2) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     simpa only [lSpeedSq, Bundle.Trivial.fiberBundle_trivializationAt',
       Bundle.Trivial.trivialization_apply] using htotal.2
   have hcd : ContDiffAt Real 2
@@ -332,7 +332,7 @@ private theorem lPair_c2
         (S.base.metric (T - q.2)).inner (f q.1 q.2)
           (lVelocity (I := I) (fun u : Real => f u q.2) q.1)
           (lVelocity (I := I) (f q.1) q.2)) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     simpa only [Bundle.Trivial.fiberBundle_trivializationAt',
       Bundle.Trivial.trivialization_apply] using htotal.2
   have hcd : ContDiffAt Real 2
@@ -432,7 +432,7 @@ theorem lPair_contDiffOn
         (S.base.metric (T - s)).inner (f 0 s)
           (lVelocity (I := I) (fun u : Real => f u s) 0)
           (lVelocity (I := I) (f 0) s)) tau := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     simpa only [Bundle.Trivial.fiberBundle_trivializationAt',
       Bundle.Trivial.trivialization_apply] using htotal.2
   exact (contMDiffAt_iff_contDiffAt.mp hscalar).contDiffWithinAt
@@ -881,8 +881,9 @@ theorem lInner_parts
   · intro tau htau
     exact lInner_deriv S hS T gamma V W tau (ht tau htau)
       (hgamma tau htau) (hV tau htau) (hW tau htau)
-  · exact (continuousOn_const.div continuousOn_id.sqrt (fun tau htau =>
-      ne_of_gt (Real.sqrt_pos.2 (lt_of_lt_of_le hpos htau.1)))).intervalIntegrable
+  · exact (continuousOn_const.div continuousOn_id.sqrt
+      (fun tau (htau : tau ∈ Set.uIcc a b) =>
+        ne_of_gt (Real.sqrt_pos.2 (lt_of_lt_of_le hpos htau.1)))).intervalIntegrable
   · exact hPint
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]

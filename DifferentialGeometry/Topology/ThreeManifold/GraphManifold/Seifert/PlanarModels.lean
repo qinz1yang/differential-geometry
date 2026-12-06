@@ -862,7 +862,7 @@ def planarBase (k : ℕ) (hk : k = 2 ∨ k = 3) : PlanarBase.{u} k where
   embedding x := x.val.down
   isSmoothEmbedding :=
     ⟨((planarAtlas.{u} k).isSmoothEmbedding_subtype_val.isImmersion.comp_diffeomorph
-      (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm),
+      ((uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm : PlaneLift.{u} ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ)),
     (Homeomorph.ulift : PlaneLift.{u} ≃ₜ ℂ).isEmbedding.comp
       _root_.Topology.IsEmbedding.subtypeVal⟩
   range_embedding := by
@@ -871,7 +871,7 @@ def planarBase (k : ℕ) (hk : k = 2 ∨ k = 3) : PlanarBase.{u} k where
     · rintro ⟨x, rfl⟩
       exact (mem_planarSet_iff hk x.val).mp x.2
     · intro hz
-      exact ⟨⟨ULift.up z, (mem_planarSet_iff hk (ULift.up z)).mpr hz⟩, rfl⟩
+      exact ⟨⟨ULift.up z, (mem_planarSet_iff.{u} hk (ULift.up z)).mpr hz⟩, rfl⟩
   embedding_collar j t := planarCollar_zero_val.{u} hk j t
 
 def annulusSurface : CompactSurface.{u} := planarSurface 2 (Or.inl rfl)

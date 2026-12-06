@@ -112,13 +112,13 @@ private theorem exists_doubleAtlas_chartSmoothness
   · intro b
     have h := DifferentialGeometry.Manifold.contMDiffOn_openCover_parametrization VK WK NK Q C e
       hcover hinterior htrans (.inr b)
-    convert h using 2
-    rw [doubleSeamPatch_source]
+    convert h using 1
+    exact (doubleSeamPatch_source B r hr hz hn c hheight hsmall hc ha b).symm
   · intro b
     have h := DifferentialGeometry.Manifold.contMDiffOn_openCover_inverse VK WK NK Q C e
       hcover hinterior htrans (.inr b)
-    convert h using 2
-    rw [doubleSeamPatch_target]
+    convert h using 1
+    exact (doubleSeamPatch_target B r hr hz hn c hheight hsmall hc ha b).symm
 
 private def partialDiffeomorphOfOpenPartialHomeomorph
     {E₁ H₁ M₁ E₂ H₂ M₂ : Type*}

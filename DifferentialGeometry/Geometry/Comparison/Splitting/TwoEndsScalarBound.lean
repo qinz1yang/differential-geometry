@@ -37,7 +37,7 @@ theorem exists_metricScalarAt_le_of_nonnegative_ricci_of_two_ends
     (hends : HasAtLeastEnds M 2) :
     ∃ C : ℝ, ∀ x : M, metricScalarAt (I := I) g x ≤ C := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hz : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hz
     let : Subsingleton H := I.injective.subsingleton

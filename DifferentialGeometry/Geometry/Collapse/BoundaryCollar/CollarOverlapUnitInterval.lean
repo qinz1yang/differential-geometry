@@ -4,8 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverla
 public import DifferentialGeometry.Topology.Ehresmann.Interval
 public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Order.Notation
 
 @[expose] public section

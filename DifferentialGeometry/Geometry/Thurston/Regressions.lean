@@ -36,8 +36,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Instances.Quotient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -624,7 +624,7 @@ theorem coordinateHyperbolic_volume_eq_top :
       Measure.addHaar_halfSpace_eq_top MeasureTheory.volume (EuclideanSpace.proj (2 : Fin 3))
         euclideanSpace_proj_two_ne_zero 0
   have h1 := MeasureTheory.Measure.le_iff'.mp hle Set.univ
-  rw [MeasureTheory.Measure.restrict_apply_univ, MeasureTheory.Measure.smul_apply,
+  rw [MeasureTheory.Measure.restrict_apply_univ, smul_apply,
     MeasureTheory.Measure.restrict_apply_univ, one_pow, Real.sqrt_one, ENNReal.ofReal_one,
     one_smul, heuc] at h1
   exact top_unique (h1.trans (MeasureTheory.measure_mono (Set.subset_univ s)))

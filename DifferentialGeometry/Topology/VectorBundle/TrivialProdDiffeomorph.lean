@@ -29,7 +29,7 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   right_inv _ := rfl
   contMDiff_toFun := by
     intro z
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiffAt_fst, ?_⟩
     simp only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply]
     exact contMDiffAt_snd

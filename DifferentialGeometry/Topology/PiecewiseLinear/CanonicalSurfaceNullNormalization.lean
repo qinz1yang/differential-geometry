@@ -60,7 +60,7 @@ theorem IsCanonicalSurface.exists_window_null_normalization [DecidableEq E3]
       towerSurface T'' (fun j => (Y j).space) P' ∩ F =
         towerSurface T'' (fun j => (X j).space) P' ∩ F := by
   induction hn : windowNullRank X T'' window using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hz : n = 0
     · exact ⟨X, hX, hn.trans hz, Relation.ReflTransGen.refl, fun _ => rfl, rfl⟩
     · have hpos : 0 < windowNullRank X T'' window := hn ▸ Nat.pos_of_ne_zero hz

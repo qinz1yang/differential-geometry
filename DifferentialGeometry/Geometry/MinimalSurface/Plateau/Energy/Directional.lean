@@ -55,7 +55,7 @@ private theorem continuousOn_chartDirectionalEnergyDensity
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm q.1 (q.2 1)))
       (Prod.fst ⁻¹' (chartAt E p).target) := ht.inner_bundle ht
   have h := hpair.comp hH.continuousOn
-    (fun q hq => hq)
+    (fun q (hq : q ∈ Prod.fst ⁻¹' (chartAt E p).target) => hq)
   change ContinuousOn (fun q : E × E =>
     g.inner ((chartAt E p).symm q.1)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm q.1 (R q.2 1))

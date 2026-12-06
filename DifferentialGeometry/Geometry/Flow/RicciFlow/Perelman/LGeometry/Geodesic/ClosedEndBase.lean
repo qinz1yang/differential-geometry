@@ -51,7 +51,7 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ Ioo (-ε) ε) ∧
       ∀ Z ∈ V, IsLRegularizedCurveOn S T (fun s => α (Z, s)) (Ioo (-ε) ε) x Z := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Ω : Set (ℝ × (E × E)) :=
     {p | p.1 ^ 2 < ρ ∧ p.2.1 ∈ interior (extChartAt I x).target}
   have hΩ : IsOpen Ω := (isOpen_lt (continuous_fst.pow 2) continuous_const).inter

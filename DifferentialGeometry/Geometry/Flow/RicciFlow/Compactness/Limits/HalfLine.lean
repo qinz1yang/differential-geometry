@@ -74,7 +74,7 @@ theorem HalfLineMetricConvergenceData.metricComplete_of_eventually_lower
     (hlower : ∀ x : P.M, ∀ v : TangentSpace I x, ∀ᶠ k in atTop,
       c * R.inner x v v ≤ (gSeqExt Phi R bf hsrc htgt (co.φ k) t).inner x v v) :
     MetricComplete ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htwin : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
   have hlow : ∀ x : P.M, ∀ v : TangentSpace I x,
@@ -125,7 +125,7 @@ theorem HalfLineMetricConvergenceData.canonical_metric_convergence
     {t : ℝ} (ht : t ≤ 0) :
     MetricCInfConvergenceOnCompacts
       (fun k => gSeqExt Phi R bf hsrc htgt (co.φ k) t) (co.gInf t) (co.gInf t) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htwin : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
   have hconv : MetricCInfConvergenceOnCompacts
@@ -173,7 +173,7 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
         letI : ChartedSpace H (MetricSourceDomain Psi k) := D.charted
         letI : IsManifold I ∞ (MetricSourceDomain Psi k) := D.smooth
         D.referenceMetric = D.limitMetric) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Gseq : ℕ → SmoothRiemannianMetric I P.M :=
     fun k => gSeqExt (I := I) (X := X) (P := P) (subseq := phi)
       Phi R bf hsrc htgt (co.φ k) t

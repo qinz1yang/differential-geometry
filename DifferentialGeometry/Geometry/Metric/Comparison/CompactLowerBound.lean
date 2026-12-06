@@ -97,7 +97,7 @@ theorem MetricFamilySmoothOn.exists_chart_inner_bounds_on_compact
       (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) α
     have hbc : ContinuousWithinAt b (J ×ˢ K) p :=
       ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd
-        (fun _ hq => hK hq.2)) p hp
+        (fun q (hq : q ∈ J ×ˢ K) => hK hq.2)) p hp
     have ht : D.regular ∈ 𝓝 p.1 := D.regular_isOpen.mem_nhds (hJ hp.1)
     have hmc := (hG.metricCLMSmoothAt (x := b p) ht).continuousAt.comp_continuousWithinAt
       (f := fun q : ℝ × E => (q.1, b q)) (continuousWithinAt_fst.prodMk hbc)

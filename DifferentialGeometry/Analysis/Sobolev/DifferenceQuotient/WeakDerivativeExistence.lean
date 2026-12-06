@@ -376,7 +376,7 @@ private lemma denseRange_smoothCompactlySupportedInToLp
       rw [eLpNorm_indicator_const hS_meas.nullMeasurableSet hp_ne_zero hp_ne_top]
       have h_two_toReal : ((2 : ℝ≥0∞) : ℝ≥0∞).toReal = 2 := by simp
       rw [h_two_toReal]
-      rw [Real.enorm_eq_ofReal hBp_nn]
+      rw [Real.eNorm_eq_ofReal hBp_nn]
     refine le_trans ?_ (le_of_eq h_indicator_eLpNorm)
     refine eLpNorm_mono_ae
       (hg_smooth.continuous.sub hg₀_smooth.continuous).aestronglyMeasurable ?_
@@ -709,7 +709,7 @@ private lemma tendsto_integral_w_diffQuot_phi_local
       have h₁ : ((volume : Measure E).restrict Ω) K_thick ≤
           (volume : Measure E) K_thick := Measure.restrict_le_self _
       exact ne_top_of_le_ne_top hK_thick_compact.measure_lt_top.ne h₁
-    refine memLp_indicator_const _ hK_thick_meas (1 : ℝ) (Or.inr h_finite)
+    refine memLp_indicator_const _ hK_thick_meas.nullMeasurableSet (1 : ℝ) (Or.inr h_finite)
   have h_abs_eq_norm : (fun x => |w x|) = fun x => ‖w x‖ := by
     funext x; rw [Real.norm_eq_abs]
   have h_abs_w_memLp : MemLp (fun x => |w x|) 2
@@ -794,17 +794,17 @@ private lemma abs_integral_mul_le_eLpNorm_two_local
       ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := by
     rw [← Real.norm_eq_abs]
     have hint : ‖∫ x, f x * g x ∂μ‖ₑ ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ :=
-      enorm_integral_le_lintegral_enorm _
+      eNorm_integral_le_lintegral_eNorm _
     have hofreal : ENNReal.ofReal ‖∫ x, f x * g x ∂μ‖ = ‖∫ x, f x * g x ∂μ‖ₑ :=
       ofReal_norm _
     rw [hofreal]; exact hint
   have h_lintegral_eq :
       ∫⁻ x, ‖f x * g x‖ₑ ∂μ = eLpNorm (fun x => g x * f x) 1 μ := by
-    rw [eLpNorm_one_eq_lintegral_enorm
+    rw [eLpNorm_one_eq_lintegral_eNorm
       (show AEStronglyMeasurable (fun x => g x * f x) μ from
         hg.aestronglyMeasurable.mul hf.aestronglyMeasurable)]
     refine lintegral_congr (fun x => ?_)
-    simp [enorm_mul, mul_comm]
+    simp [eNorm_mul, mul_comm]
   have : ENNReal.HolderTriple (2 : ℝ≥0∞) (2 : ℝ≥0∞) 1 := by
     constructor
     rw [show (1 : ℝ≥0∞)⁻¹ = 1 from inv_one]
@@ -903,7 +903,7 @@ private lemma abs_smoothTestFunctional_local_le
     intro x hx
     simp only [w_ext, Set.indicator_of_notMem hx]
   have hw_ext_memLp : MemLp w_ext 2 (volume : Measure E) := by
-    exact (memLp_indicator_iff_restrict hΩ_open.measurableSet).mpr hw_l2
+    exact (memLp_indicator_iff_restrict hΩ_open.measurableSet.nullMeasurableSet).mpr hw_l2
   have h_dq_eq_on_tsupport : ∀ n : ℕ, ∀ x ∈ tsupport φ.1,
       diffQuot k (hₙ n) w_ext x = diffQuot k (hₙ n) w x := by
     intro n x hx
@@ -1337,7 +1337,7 @@ theorem exists_memLp_hasWeakPartialDeriv_of_uniform_diffQuot_bound
       exact ENNReal.ofReal_le_ofReal h_g_lp_le
     have h_enorm_eq : ‖g_lp‖ₑ =
         eLpNorm (⇑g_lp) 2 ((volume : Measure E).restrict Ω'') :=
-      Lp.enorm_def g_lp
+      Lp.eNorm_def g_lp
     rw [← h_enorm_eq]
     exact h_enorm_le
 

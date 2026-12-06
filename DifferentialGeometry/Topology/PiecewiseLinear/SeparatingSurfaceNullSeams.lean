@@ -42,7 +42,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_separating_nullTraceCount_eq_
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   generalize hn : nullTraceCount X.space T = n
   induction n using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hzero : n = 0
     · exact ⟨X, Set.toFinite X.faces, 0, hX, hXo, htrace, hC, hCI, ⟨rfl, rfl⟩,
         rfl, subset_rfl, hn.trans hzero, hboundary, subset_rfl, rfl, Nat.zero_le _, by simp⟩

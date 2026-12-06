@@ -305,7 +305,7 @@ private theorem isMaximalIntegralCurveFlowPoint_of_mem [CompleteSpace E]
 theorem isOpen_maximalIntegralCurveFlowDomain [FiniteDimensional ℝ E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     IsOpen (maximalIntegralCurveFlowDomain v) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I (0 + 1 : ℕ) M := IsManifold.of_le (n := 1) (by norm_num)
   rw [isOpen_iff_mem_nhds]
   intro p hp
@@ -316,7 +316,7 @@ theorem contMDiffOn_maximalIntegralCurve [FiniteDimensional ℝ E] {n : ℕ∞} 
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I n
       (fun p : M × ℝ ↦ maximalIntegralCurve v p.1 p.2)
       (maximalIntegralCurveFlowDomain v) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro p hp
   rw [contMDiffWithinAt_iff_nat]
   intro m hm

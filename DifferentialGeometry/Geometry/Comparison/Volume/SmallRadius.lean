@@ -173,7 +173,7 @@ theorem exists_ballVolume_chart_ratio [ConnectedSpace M] [CompleteSpace M]
     have hden : (volume : Measure E) (Metric.ball (0 : E) 1) =
         ENNReal.ofReal c *
           (modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
-      rw [hvol, Measure.smul_apply, smul_eq_mul]
+      rw [hvol, smul_apply, smul_eq_mul]
     rw [hnum, hden]
     rw [show ENNReal.ofReal (r ^ Module.finrank ℝ E) *
           (ENNReal.ofReal c *
@@ -223,7 +223,7 @@ theorem exists_ballVolume_chart_ratio [ConnectedSpace M] [CompleteSpace M]
         (volume : Measure E) (Metric.ball (0 : E) 1) := by
       have := congrArg (fun μ : Measure E => μ (Metric.ball (0 : E) 1))
         (framedDens_haar (I := I) g p)
-      simpa only [c, Ψ, Measure.smul_apply, smul_eq_mul] using this
+      simpa only [c, Ψ, smul_apply, smul_eq_mul] using this
     have hprodpos : 0 < ENNReal.ofReal c *
         (modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
       rw [hhaar_unit]
@@ -239,7 +239,7 @@ theorem exists_ballVolume_chart_ratio [ConnectedSpace M] [CompleteSpace M]
         (volume : Measure E) (Metric.ball (0 : E) 1) := by
       have := congrArg (fun μ : Measure E => μ (Metric.ball (0 : E) 1))
         (framedDens_haar (I := I) g p)
-      simpa only [c, Ψ, Measure.smul_apply, smul_eq_mul] using this
+      simpa only [c, Ψ, smul_apply, smul_eq_mul] using this
     rw [← hhaar_unit, htop, ENNReal.mul_top
       (ENNReal.ofReal_pos.2 hcpos).ne']
   obtain ⟨s, hs, hsource⟩ := exists_framed_ball (I := I) g p
@@ -321,7 +321,7 @@ theorem exists_ballVolume_euclidean_ratio [ConnectedSpace M] [CompleteSpace M]
         (volume : Measure E) (Metric.ball (0 : E) 1) := by
     have h := congrArg (fun μ : Measure E => μ (Metric.ball (0 : E) 1))
       (framedDens_haar (I := I) g p)
-    simpa only [Measure.smul_apply, smul_eq_mul, hc] using h
+    simpa only [smul_apply, smul_eq_mul, hc] using h
   have hoflow : ENNReal.ofReal ((1 - ε) * c) =
       ENNReal.ofReal (1 - ε) * ENNReal.ofReal c :=
     ENNReal.ofReal_mul (sub_nonneg.mpr hε1.le)

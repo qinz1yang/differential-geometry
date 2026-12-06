@@ -96,7 +96,7 @@ theorem ricciFamilyContinuous_of_cartesian
     (hg : ContinuousOn (cartesianRicciFamily g) (K ×ˢ (univ : Set E))) :
     tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 2 K
       (fun t x => metricRicci (g t) x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply tensor0SFamilyContinuousOnSet_of_chartComp
     (N := fun _ => (univ : Set E)) (hN := fun _ => Filter.univ_mem)
   intro x₀ idx

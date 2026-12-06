@@ -16,8 +16,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.Immersion
@@ -240,11 +240,11 @@ theorem IsImmersionAt.of_comp_isLocalDiffeomorphAt
     FiniteDimensional.of_injective
       ((hlocC.equiv : (F × C') ≃L[ℝ] E).toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ F C'))
       (hlocC.equiv.injective.comp LinearMap.inr_injective)
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have : CompleteSpace F := FiniteDimensional.complete ℝ F
-  have : CompleteSpace G := FiniteDimensional.complete ℝ G
-  have : CompleteSpace C := FiniteDimensional.complete ℝ C
-  have : CompleteSpace C' := FiniteDimensional.complete ℝ C'
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
+  have : CompleteSpace G := FiniteDimensional.completeSpace ℝ G
+  have : CompleteSpace C := FiniteDimensional.completeSpace ℝ C
+  have : CompleteSpace C' := FiniteDimensional.completeSpace ℝ C'
   have hxinv : hf.localInverse (f x) = x :=
     hf.localInverse_left_inv hf.localInverse_mem_target
   have hgfC' : IsImmersionAtOfComplement C I K ∞ (g ∘ f) (hf.localInverse (f x)) := by

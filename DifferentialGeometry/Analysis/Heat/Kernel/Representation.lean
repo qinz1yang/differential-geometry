@@ -39,9 +39,9 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -268,7 +268,7 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
   let c := fun (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) (t : Real) => Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t)
   have hψ (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψ i) (Oα ×ˢ Oβ) :=
     ((Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i)
-      α Fin.elim0 Fin.elim0).comp contDiffOn_fst (fun z hz => hz.1)).mul
+      α Fin.elim0 Fin.elim0).comp contDiffOn_fst Set.mapsTo_fst_prod).mul
       ((Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i)
         β Fin.elim0 Fin.elim0).comp contDiffOn_snd (fun z hz => hz.2))
   have hc (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) : ContDiff Real ∞ (c i) :=
@@ -295,7 +295,7 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
       ContDiffOn Real (N : Nat) (fun z : Real × (EuclN × EuclN) => c i z.1 * ψ i z.2)
         (Icc a b ×ˢ (K ×ˢ L)) := by
     exact ((hc i).contDiffOn.comp contDiffOn_fst (mapsTo_univ _ _)).mul
-      ((hψ i).comp contDiffOn_snd (fun z hz => ⟨hKsub hz.2.1, hLsub hz.2.2⟩)) |>.of_le
+      ((hψ i).comp contDiffOn_snd (fun z hz => by exact ⟨hKsub hz.2.1, hLsub hz.2.2⟩)) |>.of_le
         (by exact_mod_cast le_top)
   obtain ⟨x, hx⟩ := hKne
   obtain ⟨y, hy⟩ := hLne
@@ -579,7 +579,7 @@ theorem heatKernel_nonneg (g : SmoothRiemannianMetric I M)
   have hFy : -(heatKernel g t x y * f y) ≠ 0 := by
     rw [f.eq_one, mul_one]
     exact neg_ne_zero.mpr hneg.ne
-  have hpos := integral_pos_of_integrable_nonneg_nonzero hF hFint hFnonneg hFy
+  have hpos := integral_pos_of_integrable_nonneg_ne_zero hF hFint hFnonneg hFy
   rw [integral_neg, heq] at hpos
   linarith
 
@@ -1026,7 +1026,7 @@ private theorem hasDerivAt_integral_jointSmoothOn
   apply hd.hasDerivAt.congr_deriv
   calc
     _ = ∫ y, L (deriv (fun r => f r y) t) 1 ∂μ := hcomm.symm
-    _ = _ := by simp [L, ContinuousLinearMap.smulRightL, μ]
+    _ = _ := by simp [L, μ]
 
 private theorem heatKernel_hasDerivAt_right (g : SmoothRiemannianMetric I M)
     {t : ℝ} (ht : 0 < t) (x y : M) :

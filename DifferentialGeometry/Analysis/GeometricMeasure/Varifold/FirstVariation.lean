@@ -14,6 +14,8 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.Order.Monotone
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 

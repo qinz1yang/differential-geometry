@@ -115,7 +115,7 @@ theorem convexWeights_eq_of_complex (K : SimplicialComplex ℝ E)
         rw [hB u (hzt hu)]
       _ = z v := by simp only [smul_eq_mul, mul_ite, mul_one, mul_zero, Finsupp.sum_ite_eq', Finsupp.mem_support_iff, ne_eq, ite_not, ite_eq_right_iff]; exact fun h => h.symm
   rw [← hAw, ← hBz, ← hp]
-  exact AffineMap.eqOn_affineSpan (fun u hu => (hA u hu.1).trans (hB u hu.2).symm) hxspan
+  exact AffineMap.eqOn_affineSpan (fun u hu => by exact (hA u hu.1).trans (hB u hu.2).symm) hxspan
 
 omit [DecidableEq E] in
 theorem weights_eq_zero_of_affineIndependent {s : Finset E}

@@ -24,7 +24,7 @@ theorem ContMDiffAt.fiberwise_time_deriv {p₀ : ℝ × M}
     (hmn : m + 1 ≤ n) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F)) m
       (fun p : ℝ × M => (⟨p.2, deriv (fun t => f t p.2) p.1⟩ : TotalSpace F V)) p₀ := by
-  rw [contMDiffAt_totalSpace] at hf ⊢
+  rw [contMDiffAt_totalSpace_iff] at hf ⊢
   refine ⟨contMDiffAt_snd, ?_⟩
   let e := trivializationAt F V p₀.2
   have hcoord : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) n
@@ -79,7 +79,7 @@ theorem ContMDiffOn.fiberwise_time_derivWithin {s : Set ℝ} {u : Set M}
       (s ×ˢ u) := by
   intro p₀ hp₀
   have hf₀ := hf p₀ hp₀
-  rw [contMDiffWithinAt_totalSpace] at hf₀ ⊢
+  rw [contMDiffWithinAt_totalSpace_iff] at hf₀ ⊢
   refine ⟨contMDiffWithinAt_snd, ?_⟩
   let e := trivializationAt F V p₀.2
   let C : ℝ × M → F := fun p => (e ⟨p.2, f p.1 p.2⟩).2
@@ -150,7 +150,7 @@ theorem ContMDiffWithinAt.fiberwise_time_contDiffWithinAt
     (hf : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F)) n
       (fun p : ℝ × M => (⟨p.2, f p.1 p.2⟩ : TotalSpace F V)) (s ×ˢ u) (t, x)) (hxU : x ∈ u) :
     ContDiffWithinAt ℝ n (fun r => f r x) s t := by
-  rw [contMDiffWithinAt_totalSpace] at hf
+  rw [contMDiffWithinAt_totalSpace_iff] at hf
   let e := trivializationAt F V x
   have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt F V x
   have hcoord : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) n
@@ -195,7 +195,7 @@ theorem ContMDiffOn.time_mfderivWithin {s : Set ℝ} {u : Set M}
   have hv : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) m
       (fun p : ℝ × M => (⟨p.1, (NormedSpace.fromTangentSpace p.1).symm 1⟩ :
         TangentBundle 𝓘(ℝ, ℝ) ℝ)) (s ×ˢ u) p₀ := by
-    rw [contMDiffWithinAt_totalSpace]
+    rw [contMDiffWithinAt_totalSpace_iff]
     refine ⟨contMDiffWithinAt_fst, ?_⟩
     convert (contMDiffWithinAt_const (c := (1 : ℝ)) :
       ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) m
@@ -237,7 +237,7 @@ theorem ContMDiffOn.mfderivWithin_snd {s u : Set ℝ} {γ : ℝ → ℝ → N}
   have hv : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) m
       (fun p : ℝ × ℝ => (⟨p.2, (NormedSpace.fromTangentSpace p.2).symm 1⟩ :
         TangentBundle 𝓘(ℝ, ℝ) ℝ)) (s ×ˢ u) p₀ := by
-    rw [contMDiffWithinAt_totalSpace]
+    rw [contMDiffWithinAt_totalSpace_iff]
     refine ⟨contMDiffWithinAt_snd, ?_⟩
     convert (contMDiffWithinAt_const (c := (1 : ℝ)) :
       ContMDiffWithinAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) m
@@ -262,7 +262,7 @@ theorem ContMDiffAt.time_mfderiv {γ : ℝ → N} {t₀ : ℝ}
   have hv : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) m
       (fun t => (⟨t, (NormedSpace.fromTangentSpace t).symm 1⟩ :
         TangentBundle 𝓘(ℝ, ℝ) ℝ)) t₀ := by
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     convert (contMDiffAt_const (c := (1 : ℝ)) :
       ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) m (fun _ : ℝ => (1 : ℝ)) t₀) using 1

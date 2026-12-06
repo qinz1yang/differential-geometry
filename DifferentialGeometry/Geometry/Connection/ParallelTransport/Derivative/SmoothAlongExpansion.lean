@@ -45,7 +45,7 @@ theorem contMDiff_sum_along
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (gamma t) (∑ i ∈ s, V i t) : TangentBundle I M)) := by
   intro t0
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨hgamma t0, ?_⟩
   have hsum : ContMDiffAt 𝓘(Real, Real) 𝓘(Real, E) ∞
       (fun t : Real =>
@@ -55,7 +55,7 @@ theorem contMDiff_sum_along
               (gamma t) (V i t))).2) t0 := by
     apply ContMDiffAt.sum
     intro i hi
-    exact ((Bundle.contMDiffAt_totalSpace (f := fun t : Real =>
+    exact ((Bundle.contMDiffAt_totalSpace_iff (f := fun t : Real =>
       (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
         (gamma t) (V i t) : TangentBundle I M))).1 (hV i hi t0)).2
   refine hsum.congr_of_eventuallyEq ?_

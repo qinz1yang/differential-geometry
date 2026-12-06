@@ -25,7 +25,7 @@ theorem metricCovDeriv_component_tendsto_of_uniform_bounds
     (slots : Fin (q + 2) → Fin (Module.finrank ℝ E)) :
     Tendsto (fun k => component0S basis (metricCovDeriv (gSeq k) R q x) slots)
       atTop (𝓝 (component0S basis (metricCovDeriv gInf R q x) slots)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   apply tendsto_of_subseq_tendsto

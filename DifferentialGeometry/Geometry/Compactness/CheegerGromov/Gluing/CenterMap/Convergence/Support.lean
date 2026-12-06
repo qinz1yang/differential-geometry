@@ -717,7 +717,7 @@ theorem MetricCompactnessAssumptions.exists_support_points_fin
     exact hmap.1
   · intro alpha
     simpa only [Set.preimage_univ] using
-      (hweightData alpha).comp (fun _ hx => hx.2)
+      (hweightData alpha).comp (fun _ hx => by exact hx.2)
   · let chi := fun (alpha : LiveSlot L inp.pack r) =>
       NormalCoordinates.normalChartAt (I := I) Y.metric
         (seqCenterD inp.decay P (L.subseq hphi) n (alpha.1 : Nat))

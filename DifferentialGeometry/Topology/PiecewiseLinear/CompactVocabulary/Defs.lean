@@ -189,12 +189,13 @@ abbrev CompactLabelOf
 
 theorem finite_compactSimplexIndex (hK : K.faces.Finite) (k : ℕ) :
     Finite (CompactSimplexIndex K k) :=
-  (hK.subset fun _ ht => ht.1).to_subtype
+  (hK.subset (t := {t | t ∈ K.faces ∧ t.card = k}) fun _ ht => ht.1).to_subtype
 
 theorem finite_compactGraphIndex (hK' : K'.faces.Finite)
     (Γ : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ) :
     Finite (CompactGraphIndex K' Γ k) :=
-  (hK'.subset fun _ ht => ht.1).to_subtype
+  (hK'.subset (t := {t | t ∈ K'.faces ∧ t.card = k ∧
+    convexHull ℝ (t : Set (EuclideanSpace ℝ (Fin 3))) ⊆ Γ}) fun _ ht => ht.1).to_subtype
 
 theorem finite_compactLabelOf (hK : K.faces.Finite) (hK' : K'.faces.Finite) :
     Finite (CompactLabelOf K K') := by
@@ -332,7 +333,7 @@ section Invariants
 
 variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-def compactTraceComponents
+noncomputable def compactTraceComponents
     (tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
     (fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
     (s : CompactSimplexIndex K 3) : Set (Set (EuclideanSpace ℝ (Fin 3))) :=

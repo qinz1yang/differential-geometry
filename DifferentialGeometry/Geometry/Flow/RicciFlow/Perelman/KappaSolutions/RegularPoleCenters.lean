@@ -28,8 +28,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -143,7 +143,7 @@ theorem exists_redLength_le_half_finrank_of_ancient_of_neg
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) {b tau : ℝ} (hb : b < 0) (htau : 0 < tau) :
     ∃ q : F.M, redLength F.S b p q tau ≤ (Module.finrank ℝ E : ℝ) / 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
   let J := I.transContinuousLinearEquiv e
   let Phi : F.M ≃ₘ⟮I, J⟯ F.M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I F.M e

@@ -27,7 +27,7 @@ import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.MinMax
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core

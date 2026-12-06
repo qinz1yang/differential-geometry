@@ -49,7 +49,7 @@ theorem multilinear_hessian_pullbackFiberwiseLinearEquiv
   let d := pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map cov
   let D := multilinear d k
   let U := fun y => (T y).compContinuousLinearMap (fun _ : Fin k => (φ y).toContinuousLinearMap)
-  let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+  let : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
   have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) ∞
       (fun y => TotalSpace.mk' (F₂ →L[ℝ] F₁) y (φ y).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using

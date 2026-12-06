@@ -19,8 +19,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -30,6 +30,7 @@ import all Mathlib.Topology.Algebra.Module.LocallyConvex
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Connected.LocallyConnected
 import all Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Tactic.Hint
 
 @[expose] public section
 
@@ -180,7 +181,8 @@ def regularSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) 
   haveI := compactSpace_regularSublevel W f c hf.continuous
   haveI := locallyConnectedSpace_regularSublevel W f c hf hreg hint
   { Piece := regularSublevelComponent W f c hf hreg hint i
-    secondCountable := (Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal :
+    secondCountable := (Topology.IsEmbedding.subtypeVal.isInducing.comp
+      Topology.IsEmbedding.subtypeVal.isInducing :
       Topology.IsInducing (fun q : regularSublevelComponent W f c hf hreg hint i =>
         ((q : {x : W.Carrier // f x ≤ c}) : W.Carrier))).secondCountableTopology
     compact := isCompact_iff_compactSpace.mp

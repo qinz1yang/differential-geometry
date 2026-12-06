@@ -362,7 +362,7 @@ private theorem cuspHess_extend_smooth {E H M : Type*} [NormedAddCommGroup E]
   set t := trivializationAt E (TangentSpace I) x
   suffices ContMDiffOn I 𝓘(ℝ, E) ∞ (fun y ↦ (t ⟨y, FiberBundle.extend E v y⟩).2) t.baseSet by
     intro y hy
-    rw [t.contMDiffWithinAt_section _ hy]
+    rw [t.contMDiffWithinAt_section_iff _ hy]
     exact this y hy
   let w : E := t.continuousLinearMapAt ℝ x v
   have : ContMDiffOn I 𝓘(ℝ, E) ∞ (fun (_y : M) ↦ w) t.baseSet := contMDiffOn_const
@@ -432,7 +432,7 @@ private theorem cuspHess_contMDiffAt_inner {E H M : Type*} [NormedAddCommGroup E
   have h := ContMDiffAt.clm_bundle_apply₂ (E₁ := fun b : M => TangentSpace I b)
     (E₂ := fun b : M => TangentSpace I b) (E₃ := fun _ : M => ℝ) (b := fun y => y)
     (ψ := fun y => G.inner y) hg hU hU'
-  rw [contMDiffAt_totalSpace] at h
+  rw [contMDiffAt_totalSpace_iff] at h
   exact h.2
 
 theorem CuspEmbedding.differentiableWithinAt_chart_metricError (e : CuspEmbedding W g K δ X)
@@ -509,7 +509,7 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
       (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))
   have hσ : ContMDiffAt W.model (W.model.prod 𝓘(ℝ, ℝ)) 2 (fun y =>
       (⟨y, ζ y⟩ : TotalSpace ℝ (Bundle.Trivial W.Carrier ℝ))) (e.toFun p) :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) (e.toFun p)).mpr hζ2
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) (e.toFun p)).mpr hζ2
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
       (CovariantDerivative.trivial W.model W.Carrier ℝ) ∞ :=
     inferInstance

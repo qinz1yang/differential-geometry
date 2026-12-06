@@ -22,8 +22,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -92,7 +92,7 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => G.terminalRegularRegion x))
+          {x : M | x ∈ G.terminalRegularRegion})
         (hSingular : G.SingularEndpoint)
         (_ : ∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
           cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R)
@@ -272,7 +272,7 @@ theorem exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data :
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
-          (fun x : P.Carrier => G.terminalRegularRegion x))
+          {x : P.Carrier | x ∈ G.terminalRegularRegion})
         (hSingular : G.SingularEndpoint)
         (_ : ∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
           cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R)
@@ -375,7 +375,7 @@ theorem exists_uniform_metricCutCapEvent_volume_debit_with_cap_precision :
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
-          (fun x : P.Carrier => G.terminalRegularRegion x))
+          {x : P.Carrier | x ∈ G.terminalRegularRegion})
         (hSingular : G.SingularEndpoint)
         (_ : ∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
           cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R)
@@ -480,7 +480,7 @@ theorem exists_uniform_metricCutCapEvent_volume_debit :
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
-          (fun x : P.Carrier => G.terminalRegularRegion x))
+          {x : P.Carrier | x ∈ G.terminalRegularRegion})
         (hSingular : G.SingularEndpoint)
         (_ : ∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
           cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R)

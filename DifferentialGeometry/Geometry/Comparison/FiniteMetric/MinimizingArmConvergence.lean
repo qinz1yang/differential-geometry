@@ -113,7 +113,7 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
     change Tendsto time atTop (𝓝 (dist o q)) at ht
     rwa [hdistance] at ht
   have horder : (r : ℕ∞ω) + 1 ≤ (∞ : ℕ∞ω) := by
-    first | exact le_top | exact_mod_cast (le_top : r + 1 ≤ (⊤ : ℕ∞))
+    exact_mod_cast (le_top : r + 1 ≤ (⊤ : ℕ∞))
   let h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E
       (TangentSpace I : M → Type _) := fun k =>
     { gSeq (σ (ψ k)) with contMDiff := (gSeq (σ (ψ k))).contMDiff.of_le horder }

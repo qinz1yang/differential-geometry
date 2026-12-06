@@ -59,7 +59,7 @@ theorem supKernel_sub {η : V → ℝ} (hη : Integrable η)
   rw [← integral_sub (supKernel_int hη u x) (supKernel_int hη v x)]
   apply integral_congr_ae
   filter_upwards with y
-  simp only [BoundedContinuousFunction.sub_apply, smul_sub]
+  simp only [sub_apply, smul_sub]
 
 omit [CompleteSpace F] in
 theorem supKernel_contract {η : V → ℝ} (hη : Integrable η)

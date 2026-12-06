@@ -125,9 +125,9 @@ theorem contMDiff_uncurriedSection_of_contMDiff_homSection {n : ℕ}
       (fun y : M => Tensor0SSpace (n + 1) I y)) :=
     tensor0SBundleTopology (n + 1)
   intro x
-  rw [Bundle.contMDiffAt_section (F := Tensor0SModel (n + 1) ℝ E)
+  rw [Bundle.contMDiffAt_section_iff (F := Tensor0SModel (n + 1) ℝ E)
     (E := fun y : M => Tensor0SSpace (n + 1) I y)]
-  have hG_at := (Bundle.contMDiffAt_section (F := E →L[ℝ] Tensor0SModel n ℝ E)
+  have hG_at := (Bundle.contMDiffAt_section_iff (F := E →L[ℝ] Tensor0SModel n ℝ E)
     (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace n I y) x).mp (hG x)
   have huncurry :
       ContMDiff 𝓘(ℝ, E →L[ℝ] Tensor0SModel n ℝ E) 𝓘(ℝ, Tensor0SModel (n + 1) ℝ E)

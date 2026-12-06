@@ -78,7 +78,7 @@ theorem sum_integral_metric_mfderiv_plane_isometry
   apply setIntegral_congr_set
   have hball := (ae_restrict_iff' measurableSet_closedBall).mp ae_disk_interior
   filter_upwards [hball] with z hz
-  exact propext ⟨fun h => Metric.ball_subset_closedBall h, hz⟩
+  exact ⟨fun h => Metric.ball_subset_closedBall h, hz⟩
 
 end DifferentialGeometry.Geometry
 

@@ -154,7 +154,7 @@ theorem denseRange_smoothToLpDirichlet
     simpa using hB_pos.ne'
   have hB_enorm_ne_top : ‖(B : ℝ)‖ₑ ≠ ⊤ := by finiteness
   have htarget : ‖(B : ℝ)‖ₑ * q = ENNReal.ofReal (r / 2) := by
-    rw [Real.enorm_eq_ofReal hB_pos.le]
+    rw [Real.eNorm_eq_ofReal hB_pos.le]
     dsimp [q]
     rw [← ENNReal.ofReal_mul hB_pos.le]
     congr 1

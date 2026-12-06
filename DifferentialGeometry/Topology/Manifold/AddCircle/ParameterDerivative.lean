@@ -78,7 +78,7 @@ theorem contMDiff_parameterTangent :
   have hs : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
       (fun t : ℝ => (⟨t, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro t
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     convert (contMDiffAt_const (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
       (c := (1 : ℝ)) (x := t)) using 1
     funext s
@@ -125,7 +125,7 @@ theorem contMDiffAt_mfderiv_parameterTangent {f : AddCircle (1 : ℝ) → F}
   have hdf := hf.mfderiv_const hmn
   have hX : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) m
       (fun y => (e ⟨y, parameterTangent y⟩).2) z :=
-    (Bundle.contMDiffAt_section (n := m) z).mp
+    (Bundle.contMDiffAt_section_iff (n := m) z).mp
       ((contMDiff_parameterTangent.of_le hm).contMDiffAt)
   refine (hdf.clm_apply hX).congr_of_eventuallyEq ?_
   filter_upwards

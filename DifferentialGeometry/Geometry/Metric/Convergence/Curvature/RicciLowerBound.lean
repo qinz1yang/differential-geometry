@@ -25,7 +25,7 @@ theorem MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
     (hRic : ∀ x ∈ K, ∀ v : TangentSpace I x, κ * g.inner x v v ≤ ricciTensor g x v v) :
     ∀ᶠ k in atTop, ∀ x ∈ K, ∀ v : TangentSpace I x,
       (κ / 2) * (G k).inner x v v ≤ ricciTensor (G k) x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   let ε := min (1 / 2 : ℝ) (κ / (κ + 480 * n))

@@ -41,9 +41,9 @@ theorem pointedDelooping_inv_hom_id {Y : Type u} [TopologicalSpace Y]
     subst y
     apply heq_of_eq
     change
-      (eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq
+      FundamentalGroup.fromArrow (eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq
           (pointedSelectedObject A y₀ hy₀)).symm ≫
-        (⟨f, by
+        (⟨FundamentalGroup.toArrow (x := y₀) f, by
           apply (CategoryTheory.Subgroupoid.mem_full_iff _).2
           constructor <;> exact hy₀⟩ :
             pointedSelectedObject A y₀ hy₀ ⟶ pointedSelectedObject A y₀ hy₀) ≫
@@ -112,6 +112,9 @@ theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctor
       Functor.map_heq iA r.symm r.symm hAconj
     have hAmap := Functor.map_heq (FundamentalGroupoid.map f)
       (congrArg iA.obj r.symm) (congrArg iA.obj r.symm) hAunder
+    apply heq_of_eq
+    apply CategoryTheory.End.ext
+    apply eq_of_heq
     exact hBunder.trans hAmap.symm
 
 theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
@@ -152,9 +155,13 @@ theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
     have hAmap := Functor.map_heq (FundamentalGroupoid.map f)
       (congrArg iA.obj r.symm) (congrArg iA.obj r.symm) hAunder
     have hcast (p : FundamentalGroup Y y₀) :
-        FundamentalGroup.mapOfEq f hbase p ≍ FundamentalGroup.map f y₀ p := by
+        (FundamentalGroup.mapOfEq f hbase p).asHom ≍
+          (FundamentalGroup.map f y₀ p).asHom := by
       rw [FundamentalGroup.mapOfEq_apply]
       exact Path.Homotopic.Quotient.cast_heq hbase.symm hbase.symm
+    apply heq_of_eq
+    apply CategoryTheory.End.ext
+    apply eq_of_heq
     exact hBunder.trans
       ((hcast ((pointedDeloopingFunctor A y₀ hy₀ hAuniq).map g)).trans hAmap).symm
 
@@ -220,8 +227,11 @@ theorem fundamentalGroup_mapOfEq_heq_map
     (f : C(Y, Z)) (y₀ : Y) (z₀ : Z) (hbase : f y₀ = z₀)
     (p : FundamentalGroup Y y₀) :
     FundamentalGroup.mapOfEq f hbase p ≍ FundamentalGroup.map f y₀ p := by
+  subst hbase
+  apply heq_of_eq
+  apply CategoryTheory.End.ext
   rw [FundamentalGroup.mapOfEq_apply]
-  exact Path.Homotopic.Quotient.cast_heq hbase.symm hbase.symm
+  exact Path.Homotopic.Quotient.cast_rfl_rfl _
 
 theorem fundamentalGroup_coverSquare_commutes {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
@@ -231,29 +241,34 @@ theorem fundamentalGroup_coverSquare_commutes {X : Type u} [TopologicalSpace X]
         fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
   apply GrpCat.ext
   intro p
+  apply CategoryTheory.End.ext
   let hLU := interToLeft_overlapBasepoint U V x₀ hx₀
   let hRV := interToRight_overlapBasepoint U V x₀ hx₀
   let hUX := leftBasepoint_toAmbient U x₀ hx₀.1
   let hVX := rightBasepoint_toAmbient V x₀ hx₀.2
-  have hInterL := fundamentalGroup_mapOfEq_heq_map
-    (interToLeft U V) (overlapBasepoint U V x₀ hx₀)
-      (leftBasepoint U x₀ hx₀.1) hLU p
-  have hLeft := fundamentalGroup_mapOfEq_heq_map
-    (subsetToAmbient U) (leftBasepoint U x₀ hx₀.1) x₀ hUX
-      (FundamentalGroup.mapOfEq (interToLeft U V) hLU p)
+  have hInterL := heq_of_eq (congrArg CategoryTheory.End.asHom (eq_of_heq
+    (fundamentalGroup_mapOfEq_heq_map
+      (interToLeft U V) (overlapBasepoint U V x₀ hx₀)
+        (leftBasepoint U x₀ hx₀.1) hLU p)))
+  have hLeft := heq_of_eq (congrArg CategoryTheory.End.asHom (eq_of_heq
+    (fundamentalGroup_mapOfEq_heq_map
+      (subsetToAmbient U) (leftBasepoint U x₀ hx₀.1) x₀ hUX
+        (FundamentalGroup.mapOfEq (interToLeft U V) hLU p))))
   have hLeftMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient U))
     (congrArg FundamentalGroupoid.mk hLU.symm)
     (congrArg FundamentalGroupoid.mk hLU.symm) hInterL
-  have hInterR := fundamentalGroup_mapOfEq_heq_map
-    (interToRight U V) (overlapBasepoint U V x₀ hx₀)
-      (rightBasepoint V x₀ hx₀.2) hRV p
-  have hRight := fundamentalGroup_mapOfEq_heq_map
-    (subsetToAmbient V) (rightBasepoint V x₀ hx₀.2) x₀ hVX
-      (FundamentalGroup.mapOfEq (interToRight U V) hRV p)
+  have hInterR := heq_of_eq (congrArg CategoryTheory.End.asHom (eq_of_heq
+    (fundamentalGroup_mapOfEq_heq_map
+      (interToRight U V) (overlapBasepoint U V x₀ hx₀)
+        (rightBasepoint V x₀ hx₀.2) hRV p)))
+  have hRight := heq_of_eq (congrArg CategoryTheory.End.asHom (eq_of_heq
+    (fundamentalGroup_mapOfEq_heq_map
+      (subsetToAmbient V) (rightBasepoint V x₀ hx₀.2) x₀ hVX
+        (FundamentalGroup.mapOfEq (interToRight U V) hRV p))))
   have hRightMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient V))
     (congrArg FundamentalGroupoid.mk hRV.symm)
     (congrArg FundamentalGroupoid.mk hRV.symm) hInterR
-  have hSquare := Functor.hcongr_hom (fundamentalGroupoid_coverSquare_commutes U V) p
+  have hSquare := Functor.hcongr_hom (fundamentalGroupoid_coverSquare_commutes U V) p.asHom
   exact eq_of_heq ((hLeft.trans hLeftMap).trans (hSquare.trans (hRight.trans hRightMap).symm))
 
 theorem selectedIn_singleton_mem {X : Type u} (B : Set X) (x₀ : X) (hx₀ : x₀ ∈ B) :

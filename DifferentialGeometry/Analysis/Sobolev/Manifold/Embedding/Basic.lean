@@ -92,7 +92,7 @@ theorem eLpNorm_chartPushed_p_le_wkpNorm_one
             (chartPushed (I := I) (M := M)
               (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β u)
             (chartTargetEuclid (I := I) (M := M) β) := by
-    exact ENNReal.le_tsum (f := fun β : M =>
+    exact le_tsum (f := fun β : M =>
       Euclidean.iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 1 p
         (chartPushed (I := I) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β u)
@@ -324,7 +324,7 @@ theorem eLpNorm_chartPushed_q_le_chartPushed_p_subexp
             (chartTargetEuclid (I := I) (M := M) α)) := eLpNorm_congr_ae hae
       _ = eLpNorm f r ((MeasureTheory.volume.restrict
             (chartTargetEuclid (I := I) (M := M) α)).restrict Sα) :=
-          eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas
+          eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas.nullMeasurableSet
       _ = eLpNorm f r (MeasureTheory.volume.restrict Sα) := by
           rw [Measure.restrict_restrict hSα_meas,
             Set.inter_eq_left.mpr hSα_subset]
@@ -400,7 +400,7 @@ theorem lqChartSum_le_wkpNormChart_subexp
                   (tsupport
                     ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))))
               ^ (1 / q.toReal - 1 / p.toReal)) := by
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro α
   exact eLpNorm_chartPushed_q_le_wkpNorm_one_subexp (I := I) (M := M)
     hq_pos hp_top hqp hu α
@@ -439,7 +439,7 @@ theorem lpChartSum_le_wkpNormChart
               (chartPushed (I := I) (M := M)
                 (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
               (chartTargetEuclid (I := I) (M := M) α) :=
-    ENNReal.tsum_le_tsum h_per
+    tsum_le_tsum h_per
   exact h_step1
 
 theorem chartPushed_memLp_p

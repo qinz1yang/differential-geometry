@@ -132,7 +132,7 @@ theorem tendsto_integral_mul_of_lintegral_sub {α ι : Type*}
         ∫⁻ x, ‖v i x - u x‖ₑ * ENNReal.ofReal C ∂μ := by
       apply lintegral_mono_ae
       filter_upwards [hbound] with x hx
-      rw [← sub_mul, enorm_mul]
+      rw [← sub_mul, eNorm_mul]
       apply mul_le_mul le_rfl _ zero_le zero_le
       rw [← ofReal_norm]
       exact ENNReal.ofReal_le_ofReal hx

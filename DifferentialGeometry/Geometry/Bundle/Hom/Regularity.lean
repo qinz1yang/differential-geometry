@@ -39,7 +39,7 @@ theorem contMDiffWithinAt_clm_bundle_of_map
   have hxf : x ∈ f.baseSet := mem_baseSet_trivializationAt FW W x
   let σ (y : B) := e.symmL k y v
   have hσ : ContMDiffAt I (I.prod 𝓘(k, FV)) n (T% σ) x := by
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     apply (contMDiffAt_const (c := v)).congr_of_eventuallyEq
     filter_upwards [e.open_baseSet.mem_nhds hx] with y hy
     rw [← Trivialization.continuousLinearMapAt_apply_of_mem k e hy]
@@ -47,7 +47,7 @@ theorem contMDiffWithinAt_clm_bundle_of_map
   have h : ContMDiffWithinAt I (I.prod 𝓘(k, FW)) n
       (fun y => (⟨y, φ y (σ y)⟩ : TotalSpace FW W)) s x :=
     (hφ (σ x)).comp x hσ.contMDiffWithinAt (fun y hy => hy)
-  rw [contMDiffWithinAt_totalSpace] at h
+  rw [contMDiffWithinAt_totalSpace_iff] at h
   have heq (y : B) (hy : y ∈ f.baseSet) :
       ContinuousLinearMap.inCoordinates FV V FW W x y x y (φ y) v =
         (f (⟨y, φ y (σ y)⟩ : TotalSpace FW W)).2 := by

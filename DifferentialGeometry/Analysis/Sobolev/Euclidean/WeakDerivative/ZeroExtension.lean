@@ -163,11 +163,11 @@ private def MemW1pWitness.indicatorOfCutoff
     MemW1pWitness p (Ω.indicator f) univ where
   memLp := by
     simpa only [Measure.restrict_univ] using
-      (memLp_indicator_iff_restrict hΩ.measurableSet).mpr hf.memLp
+      (memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hf.memLp
   weakGrad := Ω.indicator hf.weakGrad
   weakGrad_component_memLp := by
     intro j
-    have h := (memLp_indicator_iff_restrict hΩ.measurableSet).mpr
+    have h := (memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr
       (hf.weakGrad_component_memLp j)
     have heq : (fun x => (Ω.indicator hf.weakGrad x) j) =
         Ω.indicator (fun x => hf.weakGrad x j) := by

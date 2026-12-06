@@ -178,7 +178,7 @@ private lemma eLpNorm_mul_bounded
         abs_of_nonneg hM_nn]
       exact mul_le_mul_of_nonneg_right (hf_bound x) (abs_nonneg _)
     _ = _ := by
-      rw [eLpNorm_const_smul, Real.enorm_of_nonneg hM_nn]
+      rw [eLpNorm_const_smul, Real.eNorm_of_nonneg hM_nn]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm

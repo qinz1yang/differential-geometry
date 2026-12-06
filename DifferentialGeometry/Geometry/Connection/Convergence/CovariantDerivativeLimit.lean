@@ -29,7 +29,7 @@ theorem covariantDerivative_mem_at_left_endpoint
     {a b : ℝ} (hab : a < b) (σ : (x : M) → V x) (x : M) (Y : TangentSpace I x)
     (hcont : ContinuousWithinAt (fun t => cov t σ x Y) (Iio b) b)
     (hmem : ∀ t ∈ Ioo a b, cov t σ x Y ∈ K x) : cov b σ x Y ∈ K x := by
-  apply (K x).closed_of_finiteDimensional.mem_of_tendsto hcont
+  apply (K x).isClosed_of_finiteDimensional.mem_of_tendsto hcont
   filter_upwards [Ioo_mem_nhdsLT hab] with t ht
   exact hmem t ht
 

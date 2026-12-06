@@ -183,7 +183,7 @@ theorem chartPushed_cauchy_of_wkpNormChart_cauchy
   rw [h_chartPushed_eq]
   unfold wkpNormChart at h_le
   exact le_trans
-    (ENNReal.le_tsum (f := fun α' : M =>
+    (le_tsum (f := fun α' : M =>
       Euclidean.wkpNormHalfSpace (d := n) k p
         (chartPushed (n := n) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU

@@ -71,9 +71,9 @@ theorem monotone_edgeSublevelProfile : Monotone edgeSublevelProfile :=
     exact (edgeSublevelProfileDeriv_mem_Icc q).1
 
 theorem lipschitzWith_edgeSublevelProfile : LipschitzWith 4 edgeSublevelProfile := by
-  apply lipschitzWith_of_nnnorm_deriv_le differentiable_edgeSublevelProfile
+  apply lipschitzWith_of_nnNorm_deriv_le differentiable_edgeSublevelProfile
   intro q
-  rw [deriv_edgeSublevelProfile, ← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs,
+  rw [deriv_edgeSublevelProfile, ← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs,
     abs_of_nonneg (edgeSublevelProfileDeriv_mem_Icc q).1]
   have := (edgeSublevelProfileDeriv_mem_Icc q).2
   norm_num

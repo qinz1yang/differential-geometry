@@ -31,7 +31,7 @@ private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem rmNorm_le_scalar {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     PointedFlowRmNormLeScalar (I := I) F ((Module.finrank ℝ E : ℝ) ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro t ht x
   have hoperator :
       metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
@@ -49,7 +49,7 @@ theorem rmNorm_le_scalar {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
 theorem exists_rmNormSq_le {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     ∃ K : ℝ, ∀ t ∈ D.carrier, ∀ x : F.M,
       normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ K := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2, ?_⟩
   intro t ht x

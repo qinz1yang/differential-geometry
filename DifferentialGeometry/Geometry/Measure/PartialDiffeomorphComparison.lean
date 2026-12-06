@@ -61,7 +61,7 @@ theorem riemannianVolumeMeasure_image_le_of_partialDiffeomorph_metric_le
       exact hquad x hx v)
   have hbound := hm Set.univ
   simp only [MeasureTheory.Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
-    MeasureTheory.Measure.smul_apply, smul_eq_mul] at hbound
+    smul_apply, smul_eq_mul] at hbound
   have hmap := Integral.Measure.riemannianVolumeMeasure_pullback_cross (h.restrictOpen V) e
   have hq : riemannianVolumeMeasure I U q S = riemannianVolumeMeasure J N h (Φ '' A) := by
     rw [show q = Diffeomorph.pullbackMetricCross (h.restrictOpen V) e from rfl, hmap,
@@ -124,7 +124,7 @@ theorem riemannianVolumeMeasure_le_image_of_partialDiffeomorph_metric_le
       exact hquad x hx v)
   have hbound := hm Set.univ
   simp only [MeasureTheory.Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
-    MeasureTheory.Measure.smul_apply, smul_eq_mul] at hbound
+    smul_apply, smul_eq_mul] at hbound
   have hmap := Integral.Measure.riemannianVolumeMeasure_pullback_cross (h.restrictOpen V) e
   have hq : riemannianVolumeMeasure I U q S = riemannianVolumeMeasure J N h (Φ '' A) := by
     rw [show q = Diffeomorph.pullbackMetricCross (h.restrictOpen V) e from rfl, hmap,

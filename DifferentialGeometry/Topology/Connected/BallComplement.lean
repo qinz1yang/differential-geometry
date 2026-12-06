@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Convex.PathConnected
 
 public section
 

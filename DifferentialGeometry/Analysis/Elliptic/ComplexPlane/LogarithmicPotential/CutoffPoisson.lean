@@ -359,7 +359,7 @@ theorem hasCompactSupport_cutoffLogError {χ : ℂ → ℝ}
   apply hcχ.of_isClosed_subset (isClosed_tsupport _)
   apply closure_minimal _ (isClosed_tsupport χ)
   intro z hz
-  contrapose! hz
+  contrapose hz
   have hL : Laplacian.laplacian χ z = 0 := image_eq_zero_of_notMem_tsupport
     (fun h => hz (tsupport_laplacian_subset χ h))
   simp [Function.mem_support, cutoffLogError, hL, fderiv_of_notMem_tsupport ℝ hz]

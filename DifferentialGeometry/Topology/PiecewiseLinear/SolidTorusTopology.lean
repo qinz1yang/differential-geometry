@@ -235,9 +235,10 @@ theorem exists_embedded_solid_torus_meridian :
         (⟨Set.inclusion hCN, continuous_inclusion hCN⟩ : C(C, N.space)).Nullhomotopic ∧
         ∃ (x : C) (p : Path x x),
           FundamentalGroup.map (⟨Set.inclusion hCb, continuous_inclusion hCb⟩ :
-            C(C, frontier N.space)) x (Path.Homotopic.Quotient.mk p) ≠ 1 ∧
+            C(C, frontier N.space)) x
+              (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) ≠ 1 ∧
           FundamentalGroup.map (⟨Set.inclusion hCN, continuous_inclusion hCN⟩ :
-            C(C, N.space)) x (Path.Homotopic.Quotient.mk p) = 1 := by
+            C(C, N.space)) x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) = 1 := by
   obtain ⟨f, K, R, P, hKfin, hRfin, hPfin, hK, hKc, htorus, hKsp, hR, hRc, hRcl,
     hcover, htrace, hRbd, hW, hC, hWnhds, hn, hCc, hDmid, hDmeet, hr₀, hr₁, hdis,
     hKmeet₀, hKmeet₁, hmeet₀, hmeet₁, hbd₀, hbd₁, hP, hPsp, hβK, hβP, hlt, hregion⟩ :=
@@ -273,10 +274,13 @@ theorem exists_embedded_solid_torus_meridian :
     congrArg Subtype.val ((basedPathCircleHomeomorph c).apply_symm_apply
       (⟨(e : C(loopCircle, C)), rfl⟩ : basedCircleLoop c))
   let i : C(C, frontier N.space) := ⟨Set.inclusion hCb, continuous_inclusion hCb⟩
-  have hnontrivial : FundamentalGroup.map i c (Path.Homotopic.Quotient.mk p) ≠ 1 := by
+  have hnontrivial :
+      FundamentalGroup.map i c (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) ≠ 1 := by
     intro h
+    have h' : Path.Homotopic.Quotient.mk (p.map i.continuous) =
+        Path.Homotopic.Quotient.mk (Path.refl (i c)) := congrArg CategoryTheory.End.asHom h
     have hnul := (pathToCircle_nullhomotopic_iff (p.map i.continuous)).mpr
-      (Path.Homotopic.Quotient.eq.mp h)
+      (Path.Homotopic.Quotient.eq.mp h')
     rw [pathToCircle_natural, hp] at hnul
     have hback := hnul.comp_left (e.symm : C(C, loopCircle))
     apply hnon

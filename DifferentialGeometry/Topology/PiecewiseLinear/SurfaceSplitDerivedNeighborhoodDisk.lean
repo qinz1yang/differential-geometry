@@ -826,7 +826,7 @@ private theorem isPLBall_derivedNeighborhood_planar_subcomplex_surface_aux
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 2)) := Classical.decEq _
   generalize hn : {u ∈ A.faces | u.card = 3}.ncard = n
   induction n using Nat.strong_induction_on generalizing A L with
-  | h n ih =>
+  | ind n ih =>
     have hA := hL.of_isPLHomeomorphOn hIso.symm.isPLHomeomorphOn
     by_cases heq : A.space = convexHull ℝ (t₀ : Set E)
     · have hAsimplex : A = simplexComplex t₀ (A.indep ht₀) := by

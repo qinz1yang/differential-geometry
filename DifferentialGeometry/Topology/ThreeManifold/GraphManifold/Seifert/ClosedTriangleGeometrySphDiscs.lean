@@ -24,7 +24,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.CStarAlgebra.Classes
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Basic.UnivLE
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods

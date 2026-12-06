@@ -46,7 +46,7 @@ theorem exists_product_chart_nonseparating {T G : Set E3}
     (by norm_num : (0 : ℝ) ≤ 3 / 4) (by norm_num : (3 / 4 : ℝ) < 1)
   obtain ⟨J, Q, f, γ, hJ, hQ, hf, hγQ, -, hfib⟩ := hg'.exists_prod_chart_of_eq_ends hends
   refine ⟨J, Q, f, γ (3 / 4), hJ, hQ, hRW ▸ hf, hγQ _ (by norm_num), ?_⟩
-  rw [hfib _ (by norm_num), image_congr fun z hz =>
+  rw [hfib _ (by norm_num), image_congr fun z (hz : z ∈ stdSimplexBoundary 2 ×ˢ {(3 / 4 : ℝ)}) =>
     hgg' z ⟨hz.1, by rw [mem_singleton_iff.mp hz.2]; norm_num⟩, hg34]
 
 

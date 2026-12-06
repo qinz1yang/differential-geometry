@@ -46,11 +46,11 @@ theorem attachedTwoCellGeometricGeneratorLoopAtLeft_mk
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellGeometricGeneratorLoopAtLeft e hboundary x₀ hx₀)) =
-      (VanKampen.fundamentalGroupInterToLeft
+      FundamentalGroup.toPath ((VanKampen.fundamentalGroupInterToLeft
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
         (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
           (VanKampen.overlapBasepoint
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)) := by
+            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))) := by
   exact eq_of_heq
     (attachedTwoCellGeometricGeneratorLoop_mk_heq e hboundary x₀ hx₀)
 
@@ -104,8 +104,8 @@ theorem ker_fundamentalGroupMap_attachedCellOuter_eq_normalClosure
         (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
         (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1)) =
       Subgroup.normalClosure
-        ({Path.Homotopic.Quotient.mk
-            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀))} :
+        ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
           Set (FundamentalGroup (attachedCellOuter (X := X) e)
             (VanKampen.leftBasepoint
               (attachedCellOuter (X := X) e) x₀ hx₀.1))) := by
@@ -124,14 +124,14 @@ theorem ker_fundamentalGroupMap_attachedCellOuter_eq_normalClosure
   have hmaps :
       (VanKampen.fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom =
         FundamentalGroup.map j xU₀ := by
-    ext g
+    ext g : 1
     exact eq_of_heq
       (VanKampen.fundamentalGroup_mapOfEq_heq_map
         j xU₀ x₀ (VanKampen.leftBasepoint_toAmbient U x₀ hx₀.1) g)
   have hgen : MonoidHom.ker (FundamentalGroup.map j xU₀) =
       Subgroup.normalClosure
-        ({Path.Homotopic.Quotient.mk
-            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀))} :
+        ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
           Set (FundamentalGroup U xU₀)) := by
     calc
       MonoidHom.ker (FundamentalGroup.map j xU₀) =
@@ -147,8 +147,8 @@ theorem ker_fundamentalGroupMap_attachedCellOuter_eq_normalClosure
         ker_fundamentalGroup_attachedCellOuterToUnion_eq_normalClosure
           e hX hD hboundary x₀ hx₀
       _ = Subgroup.normalClosure
-          ({Path.Homotopic.Quotient.mk
-              (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀))} :
+          ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+              (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
             Set (FundamentalGroup U xU₀)) := by
         rw [attachedTwoCellKernelGeneratorLoop_mk]
   have hker : MonoidHom.ker (FundamentalGroup.map j xU₀) =
@@ -179,8 +179,8 @@ theorem ker_fundamentalGroupMap_attachedCellOuter_eq_normalClosure
     MonoidHom.ker (FundamentalGroup.map j xU₀) =
         Subgroup.normalClosure ({z} : Set (FundamentalGroup U xU₀)) := hker
     _ = Subgroup.normalClosure
-        ({Path.Homotopic.Quotient.mk
-            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀))} :
+        ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
           Set (FundamentalGroup U xU₀)) := hker.symm.trans hgen
 
 open Classical in
@@ -342,6 +342,7 @@ theorem attachedCellOverlapTwoGeneratorCircle_surjective
         FundamentalGroup.mapOfEq h.toFun rfl from
       fundamentalGroupMulEquivOfHomotopyEquiv_toMonoidHom h x (h x) rfl]
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.map
         (Path.Homotopic.Quotient.mk (circleToPath γ)) h.toFun =
       Path.Homotopic.Quotient.map
@@ -353,7 +354,7 @@ theorem attachedCellOverlapTwoGeneratorCircle_surjective
     rw [hmaps, hγU, map_one]
   apply hg_ne
   have hγ : basedCircleFundamentalGroupClass γ = g :=
-    fundamentalGroupBasedCircleRepresentative_mk g
+    CategoryTheory.End.ext (fundamentalGroupBasedCircleRepresentative_mk g)
   rw [hγ] at hF
   exact F.injective (hF.trans (map_one F).symm)
 
@@ -602,8 +603,8 @@ theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
       rw [← fundamentalGroupChangeBasepoint_symm q.symm]
       rw [Path.symm_symm]
       dsimp [attachedCellBoundaryGeneratorClass]
-      rw [← attachedTwoCellKernelGeneratorLoop_mk]
-      rfl
+      exact congrArg (fundamentalGroupChangeBasepoint q)
+        (CategoryTheory.End.ext (attachedTwoCellKernelGeneratorLoop_mk e hboundary x₀ hx₀).symm)
   have habN : a (boundaryLoopClass e hX hD hboundary p) ∈ Nouter := by
     obtain ⟨c, hc⟩ := isConj_iff.mp hbconj
     have hc' : a (boundaryLoopClass e hX hD hboundary p) =

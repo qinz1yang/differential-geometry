@@ -39,7 +39,7 @@ private theorem isConnected_pieceImage_diff_crossing (i : Fin T.components.count
     (T.components.interior_connected i)).image T.cutMap hc.continuousOn
   refine hU.subset_closure ?_ ?_
   · intro y hy
-    exact ⟨Set.image_mono (fun x hx => hx.1) hy,
+    exact ⟨Set.image_mono (fun x hx => by exact hx.1) hy,
       (T.cutMap_pieceInterior_subset_region S hi hy).2⟩
   · exact Set.Subset.trans Set.sdiff_subset
       ((Set.image_mono (by have h := Manifold.dense_manifold_interior (I := T.cutCarrier.model) (M := T.cutCarrier.Carrier); exact h.open_subset_closure_inter (T.components.piece i).isOpen)).trans

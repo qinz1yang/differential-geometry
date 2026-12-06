@@ -574,7 +574,7 @@ private lemma summand_wtwokTwoNorm_le
     tensorEigenvector_memWtwokTwo (I := I) (M := M) g r s i k
   have h_smul := wtwokTwoNorm_smul (I := I) (M := M) g (c i) h_mem
   rw [h_smul]
-  rw [Real.enorm_eq_ofReal_abs]
+  rw [Real.eNorm_eq_ofReal_abs]
   have h_vec_norm :
       ‖tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)

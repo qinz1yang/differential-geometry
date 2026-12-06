@@ -421,7 +421,7 @@ theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
             (b := id) hg hP_smooth0 hV
         intro m
         have hpm := happ m
-        rw [Bundle.contMDiffAt_totalSpace] at hpm
+        rw [Bundle.contMDiffAt_totalSpace_iff] at hpm
         exact hpm.2
       have hsmooth_eq : (fun b : M => g.inner b
             ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) =

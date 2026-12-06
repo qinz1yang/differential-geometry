@@ -66,13 +66,13 @@ theorem contMDiff_parameterFamily
     ContMDiff ((𝓘(ℝ, ι → ℝ)).prod I) (I.prod 𝓘(ℝ, E)) n
       (fun q : (ι → ℝ) × B => TotalSpace.mk' E q.2 (parameterFamily V A q.1 q.2)) := by
   intro q
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_snd, ?_⟩
   let e := trivializationAt E F q.2
   have hv : ContMDiffAt I 𝓘(ℝ, E) n (fun x => (e ⟨x, V x⟩).2) q.2 :=
-    (contMDiffAt_section q.2).mp (hV q.2)
+    (contMDiffAt_section_iff q.2).mp (hV q.2)
   have ha (i : ι) : ContMDiffAt I 𝓘(ℝ, E) n (fun x => (e ⟨x, A i x⟩).2) q.2 :=
-    (contMDiffAt_section q.2).mp (hA i q.2)
+    (contMDiffAt_section_iff q.2).mp (hA i q.2)
   have hs : ContMDiffAt ((𝓘(ℝ, ι → ℝ)).prod I) 𝓘(ℝ, E) n
       (fun z : (ι → ℝ) × B => (e ⟨z.2, V z.2⟩).2 + ∑ i, z.1 i • (e ⟨z.2, A i z.2⟩).2) q := by
     apply (hv.comp q contMDiffAt_snd).add

@@ -45,9 +45,9 @@ theorem compactSpace_of_compact_of_base_scalar_pos_of_pullback_eq_prod
       h.prod (euclideanMetric (E := ℝ)))
     (hscalar : ∀ x, 0 < metricScalarAt g x) : CompactSpace N := by
   let _ : CompleteSpace (DifferentialGeometry.Topology.Morse.MorseModel 3) :=
-    FiniteDimensional.complete ℝ _
+    FiniteDimensional.completeSpace ℝ _
   let _ : CompleteSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) :=
-    FiniteDimensional.complete ℝ _
+    FiniteDimensional.completeSpace ℝ _
   have hcont : Continuous (metricScalarAt g) :=
     (metricScalar_smooth g).continuous
   obtain ⟨x, _, hmin⟩ := isCompact_univ.exists_isMinOn

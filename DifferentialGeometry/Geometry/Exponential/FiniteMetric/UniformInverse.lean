@@ -245,7 +245,7 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
     (fun z => by simp) (fun z => by simp)
   have hFd : HasFDerivAt F (L : E × E →L[ℝ] E × E) z₀ := g.hasFDerivAt_expChartPair hr x₀
   have hstrict : HasStrictFDerivAt F (L : E × E →L[ℝ] E × E) z₀ := by
-    have h := (g.contDiffAt_expChartPair hr x₀ hz₀U).hasStrictFDerivAt hr0
+    have h := (g.contDiffAt_expChartPair hr x₀ hz₀U).hasStrictFDerivAt_fderiv hr0
     rwa [hFd.fderiv] at h
   set Ψ := hstrict.toOpenPartialHomeomorph F with hΨdef
   have hΨF : (Ψ : E × E → E × E) = F := hstrict.toOpenPartialHomeomorph_coe

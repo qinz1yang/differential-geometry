@@ -33,8 +33,8 @@ private theorem actual_isometry_curvature_jets [SigmaCompactSpace M]
     (j : ℕ) (x : M) :
     Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) =
       Real.sqrt (normSq0S h (D x) (4 + j) (iterCov h 4 (metricRm04 h) j (D x))) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hg : g = Diffeomorph.pullbackMetricCross h D := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w

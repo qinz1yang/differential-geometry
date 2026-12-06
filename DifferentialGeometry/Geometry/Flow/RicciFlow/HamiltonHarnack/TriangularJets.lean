@@ -719,7 +719,7 @@ private theorem metricDualField_totalNabla_apply
     totalNabla0SFun (I := I) (M := M) 1 cov
         (metricDualField (I := I) g Y) x ![X, Z] =
       g.inner x ((cov (fun y : M => Y y) x) X) Z := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨Xsec, hXsec⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   have htotal := totalNabla0SFun_apply_section (I := I) 1 cov Xsec
@@ -769,7 +769,7 @@ private theorem exists_one_form_tensor_first_covariant_derivative_eq
     (x : M) (S : Tensor0SSpace (I := I) 2 x) :
     ∃ A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1,
       A x = 0 ∧ totalNabla0SFun (I := I) (M := M) 1 cov A x = S := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨Y, hY, hDY⟩ := exists_cov_eq_at (I := I) cov x 0
     (raiseFirstTensorSlot (I := I) g S)
   refine ⟨metricDualField (I := I) g Y, ?_, ?_⟩
@@ -797,7 +797,7 @@ private theorem exists_parallel_one_form_tensor
     ∃ A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1,
       (∀ Z : TangentSpace I x, A x (fun _ : Fin 1 => Z) = alpha Z) ∧
       totalNabla0SFun (I := I) (M := M) 1 cov A x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨Y, hY, hDY⟩ := exists_cov_zero_at (I := I) cov x
     (Geometry.Operator.metricSharp (I := I) g x alpha)
   refine ⟨metricDualField (I := I) g Y, ?_, ?_⟩
@@ -876,7 +876,7 @@ private theorem totalNabla0SFun_product_one_one_apply
           B x (fun _ : Fin 1 => Z) +
         A x (fun _ : Fin 1 => Y) *
           totalNabla0SFun (I := I) (M := M) 1 cov B x ![X, Z] := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let hregA := totalNabla0S_regularity (I := I) 1 cov hcov A
   let hregB := totalNabla0S_regularity (I := I) 1 cov hcov B
   let nablaA := totalNabla0S (I := I) 1 cov A hregA
@@ -1057,7 +1057,7 @@ private theorem exists_parallel_two_form_tensor
       totalNabla0SFun (I := I) (M := M) 2 cov U x = 0 ∧
       ∀ y : M, ∀ X Y : TangentSpace I y,
         U y ![X, Y] = -U y ![Y, X] := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let d := Module.finrank Real (TangentSpace I x)
   let basis : Module.Basis (Fin d) Real (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
@@ -1419,15 +1419,15 @@ private theorem affineTensor0SField_contMDiff
         (⟨p.1, B p.1⟩ : TotalSpace (Tensor0SModel s Real E)
           (fun y : M => Tensor0SSpace s I y))) := B.contMDiff.comp hfst
   intro p₀
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (Tensor0SModel s Real E)
     (fun y : M => Tensor0SSpace s I y) x₀ with he
-  have hA' := (Bundle.contMDiffAt_totalSpace
+  have hA' := (Bundle.contMDiffAt_totalSpace_iff
     (F := Tensor0SModel s Real E)
     (E := fun y : M => Tensor0SSpace s I y)).mp (hA p₀)
-  have hB' := (Bundle.contMDiffAt_totalSpace
+  have hB' := (Bundle.contMDiffAt_totalSpace_iff
     (F := Tensor0SModel s Real E)
     (E := fun y : M => Tensor0SSpace s I y)).mp (hB p₀)
   have hscalar : ContMDiffAt (I.prod 𝓘(Real, Real)) 𝓘(Real, Real) ∞
@@ -1518,7 +1518,7 @@ private theorem hamilton_intrinsic_test_jet_realization
       (I := I) g Ric).toContinuousLinearMap
   let UactionAt := covariantEndomorphismAction0S (I := I) (Usp x) RicEnd
   let WactionAt := covariantEndomorphismAction0S (I := I) (Wsp x) RicEnd
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨UactionRaw, hUactionRaw⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := Tensor0SModel 2 Real E)
       (V := fun y : M => Tensor0SSpace 2 I y) (n := (⊤ : ℕ∞)) x UactionAt

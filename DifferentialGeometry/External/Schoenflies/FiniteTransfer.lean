@@ -6,6 +6,8 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.Schoenflies.RefinementStars
@@ -760,7 +762,8 @@ theorem exists_injective_pinned_avoiding {α : Type*} [Infinite γ]
       ∀ x ∈ s, x ≠ a → x ≠ b → name x ∉ used := by
   classical
   let inner := {x : α // x ∈ s ∧ x ≠ a ∧ x ≠ b}
-  have : Finite inner := Set.finite_coe_iff.mpr (hs.subset fun x hx => hx.1)
+  have : Finite inner :=
+    Set.finite_coe_iff.mpr (hs.subset fun x (hx : x ∈ {x | x ∈ s ∧ x ≠ a ∧ x ≠ b}) => hx.1)
   obtain ⟨fresh, hfresh, havoid⟩ := exists_injective_avoiding used hused inner
   let name : α → γ := fun x =>
     if hxa : x = a then u else if hxb : x = b then v

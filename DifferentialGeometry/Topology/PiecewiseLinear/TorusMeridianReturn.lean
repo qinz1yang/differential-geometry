@@ -276,11 +276,13 @@ theorem surjective_fundamentalGroup_circle_conjugate
   obtain ⟨w, hw⟩ := hf (eY 0) v
   obtain ⟨z, hz⟩ := surjective_fundamentalGroup_map_homeomorph eY 0 w
   refine ⟨z, ?_⟩
-  change (Path.Homotopic.Quotient.map z
-    ((eZ.symm : C(Z, loopCircle)).comp (f.comp (eY : C(loopCircle, Y))))) = u
+  apply CategoryTheory.End.ext
+  change (Path.Homotopic.Quotient.map z.toPath
+    ((eZ.symm : C(Z, loopCircle)).comp (f.comp (eY : C(loopCircle, Y))))) = u.toPath
   rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp]
-  change FundamentalGroup.map (eZ.symm : C(Z, loopCircle)) (f (eY 0))
-    (FundamentalGroup.map f (eY 0) (FundamentalGroup.map (eY : C(loopCircle, Y)) 0 z)) = u
+  change (FundamentalGroup.map (eZ.symm : C(Z, loopCircle)) (f (eY 0))
+    (FundamentalGroup.map f (eY 0) (FundamentalGroup.map (eY : C(loopCircle, Y)) 0 z))).toPath =
+      u.toPath
   rw [hz, hw, hv]
 
 theorem exists_ordered_lifts_of_same_mark

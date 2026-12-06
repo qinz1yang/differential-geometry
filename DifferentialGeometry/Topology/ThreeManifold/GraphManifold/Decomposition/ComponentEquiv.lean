@@ -57,7 +57,7 @@ theorem connectedComponentIn_edgePiece_subset {C : P.EdgeBaseComponent} {x : W.C
   have hpre : IsPreconnected (Subtype.val ⁻¹' connectedComponentIn P.edgePiece (y : W.Carrier) :
       Set P.source) := by
     have hind : Topology.IsInducing (Subtype.val : P.source → W.Carrier) :=
-      Topology.IsInducing.subtypeVal
+      Topology.IsEmbedding.subtypeVal.isInducing
     rw [← hind.isPreconnected_image, himage]
     exact isPreconnected_connectedComponentIn
   have hbelow : ∀ w : P.source, (w : W.Carrier) ∈ connectedComponentIn P.edgePiece

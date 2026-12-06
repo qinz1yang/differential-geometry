@@ -84,7 +84,7 @@ theorem eqOn_of_localFlow_eq_initial
     change closure ({t | f t = g t} ∩ S) ∩ S ⊆ {t | f t = g t} ∩ S
     rw [inter_comm, ← Subtype.image_preimage_val, inter_comm,
       ← Subtype.image_preimage_val, image_subset_image_iff Subtype.val_injective,
-      preimage_ofPred_eq]
+      preimage_ofPred_eq (p := fun t => f t = g t)]
     intro t ht
     rw [mem_preimage, ← closure_subtype] at ht
     revert ht t
@@ -144,10 +144,10 @@ theorem exists_localFlow_union
         hp.2 (hΨ₂0 (a p.1) hp.2)).symm ⟨h, hp2⟩
     · exact ite_eq_right h
   have hG : ContDiffOn ℝ ∞ (fun p : (ℝ × V) × ℝ => Ψ₂ (a p.1, p.2)) (W ×ˢ L₂) :=
-    hΨ₂sm.comp ((ha.comp contDiffOn_fst fun p hp => hp.1.1).prodMk contDiffOn_snd)
+    hΨ₂sm.comp ((ha.comp contDiffOn_fst fun p hp => by exact hp.1.1).prodMk contDiffOn_snd)
       fun p hp => ⟨hp.1.2, hp.2⟩
   have hA : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₁) :=
-    (hΨ₁sm.mono (prod_mono (fun p hp => hp.1) subset_rfl)).congr fun p hp => h1 p hp.2
+    (hΨ₁sm.mono (prod_mono (fun p hp => by exact hp.1) subset_rfl)).congr fun p hp => h1 p hp.2
   have hB : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₂) := hG.congr fun p hp => h2 p hp.1 hp.2
   refine ⟨hWo, Ψ, ?_, ?_⟩
   · intro p hp

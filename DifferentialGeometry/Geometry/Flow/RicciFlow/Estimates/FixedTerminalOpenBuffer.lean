@@ -42,7 +42,7 @@ theorem exists_fixed_open_terminal_buffer
       (∀ s : ℝ, T.base.metric s = (S.base.metric s).restrictOpen V) ∧
       ∀ k : ℕ, ∀ s ∈ J, ∀ y : V,
         curvDerivNorm k (T.base.metric s) y ≤ B k := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : Opens M := ⟨riemannianBallOf (S.base.metric 0) p (R/4),
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric 0) p)
       continuous_const⟩

@@ -1145,7 +1145,7 @@ theorem ricciTensor_pairing_contMDiff
     intro i
     have h_triv : ContMDiffAt I 𝓘(ℝ, E) ∞
         (fun b : M => (e ⟨b, riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b⟩).2) x := by
-      have := (contMDiffAt_section (F := E) (E := TangentSpace I) x).mp ((hsec_smooth i) x)
+      have := (contMDiffAt_section_iff (F := E) (E := TangentSpace I) x).mp ((hsec_smooth i) x)
       simpa [e, trivializationAt] using this
     have h_eq_neighborhood : ∀ᶠ b in 𝓝 x, (e ⟨b, riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b⟩).2 =
         e.continuousLinearMapAt ℝ b (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b) := by
@@ -1247,7 +1247,7 @@ theorem ricciTensor_contMDiff (g : SmoothRiemannianMetric I M) :
       (fun b : M => ricciTensor (I := I) g b (Y b) (W b)) :=
     ricciTensor_pairing_contMDiff g Y.contMDiff W.contMDiff
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change ricciTensor (I := I) g y (Y y) (W y) =

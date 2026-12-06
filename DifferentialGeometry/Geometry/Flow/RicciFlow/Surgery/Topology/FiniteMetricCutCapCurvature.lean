@@ -15,8 +15,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -89,7 +89,7 @@ theorem exists_uniform_metricCutCapEvent_curvature_preserving :
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => G.terminalRegularRegion x))
+          {x : M | x ∈ G.terminalRegularRegion})
         (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ)),
       let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
@@ -319,7 +319,7 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
     G.terminalLimitMetricOfIsTerminalLimitMetric_metric_heq gBar hTerminal
   have hU := G.terminalRegularOpen_eq
   have hRet' : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-      (fun x : M => G.terminalRegularRegion x) := by
+      {x : M | x ∈ G.terminalRegularRegion} := by
     intro p hp
     change p.val ∈ G.terminalRegularOpen
     rw [hU]

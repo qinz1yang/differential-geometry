@@ -973,7 +973,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
     rw [h_eq_smul]
     rw [eLpNorm_const_smul (𝕜 := ℝ) (c := K)
       (f := DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v_α)]
-    have hK_enorm : ‖K‖ₑ = ENNReal.ofReal K := Real.enorm_eq_ofReal hK_nn
+    have hK_enorm : ‖K‖ₑ = ENNReal.ofReal K := Real.eNorm_eq_ofReal hK_nn
     rw [hK_enorm]
   rw [h_pull_K]
   have h_step2 := hC_K_bound hv_α_meas hv_α_support

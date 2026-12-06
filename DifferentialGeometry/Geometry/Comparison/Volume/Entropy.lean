@@ -425,7 +425,7 @@ theorem exists_uniform_entropy_volume_upper_bound [I.Boundaryless]
               (Module.finrank ℝ E) a) *
           riemannianVolumeMeasure I M g
             {y : M | Manifold.riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal :=
-        ENNReal.toReal_mono' hmain fun hb => by
+        ENNReal.toReal_mono_of_top_imp_top hmain fun hb => by
           rcases ENNReal.mul_eq_top.1 hb with ⟨h1, h2⟩ | ⟨h1, _⟩
           · exact top_unique (h2 ▸ hmono)
           · exact absurd h1 ENNReal.ofReal_ne_top

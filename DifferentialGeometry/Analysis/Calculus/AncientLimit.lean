@@ -122,7 +122,7 @@ theorem hamilton_ancient_trace_limit
   · intro α hα
     have h := hshift α hα
     convert h using 1
-    all_goals field_simp [sub_ne_zero.mpr (ne_of_gt (sub_pos.mpr hα))]
+    field_simp [sub_ne_zero.mpr (ne_of_gt (sub_pos.mpr hα))]
   · exact mul_nonneg (by norm_num) hc
 
 theorem hamilton_ancient_trace_expression_nonneg
@@ -134,8 +134,8 @@ theorem hamilton_ancient_trace_expression_nonneg
   · intro α hα
     have h := hshift α hα
     convert h using 1
-    all_goals field_simp [sub_ne_zero.mpr (ne_of_gt (sub_pos.mpr hα))]
-    all_goals ring
+    field_simp [sub_ne_zero.mpr (ne_of_gt (sub_pos.mpr hα))]
+    ring
   · exact hR
 
 theorem hamilton_ancient_two_time_limit

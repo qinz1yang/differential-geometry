@@ -19,9 +19,9 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.LinearAlgebra.InvariantBasisNumber
 import all Mathlib.Order.Notation
@@ -196,11 +196,11 @@ noncomputable def contractTensor0SField (s : ℕ)
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   refine ⟨contractTensor0SFieldFun s (fun x => α x) (fun x => X x), ?_⟩
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have hα := α.contMDiff x₀
-  rw [contMDiffAt_section] at hα
+  rw [contMDiffAt_section_iff] at hα
   have hX := X.contMDiff x₀
-  rw [contMDiffAt_section] at hX
+  rw [contMDiffAt_section_iff] at hX
   have h_combine :
       ContMDiffAt I 𝓘(𝕜, Tensor0SModel s 𝕜 E) n
         (fun x => modelInteriorBilinear 𝕜 E s
@@ -789,11 +789,11 @@ noncomputable def contractCovariantField (r s : ℕ)
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (s + 1)
   refine ⟨contractCovariantFieldFun r s (fun x => α x) (fun x => X x), ?_⟩
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have hα := α.contMDiff x₀
-  rw [contMDiffAt_section] at hα
+  rw [contMDiffAt_section_iff] at hα
   have hX := X.contMDiff x₀
-  rw [contMDiffAt_section] at hX
+  rw [contMDiffAt_section_iff] at hX
   let biop :
       E →L[𝕜] (TensorRSModel r (s + 1) 𝕜 E →L[𝕜] TensorRSModel r s 𝕜 E) :=
     (ContinuousLinearMap.compL 𝕜
@@ -899,11 +899,11 @@ noncomputable def contractContravariantField (r s : ℕ)
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (r + 1)
   refine ⟨contractContravariantFieldFun r s (fun x => α x) (fun x => φ x), ?_⟩
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have hα := α.contMDiff x₀
-  rw [contMDiffAt_section] at hα
+  rw [contMDiffAt_section_iff] at hα
   have hφ := φ.contMDiff x₀
-  rw [contMDiffAt_section] at hφ
+  rw [contMDiffAt_section_iff] at hφ
   let biop_ctr :
       Tensor0SModel 1 𝕜 E →L[𝕜] (TensorRSModel (r + 1) s 𝕜 E →L[𝕜] TensorRSModel r s 𝕜 E) :=
     (ContinuousLinearMap.compL 𝕜
@@ -1015,9 +1015,9 @@ noncomputable def contractTensorRSField (r s : ℕ)
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   refine ⟨contractTensorRSFieldFun r s (fun x => T x), ?_⟩
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have hT := T.contMDiff x₀
-  rw [contMDiffAt_section] at hT
+  rw [contMDiffAt_section_iff] at hT
   have hTrace :
       ContMDiffAt I 𝓘(𝕜, TensorRSModel r s 𝕜 E) n
         (fun x => modelContractTrace (𝕜 := 𝕜) (E := E) r s

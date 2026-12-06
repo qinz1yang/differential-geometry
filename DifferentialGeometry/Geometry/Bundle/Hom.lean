@@ -606,7 +606,7 @@ theorem ContMDiffWithinAt.clm_bundle_eval
         TotalSpace ((F₁ →L[𝕜] F₂) →L[𝕜] F₂)
           (fun x => (U₁ x →L[𝕜] U₂ x) →L[𝕜] U₂ x))) s p₀ := by
   have hb : ContMDiffWithinAt J I n b s p₀ :=
-    ((contMDiffWithinAt_totalSpace (F := F₁)).mp hσ).1
+    ((contMDiffWithinAt_totalSpace_iff (F := F₁)).mp hσ).1
   have hi := ContMDiffWithinAt.clm_bundle_id
     (F₁ := F₁ →L[𝕜] F₂) (U₁ := fun x => U₁ x →L[𝕜] U₂ x)
     (b := b) hb

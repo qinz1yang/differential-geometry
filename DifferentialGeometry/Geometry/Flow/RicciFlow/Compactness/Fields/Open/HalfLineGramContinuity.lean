@@ -34,7 +34,7 @@ theorem continuousOn_chartGramMatrix
     (alpha : P.M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun z : ℝ × P.M => chartGramMatrix (co.gInf z.1) alpha z.2 i j)
       (Iic (0 : ℝ) ×ˢ (chartAt H alpha).source) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   apply continuousOn_of_locally_continuousOn

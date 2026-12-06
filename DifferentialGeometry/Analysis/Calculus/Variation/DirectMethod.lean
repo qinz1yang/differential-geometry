@@ -126,7 +126,7 @@ theorem exists_minimizer_of_compact_sublevel_lsc_on_curves
       ∀ δ : Real → X, δ 0 = x → δ 1 = y → A γ ≤ A δ := by
   let C : Set (Real → X) := {γ | γ 0 = x ∧ γ 1 = y}
   have hCclosed : IsClosed C := by
-    apply IsClosed.inter
+    apply IsClosed.inter (s₁ := {γ : Real → X | γ 0 = x}) (s₂ := {γ : Real → X | γ 1 = y})
     · exact isClosed_eq (continuous_apply 0) continuous_const
     · exact isClosed_eq (continuous_apply 1) continuous_const
   have hcomp' : ∀ c, IsCompact (closure {γ | γ ∈ C ∧ A γ ≤ c}) := by

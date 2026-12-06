@@ -104,7 +104,7 @@ theorem le_rpow_of_heat_subsolution [Nonempty M]
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
     ∃ C : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
       (Tst - t) ^ 2 * u t x ≤ C * (Tst - t) ^ c := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hslice : ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := fun t ht =>
     DifferentialGeometry.Analysis.Calculus.contMDiff_slice_of_contMDiffOn isOpen_Ioo hu ht
   obtain ⟨xm, -, hxm⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty (α := M))

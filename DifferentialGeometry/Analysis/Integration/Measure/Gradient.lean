@@ -62,7 +62,7 @@ private theorem measurable_inner_gradFun_with_param_on_chart
     have huc : ContinuousOn (fun p : P × E => scalarOnE (I := I) α (u p.1) p.2)
         (univ ×ˢ (extChartAt I α).target) :=
       hu.comp_continuousOn (continuousOn_fst.prodMk
-        ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd fun _ hz => hz.2))
+        ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd fun _ hz => by exact hz.2))
     have hm := measurable_fderiv_with_param_of_continuousOn (f := fun p => scalarOnE (I := I) α (u p)) (isOpen_extChartAt_target (I := I) α) huc
     exact (ContinuousLinearMap.measurable_apply (chartModelBasis E i)).comp
       (hm.comp (measurable_fst.prodMk

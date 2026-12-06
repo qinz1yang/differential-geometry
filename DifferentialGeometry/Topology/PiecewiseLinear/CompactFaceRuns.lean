@@ -84,7 +84,7 @@ theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq_empty
     tgtD s ∩ compactSplitDiskImage src f₁ e = ∅ := by
   have hsub := hdisk.faceDisk_inter_splitDiskImage_subset hcut hf₁ s e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hP11, -⟩ := hdisk
-  exact subset_eq_empty hsub (hP11 s e hse)
+  exact eq_empty_of_subset hsub (hP11 s e hse)
 
 theorem CompactFaceDiskFamily.faceDisk_inter_vertexBallImage_eq
     (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)

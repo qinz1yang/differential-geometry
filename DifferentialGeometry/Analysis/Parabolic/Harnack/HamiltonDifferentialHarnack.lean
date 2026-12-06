@@ -489,7 +489,7 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
           (-(Real.exp (c2 * s) * c2)) s := by
         convert ((hasDerivAt_const s (1 : ℝ)).sub hdexp).congr_of_eventuallyEq
           (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-        all_goals first | rfl | ring
+        ring
       have hval : (-(c2 * Real.exp (c2 * s))) * N s x +
             (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x) s =
           (-(Real.exp (c2 * s) * c2)) * N s x +

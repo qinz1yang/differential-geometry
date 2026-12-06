@@ -24,7 +24,7 @@ theorem image_mem_nhds_of_contDiffAt {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDif
   let D : ℂ ≃L[ℝ] ℂ :=
     (LinearEquiv.ofBijective (fderiv ℝ Φ z).toLinearMap hbij).toContinuousLinearEquiv
   have hstrict : HasStrictFDerivAt Φ (D : ℂ →L[ℝ] ℂ) z := by
-    have h := hΦ.hasStrictFDerivAt (by simp)
+    have h := hΦ.hasStrictFDerivAt_fderiv (by simp)
     convert h using 1
     exact ContinuousLinearMap.ext fun v => rfl
   rw [← hstrict.map_nhds_eq_of_equiv]

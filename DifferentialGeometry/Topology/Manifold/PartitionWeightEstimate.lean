@@ -60,7 +60,7 @@ theorem abs_mvfderiv_bump_partition_le_sum [Fintype ι]
     convert MDifferentiableAt.prod (fun j (_ : j ∈ s) ↦
       (show MDifferentiableAt I 𝓘(ℝ) (fun _ : M ↦ (1 : ℝ)) x from
         mdifferentiableAt_const).sub (hf j)) using 1
-    first | rfl | (funext y; simp only [g, Finset.prod_apply, Pi.sub_apply])
+    funext y; simp only [g, Finset.prod_apply, Pi.sub_apply]
   have hgb : |g x| ≤ 1 := by
     change |∏ j ∈ s, (1 - f j x)| ≤ 1
     rw [Finset.abs_prod]

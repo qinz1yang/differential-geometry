@@ -151,10 +151,10 @@ def inducedSliceMetric (g : SmoothRiemannianMetric I M)
       rw [heq]
       intro p
       have hp := htotal p
-      rw [contMDiffAt_totalSpace] at hp
+      rw [contMDiffAt_totalSpace_iff] at hp
       exact hp.2
     intro p
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with q
     rfl

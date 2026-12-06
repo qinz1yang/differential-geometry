@@ -1903,15 +1903,15 @@ private theorem exists_affine_graph_kernel_witness
   let v := (b 2 - b 0) - (f (b 2) / f (b 1)) • (b 1 - b 0)
   have hfv : f.linear v = 0 := by
     change f.linear ((b 2 -ᵥ b 0) - (f (b 2) / f (b 1)) • (b 1 -ᵥ b 0)) = 0
-    rw [map_sub, map_smul, f.linearMap_vsub, f.linearMap_vsub, hf₀]
+    rw [map_sub, map_smul, f.linear_apply_vsub, f.linear_apply_vsub, hf₀]
     simp only [vsub_eq_sub, sub_zero, smul_eq_mul]
     field_simp [hf₁]
     ring
   have hβv : (b.coord 2).linear v = 1 := by
     change (b.coord 2).linear
       ((b 2 -ᵥ b 0) - (f (b 2) / f (b 1)) • (b 1 -ᵥ b 0)) = 1
-    rw [map_sub, map_smul, (b.coord 2).linearMap_vsub,
-      (b.coord 2).linearMap_vsub]
+    rw [map_sub, map_smul, (b.coord 2).linear_apply_vsub,
+      (b.coord 2).linear_apply_vsub]
     norm_num [vsub_eq_sub, b.coord_apply, Fin.ext_iff]
   have hβvne : (b.coord 2).linear v ≠ 0 := by
     rw [hβv]
@@ -1939,7 +1939,7 @@ private theorem barycentric_central_translation
   have hβv (i : Fin 3) : (b.coord i).linear w =
       b.coord i (b 0) - b.coord i (b 2) + (b.coord i (b 1) - b.coord i (b 2)) := by
     change (b.coord i).linear ((b 0 -ᵥ b 2) + (b 1 -ᵥ b 2)) = _
-    rw [map_add, (b.coord i).linearMap_vsub, (b.coord i).linearMap_vsub]
+    rw [map_add, (b.coord i).linear_apply_vsub, (b.coord i).linear_apply_vsub]
     simp only [vsub_eq_sub]
   have h₀ : (b.coord 0).linear w = 1 := by
     rw [hβv]
@@ -2962,7 +2962,7 @@ private theorem mesh_erase_triangle_sides_of_not_mem
     exact or_iff_left hq
   have hs : M.toPlaneComplex.support =ᶠ[𝓝 p] (M.eraseTriangle T.1).toPlaneComplex.support := by
     filter_upwards [hclosed.isOpen_compl.mem_nhds hp] with q hq
-    exact propext (heq q hq)
+    exact (heq q hq)
   refine ⟨heq p hp, hs.mem_interior_iff, ?_⟩
   rw [M.toPlaneComplex.isCompact_support.isClosed.frontier_eq,
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed.frontier_eq]

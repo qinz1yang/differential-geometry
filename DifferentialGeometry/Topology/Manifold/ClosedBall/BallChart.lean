@@ -24,8 +24,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -78,7 +78,8 @@ private theorem closedCellInsertion_contMDiffAt {x : EuN} (hx : ‖x‖ < 1) :
     ((isSmoothEmbedding_closedCell_inclusion m).isImmersion.isImmersionAt
       (closedCellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
+  exact _root_.Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
+    (continuousAt_id.congr hi.symm)
 
 private theorem closedCellInsertion_injective_mfderiv {x : EuN} (hx : ‖x‖ < 1) :
     Function.Injective (mfderiv (𝓡 (m + 1)) (𝓡∂ (m + 1)) closedCellInsertion x) := by

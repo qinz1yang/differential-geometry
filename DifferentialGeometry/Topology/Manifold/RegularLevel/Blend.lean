@@ -8,6 +8,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import all Mathlib.Tactic.Linarith
 import all Mathlib.Tactic.Ring
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 @[expose] public section
 

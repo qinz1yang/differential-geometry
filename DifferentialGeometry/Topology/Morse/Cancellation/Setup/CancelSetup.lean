@@ -72,7 +72,7 @@ theorem flow_ray_of_index_zero {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k 
     fun s hs => modelBall_forward_invariant_of_index_zero hk hy hs.1
   have hmodel : ∀ s ∈ Icc 0 t, D.flow s x ∈ d.χ '' {z | morseNorm n z < D.rm p hp} :=
     fun s hs =>
-      image_mono (fun z (hz : morseNorm n z ≤ morseNorm n y) => hz.trans_lt hy) (hstay s hs)
+      image_mono (fun z hz => by exact lt_of_le_of_lt hz hy) (hstay s hs)
   set γ : ℝ → Fin n → ℝ := fun s => d.χ.symm (D.flow s x) with hγ
   have hγ' : ∀ s ∈ Icc 0 t, HasDerivAt γ (ModelField.modelField d.k d.r₀ (γ s)) s :=
     hasDerivAt_symm_flow_Icc hp hmodel

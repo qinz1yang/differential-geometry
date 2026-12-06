@@ -144,7 +144,7 @@ theorem existsPinnedDeriv
   let D : E × ((ι → ℝ) × (ι → E)) →L[ℝ] E :=
     fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) (z₀, params₀)
   have hD : HasStrictFDerivAt (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) D (z₀, params₀) :=
-    hjoint.hasStrictFDerivAt hn
+    hjoint.hasStrictFDerivAt_fderiv hn
   let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
   have hF : HasStrictFDerivAt F (D.comp S.toContinuousLinearMap) (params₀, z₀) := by
     simpa [F, S, Function.comp_def] using
@@ -381,7 +381,7 @@ theorem trivialized_diagExpInv_contMDiffAt
       (fun yq : M × M =>
         (trivializationAt E (TangentSpace I) p (diagExpInv (I := I) g hEnorm p yq)).2) (p, p) := by
   have h := diagExpInv_contMDiffAt (I := I) g hEnorm p
-  rw [contMDiffAt_totalSpace] at h
+  rw [contMDiffAt_totalSpace_iff] at h
   have hproj : (diagExpInv (I := I) g hEnorm p (p, p)).proj = p := by
     rw [diagExpInv_center]
   rw [hproj] at h
@@ -400,7 +400,7 @@ theorem trivialized_diagExpInv_contMDiffAt_order
       (fun yq : M × M =>
         (trivializationAt E (TangentSpace I) p (diagExpInv (I := I) g hEnorm p yq)).2) (p, p) := by
   have h := diagExpInv_contMDiffAt_order (I := I) g hEnorm p n hn
-  rw [contMDiffAt_totalSpace] at h
+  rw [contMDiffAt_totalSpace_iff] at h
   have hproj : (diagExpInv (I := I) g hEnorm p (p, p)).proj = p := by
     rw [diagExpInv_center]
   rw [hproj] at h
@@ -847,7 +847,7 @@ theorem normalChartCenterOfMassEquationWithBranch_implicitFunction_hasStrictFDer
       (fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) =>
         normalChartCenterOfMassEquationWithBranch (I := I) g hEnorm p B w.1 w.2) (z₀, params₀))
       (z₀, params₀) :=
-    (normalChartCenterOfMassEquationWithBranch_cdAt (I := I) g hEnorm p B z₀ params₀ 1 hchz hchξ hsm).hasStrictFDerivAt
+    (normalChartCenterOfMassEquationWithBranch_cdAt (I := I) g hEnorm p B z₀ params₀ 1 hchz hchξ hsm).hasStrictFDerivAt_fderiv
       one_ne_zero
   exact implicitSolution_hasStrictFDerivAt
     (fun z params => normalChartCenterOfMassEquationWithBranch (I := I) g hEnorm p B z params)
@@ -1057,7 +1057,7 @@ theorem normalChartCenterOfMassEquationStandard_implicitFunction_hasStrictFDeriv
       (fun w : E × ((ι → ℝ) × (ι → E)) => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p w.1 w.2)
       (fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p w.1 w.2)
         (z₀, params₀)) (z₀, params₀) :=
-    (normalChartCenterOfMassEquationStandard_contDiffAt (I := I) g hEnorm p z₀ params₀ hchz hchξ hsm).hasStrictFDerivAt
+    (normalChartCenterOfMassEquationStandard_contDiffAt (I := I) g hEnorm p z₀ params₀ hchz hchξ hsm).hasStrictFDerivAt_fderiv
       one_ne_zero
   exact implicitSolution_hasStrictFDerivAt
     (fun z params => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p z params) z₀ params₀ _ hjoint' hinv' hz₀'

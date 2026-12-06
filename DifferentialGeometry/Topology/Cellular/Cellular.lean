@@ -22,7 +22,7 @@ variable {n : ℕ} {X : Type*} [TopologicalSpace X]
 
 def carrier (c : EmbeddedClosedCell n X) : Set X := range c.map
 
-def interiorSet (c : EmbeddedClosedCell n X) : Set X := c.map '' diskInterior n
+noncomputable def interiorSet (c : EmbeddedClosedCell n X) : Set X := c.map '' diskInterior n
 
 theorem isClosed_carrier (c : EmbeddedClosedCell n X) : IsClosed c.carrier :=
   c.isClosedEmbedding.isClosed_range

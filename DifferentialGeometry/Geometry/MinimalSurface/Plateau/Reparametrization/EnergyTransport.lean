@@ -88,7 +88,7 @@ theorem integral_diskMapEnergyDensity_comp_le_regularizedPullbackAreaDensity
     apply Measure.restrict_congr_set
     have ha := (ae_restrict_iff' measurableSet_closedBall).mp ae_disk_interior
     filter_upwards [ha] with z hz
-    exact propext ⟨fun hz => Metric.ball_subset_closedBall hz, hz⟩
+    exact ⟨fun hz => Metric.ball_subset_closedBall hz, hz⟩
   have hbound : (∫ z in D, e z) ≤ ∫ z in D, |(fderiv ℝ φ z).toLinearMap.det| • J (φ z) :=
     integral_mono_ae heint hi (by
       filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with z hz

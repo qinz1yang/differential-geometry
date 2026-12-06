@@ -27,11 +27,11 @@ import all Mathlib.Algebra.Order.GroupWithZero.Basic
 import all Mathlib.Algebra.Order.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Basic.Finite.Prod
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Finite.Range
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.MinMax

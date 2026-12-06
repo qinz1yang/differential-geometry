@@ -84,9 +84,9 @@ theorem exists_contMDiff_transverse_of_topForms {e : S → M}
   obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν hν0
   refine ⟨V, ?_, hpos, ?_⟩
   · intro x
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨he.contMDiff x, ?_⟩
-    exact (Bundle.contMDiffAt_totalSpace.mp (hV x)).2
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp (hV x)).2
   · intro s hv
     have hz : topFormNormal I J e η Ω s (V s) = 0 := by
       change V s ∈ (topFormNormal I J e η Ω s).ker

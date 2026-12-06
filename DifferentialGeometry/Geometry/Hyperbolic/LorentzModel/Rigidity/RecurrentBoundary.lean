@@ -62,8 +62,8 @@ theorem exists_mobius_of_ae_conformal (hm : 1 ≤ m)
     g ∈ finiteFrames ∧ DifferentiableAt ℝ F (chartAction g 0) ∧
       IsConformalMap (fderiv ℝ F (chartAction g 0))
   have hP : ∀ᵐ g ∂(volume : Measure (IsometryGroup m)), P g := by
-    filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.ae hdiff,
-      quasiMeasurePreserving_framePoint.ae hconf] with g hg hd hc
+    filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.2.ae hdiff,
+      quasiMeasurePreserving_framePoint.2.ae hconf] with g hg hd hc
     exact ⟨hg, hd, hc⟩
   obtain ⟨g, s₀, k, γ, hg, hk, hs⟩ :=
     exists_compact_return_sequence hm Γ disc ν hright hnull P hP

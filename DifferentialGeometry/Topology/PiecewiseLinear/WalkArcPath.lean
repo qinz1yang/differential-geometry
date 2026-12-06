@@ -356,7 +356,7 @@ theorem segment_inter_arcCarrier_eq_empty {a b : K.vertices}
       intro hsup
       obtain ⟨hua, hub⟩ := hsup u (by simp)
       rw [arcCarrier_nil, segment_eq_convexHull_pair, singleton_eq_convexHull]
-      refine Set.subset_eq_empty (faceHull_inter_subset (pair_mem_faces hab)
+      refine Set.eq_empty_of_subset (faceHull_inter_subset (pair_mem_faces hab)
         (singleton_mem_faces u) convex_empty ?_) rfl
       intro x hx hx'
       simp only [Finset.mem_singleton] at hx'
@@ -373,7 +373,7 @@ theorem segment_inter_arcCarrier_eq_empty {a b : K.vertices}
       obtain ⟨hva, hvb⟩ := hq v q.start_mem_support
       rw [arcCarrier_cons, Set.inter_union_distrib_left, ih hq, Set.union_empty]
       rw [segment_eq_convexHull_pair (a : E) (b : E), segment_eq_convexHull_pair (u : E) (v : E)]
-      refine Set.subset_eq_empty (faceHull_inter_subset (pair_mem_faces hab)
+      refine Set.eq_empty_of_subset (faceHull_inter_subset (pair_mem_faces hab)
         (pair_mem_faces h) convex_empty ?_) rfl
       intro x hx hx'
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx hx'

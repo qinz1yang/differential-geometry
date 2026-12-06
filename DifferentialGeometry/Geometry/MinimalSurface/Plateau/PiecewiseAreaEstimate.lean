@@ -100,7 +100,7 @@ theorem prepared_localBiLip {f : C(closedDisk, M)} {F : ℂ → M}
   have hrank := hprep.alpha_rank s hs hc x ⟨interior_subset hxs.1, hxs.2⟩
   rw [fderivWithin_of_mem_nhds hhull] at hrank
   exact DifferentialGeometry.Analysis.HasStrictFDerivAt.exists_antilipschitzOnWith
-    (hcd.hasStrictFDerivAt (by simp)) hrank
+    (hcd.hasStrictFDerivAt_fderiv (by simp)) hrank
 
 variable [T3Space M]
 

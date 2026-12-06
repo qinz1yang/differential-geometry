@@ -53,7 +53,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     {c : ℝ} (hinitial : ∀ x, normGradSqFun (S.base.metric 0) f x = c) :
     ∀ t ∈ Icc 0 T, ∀ x, normGradSqFun (S.base.metric t) f x = c := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K, hK, hcurv⟩ := hcurv
   have hslab : Icc 0 T ⊆ D.carrier := hreg.trans D.regular_subset
   let N : ℝ → M → ℝ := fun t => normGradSqFun (S.base.metric t) f

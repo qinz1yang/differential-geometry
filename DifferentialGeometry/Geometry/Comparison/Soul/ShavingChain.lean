@@ -165,7 +165,7 @@ theorem shavingSuperlevel_dim_and_deepest (g : SmoothRiemannianMetric I M)
     rintro x ⟨hxN, hxO⟩
     exact ⟨maxSliceLocus_subset hxN, hxO.le⟩
   have hdim : maxSliceDim I (shavingSuperlevel (I := I) C t) = maxSliceDim I C := by
-    apply le_antisymm (maxSliceDim_mono (I := I) (fun _ hx => hx.1))
+    apply le_antisymm (maxSliceDim_mono (I := I) (fun _ hx => by exact hx.1))
     exact le_csSup (sliceDims_bddAbove (I := I) (shavingSuperlevel (I := I) C t))
       ⟨N, (deepest_nonempty hCcomp hCne).mono hdeepN, hNsub, hN⟩
   refine ⟨hdim, ?_⟩

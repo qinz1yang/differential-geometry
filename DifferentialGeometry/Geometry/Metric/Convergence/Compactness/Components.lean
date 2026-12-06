@@ -267,7 +267,7 @@ theorem bumpTower_slotExpand_convergence
                   (Function.update (fun a => V a q) j (frame i q))
             rw [((covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap.map_update_sum]
             refine Finset.sum_congr rfl fun i _ => ?_
-            rw [MultilinearMap.map_update_smul, smul_eq_mul]
+            rw [MultilinearMap.map_update_smul, smul_eq_mul, RingHom.id_apply]
       _ = ∑ i ∈ s, c i q • (covDerivOfField (I := I) gRef A0 p) q
               (fun a => (Function.update V j (frame i)) a q) := by
             refine Finset.sum_congr rfl fun i _ => ?_

@@ -153,7 +153,7 @@ theorem sphereCapComponentSet_open (j : Fin D.count) :
 private theorem sphereCapBall_preconnected (i : Fin B.sphereCount) :
     IsPreconnected (range (B.sphereCapBall i)) := by
   let : PreconnectedSpace (ClosedCell 3) := by
-    apply Subtype.preconnectedSpace
+    apply Subtype.preconnectedSpace (s := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1})
     have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) := by
       simpa only [Metric.closedBall, dist_zero_right] using
         convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ)

@@ -27,7 +27,8 @@ theorem simplyConnectedSpace_iff_fundamentalGroup_eq_one (x : X) :
     refine ⟨inferInstance, fun y p => ?_⟩
     let e := FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y x
     apply Path.Homotopic.Quotient.exact
-    change Path.Homotopic.Quotient.mk p = (1 : FundamentalGroup X y)
+    refine congrArg CategoryTheory.End.asHom
+      (?_ : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1)
     apply e.injective
     rw [map_one]
     exact h _

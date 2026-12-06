@@ -119,7 +119,7 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
   have hAform : ∀ (A : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3))
       (x z : EuclideanSpace ℝ (Fin 2)), A z = A x + A.linear (z - x) := by
     intro A x z
-    have h := A.linearMap_vsub z x
+    have h := A.linear_apply_vsub z x
     rw [vsub_eq_sub, vsub_eq_sub] at h
     rw [h]
     abel
@@ -308,7 +308,7 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
     have hνy : ν (ec y) = 0 := (hUzero y hyU).mp hyw
     have hνform : ∀ q, ν q = ν.linear (q - ec y) := by
       intro q
-      have h := ν.linearMap_vsub q (ec y)
+      have h := ν.linear_apply_vsub q (ec y)
       rw [vsub_eq_sub, vsub_eq_sub, hνy, sub_zero] at h
       exact h.symm
     have hywInt : y ∈ wallSystemCellInt ρ w := by

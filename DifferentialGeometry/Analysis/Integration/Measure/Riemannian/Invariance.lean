@@ -990,7 +990,7 @@ theorem riemannianMeasure_eq_of_pou_independent
       (ENNReal.measurable_ofReal.comp
         (ρ' β.val).contMDiff.continuous.measurable)).mul hF).aemeasurable
   rw [hLHS, hRHS]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr (fun β => ?_)
   refine tsum_congr (fun α => ?_)
   apply chartLocalMeasure_lintegral_eq_of_support_in_overlap (I := I) g α.val β.val

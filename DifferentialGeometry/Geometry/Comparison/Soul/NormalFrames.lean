@@ -314,7 +314,7 @@ private theorem inner_contMDiff_of_sections
       (b := id) g.contMDiff hY hZ
   intro x
   have hx := happ x
-  rw [Bundle.contMDiffAt_totalSpace] at hx
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 theorem normalGramOperator_contMDiff [I.Boundaryless]
@@ -327,9 +327,9 @@ theorem normalGramOperator_contMDiff [I.Boundaryless]
     fun i => gradFun_contMDiff_total (I := I) g (hF i)
   have hG : ContMDiff I 𝓘(ℝ, Fin m → Fin m → ℝ) ∞
       (fun x i j => sliceGram (I := I) g F x i j) := by
-    apply contMDiff_pi_space.2
+    apply contMDiff_pi_module_iff.2
     intro i
-    apply contMDiff_pi_space.2
+    apply contMDiff_pi_module_iff.2
     intro j
     exact inner_contMDiff_of_sections (I := I) g (hgrad i) (hgrad j)
   exact (matrixContinuousMap m).toContinuousLinearMap.contMDiff.comp hG
@@ -357,7 +357,7 @@ theorem IsSliceDefiningFamilyOn.normalCoordinates_contMDiffAt [I.Boundaryless]
         (normalFramePairing (I := I) g F y (V y))) x := by
   have hp : ContMDiff I 𝓘(ℝ, Fin m → ℝ) ∞
       (fun y => normalFramePairing (I := I) g F y (V y)) := by
-    apply contMDiff_pi_space.2
+    apply contMDiff_pi_module_iff.2
     intro i
     exact inner_contMDiff_of_sections (I := I) g
       (gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)) hV

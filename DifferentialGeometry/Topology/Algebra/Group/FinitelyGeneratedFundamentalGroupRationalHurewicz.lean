@@ -35,7 +35,7 @@ theorem finiteDimensional_rationalSingularHomologyOne_closedOrientedManifold
 
 def RationalHurewiczOneClosedThreeManifold : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{0} 3) (p : M.Carrier),
-    Nonempty (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup M.Carrier p)) ≃ₗ[ℚ]
+    Nonempty (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup M.Carrier p)) ≃ₗ[ℚ]
       RationalSingularHomologyOne (TopCat.of M.Carrier))
 
 theorem connectedClosedOrientedManifoldAbelianizationRationalFinite_of_rationalHurewiczOne
@@ -56,7 +56,7 @@ theorem rationalFiniteAbelianizationFundamentalGroupClosedThreeManifold_of_ratio
 
 theorem rationalFiniteAbelianizationFundamentalGroupClosedThreeManifold_of_rationalHurewiczOne_of_rationalHomologyFinite
     (hH : ∀ (M : ConnectedClosedOrientedManifold.{u} 3) (p : M.Carrier),
-      Nonempty (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup M.Carrier p)) ≃ₗ[ℚ]
+      Nonempty (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup M.Carrier p)) ≃ₗ[ℚ]
         ℚ ⊗[ℤ] (integralSingularHomology 1 M.Carrier)))
     (hfin : ∀ (M : ConnectedClosedOrientedManifold.{u} 3),
       Module.Finite ℚ (ℚ ⊗[ℤ] (integralSingularHomology 1 M.Carrier))) :
@@ -72,7 +72,7 @@ variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q
 theorem cutCapSummandCountDetermined_of_graphSumRealization_of_rationalHurewiczOne_of_rationalHomologyFinite
     (h : E.graphSumRealization)
     (hH : ∀ (N : ConnectedClosedOrientedManifold.{u} 3) (p : N.Carrier),
-      Nonempty (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup N.Carrier p)) ≃ₗ[ℚ]
+      Nonempty (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup N.Carrier p)) ≃ₗ[ℚ]
         ℚ ⊗[ℤ] (integralSingularHomology 1 N.Carrier)))
     (hfin : ∀ (N : ConnectedClosedOrientedManifold.{u} 3),
       Module.Finite ℚ (ℚ ⊗[ℤ] (integralSingularHomology 1 N.Carrier))) :
@@ -115,15 +115,15 @@ theorem finiteDimensional_rationalSingularHomologyOne_connectedSum_sphereTwoTime
 
 theorem finrank_rat_tensor_additive_abelianization_sphereTwoTimesCircleLift
     (p : sphereTwoTimesCircleLift.Carrier) :
-    Module.finrank ℚ (ℚ ⊗[ℤ] Additive (Abelianization
+    Module.finrank ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization
       (FundamentalGroup sphereTwoTimesCircleLift.Carrier p))) = 1 := by
-  have e : Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier p) ≃*
+  have e : Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier p) ≃*
       Multiplicative ℤ :=
     (MulEquiv.abelianizationCongr
       (fundamentalGroupMulEquivOfHomotopyEquiv Homeomorph.ulift.toHomotopyEquiv p p.down rfl)).trans
       ((MulEquiv.abelianizationCongr
         (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle p.down).some).trans
-        (Abelianization.equivOfComm).symm)
+        (Group.Abelianization.equivOfComm).symm)
   have h := (LinearEquiv.baseChange ℤ ℚ _ _
     (AddEquiv.toIntLinearEquiv (MulEquiv.toAdditive e))).finrank_eq
   rw [h]
@@ -131,7 +131,7 @@ theorem finrank_rat_tensor_additive_abelianization_sphereTwoTimesCircleLift
 
 theorem moduleFinite_rat_tensor_additive_abelianization_standardThreeSphereLift
     (p : standardThreeSphereLift.{0}.Carrier) :
-    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization
+    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization
       (FundamentalGroup standardThreeSphereLift.{0}.Carrier p))) :=
   moduleFinite_rat_tensor_additive_abelianization_of_groupFG
     (by
@@ -141,23 +141,23 @@ theorem moduleFinite_rat_tensor_additive_abelianization_standardThreeSphereLift
 
 theorem moduleFinite_rat_tensor_additive_abelianization_sphereTwoTimesCircleLift
     (p : sphereTwoTimesCircleLift.Carrier) :
-    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization
+    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization
       (FundamentalGroup sphereTwoTimesCircleLift.Carrier p))) :=
   moduleFinite_rat_tensor_additive_abelianization_of_groupFG
     (groupFG_fundamentalGroup_sphereTwoTimesCircleLift p)
 
 theorem moduleFinite_rat_tensor_additive_abelianization_connectedSum_sphereTwoTimesCircleLift
     (p : (finiteConnectedSum [sphereTwoTimesCircleLift, sphereTwoTimesCircleLift]).Carrier) :
-    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup
+    Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup
       (finiteConnectedSum [sphereTwoTimesCircleLift, sphereTwoTimesCircleLift]).Carrier p))) :=
   moduleFinite_rat_tensor_additive_abelianization_of_groupFG
     (finitelyGeneratedFundamentalGroup_connectedSum_sphereTwoTimesCircleLift p)
 
 theorem not_moduleFinite_int_additive_abelianization_multiplicative_finsupp_int :
-    ¬ Module.Finite ℤ (Additive (Abelianization (Multiplicative (ℕ →₀ ℤ)))) := by
+    ¬ Module.Finite ℤ (Additive (Group.Abelianization (Multiplicative (ℕ →₀ ℤ)))) := by
   intro h
-  have e : Additive (Abelianization (Multiplicative (ℕ →₀ ℤ))) ≃+ (ℕ →₀ ℤ) :=
-    MulEquiv.toAdditive (Abelianization.equivOfComm
+  have e : Additive (Group.Abelianization (Multiplicative (ℕ →₀ ℤ))) ≃+ (ℕ →₀ ℤ) :=
+    MulEquiv.toAdditive (Group.Abelianization.equivOfComm
       (H := Multiplicative (ℕ →₀ ℤ))).symm
   have h' : Module.Finite ℤ (ℕ →₀ ℤ) :=
     (Module.Finite.equiv_iff (AddEquiv.toIntLinearEquiv e)).mp h

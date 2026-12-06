@@ -143,9 +143,9 @@ theorem contMDiff_smul_bundleField
       (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (γ t) (χ t • (show TangentSpace I (γ t) from V t)))) := by
   intro t₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hγ t₀, ?_⟩
-  have hVfib := ((contMDiffAt_totalSpace (f := fun t : ℝ =>
+  have hVfib := ((contMDiffAt_totalSpace_iff (f := fun t : ℝ =>
     (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
       (γ t) (show TangentSpace I (γ t) from V t)))).1 (hVbundle t₀)).2
   have hsmul := (hχ t₀).smul hVfib

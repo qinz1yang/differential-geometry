@@ -25,11 +25,8 @@ theorem fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
     Function.Bijective (FundamentalGroup.mapOfEq e.toFun h) := by
   let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e
   have hmap : Function.Bijective (FundamentalGroup.map e.toFun x) := by
-    change Function.Bijective (E.functor.map :
-      (FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x) →
-        (E.functor.obj (FundamentalGroupoid.mk x) ⟶
-          E.functor.obj (FundamentalGroupoid.mk x)))
-    exact E.fullyFaithfulFunctor.map_bijective _ _
+    change Function.Bijective (E.functor.mapEnd (FundamentalGroupoid.mk x))
+    exact (E.fullyFaithfulFunctor.mulEquivEnd _).bijective
   have hconj : Function.Bijective
       (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.toMonoidHom :=
     (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.bijective

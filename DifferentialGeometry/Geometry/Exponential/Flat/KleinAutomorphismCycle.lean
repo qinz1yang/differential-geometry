@@ -41,9 +41,7 @@ theorem four_group_automorphism_cycle {K : Type*} [instG : Group K] [instF : Fin
       | exact ha he.symm
       | exact ha1 he
       | exact ha1 he.symm
-      | exact ht1 he
       | exact ht1 he.symm
-      | exact htt1 he
       | exact htt1 he.symm
       | exact htta he
       | exact htta he.symm

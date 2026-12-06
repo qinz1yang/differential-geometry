@@ -515,7 +515,7 @@ theorem halfSqDist_contMDiffOn_of_normalDiagFence
       (fun y : Y.M ↦ (B.inv (y, pt)).proj) S := by
     intro y hy
     have h_at := hu y hy
-    rw [contMDiffWithinAt_totalSpace] at h_at
+    rw [contMDiffWithinAt_totalSpace_iff] at h_at
     exact h_at.1
   have hg : ContMDiffOn I
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
@@ -548,7 +548,7 @@ theorem halfSqDist_contMDiffOn_of_normalDiagFence
           (B.inv (y, pt)).snd (B.inv (y, pt)).snd) S := by
     intro y hy
     have h_at := htotal y hy
-    rw [contMDiffWithinAt_totalSpace] at h_at
+    rw [contMDiffWithinAt_totalSpace_iff] at h_at
     exact h_at.2
   have henergy : ContMDiffOn I 𝓘(Real) ∞
       (fun y : Y.M ↦ (1 / 2 : Real) *
@@ -1280,7 +1280,7 @@ theorem halfSqDist_contMDiffOn
       (fun y : (X.obj k).M ↦ (B.inv (y, pt)).proj) S := by
     intro y hy
     have h_at := hu y hy
-    rw [contMDiffWithinAt_totalSpace] at h_at
+    rw [contMDiffWithinAt_totalSpace_iff] at h_at
     exact h_at.1
   have hg : ContMDiffOn I
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
@@ -1313,7 +1313,7 @@ theorem halfSqDist_contMDiffOn
           (B.inv (y, pt)).snd (B.inv (y, pt)).snd) S := by
     intro y hy
     have h_at := htotal y hy
-    rw [contMDiffWithinAt_totalSpace] at h_at
+    rw [contMDiffWithinAt_totalSpace_iff] at h_at
     exact h_at.2
   have henergy : ContMDiffOn I 𝓘(Real) ∞
       (fun y : (X.obj k).M ↦ (1 / 2 : Real) *

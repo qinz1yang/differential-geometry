@@ -326,7 +326,7 @@ theorem tensor03_pairing_contMDiff
       (E₂ := fun _ : M => ℝ)
       (b := fun b : M => b) (ϕ := fun b => S b (Y b) (Z b)) (v := fun b => W b) h2 hW
   intro x
-  exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mp (h3 x)
+  exact (contMDiffAt_section_iff (F := ℝ) (E := fun _ : M => ℝ) x).mp (h3 x)
 
 omit [T2Space M] in
 private theorem tensor03Cov_quad_apply_smooth
@@ -375,7 +375,7 @@ private theorem tensor03Cov_quad_apply_smooth
         (ϕ := fun x => mvfderiv (I := I) (fun b => S b (Z b) (W b) (U b)) x)
         (v := fun x => Y x) h_extDeriv Y.contMDiff
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
   have h_covApp : ∀ (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x => TotalSpace.mk' E (E := TangentSpace I) x (cov.toFun (fun y => V y) x (Y x))) := by
@@ -428,7 +428,7 @@ private theorem tensor03Cov_output_apply3_contMDiff
       (fun x => ((((tensor03Cov cov).toFun S x (Y x)) (Z x)) (W x)) (U x)) :=
     tensor03Cov_quad_apply_smooth cov hS Y Z W U
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change ((((tensor03Cov cov).toFun S y (Y y)) (Z y)) (W y)) (U y) =

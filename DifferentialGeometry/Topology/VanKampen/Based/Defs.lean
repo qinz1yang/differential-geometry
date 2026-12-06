@@ -48,7 +48,7 @@ noncomputable def pointedDeloopingFunctor {Y : Type u} [TopologicalSpace Y]
     (A : Set Y) (y₀ : Y) (hy₀ : y₀ ∈ A) (huniq : ∀ y ∈ A, y = y₀) :
     FundamentalGroupoidOn Y A ⥤ SingleObj (FundamentalGroup Y y₀) where
   obj _ := SingleObj.star _
-  map {x y} f :=
+  map {x y} f := FundamentalGroup.fromArrow
     (eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq x).symm ≫ f ≫
       eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq y)).1
   map_id x := by
@@ -70,7 +70,7 @@ noncomputable def pointedDeloopingInverse {Y : Type u} [TopologicalSpace Y]
     (A : Set Y) (y₀ : Y) (hy₀ : y₀ ∈ A) :
     SingleObj (FundamentalGroup Y y₀) ⥤ FundamentalGroupoidOn Y A where
   obj _ := pointedSelectedObject A y₀ hy₀
-  map f := ⟨f, by
+  map f := ⟨FundamentalGroup.toArrow (x := y₀) f, by
     apply (CategoryTheory.Subgroupoid.mem_full_iff _).2
     constructor <;> exact hy₀⟩
   map_id _ := by

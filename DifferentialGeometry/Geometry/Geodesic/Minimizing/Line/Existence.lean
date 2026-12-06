@@ -30,7 +30,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 

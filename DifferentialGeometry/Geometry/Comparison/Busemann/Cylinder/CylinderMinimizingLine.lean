@@ -40,7 +40,7 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Module.Connected
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
@@ -91,7 +91,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 

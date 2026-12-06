@@ -17,9 +17,9 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Flat.TorsionFree
@@ -116,6 +116,7 @@ def riemannLoweredCovec (gm gc : SmoothRiemannianMetric I M) (x : M) :
             Function.update_of_ne, h01, h02, h03, h10, h12, h13, h20, h21, h23, h30, h31, h32,
             not_false_eq_true, map_add, add_apply]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have h01 : (0 : Fin 4) ≠ 1 := by decide
         have h02 : (0 : Fin 4) ≠ 2 := by decide
         have h03 : (0 : Fin 4) ≠ 3 := by decide

@@ -227,7 +227,7 @@ theorem chartCenterOfMassEquation_implicitFunction_hasStrictFDerivAt
       (fderiv Real (fun w : E × ((ι → Real) × (ι → E)) =>
         chartCenterOfMassEquation (I := I) g hEnorm p c B w.1 w.2) (z₀, params₀))
       (z₀, params₀) :=
-    hsmooth.hasStrictFDerivAt one_ne_zero
+    hsmooth.hasStrictFDerivAt_fderiv one_ne_zero
   exact implicitSolution_hasStrictFDerivAt
     (fun z params => chartCenterOfMassEquation (I := I) g hEnorm p c B z params)
     z₀ params₀ _ hjoint hinv hzero

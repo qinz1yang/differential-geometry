@@ -1077,7 +1077,7 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
         (Φ.target k) := by
     convert riemannianVolumeMeasure_map_restrictOpen
       (I := I) Y.metric (metricTargetOpenSubset (I := I) Φ k) using 1
-    all_goals rfl
+    rfl
   calc
     Measure.map (fun x : MetricSourceDomain (I := I) Φ k ↦ Φ.map k (x : L.M))
         (riemannianVolumeMeasure (I := I)

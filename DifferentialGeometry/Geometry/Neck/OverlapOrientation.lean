@@ -46,7 +46,7 @@ theorem cylindricalChart.exists_sign_axial_gradient_bound_on_preconnected
         (v := Y₀) (w := Y₁) g.contMDiff.contMDiffOn (hY₀.mono hS₀) (hY₁.mono hS₁)
     have hsmooth : ContMDiffOn J 𝓘(ℝ) ∞ f S := by
       intro x hx
-      exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+      exact (contMDiffWithinAt_totalSpace_iff.mp (ht x hx)).2
     exact hsmooth.continuousOn
   have hfval (x : M) (hx : x ∈ S) : f x = 1 ∨ f x = -1 := by
     have hn₁ := (hp₁ x (hS₁ hx)).1

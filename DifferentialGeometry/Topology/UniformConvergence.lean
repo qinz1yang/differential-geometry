@@ -28,7 +28,7 @@ theorem eventually_mapsTo_of_isCompact_image
     ∀ᶠ n in l, MapsTo (X n) K U := by
   obtain ⟨V, hV, _, hball⟩ := lebesgue_number_of_compact_open
     hK hU (mapsTo_iff_image_subset.mp hv)
-  filter_upwards [hX V hV] with n hn z hz
+  filter_upwards [hX _ (symm_le_uniformity hV)] with n hn z hz
   exact hball (v z) (mem_image_of_mem v hz) (hn z hz)
 
 theorem eventually_mapsTo_of_isCompact [TopologicalSpace A]

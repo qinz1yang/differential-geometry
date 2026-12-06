@@ -17,8 +17,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
@@ -162,7 +162,7 @@ theorem exists_closedCell_time_weak_partial_trees
       (subset_closure.trans hΩhs) U F K hspatial hweakF
   have hFhzero : Fh =ᵐ[νh] fun _ => (0 : ℝ) := by
     have hmap := quasiMeasurePreserving_prod_add_smul_restrict μ volume z hr.ne' Ω
-    filter_upwards [hF, hmap.ae hFzero] with q hq hz
+    filter_upwards [hF, hmap.2.ae hFzero] with q hq hz
     change Fh q = r ^ Module.finrank ℝ V * F (q.1, z + r • q.2) at hq
     rw [hz, mul_zero] at hq
     exact hq

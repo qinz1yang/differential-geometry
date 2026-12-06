@@ -28,7 +28,7 @@ theorem MetricCPConvergenceOn.eventually_quadratic_bounds
     ∀ᶠ k in atTop, ∀ x ∈ K, ∀ v : TangentSpace I x,
       (1 - ε) * gInf.inner x v v ≤ (gSeq k).inner x v v ∧
       (gSeq k).inner x v v ≤ (1 + ε) * gInf.inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   obtain ⟨C, hC, hcompare⟩ := equivOn_compact hK gInf gRef

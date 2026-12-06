@@ -54,7 +54,7 @@ private theorem contMDiffOn_fixed_fiber {EP : Type*} [NormedAddCommGroup EP]
   have he : x ∈ e.baseSet := mem_baseSet_trivializationAt F V x
   have hc : ContMDiffOn IP 𝓘(ℝ, F) ∞ (fun p => e.continuousLinearMapAt ℝ x (f p)) s := by
     intro p hp
-    have h := (contMDiffWithinAt_totalSpace.mp (hf p hp)).2
+    have h := (contMDiffWithinAt_totalSpace_iff.mp (hf p hp)).2
     simpa only [e.continuousLinearMapAt_apply_of_mem ℝ he] using h
   have h := (e.symmL ℝ x).contMDiff.comp_contMDiffOn hc
   simpa only [Function.comp_def, e.symmL_continuousLinearMapAt he] using h
@@ -140,7 +140,7 @@ private theorem local_trivialization_of_parallel_transport
         ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F)) ∞
         (fun q : U × F => (((1 : ℝ), q.1), q.2)) :=
       (contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd
-    have h := (hTi e).comp harg.contMDiffOn
+    have h := (hTi e).comp (harg.contMDiffOn (s := {q : U × F | (q.1 : M) ∈ e.baseSet}))
       (fun q hq => ⟨hone, by rw [hΓ₁]; exact hq⟩)
     apply contMDiffOn_fixed_fiber (F := F) (I := I)
     apply h.congr

@@ -36,7 +36,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_prod_real_line_of_finr
       solitonModelCovering roundThreeCylinderShrinkerMetric
         roundThreeCylinderShrinkerPotential
         (g.prod (euclideanMetric (E := Real))) u Phi := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨s0, psi, hsplit, hpsi⟩ :=
     normalizedGradientRicciSoliton_prod_real_line_potential_splitting h
   obtain ⟨e, b, hemetric, hepotential⟩ :=

@@ -168,9 +168,11 @@ theorem IsToroidalShell.not_separates_of_isPLSphere
     have hnull (a : FundamentalGroup T x) :
         FundamentalGroup.map (⟨Set.inclusion hTY, continuous_inclusion hTY⟩ : C(T, Y)) x a = 1 := by
       rw [← hfac]
-      change Path.Homotopic.Quotient.map a _ = .refl _
+      apply CategoryTheory.End.ext
+      change Path.Homotopic.Quotient.map a.toPath (i.comp f) = .refl _
       rw [Path.Homotopic.Quotient.map_comp]
-      change FundamentalGroup.map i (f x) (FundamentalGroup.map f x a) = 1
+      change (FundamentalGroup.map i (f x) (FundamentalGroup.map f x a)).asHom =
+        (1 : FundamentalGroup Y _).asHom
       rw [Subsingleton.elim (FundamentalGroup.map f x a) 1, map_one]
     obtain ⟨e⟩ := hY.nonempty_fundamentalGroup_mulEquiv_intProd (Set.inclusion hTY x)
     obtain ⟨a, ha⟩ := hsurj (e.symm (Multiplicative.ofAdd (1 : ℤ), 1))

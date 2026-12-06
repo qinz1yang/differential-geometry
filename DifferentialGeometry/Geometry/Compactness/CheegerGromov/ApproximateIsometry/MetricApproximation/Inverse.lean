@@ -42,7 +42,7 @@ theorem exists_inverse_map_metric_approximation_of_pullback_bound
     {K K' : Set N} (hK' : IsCompact K') (hKK' : K ⊆ interior K')
     (htarget : K' ⊆ Φ.target) (hcapture : K ⊆ (fun z : U => Φ z) '' u) :
     Nonempty (MapMetricApproximationOn K eps p (Φ.symm : N → M) h g) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hδ1 : δ ≤ 1 := by
     have hfour := mul_le_mul_of_nonneg_right
       (four_le_metric_reference_change_factor (E := E) p) hδ
@@ -91,7 +91,7 @@ theorem exists_inverse_map_metric_approximation_tolerance
       ∀ K K' : Set N, IsCompact K' → K ⊆ interior K' →
         K' ⊆ Φ.target → K ⊆ (fun z : U => Φ z) '' u →
         Nonempty (MapMetricApproximationOn K eps p (Φ.symm : N → M) h g) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨δ, hδ, _hδ1, hδdim, hδbudget⟩ :=
     exists_metric_reference_change_delta (E := E) p heps
   refine ⟨δ, hδ, ?_⟩

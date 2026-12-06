@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 @[expose] public section
 

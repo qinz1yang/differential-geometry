@@ -13,7 +13,7 @@ import all Mathlib.Analysis.Normed.Group.Continuity
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Defs
@@ -77,7 +77,7 @@ def componentLpLimit
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P : TensorCompIdx (E := E) r s) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-  letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   i.fst.val •
     tensorL2ChartComponent (I := I) (M := M) g r s
       (tensorResolventEigenbasisVec (I := I) (M := M)
@@ -95,7 +95,7 @@ lemma approxComponentLp_tendsto
       atTop
       (𝓝 (componentLpLimit (I := I) (M := M) g r s i α P)) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_tendsto :=
     (eigenvectorChartComponentL2_tendsto (I := I) (M := M)
       g r s i α P).const_smul i.fst.val

@@ -12,8 +12,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
@@ -323,7 +323,8 @@ theorem contMDiffWithinAt_sublevel_iff
       (Φ.contMDiffOn.contMDiffAt (Φ.open_source.mem_nhds hx)).of_le hn
     have hh := hΦ.comp_contMDiffWithinAt x hg
     rw [contMDiffWithinAt_iff_target]
-    refine ⟨Topology.IsInducing.subtypeVal.continuousWithinAt_iff.mpr hg.continuousWithinAt, ?_⟩
+    refine ⟨Topology.IsEmbedding.subtypeVal.isInducing.continuousWithinAt_iff.mpr
+      hg.continuousWithinAt, ?_⟩
     apply hh.congr_of_eventuallyEq
     · filter_upwards [hg.continuousWithinAt.preimage_mem_nhdsWithin (Φ.open_source.mem_nhds hx)] with y hy
       exact sublevelChart_apply I hf hr (g x) hy

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
 public import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
 public section
 
@@ -447,7 +448,7 @@ private theorem exists_graphical_curve_shortening_coordinates
         (fun t : ℝ => scalarH1PiToContinuous g (C (K (P f₄) + u.toFun t))) (Icc 0 T) :=
       ((scalarH1PiToContinuous g).comp C).continuous.comp_continuousOn
       ((continuousOn_const (c := K (P f₄))).add u.continuousOn_toFun)
-    exact (hstate.comp continuousOn_fst (fun _ h => h.1)).eval
+    exact (hstate.comp continuousOn_fst Set.mapsTo_fst_prod).eval
       ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).continuousOn
   · intro x
     let L : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ] (ι → ℝ) :=

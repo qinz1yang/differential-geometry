@@ -59,7 +59,7 @@ private theorem measurable_inner_gradientFun_family_on_chart
         (univ ×ˢ (extChartAt I alpha).target) := by
       change ContinuousOn (fun z : T × E => u z.1 ((extChartAt I alpha).symm z.2)) _
       exact hu.comp_continuousOn (continuousOn_fst.prodMk
-        ((continuousOn_extChartAt_symm alpha).comp continuousOn_snd (fun _ hz => hz.2)))
+        ((continuousOn_extChartAt_symm alpha).comp continuousOn_snd Set.mapsTo_snd_prod))
     exact (ContinuousLinearMap.measurable_apply (chartModelBasis E i)).comp
       ((DifferentialGeometry.Analysis.Calculus.measurable_fderiv_with_param_on_open
         (isOpen_extChartAt_target (I := I) alpha) hc).comp hcoord)

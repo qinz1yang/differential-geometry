@@ -31,7 +31,7 @@ private theorem isGeodesicAt_map_of_local_isometry
       g.inner x v w = h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     {gamma : ℝ → M} {t : ℝ} (hgamma : IsGeodesicAt g gamma t) :
     IsGeodesicAt h (fun s ↦ f (gamma s)) t := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨U, hUsub, hUopen, htU⟩ := mem_nhds_iff.mp
     (DifferentialGeometry.Geometry.eventually_isGeodesicAt hgamma)
   have hcont : ContinuousOn gamma U :=
@@ -52,7 +52,7 @@ theorem isGeodesicAt_map_of_local_isometry_on
     (hgamma : IsGeodesicAt g gamma t) :
     IsGeodesicAt h (fun s ↦ f (gamma s)) t := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let O : Opens M := ⟨U, hU⟩
   let gammaO : ℝ → O := fun s ↦
     if hs : gamma s ∈ U then ⟨gamma s, hs⟩ else ⟨gamma t, ht⟩

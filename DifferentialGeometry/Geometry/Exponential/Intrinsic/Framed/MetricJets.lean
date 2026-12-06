@@ -173,7 +173,7 @@ theorem intrinsicMetric_line
     have ht := congrArg
       (tangentSpaceModelContinuousLinearEquiv (I := I) p).symm hmodel
     convert ht.trans hu using 1
-    all_goals rfl
+    rfl
   rw [intrinsicMetricJet_zero, intrinsic_metric_jacobi, hJ,
     intrinsicFrame_apply,
     (normalFrame (I := I) g p).map_add,

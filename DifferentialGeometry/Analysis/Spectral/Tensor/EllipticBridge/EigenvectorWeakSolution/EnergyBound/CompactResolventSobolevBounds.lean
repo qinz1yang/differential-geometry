@@ -26,7 +26,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -338,7 +338,7 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
       (I := I) (M := M) g r s N CN eN hCN_bd β Q (K' + 1) hK' i
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step1 :
       ENNReal.ofReal i.fst.val *
@@ -503,7 +503,7 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
       (I := I) (M := M) g r s N CN eN hCN_bd β Q K' hK' i
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step1 :
       ENNReal.ofReal i.fst.val *

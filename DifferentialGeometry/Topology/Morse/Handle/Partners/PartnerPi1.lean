@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
 public import DifferentialGeometry.Topology.Morse.Level.Retraction
 public import DifferentialGeometry.Topology.Morse.StableManifold.Dimension
+public import Mathlib.Topology.Algebra.Order.Floor
 
 public section
 

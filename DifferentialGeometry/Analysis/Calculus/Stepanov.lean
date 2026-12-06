@@ -6,6 +6,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Tactic.Ext
+public import Mathlib.MeasureTheory.Covering.DensityTheorem
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 @[expose] public section
 
@@ -173,8 +175,9 @@ theorem ae_differentiableAt_smallPiece {f : E → F} (hf : Continuous f) (N k j 
   filter_upwards [hd, (lipschitzOnWith_smallPiece f N k j).ae_differentiableWithinAt_of_mem
       (μ := μ)] with x hx hdx hxs
   obtain ⟨A, hA⟩ := hdx hxs
-  exact (hasFDerivAt_of_relative_dense (Nat.cast_nonneg N) (by positivity)
-    (fun z hz => hz.1) (hx hxs) hA).differentiableAt
+  exact (hasFDerivAt_of_relative_dense (Nat.cast_nonneg N)
+    (by positivity : 0 < ((k : ℝ) + 1)⁻¹)
+    (fun z hz => by exact hz.1) (hx hxs) hA).differentiableAt
 
 theorem ae_differentiableAt_of_ae_centered_bound {f : E → F} (hf : Continuous f)
     (hbound : ∀ᵐ x ∂μ, ∃ C r : ℝ, 0 < r ∧

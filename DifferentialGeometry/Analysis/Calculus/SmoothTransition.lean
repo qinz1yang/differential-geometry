@@ -139,7 +139,7 @@ theorem abs_deriv_le_one (ε x : ℝ) : |_root_.deriv (smoothAbs ε) x| ≤ 1 :=
     smoothTransition.le_one ((ε - x) / (2 * ε))]
 
 theorem lipschitzWith (ε : ℝ) : LipschitzWith 1 (smoothAbs ε) := by
-  apply lipschitzWith_of_nnnorm_deriv_le ((contDiff ε).differentiable (by simp))
+  apply lipschitzWith_of_nnNorm_deriv_le ((contDiff ε).differentiable (by simp))
   intro x
   exact NNReal.coe_le_coe.mp (by simpa using abs_deriv_le_one ε x)
 

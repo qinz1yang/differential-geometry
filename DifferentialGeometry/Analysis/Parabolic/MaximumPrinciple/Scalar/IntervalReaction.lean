@@ -237,7 +237,8 @@ private theorem intervalCutoff_derivative_bounds {R x a Λ : ℝ}
     have hscaled := mul_le_mul_of_nonneg_right hax
       (show 0 ≤ 16 * (1 - (x / R) ^ 2) ^ 2 / R ^ 4 by positivity)
     dsimp [intervalCutoff]
-    convert hscaled using 1 <;> first | rfl | (field_simp [hR.ne'] <;> ring)
+    convert hscaled using 1 <;> field_simp [hR.ne']
+    ring
 
 theorem quadratic_reaction_interior_upper_bound_of_reaction_on_pos
     {u a : ℝ → ℝ → ℝ} {R T c Λ : ℝ}

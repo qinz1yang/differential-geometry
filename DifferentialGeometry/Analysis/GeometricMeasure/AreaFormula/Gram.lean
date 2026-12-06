@@ -6,6 +6,7 @@ Authors: Zhengyang Zhang
 module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Multiplicity
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 public section
 

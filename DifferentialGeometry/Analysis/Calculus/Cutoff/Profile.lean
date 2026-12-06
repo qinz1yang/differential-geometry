@@ -332,7 +332,7 @@ theorem abs_deriv_le_derivBound (s : ℝ) :
 
 open scoped NNReal in
 theorem lipschitzWith : LipschitzWith ⟨derivBound, derivBound_nonneg⟩ value := by
-  apply lipschitzWith_of_nnnorm_deriv_le (contDiff.differentiable (by simp))
+  apply lipschitzWith_of_nnNorm_deriv_le (contDiff.differentiable (by simp))
   intro s
   change ‖deriv value s‖ ≤ derivBound
   simpa only [Real.norm_eq_abs] using abs_deriv_le_derivBound s

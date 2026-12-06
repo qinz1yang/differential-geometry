@@ -94,10 +94,10 @@ private theorem contMDiffAt_bilinear_of_restrict
       (fun y : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ)
         y (b y)) (x : M) := by
-  have hb' := (contMDiffAt_section (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
+  have hb' := (contMDiffAt_section_iff (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y : V => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (s := fun y => b (y : M)) x).mp hb
-  apply (contMDiffAt_section (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
+  apply (contMDiffAt_section_iff (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (s := b) (x : M)).mpr
   apply (contMDiffAt_subtype_iff (U := V) (x := x)).mp

@@ -31,8 +31,8 @@ private theorem isOpen_superlevelComponents {X : Type*} [TopologicalSpace X]
       show s ≤ g y from (min_le_right _ _).trans
         (show y ∈ {z | g q / 2 < g z} from connectedComponentIn_subset _ _ hy).le
     have hzs : z ∈ connectedComponentIn {z | s ≤ g z} p :=
-      connectedComponentIn_mono p (fun y (hy : t ≤ g y) => show s ≤ g y from
-        (min_le_left _ _).trans hy) hzt
+      connectedComponentIn_mono p (F := {z | t ≤ g z}) (G := {z | s ≤ g z})
+        (fun y (hy : t ≤ g y) => show s ≤ g y from (min_le_left _ _).trans hy) hzt
     have hNs : connectedComponentIn {z | g q / 2 < g z} q ⊆ connectedComponentIn {z | s ≤ g z} z :=
       isPreconnected_connectedComponentIn.subset_connectedComponentIn hz hsub
     rw [← connectedComponentIn_eq hzs] at hNs
@@ -122,8 +122,8 @@ theorem isConnected_superlevel_of_boundaryDefining
       set s := min t a
       have hs : 0 < s := lt_min ht ha
       have hqs : q ∈ connectedComponentIn {z | s ≤ g z} p :=
-        connectedComponentIn_mono p (fun y (hy : t ≤ g y) => show s ≤ g y from
-          (min_le_left _ _).trans hy) hqt
+        connectedComponentIn_mono p (F := {z | t ≤ g z}) (G := {z | s ≤ g z})
+          (fun y (hy : t ≤ g y) => show s ≤ g y from (min_le_left _ _).trans hy) hqt
       have hcompact : IsCompact (g ⁻¹' Icc s a) := by
         refine Subtype.isCompact_iff.mpr ?_
         have heq : Subtype.val '' (g ⁻¹' Icc s a) = r ⁻¹' Icc s a := by

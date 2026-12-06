@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Order.SuccPred.Fin
 
 public section
 

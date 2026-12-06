@@ -25,7 +25,7 @@ theorem normalizedHausdorffMeasureReal_image_le
     normalizedHausdorffMeasureReal m (f '' E) ≤
       (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m E := by
   have h := hf.hausdorffMeasure_image_le hm
-  simp only [normalizedHausdorffMeasureReal, Measure.smul_apply, smul_eq_mul]
+  simp only [normalizedHausdorffMeasureReal, smul_apply, smul_eq_mul]
   calc realUnitBallVolume m / 2 ^ m * μH[m] (f '' E)
       ≤ realUnitBallVolume m / 2 ^ m * ((K : ℝ≥0∞) ^ m * μH[m] E) := by gcongr
     _ = (K : ℝ≥0∞) ^ m * (realUnitBallVolume m / 2 ^ m * μH[m] E) :=
@@ -46,7 +46,7 @@ theorem nullMeasurableSet_image_of_lipschitzOn
     rwa [hE, mul_zero, nonpos_iff_eq_zero] at h
   obtain ⟨B, hBA, hBmeas, hBae⟩ := hA.exists_measurable_subset_ae_eq
   have hAB : normalizedHausdorffMeasureReal m (A \ B) = 0 :=
-    ae_le_set.mp hBae.symm.le
+    ae_subset.mp hBae.symm.subset
   have hBfin : normalizedHausdorffMeasureReal m B ≠ ⊤ :=
     ne_top_of_le_ne_top hAfin.ne (measure_mono hBA)
   let ν : Measure X := (normalizedHausdorffMeasureReal m).restrict B
@@ -312,7 +312,7 @@ theorem lintegral_encard_fiber_le
               exact tsum_congr fun j ↦ lintegral_indicator_one₀ (himage i j)
           _ ≤ ∑' j, (K : ℝ≥0∞) ^ m *
                 normalizedHausdorffMeasureReal m (A ∩ P i j) :=
-              ENNReal.tsum_le_tsum fun j ↦ normalizedHausdorffMeasureReal_image_le m hm
+              tsum_le_tsum fun j ↦ normalizedHausdorffMeasureReal_image_le m hm
                 (A ∩ P i j) f K (hf.mono Set.inter_subset_left)
           _ = (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m A := by
               rw [ENNReal.tsum_mul_left, ← measure_iUnion₀ (f := fun j ↦ A ∩ P i j)

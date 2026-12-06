@@ -509,7 +509,7 @@ theorem exists_product_coordinates_for_disjoint_essential_polygons
     fun i => Icc_subset_Icc le_rfl (by norm_num) (ht i)
   have hlevel' : ∀ i, f '' (J ×ˢ {γ (t i)}) = G i := by
     intro i
-    rw [hfib (t i) (ht1 i), image_congr fun z hz =>
+    rw [hfib (t i) (ht1 i), image_congr fun z (hz : z ∈ stdSimplexBoundary 2 ×ˢ {t i}) =>
       hgg' z ⟨hz.1, by rw [mem_singleton_iff.mp hz.2]; exact ht i⟩, hlevel i]
   refine ⟨J, Q, f, γ ∘ t, hJ, hQ, hRW ▸ hf, fun i => hγQ (t i) (ht1 i), fun i j hij => ?_,
     fun i => (hlevel' i).symm⟩

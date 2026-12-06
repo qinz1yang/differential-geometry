@@ -226,8 +226,8 @@ theorem integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq
           simp only [hzero, zero_mul, norm_zero, norm_nonneg]
       _ = ENNReal.ofReal A * eLpNorm (diffQuot k h u) 2 (volume.restrict Ω'') := by
         change eLpNorm (A • Ω''.indicator (diffQuot k h u)) 2 volume = _
-        rw [eLpNorm_const_smul, Real.enorm_eq_ofReal_abs, abs_of_nonneg hA,
-          eLpNorm_indicator_eq_eLpNorm_restrict hΩ''.measurableSet]
+        rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal_abs, abs_of_nonneg hA,
+          eLpNorm_indicator_eq_eLpNorm_restrict hΩ''.measurableSet.nullMeasurableSet]
       _ ≤ _ := mul_le_mul' le_rfl hdq
   have hg' : MemLp g 2 (volume.restrict Ω') :=
     hg.mono_measure (Measure.restrict_mono (subset_closure.trans hΩ'Ω) le_rfl)

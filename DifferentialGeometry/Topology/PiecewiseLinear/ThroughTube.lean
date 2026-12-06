@@ -617,7 +617,8 @@ theorem frontier_inter_ball_eq_of_flat {W : Set E3} {b nb : E3} {ρ : ℝ} (hWc 
     apply hxf.2
     have hO : IsOpen ({y : E3 | inner ℝ nb (y - b) < 0} ∩ ball b ρ) :=
       (isOpen_lt hcont continuous_const).inter isOpen_ball
-    refine interior_maximal (fun y hy => (hflat.symm.subset
+    refine interior_maximal (t := {y : E3 | inner ℝ nb (y - b) < 0} ∩ ball b ρ)
+      (fun y hy => (hflat.symm.subset
       ⟨(show inner ℝ nb (y - b) < 0 from hy.1).le, hy.2⟩).1) hO ⟨hlt, hxb⟩
   · rintro ⟨h0, hxb⟩
     have hxW : x ∈ W := (hflat.symm.subset ⟨h0.le, hxb⟩).1
@@ -892,7 +893,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
     · intro hq
       have hqS : q ∈ C ∩ P := by
         rw [← hg.image_eq]
-        exact image_mono (fun x hx => hx.1) hq
+        exact image_mono (fun x hx => by exact hx.1) hq
       have hnot : ¬ (C ∩ P ∈ 𝓝[P] q) := fun h => (hiff q hqS).mp h hq
       have hqC : q ∉ interior C := fun h =>
         hnot (by rw [inter_comm]; exact inter_mem_nhdsWithin P (mem_interior_iff_mem_nhds.mp h))
@@ -2002,7 +2003,7 @@ theorem exists_isPLBall_sdiff_interior_tube {X W K U : Set E3} (S : Finset (E3 �
     S.image Prod.fst ∪ S.image Prod.snd with hF
   set ℋ : Set (Set E3) := (fun τ : Finset E3 => {x : E3 | inner ℝ (nrm τ) x =
     inner ℝ (nrm τ) (g τ)}) '' {τ | (τ ∈ LX.faces ∨ τ ∈ LW.faces) ∧ τ.card = 3} with hℋ
-  have hℋf : ℋ.Finite := ((hLXf.union hLWf).subset fun τ hτ => hτ.1).image _
+  have hℋf : ℋ.Finite := ((hLXf.union hLWf).subset fun τ hτ => by exact hτ.1).image _
   have hℋc : ∀ B ∈ ℋ, IsClosed B := by
     rintro _ ⟨τ, -, rfl⟩
     exact isClosed_eq (continuous_const.inner continuous_id) continuous_const

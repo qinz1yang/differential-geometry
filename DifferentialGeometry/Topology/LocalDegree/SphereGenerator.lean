@@ -86,7 +86,9 @@ theorem euclideanSphereTopReducedHomologyEquiv_succ (d : ℕ)
     (c : reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere (d + 1))) (d + 1)) :
     euclideanSphereTopReducedHomologyEquiv (d + 1) c =
       euclideanSphereTopReducedHomologyEquiv d
-        ((euclideanSphereReducedHomologySuccIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom c) := rfl
+        ((euclideanSphereReducedHomologySuccIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom c) := by
+  rw [euclideanSphereTopReducedHomologyEquiv.eq_2]
+  rfl
 
 def euclideanSphereTopGenerator (d : ℕ) :
     reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere d)) d :=

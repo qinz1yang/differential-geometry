@@ -12,8 +12,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -83,7 +83,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_terminal_rank_one
       (metricAlgebraicCurvatureTensorAt (S.family.metric b) x₀)) = 1) :
     ∀ t ∈ Ioc a b, ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
       (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) = 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K,hK,hbound⟩ := hbound
   intro t ht x
   have hab : a < b := ht.1.trans_le ht.2

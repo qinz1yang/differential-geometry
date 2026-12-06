@@ -24,17 +24,17 @@ noncomputable def boundaryMorsePerturbation (c : Fin n → ℝ)
 private theorem contDiff_tail : ContDiff ℝ ∞ (Fin.tail : (Fin (n + 1) → ℝ) → Fin n → ℝ) := by
   apply contDiff_pi.mpr
   intro i
-  exact contDiff_apply ℝ ℝ i.succ
+  exact contDiff_apply ℝ (fun _ => ℝ) i.succ
 
 theorem contDiff_boundaryMorsePerturbation (c : Fin n → ℝ)
     (b : ContDiffBump (0 : Fin n → ℝ)) (a : ℝ) :
     ContDiff ℝ ∞ (boundaryMorsePerturbation c b a) := by
   have hq : ContDiff ℝ ∞ (fun z : Fin (n + 1) → ℝ => ∑ i : Fin n, c i * z i.succ ^ 2) := by
     fun_prop
-  exact (hq.add (contDiff_apply ℝ ℝ 0)).add
+  exact (hq.add (contDiff_apply ℝ (fun _ => ℝ) 0)).add
     ((b.contDiff.comp contDiff_tail).mul
       ((contDiff_const.add ((Real.smoothAbs.contDiff (a / 2)).comp
-        ((contDiff_apply ℝ ℝ 0).sub contDiff_const))).sub (contDiff_apply ℝ ℝ 0)))
+        ((contDiff_apply ℝ (fun _ => ℝ) 0).sub contDiff_const))).sub (contDiff_apply ℝ (fun _ => ℝ) 0)))
 
 theorem boundaryMorsePerturbation_eq_of_le (c : Fin n → ℝ)
     (b : ContDiffBump (0 : Fin n → ℝ)) {a : ℝ} (ha : 0 < a)
@@ -201,7 +201,7 @@ theorem exists_pos_boundaryMorsePerturbation_critical (c : Fin n → ℝ) (hc : 
             refine Fin.cases ?_ ?_ i
             · exact contDiff_snd
             · intro j
-              exact (contDiff_apply ℝ ℝ j).comp contDiff_fst
+              exact (contDiff_apply ℝ (fun _ => ℝ) j).comp contDiff_fst
           have heq : (fun p : (Fin n → ℝ) × ℝ => q p.1 + p.2 + b p.1 *
               (a / 2 + Real.smoothAbs (a / 2) (p.2 - a / 2) - p.2)) =
               boundaryMorsePerturbation c b a ∘ P := by

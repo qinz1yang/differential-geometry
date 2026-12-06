@@ -94,7 +94,7 @@ lemma leviCivitaConnection_chartBasisVecFiber_eq
       trivFromE (I := I) α b
         (christoffelCorrection (I := I) g α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) v) := by
   classical
-  have _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hsection_diff : MDiffAt
       (T% (fun b' : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b')) b :=
     chartBasisVecFiber_mdifferentiableAt (I := I) α j

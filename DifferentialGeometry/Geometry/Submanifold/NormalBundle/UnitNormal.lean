@@ -36,7 +36,7 @@ private theorem contMDiff_metric_pairing_along
     (E₁ := TangentSpace J) (E₂ := TangentSpace J) (E₃ := fun _ : M => ℝ)
     (g.contMDiff.comp hf) hV hW
   intro s
-  exact (contMDiffAt_totalSpace.mp (hpair s)).2
+  exact (contMDiffAt_totalSpace_iff.mp (hpair s)).2
 
 variable [FiniteDimensional ℝ E] [T2Space S]
 
@@ -74,7 +74,7 @@ theorem exists_contMDiff_unit_normal_of_transverse
         (E₁ := TangentSpace J) (E₂ := TangentSpace J) (E₃ := fun _ : M => ℝ)
         (g.contMDiff.comp hf).contMDiffOn hV.contMDiffOn hdfb
     intro s hs
-    exact (contMDiffWithinAt_totalSpace.mp (hpair s hs)).2
+    exact (contMDiffWithinAt_totalSpace_iff.mp (hpair s hs)).2
   have hdfX : ContMDiff I J.tangent ∞
       (fun s => (⟨f s, mfderiv I J f s (X s)⟩ : TangentBundle J M)) :=
     hdf.comp hX

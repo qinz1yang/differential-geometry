@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshCoverLocal
@@ -42,22 +44,24 @@ theorem test_coverPathValue_rawTree {ι : Type v}
               rw [ih]
               have hloop := quotientEdgeLoop_tree_pos G H f he
               have hloop' :
-                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = 𝟙 _ := by
-                change quotientEdgeLoop G H f = 𝟙 _
+                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = End.of (𝟙 _) := by
+                change quotientEdgeLoop G H f = End.of (𝟙 _)
                 exact hloop
               simp only [coverEdgeLetter]
               rw [hloop']
-              simpa using (treeKuroshFreeInclusion G H).map_one
+              rw [one_mul, inv_eq_one]
+              exact (treeKuroshFreeInclusion G H).map_one
           | inr f =>
               rw [coverPathValue_neg G H (rawTreePathMap G H p) f]
               rw [ih]
               have hloop := quotientEdgeLoop_tree_neg G H f he
               have hloop' :
-                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = 𝟙 _ := by
-                change quotientEdgeLoop G H f = 𝟙 _
+                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = End.of (𝟙 _) := by
+                change quotientEdgeLoop G H f = End.of (𝟙 _)
                 exact hloop
               simp only [coverEdgeLetter]
               rw [hloop']
-              simpa using (treeKuroshFreeInclusion G H).map_one
+              rw [one_mul]
+              exact (treeKuroshFreeInclusion G H).map_one
 
 end GraphCoveringTheory.Kurosh

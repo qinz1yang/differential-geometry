@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Bundle.VelocityLift
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 public import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 public section
 

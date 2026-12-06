@@ -22,7 +22,7 @@ theorem IsPLHomeomorphOn.isPLBall_prism_top_union_side
     IsPLBall 2 (D ×ˢ {b} ∪ (r '' stdSimplexBoundary 2) ×ˢ Icc a b) := by
   have hD : IsPLBall 2 D := ⟨r, hr⟩
   have hJD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+    (image_mono fun _ hx => by exact hx.1).trans hr.image_eq.subset
   have hS : IsPLSphere 2 (D ×ˢ {a, b} ∪ (r '' stdSimplexBoundary 2) ×ˢ Icc a b) :=
     hr.isPLSphere_prism_boundary hab
   have hbot : IsPLBall 2 (D ×ˢ ({a} : Set ℝ)) :=
@@ -56,7 +56,7 @@ theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_top_union_side
   let J := r '' stdSimplexBoundary 2
   let S := D ×ˢ {a, b} ∪ J ×ˢ Icc a b
   let A := D ×ˢ {b} ∪ J ×ˢ Icc a b
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hr.image_eq.subset
   have hS : IsPLSphere 2 S := hr.isPLSphere_prism_boundary hab
   have hAS : A ⊆ S := union_subset
     (fun _ hx => Or.inl ⟨hx.1, Or.inr hx.2⟩) subset_union_right
@@ -113,7 +113,7 @@ theorem IsPLHomeomorphOn.exists_isPLHomeomorphOn_pushOff_of_collar {D C : Set E}
         q '' stdSimplexBoundary 2 = r '' stdSimplexBoundary 2 ∧
           D' ∩ D = r '' stdSimplexBoundary 2 := by
   have hJD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+    (image_mono fun _ hx => by exact hx.1).trans hr.image_eq.subset
   have hM : IsPLBall 2 (D ×ˢ {b} ∪ (r '' stdSimplexBoundary 2) ×ˢ Icc a b) :=
     hr.isPLBall_prism_top_union_side hab
   have hMsub : D ×ˢ {b} ∪ (r '' stdSimplexBoundary 2) ×ˢ Icc a b ⊆ D ×ˢ Icc a b := by

@@ -266,8 +266,8 @@ theorem exists_descending_arc_transport {f : M → ℝ}
   let F : ℝ × ℝ → M := fun z => Φ (z.2 * τ z.1) (A z.1)
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ F (J ×ˢ Icc 0 1) := by
     exact hΦ.comp_contMDiffOn
-      ((contMDiffOn_snd.mul (hτ.contMDiffOn.comp contMDiffOn_fst (fun _ hz => hz.1))).prodMk
-        (hA.comp contMDiffOn_fst (fun z hz => (hJ z.1 hz.1).1)))
+      ((contMDiffOn_snd.mul (hτ.contMDiffOn.comp contMDiffOn_fst Set.mapsTo_fst_prod)).prodMk
+        (hA.comp contMDiffOn_fst (fun z hz => by exact (hJ z.1 hz.1).1)))
   have hinj : InjOn F (J ×ˢ Icc 0 1) := flow_strip_injOn Φ hz hadd
     (hAinj.mono (fun s hs => (hJ s hs).1)) (fun s hs => hlevel s (hJ s hs).1)
     (fun s hs => (hJ s hs).2.2.2.1.1) hanti

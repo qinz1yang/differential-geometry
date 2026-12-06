@@ -78,7 +78,7 @@ theorem radial_pieces_interiors_disjoint : Pairwise fun a a' =>
   intro a b hne
   rcases radial_allPiece_cases a with ha | ha | ha | ha <;> subst a
   all_goals rcases radial_allPiece_cases b with hb | hb | hb | hb <;> subst b
-  all_goals first | exact (hne rfl).elim | skip
+  all_goals try exact (hne rfl).elim
   all_goals simp only [radial_piece_cusp, radial_piece_slim, radial_piece_edge,
     radial_piece_circle, radial_cusp_interior, radial_slim_interior,
     height_interior_le (-(3 / 4 : ℝ)) hn1 hn2,

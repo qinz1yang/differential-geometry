@@ -40,30 +40,6 @@ theorem eigenspace_baseChange (f : Module.End R M) (r : R) :
 
 end Module.End
 
-namespace Submodule
-
-variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-  [AddCommMonoid M] [Module R M]
-
-theorem baseChange_le_iff_le_comap {p : Submodule R M} {q : Submodule A (A ⊗[R] M)} :
-    p.baseChange A ≤ q ↔
-      p ≤ (q.restrictScalars R).comap (TensorProduct.mk R A M 1) := by
-  rw [baseChange_eq_span, span_le]
-  change p.map (TensorProduct.mk R A M 1) ≤ q.restrictScalars R ↔ _
-  exact map_le_iff_le_comap
-
-theorem baseChange_iSup {ι : Sort*} (p : ι → Submodule R M) :
-    (iSup p).baseChange A = ⨆ i, (p i).baseChange A := by
-  apply le_antisymm
-  · apply baseChange_le_iff_le_comap.mpr
-    apply iSup_le
-    intro i
-    apply baseChange_le_iff_le_comap.mp
-    exact le_iSup (fun j => (p j).baseChange A) i
-  · exact iSup_le fun i => baseChange_mono A (le_iSup p i)
-
-end Submodule
-
 end
 
 set_option autoImplicit false

@@ -46,7 +46,7 @@ theorem IsPLTorus.exists_cylindrical_diagram_of_nonseparating_circle
     hL.isCombinatorialManifoldWithBoundary hLo (hRW.trans hLT.symm).subset
     (by norm_num : (0 : ℝ) ≤ 3 / 4) (by norm_num : (3 / 4 : ℝ) < 1)
   refine ⟨g', hRW ▸ hg', hends, ?_⟩
-  rw [image_congr fun z hz => heq z ⟨hz.1, by
+  rw [image_congr fun z hz => by exact heq z ⟨hz.1, by
     rw [mem_singleton_iff.mp hz.2]
     norm_num⟩, hgJ]
 

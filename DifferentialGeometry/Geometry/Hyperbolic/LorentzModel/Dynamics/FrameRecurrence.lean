@@ -39,10 +39,12 @@ theorem quasiMeasurePreserving_projection (Γ : Subgroup (IsometryGroup m))
     (ν : Measure (FrameQuotient Γ))
     (hn : ∀ U : Set (FrameQuotient Γ), MeasurableSet U →
       (ν U = 0 ↔ volume (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ ⁻¹' U) = 0)) :
-    Measure.QuasiMeasurePreserving (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) volume ν := by
-  refine ⟨show Measurable (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) from measurable_quotient_mk'',
-    Measure.AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
-  rw [Measure.map_apply (show Measurable (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) from measurable_quotient_mk'') hU]
+    Measurable (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) ∧
+      MeasureTheory.QuasiMeasurePreserving (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) volume ν := by
+  have hp : Measurable (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) :=
+    measurable_quotient_mk''
+  refine ⟨hp, hp.aemeasurable, Measure.AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
+  rw [Measure.map_apply hp hU]
   exact (hn U hU).mp hzero
 
 theorem exists_compact_return_sequence (hm : 1 ≤ m)
@@ -67,7 +69,7 @@ theorem exists_compact_return_sequence (hm : 1 ≤ m)
     (hK.image (show Continuous (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) from continuous_quotient_mk')).measurableSet
   have hrec := (hr (GeodesicFlow.diagonal (-1))).conservative.ae_mem_imp_frequently_image_mem
     hQ.nullMeasurableSet
-  have hrec' := (quasiMeasurePreserving_projection Γ ν hn).ae hrec
+  have hrec' := (quasiMeasurePreserving_projection Γ ν hn).2.ae hrec
   have hex : ∃ᵐ g ∂(volume : Measure (IsometryGroup m)), g ∈ K ∧ P g ∧
       (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g ∈ DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ '' K →
         ∃ᶠ k in atTop, (right Γ (GeodesicFlow.diagonal (-1)))^[k]

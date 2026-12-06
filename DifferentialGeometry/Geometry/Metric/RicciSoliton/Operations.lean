@@ -78,8 +78,8 @@ theorem gradientRicciSoliton_localPullMetric
     (hPhi : IsLocalDiffeomorph I J ∞ Phi) :
     gradientRicciSoliton (I := I) (localPullMetric g Phi hPhi)
       (f.comp ⟨Phi, hPhi.contMDiff⟩) sigma := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   intro x v w
   change ricciTensor (localPullMetric g Phi hPhi) x v w +
     hessFun (localPullMetric g Phi hPhi) (f ∘ Phi) x v w =
@@ -98,8 +98,8 @@ theorem gradientRicciSoliton_of_surjective_localPullMetric
     (hpull : localPullMetric (I := I) (J := J) g Phi hPhi = h)
     (hpotential : ∀ x : M, Fpot x = f (Phi x)) :
     gradientRicciSoliton (I := J) g f sigma := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   have hpotentialEq : (Fpot : M → Real) = f ∘ Phi :=
     funext hpotential
   intro y a b

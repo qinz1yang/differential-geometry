@@ -164,7 +164,7 @@ theorem parabolic_distribution_le_of_upper_tests_of_locallyLipschitzOn
     intro v w h
     exact e.equivFunL.symm.injective (congrArg Prod.snd h)
   have hind (x : ℝ × E) (hx : x ∈ Ω) : LinearIndependent ℝ (fun k => V k x) :=
-    (Matrix.linearIndependent_cols_iff_isUnit.mpr (hfactor x hx).1).map' L.toLinearMap
+    (Matrix.linearIndependent_col_iff_isUnit.mpr (hfactor x hx).1).map' L.toLinearMap
       (LinearMap.ker_eq_bot.mpr hL)
   have hVsum (k : ι) (x : ℝ × E) : V k x = ∑ i, S x i k • (0, e i) := by
     change (0, e.equivFun.symm ((S x).col k)) = _

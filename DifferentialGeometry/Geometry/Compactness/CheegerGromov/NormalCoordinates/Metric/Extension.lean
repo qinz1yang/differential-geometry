@@ -452,7 +452,7 @@ noncomputable def modelFlatMetric
             simpa using heq)
       contMDiff := by
         intro y
-        rw [contMDiffAt_section]
+        rw [contMDiffAt_section_iff]
         refine (contMDiffAt_const (x := y) (c := B)).congr_of_eventuallyEq ?_
         filter_upwards [
           (trivializationAt E (TangentSpace (modelWithCornersSelf Real E)) y).open_baseSet.mem_nhds

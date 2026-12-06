@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 public section
 

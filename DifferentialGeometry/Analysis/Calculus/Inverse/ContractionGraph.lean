@@ -126,7 +126,7 @@ theorem exists_contDiffOn_contraction_graph
       ∃! z : N, z ∈ Metric.closedBall (0 : N) r ∧ z + e (t, z) = 0 := by
     have hlip : LipschitzOnWith (1 / 2 : ℝ≥0) (fun z : N => e (t, z))
         (Metric.closedBall (0 : N) r) := by
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (hdiff t ht) _ (convex_closedBall 0 r)
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (hdiff t ht) _ (convex_closedBall 0 r)
       intro z hz
       exact_mod_cast hnormal t ht z hz
     have hneg : LipschitzOnWith (1 / 2 : ℝ≥0) (fun z : N => -e (t, z))

@@ -574,7 +574,7 @@ private theorem dist0_fwd_core
           ((hasDerivAt_const s Lambda).mul
             ((hasDerivAt_const s t).sub (hasDerivAt_id s)))).deriv using 1
         all_goals simp only [Function.comp_def, Pi.mul_apply, Pi.sub_apply, id_eq]
-        all_goals ring]
+        ring]
       ring
     refine ⟨hfDiff, ?_⟩
     rw [hfDeriv]

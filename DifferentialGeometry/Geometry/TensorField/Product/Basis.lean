@@ -98,17 +98,17 @@ theorem contMDiff_tensorProductSection_iff_coord
   set Bb := tensorProductBasis b₁ b₂
   constructor
   · intro hf p x₀
-    have hsec := (contMDiffAt_section x₀).mp hf.contMDiffAt
+    have hsec := (contMDiffAt_section_iff x₀).mp hf.contMDiffAt
     exact (LinearMap.toContinuousLinearMap (Bb.coord p)).contMDiffAt.comp x₀ hsec
   · intro hcoord x₀
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     let g := fun x => (trivializationAt (F₁ ⊗[𝕜] F₂)
         (fun x => E₁ x ⊗[𝕜] E₂ x) x₀ ⟨x, f x⟩).2
     change ContMDiffAt IB 𝓘(𝕜, F₁ ⊗[𝕜] F₂) n g x₀
     rw [show g = fun x => Bb.equivFun.symm (Bb.equivFun (g x)) from
         funext fun x => (Bb.equivFun.symm_apply_apply (g x)).symm]
     exact (Bb.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt).comp x₀
-      (contMDiffAt_pi_space.mpr fun p => hcoord p x₀)
+      (contMDiffAt_pi_module_iff.mpr fun p => hcoord p x₀)
 
 end smooth
 

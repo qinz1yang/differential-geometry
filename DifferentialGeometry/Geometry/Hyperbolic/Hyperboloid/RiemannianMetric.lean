@@ -72,7 +72,7 @@ theorem coordinateBilinear_section_contMDiff :
           TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ)
         x (metricInner x)) := by
   intro x
-  rw [Bundle.contMDiffAt_section]
+  rw [Bundle.contMDiffAt_section_iff]
   have h := contDiff_coordinateBilinear.contMDiff.comp
     (contMDiff_space (E := E) (n := ∞))
   convert h.contMDiffAt using 1

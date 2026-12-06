@@ -68,7 +68,7 @@ theorem curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
     (hbound : curvatureOperatorLowerBoundAt h (Phi x)
       (metricAlgebraicCurvatureTensorAt h (Phi x)) K) :
     curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
   have hrm (a b c d : TangentSpace I x) :
@@ -117,8 +117,8 @@ theorem metricRm04StandardAt_eq_of_partialDiffeomorph_restriction
       metricRm04StandardAt h (Phi x.val) (mfderiv I J Phi x.val a)
         (mfderiv I J Phi x.val b) (mfderiv I J Phi x.val c)
         (mfderiv I J Phi x.val d) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
   let V : TopologicalSpace.Opens N := ⟨Phi '' (U : Set M), image_opens_isOpen Phi hU⟩

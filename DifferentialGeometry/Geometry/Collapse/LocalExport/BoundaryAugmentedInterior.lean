@@ -268,7 +268,7 @@ theorem contMDiff_interiorMapW
   refine ((PiLp.continuousLinearEquiv 2 ℝ fun _ : IntTag M Bscale F => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : IntTag M Bscale F, WithLp 2 (ℝ² × ℝ)) →L[ℝ]
       BlockSpace (fun _ : IntTag M Bscale F => ℝ²)).contMDiff.comp
-    (contMDiff_pi_space.2 fun t => ?_)
+    (contMDiff_pi_module_iff.2 fun t => ?_)
   by_cases ht : t = scaleTag
   · simp only [intSlotW, ht, ↓reduceIte]
     exact ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm :

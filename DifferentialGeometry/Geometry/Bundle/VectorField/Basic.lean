@@ -49,7 +49,7 @@ noncomputable def VectorField.action
     have hdf : ContMDiffAt I _ (⊤ : ℕ∞) _ x₀ :=
       f.contMDiff.contMDiffAt.mfderiv_const (WithTop.coe_le_coe.mpr le_top)
     have hV : ContMDiffAt I _ (⊤ : ℕ∞) _ x₀ :=
-      (Bundle.contMDiffAt_section (n := (⊤ : ℕ∞)) x₀).mp V.contMDiff.contMDiffAt
+      (Bundle.contMDiffAt_section_iff (n := (⊤ : ℕ∞)) x₀).mp V.contMDiff.contMDiffAt
     refine (hdf.clm_apply hV).congr_of_eventuallyEq ?_
     filter_upwards
       [e₀.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E (TangentSpace I) x₀)]

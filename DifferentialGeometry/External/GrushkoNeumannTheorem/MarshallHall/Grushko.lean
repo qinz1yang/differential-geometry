@@ -2,6 +2,8 @@
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
 cleanup; no conclusion, object or name changed: `simp` for `simpa` where `simp` closes the goal. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import Mathlib.GroupTheory.Coprod.Basic
@@ -142,7 +144,7 @@ theorem binaryFreeProductEquiv_inl {α β : Type u} (x : FreeGroup α) :
   exact congrArg (fun f : FreeGroup α →* FreeGroup (α ⊕ β) => f x) hmap
 
 def abelianizedValue {α : Type u} (x : FreeGroup α) : FreeAbelianGroup α :=
-  Additive.ofMul (Abelianization.of x)
+  Additive.ofMul (Group.Abelianization.of x)
 
 @[simp]
 theorem abelianizedValue_one {α : Type u} :
@@ -153,14 +155,14 @@ theorem abelianizedValue_one {α : Type u} :
 @[simp]
 theorem abelianizedValue_mul {α : Type u} (x y : FreeGroup α) :
     abelianizedValue (x * y) = abelianizedValue x + abelianizedValue y := by
-  change Additive.ofMul (Abelianization.of (x * y)) = _
+  change Additive.ofMul (Group.Abelianization.of (x * y)) = _
   rw [map_mul]
   rfl
 
 @[simp]
 theorem abelianizedValue_inv {α : Type u} (x : FreeGroup α) :
     abelianizedValue x⁻¹ = -abelianizedValue x := by
-  change Additive.ofMul (Abelianization.of x⁻¹) = _
+  change Additive.ofMul (Group.Abelianization.of x⁻¹) = _
   rw [map_inv]
   rfl
 

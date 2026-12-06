@@ -70,7 +70,7 @@ theorem le_norm_sub_famC_of_circleSign (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.
     norm_num at hc
     rw [hA2] at hc
     norm_num at hc
-    try rw [hA2c] at hc
+    rw [hA2c] at hc
     have hR : ‖w - ((-(4 / 27) * A : ℝ) : ℂ)‖ < 4 / 9 := by
       convert (show ‖w - ((A / (9 / 4 - 9) : ℝ) : ℂ)‖ < 4 / 9 by
         push_cast at hc ⊢; linarith) using 4
@@ -101,7 +101,7 @@ theorem le_norm_sub_famC_of_circleSign (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.
     norm_num at hc
     rw [hA2] at hc
     norm_num at hc
-    try rw [hA2c] at hc
+    rw [hA2c] at hc
     have hR : ‖w - (((4 / 35) * A : ℝ) : ℂ)‖ < 2 / 35 := by
       convert (show ‖w - ((A / (9 - 1 / 4) : ℝ) : ℂ)‖ < 2 / 35 by
         push_cast at hc ⊢; linarith) using 4

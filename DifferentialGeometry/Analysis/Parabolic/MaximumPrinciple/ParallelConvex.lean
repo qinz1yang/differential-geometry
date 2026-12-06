@@ -153,7 +153,7 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => by
     let L := VectorBundle.continuousLinearEquivAt ℝ F V x
     exact FiniteDimensional.of_injective L.toLinearMap L.injective
-  let _ : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let _ : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let _ : IsContinuousRiemannianBundle F V :=
     IsContMDiffRiemannianBundle.isContinuousRiemannianBundle (I := I) (n := 1)
   let Q := Icc a τ ×ˢ (univ : Set M)
@@ -321,7 +321,7 @@ theorem hamilton_weak_maximum_principle
   let _ : FiniteDimensional ℝ (V x) := by
     let L := VectorBundle.continuousLinearEquivAt ℝ F V x
     exact FiniteDimensional.of_injective L.toLinearMap L.injective
-  let _ : CompleteSpace (V x) := FiniteDimensional.complete ℝ (V x)
+  let _ : CompleteSpace (V x) := FiniteDimensional.completeSpace ℝ (V x)
   have hf : ContDiffAt ℝ 1 (fun q : ℝ × V x => reaction q.1 x q.2) (t, p) :=
     (hreaction.contDiffOn_fiberwise x).contDiffAt
       (prod_mem_nhds (Ico_mem_nhds ht.1 ht.2) univ_mem)

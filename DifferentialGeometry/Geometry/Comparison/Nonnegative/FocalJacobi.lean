@@ -217,7 +217,7 @@ theorem contMDiff_velocity_section (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, �
       (fun t : ℝ => TotalSpace.mk' ℝ
         (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) t (1 : ℝ)) := by
     intro t
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const (c := (1 : ℝ)))
@@ -281,7 +281,7 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
   have hVdiff : ∀ s : ℝ, DifferentiableAt ℝ (chartRepAt (I := I) γ V s) s :=
     fun s => differentiableAt_chartRepAt_of_contMDiff (I := I) γ V hV s
   have hY0_C2 : ContDiffAt ℝ 2 (chartRepAtBase (I := I) (γ t) γ V) t := by
-    have hsplit := Bundle.contMDiffAt_totalSpace.mp (hV t)
+    have hsplit := Bundle.contMDiffAt_totalSpace_iff.mp (hV t)
     have hnbd : ∀ᶠ s in 𝓝 t,
         γ s ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
       hsplit.1.continuousAt.preimage_mem_nhds

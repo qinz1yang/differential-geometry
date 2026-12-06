@@ -910,8 +910,8 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
       (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ gBase) ≤ Qg ^ 2 := by
     rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀ g₁ gBase]
     convert hBackgroundRaw using 1
-    all_goals simp only [Qg, D0, D1, Qc]
-    all_goals ring
+    simp only [Qg, D0, D1, Qc]
+    ring
   let Ac : ℝ := C0 R + C1 R * A
   let Ap : ℝ := P0 R + P1 R * A
   let Ag : ℝ := G0 R + G1 R * A
@@ -930,8 +930,8 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
       (connectionDifferenceSection (I := I) g₁ g₀)
       (Bt R) Qc (hBt R hR) hQc (hTrace σ) hConn
     convert h using 1
-    all_goals simp only [Ac, C0, C1, S, Qc]
-    all_goals ring
+    simp only [Ac, C0, C1, S, Qc]
+    ring
   have hPp : ∀ (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)),
       jet (I := I) (M := M) g₀ 3 2 3
         (lieFirstOrderPiece (I := I) (M := M) g₀ g₁ σ ρ
@@ -941,8 +941,8 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ gBase)
       (Bt R) Qp (hBt R hR) hQp (hTrace σ) hPsi
     convert h using 1
-    all_goals simp only [Ap, P0, P1, S, Qp]
-    all_goals ring
+    simp only [Ap, P0, P1, S, Qp]
+    ring
   have hPg : ∀ (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)),
       jet (I := I) (M := M) g₀ 3 2 3
         (lieFirstOrderPiece (I := I) (M := M) g₀ g₁ σ ρ
@@ -952,8 +952,8 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
       (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ gBase)
       (Bt R) Qg (hBt R hR) hQg (hTrace σ) hBackground
     convert h using 1
-    all_goals simp only [Ag, G0, G1, S, Qg]
-    all_goals ring
+    simp only [Ag, G0, G1, S, Qg]
+    ring
   let Z0 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ gBase)

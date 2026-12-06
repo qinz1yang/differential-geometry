@@ -283,9 +283,9 @@ theorem exists_smooth_defining_function_of_oriented_finite_collars
   have hρregion : (interior L)ᶜ = {x | ρ x ≤ 0} := by
     ext x
     by_cases hx : x ∈ U
-    · rw [mem_compl_iff, mem_ofPred_eq, hsideInterior x hx, hρU x hx,
+    · rw [mem_compl_iff, mem_ofPred_eq (p := fun y => ρ y ≤ 0), hsideInterior x hx, hρU x hx,
         (flattenedExponentialProfile_sign hr).1, not_lt]
-    · rw [mem_compl_iff, mem_ofPred_eq, hρoff x hx]
+    · rw [mem_compl_iff, mem_ofPred_eq (p := fun y => ρ y ≤ 0), hρoff x hx]
       have hnotfront : x ∉ frontier L := fun h => hx (hfrontU h)
       have hi : x ∈ interior L ↔ x ∈ L := by
         refine ⟨fun hxI => interior_subset hxI, fun h => ?_⟩

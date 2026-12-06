@@ -49,7 +49,7 @@ theorem exists_preimage_of_small {E : Type*} [NormedAddCommGroup E] [NormedSpace
   · have hf := approximatesLinearOn_of_fderiv (convex_closedBall y₀ ε) hd hD
     have hS := hf.surjOn_closedBall_of_nonlinearRightInverse
       (ContinuousLinearEquiv.refl ℝ E).toNonlinearRightInverse hε.le subset_rfl
-    have hN : (((ContinuousLinearEquiv.refl ℝ E).toNonlinearRightInverse.nnnorm : ℝ≥0) : ℝ) = 1 := by
+    have hN : (((ContinuousLinearEquiv.refl ℝ E).toNonlinearRightInverse.nnNorm : ℝ≥0) : ℝ) = 1 := by
       simp [ContinuousLinearEquiv.toNonlinearRightInverse]
     rw [hN] at hS
     have hmem : y₀ ∈ closedBall (y₀ + u y₀) (((1 : ℝ)⁻¹ - ((1 / 2 : ℝ≥0) : ℝ)) * ε) := by

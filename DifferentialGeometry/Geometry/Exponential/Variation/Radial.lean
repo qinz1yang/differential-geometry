@@ -271,7 +271,7 @@ theorem covDerivAlong_radialJacobiField_zero
     (covDerivAlong (I := I) g
       (fun u : ℝ => expMap (I := I) g p (show TangentSpace I p from u • x))
       (radialJacobiField (I := I) g p x w) 0 : E) = w := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let U : Set E := {v | (show TangentSpace I p from v) ∈ expDomain (I := I) g p}
   have hU : IsOpen U := by
     exact isOpen_expDomain (I := I) g p

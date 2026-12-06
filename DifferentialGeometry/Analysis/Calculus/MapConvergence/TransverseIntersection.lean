@@ -39,18 +39,18 @@ theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
     {a : E} (ha : a ∈ U)
     (hsurj : Function.Surjective (fderiv ℝ f₀ a)) :
     ∀ᶠ n in atTop, f₀ a ∈ f n '' U := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let L := fderiv ℝ f₀ a
   obtain ⟨B, hB⟩ := L.exists_nonlinearRightInverse_of_surjective
     (LinearMap.range_eq_top.mpr hsurj)
-  let c : NNReal := B.nnnorm⁻¹ / 2
+  let c : NNReal := B.nnNorm⁻¹ / 2
   have hc : 0 < c := by
     dsimp [c]
     positivity
   have hcR : (0 : ℝ) < c := by exact_mod_cast hc
-  have hmargin : 0 < (B.nnnorm : ℝ)⁻¹ - (c : ℝ) := by
-    have hc_lt : c < B.nnnorm⁻¹ :=
+  have hmargin : 0 < (B.nnNorm : ℝ)⁻¹ - (c : ℝ) := by
+    have hc_lt : c < B.nnNorm⁻¹ :=
       NNReal.half_lt_self (ne_of_gt (inv_pos.mpr hB))
     exact sub_pos.mpr (by exact_mod_cast hc_lt)
   have hDc : ContinuousAt (fderiv ℝ f₀) a :=
@@ -74,7 +74,7 @@ theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
       ((c : ℝ) / 2) (half_pos hcR)
     simpa only [dist_eq_norm, norm_sub_rev] using hh
   have hv : ∀ᶠ n in atTop,
-      dist (f n a) (f₀ a) < ((B.nnnorm : ℝ)⁻¹ - (c : ℝ)) * r :=
+      dist (f n a) (f₀ a) < ((B.nnNorm : ℝ)⁻¹ - (c : ℝ)) * r :=
     (hval a ha).eventually_mem (ball_mem_nhds _ (mul_pos hmargin hr))
   filter_upwards [hf, hdu, hv] with n hfn hdn hvn
   have hdiff : ∀ x ∈ closedBall a r, DifferentiableAt ℝ (f n) x :=
@@ -93,7 +93,7 @@ theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
     exact (convex_closedBall a r).norm_image_sub_le_of_norm_fderiv_le'
       (x := y) (y := x) hdiff hbound hy hx
   have htarget : f₀ a ∈ closedBall (f n a)
-      (((B.nnnorm : ℝ)⁻¹ - (c : ℝ)) * r) := by
+      (((B.nnNorm : ℝ)⁻¹ - (c : ℝ)) * r) := by
     simpa only [mem_closedBall, dist_comm] using hvn.le
   obtain ⟨x, hx, hfx⟩ :=
     happ.surjOn_closedBall_of_nonlinearRightInverse B hr.le Subset.rfl htarget
@@ -154,10 +154,10 @@ theorem not_surjective_coprod_fderiv_of_injective_c1_limit
   have habV : (a, b) ∈ V := ⟨⟨ha, hb⟩, hab⟩
   have hH : ∀ᶠ n in atTop, DifferentiableOn ℝ (H n) V := by
     filter_upwards [hf] with n hn
-    exact ((hn.comp differentiableOn_fst (fun p hp => hp.1.1)).sub
+    exact ((hn.comp differentiableOn_fst (fun p hp => by exact hp.1.1)).sub
       (hn.comp differentiableOn_snd (fun p hp => hp.1.2)))
   have hH₀ : ContDiffOn ℝ 1 H₀ V :=
-    (hf₀.comp contDiffOn_fst (fun p hp => hp.1.1)).sub
+    (hf₀.comp contDiffOn_fst (fun p hp => by exact hp.1.1)).sub
       (hf₀.comp contDiffOn_snd (fun p hp => hp.1.2))
   have hHv : ∀ p ∈ V, Tendsto (fun n => H n p) atTop (𝓝 (H₀ p)) :=
     fun p hp => (hval p.1 hp.1.1).sub (hval p.2 hp.1.2)

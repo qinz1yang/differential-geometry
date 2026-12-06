@@ -54,7 +54,7 @@ theorem weightedFiberSum_iUnion {ι : Type*} (t : ι → Set E)
     simp only [mem_ofPred_eq, mem_iUnion]
     aesop
   rw [he]
-  apply ENNReal.tsum_biUnion
+  apply tsum_iUnion
   intro i _ j _ hij
   exact (hd hij).mono (fun _ hx ↦ hx.1) (fun _ hx ↦ hx.1)
 

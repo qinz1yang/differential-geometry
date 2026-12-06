@@ -264,7 +264,7 @@ private lemma eLpNorm_iterWeakPartial_mono_exponent
       eLpNorm (iterWeakPartial (d := d) p j β f Ω) p'
         (((MeasureTheory.volume :
             MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω).restrict K) :=
-    eLpNorm_indicator_eq_eLpNorm_restrict hKmeas
+    eLpNorm_indicator_eq_eLpNorm_restrict hKmeas.nullMeasurableSet
   have h_indic_p :
       eLpNorm (K.indicator (iterWeakPartial (d := d) p j β f Ω)) p
         ((MeasureTheory.volume :
@@ -272,7 +272,7 @@ private lemma eLpNorm_iterWeakPartial_mono_exponent
       eLpNorm (iterWeakPartial (d := d) p j β f Ω) p
         (((MeasureTheory.volume :
             MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω).restrict K) :=
-    eLpNorm_indicator_eq_eLpNorm_restrict hKmeas
+    eLpNorm_indicator_eq_eLpNorm_restrict hKmeas.nullMeasurableSet
   rw [h_indic_p', h_indic_p]
   have h_meas_eq :
       ((MeasureTheory.volume :

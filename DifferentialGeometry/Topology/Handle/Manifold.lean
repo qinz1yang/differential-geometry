@@ -8,6 +8,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import DifferentialGeometry.Topology.Handle.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 

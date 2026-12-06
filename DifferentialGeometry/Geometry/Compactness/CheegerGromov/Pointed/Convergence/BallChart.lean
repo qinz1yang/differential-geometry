@@ -44,8 +44,8 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
           metricDerivNorm a (Geometry.Metric.immersionInducedMetric (X.obj (subseq i)).metric hf.isImmersion)
             ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U)
             ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U) x < eta := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨i0, hi0⟩ := C.converges (e '' B) (hB.image e.continuous) p eta heta
   filter_upwards [eventually_ge_atTop i0] with i hi
   obtain ⟨hsource, hsup⟩ := hi0 i hi
@@ -106,8 +106,8 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
   let _ : SigmaCompactSpace M := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   have hdim : Module.finrank ℝ F = Module.finrank ℝ E :=
     (e.mfderivToContinuousLinearEquiv (by decide) (e.symm z)).toLinearEquiv.finrank_eq
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : LocallyCompactSpace H' := J.locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H' M
   let B : Set M := e.symm '' riemannianClosedBallOf L.metric z R
@@ -181,7 +181,7 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
             metricDerivNorm a (Diffeomorph.pullbackMetricCross ((X.obj (subseq i)).metric.restrictOpen V) Ψ)
               ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O)
               ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O) (Ψ.symm y) < eta := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconv : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
       (riemannianClosedBallOf L.metric z R) 0 :=
     metricSourceConvergesOn_canonicalSourceData Phi C hcanonical _ hcompact 0

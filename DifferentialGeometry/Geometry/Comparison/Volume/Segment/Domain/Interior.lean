@@ -396,7 +396,7 @@ theorem segmentInt_no_conj [PseudoEMetricSpace M]
     {x : M} {v : TangentSpace I x}
     (hv : v ∈ SegmentInt (I := I) g hEnorm x) :
     ¬ IsConjVec (I := I) g hEnorm x (v : E) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hv0 : v = 0
   · subst v
     simp only [IsConjVec, not_not]

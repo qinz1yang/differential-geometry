@@ -45,7 +45,7 @@ private theorem curveEnergy_le_length_mul_action
     (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
     curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
       (b - a) * (6 * lRegularizedAction F.S 0 alpha 0 b / a) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     exact (hC _ (by change (0 : ℝ) - r ^ 2 ≤ 0; nlinarith [sq_nonneg r]) _).1
@@ -114,7 +114,7 @@ theorem sqrt_redLength_le_of_backward_time_le
       Real.sqrt tau / Real.sqrt s * Real.sqrt A +
         Real.sqrt 3 / (2 * Real.sqrt s) *
           ((Real.sqrt tau - Real.sqrt s) * Real.sqrt (12 * Real.sqrt tau * A / Real.sqrt s)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
@@ -182,7 +182,7 @@ private theorem curveEnergy_le_action
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
     curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
       2 * lRegularizedAction F.S 0 alpha 0 b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   have hscalar : ∀ r ∈ Icc 0 b, ∀ x : F.M, 0 ≤ F.S.scalar (0 - r ^ 2) x := by
     intro r _hr x
@@ -211,7 +211,7 @@ theorem redLength_le_of_backward_time_le
     (p q : F.M) {s tau A : ℝ} (hs : 0 < s) (hst : s ≤ tau)
     (hbase : redLength F.S 0 p q tau ≤ A) :
     redLength F.S 0 p q s ≤ (1 + Real.sqrt 3) ^ 2 * (tau / s) * A := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
@@ -319,7 +319,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 local instance instTopologicalSpaceAncientReducedLengthTimeComparison : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientReducedLengthTimeComparison : ChartedSpace H F.M := F.charted
 local instance instIsManifoldAncientReducedLengthTimeComparison : IsManifold I ∞ F.M := F.smooth

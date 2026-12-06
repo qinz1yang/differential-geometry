@@ -30,7 +30,7 @@ private instance cappingSphere_preconnectedSpace : PreconnectedSpace CappingSphe
 
 private theorem closedCell_three_preconnectedSpace : PreconnectedSpace (ClosedCell 3) := by
   let e : ClosedCell 3 ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
-    Homeomorph.setCongr (by
+    Homeomorph.setCongr (s := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}) (by
       ext x
       change ‖x‖ ≤ 1 ↔ dist x 0 ≤ 1
       rw [dist_zero_right])

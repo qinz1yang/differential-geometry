@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 @[expose] public section
 

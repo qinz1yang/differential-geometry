@@ -119,11 +119,11 @@ theorem SmoothRiemannianMetric.restrictOpenInner_contMDiff
             ((mfderiv I I incl x) (W x))) := by
       intro x
       have h_at := h_total x
-      rw [contMDiffAt_totalSpace] at h_at
+      rw [contMDiffAt_totalSpace_iff] at h_at
       simpa using h_at.2
     simpa [incl, mfderiv_subtype_val_apply] using h_scalar'
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine h_scalar.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with y
   rfl
@@ -211,7 +211,7 @@ noncomputable def SmoothRiemannianMetric.restrictOpenOfSubset
             ((mfderiv I I incl x) (W x))) := by
         intro x
         have hat := htotal x
-        rw [contMDiffAt_totalSpace] at hat
+        rw [contMDiffAt_totalSpace_iff] at hat
         simpa using hat.2
       have hYeq : ∀ x : V, (mfderiv I I incl x) (Y x) = Y x := by
         intro x
@@ -223,7 +223,7 @@ noncomputable def SmoothRiemannianMetric.restrictOpenOfSubset
         rfl
       simpa only [hYeq, hWeq] using hscalar'
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl

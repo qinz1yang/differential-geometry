@@ -175,7 +175,7 @@ private theorem c1_regular_slice_image_countablyRectifiable : ∀ (m k N : ℕ) 
     have hΦa : ContDiffAt ℝ 1 Φ u₀ := hΦ.contDiffAt
     have hΦ'a : HasFDerivAt Φ (e' : EuclideanSpace ℝ (Fin (m + k)) →L[ℝ] EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k)) u₀ := by
       rw [he']; exact hΦd u₀
-    have hstrict := ContDiffAt.hasStrictFDerivAt' hΦa hΦ'a one_ne_zero
+    have hstrict := ContDiffAt.hasStrictFDerivAt hΦa hΦ'a one_ne_zero
     let e := HasStrictFDerivAt.toOpenPartialHomeomorph Φ hstrict
     have hecoe : (e : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k)) = Φ := rfl
     refine ⟨e.source ∩ D ∩ V, (e.open_source.inter hD).inter hVo,
@@ -765,7 +765,7 @@ private theorem gluing_of_pieces : ∀ (N n m k : ℕ) (U M : Set (EuclideanSpac
   have hae : ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))),
       ∫⁻ x in (⋃ j, disjointed (fun j ↦ A' ∩ S j) j) ∩ f ⁻¹' {y}, hg.mk g x ∂μHE[k] =
         ∫⁻ x in A ∩ f ⁻¹' {y}, g x ∂μHE[k] := by
-    filter_upwards [hNS _ (fun x hx ↦ hAM hx.1) hZ, hNS _ (fun x hx ↦ hAM hx.1) hY]
+    filter_upwards [hNS _ (fun x hx ↦ by exact hAM hx.1) hZ, hNS _ (fun x hx ↦ by exact hAM hx.1) hY]
       with y hZy hYy
     have hset : (⋃ j, disjointed (fun j ↦ A' ∩ S j) j) ∩ f ⁻¹' {y}
         =ᵐ[(μHE[k] : Measure (EuclideanSpace ℝ (Fin N)))] A ∩ f ⁻¹' {y} := by

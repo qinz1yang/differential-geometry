@@ -58,7 +58,7 @@ private theorem periodic_neg_cos_div_frequency (m : ℕ) :
 private theorem lipschitzWith_sin_div_frequency {m : ℕ} (hm : 0 < m) :
     LipschitzWith 1
       (fun s : ℝ => Real.sin (2 * Real.pi * m * s) / (2 * Real.pi * m)) := by
-  apply lipschitzWith_of_nnnorm_deriv_le
+  apply lipschitzWith_of_nnNorm_deriv_le
     (fun s => (hasDerivAt_sin_div_frequency hm s).differentiableAt)
   intro s
   rw [(hasDerivAt_sin_div_frequency hm s).deriv]
@@ -67,7 +67,7 @@ private theorem lipschitzWith_sin_div_frequency {m : ℕ} (hm : 0 < m) :
 private theorem lipschitzWith_neg_cos_div_frequency {m : ℕ} (hm : 0 < m) :
     LipschitzWith 1
       (fun s : ℝ => -Real.cos (2 * Real.pi * m * s) / (2 * Real.pi * m)) := by
-  apply lipschitzWith_of_nnnorm_deriv_le
+  apply lipschitzWith_of_nnNorm_deriv_le
     (fun s => (hasDerivAt_neg_cos_div_frequency hm s).differentiableAt)
   intro s
   rw [(hasDerivAt_neg_cos_div_frequency hm s).deriv]

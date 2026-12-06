@@ -80,7 +80,7 @@ private theorem memW01p_ball_of_global_memW1pWitness_of_zero_outside_closedBall_
         _ ≤ eLpNorm (fun x => rn n • hf.weakGrad (S n x)) 2 volume :=
           eLpNorm_mono_measure _ Measure.restrict_le_self
         _ ≤ ENNReal.ofReal (rn n) * eLpNorm (fun x => hf.weakGrad (S n x)) 2 volume := by
-          simpa only [Pi.smul_def, Real.enorm_eq_ofReal (hrn0 n).le] using
+          simpa only [Pi.smul_def, Real.eNorm_eq_ofReal (hrn0 n).le] using
             eLpNorm_const_smul_le (c := rn n)
               (f := fun x => hf.weakGrad (S n x)) (p := 2) (μ := volume)
         _ ≤ ENNReal.ofReal 2 * eLpNorm hf.weakGrad 2 volume :=
@@ -268,10 +268,10 @@ theorem memW01p_posPart_of_nonpos_outside_compact
   have hnorm_eq (f : V → ℝ) (hsub : Function.support f ⊆ U) :
       eLpNorm f 2 (volume.restrict Ω) = eLpNorm f 2 (volume.restrict U) := by
     have hUeq : eLpNorm f 2 (volume.restrict U) = eLpNorm f 2 volume := by
-      rw [← MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hUopen.measurableSet,
+      rw [← MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hUopen.measurableSet.nullMeasurableSet,
         Set.indicator_eq_self.mpr hsub]
     have hΩeq : eLpNorm f 2 (volume.restrict Ω) = eLpNorm f 2 volume := by
-      rw [← MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ.measurableSet,
+      rw [← MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ.measurableSet.nullMeasurableSet,
         Set.indicator_eq_self.mpr (hsub.trans Set.inter_subset_left)]
     rw [hΩeq, hUeq]
   have hsupp_diff (n : ℕ) : Function.support (fun x => φ n x - v x) ⊆ U := by

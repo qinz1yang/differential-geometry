@@ -56,7 +56,7 @@ noncomputable def tensorBundleSectionOfChartComponents
     (hsupp : ∀ P, HasCompactSupport (u P) ∧
       tsupport (u P) ⊆ chartTargetEuclid (I := I) (M := M) α) :
     SmoothCcTensor g r s := by
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   classical
   exact
     ∑ P : TensorCompIdx (E := E) r s,
@@ -143,7 +143,7 @@ theorem tensorChartComponentRaw_tensorBundleSectionOfChartComponents
           u hu hsupp)
         α P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
       u P y := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   classical
   rw [tensorBundleSectionOfChartComponents_eq (I := I) (M := M) g r s α
     u hu hsupp]

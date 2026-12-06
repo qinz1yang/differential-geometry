@@ -402,9 +402,8 @@ theorem wkpTensorNorm_add_le
       wkpTensorNorm (I := I) (M := M) k p S +
         wkpTensorNorm (I := I) (M := M) k p T := by
   unfold wkpTensorNorm
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
-  intro α
+  rw [← tsum_add]
+  refine tsum_le_tsum fun α => ?_
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_le_sum ?_
   intro Idx _

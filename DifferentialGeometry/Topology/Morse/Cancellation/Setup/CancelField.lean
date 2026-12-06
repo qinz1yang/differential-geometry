@@ -902,7 +902,7 @@ theorem flow_z₀_mem_openChartTube_of_eq {s : ℝ} (hs : f (c.D.flow s c.z₀) 
   have hmem := flow_mem_of_posPart_eq_zero (D := c.D) c.hq (c.morseNorm_armPt_lt c.i)
     (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i).1 (t := c.ε₂ - c.ε)
     (by linarith [c.ε₂_lt_ε])
-  exact image_mono (fun z hz => hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
+  exact image_mono (fun z hz => by exact hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
 
 theorem axis_p_mem_orientedChartTube {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε)
     (hf : f (c.e.χ (a • c.e₁)) ∈ Ioo (c.c₁ - c.η) (c.c₂ + c.η)) :
@@ -2536,7 +2536,7 @@ theorem exists_cone_ball {δ' : ℝ} (hδ' : 0 < δ') : ∃ r : ℝ, 0 < r ∧ �
       c.isOpen_orientedChartTube
   have hζc : ContinuousOn (fun y => ‖c.ζ (c.e.χ y)‖) U :=
     (c.continuousOn_ζ.comp (c.e.χ.continuousOn.mono (inter_subset_left.trans c.e.hball))
-      fun y hy => hy.2.1).norm
+      fun y hy => by exact hy.2.1).norm
   set U' := U ∩ (fun y => ‖c.ζ (c.e.χ y)‖) ⁻¹' Iio δ' with hU'
   have hU'o : IsOpen U' := hζc.isOpen_inter_preimage hUo isOpen_Iio
   have hmem : c.ρA • c.e₁ ∈ U' := by

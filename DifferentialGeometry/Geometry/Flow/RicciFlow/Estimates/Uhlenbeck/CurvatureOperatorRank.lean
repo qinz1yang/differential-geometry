@@ -92,7 +92,7 @@ private theorem curvature_pullback_connection_smooth
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
         (fun x => (ι x).toLinearEquiv)
         (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map (leviCivitaConnection g)) ∞ := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hiinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x => TotalSpace.mk' (E →L[ℝ] F) x (ι x).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using

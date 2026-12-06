@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 

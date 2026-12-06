@@ -41,9 +41,9 @@ def tensorRSFieldSmulByFun
   ⟨fun x => φ x • α x, by
     let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
     intro x₀
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     have hα := α.contMDiff x₀
-    rw [contMDiffAt_section] at hα
+    rw [contMDiffAt_section_iff] at hα
     set e := trivializationAt (TensorRSModel r s 𝕜 E) (fun x => TensorRSSpace r s I x) x₀
     refine ((hφ x₀).smul hα).congr_of_eventuallyEq ?_
     exact Filter.eventually_of_mem
@@ -228,8 +228,8 @@ noncomputable def Tensor0SField.toTensorRSField {s : ℕ}
   exact ⟨fun x =>
       (tensor0SSpaceEvalScalar (𝕜 := 𝕜) (I := I) (M := M) x).smulRight (α x), by
     intro x₀
-    rw [contMDiffAt_section x₀]
-    have hα := (contMDiffAt_section x₀).mp α.contMDiff.contMDiffAt
+    rw [contMDiffAt_section_iff x₀]
+    have hα := (contMDiffAt_section_iff x₀).mp α.contMDiff.contMDiffAt
     refine ((contMDiffAt_const
       (c := ContinuousLinearMap.smulRightL 𝕜
         (Tensor0SModel 0 𝕜 E)

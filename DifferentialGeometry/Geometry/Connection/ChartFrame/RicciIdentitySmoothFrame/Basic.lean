@@ -745,7 +745,7 @@ private lemma g_inner_contMDiffOn_of_sections
       (b := id) hg hY hZ
   intro x hx
   have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in

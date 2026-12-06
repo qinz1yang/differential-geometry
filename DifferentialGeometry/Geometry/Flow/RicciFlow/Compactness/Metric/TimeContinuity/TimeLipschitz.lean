@@ -21,7 +21,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
@@ -72,7 +72,7 @@ private theorem metric_time_lipschitz_on_closed_of_halfOpen
       metricDerivNorm q (S.base.metric s) (S.base.metric t) R x ≤ L * |s - t|) :
     ∀ q ≤ p, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K,
       metricDerivNorm q (S.base.metric s) (S.base.metric t) R x ≤ L * |s - t| := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro q hq
   have hterminal (s : ℝ) (x : M) :
       ContinuousWithinAt
@@ -125,7 +125,7 @@ theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
     ∃ L : ℝ, 0 ≤ L ∧ ∀ q ≤ p, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K,
       metricDerivNorm q (S.base.metric s) (S.base.metric t) R x ≤ L * |s - t| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hlocal (x : M) : ∃ (U : Set M) (L : ℝ), IsOpen U ∧ x ∈ U ∧ 0 ≤ L ∧
       ∀ q ≤ p, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ y ∈ U,
         metricDerivNorm q (S.base.metric s) (S.base.metric t) R y ≤ L * |s - t| := by

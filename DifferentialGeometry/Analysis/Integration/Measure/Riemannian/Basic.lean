@@ -85,7 +85,7 @@ theorem riemannianMeasure_lintegral_finset_le
         ∂(chartLocalMeasure (I := I) g α)
       ≤ ∫⁻ x, f x ∂(riemannianMeasure (I := I) g ρ) := by
   rw [riemannianMeasure_lintegral_eq (I := I) g ρ hf]
-  exact ENNReal.sum_le_tsum s
+  exact sum_le_tsum s
 
 theorem chartLocalMeasure_withDensity_le_riemannianMeasure
     (g : SmoothRiemannianMetric I M)

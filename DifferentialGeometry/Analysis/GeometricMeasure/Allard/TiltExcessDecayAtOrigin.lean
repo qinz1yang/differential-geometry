@@ -187,7 +187,7 @@ private theorem lintegral_image_le : ∀ (n N : ℕ) (F : EuclideanSpace ℝ (Fi
   have hle : (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (F '' D) ≤
       ((K : ℝ≥0∞) ^ n) • Measure.map F ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict D) := by
     refine Measure.le_iff.2 fun B hB => ?_
-    rw [Measure.restrict_apply hB, Measure.smul_apply, Measure.map_apply_of_aemeasurable hFm hB,
+    rw [Measure.restrict_apply hB, smul_apply, Measure.map_apply_of_aemeasurable hFm hB,
       Measure.restrict_apply' hD, smul_eq_mul]
     have hset : B ∩ F '' D = F '' (F ⁻¹' B ∩ D) := by
       ext y
@@ -306,7 +306,7 @@ private theorem intervalIntegral_le_of_ae_abs_le : ∀ (g h : ℝ → ℝ) (a s 
     · exact ⟨hs.1.trans_lt h1, h2.trans ht.2⟩
     · exact ⟨ht.1.trans_lt h1, h2.trans hs.2⟩
   have hhIoc : IntegrableOn h (Ioc (-a) a) :=
-    (integrableOn_Ioc_iff_integrableOn_Ioo enorm_ne_top).2 hh
+    (integrableOn_Ioc_iff_integrableOn_Ioo eNorm_ne_top).2 hh
   have hhI : IntegrableOn h (uIoc s t) := hhIoc.mono_set hsub
   have hgI : IntegrableOn (fun r => ‖g r‖) (uIoc s t) := (intervalIntegrable_iff.1 hg).norm
   have hdom : ∀ᵐ r ∂(volume : Measure ℝ), r ∈ Ioc (-a) a → |g r| ≤ h r := by
@@ -809,7 +809,7 @@ private theorem weighted_energy_weak_equation : ∀ n ℓ : ℕ, 1 ≤ n → ∀
   have hD2 : ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) (σ / 4), ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x) (fderiv ℝ f x) ≤ CE * E * σ ^ n :=
     calc ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) (σ / 4), ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x) (fderiv ℝ f x)
         ≤ ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) (3 * σ / 8), ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x) (fderiv ℝ f x) :=
-          setIntegral_mono_set hDint (ae_of_all _ hDnn) hB21.eventuallyLE
+          setIntegral_mono_set hDint (ae_of_all _ hDnn) hB21.eventuallySubset
       _ ≤ (1 + n) * K0 * E * σ ^ n := hEnergy
       _ = CE * E * σ ^ n := by rw [hCE]
   have hG : ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) (σ / 4), ‖gradient (fun y => f y j) x‖ ≤
@@ -932,7 +932,7 @@ private theorem harmonic_affine_approx : ∀ n ℓ : ℕ, 1 ≤ n → ∃ C : �
           rw [norm_smul, PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs,
             abs_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (by linarith [hc.2])]
         have hpos : 0 < ∫ y : EuclideanSpace ℝ (Fin n), -(-64 * deriv Real.smoothTransition (1 - 32 * ‖y‖ ^ 2)) :=
-          Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+          Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
           (μ := (volume : Measure (EuclideanSpace ℝ (Fin n))))
           (x := Real.sqrt ((1 - c) / 32) • EuclideanSpace.single (⟨0, hn⟩ : Fin n) (1 : ℝ))
           hφs.continuous.neg hφcs.neg
@@ -1477,10 +1477,10 @@ private theorem harmonic_affine_approx : ∀ n ℓ : ℕ, 1 ≤ n → ∃ C : �
     intro k
     have hg := CS (fun x => ‖gradient (u k) x‖ₑ)
       ((InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin n))).symm.continuous.measurable.comp
-        (measurable_fderiv ℝ (u k))).enorm.aemeasurable 1 zero_le_one
+        (measurable_fderiv ℝ (u k))).eNorm.aemeasurable 1 zero_le_one
         (by rw [ENNReal.ofReal_one]; exact hu_en k)
     rw [Real.sqrt_one, mul_one] at hg
-    have h1 := CS _ (hdm k).enorm ε hε.le (hu_cl k)
+    have h1 := CS _ (hdm k).eNorm ε hε.le (hu_cl k)
     have h2 : ∫⁻ x in ball (0 : EuclideanSpace ℝ (Fin n)) 1, ‖c * f (r • x) k‖ₑ ≤ ENNReal.ofReal (V * (c * h)) := by
       calc ∫⁻ x in ball (0 : EuclideanSpace ℝ (Fin n)) 1, ‖c * f (r • x) k‖ₑ
           ≤ ∫⁻ _ in ball (0 : EuclideanSpace ℝ (Fin n)) 1, ENNReal.ofReal (c * h) := by
@@ -1498,9 +1498,9 @@ private theorem harmonic_affine_approx : ∀ n ℓ : ℕ, 1 ≤ n → ∃ C : �
       rw [ENNReal.ofReal_add (mul_nonneg hsV (Real.sqrt_nonneg _))
         (mul_nonneg hV0 (mul_nonneg hcpos.le hh))]
       refine le_trans (lintegral_mono (fun x => ?_))
-        ((lintegral_add_left' (hdm k).enorm _).trans_le (add_le_add h1 h2))
+        ((lintegral_add_left' (hdm k).eNorm _).trans_le (add_le_add h1 h2))
       calc ‖u k x‖ₑ = ‖(u k x - c * f (r • x) k) + c * f (r • x) k‖ₑ := by rw [sub_add_cancel]
-        _ ≤ _ := enorm_add_le _ _
+        _ ≤ _ := eNorm_add_le _ _
     obtain ⟨hg0, hT⟩ := (HE (u k) (hu_harm k)).2 _ hsV hg
     exact ⟨hg0, hT, (HE (u k) (hu_harm k)).1 _
       (add_nonneg (mul_nonneg hsV (Real.sqrt_nonneg _)) (mul_nonneg hV0 (mul_nonneg hcpos.le hh)))
@@ -1579,7 +1579,7 @@ private theorem harmonic_affine_approx : ∀ n ℓ : ℕ, 1 ≤ n → ∃ C : �
       intro k
       have hfi : ∫⁻ z in ball (0 : EuclideanSpace ℝ (Fin n)) 1, ‖(u k z - c * f (r • z) k) ^ 2‖ₑ =
           ∫⁻ z in ball (0 : EuclideanSpace ℝ (Fin n)) 1, ‖u k z - c * f (r • z) k‖ₑ ^ 2 :=
-        lintegral_congr (fun z => enorm_pow _ _)
+        lintegral_congr (fun z => eNorm_pow _ _)
       have hi : IntegrableOn (fun z => (u k z - c * f (r • z) k) ^ 2) (ball (0 : EuclideanSpace ℝ (Fin n)) 1) :=
         ⟨(hdm k).pow 2, by rw [HasFiniteIntegral, hfi]; exact (hu_cl k).trans_lt ENNReal.ofReal_lt_top⟩
       refine ⟨hi, (setIntegral_mono_set hi (Filter.Eventually.of_forall (fun z => sq_nonneg _))
@@ -1588,7 +1588,7 @@ private theorem harmonic_affine_approx : ∀ n ℓ : ℕ, 1 ≤ n → ∃ C : �
         ((hdm k).pow 2)]
       refine ENNReal.toReal_le_of_le_ofReal hε.le (le_trans (le_of_eq ?_) (hu_cl k))
       refine lintegral_congr (fun z => ?_)
-      rw [← enorm_pow, Real.enorm_eq_ofReal (sq_nonneg _)]
+      rw [← eNorm_pow, Real.eNorm_eq_ofReal (sq_nonneg _)]
     obtain ⟨D, hD⟩ : ∃ D : ℝ, D = C₃ * Real.sqrt V * e ^ 2 := ⟨_, rfl⟩
     have hD0 : 0 ≤ D := hD ▸ mul_nonneg (mul_nonneg hC₃ hsV) (sq_nonneg e)
     have hpt : ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) e, ‖f (r • z) - (a + A (r • z))‖ ^ 2 ≤

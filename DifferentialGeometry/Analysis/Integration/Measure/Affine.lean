@@ -83,11 +83,14 @@ theorem exists_lp_comp_prod_add_smul
 
 theorem quasiMeasurePreserving_prod_add_smul_restrict
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
-    Measure.QuasiMeasurePreserving (fun x : T × E => (x.1, b + r • x.2))
-      (μ.prod (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)))
-      (μ.prod (ν.restrict Ω)) := by
-  refine ⟨measurable_fst.prodMk ((measurable_const_add b).comp
-    ((measurable_const_smul r).comp measurable_snd)), ?_⟩
+    Measurable (fun x : T × E => (x.1, b + r • x.2)) ∧
+      MeasureTheory.QuasiMeasurePreserving (fun x : T × E => (x.1, b + r • x.2))
+        (μ.prod (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)))
+        (μ.prod (ν.restrict Ω)) := by
+  have hm : Measurable (fun x : T × E => (x.1, b + r • x.2)) :=
+    measurable_fst.prodMk ((measurable_const_add b).comp
+      ((measurable_const_smul r).comp measurable_snd))
+  refine ⟨hm, hm.aemeasurable, ?_⟩
   rw [Measure.map_prod_add_smul_restrict_addHaar ν μ b hr Ω]
   exact Measure.smul_absolutelyContinuous
 
@@ -146,9 +149,12 @@ theorem MemLp.comp_add_smul
 theorem quasiMeasurePreserving_add_smul_restrict
     (ν : Measure E) [Measure.IsAddHaarMeasure ν]
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
-    Measure.QuasiMeasurePreserving (fun x : E => b + r • x)
-      (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)) (ν.restrict Ω) := by
-  refine ⟨(measurable_const_add b).comp (measurable_const_smul r), ?_⟩
+    Measurable (fun x : E => b + r • x) ∧
+      MeasureTheory.QuasiMeasurePreserving (fun x : E => b + r • x)
+        (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)) (ν.restrict Ω) := by
+  have hm : Measurable (fun x : E => b + r • x) :=
+    (measurable_const_add b).comp (measurable_const_smul r)
+  refine ⟨hm, hm.aemeasurable, ?_⟩
   rw [Measure.map_add_smul_restrict_addHaar ν b hr Ω]
   exact Measure.smul_absolutelyContinuous
 

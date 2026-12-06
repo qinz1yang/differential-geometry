@@ -40,8 +40,8 @@ theorem boundaryInterior_ricci_localPull (g : SmoothRiemannianMetric J Q) (f : P
     ricciTensor (DifferentialGeometry.localPullMetric g f hf) x v w =
       ricciTensor g (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
   classical
-  let sourceComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let targetComplete : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let sourceComplete : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let targetComplete : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
     (DifferentialGeometry.localPullMetric g f hf) x
   let df : TangentSpace I x ≃L[ℝ] TangentSpace J (f x) :=

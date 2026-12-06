@@ -39,7 +39,7 @@ private theorem realUnitBallVolume_div_eq_addHaarScalarFactor (d : ℕ) :
         (μHE[d] : Measure (EuclideanSpace ℝ (Fin d))) (Metric.ball 0 1) := by
     rw [hreal, he]
   rw [normalizedHausdorffMeasureReal, Measure.euclideanHausdorffMeasure_def,
-    Measure.smul_apply, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul,
+    smul_apply, smul_apply, ENNReal.smul_def, smul_eq_mul,
     smul_eq_mul] at hball
   have hvol_pos :
       (0 : ℝ≥0∞) < (volume : Measure (EuclideanSpace ℝ (Fin d))) (Metric.ball 0 1) :=
@@ -60,7 +60,7 @@ private theorem realUnitBallVolume_div_eq_addHaarScalarFactor (d : ℕ) :
         (volume : Measure (EuclideanSpace ℝ (Fin d))) (Metric.ball 0 1) := by
     have := congrArg (fun ν : Measure (EuclideanSpace ℝ (Fin d)) ↦
       ν (Metric.ball 0 1)) he
-    simpa only [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply,
+    simpa only [Measure.euclideanHausdorffMeasure_def, smul_apply,
       ENNReal.smul_def, smul_eq_mul] using this
   have hμH_ne_zero :
       (μH[d] : Measure (EuclideanSpace ℝ (Fin d))) (Metric.ball 0 1) ≠ 0 := by
@@ -111,7 +111,7 @@ theorem normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure
         rw [areaNormalization_eq_one d, one_mul]
   rw [normalizedHausdorffMeasureReal, Measure.euclideanHausdorffMeasure_def, hmul]
   ext s _
-  simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+  simp only [smul_apply, ENNReal.smul_def, smul_eq_mul]
 
 open AreaFormula
 

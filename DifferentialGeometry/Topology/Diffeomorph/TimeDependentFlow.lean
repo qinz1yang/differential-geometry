@@ -16,9 +16,9 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Noetherian.Basic
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -116,7 +116,7 @@ variable [FiniteDimensional ℝ E] (V : ℝ × E → E) (hV : ContDiff ℝ ∞ V
   (hs : HasCompactSupport V)
 
 def timeDependentFlow (s t : ℝ) : E ≃ₘ[ℝ] E := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hc := suspension_complete V (hV.of_le (by simp)) hs
   let T := fun s t x =>
     (curveAt (I := 𝓘(ℝ, ℝ × E)) (fun q => (1, V q)) hc (s, x) (t - s)).2
@@ -145,7 +145,7 @@ def timeDependentFlow (s t : ℝ) : E ≃ₘ[ℝ] E := by
 theorem timeDependentFlow_apply (s t : ℝ) (x : E) :
     timeDependentFlow V hV hs s t x =
       (curveAt (I := 𝓘(ℝ, ℝ × E)) (fun q => (1, V q)) (by
-        let : CompleteSpace E := FiniteDimensional.complete ℝ E
+        let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
         exact suspension_complete V (hV.of_le (by simp)) hs) (s, x) (t - s)).2 := rfl
 
 @[simp] theorem timeDependentFlow_refl (s : ℝ) :
@@ -180,7 +180,7 @@ theorem contDiff_timeDependentFlow_symm :
 
 theorem isIntegralCurve_timeDependentFlow (s : ℝ) (x : E) :
     IsIntegralCurve (fun t => timeDependentFlow V hV hs s t x) (fun t y => V (t, y)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hc := suspension_complete V (hV.of_le (by simp)) hs
   let γ := curveAt (I := 𝓘(ℝ, ℝ × E)) (fun q => (1, V q)) hc (s, x)
   intro t
@@ -296,7 +296,7 @@ theorem map_timeDependentFlow_eq_of_map_eq_zero
 theorem timeDependentFlow_sub_mem_of_mem_submodule (S : Submodule ℝ E)
     (hS : ∀ p, V p ∈ S) (s t : ℝ) (x : E) :
     timeDependentFlow V hV hs s t x - x ∈ S := by
-  let : IsClosed (S : Set E) := S.closed_of_finiteDimensional
+  let : IsClosed (S : Set E) := S.isClosed_of_finiteDimensional
   have h := map_timeDependentFlow_eq_of_map_eq_zero V hV hs S.mkQL
     (fun p => by exact (Submodule.Quotient.mk_eq_zero S).mpr (hS p)) s t x
   apply (Submodule.Quotient.mk_eq_zero S).mp

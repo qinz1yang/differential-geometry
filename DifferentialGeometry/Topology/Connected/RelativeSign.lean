@@ -109,10 +109,10 @@ theorem forall_mul_nonneg_or_nonpos_of_locally_constant (hO : IsPreconnected O)
     (∀ z ∈ O, 0 ≤ u z * v z) ∨ ∀ z ∈ O, u z * v z ≤ 0 := by
   obtain ⟨P, hP⟩ : ∃ P : Set X, ∀ x : X,
       x ∈ P ↔ ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ ∀ w ∈ W ∩ O, 0 ≤ u w * v w :=
-    ⟨_, fun _ => Iff.rfl⟩
+    ⟨{x | ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ ∀ w ∈ W ∩ O, 0 ≤ u w * v w}, fun _ => Iff.rfl⟩
   obtain ⟨Q, hQ⟩ : ∃ Q : Set X, ∀ x : X,
       x ∈ Q ↔ ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ ∀ w ∈ W ∩ O, u w * v w ≤ 0 :=
-    ⟨_, fun _ => Iff.rfl⟩
+    ⟨{x | ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ ∀ w ∈ W ∩ O, u w * v w ≤ 0}, fun _ => Iff.rfl⟩
   have hPopen : IsOpen P := by
     rw [isOpen_iff_forall_mem_open]
     intro x hx

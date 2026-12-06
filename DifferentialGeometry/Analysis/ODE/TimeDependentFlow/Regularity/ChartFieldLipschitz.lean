@@ -162,7 +162,7 @@ theorem chart_triv_repr_lipschitz_on_ball
       have hslice : ContMDiff I (𝓘(ℝ, ℝ).prod I) ∞ (fun x : M => (t, x)) :=
         (contMDiff_const (c := t)).prodMk contMDiff_id
       exact hint.comp_contMDiff hslice (fun x => ⟨htT, Set.mem_univ x⟩)
-    refine Convex.lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := ℝ) ?_ ?_ (convex_closedBall center r)
+    refine Convex.lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ) ?_ ?_ (convex_closedBall center r)
     · intro z hz
       exact differentiableAt_chartTrivRepr_of_contMDiff_section (I := I) X α t hCM z (hcball_sub hz)
     · intro z hz

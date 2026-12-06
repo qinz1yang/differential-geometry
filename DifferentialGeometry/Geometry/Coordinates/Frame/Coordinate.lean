@@ -612,7 +612,7 @@ theorem coordinateFrameAt_bracket_zero_of_mem [IsRCLikeNormedField 𝕜] {x₀ x
       rw [minSmoothness_of_isRCLikeNormedField]
       exact IsManifold.of_le (I := I) (M := M) (n := ∞) (by
         exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   let V : (x : M) → TangentSpace I x := coordinateFrameAt (I := I) x₀ i
   let W : (x : M) → TangentSpace I x := coordinateFrameAt (I := I) x₀ j
   let z : E := extChartAt I x₀ x

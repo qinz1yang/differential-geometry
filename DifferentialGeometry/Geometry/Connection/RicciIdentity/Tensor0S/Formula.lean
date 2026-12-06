@@ -589,7 +589,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
             (x := x) (v := Ysec x)
             (by intro q hq; exact hCX_mdiff q)
       rw [hsum]
-    have : CompleteSpace E := FiniteDimensional.complete Real E
+    have : CompleteSpace E := FiniteDimensional.completeSpace Real E
     have : IsManifold I 3 M := by
       exact IsManifold.of_le (I := I) (M := M)
         (by exact WithTop.coe_le_coe.2 (le_top : (3 : ℕ∞) ≤ (⊤ : ℕ∞)))

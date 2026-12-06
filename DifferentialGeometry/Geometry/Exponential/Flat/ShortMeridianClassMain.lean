@@ -22,6 +22,7 @@ theorem cb_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀
       (fundamentalGroupChangeBasepoint β₀ g)
   generalize fundamentalGroupChangeBasepoint β₀ g = c
   rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
+  obtain ⟨c⟩ := c
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 

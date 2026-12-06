@@ -243,7 +243,7 @@ theorem dirichletMassVariationComplOnIco_aestronglyMeasurable
     filter_upwards [(Ico_ae_eq_Icc :
       Ico (0 : ℝ) T =ᵐ[volume] Icc (0 : ℝ) T)] with t ht
     intro htIcc
-    exact Eq.mpr ht htIcc
+    exact ht.mpr htIcc
   let f : ℝ → ℝ := fun t ↦ dirichletMass (G.metric t) u₀ v₀
   refine (aestronglyMeasurable_deriv f
     (volume.restrict (Icc (0 : ℝ) T))).congr ?_
@@ -385,7 +385,7 @@ theorem dirichletWeakFormComplOnIco_aestronglyMeasurable
     filter_upwards [(Ico_ae_eq_Icc :
       Ico (0 : ℝ) T =ᵐ[volume] Icc (0 : ℝ) T)] with t ht
     intro htIcc
-    exact Eq.mpr ht htIcc
+    exact ht.mpr htIcc
   have hraw := dirichletWeakForm_time_cont hG isCompact_Icc hreg
     X hXcont a hacont u₀ v₀
   refine (hraw.aestronglyMeasurable measurableSet_Icc).congr ?_

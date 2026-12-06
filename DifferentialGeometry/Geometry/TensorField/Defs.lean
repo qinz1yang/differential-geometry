@@ -89,7 +89,7 @@ theorem Tensor0SModel.apply_cons_cons_sum_smul {n : ℕ}
     rw [← Fin.cons_update]
     rw [Fin.update_cons_zero]
   rw [h1 (∑ c, t c • u c)]
-  change (Zm.toMultilinearMap : MultilinearMap 𝕜 (fun _ : Fin (n + 2) => E) 𝕜)
+  change (Zm.toMultilinearMap : MultilinearMap (RingHom.id 𝕜) (fun _ : Fin (n + 2) => E) 𝕜)
       (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (∑ c, t c • u c)) =
     ∑ c, t c * Zm (Fin.cons aa (Fin.cons (u c) rest))
   rw [MultilinearMap.map_update_sum (f := Zm.toMultilinearMap) (t := Finset.univ) (i := 1)
@@ -161,23 +161,23 @@ instance tensor0SSpaceInstFunLike (s : ℕ) (x : M) :
     (Bundle.continuousMultilinearMap 𝕜 s E (TangentSpace I : M → Type _) x) _ _)
 
 instance tensor0SSpace_isZeroApply (s : ℕ) (x : M) :
-    IsZeroApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsZeroApply (Tensor0SSpace s I x) where
   zero_apply _ := rfl
 
 instance tensor0SSpace_isAddApply (s : ℕ) (x : M) :
-    IsAddApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsAddApply (Tensor0SSpace s I x) where
   add_apply _ _ _ := rfl
 
 instance tensor0SSpace_isNegApply (s : ℕ) (x : M) :
-    IsNegApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsNegApply (Tensor0SSpace s I x) where
   neg_apply _ _ := rfl
 
 instance tensor0SSpace_isSubApply (s : ℕ) (x : M) :
-    IsSubApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsSubApply (Tensor0SSpace s I x) where
   sub_apply _ _ _ := rfl
 
 instance tensor0SSpace_isSMulApply (s : ℕ) (x : M) :
-    IsSMulApply 𝕜 (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsSMulApply 𝕜 (Tensor0SSpace s I x) where
   smul_apply _ _ _ := rfl
 
 omit [FiniteDimensional 𝕜 E] in
@@ -284,6 +284,11 @@ instance tensor0SSpaceNormedSpace (s : ℕ) (x : M) :
       (𝕜 := 𝕜) (B := M) (F := E) (E := (TangentSpace I : M → Type _)) s x with
     toModule := tensor0SSpaceModule s x }
 
+instance tensor0SSpace_isNormableSpace (s : ℕ) (x : M) :
+    IsNormableSpace 𝕜 (Tensor0SSpace s I x) :=
+  @instIsNormableSpace 𝕜 (Tensor0SSpace s I x) _
+    (tensor0SSpaceNormedAddCommGroup s x).toSeminormedAddCommGroup (tensor0SSpaceNormedSpace s x)
+
 @[reducible]
 def CotangentSpace (I : ModelWithCorners 𝕜 E H) [IsManifold I 1 M] (x : M) :=
   Tensor0SSpace 1 I x
@@ -324,24 +329,23 @@ instance tensorRSSpace_instContinuousLinearMapClass (r s : ℕ) (x : M) :
     (Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x) 𝕜 _ _)
 
 instance tensorRSSpace_isZeroApply (r s : ℕ) (x : M) :
-    IsZeroApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsZeroApply (TensorRSSpace r s I x) where
   zero_apply _ := rfl
 
 instance tensorRSSpace_isAddApply (r s : ℕ) (x : M) :
-    IsAddApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsAddApply (TensorRSSpace r s I x) where
   add_apply _ _ _ := rfl
 
 instance tensorRSSpace_isNegApply (r s : ℕ) (x : M) :
-    IsNegApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsNegApply (TensorRSSpace r s I x) where
   neg_apply _ _ := rfl
 
 instance tensorRSSpace_isSubApply (r s : ℕ) (x : M) :
-    IsSubApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsSubApply (TensorRSSpace r s I x) where
   sub_apply _ _ _ := rfl
 
 instance tensorRSSpace_isSMulApply (r s : ℕ) (x : M) :
-    IsSMulApply 𝕜 (TensorRSSpace r s I x) (Tensor0SSpace r I x)
-      (Tensor0SSpace s I x) where
+    IsSMulApply 𝕜 (TensorRSSpace r s I x) where
   smul_apply _ _ _ := rfl
 
 def TensorRSSpace.toCLM {r s : ℕ} {x : M} (T : TensorRSSpace r s I x) :

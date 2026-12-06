@@ -27,8 +27,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.ENNReal.Operations
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
@@ -486,7 +486,7 @@ private lemma aestronglyMeasurable_transportFun
           exact Measure.restrict_mono D.hΩβα_subset_target le_rfl)
   have h_comp : AEStronglyMeasurable (fun y => (f : EuclN → ℝ) (D.Φ.toFun y))
       ((volume : Measure EuclN).restrict D.Ωαβ) :=
-    h_f_meas.comp_quasiMeasurePreserving D.Φ.toFun_quasiMeasurePreserving
+    h_f_meas.comp_quasiMeasurePreserving D.Φ.toFun_quasiMeasurePreserving.2
   exact h_coeff.mul h_comp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
@@ -535,14 +535,14 @@ private lemma exists_eLpNorm_transportFun_bound
       h_transport_meas
       (Filter.Eventually.of_forall h_pointwise)).trans ?_
     refine (eLpNorm_const_smul_le).trans ?_
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hC_nn]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hC_nn]
   have h_indic : eLpNorm
       (D.Ωαβ.indicator (fun y => (f : EuclN → ℝ) (D.Φ.toFun y))) 2
         (chartLebesgueMeasure (I := I) (M := M) α) =
       eLpNorm (fun y => (f : EuclN → ℝ) (D.Φ.toFun y)) 2
         ((volume : Measure EuclN).restrict D.Ωαβ) := by
     rw [eLpNorm_indicator_eq_eLpNorm_restrict
-      (Ωαβ_measurableSet (I := I) (M := M) r s β α P₀ Q D),
+      (Ωαβ_measurableSet (I := I) (M := M) r s β α P₀ Q D).nullMeasurableSet,
       chartLebesgueMeasure_restrict_Ωαβ (I := I) (M := M) r s β α P₀ Q D]
   have h_chg : eLpNorm (fun y => (f : EuclN → ℝ) (D.Φ.toFun y)) 2
       ((volume : Measure EuclN).restrict D.Ωαβ) ≤
@@ -625,7 +625,7 @@ private lemma transportFun_aux_ae_eq
   have h_comp_Ωαβ : (fun y => u₁ (D.Φ.toFun y)) =ᵐ[
       (volume : Measure EuclN).restrict Ωαβ]
         fun y => u₂ (D.Φ.toFun y) :=
-    D.Φ.toFun_quasiMeasurePreserving.ae_eq_comp huv_Ωβα
+    D.Φ.toFun_quasiMeasurePreserving.2.ae_eq_comp huv_Ωβα
   have h_meas_eq : (chartLebesgueMeasure (I := I) (M := M) α).restrict Ωαβ =
       (volume : Measure EuclN).restrict Ωαβ :=
     chartLebesgueMeasure_restrict_Ωαβ (I := I) (M := M) r s β α P₀ Q D

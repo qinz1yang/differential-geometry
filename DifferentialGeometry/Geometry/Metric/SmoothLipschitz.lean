@@ -42,8 +42,8 @@ theorem edist_comp_le_lintegral_of_metric_mfderiv_bound
     intro t ht
     exact (hf t ht).comp_contMDiffWithinAt t (hγ t ht)
   have hη : ContDiffOn ℝ 1 (f ∘ γ) (Icc a b) := contMDiffOn_iff_contDiffOn.mp hcomp
-  have hh := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hη hab
-  rw [← edist_eq_enorm_sub, edist_comm] at hh
+  have hh := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hη hab
+  rw [← eDist_eq_eNorm_sub, edist_comm] at hh
   apply hh.trans
   rw [← restrict_Ioo_eq_restrict_Icc]
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
@@ -111,7 +111,7 @@ theorem edist_map_le_of_metric_mfderiv_bound
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hC0 : (C : ℝ≥0∞) ≠ 0 := by exact_mod_cast hC.ne'
   change edist (f x) (f y) ≤ (C : ℝ≥0∞) * Manifold.riemannianEDist I x y
-  rw [Manifold.riemannianEDist, ENNReal.mul_iInf_of_ne hC0 ENNReal.coe_ne_top]
+  rw [Manifold.riemannianEDist_def, ENNReal.mul_iInf_of_ne hC0 ENNReal.coe_ne_top]
   apply le_iInf
   intro γ
   rw [ENNReal.mul_iInf_of_ne hC0 ENNReal.coe_ne_top]
@@ -216,7 +216,7 @@ theorem norm_sub_le_mul_of_mfderiv_bound_on_ball
   have hC : (C : ℝ≥0∞) = ENNReal.ofReal B := by
     rw [ENNReal.ofReal_eq_coe_nnreal hB]
     rfl
-  rw [hC, ← ENNReal.ofReal_mul hB, edist_comm, edist_eq_enorm_sub, ← ofReal_norm] at hle
+  rw [hC, ← ENNReal.ofReal_mul hB, edist_comm, eDist_eq_eNorm_sub, ← ofReal_norm] at hle
   exact ((ENNReal.ofReal_le_ofReal_iff (mul_nonneg hB hs.le)).mp hle).trans hBsa
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

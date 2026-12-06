@@ -68,7 +68,7 @@ theorem contDiff_diskMapTraceBoundaryDensity
       · exact g.contMDiff.contMDiffAt.comp θ hbase.contMDiffAt
       · exact hH.contMDiffAt
       · exact hR.contMDiffAt
-    exact (contMDiffAt_totalSpace.mp hp).2.contDiffAt
+    exact (contMDiffAt_totalSpace_iff.mp hp).2.contDiffAt
   convert hpair.neg using 1
   funext θ
   exact (hconf _ (hz θ)).inwardConormal_flux _

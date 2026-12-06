@@ -21,7 +21,7 @@ theorem measure_eq_zero_or_compl_eq_zero_of_invariant_factor
   have hpre : MeasurableSet (π ⁻¹' U) := hπm hU
   have hinv : ∀ t, T t ⁻¹' (π ⁻¹' U) =ᵐ[μ] π ⁻¹' U := by
     intro t
-    apply EventuallyEq.of_eq
+    apply EventuallyEqSet.of_eq
     ext x
     change π (T t x) ∈ U ↔ π x ∈ U
     rw [show π (T t x) = S t (π x) by

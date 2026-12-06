@@ -457,7 +457,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem rfs_ramp_area_bounds (B : RicciBackground (I := I) (M := Q) D a b)
     (Ainit : ℝ) (hAinit : 0 ≤ Ainit) : RampAreaBounds B Ainit := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro L Theta hL hTheta lambda hlambda hlambda_one c hsol hlen htot γ hγ hctr hLa
   let _ : Nonempty Q := ⟨γ a 0⟩
   have hcurv : curveShorteningTotalCurvatureBound (I := I) (M := Q) B := by

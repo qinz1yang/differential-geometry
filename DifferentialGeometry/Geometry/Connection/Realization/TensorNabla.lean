@@ -92,7 +92,7 @@ private theorem Psi_add_right
   simp only [Psi]
   rw [h_add_fun, mvfderiv_add hαY hαY']
   rw [show (Y + Y' : Π x : M, TangentSpace I x) = (fun x => Y x) + (fun x => Y' x) from rfl,
-    cov.isCovariantDerivativeOn.add hY_T hY'_T]
+    cov.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hY_T hY'_T]
   simp only [add_apply, ContinuousLinearMap.map_add]
   ring
 
@@ -113,7 +113,7 @@ private theorem Psi_smul_right
   simp only [Psi]
   rw [h_fun, mvfderiv_smul hf hαY]
   rw [show (f • Y : Π x : M, TangentSpace I x) = f • (fun x => Y x) from rfl,
-    cov.isCovariantDerivativeOn.leibniz hY_T hf]
+    cov.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hY_T hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.map_add,
     ContinuousLinearMap.map_smul, smul_eq_mul]
@@ -305,7 +305,7 @@ private theorem dualCov_section_smooth
     rw [dualCovariantDerivativeFun_apply I M cov α hα hY hZ]
     rfl
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have h_diff_at := h_diff x₀
   refine h_diff_at.congr_of_eventuallyEq ?_
   filter_upwards with x

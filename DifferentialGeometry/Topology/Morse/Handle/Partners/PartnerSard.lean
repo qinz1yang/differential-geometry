@@ -777,7 +777,7 @@ theorem sard_of_meetsRightOnce (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin (D.chart p hp).k)) = 1 := by
       rw [finrank_euclideanSpace_fin, hkp]
     intro y
-    obtain ⟨s, hs⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).1 hfin y
+    obtain ⟨s, hs⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).1 hfin y
     exact ⟨s • deriv g t₀, by rw [map_smul, ← heq, hs]⟩
 
 theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)

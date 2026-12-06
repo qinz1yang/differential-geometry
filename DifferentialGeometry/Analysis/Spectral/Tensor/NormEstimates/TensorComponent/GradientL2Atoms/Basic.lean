@@ -204,7 +204,7 @@ private lemma sq_eLpNorm_indicator_raw_le_const_mul_tensorL2Inner
           g r s b (S.toFun b) (S.toFun b)) := by
     intro b
     rw [show (‖f b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((f b) ^ 2) by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]]
     exact ENNReal.ofReal_le_ofReal (h_pt S Idx Jdx b)
   have h_inner_int := SmoothCcTensor.integrable_inner_cross
@@ -349,7 +349,7 @@ lemma tensorL2Norm_eq_norm_toCcTensor
 private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
     (x : X) :
     (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
+  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (eNorm_eq_nnNorm x).symm,
     ← ofReal_norm x]
 
 omit [CompactSpace M] in
@@ -689,7 +689,7 @@ theorem exists_eLpNorm_sq_pou_mul_sqrt_sum_christoffel_correction_le_const_mul_h
             (S.toCcTensor.toFun b) (S.toCcTensor.toFun b)) := by
     intro b
     rw [show (‖f b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((f b) ^ 2) by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]]
     exact ENNReal.ofReal_le_ofReal (h_pt_sq b)
   have h_inner_int :

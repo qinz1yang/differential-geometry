@@ -31,9 +31,9 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
@@ -139,7 +139,7 @@ theorem g0FlatField_contMDiff (g₀ : SmoothRiemannianMetric I M) :
       (ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
         g₀.contMDiff.contMDiffOn Z.contMDiff.contMDiffOn
         (Y (σ 0)).contMDiff.contMDiffOn x₀ (mem_univ x₀)).contMDiffAt univ_mem
-    rw [Bundle.contMDiffAt_totalSpace] at h_total
+    rw [Bundle.contMDiffAt_totalSpace_iff] at h_total
     exact h_total.2
   refine hscalar.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in 𝓝 x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁
@@ -256,6 +256,7 @@ def raisedKoszulPairing (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
               raisedKoszulVec_apply, add_apply, map_add]
             rw [tensor0SOne_apply_add (I := I) x om]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
         have hne01 : (0 : Fin 2) ≠ 1 := by decide
         intro _ YZ i c Y
@@ -802,6 +803,7 @@ def flatTermPairing (g₀ g₁ : SmoothRiemannianMetric I M) (kind : Bool) (x : 
         · rw [flatTermVec_add_v0, map_add, add_apply]
         · rw [map_add]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
         have hne01 : (0 : Fin 2) ≠ 1 := by decide
         intro _ YZ i c Y
@@ -1007,7 +1009,7 @@ private lemma flatTermScalar_section_contMDiff (g₀ g₁ : SmoothRiemannianMetr
     (ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
       g₀.contMDiff.contMDiffOn hvec.contMDiffOn V1.contMDiff.contMDiffOn x₀
       (mem_univ x₀)).contMDiffAt univ_mem
-  rw [Bundle.contMDiffAt_totalSpace] at h_total
+  rw [Bundle.contMDiffAt_totalSpace_iff] at h_total
   exact h_total.2
 
 omit [CompactSpace M] in
@@ -1295,7 +1297,7 @@ theorem cotangentToCLMField_contMDiff
       (fun b : M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) b
         (Tensor0SSpace.toModel (Dsec b) (fun _ : Fin 1 => Z b))) := by
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr (hscalar x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr (hscalar x)
   refine hmk.congr (fun b => ?_)
   change (⟨b, Tensor0SSpace.toModel (Dsec b) (fun _ : Fin 1 => Z b)⟩ :
       TotalSpace ℝ (Bundle.Trivial M ℝ))

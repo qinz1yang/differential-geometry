@@ -620,14 +620,14 @@ theorem localCovariantDerivTensor0SAt_constInChart_contMDiffAt
     (fun p : M => Tensor0SSpace r I p) x₀
   let d := Module.finrank 𝕜 E
   let b : Module.Basis (Fin d) 𝕜 E := Module.finBasis 𝕜 E
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   let g : M -> Tensor0SModel r 𝕜 E := fun p : M => (e ⟨p, F p⟩).2
   change ContMDiffAt I 𝓘(𝕜, Tensor0SModel r 𝕜 E) (∞ : WithTop ℕ∞) g x₀
   let B := continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) b r
   rw [show g = fun p : M => B.equivFun.symm (B.equivFun (g p)) from
       funext fun p => (B.equivFun.symm_apply_apply (g p)).symm]
   exact (B.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt).comp x₀
-    (contMDiffAt_pi_space.mpr fun σ => by
+    (contMDiffAt_pi_module_iff.mpr fun σ => by
       have hcoeff :=
         localCovariantDerivTensor0SAt_constInChart_eval_tangentConstInChart_contMDiffAt
           (I := I) cov hcov X x₀ β σ

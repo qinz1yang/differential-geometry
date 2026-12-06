@@ -32,7 +32,7 @@ theorem metric_inner_exp_bounds_of_curvature_bound
       (S.base.metric s).inner x v v ≤
         Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * |s - t|) *
           (S.base.metric t).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hpde := metricPDE_Icc S hS hcarrier hregular
   have hd (r : ℝ) (hr : r ∈ Icc a b) :
       ∃ d : ℝ, HasDerivWithinAt (fun u => (S.base.metric u).inner x v v) d (Icc a b) r ∧

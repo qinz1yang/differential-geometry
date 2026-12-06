@@ -122,7 +122,7 @@ theorem riemannianVolumeMeasure_image_ge_of_inner_half
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_assoc] at hparam
   have hhaar := congrArg (fun μ : Measure E ↦ μ B)
     (euclidean_density_smul_modelHaar (E := E))
-  simp only [Measure.smul_apply, smul_eq_mul] at hhaar
+  simp only [smul_apply, smul_eq_mul] at hhaar
   rw [hhaar] at hparam
   exact hparam
 

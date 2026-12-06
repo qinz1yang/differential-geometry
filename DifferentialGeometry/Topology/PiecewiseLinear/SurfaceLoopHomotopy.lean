@@ -162,7 +162,7 @@ theorem exists_surface_path_homotopic_of_sides {E : Type*} [NormedAddCommGroup E
     have hDbdd : BddBelow D := ⟨sSup A, fun r hr => hr.2.le⟩
     have hsd : sSup A ≤ sInf D := le_csInf hDne fun r hr => hr.2.le
     have hdTr : sInf D ∈ Tr :=
-      hTr.closure_subset (closure_mono (fun r hr => hr.1) (csInf_mem_closure hDne hDbdd))
+      hTr.closure_subset (closure_mono (fun r hr => by exact hr.1) (csInf_mem_closure hDne hDbdd))
     by_cases hdD : sInf D ∈ D
     · have hd01 := hdTr.1
       have hgd := hgap ⟨sSup A, hs0, hs1⟩ ⟨sInf D, hd01⟩ (hmemS _ ⟨hs0, hs1⟩ hsTr)

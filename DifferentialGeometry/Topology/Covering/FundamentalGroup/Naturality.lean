@@ -17,9 +17,9 @@ theorem fundamentalGroupToMulOpposite_map {P S T W H G : Type*}
     hp.fundamentalGroupToMulOpposite ⟨L z, (hL z).trans (congrArg f z.2)⟩
         (FundamentalGroup.map f t γ) =
       MulOpposite.op (φ (hr.fundamentalGroupToMulOpposite z γ).unop) := by
-  rw [IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_Iff, MulOpposite.unop_op,
+  rw [IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_iff, MulOpposite.unop_op,
     ← hLφ, IsQuotientCoveringMap.unop_fundamentalGroupToMulOpposite_smul]
   exact (congrArg Subtype.val
-    (IsCoveringMap.monodromy_naturality hr.isCoveringMap hp.isCoveringMap f L hL γ z)).symm
+    (IsCoveringMap.monodromy_naturality hr.isCoveringMap hp.isCoveringMap f L hL γ.toPath z)).symm
 
 end DifferentialGeometry.Topology

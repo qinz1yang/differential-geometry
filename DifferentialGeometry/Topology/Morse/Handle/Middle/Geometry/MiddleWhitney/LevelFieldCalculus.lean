@@ -92,7 +92,7 @@ theorem exists_levelField_chartDir (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : 
       rw [hdφ z₀ hz₀D a, hdφ z₀ hz₀D b]
       exact congrArg _ hab
     obtain ⟨C, hC⟩ := Submodule.exists_isCompl (LinearMap.range (A : (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ)))
-    have : CompleteSpace ((Fin m → ℝ) × C) := FiniteDimensional.complete ℝ _
+    have : CompleteSpace ((Fin m → ℝ) × C) := FiniteDimensional.completeSpace ℝ _
     set Gf : (Fin m → ℝ) × C → (Fin n → ℝ) := fun p => g p.1 + (p.2 : Fin n → ℝ) with hGfdef
     set Lp : (Fin m → ℝ) × C → ((Fin m → ℝ) × C →L[ℝ] (Fin n → ℝ)) := fun p =>
       (fderiv ℝ g p.1).comp (ContinuousLinearMap.fst ℝ _ _) +
@@ -196,7 +196,7 @@ theorem exists_levelField_chartDir (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : 
       have h2 : ContMDiffOn I (𝓘(ℝ, Fin n → ℝ).prod 𝓘(ℝ, Fin n → ℝ)) ∞ (fun x =>
           (⟨ψ.symm x, v x⟩ : TangentBundle 𝓘(ℝ, Fin n → ℝ) (Fin n → ℝ))) O₁ := by
         intro x hx
-        rw [Bundle.contMDiffWithinAt_totalSpace]
+        rw [Bundle.contMDiffWithinAt_totalSpace_iff]
         refine ⟨(hψis.mono inter_subset_left) x hx, ?_⟩
         simp only [mfld_simps]
         exact hv x hx

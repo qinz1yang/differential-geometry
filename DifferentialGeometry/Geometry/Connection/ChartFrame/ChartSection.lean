@@ -146,7 +146,7 @@ theorem contMDiffWithinAt_section_iff_chartE
       ContMDiffWithinAt I 𝓘(ℝ, E) k (chartESectionRepr (I := I) α σ) u x := by
   classical
   have hiff :=
-    Bundle.Trivialization.contMDiffWithinAt_section (𝕜 := ℝ) (IB := I)
+    Bundle.Trivialization.contMDiffWithinAt_section_iff (𝕜 := ℝ) (IB := I)
       (n := (k : WithTop ℕ∞)) (s := σ) (a := u)
       (e := trivializationAt E (TangentSpace I) α) hx
   refine hiff.trans ?_

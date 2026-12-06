@@ -38,7 +38,7 @@ theorem contDiff_perturbationDifferential {f : E → ℝ} {φ : Fin n → E → 
   apply ((contDiff_infty_iff_fderiv.mp hf).2.comp contDiff_snd).add
   apply ContDiff.sum
   intro i _
-  exact ((contDiff_apply ℝ ℝ i).comp contDiff_fst).smul
+  exact ((contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_fst).smul
     ((contDiff_infty_iff_fderiv.mp (hφ i)).2.comp contDiff_snd)
 
 theorem hasFDerivAt_perturbationDifferential_parameter {f : E → ℝ} {φ : Fin n → E → ℝ} {x : E}

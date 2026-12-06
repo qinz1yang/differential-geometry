@@ -2,6 +2,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.Product
 
 public section
 

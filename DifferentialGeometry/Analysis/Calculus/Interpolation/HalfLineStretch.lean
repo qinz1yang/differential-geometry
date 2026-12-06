@@ -27,8 +27,8 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
@@ -47,6 +47,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.IntermediateValue
 import all Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 
@@ -108,7 +109,7 @@ private theorem hasDerivAt_stretch {s t : ℝ} (ht : t < s) :
     have hquot := ((hasDerivAt_id t).fun_pow 2).fun_div
       ((hasDerivAt_const t s).fun_sub (hasDerivAt_id t)) (sub_pos.mpr ht).ne'
     simp only [id_eq] at hquot
-    (convert hquot using 1; first | rfl | ring)
+    (convert hquot using 1; ring)
   have hχ := ((contDiff_stretchTransition s).differentiable (by simp) t).hasDerivAt
   convert (hasDerivAt_id t).add (hχ.mul hq) using 1 <;> first | rfl | ring
 

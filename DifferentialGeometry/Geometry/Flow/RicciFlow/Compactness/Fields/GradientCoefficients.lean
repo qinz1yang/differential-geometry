@@ -57,7 +57,7 @@ theorem continuousOn_smul_chartGradientBilin_gSeqExt [I.Boundaryless]
     (lcMetricFamily (I := I) (M := P.M)
       (fun t => gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrict X.D
   exact continuousOn_smul_chartGradientBilin G alpha
-    (fun q hq => hKchart hq.2)
+    (fun q hq => by exact hKchart hq.2)
     (continuousOn_chartGramOp_gSeqExt Φ R bf hsrc htgt k alpha hKchart) w hw
 
 theorem FlowMetricConvergenceData.continuousOn_smul_chartGradientBilin [I.Boundaryless]
@@ -92,7 +92,7 @@ theorem FlowMetricConvergenceData.continuousOn_smul_chartGradientBilin [I.Bounda
   let G : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
     (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
   exact Geometry.Curvature.continuousOn_smul_chartGradientBilin G alpha
-    (fun q hq => hKchart hq.2)
+    (fun q hq => by exact hKchart hq.2)
     (co.continuousOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc hcarrier) w hw
 
 theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin

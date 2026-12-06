@@ -66,7 +66,7 @@ theorem metricFlat_chartComponent_contMDiffOn (g₀ : SmoothRiemannianMetric I M
   rw [hbase_eq] at h_total
   intro b hb
   have hpb := h_total b hb
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpb
   exact hpb.2
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]

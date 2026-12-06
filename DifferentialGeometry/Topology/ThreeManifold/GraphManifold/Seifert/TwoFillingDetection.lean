@@ -50,11 +50,13 @@ theorem toAdd_torusCoordinates_circleInc (b : FundamentalGroup Circle 1) :
   refine (DifferentialGeometry.Topology.FundamentalGroup.toAdd_torusCoordinates _).trans ?_
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map circleInc 1 b) = b := by
+    obtain ⟨b⟩ := b
     induction b using Path.Homotopic.Quotient.ind
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map circleInc 1 b) = 1 := by
     refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) (1 : Circle) b)
+    obtain ⟨b⟩ := b
     induction b using Path.Homotopic.Quotient.ind
     rfl
   rw [h1, h2]
@@ -113,6 +115,7 @@ theorem circleInt_circleLoop :
   congr 1
   simp only [FundamentalGroup.mapOfEq_apply, ← Path.Homotopic.Quotient.mk_map,
     ← Path.Homotopic.Quotient.mk_cast]
+  apply CategoryTheory.End.ext
   apply congrArg Path.Homotopic.Quotient.mk
   apply Path.ext
   funext t
@@ -561,7 +564,10 @@ theorem pantsOuter_map_circleLoop :
       FundamentalGroup.fromPath ⟦pantsMidPath.symm.trans pantsRightPath⟧ *
         FundamentalGroup.fromPath ⟦pantsLeftPath.trans pantsMidPath⟧ := by
   rw [FundamentalGroup.mul_def]
-  change (⟦circleLoop.map pantsOuter.continuous⟧ : Path.Homotopic.Quotient _ _) = _
+  apply CategoryTheory.End.ext
+  change (⟦circleLoop.map pantsOuter.continuous⟧ : Path.Homotopic.Quotient _ _) =
+    Path.Homotopic.Quotient.trans ⟦pantsLeftPath.trans pantsMidPath⟧
+      ⟦pantsMidPath.symm.trans pantsRightPath⟧
   rw [pantsOuter_circleLoop]
   have hq : ∀ {x y : PantsPlane} (q : Path x y),
       (⟦q⟧ : Path.Homotopic.Quotient x y) = Path.Homotopic.Quotient.mk q := fun q => rfl
@@ -575,6 +581,7 @@ theorem map_pantsLoopLeft :
     @id (FundamentalGroup PantsPlane pantsBase.1) (FundamentalGroup.map
         (subsetToAmbient pantsLeft) _ (FundamentalGroup.fromPath ⟦pantsLoopLeft⟧)) =
       FundamentalGroup.fromPath ⟦pantsLeftPath.trans pantsMidPath⟧ := by
+  apply CategoryTheory.End.ext
   change (⟦pantsLoopLeft.map (subsetToAmbient pantsLeft).continuous⟧ :
     Path.Homotopic.Quotient _ _) = _
   rw [pantsLoopLeft, Path.map_trans]
@@ -584,6 +591,7 @@ theorem map_pantsLoopRight :
     @id (FundamentalGroup PantsPlane pantsBase.1) (FundamentalGroup.map
         (subsetToAmbient pantsRight) _ (FundamentalGroup.fromPath ⟦pantsLoopRight⟧)) =
       FundamentalGroup.fromPath ⟦pantsMidPath.symm.trans pantsRightPath⟧ := by
+  apply CategoryTheory.End.ext
   change (⟦pantsLoopRight.map (subsetToAmbient pantsRight).continuous⟧ :
     Path.Homotopic.Quotient _ _) = _
   rw [pantsLoopRight, Path.map_trans, Path.map_symm]
@@ -1377,11 +1385,10 @@ theorem exists_pants_values (e₀ e₁ ef : Fin 3) (h01 : e₀ ≠ e₁) (hf0 : 
       ![(v * u)⁻¹, u, v] e₁ = FreeGroup.of 1 ∧
         ![(v * u)⁻¹, u, v] ef = k * (FreeGroup.of 0 * FreeGroup.of 1)⁻¹ * k⁻¹ := by
   fin_cases e₀ <;> fin_cases e₁ <;> fin_cases ef <;>
-    first
+    try first
     | exact absurd rfl h01
     | exact absurd rfl hf0
     | exact absurd rfl hf1
-    | skip
   · exact ⟨FreeGroup.of 1, (FreeGroup.of 0)⁻¹ * (FreeGroup.of 1)⁻¹, (FreeGroup.of 0)⁻¹,
       by simp, rfl, by simp [mul_assoc]⟩
   · exact ⟨(FreeGroup.of 0 * FreeGroup.of 1)⁻¹, FreeGroup.of 1, 1, by simp, rfl,

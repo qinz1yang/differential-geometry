@@ -149,7 +149,7 @@ theorem affine_apply (e : E ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin 2)) {a p b : E} 
   change e.toAffineMap (smoothCorner σ p _ _ t) = _
   rw [smoothCorner.map_affine]
   have he (x y : E) : e.linear (x - y) = e x - e y :=
-    e.toAffineMap.linearMap_vsub x y
+    e.toAffineMap.linear_apply_vsub x y
   have hv : e.linear (h⁻¹ • (p - a)) = h⁻¹ • !₂[1, 0] := by
     rw [map_smul, he, hp, ha]
     congr 1

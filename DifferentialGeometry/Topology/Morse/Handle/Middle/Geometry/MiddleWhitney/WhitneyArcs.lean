@@ -564,7 +564,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     if h : (j : ℕ) < ℓ then D.rightCoord p hp ε z ⟨j, by omega⟩
     else D.leftCoord q hq ε z ⟨(j : ℕ) - ℓ, by have := j.isLt; omega⟩ with hΨ
   have hΨsm : ContMDiffOn I 𝓘(ℝ, Fin (n - 1) → ℝ) ∞ Ψ (OL ∩ OR) := by
-    refine contMDiffOn_pi_space.2 fun j => ?_
+    refine contMDiffOn_pi_module_iff.2 fun j => ?_
     by_cases h : (j : ℕ) < ℓ
     · have e : (fun z => Ψ z j) = fun z => D.rightCoord p hp ε z ⟨j, by omega⟩ := by
         funext z; simp only [hΨ, h, ↓reduceDIte]

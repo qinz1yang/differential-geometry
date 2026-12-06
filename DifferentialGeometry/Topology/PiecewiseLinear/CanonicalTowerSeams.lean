@@ -48,7 +48,7 @@ theorem nullTraceCount_le {L T : Set E3} (hfin : (traceCircles L T).Finite) :
 
 theorem nullTraceCount_eq_zero_iff {L T : Set E3} (hfin : (traceCircles L T).Finite) :
     nullTraceCount L T = 0 ↔ ∀ G ∈ traceCircles L T, ¬ boundsDiskIn G T := by
-  rw [nullTraceCount, Set.ncard_eq_zero (hfin.subset fun _ h => h.1)]
+  rw [nullTraceCount, Set.ncard_eq_zero (hfin.subset fun _ h => by exact h.1)]
   simp only [Set.eq_empty_iff_forall_notMem, mem_ofPred_eq, not_and]
 
 variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → Set E3}

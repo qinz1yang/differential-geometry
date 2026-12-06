@@ -11,8 +11,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Flat.TorsionFree
@@ -282,7 +282,7 @@ theorem ccBilinConnectionDifferenceLoweredFib_contMDiff (g₀ : SmoothRiemannian
     (ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
       (ccTensorBilinSymm_contMDiff (I := I) g₀ V).contMDiffOn hconn.contMDiffOn
       Y2.contMDiff.contMDiffOn x₀ (mem_univ x₀)).contMDiffAt univ_mem
-  rw [Bundle.contMDiffAt_totalSpace] at h_total
+  rw [Bundle.contMDiffAt_totalSpace_iff] at h_total
   refine (h_total.2).congr_of_eventuallyEq ?_
   filter_upwards with x
   rw [ccBilinConnectionDifferenceLoweredTrilin_apply]

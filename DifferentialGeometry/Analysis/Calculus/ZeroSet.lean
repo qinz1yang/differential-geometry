@@ -65,7 +65,7 @@ theorem eventually_eq_zero_iff_coord_eq_of_fderiv_injective {m s : ℕ}
     funext j; simp only [π]; split_ifs <;> rfl
   have hπP : ∀ y, ∀ j ∈ J, π y j = y₀ j := by
     intro y j hj; simp only [π, hj, ite_true]
-  have hstrict := (hF.hasStrictFDerivAt (by norm_num)).isLittleO
+  have hstrict := (hF.hasStrictFDerivAt_fderiv (by norm_num)).isLittleO
   have hc : (0 : ℝ) < 1 / (2 * (K : ℝ)) := by
     have : (0 : ℝ) < K := hKpos
     positivity

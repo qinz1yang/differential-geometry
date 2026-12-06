@@ -91,7 +91,7 @@ theorem inner_leviCivitaConnection_eq_koszul_of_commuting {E H M : Type*} [Norme
       (1 / 2 : ℝ) * (mvfderiv I (fun y => G.inner y (Y y) (Z y)) x (X x) +
         mvfderiv I (fun y => G.inner y (Z y) (X y)) x (Y x) -
         mvfderiv I (fun y => G.inner y (X y) (Y y)) x (Z x)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h := leviCivitaConnection_inner_eq_koszulScalar G X Y Z x hX hY hZ
   rw [h]
   simp only [koszulScalar, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]

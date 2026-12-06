@@ -36,8 +36,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Module.Convex
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.NNReal.Basic
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
@@ -106,7 +106,7 @@ theorem exists_eq_of_fderiv
       ‖fderiv Real f x - (A : E →L[Real] F)‖ ≤ (c : Real))
     (hr : 0 ≤ r)
     (hy : y ∈ Metric.closedBall (f a)
-      (((A.toNonlinearRightInverse.nnnorm : Real)⁻¹ - (c : Real)) * r)) :
+      (((A.toNonlinearRightInverse.nnNorm : Real)⁻¹ - (c : Real)) * r)) :
     ∃ x ∈ Metric.closedBall a r, f x = y := by
   have happ : ApproximatesLinearOn f (A : E →L[Real] F)
       (Metric.closedBall a r) c :=
@@ -143,7 +143,7 @@ theorem exists_preim_tail
     refine ⟨z₀, ?_, Subsingleton.elim _ _⟩
     exact Metric.mem_closedBall_self (by linarith)
   · have hnorm : 0 < ‖(A.symm : F →L[Real] E)‖₊ :=
-      A.subsingleton_or_nnnorm_symm_pos.resolve_left hsub
+      A.subsingleton_or_nnNorm_symm_pos.resolve_left hsub
     let invN : NNReal := ‖(A.symm : F →L[Real] E)‖₊⁻¹
     let C : NNReal := invN / 2
     let c : NNReal := C / 2
@@ -199,8 +199,8 @@ theorem exists_preim_tail
           dist (fderiv Real (H n) z) (fderiv Real HInf z) < (c : Real) :=
       by simpa only [dist_comm] using! hdfUniform (c : Real) (by exact_mod_cast hc)
     let B := A.toNonlinearRightInverse
-    let margin : Real := (B.nnnorm : Real)⁻¹ - (C : Real)
-    have hC_B : C < B.nnnorm⁻¹ := by
+    let margin : Real := (B.nnNorm : Real)⁻¹ - (C : Real)
+    have hC_B : C < B.nnNorm⁻¹ := by
       simpa only [B, ContinuousLinearEquiv.toNonlinearRightInverse] using! hC_lt
     have hmargin : 0 < margin := by
       dsimp only [margin]
@@ -236,7 +236,7 @@ theorem exists_preim_tail
     have hgdiff : ∀ z ∈ Metric.closedBall z₀ r,
         DifferentiableAt Real g z := fun z hz => (hHdiff z hz).sub (hInfdiff z hz)
     have hgLip : LipschitzOnWith c g (Metric.closedBall z₀ r) := by
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le hgdiff
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le hgdiff
       · intro z hz
         rw [← NNReal.coe_le_coe]
         change ‖fderiv Real g z‖ ≤ (c : Real)
@@ -637,7 +637,7 @@ theorem closedTube_compact
       (fun q : P × X => (q.1, PhiInf q.1 + q.2))
       (closure T.parameterDomain ×ˢ Metric.closedBall 0 r) := by
     exact continuousOn_fst.prodMk
-      ((hPhi.comp continuousOn_fst (fun q hq => hq.1)).add continuousOn_snd)
+      ((hPhi.comp continuousOn_fst Set.mapsTo_fst_prod).add continuousOn_snd)
   exact (T.isCompact_closure_parameterDomain.prod (isCompact_closedBall 0 r)).image_of_continuousOn hmap
 
 theorem closedTube_subset
@@ -754,7 +754,7 @@ theorem annulus_compact
       (fun q : P × X => (q.1, PhiInf q.1 + q.2))
       (closure T.parameterDomain ×ˢ (Metric.closedBall 0 outer \ Metric.ball 0 inner)) := by
     exact continuousOn_fst.prodMk
-      ((hPhi.comp continuousOn_fst (fun q hq => hq.1)).add continuousOn_snd)
+      ((hPhi.comp continuousOn_fst Set.mapsTo_fst_prod).add continuousOn_snd)
   exact (T.isCompact_closure_parameterDomain.prod
     ((isCompact_closedBall 0 outer).diff Metric.isOpen_ball)).image_of_continuousOn hmap
 
@@ -993,7 +993,7 @@ theorem exists_root_buffer
         pinnedFDeriv_inv hFdiff (T.limit_root_deriv_inv p hp)
     obtain ⟨A, hA⟩ := hpinv
     have hstrict₀ : HasStrictFDerivAt HInf (fderiv Real HInf z₀) z₀ :=
-      (hHInf_cd.contDiffAt (T.isOpen_domain.mem_nhds hz₀D)).hasStrictFDerivAt
+      (hHInf_cd.contDiffAt (T.isOpen_domain.mem_nhds hz₀D)).hasStrictFDerivAt_fderiv
         (by simp)
     have hstrict : HasStrictFDerivAt HInf (A : (P × X) →L[Real] (Y × P)) z₀ := by
       rw [hA]
@@ -1759,7 +1759,7 @@ theorem exists_compactRootTube
     have hpD : graph p ∈ D := hgraph hpW₀
     have hcd : ContDiffAt Real ∞ FInf (graph p) :=
       hFInf.contDiffAt (hD.mem_nhds hpD)
-    have hstrict := hcd.hasStrictFDerivAt (by simp)
+    have hstrict := hcd.hasStrictFDerivAt_fderiv (by simp)
     have hinv' : ((fderiv Real FInf (graph p)).comp
         (ContinuousLinearMap.inr Real P X)).IsInvertible := by
       simpa only [partialFDeriv₂, graph] using! hinv p hp

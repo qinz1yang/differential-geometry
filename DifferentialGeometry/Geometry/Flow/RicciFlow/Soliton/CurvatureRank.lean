@@ -36,7 +36,7 @@ theorem canonicalMetric_metricCurvatureOperatorRankAt
       metricCurvatureOperatorRankAt g
         (canonicalFlowDiffeomorph g f sigma hcomplete hsol
           (canonicalFlowParameter sigma t) x) hdim := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Φ := canonicalFlowDiffeomorph g f sigma hcomplete hsol
     (canonicalFlowParameter sigma t)
   have hdim' (y : M) : Module.finrank ℝ (TangentSpace I y) = 3 := by

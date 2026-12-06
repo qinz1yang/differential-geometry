@@ -53,7 +53,7 @@ private theorem lintegral_rpow_translate_sub_le
     have h_lhs :
         (‖φ x - φ (x - h)‖ₑ : ℝ≥0∞) ^ pr =
           ENNReal.ofReal (|φ x - φ (x - h)| ^ pr) := by
-      rw [Real.enorm_eq_ofReal_abs,
+      rw [Real.eNorm_eq_ofReal_abs,
         ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hpr_pos.le]
     have hrhs_real_nn :
         0 ≤ ‖h‖ ^ pr *
@@ -140,7 +140,7 @@ private theorem lintegral_rpow_translate_sub_le
     have henorm :
         Measurable (fun p : E × ℝ =>
           (‖fderiv ℝ φ (p.1 - h + p.2 • h)‖ₑ : ℝ≥0∞)) :=
-      hcomp_meas.enorm
+      hcomp_meas.eNorm
     exact henorm.pow_const pr
   have h_lhs_bound :
       ∫⁻ x : E, (‖φ x - φ (x - h)‖ₑ : ℝ≥0∞) ^ pr ≤
@@ -192,7 +192,7 @@ private theorem lintegral_rpow_translate_sub_le
       exact heq x
     rw [hcongr]
     have hf_meas : Measurable (fun x : E => (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr) :=
-      hφ_fderiv_cont.measurable.enorm.pow_const pr
+      hφ_fderiv_cont.measurable.eNorm.pow_const pr
     exact hMP_y.lintegral_comp hf_meas
   have hVol_unit :
       (volume : Measure ℝ) (Set.Ioc (0 : ℝ) 1) = 1 := by

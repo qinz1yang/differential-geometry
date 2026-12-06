@@ -330,7 +330,7 @@ theorem flow_z₀_mem_openChartTube {s : ℝ} (hs : s ∈ Icc 0 c.transitTime) :
     have hmem := flow_mem_of_posPart_eq_zero (D := c.D) c.hq (c.morseNorm_armPt_lt c.i)
       (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i).1 (t := c.ε₂ - c.ε)
       (by linarith [c.ε₂_lt_ε])
-    exact image_mono (fun z hz => hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
+    exact image_mono (fun z hz => by exact hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
 
 theorem ζ_flow_z₀ {s : ℝ} (hs : s ∈ Icc 0 c.transitTime) : c.ζ (c.D.flow s c.z₀) = 0 := by
   unfold ζ w

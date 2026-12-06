@@ -20,7 +20,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
@@ -351,7 +351,7 @@ theorem complete_bounded_geometry_no_local_collapsing
       AntitoneOn (fun h : ℝ ↦ boundedGeometryNoncollapseCoeff n h K c) (Ioi 0) ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
         [FiniteDimensional ℝ E] (hdim : Module.finrank ℝ E = n),
-        letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+        letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
         letI : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
         ∀ (F : Type uF) [TopologicalSpace F] (I : ModelWithCorners ℝ E F) [I.Boundaryless]
           (M : Type uM) [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
@@ -374,7 +374,7 @@ theorem complete_bounded_geometry_no_local_collapsing
     boundedGeometryNoncollapseCoeff_pos n H K c hH hK hc,
     boundedGeometryNoncollapseCoeff_antitoneOn n K c hK hc, ?_⟩
   intro E _ _ _ hdim
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   intro F _ I _ M _ _ _ _ _ T hT hTH S hS hcomplete hbounded hinit hInj
   have h := complete_bounded_geometry_noncollapsed_belowScale H rho K c

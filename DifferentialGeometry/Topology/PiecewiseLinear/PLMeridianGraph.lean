@@ -17,17 +17,19 @@ private theorem exists_nullhomotopic_graph
         ((fundamentalGroupProdEquiv x (e 0)).symm (a, 1)))) :
     ∃ g : C(B, A), (f.comp (g.prodMk (ContinuousMap.id B))).Nullhomotopic := by
   let q := circleGeneratorPath.map e.continuous
-  let b : FundamentalGroup B (e 0) := Path.Homotopic.Quotient.mk q
+  let b : FundamentalGroup B (e 0) := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q)
   let φ := fundamentalGroupProdEquiv x (e 0)
   let T := φ.symm (1, b)
   obtain ⟨a, ha⟩ := hs ((FundamentalGroup.map f (x, e 0) T)⁻¹)
-  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective a
-  have hprod : Path.Homotopic.Quotient.mk (p.prod q) =
-      φ.symm (Path.Homotopic.Quotient.mk p, 1) * T := by
+  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective a.toPath
+  obtain rfl : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = a :=
+    CategoryTheory.End.ext hp
+  have hprod : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (p.prod q)) =
+      φ.symm (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p), 1) * T := by
     apply φ.injective
     rw [map_mul, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
-    change (fundamentalGroupProdEquiv x (e 0))
-      (Path.Homotopic.prod (Path.Homotopic.Quotient.mk p) b) = _
+    change (fundamentalGroupProdEquiv x (e 0)) (FundamentalGroup.fromPath
+      (Path.Homotopic.prod (Path.Homotopic.Quotient.mk p) b.toPath)) = _
     rw [fundamentalGroupProdEquiv_apply, Path.Homotopic.projLeft_prod,
       Path.Homotopic.projRight_prod]
     refine Prod.ext ?_ ?_
@@ -39,10 +41,11 @@ private theorem exists_nullhomotopic_graph
   have hnull : (pathToCircle ((p.prod q).map f.continuous)).Nullhomotopic := by
     apply (pathToCircle_nullhomotopic_iff _).mpr
     apply Path.Homotopic.Quotient.eq.mp
+    change (FundamentalGroup.map f (x, e 0)
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (p.prod q)))).toPath =
+      (1 : FundamentalGroup X (f (x, e 0))).toPath
     change FundamentalGroup.map f (x, e 0)
-      (Path.Homotopic.Quotient.mk (p.prod q)) = 1
-    change FundamentalGroup.map f (x, e 0)
-      (φ.symm (Path.Homotopic.Quotient.mk p, 1)) = _ at ha
+      (φ.symm (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p), 1)) = _ at ha
     rw [hprod, map_mul, ha, inv_mul_cancel]
   let g := (pathToCircle p).comp (e.symm : C(B, loopCircle))
   let G := g.prodMk (ContinuousMap.id B)

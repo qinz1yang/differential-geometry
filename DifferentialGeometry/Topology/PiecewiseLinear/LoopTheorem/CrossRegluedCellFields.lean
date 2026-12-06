@@ -766,14 +766,14 @@ theorem NormalSingularCellData.locallyInjective_crossReglued [T2Space M]
             Filter.inter_mem (Filter.inter_mem (Filter.inter_mem self_mem_nhdsWithin
               (hcontP.tendsto_nhdsWithin
                 (fun w hw => hU₁D (hf₁.bijOn.mapsTo hw.2)) hUA))
-              (nhdsWithin_mono x (fun w hw => hGdomain.symm.subset (Or.inl hw.1)) hGother))
+              (nhdsWithin_mono x (fun w hw => by exact hGdomain.symm.subset (Or.inl hw.1)) hGother))
               (mem_nhdsWithin_of_mem_nhds hQ'nhds)
           have hW₂ : (P' ∩ h ⁻¹' Q) ∩ (f₂ ∘ h) ⁻¹' UC ∩ ⇑G ⁻¹' otherBranchesᶜ ∩ Q'ᶜ ∈
               𝓝[P' ∩ h ⁻¹' Q] x :=
             Filter.inter_mem (Filter.inter_mem (Filter.inter_mem self_mem_nhdsWithin
               (hcontQ.tendsto_nhdsWithin
                 (fun w hw => hU₂D (hf₂.bijOn.mapsTo hw.2)) hUC))
-              (nhdsWithin_mono x (fun w hw => hGdomain.symm.subset (Or.inl hw.1)) hGother))
+              (nhdsWithin_mono x (fun w hw => by exact hGdomain.symm.subset (Or.inl hw.1)) hGother))
               (mem_nhdsWithin_of_mem_nhds hQ'nhds)
           have hP'split : P' = (P' ∩ h ⁻¹' P) ∪ (P' ∩ h ⁻¹' Q) := by
             ext w

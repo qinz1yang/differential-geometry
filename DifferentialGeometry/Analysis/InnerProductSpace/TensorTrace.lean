@@ -193,7 +193,7 @@ theorem normSq_metricTraceFirstTwo_le
 noncomputable def bilinearSharp
     [FiniteDimensional ℝ V]
     (T : V →L[ℝ] V →L[ℝ] ℝ) : V →ₗ[ℝ] V :=
-  letI : CompleteSpace V := FiniteDimensional.complete ℝ V
+  letI : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   (InnerProductSpace.toDual ℝ V).symm.toLinearMap.comp T.toLinearMap
 
 lemma bilinearSharp_inner

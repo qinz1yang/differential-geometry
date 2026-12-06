@@ -18,7 +18,7 @@ private theorem exists_fixed_between_of_noncrossing {n : ℕ} {σ : Fin n → Fi
       ∃ k, a < k ∧ k < b ∧ σ k = k := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro a b hbm hab hp
       have hgap := hno a
       rw [hp] at hgap

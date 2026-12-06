@@ -20,7 +20,7 @@ import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
@@ -91,7 +91,7 @@ lemma chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
   refine ⟨c_max, le_of_lt (lt_of_lt_of_le hc_min_pos hc_le), ?_⟩
   refine Measure.le_iff.2 ?_
   intro A hA
-  rw [Measure.restrict_apply hA, Measure.smul_apply, Measure.restrict_apply hA]
+  rw [Measure.restrict_apply hA, smul_apply, Measure.restrict_apply hA]
   unfold chartPulledWeightedMeasure
   rw [withDensity_apply _ (hA.inter hK_meas)]
   have h_pointwise_bd :

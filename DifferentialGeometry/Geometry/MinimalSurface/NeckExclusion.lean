@@ -66,8 +66,8 @@ private theorem ofReal_abs_sub_le_mul_curveELength_level
     (hfd.continuousOn_derivWithin (uniqueDiffOn_Icc hlt) le_rfl).intervalIntegrable_of_Icc hlt.le
   have hFTC := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hlt.le hcont hder hint
   have h1 : ENNReal.ofReal |f b - f a| ≤ ∫⁻ y in Ioc a b, ‖derivWithin f (Icc a b) y‖ₑ := by
-    rw [← hFTC, intervalIntegral.integral_of_le hlt.le, ← Real.enorm_eq_ofReal_abs]
-    exact enorm_integral_le_lintegral_enorm _
+    rw [← hFTC, intervalIntegral.integral_of_le hlt.le, ← Real.eNorm_eq_ofReal_abs]
+    exact eNorm_integral_le_lintegral_eNorm _
   refine h1.trans ?_
   have h2 : ∀ᵐ y ∂(volume.restrict (Ioc a b)),
       ‖derivWithin f (Icc a b) y‖ₑ ≤
@@ -89,7 +89,7 @@ private theorem ofReal_abs_sub_le_mul_curveELength_level
       rw [← sq_le_sq₀ (abs_nonneg _) (mul_nonneg hL.le (by unfold riemannianCurveSpeed; positivity)),
         sq_abs, mul_pow, riemannianCurveSpeed, Real.sq_sqrt h0, hD]
       exact hsq
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hL.le]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hL.le]
     exact ENNReal.ofReal_le_ofReal hle
   calc ∫⁻ y in Ioc a b, ‖derivWithin f (Icc a b) y‖ₑ
       ≤ ∫⁻ y in Ioc a b,
@@ -482,7 +482,7 @@ private theorem exists_diskEDist_eq_level
       ENNReal.add_ne_top.mpr ⟨hfin', ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.coe_ne_top⟩
     have := ENNReal.toReal_mono hne hle
     rw [ENNReal.toReal_add hfin' (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.coe_ne_top),
-      ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.coe_toReal, coe_nnnorm, hnorm] at this
+      ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.coe_toReal, coe_nnNorm, hnorm] at this
     exact this
   have hlipschitz : LipschitzOnWith (C * ‖1 - z₀‖₊) φ (Icc (0 : ℝ) s₁) := by
     refine LipschitzOnWith.of_dist_le_mul fun s hs s' hs' => ?_

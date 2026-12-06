@@ -20,7 +20,7 @@ theorem image_subset_closure_relInterior {X H : Type*} [TopologicalSpace X] [Top
   have hV : IsOpen (U ∩ f ⁻¹' O) := hcont.isOpen_inter_preimage hU hO
   obtain ⟨q, hqV, hqM⟩ := mem_closure_iff.mp (hM hpM) _ hV ⟨hpU, hyO⟩
   have hW : IsOpen (U ∩ f ⁻¹' O ∩ interior M) := hV.inter isOpen_interior
-  obtain ⟨O', hO', hOW⟩ := hopen _ (fun x hx => hx.1.1) hW
+  obtain ⟨O', hO', hOW⟩ := hopen _ (fun x hx => by exact hx.1.1) hW
   have hqW : q ∈ U ∩ f ⁻¹' O ∩ interior M := ⟨hqV, hqM⟩
   have hfq : f q ∈ O' ∩ B := hOW ▸ mem_image_of_mem f hqW
   refine ⟨f q, hqV.2, ?_⟩

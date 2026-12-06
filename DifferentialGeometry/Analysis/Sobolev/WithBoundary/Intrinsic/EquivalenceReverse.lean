@@ -177,7 +177,7 @@ private lemma g_inner_chartTargetUnitFiber_continuousOn
       (b := fun x : M => x) hg hv hv
   intro x hx
   have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2.continuousWithinAt
 
 private lemma exists_chartTargetUnitFiber_sq_bound
@@ -736,7 +736,7 @@ private lemma exists_eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
           (trivializationAt EuN (TangentSpace I_hs) α).baseSet := by
         intro x hx
         have hpx := happ x hx
-        rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+        rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
         exact hpx.2.continuousWithinAt
       have hxy : ContinuousOn
           (fun y : EuN => (extChartAt I_hs α).symm y) IntΩ := by
@@ -780,7 +780,7 @@ private lemma exists_eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
       change K * _ = K • chartSmoothExt (n := n) (M := M) α vα y
       rw [smul_eq_mul]
     rw [heq, eLpNorm_const_smul]
-    rw [Real.enorm_eq_ofReal hK_nonneg]
+    rw [Real.eNorm_eq_ofReal hK_nonneg]
   rw [hpull]
   have hext := hA_bound vα hvα_meas
   have hraw := hD_bound hvα_meas hvα_supp

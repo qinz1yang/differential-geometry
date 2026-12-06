@@ -549,7 +549,7 @@ theorem event_volume_le_compact {H : ObservedHistory.{u}} {i : Fin H.eventCount}
           ((R.static b).inclusion '' ((R.static b).witness.collapse '' capBandDom (R.static b))) ≤
       ∑' b : (H.event i).RetainedBoundaryIndex,
         riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric (band R b) :=
-    ENNReal.tsum_le_tsum fun b => collapse_volume_le_band (R.static b)
+    tsum_le_tsum fun b => collapse_volume_le_band (R.static b)
   have hBmeas : ∀ b, MeasurableSet (band R b) := fun b =>
     (isCompact_band R b).isClosed.measurableSet
   have hW₁ : MeasurableSet W₁ :=

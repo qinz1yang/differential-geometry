@@ -34,7 +34,7 @@ theorem approximatesLinearOn_ball_of_fderiv_near
 def uniformRightInverse (hK : ∀ z, ‖((φ' z).symm : F →L[ℝ] E)‖ ≤ K) (z : E) :
     (φ' z : E →L[ℝ] F).NonlinearRightInverse where
   toFun := (φ' z).symm
-  nnnorm := K.toNNReal
+  nnNorm := K.toNNReal
   bound' y := by
     refine (((φ' z).symm : F →L[ℝ] E).le_opNorm y).trans ?_
     exact mul_le_mul_of_nonneg_right ((hK z).trans (Real.le_coe_toNNReal K)) (norm_nonneg y)
@@ -81,7 +81,7 @@ theorem surjOn_closedBall_of_uniform_fderiv [CompleteSpace E]
     (fun z z' h => (hδ z z' h).trans (Real.le_coe_toNNReal _)) z₀
   have hs := happ.surjOn_closedBall_of_nonlinearRightInverse (uniformRightInverse hK z₀) hε0
     (closedBall_subset_ball hεδ)
-  have hrad : (((uniformRightInverse hK z₀).nnnorm : ℝ)⁻¹ - (((2 * K)⁻¹).toNNReal : ℝ)) * ε =
+  have hrad : (((uniformRightInverse hK z₀).nnNorm : ℝ)⁻¹ - (((2 * K)⁻¹).toNNReal : ℝ)) * ε =
       ε / (2 * K) := by
     change ((K.toNNReal : ℝ)⁻¹ - (((2 * K)⁻¹).toNNReal : ℝ)) * ε = ε / (2 * K)
     rw [Real.coe_toNNReal _ hKpos.le, Real.coe_toNNReal _ (by positivity)]

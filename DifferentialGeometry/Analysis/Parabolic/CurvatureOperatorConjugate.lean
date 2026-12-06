@@ -414,7 +414,7 @@ private theorem pullback_leviCivita_contMDiff
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι x).toContinuousLinearMap)) :
     ContMDiffCovariantDerivative (pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
       (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection g)) ∞ := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι y).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using

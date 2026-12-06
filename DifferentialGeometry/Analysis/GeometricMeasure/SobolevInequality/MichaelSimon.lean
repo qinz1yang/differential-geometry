@@ -59,7 +59,8 @@ private theorem truncation_superlevel_bound : ∀ (μ : Measure (EuclideanSpace 
     calc μ.real {x | t + ε < h x} = ∫ x in {x | t + ε < h x}, γ (h x - t) ∂μ := by
           rw [setIntegral_congr_fun (hMmeas (t + ε))
             (fun x (hx : t + ε < h x) ↦ hγ1 _ (by linarith) :
-              EqOn (fun x ↦ γ (h x - t)) (fun _ ↦ (1 : ℝ)) _), setIntegral_const, smul_eq_mul,
+              EqOn (fun x ↦ γ (h x - t)) (fun _ ↦ (1 : ℝ)) {x | t + ε < h x}), setIntegral_const,
+            smul_eq_mul,
             mul_one]
       _ ≤ ∫ x in {x | 1 ≤ γ (h x - t)}, γ (h x - t) ∂μ :=
           setIntegral_mono_set hgint.integrableOn (Eventually.of_forall fun x ↦ (hγ01 _).1)
@@ -814,10 +815,10 @@ private theorem covering_inequality : ∀ (μ : Measure (EuclideanSpace ℝ (Fin
     obtain ⟨t, ht1, htend⟩ := hζ hgζ
     have hfm : MonotoneOn (fun τ ↦ (euclideanUnitBallVolume n)⁻¹ * ∫ x in closedBall ζ τ, g x ∂μ) (Ioi 0) :=
       fun a _ b _ hab ↦ mul_le_mul_of_nonneg_left (setIntegral_mono_set hgi.integrableOn
-        (ae_of_all _ fun x ↦ hg0 x) (closedBall_subset_closedBall hab).eventuallyLE) hωi
+        (ae_of_all _ fun x ↦ hg0 x) (closedBall_subset_closedBall hab).eventuallySubset) hωi
     have hkm : MonotoneOn (fun τ ↦ (euclideanUnitBallVolume n)⁻¹ * ∫ x in closedBall ζ τ, φ x ∂μ) (Ioi 0) :=
       fun a _ b _ hab ↦ mul_le_mul_of_nonneg_left (setIntegral_mono_set hφi.integrableOn
-        (ae_of_all _ fun x ↦ hφ0 x) (closedBall_subset_closedBall hab).eventuallyLE) hωi
+        (ae_of_all _ fun x ↦ hφ0 x) (closedBall_subset_closedBall hab).eventuallySubset) hωi
     have hfb : ∀ τ : ℝ, 0 < τ → 0 ≤ (euclideanUnitBallVolume n)⁻¹ * (∫ x in closedBall ζ τ, g x ∂μ) ∧
         (euclideanUnitBallVolume n)⁻¹ * (∫ x in closedBall ζ τ, g x ∂μ) ≤ F := fun τ _ ↦
       ⟨mul_nonneg hωi (setIntegral_nonneg measurableSet_closedBall fun x _ ↦ hg0 x),
@@ -925,7 +926,7 @@ private theorem covering_inequality : ∀ (μ : Measure (EuclideanSpace ℝ (Fin
       _ ≤ νg (⋃ b : D, closedBall b.val (5 * r b)) := measure_mono hcover
       _ ≤ ∑' b : D, νg (closedBall b.val (5 * r b)) := measure_iUnion_le _
       _ ≤ ∑' b : D, ENNReal.ofReal K * νφ (closedBall b.val (r b)) :=
-          ENNReal.tsum_le_tsum fun b ↦ hball b.val b.property
+          tsum_le_tsum fun b ↦ hball b.val b.property
       _ = ENNReal.ofReal K * ∑' b : D, νφ (closedBall b.val (r b)) := ENNReal.tsum_mul_left
       _ = ENNReal.ofReal K * νφ (⋃ b : D, closedBall b.val (r b)) := by
           rw [measure_iUnion hdisj' fun _ ↦ measurableSet_closedBall]

@@ -303,7 +303,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLen
   have hcoord : ContinuousOn
       (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2)) C :=
     (((continuousOn_extChartAt_symm x).mono hKt).comp continuous_fst.continuousOn
-      (fun _ hz => hz.1)).prodMk continuous_snd.continuousOn
+      Set.mapsTo_fst_prod).prodMk continuous_snd.continuousOn
   have hcoordJ : MapsTo (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2))
       C (J ×ˢ Icc a c) := fun _ hz => ⟨hKJ hz.1, hz.2⟩
   have hf : ∀ᶠ k in atTop, ContinuousOn (f k) C := by

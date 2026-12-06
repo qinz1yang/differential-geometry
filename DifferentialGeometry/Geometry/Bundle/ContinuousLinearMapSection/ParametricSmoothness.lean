@@ -59,7 +59,7 @@ theorem contMDiffOn_clm_section_of_apply
   have hφY_fiber : ∀ i, ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F₂) ∞
       (fun p : M × ℝ => (e₂ ⟨p.1, φ p (Y i p.1)⟩).2)
       ((Set.univ : Set M) ×ˢ S) p₀ := fun i => by
-    have hi := (Bundle.contMDiffWithinAt_totalSpace (F := F₂) (E := V₂)).mp ((hφY i) p₀ hp₀)
+    have hi := (Bundle.contMDiffWithinAt_totalSpace_iff (F := F₂) (E := V₂)).mp ((hφY i) p₀ hp₀)
     exact hi.2
   have hsum : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F₂) ∞
       (fun p : M × ℝ => ∑ i, b.repr v i • (e₂ ⟨p.1, φ p (Y i p.1)⟩).2)

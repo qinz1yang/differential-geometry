@@ -61,7 +61,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem RiemannianMetricComplete.to_canonical [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g) :
     DifferentialGeometry.RiemannianMetricComplete g := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨?_⟩
   exact hg
 

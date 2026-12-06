@@ -30,8 +30,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -441,7 +441,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
       change ((sec w s : unitNormalCover g S) : TangentBundle I M) =
         (⟨(s : M), ν w s⟩ : TangentBundle I M)
       rw [hsec_eq w s hs]
-    exact (Topology.IsInducing.subtypeVal.continuousOn_iff).mpr h2
+    exact (Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff).mpr h2
   have hsheet_iff : ∀ w (z : unitNormalCover g S), (z.1.proj ∈ O w ∧
       0 < g.inner z.1.proj z.1.snd (ν w z.1.proj)) → sec w (p z) = z := by
     rintro w z ⟨hz1, hz2⟩

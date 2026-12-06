@@ -127,7 +127,7 @@ private theorem metric_deriv_sup_continuousAt
     {K : Set M} (hK : IsCompact K) (n : ℕ) :
     ContinuousAt (fun s => metricDerivNormSupOn K n (g s)
       (g t) (g t)) t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hc : ContinuousOn (fun s => metricDerivNormSupOn K n (g s)
       (g t) (g t)) D.regular := by
     apply metricDerivNormSupOn_continuousOn g (fun _ => g t)
@@ -148,7 +148,7 @@ private theorem eventually_metric_upper_on_compact
     (K : Set M) (hK : IsCompact K) {B : ℝ} (hB : 1 < B) :
     ∀ᶠ s in 𝓝 t, ∀ z ∈ K, ∀ v : TangentSpace I z,
       (g s).inner z v v ≤ B^2 * (g t).inner z v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hsmall : 0 < B^2-1 := by nlinarith
   have hc := metric_deriv_sup_continuousAt hg ht hK 0
   have hev : ∀ᶠ s in 𝓝 t,
@@ -169,7 +169,7 @@ private theorem eventually_edist_lt_of_lt
     {R : ℝ} (hR : riemannianEDistOf (g t) x z < ENNReal.ofReal R) :
     ∀ᶠ q : (ℝ × M) × M in 𝓝 ((t,x),z),
       riemannianEDistOf (g q.1.1) q.1.2 q.2 < ENNReal.ofReal R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let d := (riemannianEDistOf (g t) x z).toReal
   have hd : d < R := ENNReal.toReal_lt_of_lt_ofReal hR
   let e := (R-d)/4
@@ -221,7 +221,7 @@ theorem MetricFamilySmoothOn.eventually_compact_subset_ball
     {K : Set M} (hK : IsCompact K) {R : ℝ}
     (hball : K ⊆ riemannianBallOf (g t) x R) :
     ∀ᶠ p : ℝ × M in 𝓝 (t,x), K ⊆ riemannianBallOf (g p.1) p.2 R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply hK.eventually_forall_of_forall_eventually
   intro z hz
   exact eventually_edist_lt_of_lt hg ht x z (hball hz)

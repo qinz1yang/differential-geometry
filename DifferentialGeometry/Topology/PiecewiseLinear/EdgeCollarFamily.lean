@@ -582,7 +582,7 @@ theorem exists_edgeCollarFamily (ht : IsTube K N C D Dbd h N') (V : E3 → Set E
       have h1 : g a ⁻¹' interior (h '' C a ∪ h '' C a') ∈ 𝓝[Convexity.StdSimplex.coordinateSet ℝ (Fin 4)] β :=
         (hgc β hβ.1).preimage_mem_nhdsWithin (isOpen_interior.mem_nhds hyI')
       have h2 : g a ⁻¹' interior (h '' C a ∪ h '' C a') ∈ 𝓝[stdSimplexBoundary 3] β :=
-        nhdsWithin_mono _ (fun b hb => hb.1) h1
+        nhdsWithin_mono _ (fun b hb => by exact hb.1) h1
       filter_upwards [h2, self_mem_nhdsWithin] with b hbI hb
       refine (hBmem a e b).mpr ⟨hb.1, hkey _ ?_ hbI⟩
       rw [← hgbd]

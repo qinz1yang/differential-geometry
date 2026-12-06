@@ -45,7 +45,7 @@ private theorem sphereFlattening_mem_maximalAtlas (v : E) :
   · apply ContDiffOn.contMDiffOn
     change ContDiffOn ℝ ∞ (fun x => inversion v 2 x + v) _
     exact (contDiffOn_const.inversion contDiffOn_const contDiffOn_id
-      (fun x hx => hx.1)).add contDiffOn_const
+      (fun x hx => by exact hx.1)).add contDiffOn_const
   · apply ContDiffOn.contMDiffOn
     change ContDiffOn ℝ ∞ (fun x => inversion v 2 (x + -v)) _
     exact contDiffOn_const.inversion contDiffOn_const
@@ -81,7 +81,7 @@ private theorem sphereFlattening_apply (v x : Metric.sphere (0 : E) 1) (hx : x �
     _ = _ := by
       match_scalars
       all_goals field_simp
-      all_goals ring
+      ring
 
 def sphereChartEquiv {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     (v : Metric.sphere (0 : E) 1) : (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] E := by

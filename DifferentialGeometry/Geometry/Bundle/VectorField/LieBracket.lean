@@ -76,7 +76,7 @@ theorem Diffeomorph.pushforward_mlieBracket
       (fun y => (TotalSpace.mk' E y (Y y) : TangentBundle I M)) (Φ.symm x)) :
     mlieBracket I (Diffeomorph.pushforward Φ X) (Diffeomorph.pushforward Φ Y) x
       = Diffeomorph.pushforward Φ (mlieBracket I X Y) x := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hpf_eq : ∀ V : ∀ x : M, TangentSpace I x,
       (Diffeomorph.pushforward Φ V : ∀ x : M, TangentSpace I x)
         = (VectorField.mpullback I I (⇑Φ.symm) V : ∀ x : M, TangentSpace I x) := by

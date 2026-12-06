@@ -40,8 +40,8 @@ theorem mlieBracket_productVectorField
       (productVectorField Y Y') x =
         (_root_.VectorField.mlieBracket I X Y x.1,
           _root_.VectorField.mlieBracket J X' Y' x.2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have h1 := DifferentialGeometry.Topology.Manifold.mfderiv_mlieBracket_of_related
     (φ := Prod.fst) (J := I) contMDiff_fst (productVectorField X X')
     (productVectorField Y Y') X Y

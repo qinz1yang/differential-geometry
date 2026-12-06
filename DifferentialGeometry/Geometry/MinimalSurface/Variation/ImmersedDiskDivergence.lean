@@ -764,7 +764,7 @@ private theorem partialWithin_contMDiff_zero {U : ℂ → M} {S : Set ℂ}
   have hv : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 0
       (fun z => (TotalSpace.mk' ℂ z v : TangentBundle 𝓘(ℝ, ℂ) ℂ)) := by
     intro z
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) 0 (fun _ : ℂ => v) z)
@@ -788,7 +788,7 @@ private theorem pairing_contDiff_zero
     · exact (g.contMDiff.contMDiffAt.of_le (by simp)).comp_contMDiffWithinAt z (hU z hz)
     · exact hW z hz
     · exact hZ z hz
-  exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
+  exact (contMDiffWithinAt_totalSpace_iff.mp h).2.contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -819,7 +819,7 @@ theorem continuousOn_stress_and_ambientDivergenceWithin
       (fun p => TotalSpace.mk' E p (Y p))) :
     ContinuousOn (stressWithin g U S Y) S ∧
       ContinuousOn (ambientDivergenceWithin g U S Y) S := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hU0 := hU.of_le (by simp : (0 : WithTop ℕ∞) ≤ 1)
   have hT := partialWithin_contMDiff_zero hS hU
   have hDY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E)) ∞

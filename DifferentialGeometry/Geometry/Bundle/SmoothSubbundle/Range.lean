@@ -45,7 +45,7 @@ private theorem exists_range_frame
   let s : Fin k → M → G := fun i x => A x (v i)
   let t : M → Fin k → G := fun x i => s i x
   have ht : ContMDiffOn I 𝓘(𝕜, Fin k → G) n t W := by
-    rw [contMDiffOn_pi_space]
+    rw [contMDiffOn_pi_module_iff]
     intro i
     exact hA.clm_apply contMDiffOn_const
   have hs₀ : LinearIndependent 𝕜 (s · x₀) := by

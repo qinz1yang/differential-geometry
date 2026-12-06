@@ -202,7 +202,7 @@ private theorem cutoffField_contMDiff
     (cutoffWindow_contDiff lo hi 1).contMDiff.comp contMDiff_fst
   intro q₀
   have hXat := hX q₀
-  rw [Bundle.contMDiffAt_totalSpace] at hXat ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hXat ⊢
   obtain ⟨hXproj, hXfib⟩ := hXat
   refine ⟨hXproj, ?_⟩
   set e := trivializationAt E (TangentSpace I) q₀.2 with he

@@ -8,7 +8,7 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.CompleteLattice.Basic
 import all Mathlib.Order.Notation
@@ -40,7 +40,7 @@ theorem metricDerivNorm_localPullMetric
     (hf : IsLocalDiffeomorph I J ∞ f) (a : ℕ) (x : M) :
     metricDerivNorm a (localPullMetric gk f hf) (localPullMetric gInf f hf)
       (localPullMetric gRef f hf) x = metricDerivNorm a gk gInf gRef (f x) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨Φ, hx, hΦ⟩ := hf x
   let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
   have hinner (g : SmoothRiemannianMetric J N) (y : U) (v w : TangentSpace I y) :

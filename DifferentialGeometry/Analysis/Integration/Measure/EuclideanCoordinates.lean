@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
 @[expose] public section
 

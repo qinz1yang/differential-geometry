@@ -27,7 +27,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 abbrev InverseH2.rank4End (g : SmoothRiemannianMetric I M) :=
   H2.rank4H2 (I := I) (M := M) g →L[ℝ] H2.rank4H2 (I := I) (M := M) g

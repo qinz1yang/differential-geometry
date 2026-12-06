@@ -35,8 +35,9 @@ omit [I.Boundaryless] in
 def sliceCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (z : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner (c.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E)
+  (by exact g.inner (c.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E)
+    (F'' := E) (by exact mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E)
+    (by exact mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E)
 
 omit [I.Boundaryless] in
 def sliceChristoffelFinite {n : ℕ∞ω}

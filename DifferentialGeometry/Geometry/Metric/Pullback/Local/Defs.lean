@@ -148,7 +148,7 @@ theorem contMDiff_localPullInner
             (mfderiv I J f x (W x))) := by
     intro x
     have hx := htotal x
-    rw [contMDiffAt_totalSpace] at hx
+    rw [contMDiffAt_totalSpace_iff] at hx
     exact hx.2
   have hpull :
       ContMDiff I 𝓘(Real, Real) ∞
@@ -156,7 +156,7 @@ theorem contMDiff_localPullInner
           localPullInner (I := I) (J := J) g f x (Y x) (W x)) := by
     simpa only [localPullInner_apply] using hscalar
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine hpull.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with y
   rfl

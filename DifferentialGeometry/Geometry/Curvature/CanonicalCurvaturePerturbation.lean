@@ -28,7 +28,7 @@ theorem riemann_difference_bound
     Real.sqrt (gRef.inner x d d) ≤
       5 * ε * Real.sqrt (gRef.inner x u u) *
         Real.sqrt (gRef.inner x v v) * Real.sqrt (gRef.inner x w w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hnn (z : TangentSpace I x) : 0 ≤ gRef.inner x z z := by
     by_cases hz : z = 0

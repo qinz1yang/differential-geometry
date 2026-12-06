@@ -400,8 +400,9 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       obtain ⟨hmemL, hJeq⟩ := hCORE y' _ τ (by rw [hu, norm_zero]; linarith only [hrmp, hε]) hv
         (by rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hu,
           norm_zero]; linarith only [hgy, hεε']) (hLf w hw0) hτ'
-      refine ⟨⟨hw0, image_mono (fun z (hz : morseNorm n z < D.rm p hp) => lt_of_lt_of_le hz hRp)
-        hmemL⟩, ?_⟩
+      refine ⟨⟨hw0, image_mono (s := {z | morseNorm n z < D.rm p hp})
+        (t := {z | morseNorm n z < (D.chart p hp).R})
+        (fun z (hz : morseNorm n z < D.rm p hp) => lt_of_lt_of_le hz hRp) hmemL⟩, ?_⟩
       rw [hJeq]
       simp only [ModelField.scaledNegativePart, hu, smul_zero]
   have hloc : ∀ w ∈ D.sardDom p hq ε c ε hp, D.sardMap p hq ε c ε hp w = 0 →

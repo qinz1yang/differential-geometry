@@ -1181,7 +1181,7 @@ theorem exists_isPLHomeomorphOn_straighten_to_triangle (M : TriangleMesh) (K : P
     ∃ h : Plane ≃ₜ Plane, IsPLHomeomorphOn h univ univ ∧
       h '' M.toPlaneComplex.support = M.triangleCarrier T₀.1 ∧ EqOn h id Uᶜ := by
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M K with
-  | h n ih =>
+  | ind n ih =>
     have htriangles : M.triangles.Nonempty := ⟨T₀.1, T₀.2⟩
     have hpos : 0 < M.triangles.card := Finset.card_pos.mpr htriangles
     by_cases hcard : M.triangles.card = 1

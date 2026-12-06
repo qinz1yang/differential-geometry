@@ -61,7 +61,7 @@ noncomputable def convexSubtypePathHomotopy {E : Type u} [AddCommGroup E] [Modul
       apply Subtype.ext
       simp
 
-def gridCellSet {n : ℕ} (i j : Fin n) : Set (ℝ × ℝ) :=
+noncomputable def gridCellSet {n : ℕ} (i j : Fin n) : Set (ℝ × ℝ) :=
   Icc (standardTime n i.castSucc : ℝ) (standardTime n i.succ : ℝ) ×ˢ
     Icc (standardTime n j.castSucc : ℝ) (standardTime n j.succ : ℝ)
 

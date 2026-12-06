@@ -13,8 +13,8 @@ import all Mathlib.Algebra.Order.Ring.Nat
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Basic.Finite.Prod
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq

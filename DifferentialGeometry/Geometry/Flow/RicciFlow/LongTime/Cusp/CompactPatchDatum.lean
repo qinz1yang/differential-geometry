@@ -109,7 +109,7 @@ def LocalDatum.glue {κ : Type*} [Nonempty κ] {N : ℕ} {J : Set ℝ} (U : κ �
     rintro ⟨t, y⟩ ⟨ht, -⟩
     obtain ⟨k, hk⟩ := hcov y
     refine ⟨univ ×ˢ U k, isOpen_univ.prod (hU k), ⟨mem_univ _, hk⟩, ?_⟩
-    refine ((D k).cont.mono (fun q hq => ⟨hq.1.1, hq.2.2⟩)).congr ?_
+    refine ((D k).cont.mono (fun q hq => by exact ⟨hq.1.1, hq.2.2⟩)).congr ?_
     rintro ⟨t', y'⟩ ⟨⟨ht', -⟩, ⟨-, hy'⟩⟩
     exact (D (Classical.choose (hcov y'))).unique (D k) ht' (Classical.choose_spec (hcov y')) hy'
   agrees t ht y _ :=

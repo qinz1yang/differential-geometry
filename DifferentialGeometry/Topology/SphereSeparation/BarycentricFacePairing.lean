@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Order.SuccPred.Fin
 public import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
 public import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
 

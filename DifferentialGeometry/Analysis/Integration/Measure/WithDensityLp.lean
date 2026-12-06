@@ -58,8 +58,8 @@ theorem eLpNorm_withDensity_le_of_le_on_support
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
   by_cases hf1 : AEStronglyMeasurable f (nu.withDensity rho)
   · by_cases hf2 : AEStronglyMeasurable f nu
-    · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top hf1,
-        eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top hf2]
+    · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top hf1,
+        eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_top hf2]
       have hle : (∫⁻ x, g x ∂(nu.withDensity rho)) ≤
           ENNReal.ofReal D * ∫⁻ x, g x ∂nu := hI1_le.trans hI2
       calc

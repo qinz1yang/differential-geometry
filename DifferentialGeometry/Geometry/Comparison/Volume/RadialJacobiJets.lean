@@ -60,7 +60,7 @@ private theorem exists_radialJacobi_symmetric_radius
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : ℝ, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r → ∀ t ∈ Ioo (-1 : ℝ) 1,
       IsJacobiAt g (radialCurve g p x) (radialJacobiField g p x w) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨r₁, hr₁, hpos⟩ := exists_radialJacobi_radius (I := I) g p
   obtain ⟨r₀, hr₀, hzero⟩ := exists_radialJacobi_zero_radius (I := I) g p
   let re := expMapC2Radius (I := I) g p
@@ -97,7 +97,7 @@ theorem radialJacobiField_eventually_isJacobiAt
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) :
     ∀ᶠ t in 𝓝 (0 : ℝ),
       IsJacobiAt g (radialCurve g p x) (radialJacobiField g p x w) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨rj, hrj, hJac⟩ := exists_radialJacobi_symmetric_radius (I := I) g p
   let re := expMapC2Radius (I := I) g p
   have hre : 0 < re := expMapC2Radius_pos (I := I) g p
@@ -141,7 +141,7 @@ theorem contMDiffAt_radialJacobiField_zero
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t => (⟨radialCurve g p x t, radialJacobiField g p x w t⟩ : TangentBundle I M)) 0 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let F : E → M := fun z => expMap (I := I) g p (show TangentSpace I p from z)
   let b : ℝ → E := fun t => t • x
   have hb : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ b := contMDiff_id.smul contMDiff_const
@@ -211,7 +211,7 @@ theorem radialJacobiField_third_covariant_derivative
         (fun s => covDerivAlong g (radialCurve g p x) (radialJacobiField g p x w) s) t) 0 =
       -DifferentialGeometry.Geometry.Curvature.riemannOp
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) p w x x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (radialCurve g p x) 0 :=
     radialCurve_contMDiffAt2 (I := I) g p x 0
       (by simpa only [zero_smul, norm_zero] using expMapC2Radius_pos (I := I) g p)

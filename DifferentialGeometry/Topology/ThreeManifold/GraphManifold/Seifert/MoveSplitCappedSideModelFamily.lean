@@ -836,7 +836,7 @@ theorem abs_sidePort_outer {l : Fin 3} (hl : l.val ≠ 0) {t : Bool} (hp : (side
 theorem abs_sidePort_inner {l : Fin 3} (hl : l.val ≠ 0) {t : Bool} (hp : (sidePort l t).val ≠ 0) :
     |planarCenter 3 (sidePort l t) - planarCenter 3 l| = 3 := by
   fin_cases l <;> cases t <;> simp_all [sidePort, planarCenter]
-  all_goals norm_num
+  norm_num
 
 def sideData (l : Fin 3) (t : Bool) : CollarData l :=
   if hl : l.val = 0 then

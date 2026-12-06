@@ -160,7 +160,7 @@ theorem holderOnWith_inclusion_of_timeH1 (hab : a ≤ b)
     ← ENNReal.coe_mul, ENNReal.coe_le_coe]
   rw [← NNReal.coe_le_coe]
   simp only [coe_nndist, NNReal.coe_mul, NNReal.coe_rpow,
-    NNReal.coe_ofNat, coe_nnnorm, dist_eq_norm, Real.norm_eq_abs]
+    NNReal.coe_ofNat, coe_nnNorm, dist_eq_norm, Real.norm_eq_abs]
   have hinterp :=
     TensorHs.norm_piLpMap_inclusion_interpolation hab hθ hθ1 (w t - w z)
   simp only [ContinuousLinearMap.map_sub, hlow t ht, hlow z hz] at hinterp

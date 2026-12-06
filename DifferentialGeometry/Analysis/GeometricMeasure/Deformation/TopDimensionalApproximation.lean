@@ -60,7 +60,7 @@ private theorem exists_integer_density : ∀ (m : ℕ) (X : CurrentOn (univ : Se
       fun τ hτ => ?_⟩
     · have := congrArg (fun f => f v) (AlternatingMap.eq_smul_basis_det
         (EuclideanSpace.basisFun (Fin (m + 1)) ℝ).toBasis α.toAlternatingMap)
-      simp only [AlternatingMap.smul_apply, ContinuousAlternatingMap.coe_toAlternatingMap,
+      simp only [smul_apply, ContinuousAlternatingMap.coe_toAlternatingMap,
         smul_eq_mul, hb] at this
       rw [hdet]; exact this
     · rw [hdet]
@@ -129,7 +129,7 @@ private theorem exists_integer_density : ∀ (m : ℕ) (X : CurrentOn (univ : Se
   have hu_int : Integrable u := by
     refine ⟨hu_meas.aestronglyMeasurable, ?_⟩
     rw [HasFiniteIntegral]
-    simp_rw [Real.enorm_eq_ofReal_abs]
+    simp_rw [Real.eNorm_eq_ofReal_abs]
     rw [hlint]
     exact hXm
   have hsupp' : ∀ᵐ x ∂volume, x ∉ X.support → u x = 0 := by
@@ -808,10 +808,10 @@ private theorem lattice_chain : ∀ (m : ℕ) (ρ : ℝ), 0 < ρ → ∀ β : La
           lintegral_congr_ae (by filter_upwards [hae F] with x hx; rw [hx])
       _ = ‖β F‖ₑ * volume (latticeFace ρ F) := setLIntegral_const _ _
       _ = ENNReal.ofReal (|β F| * ρ ^ (m + 1)) := by
-          rw [hQvol F, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_mul (abs_nonneg _)]
+          rw [hQvol F, Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_mul (abs_nonneg _)]
   have hvint : Integrable v := by
     refine ⟨hvmeas.aestronglyMeasurable, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm, hlint fun x => ‖v x‖ₑ, tsum_congr hcube]
+    rw [hasFiniteIntegral_iff_eNorm, hlint fun x => ‖v x‖ₑ, tsum_congr hcube]
     exact hβsum
   obtain ⟨Pc, hPc⟩ := density_current m v hvint
   have hchain : CurrentOn.IsLatticeChain ρ β Pc := by
@@ -920,7 +920,7 @@ private theorem poincare_sum :
           ∫⁻ x in latticeFace ρ F, ∫⁻ y in latticeFace ρ F, ENNReal.ofReal |u x - u y|
       ≤ ∑' F : LatticeFaceIndex (m + 1) (m + 1), ENNReal.ofReal (ρ ^ (m + 1))⁻¹ *
           ∫⁻ x in latticeFace ρ F, ∫⁻ y in closedBall x (s * ρ), ENNReal.ofReal |u x - u y| :=
-        ENNReal.tsum_le_tsum fun F => by gcongr _ * ?_; exact hcube F
+        tsum_le_tsum fun F => by gcongr _ * ?_; exact hcube F
     _ = ENNReal.ofReal (ρ ^ (m + 1))⁻¹ *
           ∫⁻ x, ∫⁻ y in closedBall x (s * ρ), ENNReal.ofReal |u x - u y| := by
         rw [ENNReal.tsum_mul_left, hg]
@@ -1319,7 +1319,7 @@ theorem top_dimensional_approximation : ∀ m : ℕ, ∃ c : ℝ≥0, ∀ X : Cu
     (hb1 F).trans (by rw [← humass]; exact mul_le_mul_right (setLIntegral_le_lintegral _ _) 2)
   have hsum : (∑' F, ENNReal.ofReal (|(b F : ℝ)| * ρ ^ (m + 1))) < ∞ :=
     calc (∑' F, ENNReal.ofReal (|(b F : ℝ)| * ρ ^ (m + 1)))
-        ≤ ∑' F, 2 * ∫⁻ x in latticeFace ρ F, ENNReal.ofReal |u x| := ENNReal.tsum_le_tsum hb1
+        ≤ ∑' F, 2 * ∫⁻ x in latticeFace ρ F, ENNReal.ofReal |u x| := tsum_le_tsum hb1
       _ = 2 * X.mass := by
         rw [ENNReal.tsum_mul_left, ← hFsum fun x => ENNReal.ofReal |u x|, humass]
       _ < ∞ := ENNReal.mul_lt_top ENNReal.ofNat_ne_top.lt_top hXm
@@ -1343,7 +1343,7 @@ theorem top_dimensional_approximation : ∀ m : ℕ, ∃ c : ℝ≥0, ∀ X : Cu
         rw [hx]
       _ ≤ ∑' F, ENNReal.ofReal (ρ ^ (m + 1))⁻¹ *
           ∫⁻ x in latticeFace ρ F, ∫⁻ y in latticeFace ρ F, ENNReal.ofReal |u x - u y| :=
-        ENNReal.tsum_le_tsum hb3
+        tsum_le_tsum hb3
       _ ≤ c * ENNReal.ofReal ρ * X.boundary.mass :=
         hc ρ hρ u _ hum (translation_estimate m X u huint hXu)
 

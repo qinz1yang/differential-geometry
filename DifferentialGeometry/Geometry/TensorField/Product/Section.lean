@@ -111,11 +111,11 @@ noncomputable def ContMDiffSection.tensorProduct
       (E₁ := E₁) (E₂ := E₂)).contMDiffVectorBundle IB
   ⟨fun x => g x ⊗ₜ[𝕜] h x, by
     intro x₀
-    rw [contMDiffAt_section x₀]
+    rw [contMDiffAt_section_iff x₀]
     set e₁ := trivializationAt F₁ E₁ x₀
     set e₂ := trivializationAt F₂ E₂ x₀
-    have hg₀ := (contMDiffAt_section x₀).mp (g.contMDiff x₀)
-    have hh₀ := (contMDiffAt_section x₀).mp (h.contMDiff x₀)
+    have hg₀ := (contMDiffAt_section_iff x₀).mp (g.contMDiff x₀)
+    have hh₀ := (contMDiffAt_section_iff x₀).mp (h.contMDiff x₀)
     refine (hg₀.tmul hh₀).congr_of_eventuallyEq ?_
     have hbase : e₁.baseSet ∩ e₂.baseSet ∈ 𝓝 x₀ :=
       (e₁.open_baseSet.inter e₂.open_baseSet).mem_nhds

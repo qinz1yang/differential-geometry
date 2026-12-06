@@ -260,7 +260,7 @@ private theorem exists_lipschitzOnWith_of_contDiffOn_compactSupport
   have hd := hf.continuousOn_fderivWithin hu (by norm_num)
   have hk := (hc.inter_right hs).image_of_continuousOn (hd.mono inter_subset_right)
   obtain ⟨R, hR, hbound⟩ := hk.isBounded.exists_pos_norm_le
-  refine ⟨⟨R, hR.le⟩, hconv.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
+  refine ⟨⟨R, hR.le⟩, hconv.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
     (fun z hz => (hf.differentiableOn (by norm_num) z hz).hasFDerivWithinAt) ?_⟩
   intro z hz
   apply NNReal.coe_le_coe.mp

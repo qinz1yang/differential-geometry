@@ -70,7 +70,7 @@ theorem exists_quadrantChart {P V D : Set E3} {q : (Fin 3 → ℝ) → E3} (hP :
         (y ∈ D ↔ (φ y).2.2 = 0 ∧ (φ y).2.1 ≤ 0) := by
   classical
   set J := q '' stdSimplexBoundary 2 with hJdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hΦ : IsPLSphere 2 (frontier V) := hV.isPLSphere_frontier
   have hPc : IsClosed P := hP.isPolyhedron.isClosed
   have hVc : IsClosed V := hV.isPolyhedron.isClosed
@@ -328,7 +328,7 @@ theorem exists_sideCollar {P V D E E' F G : Set E3} {q : (Fin 3 → ℝ) → E3}
           O ∩ (frontier P ∪ frontier V ∪ F) ⊆ D ∪ A := by
   classical
   set J := q '' stdSimplexBoundary 2 with hJdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hJF : ∀ x ∈ J, x ∉ F := fun x hx hxF => Set.disjoint_left.mp hFD hxF (hJD hx)
   have hJsph : IsPLSphere 1 J := hq.isPLSphere_image_stdSimplexBoundary (n := 1)
   have hPc : IsClosed P := hP.isPolyhedron.isClosed
@@ -717,7 +717,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
   set J := q '' stdSimplexBoundary 2 with hJdef
   set Δ := Convexity.StdSimplex.coordinateSet ℝ (Fin 3) with hΔdef
   have hdim3 : Module.finrank ℝ E3 = 2 + 1 := by simp
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hJsph : IsPLSphere 1 J := hq.isPLSphere_image_stdSimplexBoundary (n := 1)
   have hPc : IsClosed P := hP.isPolyhedron.isClosed
   have hE'c : IsClosed E' := (IsPLBall.isPolyhedron ⟨qE', hqE'⟩).isClosed
@@ -903,7 +903,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     refine ⟨hbm hx, ?_⟩
     rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith only [ht.1, ht.2]
   have hGc : ContinuousOn G (Epl ×ˢ Icc (-1 : ℝ) 1) :=
-    hPrc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => hw.1).prodMk
+    hPrc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => by exact hw.1).prodMk
       (continuous_const.mul continuous_snd).continuousOn) hGmaps
   have hGi : InjOn G (Epl ×ˢ Icc (-1 : ℝ) 1) := by
     intro z hz z' hz' h
@@ -927,7 +927,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     linarith only [hz3', hc1, mul_le_mul_of_nonneg_left hμ1 hc.le]
   have hfμ : ContinuousOn (fun z : EuclideanSpace ℝ (Fin 2) × ℝ => c * μ z.1 - z.2)
       (Epl ×ˢ univ) :=
-    (continuousOn_const.mul (hμc.comp continuous_fst.continuousOn fun w hw => hw.1)).sub
+    (continuousOn_const.mul (hμc.comp continuous_fst.continuousOn fun w hw => by exact hw.1)).sub
       continuous_snd.continuousOn
   have hKc : IsCompact K := by
     refine (hEplcomp.prod isCompact_Icc).of_isClosed_subset ?_ inter_subset_left
@@ -1068,7 +1068,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
   have hfμ2 : ContinuousOn (fun z : EuclideanSpace ℝ (Fin 2) × ℝ => 2 * (c * μ z.1) - z.2)
       (Epl ×ˢ univ) :=
     (continuousOn_const.mul (continuousOn_const.mul
-      (hμc.comp continuous_fst.continuousOn fun w hw => hw.1))).sub continuous_snd.continuousOn
+      (hμc.comp continuous_fst.continuousOn fun w hw => by exact hw.1))).sub continuous_snd.continuousOn
   have hK₂c : IsCompact K₂ := by
     refine (hEplcomp.prod isCompact_Icc).of_isClosed_subset ?_ inter_subset_left
     exact (hfμ2.mono (prod_mono Subset.rfl (subset_univ _))).preimage_isClosed_of_isClosed
@@ -1143,7 +1143,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     fun z => (z.1, c * μ z.1 + z.2 / 2) with hψdef
   have hψc : ContinuousOn ψ K₂ :=
     continuous_fst.continuousOn.prodMk ((continuousOn_const.mul
-      (hμc.comp continuous_fst.continuousOn fun w hw => hw.1.1)).add
+      (hμc.comp continuous_fst.continuousOn fun w hw => by exact hw.1.1)).add
       (continuous_snd.continuousOn.div_const 2))
   have hψm : MapsTo ψ K₂ K₂ := by
     rintro ⟨x, t⟩ hz
@@ -1627,7 +1627,7 @@ theorem exists_compressionShell {P V D F O : Set E3} {q : (Fin 3 → ℝ) → E3
         Tout ∩ P = Aout ∧ Lin ⊆ Tin := by
   classical
   set J := q '' stdSimplexBoundary 2 with hJdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hJsph : IsPLSphere 1 J := hq.isPLSphere_image_stdSimplexBoundary (n := 1)
   have hPc : IsClosed P := hP.isPolyhedron.isClosed
   have hDc : IsClosed D := (IsPLBall.isPolyhedron ⟨q, hq⟩).isClosed
@@ -1660,7 +1660,7 @@ theorem exists_compressionShell {P V D F O : Set E3} {q : (Fin 3 → ℝ) → E3
     · intro z hz
       refine ⟨hJD hz, ?_⟩
       rw [← hqiJ] at hz
-      exact hqi.image_eq.subset (image_mono (fun _ hx => hx.1) hz)
+      exact hqi.image_eq.subset (image_mono (fun _ hx => by exact hx.1) hz)
   have hE₁S : E₁ ⊆ frontier P := hEu ▸ subset_union_left
   have hE₂S : E₂ ⊆ frontier P := hEu ▸ subset_union_right
   have hZ₁ : IsPLSphere 2 (D ∪ E₁) :=

@@ -42,7 +42,7 @@ theorem ae_field_right_of_tendsto_conjugate (hn : 1 ≤ n)
   apply EventuallyEq.of_forall_separating_preimage MeasurableSet
   intro U hU
   apply ae_right_of_tendsto_conjugate hn Γ disc ν hr (hF hU) _ hc
-  exact ha.mono (fun i hi => hi.mono (fun q hq => congrArg (fun y => y ∈ U) hq))
+  exact ha.mono (fun i hi => hi.mono (fun q hq => Iff.of_eq (congrArg (fun y => y ∈ U) hq)))
 
 variable {m : ℕ}
 

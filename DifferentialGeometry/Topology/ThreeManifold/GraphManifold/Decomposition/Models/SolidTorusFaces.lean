@@ -57,7 +57,7 @@ theorem ballBoundary_preconnected : IsPreconnected ((𝓡∂ 3).boundary (Closed
   have hs := isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank
     (show 1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) by simp)) 0 1
   rw [← himg] at hs
-  exact (Topology.IsInducing.subtypeVal.isPreconnected_image).1 hs
+  exact (Topology.IsEmbedding.subtypeVal.isInducing.isPreconnected_image).1 hs
 
 def ballFace : ModelBoundaryFace capPiece :=
   ⟨(𝓡∂ 3).boundary (ClosedCell 3), ballPoint, ballPoint_boundary,

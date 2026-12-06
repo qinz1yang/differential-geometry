@@ -14,8 +14,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.BourbakiWitt
@@ -1547,10 +1547,17 @@ def loopPuncturedFactorHomeomorphSplit
     cases v with
     | none =>
       apply Homeomorph.setCongr
+        (s := {x : (N' none).Carrier |
+          Sigma.mk none x ∉ ⋃ p, flagMap N' ep' ch' p '' ball (0 : PairedBallLoop.E3) 1})
+        (t := {q : (N' none).Carrier | q ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallLoop.E3) 1})
       ext x
       exact not_congr (Set.ext_iff.mp (loopFlag_holes_none N endpoint chart s b (ball 0 1)) x)
     | some v =>
       apply Homeomorph.setCongr
+        (s := {x : (N v.val).Carrier |
+          Sigma.mk (some v) x ∉ ⋃ p, flagMap N' ep' ch' p '' ball (0 : PairedBallLoop.E3) 1})
+        (t := {x : (N v.val).Carrier |
+          Sigma.mk v.val x ∉ ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallLoop.E3) 1})
       ext x
       exact not_congr (Set.ext_iff.mp (loopFlag_holes_some N endpoint chart s b hloop v (ball
           0 1)) x)

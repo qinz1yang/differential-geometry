@@ -151,7 +151,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.
     ring
   rw [hflat]
   convert P.isometry z.1 z.2 u.1 v.1 u.2 v.2 using 1
-  all_goals rfl
+  rfl
 
 variable {N : Type*} [TopologicalSpace N]
   [ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N]

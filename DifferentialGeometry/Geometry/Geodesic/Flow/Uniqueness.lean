@@ -42,9 +42,9 @@ theorem isMIntegralCurveAt_geodesicVectorFieldChart_iff
     refine isMIntegralCurveAt_iff.mpr ⟨K ∩ (fun u => (f u).proj) ⁻¹'
       (chartAt H α).source, inter_mem hK hN, ?_⟩
   · exact (isMIntegralCurveOn_geodesicVectorFieldChart_iff g α
-      (fun _ hu => hu.2)).mp (hfK.mono inter_subset_left)
+      (fun _ hu => by exact hu.2)).mp (hfK.mono inter_subset_left)
   · exact (isMIntegralCurveOn_geodesicVectorFieldChart_iff g α
-      (fun _ hu => hu.2)).mpr (hfK.mono inter_subset_left)
+      (fun _ hu => by exact hu.2)).mpr (hfK.mono inter_subset_left)
 
 theorem integralCurve_eqOn [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M)

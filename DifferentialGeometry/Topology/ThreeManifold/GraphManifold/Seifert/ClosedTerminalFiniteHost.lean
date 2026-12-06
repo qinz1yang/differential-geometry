@@ -58,7 +58,8 @@ theorem fundamentalGroupEquiv_baseSlice (b : P.base.surface.Carrier)
     DFunLike.congr_fun (DifferentialGeometry.Topology.fundamentalGroup_map_comp f P.trivializationMap b) a
   rw [hmap, P.fundamentalGroupEquiv_map_trivialization]
   apply Prod.ext
-  · induction a using Path.Homotopic.Quotient.ind with
+  · obtain ⟨a⟩ := a
+    induction a using Path.Homotopic.Quotient.ind with
     | mk α => rfl
   · change FundamentalGroup.map ContinuousMap.snd (b, (1 : Circle))
       (FundamentalGroup.map ((ContinuousMap.id _).prodMk
@@ -84,6 +85,7 @@ theorem closedTriangleFibreSlice_turnLoop (b : P.base.surface.Carrier) :
       P.trivialization ((P.trivialization.symm (P.trivialization (b, 1))).1,
         circleTurn θ * (P.trivialization.symm (P.trivialization (b, 1))).2)
     rw [Diffeomorph.symm_apply_apply]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk
     ((circleTurnLoop 1).map (P.closedTriangleFibreSlice b).continuous) =
       Path.Homotopic.Quotient.mk (P.turn.evalAt (P.closedTriangleBaseSlice b))

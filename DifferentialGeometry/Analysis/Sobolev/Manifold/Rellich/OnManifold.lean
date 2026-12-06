@@ -486,7 +486,7 @@ private lemma exists_chart_rellich_subseq_aux_M
           rw [h_iter, hEquiv_app α']
       rw [← h_sum_eq]
     refine h_grad_sum_le_wkpNorm.trans ?_
-    exact ENNReal.le_tsum (f := fun α =>
+    exact le_tsum (f := fun α =>
       Euclidean.iteratedWeakSobolevNorm 1 (ENNReal.ofReal p)
         (chartPushed (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α (u (ψ n)))
         (chartTargetEuclid (I := I) α)) α
@@ -685,9 +685,9 @@ private lemma eLpNorm_chartPushedRaw_diff_chartTarget_eq_chartNeighborhoodM
       exact h_zero_off_compact y hy_not_compact
   rw [h_indic]
   rw [eLpNorm_indicator_eq_eLpNorm_restrict
-    (chartNeighborhoodM_isOpen (I := I) (M := M) α).measurableSet]
+    (chartNeighborhoodM_isOpen (I := I) (M := M) α).measurableSet.nullMeasurableSet]
   rw [eLpNorm_indicator_eq_eLpNorm_restrict
-    (chartNeighborhoodM_isOpen (I := I) (M := M) α).measurableSet]
+    (chartNeighborhoodM_isOpen (I := I) (M := M) α).measurableSet.nullMeasurableSet]
   rw [MeasureTheory.Measure.restrict_restrict
     (chartNeighborhoodM_isOpen (I := I) (M := M) α).measurableSet]
   rw [MeasureTheory.Measure.restrict_restrict

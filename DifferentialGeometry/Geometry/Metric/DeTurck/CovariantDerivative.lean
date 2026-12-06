@@ -230,7 +230,7 @@ theorem deTurckVF_covDeriv_eq (g g_bg : SmoothRiemannianMetric I M) (x : M)
                   (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
                   (smoothOrthoFrame (I := I) g x i x))) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g_bg) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g_bg
   let _ : CovariantDerivative.ContMDiffCovariantDerivative

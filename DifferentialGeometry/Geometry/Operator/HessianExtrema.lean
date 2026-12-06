@@ -94,7 +94,7 @@ theorem IsLocalMax.hessian_trivial_nonpos
     (hγ.contMDiffAt hJ).of_le (show (2 : ℕ∞ω) ≤ ∞ from ENat.LEInfty.out)
   have hf₀ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f (γ 0) := by simpa only [hγ₀] using hf
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) (γ 0) :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) (γ 0)).mpr hf₀
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) (γ 0)).mpr hf₀
   have hlocal : IsLocalMax (fun t => f (γ t)) 0 := by
     filter_upwards [hJ] with t ht
     simpa only [hγ₀] using (show f (γ t) ≤ f x from hbound ht)
@@ -131,7 +131,7 @@ theorem IsLocalMax.rawBundleConnLap_trivial_nonpos
     simp [rawBundleConnLap]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   rw [rawBundleConnLap_eq_sum_hessian_of_orthonormal_of_contMDiffAt g
     (CovariantDerivative.trivial I M ℝ) inferInstance hσ
     (fun i => smoothOrthoFrame g x i x) (smoothOrthoFrame_orthonormal_at_center g x)]

@@ -98,7 +98,7 @@ theorem IsPLCellOn.exists_connected_pair_cover_annulus_sdiff_circle {M : Type*}
     hL.image u (hu.continuousOn.mono (subset_union_left.trans hsub)),
     hR.image u (hu.continuousOn.mono (subset_union_right.trans hsub)), ?_⟩
   rw [← image_union, hLR, ← (hτi.mono hAP).image_sdiff_subset hJA, image_image]
-  exact (image_congr fun x hx => hright (hAP hx.1)).trans (image_id' (A \ J))
+  exact (image_congr fun x hx => by exact hright (hAP hx.1)).trans (image_id' (A \ J))
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -28,7 +28,7 @@ theorem hessian_trivial_eq_cotangentCov
     {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) :
     (trivial I M ℝ).hessian cov f x = cotangentCov cov (mvfderiv I f) x := by
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   have hcov : ContMDiffCovariantDerivative (trivial I M ℝ) ∞ := inferInstance
   have hD := (hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)
   ext v w
@@ -60,7 +60,7 @@ theorem abstractHessian_apply_velocity_of_hasGeodesicEquationAt
     let v := mfderiv 𝓘(ℝ, ℝ) I γ t ((NormedSpace.fromTangentSpace t).symm 1)
     abstractHessian g f (γ t) v v = iteratedDeriv 2 (f ∘ γ) t := by
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) (γ t) :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) (γ t)).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) (γ t)).mpr hf
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative (CovariantDerivative.trivial I M ℝ) ∞ := inferInstance
   have h := (CovariantDerivative.trivial I M ℝ).hessian_apply_velocity_of_hasGeodesicEquationAt
     hcov g (J := Set.univ) Filter.univ_mem hγ hσ hint hgeo

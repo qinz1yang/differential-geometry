@@ -95,7 +95,7 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquivOfConnectors_comp_left
       (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
         ((DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint βU).toMonoidHom.comp
           (FundamentalGroup.mapOfEq eU.toFun rfl)) := by
-  ext g
+  refine MonoidHom.ext fun g => ?_
   change (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀)
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false)
         (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint βU
@@ -121,7 +121,7 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquivOfConnectors_comp_right
       (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom.comp
         ((DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint βV).toMonoidHom.comp
           (FundamentalGroup.mapOfEq eV.toFun rfl)) := by
-  ext g
+  refine MonoidHom.ext fun g => ?_
   change (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀)
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true)
         (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint βV

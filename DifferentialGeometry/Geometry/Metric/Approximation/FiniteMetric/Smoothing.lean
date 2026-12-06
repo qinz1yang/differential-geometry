@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Bundle.Hom
 public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.Defs
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 
@@ -204,7 +205,7 @@ theorem contDiffOn_chartCoeff {n : ℕ∞ω}
   have hB := hG.clm_bundle_bilinearComp
     (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
     (U₄ := Bundle.Trivial M E) (U₅ := Bundle.Trivial M E) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
+  have h := (contMDiffAt_totalSpace_iff.mp hB).2.contDiffAt
   refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [] with y
   ext v w

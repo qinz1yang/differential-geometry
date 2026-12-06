@@ -29,8 +29,8 @@ theorem contMDiff_totalSpace_smul :
   intro z
   have hs : ContMDiffAt (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) ∞
       (Prod.snd : ℝ × TotalSpace F V → TotalSpace F V) z := contMDiffAt_snd
-  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace.mp hs
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace_iff.mp hs
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hb, (contMDiffAt_fst.smul hv).congr_of_eventuallyEq ?_⟩
   let e := trivializationAt F V z.2.proj
   have he : ∀ᶠ y : ℝ × TotalSpace F V in 𝓝 z, y.2.proj ∈ e.baseSet :=

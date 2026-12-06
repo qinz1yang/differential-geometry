@@ -1,4 +1,6 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.Layercake
@@ -43,8 +45,8 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -565,8 +567,8 @@ noncomputable def comp_smooth_bounded_witness
   have hM : ∀ t, |deriv Φ t| ≤ M := Classical.choose_spec hΦ'_bdd
   have hM_nonneg : 0 ≤ M := le_trans (abs_nonneg _) (hM 0)
   have hΦ_lip : LipschitzWith (NNReal.mk M hM_nonneg) Φ :=
-    lipschitzWith_of_nnnorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
-      simp only [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnnorm]
+    lipschitzWith_of_nnNorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
+      simp only [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnNorm]
       exact (Real.norm_eq_abs _).symm ▸ hM t)
   have hΦ_abs_le : ∀ t, |Φ t| ≤ M * |t| := by
     intro t

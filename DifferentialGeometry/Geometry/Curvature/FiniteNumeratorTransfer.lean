@@ -62,7 +62,7 @@ theorem finiteMetricDifference_norm_eq (g G : SmoothRiemannianMetric I M)
     tensor0SFiberNorm G x (2 + k)
       (iteratedMetricCovariantDerivative G 2 (finiteMetricDifference g G) k x) =
       metricDerivNorm k g G G x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis G x
   have hinv : MetricInverseInBasis G x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by

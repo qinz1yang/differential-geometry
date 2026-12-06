@@ -162,11 +162,13 @@ theorem bijective_map_radialAnnulusCircle (hr : 0 < r)
     rfl
   have hmap : Function.Bijective (FundamentalGroup.map e.invFun (H t)) := by
     let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e.symm
-    change Function.Bijective (E.functor.map :
+    have hb : Function.Bijective (E.functor.map :
       (FundamentalGroupoid.mk (H t) ⟶ FundamentalGroupoid.mk (H t)) →
         (E.functor.obj (FundamentalGroupoid.mk (H t)) ⟶
-          E.functor.obj (FundamentalGroupoid.mk (H t))))
-    exact E.fullyFaithfulFunctor.map_bijective _ _
+          E.functor.obj (FundamentalGroupoid.mk (H t)))) :=
+      E.fullyFaithfulFunctor.map_bijective _ _
+    exact CategoryTheory.End.homEquiv.symm.bijective.comp
+      (hb.comp CategoryTheory.End.homEquiv.bijective)
   rw [heq, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact hmap.comp (bijective_fundamentalGroupMap_homeomorph
     (radialSphereHomeomorph (c := c) (r := r) hr) t)

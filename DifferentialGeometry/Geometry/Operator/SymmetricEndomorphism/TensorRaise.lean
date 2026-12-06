@@ -13,9 +13,9 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.Order.Notation
@@ -70,7 +70,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 noncomputable def symmRaiseEndoFib (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
@@ -210,7 +210,7 @@ theorem symmRaiseEndo_smooth (g : SmoothRiemannianMetric I M)
     rw [hbase] at happ
     intro b hb
     have hpb := happ b hb
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpb
     exact hpb.2
   have hsmooth := DifferentialGeometry.Geometry.Operator.metricSharp_contMDiff_total
     (I := I) g

@@ -353,7 +353,7 @@ theorem connSpeedLow_eq
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x L).toMultilinearMap =
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x R).toMultilinearMap by
     exact congrArg
-      (fun T : MultilinearMap Real (fun _ : Fin 3 => TangentSpace I x) Real => T w) h
+      (fun T : MultilinearMap (RingHom.id Real) (fun _ : Fin 3 => TangentSpace I x) Real => T w) h
   refine Module.Basis.ext_multilinear (e := fun _ : Fin 3 => b) ?_
   intro v
   change Tensor0SSpace.eval L (fun a : Fin 3 => b (v a)) =
@@ -469,7 +469,7 @@ theorem lower_connection_difference_eq_hamilton_combination [DecidableEq Idx]
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x LHS).toMultilinearMap =
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x RHS).toMultilinearMap by
     exact congrArg
-      (fun T : MultilinearMap Real (fun _ : Fin 3 => TangentSpace I x) Real => T w) h
+      (fun T : MultilinearMap (RingHom.id Real) (fun _ : Fin 3 => TangentSpace I x) Real => T w) h
   refine Module.Basis.ext_multilinear (e := fun _ : Fin 3 => b) ?_
   intro v
   change Tensor0SSpace.eval LHS (fun a : Fin 3 => b (v a)) =

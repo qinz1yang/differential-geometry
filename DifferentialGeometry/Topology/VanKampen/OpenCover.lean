@@ -134,7 +134,7 @@ theorem injective_fundamentalGroup_map_inter {X : Type*} [TopologicalSpace X] (U
       (fundamentalGroupInterToLeft U V x.1 x.2).hom) =
       FundamentalGroup.map (subsetToAmbient (U ∩ V))
         (overlapBasepoint U V x.1 x.2) := by
-    ext p
+    ext1 p
     dsimp only [fundamentalGroupLeftToAmbient, fundamentalGroupInterToLeft,
       GrpCat.Hom.hom, GrpCat.ofHom]
     simp only [CategoryTheory.ConcreteCategory.hom_ofHom]

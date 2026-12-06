@@ -4,7 +4,7 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 
 @[expose] public section

@@ -74,8 +74,8 @@ theorem exists_contMDiff_transverse_of_normalTrivialization {e : S → M}
     (normalTrivializationCovector_ne_zero I J e t ht)
   refine ⟨V, ?_, hpos, ?_, ?_⟩
   · intro x
-    apply Bundle.contMDiffAt_totalSpace.mpr
-    exact ⟨he x, (Bundle.contMDiffAt_totalSpace.mp (hV x)).2⟩
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
+    exact ⟨he x, (Bundle.contMDiffAt_totalSpace_iff.mp (hV x)).2⟩
   · intro s hs
     change V s = (0 : T s) at hs
     have hz : ν s (V s) = 0 := hs ▸ (ν s).map_zero

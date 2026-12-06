@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTr
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Topology.Morse.Defs
 public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 

@@ -398,7 +398,7 @@ theorem eq_ricci_formula_of_finrank_eq_three {V : Type*}
   have hsmul2 := fun c x y z w => isAlgCurvForm_smul_second hR c x y z w
   have hsmul3 := fun c x y z w => isAlgCurvForm_smul_third hR c x y z w
   have hsmul4 := fun c x y z w => isAlgCurvForm_smul_fourth hR c x y z w
-  let Rm : MultilinearMap Real (fun _ : Fin 4 => V) Real :=
+  let Rm : MultilinearMap (RingHom.id Real) (fun _ : Fin 4 => V) Real :=
     MultilinearMap.mk' (fun m => R (m 0) (m 1) (m 2) (m 3))
       (by
         intro m i x y
@@ -449,7 +449,7 @@ theorem eq_ricci_formula_of_finrank_eq_three {V : Type*}
         apply Finset.sum_congr rfl
         intro l _
         ring
-  let Ricm : MultilinearMap Real (fun _ : Fin 2 => V) Real :=
+  let Ricm : MultilinearMap (RingHom.id Real) (fun _ : Fin 2 => V) Real :=
     MultilinearMap.mk' (fun m => Ric (m 0) (m 1))
       (by
         intro m i x y

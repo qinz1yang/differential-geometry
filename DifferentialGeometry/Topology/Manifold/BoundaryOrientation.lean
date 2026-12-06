@@ -97,7 +97,7 @@ private theorem normalFirstContraction_reflect (e : (ℝ × F) ≃ₗ[ℝ] E)
   ext v
   simp only [normalFirstContraction_apply, Topology.Manifold.normalFirstReflection, LinearEquiv.trans_apply,
     LinearEquiv.prodCongr_apply, LinearEquiv.neg_apply, LinearEquiv.refl_apply, neg_zero,
-    AlternatingMap.neg_apply]
+    neg_apply]
   change form.curryLeft (e (-1, 0)) (fun i => e (0, v i)) =
     -(form.curryLeft (e (1, 0)) (fun i => e (0, v i)))
   have he : e (-1, 0) = -e (1, 0) := by

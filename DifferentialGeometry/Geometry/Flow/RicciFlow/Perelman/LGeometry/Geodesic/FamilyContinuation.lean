@@ -325,7 +325,7 @@ theorem exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
       exact lRegularizedData_congr G T q hgerm (hαgeo z (hUV hz) q ⟨hqK.1, hq.2⟩)
     · have hgeo := (show IsLRegularizedGeodesicOn S T (fun x => θ (z, x)) (L ∩ Ioo c w) from
           fun x hx => hθgeo z hz x hx.1).comp_of_localPullMetric (S' := G) hg
-          (fun x hx => hmetric x hx.2) (fun x hx _ => hclock x hx.2) (fun x hx => by
+          (fun x hx => by exact hmetric x hx.2) (fun x hx _ => by exact hclock x hx.2) (fun x hx => by
             filter_upwards [hL.mem_nhds hx.1] with v hv
             exact (hθgeo z hz v hv).2.1)
       have hgerm : (fun x => δ (z, x)) =ᶠ[𝓝 q] (fun x => g (θ (z, x))) := by

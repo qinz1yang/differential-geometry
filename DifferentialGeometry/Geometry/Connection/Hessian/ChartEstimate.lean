@@ -103,7 +103,7 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
   have hdF : DifferentiableAt ℝ (fderiv ℝ F) (ψ x) :=
     (hFc.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   rw [(CovariantDerivative.trivial I M ℝ).hessian_apply_of_contMDiffAt inferInstance
     (leviCivitaConnection g) hσ (mdifferentiableAt_chartConstField hx w) X]
   simp only [CovariantDerivative.trivial_apply]

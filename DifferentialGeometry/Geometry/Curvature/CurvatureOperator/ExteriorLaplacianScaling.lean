@@ -103,7 +103,7 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
     apply ContinuousLinearMap.ext
     intro X
     exact exteriorPower_apply_congr C D (fun σ hσ => hDC σ y hσ) 2 σ X hσ
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι y).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using

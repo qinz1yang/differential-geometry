@@ -280,7 +280,7 @@ theorem lipschitzOnWith_inv_max_of_piecewise_quadratic_deriv_bound
       dist ((max q (r u))⁻¹) ((max q (r v))⁻¹) ≤ C * dist u v := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro u v hau huv hvb hcard
       by_cases hbr : ∃ c ∈ breaks, u < c ∧ c < v
       · obtain ⟨c, hcB, huc, hcv⟩ := hbr

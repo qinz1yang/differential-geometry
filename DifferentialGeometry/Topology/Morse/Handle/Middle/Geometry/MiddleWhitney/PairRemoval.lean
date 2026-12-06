@@ -118,7 +118,8 @@ theorem exists_whitney_filling (h6 : 6 ≤ n) (B : BlockConfig I f a b ℓ)
           nlinarith
     · rintro ⟨h1, h2⟩
       have hO : IsOpen {z : EuclideanSpace ℝ (Fin 2) | r / 2 < z.ofLp 1 ∧ ‖z‖ < R} := by
-        refine IsOpen.inter ?_ ?_
+        refine IsOpen.inter (s := {z : EuclideanSpace ℝ (Fin 2) | r / 2 < z.ofLp 1})
+          (t := {z | ‖z‖ < R}) ?_ ?_
         · exact isOpen_lt continuous_const
             ((continuous_apply 1).comp (PiLp.continuous_ofLp 2 _))
         · exact isOpen_lt continuous_norm continuous_const

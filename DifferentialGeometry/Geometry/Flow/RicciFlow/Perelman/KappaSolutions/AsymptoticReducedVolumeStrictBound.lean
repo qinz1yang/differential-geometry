@@ -19,7 +19,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.CompleteLattice.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -62,7 +62,7 @@ theorem asymptoticReducedVolume_lt_one_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     {b : ℝ} (hb : b < 0) :
     asymptoticReducedVolume F.S b p < 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   obtain ⟨t, htb, ht, y, hy⟩ := hF.exists_rmNormSq_ne_zero_before b
   have hsqrt : 0 < Real.sqrt (F.rmNormSq (I := I) t y) := by

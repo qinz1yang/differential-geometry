@@ -116,7 +116,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 lemma hasGeodesicAt_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     HasGeodesicAt (I := I) g p v 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨f, hf0, hf⟩ :=
     exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
       (I := I.tangent) (M := TangentBundle I M)

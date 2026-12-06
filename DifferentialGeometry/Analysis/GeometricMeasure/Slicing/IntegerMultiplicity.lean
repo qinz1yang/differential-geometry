@@ -171,7 +171,7 @@ private theorem chart_preimage_null : ∀ (P n : ℕ) (Φ : EuclideanSpace ℝ (
     rintro w ⟨hw, hwZ⟩
     exact ⟨Φ w, ⟨⟨w, hw, rfl⟩, hwZ⟩, hleft hw⟩
   have himg : (μHE[n] : Measure (EuclideanSpace ℝ (Fin n))) (Ψ '' (Φ '' Ω ∩ Z)) = 0 := by
-    have h1 := (hlip.mono fun _ hy => hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
+    have h1 := (hlip.mono fun _ hy => by exact hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
     have h2 : (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (Φ '' Ω ∩ Z) = 0 :=
       measure_mono_null (fun _ hy => hy.2) hZ
     rw [h2, mul_zero] at h1
@@ -268,11 +268,11 @@ private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M :
       simp
     rw [hL] at hCA
     have hmeas : AEMeasurable (fun x => ‖G x‖ₑ * (f ⁻¹' {c}).indicator 1 x) (μ.restrict M) :=
-      (hG.enorm.mul (measurable_one.indicator hmc)).aemeasurable
+      (hG.eNorm.mul (measurable_one.indicator hmc)).aemeasurable
     have h0 := (lintegral_eq_zero_iff' hmeas).1 hCA.symm
     filter_upwards [h0] with x hx hfx
     have hxc : x ∈ f ⁻¹' {c} := hfx
-    simp only [Pi.zero_apply, indicator_of_mem hxc, Pi.one_apply, mul_one, enorm_eq_zero] at hx
+    simp only [Pi.zero_apply, indicator_of_mem hxc, Pi.one_apply, mul_one, eNorm_eq_zero] at hx
     exact hx
   · intro Z hZM hZ
     have hZ'm : MeasurableSet (toMeasurable μ Z) := measurableSet_toMeasurable μ Z
@@ -583,7 +583,7 @@ private theorem signed_coarea :
       unfold HasFiniteIntegral
       have : (fun x => ‖g x‖ₑ) = fun x => ENNReal.ofReal (g x) + ENNReal.ofReal (-g x) := by
         funext x
-        rw [Real.enorm_eq_ofReal_abs]
+        rw [Real.eNorm_eq_ofReal_abs]
         rcases le_total 0 (g x) with h | h
         · rw [abs_of_nonneg h, ENNReal.ofReal_of_nonpos (by linarith : -g x ≤ 0), add_zero]
         · rw [abs_of_nonpos h, ENNReal.ofReal_of_nonpos h, zero_add]

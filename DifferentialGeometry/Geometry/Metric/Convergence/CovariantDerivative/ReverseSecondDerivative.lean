@@ -20,9 +20,9 @@ import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Order.Nat
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic

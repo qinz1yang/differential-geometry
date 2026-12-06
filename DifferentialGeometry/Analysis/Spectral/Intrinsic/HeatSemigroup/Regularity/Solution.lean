@@ -4168,7 +4168,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
           ← MeasureTheory.integral_Icc_eq_integral_Ioc]
         refine MeasureTheory.setIntegral_mono_set hcont_sq.integrableOn_Icc ?_ ?_
         · filter_upwards with x; positivity
-        · exact LE.le.eventuallyLE (Set.Icc_subset_Icc le_rfl ht.2)
+        · exact LE.le.eventuallySubset (Set.Icc_subset_Icc le_rfl ht.2)
       have hbig : tensorSobolevWeight (I := I) (M := M) i c *
           ∫ s in (0 : ℝ)..d₂F, (f i s) ^ 2 ≤ d₂F * B i := by
         have hi_lhs : IntervalIntegrable
@@ -4473,7 +4473,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
           ← MeasureTheory.integral_Icc_eq_integral_Ioc]
         refine MeasureTheory.setIntegral_mono_set hcont_sq.integrableOn_Icc ?_ ?_
         · filter_upwards with x; positivity
-        · exact LE.le.eventuallyLE (Set.Icc_subset_Icc le_rfl ht.2)
+        · exact LE.le.eventuallySubset (Set.Icc_subset_Icc le_rfl ht.2)
       have hbig : tensorSobolevWeight (I := I) (M := M) i c *
           ∫ s in (0 : ℝ)..T, (f i s) ^ 2 ≤ T * B i := by
         have hi_lhs : IntervalIntegrable

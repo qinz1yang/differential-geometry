@@ -52,19 +52,19 @@ theorem mollifier_tendsto_lintegral_of_integrable
       have h1 := ofReal_integral_eq_lintegral_ofReal hρ (Eventually.of_forall (hρn j))
       rw [hρi j, ENNReal.ofReal_one] at h1
       rw [h1]
-      exact lintegral_congr fun t ↦ Real.enorm_eq_ofReal (hρn j t)
+      exact lintegral_congr fun t ↦ Real.eNorm_eq_ofReal (hρn j t)
     calc ∫⁻ x, ‖convolution (ρ j) G (ContinuousLinearMap.lsmul ℝ ℝ) volume x‖ₑ
         ≤ ∫⁻ x, ∫⁻ t, ‖ContinuousLinearMap.lsmul ℝ ℝ (ρ j t) (G (x - t))‖ₑ :=
-          lintegral_mono fun x ↦ enorm_integral_le_lintegral_enorm _
+          lintegral_mono fun x ↦ eNorm_integral_le_lintegral_eNorm _
       _ = ∫⁻ t, ∫⁻ x, ‖ContinuousLinearMap.lsmul ℝ ℝ (ρ j t) (G (x - t))‖ₑ :=
-          lintegral_lintegral_swap hmeas.enorm
+          lintegral_lintegral_swap hmeas.eNorm
       _ = ∫⁻ t, ‖ρ j t‖ₑ * ∫⁻ x, ‖G x‖ₑ := by
           refine lintegral_congr fun t ↦ ?_
-          simp only [ContinuousLinearMap.lsmul_apply, smul_eq_mul, enorm_mul]
-          rw [lintegral_const_mul' _ _ enorm_ne_top]
+          simp only [ContinuousLinearMap.lsmul_apply, smul_eq_mul, eNorm_mul]
+          rw [lintegral_const_mul' _ _ eNorm_ne_top]
           congr 1
           exact lintegral_sub_right_eq_self (fun x ↦ ‖G x‖ₑ) t
-      _ = (∫⁻ t, ‖ρ j t‖ₑ) * ∫⁻ x, ‖G x‖ₑ := lintegral_mul_const'' _ hρ.aestronglyMeasurable.enorm
+      _ = (∫⁻ t, ‖ρ j t‖ₑ) * ∫⁻ x, ‖G x‖ₑ := lintegral_mul_const'' _ hρ.aestronglyMeasurable.eNorm
       _ = ∫⁻ x, ‖G x‖ₑ := by rw [hρ1, one_mul]
   have hcc : ∀ g : EuclideanSpace ℝ (Fin n) → ℝ, Continuous g → HasCompactSupport g →
       Tendsto (fun j ↦ ∫⁻ x,
@@ -122,7 +122,7 @@ theorem mollifier_tendsto_lintegral_of_integrable
           · have htb : ‖t‖ < σ j := mem_ball_zero_iff.1 (hρs j ht)
             have hxt : ‖x‖ - ‖t‖ ≤ ‖x - t‖ := norm_sub_norm_le x t
             rw [hgR (x - t) (by linarith), mul_zero]
-        rw [hconv, hgR x (by linarith), sub_zero, enorm_zero]
+        rw [hconv, hgR x (by linarith), sub_zero, eNorm_zero]
     calc ∫⁻ x, ‖convolution (ρ j) g (ContinuousLinearMap.lsmul ℝ ℝ) volume x - g x‖ₑ
         ≤ ∫⁻ x, S.indicator (fun _ ↦ ENNReal.ofReal ε') x := lintegral_mono hpt
       _ = ENNReal.ofReal ε' * volume S := lintegral_indicator_const hSm _
@@ -190,7 +190,7 @@ theorem mollifier_tendsto_lintegral_of_integrable
   have hg_int : Integrable g volume := hg_cont.integrable_of_hasCompactSupport hg_supp
   have hFg : Integrable (fun x ↦ F x - g x) volume := hF.sub hg_int
   have hg_close : ∫⁻ x, ‖F x - g x‖ₑ ≤ δ := by
-    rwa [eLpNorm_one_eq_lintegral_enorm (hF.aestronglyMeasurable.sub hg_int.aestronglyMeasurable)]
+    rwa [eLpNorm_one_eq_lintegral_eNorm (hF.aestronglyMeasurable.sub hg_int.aestronglyMeasurable)]
       at hgF
   filter_upwards [(ENNReal.tendsto_nhds_zero.1 (hcc g hg_cont hg_supp)) δ hδpos] with j hj
   have hρcs : HasCompactSupport (ρ j) :=
@@ -218,16 +218,16 @@ theorem mollifier_tendsto_lintegral_of_integrable
     set b := convolution (ρ j) g (ContinuousLinearMap.lsmul ℝ ℝ) volume x
     have : a + b - F x = a + ((b - g x) + -(F x - g x)) := by ring
     rw [this]
-    refine (enorm_add_le _ _).trans ?_
+    refine (eNorm_add_le _ _).trans ?_
     gcongr
-    refine (enorm_add_le _ _).trans ?_
-    rw [enorm_neg]
+    refine (eNorm_add_le _ _).trans ?_
+    rw [eNorm_neg]
   have hcontg : Continuous (convolution (ρ j) g (ContinuousLinearMap.lsmul ℝ ℝ) volume) :=
     hρcs.continuous_convolution_left _ (hρc j) hg_int.locallyIntegrable
-  have hm1 : AEMeasurable (fun x ↦ ‖F x - g x‖ₑ) volume := hFg.aestronglyMeasurable.enorm
+  have hm1 : AEMeasurable (fun x ↦ ‖F x - g x‖ₑ) volume := hFg.aestronglyMeasurable.eNorm
   have hm2 : AEMeasurable
       (fun x ↦ ‖convolution (ρ j) g (ContinuousLinearMap.lsmul ℝ ℝ) volume x - g x‖ₑ) volume :=
-    (hcontg.sub hg_cont).measurable.enorm.aemeasurable
+    (hcontg.sub hg_cont).measurable.eNorm.aemeasurable
   have hm3 : AEMeasurable
       (fun x ↦ ‖convolution (ρ j) g (ContinuousLinearMap.lsmul ℝ ℝ) volume x - g x‖ₑ + ‖F x - g x‖ₑ)
       volume :=
@@ -897,7 +897,7 @@ theorem lintegral_norm_fderiv_mollifier_le_variationOn
     exact integral_mollifier_mul_divergence_le_variationOn hW hu hρ.continuous hρ0 hρs hρ1
       hg hgc hg1 fun y hy ↦ hgO hy
   have hmeas : Measurable fun x ↦ ‖fderiv ℝ w x‖ₑ :=
-    (hw.continuous_fderiv two_ne_zero).enorm.measurable
+    (hw.continuous_fderiv two_ne_zero).eNorm.measurable
   calc ∫⁻ x in K, ‖fderiv ℝ w x‖ₑ ≤ ∫⁻ x in O, ‖fderiv ℝ w x‖ₑ := lintegral_mono_set hKO
     _ ≤ variationOn u W :=
       lintegral_open_le_of_compact hO hmeas
@@ -1030,7 +1030,7 @@ private theorem lintegral_enorm_mul_fderiv_le_variationOn
     · intro x hx
       rw [image_eq_zero_of_notMem_tsupport fun h ↦ hx (hφU h), mul_zero]
   have hA : ENNReal.ofReal a = ∫⁻ x in U, ‖u x‖ₑ := by
-    rw [ha_def, ← ofReal_integral_norm_eq_lintegral_enorm hu.integrableOn]
+    rw [ha_def, ← ofReal_integral_norm_eq_lintegral_eNorm hu.integrableOn]
     simp only [Real.norm_eq_abs]
   have hreal : r * ∫ x, |u x| * ‖fderiv ℝ φ x‖ ≤ n * a + R * b := by
     rw [hb]
@@ -1235,12 +1235,12 @@ theorem variationOn_abs_le
               · rw [← ofReal_norm, ← ENNReal.ofReal_one]
                 exact ENNReal.ofReal_le_ofReal (hg1 x)
           _ = ‖fderiv ℝ (w j) x‖ₑ := mul_one _
-      · rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport hx, map_zero, enorm_zero]
+      · rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport hx, map_zero, eNorm_zero]
     rw [integral_mul_euclideanDivergence_eq_neg_integral_fderiv hF1 hΛ g.hasCompactSupport]
     calc ENNReal.ofReal (-∫ x, fderiv ℝ (F j) x (g x))
-        ≤ ‖-∫ x, fderiv ℝ (F j) x (g x)‖ₑ := Real.ofReal_le_enorm _
-      _ = ‖∫ x, fderiv ℝ (F j) x (g x)‖ₑ := enorm_neg _
-      _ ≤ ∫⁻ x, ‖fderiv ℝ (F j) x (g x)‖ₑ := enorm_integral_le_lintegral_enorm _
+        ≤ ‖-∫ x, fderiv ℝ (F j) x (g x)‖ₑ := Real.ofReal_le_eNorm _
+      _ = ‖∫ x, fderiv ℝ (F j) x (g x)‖ₑ := eNorm_neg _
+      _ ≤ ∫⁻ x, ‖fderiv ℝ (F j) x (g x)‖ₑ := eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ x, S.indicator (fun x ↦ ‖fderiv ℝ (w j) x‖ₑ) x := lintegral_mono hpt
       _ = ∫⁻ x in S, ‖fderiv ℝ (w j) x‖ₑ := lintegral_indicator hSmeas _
       _ ≤ ∫⁻ x in V, ‖fderiv ℝ (w j) x‖ₑ := lintegral_mono_set hSV
@@ -1269,7 +1269,7 @@ theorem variationOn_abs_le
       (fun _ ↦ zero_le) fun j ↦ ?_
     have hpt : ∀ x ∈ V, ‖F j x - |u x|‖ₑ ≤ ENNReal.ofReal (η j) + ‖w j x - V'.indicator u x‖ₑ := by
       intro x hx
-      rw [indicator_of_mem (hVV' hx) u, Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs,
+      rw [indicator_of_mem (hVV' hx) u, Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs,
         ← ENNReal.ofReal_add (hηpos j).le (abs_nonneg _)]
       refine ENNReal.ofReal_le_ofReal ((abs_sub_le _ (|w j x|) _).trans (add_le_add ?_ ?_))
       · exact (hF j).2.2 x

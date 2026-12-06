@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

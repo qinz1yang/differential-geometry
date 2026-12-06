@@ -1436,8 +1436,9 @@ theorem no_ball_of_tube_point (hS : StageSetup D₀ crit₁ ε) {E : GradientLik
   · intro p' hp' hfm hfq' s hs hmem'
     have hp'₁ : p' ∈ crit₁ := hS.hmid p' hp' m₀ hm₀₁ q' hq'₁ hfm hfq'
     have hp'A : p' ∈ A := Finset.mem_filter.2 ⟨hp'₁, by linarith [hm₀max q hqA], hfq', s, hs.1,
-      hp', image_mono (fun z (hz : morseNorm n z < _) => show morseNorm n z < ρ by
-        rw [hE2 p' hp'] at hz; linarith) hmem'⟩
+      hp', image_mono (s := {z | morseNorm n z < (E.chart p' hp').r₀}) (fun z hz => Set.mem_ofPred.2
+        (by have hz : morseNorm n z < (E.chart p' hp').r₀ := hz; rw [hE2 p' hp'] at hz; linarith))
+        hmem'⟩
     exact absurd (hm₀max p' hp'A) (not_le.2 hfm)
   · have : 2 * ρ / 2 = ρ := by ring
     rw [this]; exact hmem₀
@@ -1512,11 +1513,11 @@ theorem exists_allPairs_of_setup (hS : StageSetup D₀ crit₁ ε) :
       have h1 := flow_mem_of_negPart_eq_zero (D := E) hq hyrm hu0' ht
       have h2 : E.flow (-t) ((E.chart q hq).χ y) ∈
           (E.chart q hq).χ '' Metric.ball 0 (E.chart q hq).R' :=
-        image_mono (fun z hz => (E.chart q hq).mem_ball_of_le (hz.1.trans hyR)) h1
+        image_mono (fun z hz => by exact (E.chart q hq).mem_ball_of_le (hz.1.trans hyR)) h1
       have h3 : E.flow (-t) ((E.chart q hq).χ y) ∈
           (E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R' :=
-        image_mono (fun z (hz : morseNorm n z < ρ) =>
-          (E.chart p hp).mem_ball_of_le (hz.le.trans hρR')) hx
+        image_mono (s := {z | morseNorm n z < ρ}) (fun z hz =>
+          (E.chart p hp).mem_ball_of_le ((Set.mem_ofPred.1 hz).le.trans hρR')) hx
       exact Set.disjoint_left.1 (E.disjoint q hq p hp (Ne.symm hpq)) h2 h3
     obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ := exists_exit_desc (D := E) hf hq hε (y := y)
       (by rw [hrmq]; linarith) hu (by rw [hnfy]; linarith [hfx.1])
@@ -1679,8 +1680,8 @@ theorem leftSphere_direct (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientL
       linarith
     · have h1 := flow_mem_of_posPart_eq_zero (D := D) hq hyrm hy.1 hT0.le
       have h2 : D.flow T ((D.chart q hq).χ y) ∈ (D.chart q hq).χ '' Metric.ball 0 (D.chart q hq).R' :=
-        image_mono (fun w hw => (D.chart q hq).mem_ball_of_le
-          (hw.1.trans (hyrm.le.trans (D.hrm q hq).2))) h1
+        image_mono (fun w hw => by
+          exact (D.chart q hq).mem_ball_of_le (hw.1.trans (hyrm.le.trans (D.hrm q hq).2))) h1
       have h3 : D.flow T ((D.chart q hq).χ y) ∈ (D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R' := by
         rw [← hzT]
         exact ⟨z, (D.chart r hr).mem_ball_of_le hrR, rfl⟩
@@ -1700,7 +1701,7 @@ theorem leftSphere_direct (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientL
       obtain ⟨T', hT'⟩ := captured_eventually_small hcap hr'
       have := hT' (max T' 0) (le_max_left _ _)
       exact harm r hr q hq hk1 hk (hfr) _ ⟨y, hy, rfl⟩ (max T' 0) (le_max_right _ _)
-        (image_mono (fun w hw => hw.1) this)
+        (image_mono (fun w hw => by exact hw.1) this)
     · exfalso
       have := hidx q hq r hr (by rw [hk]; exact hk2)
       linarith

@@ -13,7 +13,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -100,7 +100,7 @@ theorem intrinsicGeodesic_inverse_isGeodesicAt
     (p : M) (v : TangentSpace I p) {t : ℝ}
     (ht : intrinsicGeodesic g hNorm p v t ∈ j.target) :
     IsGeodesicAt h (fun s => j.symm (intrinsicGeodesic g hNorm p v s)) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact isGeodesicAt_map_of_local_isometry_on g h j.open_target
     (fun y => j.symm.isLocalDiffeomorphAt I I ∞ y.property)
     (metric_identity_of_partialDiffeomorph_inverse h g j hmetric) ht

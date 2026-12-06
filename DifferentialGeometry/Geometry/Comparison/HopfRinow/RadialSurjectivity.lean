@@ -353,7 +353,7 @@ lemma mfderiv_geodesic_zero_eq_initial_velocity
     refine ⟨J ∩ (fun t => (f t).proj) ⁻¹' (chartAt H p).source,
       inter_mem (hJ.mem_nhds h0J) hsrc, ?_⟩
     apply (isMIntegralCurveOn_geodesicVectorFieldChart_iff (I := I) g p
-      (fun _ ht => ht.2)).mpr
+      (fun _ ht => by exact ht.2)).mpr
     exact hf.mono inter_subset_left
   have hvel := hf_chart.mfderiv_proj_one (I := I) hsrc0
   have hfun : (fun t => (f t).proj) = γ := funext hproj

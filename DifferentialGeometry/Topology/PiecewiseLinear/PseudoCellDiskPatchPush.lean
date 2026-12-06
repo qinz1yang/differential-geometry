@@ -108,8 +108,8 @@ theorem IsPseudoCell.exists_disk_push_of_coincident_patch {Ec Eint Ebd Γ D T Ω
   have hDO : D ⊆ O := fun x hx =>
     ⟨⟨mem_interior_iff_mem_nhds.mpr (hNnhds' x hx), hDV hx⟩,
       disjoint_left.mp hDΔ₁ hx⟩
-  have hOV : O ⊆ V := inter_subset_left.trans inter_subset_right
-  have hON : O ⊆ N := (inter_subset_left.trans inter_subset_left).trans interior_subset
+  have hOV : O ⊆ V := sdiff_subset.trans inter_subset_right
+  have hON : O ⊆ N := (sdiff_subset.trans inter_subset_left).trans interior_subset
   have hfrontO : O ∩ Ec = O ∩ frontier B.space := by
     rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim B
       hB.isCombinatorialManifoldWithBoundary, hfront]

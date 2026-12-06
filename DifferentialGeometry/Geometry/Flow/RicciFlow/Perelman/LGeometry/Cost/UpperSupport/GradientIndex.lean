@@ -311,7 +311,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
         (fun s : Real ↦
           (TotalSpace.mk' EM (E := (TangentSpace IM : MM → Type _))
             (beta s) (Wb s) : TangentBundle IM MM)) Omega' := by
-      apply (hW.mono (fun s hs ↦ hs.2)).congr
+      apply (hW.mono (fun s hs ↦ by exact hs.2)).congr
       intro s hs
       have heq : beta s = gamma s := hcenterEq hs.1
       change (TotalSpace.mk' EM (beta s) (Wb s) : TangentBundle IM MM) =

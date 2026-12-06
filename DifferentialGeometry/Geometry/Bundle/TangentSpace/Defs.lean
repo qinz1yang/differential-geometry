@@ -18,6 +18,9 @@ instance instFiniteDimensionalTangentSpace [FiniteDimensional 𝕜 E] (x : M) :
     FiniteDimensional 𝕜 (TangentSpace I x) :=
   inferInstanceAs (FiniteDimensional 𝕜 E)
 
+instance instIsNormableSpaceTangentSpace (x : M) : IsNormableSpace 𝕜 (TangentSpace I x) :=
+  inferInstanceAs (IsNormableSpace 𝕜 E)
+
 def tangentSpaceModelContinuousLinearEquiv (x : M) : TangentSpace I x ≃L[𝕜] E := by
   unfold TangentSpace
   exact ContinuousLinearEquiv.refl 𝕜 E

@@ -175,7 +175,7 @@ theorem metricFrameComp_jointContMDiffOn_of_chartGram
     hψ hv hw
   intro p hp
   have hpx := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [NeZero (Module.finrank ℝ E)] in

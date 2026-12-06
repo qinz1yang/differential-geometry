@@ -69,7 +69,7 @@ theorem exists_nonvanishing_path {s : ℕ} (hs : 2 ≤ s) {t₀ t₁ δ : ℝ} (
     refine ContinuousOn.union_of_isClosed
       (ContinuousOn.union_of_isClosed ?_ ?_ isClosed_Icc isClosed_Icc) ?_
       (isClosed_Icc.union isClosed_Icc) isClosed_Icc
-    · refine (he₁.mono (fun t ht => ⟨ht.1, ht.2⟩)).congr ?_
+    · refine (he₁.mono (fun t ht => by exact ⟨ht.1, ht.2⟩)).congr ?_
       intro t ht
       simp only [ite_eq_left ht.2]
     · refine hgc.continuousOn.congr ?_
@@ -78,7 +78,7 @@ theorem exists_nonvanishing_path {s : ℕ} (hs : 2 ≤ s) {t₀ t₁ δ : ℝ} (
       · subst h
         simp only [le_refl, ite_true, hga]
       · simp only [ite_eq_right (not_le.mpr h), ite_eq_left ht.2]
-    · refine (he₂.mono (fun t ht => ⟨ht.1, ht.2⟩)).congr ?_
+    · refine (he₂.mono (fun t ht => by exact ⟨ht.1, ht.2⟩)).congr ?_
       intro t ht
       rcases eq_or_lt_of_le ht.1 with h | h
       · subst h

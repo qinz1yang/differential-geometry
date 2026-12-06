@@ -20,7 +20,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -75,7 +75,7 @@ theorem contMDiffOn_geodesicFlow (hr : 1 ≤ r) :
 omit [T2Space M] in
 theorem mem_geodesicFlowDomain_zero (hr : 1 ≤ r) (p : TangentBundle I M) :
     (p, 0) ∈ g.geodesicFlowDomain := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact zero_mem_maximalIntegralCurveInterval
     (g.contMDiff_geodesicSpray.of_le (by exact_mod_cast hr)).contMDiffAt
 
@@ -132,10 +132,10 @@ theorem hasDerivAt_geodesicFlow_chart
     (hq : (g.geodesicFlow p t).proj ∈ (chartAt H q.proj).source) :
     HasDerivAt (fun s => extChartAt I.tangent q (g.geodesicFlow p s))
       (DifferentialGeometry.MetricKoszul.metricSpray
-        (fun x => (g.inner ((extChartAt I q.proj).symm x) :
-          E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-          (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E))
+        (fun x => (by exact g.inner ((extChartAt I q.proj).symm x) :
+          E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E) (F'' := E)
+          (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)
+            (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E))
         (extChartAt I.tangent q (g.geodesicFlow p t))) t := by
   have hqT : g.geodesicFlow p t ∈ (chartAt (ModelProd H E) q).source := by
     simpa only [TangentBundle.mem_chart_source_iff] using hq

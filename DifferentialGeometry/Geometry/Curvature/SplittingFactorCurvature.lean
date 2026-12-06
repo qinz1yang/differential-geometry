@@ -38,8 +38,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
@@ -77,16 +77,20 @@ omit [FiniteDimensional ℝ V] [I.Boundaryless] [J.Boundaryless] [IsManifold I 3
 theorem chartCoefficient_properties
     (h : ContMDiffRiemannianMetric J m E (TangentSpace J : N → Type _)) (hm : (2 : ℕ∞ω) ≤ m)
     (ψ : PartialDiffeomorph 𝓘(ℝ, E) J E N 3) :
-    ContDiffOn ℝ 2 (fun z => (h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-        (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)) ψ.source ∧
+    ContDiffOn ℝ 2 (fun z => (by exact h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
+        (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)) ψ.source ∧
       (∀ z ∈ ψ.source, ∀ u v : E,
-        (h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
-          (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) u v =
-        (h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
-          (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) v u) ∧
+        (by exact h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+          (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
+          (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) u v =
+        (by exact h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+          (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
+          (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) v u) ∧
       ∀ z ∈ ψ.source, IsCoercive
-        ((h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
-          (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)) := by
+        ((by exact h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+          (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
+          (by exact mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)) := by
   refine ⟨h.contDiffOn_pullback_inner hm (by norm_num) ψ.open_source ψ.contMDiffOn, ?_, ?_⟩
   · intro z hz u v
     exact h.symm (ψ z) _ _
@@ -94,14 +98,13 @@ theorem chartCoefficient_properties
     obtain ⟨L, hL⟩ := (ψ.isLocalDiffeomorphAt _ _ _ hz).isInvertible_mfderiv (by norm_num)
     apply ContinuousLinearMap.isCoercive_of_posDef
     intro v hv
-    simp only [ContinuousLinearMap.bilinearComp_apply]
     apply h.pos
     intro h0
     apply hv
     have hLv : L v = 0 := by
       rw [← ContinuousLinearEquiv.coe_coe, hL]
       exact h0
-    simpa using congrArg L.symm hLv
+    exact L.injective (hLv.trans (map_zero L).symm)
 
 theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross
     (g : ContMDiffRiemannianMetric I n V (TangentSpace I : M → Type _))

@@ -49,7 +49,7 @@ theorem exists_bentDisk_centeredPrism {D A V : Set E3} {q : (Fin 3 → ℝ) → 
   have hIsub : J ×ˢ Icc (0 : ℝ) (1 / 2) ⊆ J ×ˢ Icc (0 : ℝ) 1 :=
     prod_mono Subset.rfl (Icc_subset_Icc le_rfl (by norm_num))
   have hρh := hρ.restrict hIpoly hIsub
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hAh : ρ '' (J ×ˢ Icc (0 : ℝ) (1 / 2)) ∩ D = J := by
     apply Subset.antisymm
     · exact (inter_subset_inter_left _ ((image_mono hIsub).trans hρ.image_eq.subset)).trans
@@ -430,7 +430,7 @@ theorem exists_bentDisk_wedgeSide {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ)
   obtain ⟨E₁, β, prism, b, hE₁, hβ, hPc, hPi, hPV, hPn, hPcen, hbm, hbpa, hbβ, hPpl⟩ :=
     exists_bentDisk_centeredPrism hq hρ hρ0 hAD hV₀ hDAV
   set Bh := D ∪ ρ '' (J ×ˢ Icc (0 : ℝ) (1 / 2)) with hBhdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hJBh : J ⊆ Bh := hJD.trans subset_union_left
   have hpre : ∀ z ∈ Bh, ∃ x ∈ E₁, β x = z := fun z hz => by
     rw [← hβ.image_eq] at hz
@@ -597,7 +597,7 @@ theorem exists_bentDisk_wedgeSide {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ)
   have hfc : ContinuousOn (fun w : EuclideanSpace ℝ (Fin 2) × ℝ => prism (b w.1, σ * w.2))
       (E₁ ×ˢ Icc (-1 : ℝ) 1) := by
     refine hPc.comp ((hbpa.continuousOn.comp continuous_fst.continuousOn
-      fun w hw => hw.1).prodMk (continuous_const.mul continuous_snd).continuousOn) ?_
+      fun w hw => by exact hw.1).prodMk (continuous_const.mul continuous_snd).continuousOn) ?_
     rintro ⟨x, t⟩ ⟨hx, ht⟩
     refine ⟨hbm hx, ?_⟩
     rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith [ht.1, ht.2]
@@ -667,7 +667,7 @@ theorem exists_wedgeLift {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ) → E3}
   have hIsub : J ×ˢ Icc (0 : ℝ) (1 / 2) ⊆ J ×ˢ Icc (0 : ℝ) 1 :=
     prod_mono Subset.rfl (Icc_subset_Icc le_rfl (by norm_num))
   have hρh := hρ.restrict (hJpoly.prod isHPolytope_Icc.isPolyhedron) hIsub
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hAh : ρ '' (J ×ˢ Icc (0 : ℝ) (1 / 2)) ∩ D = J := by
     apply Subset.antisymm
     · exact (inter_subset_inter_left _ ((image_mono hIsub).trans hρ.image_eq.subset)).trans
@@ -686,7 +686,7 @@ theorem exists_wedgeLift {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ) → E3}
   set N := prism '' (Δ ×ˢ Icc (-1 : ℝ) 1) with hNdef
   have hfc : ContinuousOn (fun w : EuclideanSpace ℝ (Fin 2) × ℝ => prism (b w.1, w.2))
       (E₁ ×ˢ Icc (-1 : ℝ) 1) := by
-    refine hPc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => hw.1).prodMk
+    refine hPc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => by exact hw.1).prodMk
       continuous_snd.continuousOn) ?_
     rintro ⟨x, t⟩ ⟨hx, ht⟩
     exact ⟨hbm hx, ht⟩
@@ -707,7 +707,7 @@ theorem exists_wedgeLift {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ) → E3}
   have hconn : IsPreconnected ((fun w : EuclideanSpace ℝ (Fin 2) × ℝ => prism (b w.1, σ * w.2)) ''
       (E₁ ×ˢ Ioc (0 : ℝ) s₀)) := by
     refine ((hE₁.isConnected.isPreconnected).prod isPreconnected_Ioc).image _ ?_
-    refine hPc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => hw.1).prodMk
+    refine hPc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => by exact hw.1).prodMk
       (continuous_const.mul continuous_snd).continuousOn) ?_
     rintro ⟨x, t⟩ ⟨hx, ht⟩
     refine ⟨hbm hx, ?_⟩

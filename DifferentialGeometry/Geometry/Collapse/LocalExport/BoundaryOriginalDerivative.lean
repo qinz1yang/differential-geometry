@@ -80,9 +80,9 @@ theorem norm_mvfderiv_boundaryAugmentedMap_le {n : WithTop ℕ∞} (hn : n ≠ 0
         x hF
     have hpi : ContMDiffAt I 𝓘(ℝ, ∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) n
         (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed (Bk b p))) x := by
-      refine contMDiffAt_pi_space.2 fun t => ?_
+      refine contMDiffAt_pi_module_iff.2 fun t => ?_
       rcases t with i | b
-      · exact contMDiffAt_pi_space.1 hFpi i
+      · exact contMDiffAt_pi_module_iff.1 hFpi i
       · exact planeBlockEmbed.contMDiff.contMDiffAt.comp x (hB b)
     exact ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
       (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.contMDiffAt.comp

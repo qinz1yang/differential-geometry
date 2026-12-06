@@ -316,7 +316,7 @@ private theorem graph_measure_closedBall_pinching (hn : 1 ≤ n) {R : ℝ}
     intro K f s hf
     have h := hf.hausdorffMeasure_image_le (d := (n : ℝ)) (Nat.cast_nonneg n)
     rw [ENNReal.rpow_natCast] at h
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, Measure.smul_apply,
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, smul_apply,
       ENNReal.smul_def, ENNReal.smul_def, smul_eq_mul, smul_eq_mul]
     calc _ ≤ _ * ((K : ℝ≥0∞) ^ n * μH[(n : ℝ)] s) := by gcongr
       _ = _ := by ring

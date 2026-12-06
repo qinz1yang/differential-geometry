@@ -46,12 +46,12 @@ private theorem blowup_setIntegral :
   have hmap : Measure.map η (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) =
       (‖r‖₊ ^ n) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
     ext F hF
-    rw [Measure.map_apply hemb.measurable hF, Measure.smul_apply, hpre]
+    rw [Measure.map_apply hemb.measurable hF, smul_apply, hpre]
   have h := hemb.setIntegral_map (μ := (μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) g (η '' S)
   rw [hmap, Measure.restrict_smul, integral_smul_nnreal_measure, preimage_image_eq S hinj,
     NNReal.smul_def, smul_eq_mul] at h
   have hc : ((‖r‖₊ ^ n : ℝ≥0) : ℝ) = r ^ n := by
-    rw [NNReal.coe_pow, coe_nnnorm, Real.norm_of_nonneg hr.le]
+    rw [NNReal.coe_pow, coe_nnNorm, Real.norm_of_nonneg hr.le]
   rw [hc] at h
   rw [← h, inv_mul_cancel_left₀ (pow_ne_zero n hr.ne')]
 
@@ -266,10 +266,10 @@ private theorem cylinder_nullMeasurableSet :
     refine ((EuclideanSpace.equiv (Fin P) ℝ).symm.continuous.comp ?_).measurable
     exact continuous_pi fun i =>
       (continuous_apply i.succ).comp (EuclideanSpace.equiv (Fin (P + 1)) ℝ).continuous
-  have hq : Measure.QuasiMeasurePreserving (fun y : EuclideanSpace ℝ (Fin (P + 1)) =>
+  have hq : MeasureTheory.QuasiMeasurePreserving (fun y : EuclideanSpace ℝ (Fin (P + 1)) =>
       (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)))
       (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) := by
-    refine ⟨hπm, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
+    refine ⟨hπm.aemeasurable, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
     rw [Measure.map_apply hπm hs]
     exact hNT s hs0
   exact hM.preimage hq
@@ -488,7 +488,7 @@ private theorem product_plane_fubini :
   set T : Submodule ℝ (EuclideanSpace ℝ (Fin P)) := Submodule.span ℝ (range τ) with hT
   have hfinT : Module.finrank ℝ T = m := by
     rw [hT, finrank_span_eq_card hτ.linearIndependent, Fintype.card_fin]
-  have hTmeas : MeasurableSet (T : Set (EuclideanSpace ℝ (Fin P))) := T.closed_of_finiteDimensional.measurableSet
+  have hTmeas : MeasurableSet (T : Set (EuclideanSpace ℝ (Fin P))) := T.isClosed_of_finiteDimensional.measurableSet
   have hTrect : CountablyRectifiable m (T : Set (EuclideanSpace ℝ (Fin P))) := by
     let Λₗ : EuclideanSpace ℝ (Fin m) →ₗ[ℝ] EuclideanSpace ℝ (Fin P) :=
       Fintype.linearCombination ℝ τ ∘ₗ (EuclideanSpace.equiv (Fin m) ℝ).toLinearMap
@@ -1104,7 +1104,7 @@ theorem hausdorffMeasure_cylinder_null : ∀ (P m : ℕ) (N : Set (EuclideanSpac
         (Measure.addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin k))) μH[k] : ℝ≥0∞) *
           μH[k] S := by
     intro k X _ _ _ _ S
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul]
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have hNe : N = ∅ := by
       by_contra hne
@@ -1344,17 +1344,17 @@ theorem hausdorffMeasure_cylinder_null : ∀ (P m : ℕ) (N : Set (EuclideanSpac
         rw [← ENNReal.ofReal_tsum_of_nonneg (fun i => by positivity) (summable_geometric_two' ε),
           tsum_geometric_two']
       calc ∑' n, (⨆ _ : (t n).Nonempty, ediam (t n) ^ ((m + 1 : ℕ) : ℝ))
-          ≤ ∑' n, ediam (t n) ^ (m + 1) := ENNReal.tsum_le_tsum hterm
+          ≤ ∑' n, ediam (t n) ^ (m + 1) := tsum_le_tsum hterm
         _ = ∑' p : ℕ × ℕ, ediam (t (Nat.pair p.1 p.2)) ^ (m + 1) :=
             (Nat.pairEquiv.tsum_eq (fun n => ediam (t n) ^ (m + 1))).symm
         _ = ∑' i, ∑' j, ediam (t (Nat.pair i j)) ^ (m + 1) :=
-            ENNReal.tsum_prod (f := fun i j => ediam (t (Nat.pair i j)) ^ (m + 1))
+            tsum_prod (f := fun i j => ediam (t (Nat.pair i j)) ^ (m + 1))
         _ ≤ ∑' i, ENNReal.ofReal (2 ^ (m + 2)) *
               (ediam (C i) ^ m + ENNReal.ofReal (ε / 2 / 2 ^ i)) :=
-            ENNReal.tsum_le_tsum hinner
+            tsum_le_tsum hinner
         _ = ENNReal.ofReal (2 ^ (m + 2)) * (∑' i, ediam (C i) ^ m +
               ∑' i : ℕ, ENNReal.ofReal (ε / 2 / 2 ^ i)) := by
-            rw [ENNReal.tsum_mul_left, ENNReal.tsum_add]
+            rw [ENNReal.tsum_mul_left, tsum_add]
         _ ≤ ENNReal.ofReal (2 ^ (m + 2)) * (ENNReal.ofReal ε + ENNReal.ofReal ε) := by
             rw [hgeom]; gcongr
         _ = ENNReal.ofReal (2 ^ (m + 3) * ε) := by
@@ -1489,7 +1489,7 @@ private theorem rectifiable_injective_pieces : ∀ (P m : ℕ) (A : Set (Euclide
     have hlip : LipschitzOnWith (‖Λ‖₊ + s) (f ∘ T') (T '' S) := by
       apply LipschitzOnWith.of_dist_le_mul
       rintro _ ⟨x, hx, rfl⟩ _ ⟨x', hx', rfl⟩
-      simp only [Function.comp_apply, hT'T, dist_eq_norm, NNReal.coe_add, coe_nnnorm]
+      simp only [Function.comp_apply, hT'T, dist_eq_norm, NNReal.coe_add, coe_nnNorm]
       have h1 : ‖f x - f x' - Λ (x - x')‖ ≤ (s : ℝ) ^ 2 * ‖x - x'‖ := by
         simpa using happ x hx x' hx'
       have hxx : x - x' = T' (T x - T x') := by rw [map_sub, hT'T, hT'T]
@@ -1549,7 +1549,7 @@ private theorem rectifiable_injective_pieces : ∀ (P m : ℕ) (A : Set (Euclide
             rw [hΛy]
             exact hy.1.2
           have hΛn : ‖Λ i‖₊ ≤ L := by
-            rw [hΛy, ← NNReal.coe_le_coe, coe_nnnorm]
+            rw [hΛy, ← NNReal.coe_le_coe, coe_nnNorm]
             exact norm_fderiv_le_of_lipschitz ℝ hf
           calc (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (f '' (C ∩ ball 0 r ∩ T i))
               ≤ ((‖Λ i‖₊ + s : ℝ≥0) : ℝ≥0∞) ^ m *
@@ -1570,7 +1570,7 @@ private theorem rectifiable_injective_pieces : ∀ (P m : ℕ) (A : Set (Euclide
           _ ≤ ∑' i, (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (f '' (C ∩ ball 0 r ∩ T i)) :=
               measure_iUnion_le _
           _ ≤ ∑' i, ((L + 1 : ℝ≥0) : ℝ≥0∞) ^ m * s * volume (ball (0 : EuclideanSpace ℝ (Fin m)) r ∩ T i) :=
-              ENNReal.tsum_le_tsum hpi
+              tsum_le_tsum hpi
           _ = ((L + 1 : ℝ≥0) : ℝ≥0∞) ^ m * s * volume (⋃ i, ball (0 : EuclideanSpace ℝ (Fin m)) r ∩ T i) := by
               rw [ENNReal.tsum_mul_left, measure_iUnion]
               · exact fun i j hij => (hTdisj hij).mono inter_subset_right inter_subset_right
@@ -1925,7 +1925,7 @@ theorem hausdorffMeasure_piece_product :
       exact hle x hx x' hx'
     have hH := hlip.hausdorffMeasure_image_le (d := (k : ℝ)) (Nat.cast_nonneg k)
     rw [ENNReal.rpow_natCast, himg] at hH
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, Measure.smul_apply, ENNReal.smul_def,
+    rw [Measure.euclideanHausdorffMeasure_def, Measure.euclideanHausdorffMeasure_def, smul_apply, smul_apply, ENNReal.smul_def,
       ENNReal.smul_def, smul_eq_mul, smul_eq_mul, mul_left_comm]
     exact mul_le_mul_right hH _
   have hkey :
@@ -2152,13 +2152,13 @@ theorem hausdorffMeasure_piece_product :
       calc ∑' p, (μHE[k] : Measure (EuclideanSpace ℝ (Fin Q))) (f '' Sp p)
           ≤ ∑' p, ENNReal.ofReal (1 + δ) ^ k *
               ((∫⁻ x in Sp p, ENNReal.ofReal (J k Q (fderiv ℝ f x))) +
-                2 * ENNReal.ofReal κ * volume (Sp p)) := ENNReal.tsum_le_tsum fun p => (hpiece p).1
-        _ = _ := by rw [ENNReal.tsum_mul_left, ENNReal.tsum_add, ENNReal.tsum_mul_left]
+                2 * ENNReal.ofReal κ * volume (Sp p)) := tsum_le_tsum fun p => (hpiece p).1
+        _ = _ := by rw [ENNReal.tsum_mul_left, tsum_add, ENNReal.tsum_mul_left]
     · rw [hXsum, hYsum, hVsum]
       calc ∑' p, ∫⁻ x in Sp p, ENNReal.ofReal (J k Q (fderiv ℝ f x))
           ≤ ∑' p, (ENNReal.ofReal (1 - δ)⁻¹ ^ k * (μHE[k] : Measure (EuclideanSpace ℝ (Fin Q))) (f '' Sp p) +
-              ENNReal.ofReal κ * volume (Sp p)) := ENNReal.tsum_le_tsum fun p => (hpiece p).2
-        _ = _ := by rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
+              ENNReal.ofReal κ * volume (Sp p)) := tsum_le_tsum fun p => (hpiece p).2
+        _ = _ := by rw [tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
   have hC7 :
       ∀ (k Q : ℕ) (f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin Q)) (K : ℝ≥0) (S : Set (EuclideanSpace ℝ (Fin k))), LipschitzWith K f →
       MeasurableSet S → InjOn f S → (∀ x ∈ S, DifferentiableAt ℝ f x) →

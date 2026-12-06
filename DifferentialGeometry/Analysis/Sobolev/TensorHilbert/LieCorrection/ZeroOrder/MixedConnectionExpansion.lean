@@ -141,17 +141,17 @@ lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric
       funext k
       fin_cases k <;> rfl
     rw [hD₁val]
-    first
-      | rfl
-      | (congr 1; first | rfl | (congr 1; funext k; fin_cases k <;> rfl))
+    congr 1
+    congr 1
+    funext k
+    fin_cases k <;> rfl
   rw [hLHS, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x κ D,
     Tensor0SSpace.toModel_ofModel,
     Bundle.continuousMultilinearMap.modelProduct_apply]
   congr 1
-  all_goals
-    first
-      | rfl
-      | (congr 1; funext k; fin_cases k <;> rfl)
+  congr 1
+  funext k
+  fin_cases k <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma slotExtendIter_rank_three_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
@@ -200,17 +200,16 @@ lemma slotExtendIter_rank_three_by_rank_three_apply (g₀ : SmoothRiemannianMetr
       funext k
       fin_cases k <;> rfl
     rw [hD₂val]
-    first
-      | rfl
-      | (congr 2; funext j; fin_cases j <;> rfl)
+    congr 2
+    funext j
+    fin_cases j <;> rfl
   rw [hLHS, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x κ D,
     Tensor0SSpace.toModel_ofModel,
     Bundle.continuousMultilinearMap.modelProduct_apply]
   congr 1
-  all_goals
-    first
-      | rfl
-      | (congr 1; funext k; fin_cases k <;> rfl)
+  congr 1
+  funext k
+  fin_cases k <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M) :

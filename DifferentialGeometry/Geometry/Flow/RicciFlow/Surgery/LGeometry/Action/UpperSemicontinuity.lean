@@ -46,7 +46,7 @@ private theorem continuousOn_chartTangent (p : M) :
     le_rfl ho.uniqueMDiffOn
   have hmk : Continuous (fun q : E × E => (TotalSpace.mk' E q.1 q.2 : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous
-  refine (htm.comp hmk.continuousOn fun q hq => hq.1).congr fun q hq => ?_
+  refine (htm.comp hmk.continuousOn fun q hq => by exact hq.1).congr fun q hq => ?_
   simp only [Function.comp_apply, tangentMapWithin, mfderivWithin_of_isOpen ho hq.1]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in

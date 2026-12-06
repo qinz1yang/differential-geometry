@@ -234,7 +234,7 @@ theorem injective_regular_curve_hausdorff_eq_pathELength
   have hone : NormedSpace.fromTangentSpace t
       (1 : TangentSpace 𝓘(ℝ, ℝ) t) = (1 : ℝ) := rfl
   rw [← fderiv_apply_one_eq_deriv, ofReal_norm,
-    mfderiv_eq_fderiv, enorm_tangentSpace_vectorSpace]
+    mfderiv_eq_fderiv, eNorm_tangentSpace_vectorSpace]
   simp [hone]
 
 end

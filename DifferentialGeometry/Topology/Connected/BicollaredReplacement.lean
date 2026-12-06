@@ -27,7 +27,7 @@ private theorem exterior_partition_neighborhood {M R N U V : Set X}
   have hAV : A ⊆ Vᶜ := closure_minimal
     (fun _ hx => disjoint_left.mp hdis hx.1) hV.isClosed_compl
   have hAN : A ⊆ (interior N)ᶜ := by
-    apply closure_minimal (fun _ hx => fun hn => hx.2 (interior_subset hn))
+    apply closure_minimal (fun _ hx => fun hn => by exact hx.2 (interior_subset hn))
       isOpen_interior.isClosed_compl
   have hfront : Rᶜ ∩ frontier A ⊆ N := by
     intro z hz

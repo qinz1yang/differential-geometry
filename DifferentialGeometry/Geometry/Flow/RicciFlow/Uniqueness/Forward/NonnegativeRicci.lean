@@ -33,9 +33,9 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
@@ -312,7 +312,7 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
     (hinitial : S₁.base.metric a = S₂.base.metric a) :
     ∀ t ∈ Icc a b, S₁.base.metric t = S₂.base.metric t := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K₁, hK₁, hcurv₁⟩ := hcurv₁
   obtain ⟨K₂, hK₂, hcurv₂⟩ := hcurv₂
   obtain ⟨L₁, J₁, hL₁, hJ₁, heq₁, hjet₁⟩ :=

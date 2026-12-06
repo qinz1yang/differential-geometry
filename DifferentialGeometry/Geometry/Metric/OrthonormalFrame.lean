@@ -49,7 +49,7 @@ theorem orthonormalFrame_bicontraction_contMDiff
       (E₂ := fun x : M => TangentSpace I x)
       (E₃ := fun _ : M => ℝ) (b := id) hK (he_smooth i) (he_smooth j)
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mp (h x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := fun _ : M => ℝ) x).mp (h x)
   have hD_eval : ∀ i j, ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => D x (e i x) (e j x)) := by
     intro i j
@@ -59,7 +59,7 @@ theorem orthonormalFrame_bicontraction_contMDiff
       (E₂ := fun x : M => TangentSpace I x)
       (E₃ := fun _ : M => ℝ) (b := id) hD (he_smooth i) (he_smooth j)
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mp (h x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := fun _ : M => ℝ) x).mp (h x)
   exact ContMDiff.sum fun i _ => ContMDiff.sum fun j _ =>
     (hK_eval i j).mul (hD_eval i j)
 
@@ -125,7 +125,7 @@ theorem sum_eval_update_mul_inner_eq_eval_ofCore
   rw [L.toMultilinearMap.map_update_sum (t := Finset.univ) (i := i)
     (g := fun k => C.inner w (e k) • e k) (m := base)]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [L.toMultilinearMap.map_update_smul, smul_eq_mul]
+  rw [L.toMultilinearMap.map_update_smul, smul_eq_mul, RingHom.id_apply]
   ring
 
 theorem sum_eval_update_mul_inner_eq_eval

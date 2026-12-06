@@ -82,7 +82,7 @@ theorem chain_metric_approximation_on_buffered_radii
         (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ j l)
         (X.obj (σ j)).metric (X.obj (σ (j + l))).metric) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
   let : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
   let : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth

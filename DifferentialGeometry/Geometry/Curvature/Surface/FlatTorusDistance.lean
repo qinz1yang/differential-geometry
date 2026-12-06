@@ -19,8 +19,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import all Mathlib.Order.Interval.Set.Basic
@@ -190,9 +190,10 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
       (∀ w w', Ψ w = Ψ w' → w' - w ∈ Λ) ∧ (∀ w w', dist (Ψ w) (Ψ w') ≤ dist w w') ∧
       ∀ w w', ∃ w'', Ψ w'' = Ψ w' ∧ dist (Ψ w) (Ψ w') = dist w w'' := by
   have : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
-  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => (k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-    (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
+  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z =>
+    (by exact k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (E' := E) (F' := E) (E'' := E) (F'' := E)
+    (by exact mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (by exact mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
   have hsmooth : ContMDiff 𝓘(ℝ, E) I ∞ cov := hcov.contMDiff
   have hB : ContDiff ℝ 2 B := contDiffOn_univ.mp
     (contDiffOn_pullback_inner k hn (by decide : (2 : ℕ∞ω) + 1 ≤ (∞ : ℕ∞ω)) isOpen_univ
@@ -209,7 +210,8 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     (k.pos (cov y) (mfderiv 𝓘(ℝ, E) I cov y v)
       (fun h => hv (hinjd y (h.trans (map_zero _).symm)))).trans_eq (hB_apply y v v).symm
   let Gf : M → (E →L[ℝ] E) → (E →L[ℝ] E →L[ℝ] ℝ) := fun p D =>
-    (k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E) D D
+    (by exact k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E) (F'' := E)
+      D D
   have hperB : ∀ {w : E}, (∀ y, cov (y + w) = cov y) → ∀ y, B (y + w) = B y := by
     intro w hw y
     have h2 : (mfderiv 𝓘(ℝ, E) I cov (y + w) : E →L[ℝ] E) =
@@ -298,10 +300,10 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
       ‖mfderiv 𝓘(ℝ, ℂ) I Ψ w h‖ₑ = ENNReal.ofReal (√(k.inner (cov (φ.symm w))
           (mfderiv 𝓘(ℝ, E) I cov (φ.symm w) ((φ' (φ.symm w)).symm h'))
           (mfderiv 𝓘(ℝ, E) I cov (φ.symm w) ((φ' (φ.symm w)).symm h')))) :=
-        (congrArg enorm key).trans (hnorm _ _)
+        (congrArg eNorm key).trans (hnorm _ _)
       _ = ENNReal.ofReal ‖h'‖ :=
         congrArg ENNReal.ofReal ((congrArg Real.sqrt hB').trans (Real.sqrt_sq (norm_nonneg h')))
-      _ = ‖h‖ₑ := by rw [ofReal_norm, enorm_tangentSpace_vectorSpace]; rfl
+      _ = ‖h‖ₑ := by rw [ofReal_norm, eNorm_tangentSpace_vectorSpace]; rfl
   have hcont : Continuous Ψ := hloc.contMDiff.continuous
   have hopen : IsOpenMap Ψ := hloc.isLocalHomeomorph.isOpenMap
   obtain ⟨μ, hμ, hgap⟩ := DifferentialGeometry.Analysis.exists_lattice_gap hE hli hφ hK h₁ h₂

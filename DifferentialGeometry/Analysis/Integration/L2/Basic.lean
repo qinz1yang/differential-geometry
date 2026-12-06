@@ -33,11 +33,11 @@ theorem abs_integral_mul_le_eLpNorm_two
     calc
       ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := by
         rw [← Real.norm_eq_abs, ofReal_norm]
-        exact enorm_integral_le_lintegral_enorm _
+        exact eNorm_integral_le_lintegral_eNorm _
       _ = eLpNorm (fun x => g x * f x) 1 μ := by
-        rw [eLpNorm_one_eq_lintegral_enorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
+        rw [eLpNorm_one_eq_lintegral_eNorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
         refine lintegral_congr fun x => ?_
-        simp [enorm_mul, mul_comm]
+        simp [eNorm_mul, mul_comm]
       _ ≤ eLpNorm g 2 μ * eLpNorm f 2 μ := by
         have hmul : (fun x => g x * f x) = (g : α → ℝ) • (f : α → ℝ) := by
           funext x

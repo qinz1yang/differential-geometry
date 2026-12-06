@@ -117,7 +117,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabMetricFrame_I
     (w := fun p : ℝ × M => frame j p.2) hψ hv hw
   intro p hp
   have hpx := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in

@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
@@ -81,7 +83,7 @@ lemma smoothTransition_nnnorm_deriv_le :
 
 open Real in
 lemma smoothTransition_lipschitz : LipschitzWith Mst Real.smoothTransition :=
-  lipschitzWith_of_nnnorm_deriv_le smoothTransition_differentiable'
+  lipschitzWith_of_nnNorm_deriv_le smoothTransition_differentiable'
     smoothTransition_nnnorm_deriv_le
 
 def myCutoff (x₀ : E) (r R : ℝ) (x : E) : ℝ :=
@@ -120,7 +122,7 @@ omit [NeZero d] in
 lemma myCutoff_support_subset (x₀ : E) {r R : ℝ} (hrR : r < R) :
     tsupport (myCutoff x₀ r R) ⊆ Metric.closedBall x₀ R := by
   apply closure_minimal (fun x hx => ?_) Metric.isClosed_closedBall
-  contrapose! hx
+  contrapose hx
   simp only [mem_support, ne_eq, not_not]
   exact myCutoff_eq_zero hrR hx
 

@@ -36,8 +36,8 @@ theorem connectionDifference_map_of_local_isometry_on
     mfderiv I J f x (CovariantDerivative.difference (metricCov g₁) (metricCov g₂) x u w) =
       CovariantDerivative.difference (metricCov h₁) (metricCov h₂) (f x)
         (mfderiv I J f x u) (mfderiv I J f x w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨gamma, hgamma, _hrange, hjet⟩ :=
     exists_contMDiff_curve_with_velocity_range_subset
       (I := I) (BoundarylessManifold.isInteriorPoint (I := I)) w (hU.mem_nhds hx)

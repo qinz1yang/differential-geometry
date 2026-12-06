@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 public section
 
@@ -26,6 +27,6 @@ theorem contMDiff_metric_inner
       (v := fun x ↦ X x) (w := fun x ↦ Y x)
       g.contMDiff X.contMDiff Y.contMDiff
   intro x
-  exact (contMDiffAt_totalSpace.mp (ht x)).2
+  exact (contMDiffAt_totalSpace_iff.mp (ht x)).2
 
 end DifferentialGeometry.Geometry.Metric

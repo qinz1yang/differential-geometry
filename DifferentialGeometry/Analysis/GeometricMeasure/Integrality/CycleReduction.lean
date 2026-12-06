@@ -70,7 +70,7 @@ theorem CurrentOn.apply_eq_zero_of_disjoint_support :
       exact Set.disjoint_left.1 hdisj hx ⟨hKU hx, h⟩
     obtain ⟨W, hW, hxW⟩ := Set.mem_sUnion.1 hxZ
     exact Set.mem_iUnion₂.2 ⟨W, hW, hxW⟩
-  obtain ⟨F, hFsub, hFfin, hFcov⟩ := hKc.elim_finite_subcover_image (fun W hW => hW.1.1) hcover
+  obtain ⟨F, hFsub, hFfin, hFcov⟩ := hKc.elim_finite_subcover_image (fun W hW => by exact hW.1.1) hcover
   have hvan : ∀ G : Finset (Set (EuclideanSpace ℝ (Fin P))), (↑G : Set (Set (EuclideanSpace ℝ (Fin P)))) ⊆ F →
       IsOpen (⋃ W ∈ G, W) ∧ T.VanishesOn (⋃ W ∈ G, W) := by
     intro G
@@ -1349,7 +1349,7 @@ private theorem product_cutoff :
     (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y))
   have hπ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) π :=
     (EuclideanSpace.equiv (Fin P) ℝ).symm.contDiff.comp
-      ((contDiff_pi.2 fun j : Fin P => contDiff_apply ℝ ℝ j.succ).comp
+      ((contDiff_pi.2 fun j : Fin P => contDiff_apply ℝ (fun _ => ℝ) j.succ).comp
         (EuclideanSpace.equiv (Fin (P + 1)) ℝ).contDiff)
   refine ⟨(hϑ.comp (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (P + 1))).contDiff).mul
     (hζ.comp hπ), ?_⟩
@@ -1388,7 +1388,7 @@ private theorem measure_inter_compact_lt_top : ∀ (P n : ℕ) (U M : Set (Eucl 
   have hae : ∀ᵐ x ∂((μHE[n] : Measure (Eucl P)).restrict (M ∩ K)), (1 : ℝ≥0∞) ≤ ‖θ x‖ₑ := by
     filter_upwards [ae_restrict_mem₀ hnm] with x hx
     have h := h1 x hx.1
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (by linarith)]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (by linarith)]
     exact ENNReal.one_le_ofReal.mpr h
   calc (μHE[n] : Measure (Eucl P)) (M ∩ K)
         = ∫⁻ _ in M ∩ K, (1 : ℝ≥0∞) ∂(μHE[n] : Measure (Eucl P)) := (setLIntegral_one _).symm
@@ -1595,7 +1595,7 @@ private theorem cone_isIntegerMultiplicity :
     refine integral_exchange P m X (tsupport ζ) φ ψ hX hζc hφc
       (fun s hs => closure_mono fun x hx => ?_) fun x v => ?_
     · rw [Function.mem_support] at hx ⊢
-      contrapose! hx
+      contrapose hx
       ext v
       rw [hφv s hs x v, hx, zero_mul, ContinuousAlternatingMap.coe_zero, Pi.zero_apply]
     · rw [hψ, ContinuousAlternatingMap.smul_apply, smul_eq_mul, hψω,

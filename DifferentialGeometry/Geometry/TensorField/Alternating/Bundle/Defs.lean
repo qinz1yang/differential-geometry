@@ -253,7 +253,7 @@ theorem contMDiffOn_curryLeft
     change x ∈ e.baseSet ∩ Set.univ
     exact ⟨he, Set.mem_univ x⟩
   have heh : x ∈ eh.baseSet := ⟨he, hea⟩
-  apply (eh.contMDiffWithinAt_section W heh).mpr
+  apply (eh.contMDiffWithinAt_section_iff W heh).mpr
   let ef := trivializationAt (F [⋀^Fin (m + 1)]→L[ℝ] ℝ)
     (Bundle.continuousAlternatingMap ℝ (Fin (m + 1)) V
       (Bundle.Trivial M ℝ)) x
@@ -262,7 +262,7 @@ theorem contMDiffOn_curryLeft
     exact ⟨he, Set.mem_univ x⟩
   have hcoord : ContMDiffWithinAt I 𝓘(ℝ, F [⋀^Fin (m + 1)]→L[ℝ] ℝ) ∞
       (fun y => (ef ⟨y, form y⟩).2) W x :=
-    (ef.contMDiffWithinAt_section W hef).mp (hform x hx)
+    (ef.contMDiffWithinAt_section_iff W hef).mp (hform x hx)
   have hcurry : ContMDiffWithinAt I 𝓘(ℝ, F →L[ℝ] F [⋀^Fin m]→L[ℝ] ℝ) ∞
       (fun y => (ContinuousAlternatingMap.curryLeftLI (𝕜 := ℝ) (E := F)
         (F := ℝ) (n := m)) ((ef ⟨y, form y⟩).2)) W x :=

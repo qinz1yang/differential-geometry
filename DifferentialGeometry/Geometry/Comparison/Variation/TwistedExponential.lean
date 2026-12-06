@@ -45,7 +45,7 @@ theorem intrinsicExpVariation_contMDiffOn
     ((hW p.2 hp.2).contMDiffAt (hU.mem_nhds hp.2)).comp p contMDiffAt_snd
   have hlaunch : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I.tangent ∞
       (fun q : ℝ × ℝ => (⟨γ q.2, q.1 • W q.2⟩ : TangentBundle I M)) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at hs ⊢
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hs ⊢
     refine ⟨hs.1, ?_⟩
     let e := trivializationAt E (TangentSpace I) (γ p.2)
     apply (contMDiffAt_fst.smul hs.2).congr_of_eventuallyEq

@@ -38,7 +38,7 @@ theorem metric_cp_convergence_on_vanishing_intervals_of_finite_ricci_bounds
     (hinit : MetricCPConvergenceOn V N (fun n => (S n).base.metric 0) R R) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc 0 (age n),
       metricDerivNormSupOn V N ((S n).base.metric t) R R < epsilon := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro epsilon hepsilon
   obtain ⟨eta, heta, _, hvariation⟩ := exists_uniform_initial_metric_derivative_stability
     U hU R N 1 Λ K (epsilon / 2) (by norm_num) hΛ hK (half_pos hepsilon) A hA

@@ -377,7 +377,6 @@ theorem metric_derivative_block_normal_form {n : ℕ} (ig f : Fin n → Fin n �
     simp only [metricDerivativeBlock]
     simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul,
       add_mul, mul_sub, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   rw [h1,
     triple_right f (fun a b => dig i a b) ga1 hfs j,
     triple_right f (fun a b => dig i a b) ga0 hfs j,
@@ -470,7 +469,7 @@ private lemma rz1_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gb : Fin 
     rw [show (∑ b6, ∑ b0, cg i b0 * (ig b0 b6 * ig b7 b1 * dg j b6 b7) * f b1 b2 * gb b3 b4 b5 * ig
       b2 b5 * ig b3 b4) = (∑ b6, ∑ b0, cg b0 i * ig b0 b6 *
       (ig b7 b1 * dg j b6 b7 * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4)) from Finset.sum_congr
-      rfl (fun b6 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs i b0]; try ring))]
+      rfl (fun b6 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs i b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b6 => ig b7 b1 * dg j b6 b7 * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4) i
   rw [hstep]
@@ -499,7 +498,6 @@ private lemma rz1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg dig gb : Fin
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul, mul_neg, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, ∑ b7, cg i b0 *
     (ig b0 b6 * ig b7 b1 * dg j b6 b7) * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * f b c * gb d e r * ig a b * ig c r * ig d
@@ -541,7 +539,7 @@ private lemma rz2_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dig gb : Fin
     rw [show (∑ b5, ∑ b0, cg i b0 * dig j b1 b2 * f b1 b3 * ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b4 b5))
       * ig b3 b4) = (∑ b5, ∑ b0, cg b0 i * ig b0 b5 *
       ((1 / 2 : ℝ) * dig j b1 b2 * f b1 b3 * gb b2 b4 b5 * ig b3 b4)) from Finset.sum_congr rfl
-      (fun b5 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs i b0]; try ring))]
+      (fun b5 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs i b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b5 => (1 / 2 : ℝ) * dig j b1 b2 * f b1 b3 * gb b2 b4 b5 * ig b3 b4) i
   rw [hstep]
@@ -567,7 +565,6 @@ private lemma rz2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dig ga1 gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, cg i b0 * dig j b1 b2 * f b1 b3 *
     ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b4 b5)) * ig b3 b4 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig j a b * f a c * gb b d i * ig c d)) := by
@@ -614,7 +611,7 @@ private lemma rz3_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [higs d b]
-  try ring
+  ring
 private lemma rz3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg dig gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q) (i j : Fin n) :
@@ -636,7 +633,6 @@ private lemma rz3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg dig gbg : Fi
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul, mul_neg, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * (ig b1 b5 * ig b6 b2 * dg j b5 b6)
     * f b1 b3 * gbg b2 b4 b0 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * dg j b c * f d e * gbg r s a * ig b d * ig c r
@@ -694,7 +690,7 @@ private lemma rz4_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin
       (∑ b6, ∑ b0, cg b0 i * ig b0 b6 *
       ((1 / 2 : ℝ) * f b1 b2 * gb j b3 b6 * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs i b0]; try ring))]
+      (fun b0 _ => by rw [hcgs i b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b6 => (1 / 2 : ℝ) * f b1 b2 * gb j b3 b6 * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5) i
   rw [hstep]
@@ -723,7 +719,6 @@ private lemma rz4 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b6 * gb j b3 b6)) * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * ga1 c d e * gb j e i * ig a c * ig b
@@ -776,7 +771,7 @@ private lemma rz5_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gbg gb : Fin
       (∑ b6, ∑ b0, cg b0 i * ig b0 b6 *
       ((1 / 2 : ℝ) * f b1 b2 * gb j b3 b6 * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs i b0]; try ring))]
+      (fun b0 _ => by rw [hcgs i b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b6 => (1 / 2 : ℝ) * f b1 b2 * gb j b3 b6 * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5) i
   rw [hstep]
@@ -805,7 +800,6 @@ private lemma rz5 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b6 * gb j b3 b6)) * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * gb j c i * gbg d e c * ig a d * ig b
@@ -834,7 +828,7 @@ private lemma rz6_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hfs c b, higs r e]
-  try ring
+  ring
 private lemma rz6 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -858,7 +852,6 @@ private lemma rz6 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b1 b6 * gb j b3 b6)) * ga1 b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * ga1 d e a * gb j r s * ig
@@ -910,7 +903,6 @@ private lemma rz7 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b1 b6 * gb j b3 b6)) * gbg b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * gb j d e * gbg r s a * ig
@@ -943,7 +935,7 @@ private lemma rz8_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hfs c b, hga1s e d a]
-  try ring
+  ring
 private lemma rz8 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a) (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -967,7 +959,6 @@ private lemma rz8 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b4 b6 * gb j b3 b6)) * ga1 b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * ga1 d e a * gb j r s * ig
@@ -1002,7 +993,7 @@ private lemma rz9_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gbg gb : Fin
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [higs s e, hgbgs s r a]
-  try ring
+  ring
 private lemma rz9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -1026,7 +1017,6 @@ private lemma rz9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b4 b6 * gb j b3 b6)) * gbg b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * gb j d e * gbg r s a * ig
@@ -1059,7 +1049,7 @@ private lemma rz10_h1' {n : ℕ} (ig f : Fin n → Fin n → ℝ) (gb : Fin n �
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs b a, higs r d]
-  try ring
+  ring
 private lemma rz10_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a) (hfs : ∀ a b, f a b = f b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0) (i j : Fin n) :
@@ -1103,7 +1093,7 @@ private lemma rz10_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n 
       (∑ b7, ∑ b0, cg b0 i * ig b0 b7 *
       ((1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb j b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6)) from
       Finset.sum_congr rfl (fun b7 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs i b0]; try ring))]
+      (fun b0 _ => by rw [hcgs i b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b7 => (1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb j b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6)
       i
@@ -1135,7 +1125,6 @@ private lemma rz10 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, ∑ b7, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb j b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb j c d * gb e r i * ig a c * ig b e *
@@ -1168,7 +1157,7 @@ private lemma rz11_h1' {n : ℕ} (ig f : Fin n → Fin n → ℝ) (gb : Fin n �
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs b a, higs r c]
-  try ring
+  ring
 private lemma rz11_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a) (hfs : ∀ a b, f a b = f b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0) (i j : Fin n) :
@@ -1212,7 +1201,7 @@ private lemma rz11_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n 
       (∑ b7, ∑ b0, cg b0 i * ig b0 b7 *
       ((1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb j b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5)) from
       Finset.sum_congr rfl (fun b7 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs i b0]; try ring))]
+      (fun b0 _ => by rw [hcgs i b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b7 => (1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb j b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5)
       i
@@ -1244,7 +1233,6 @@ private lemma rz11 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, ∑ b7, cg i b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb j b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb j c d * gb e r i * ig a d * ig b e *
@@ -1278,7 +1266,7 @@ private lemma rz12_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hdgs2 j c b, hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz12_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
@@ -1306,7 +1294,7 @@ private lemma rz12_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hdgs2 b c j, hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz12_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 * dg b4 j b3 * gbg b5 b6 b0 * ig b1
@@ -1336,7 +1324,7 @@ private lemma rz12_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hgbgs s r a, higs d c]
-  try ring
+  ring
 private lemma rz12 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
@@ -1371,7 +1359,6 @@ private lemma rz12 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 * dg j b4 b3 * gbg b5 b6 b0
     * ig b1 b3 * ig b2 b5 * ig b4 b6) +
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 * dg b3 b4 j * gbg b5 b6 b0 * ig b1
@@ -1420,7 +1407,7 @@ private lemma rz13_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz13_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
@@ -1448,7 +1435,7 @@ private lemma rz13_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hdgs2 b c j, hgbgs s r a, higs d c]
-  try ring
+  ring
 private lemma rz13_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 * dg b4 j b3 * gbg b5 b6 b0 * ig b1
@@ -1478,7 +1465,7 @@ private lemma rz13_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz13 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
@@ -1513,7 +1500,6 @@ private lemma rz13 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 * dg j b4 b3 * gbg b5 b6 b0
     * ig b1 b4 * ig b2 b5 * ig b3 b6) +
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg i b0 * f b1 b2 * dg b3 b4 j * gbg b5 b6 b0 * ig b1
@@ -1601,7 +1587,7 @@ private lemma rz14_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gb : Fin
     rw [show (∑ b6, ∑ b0, cg j b0 * (ig b0 b6 * ig b7 b1 * dg i b6 b7) * f b1 b2 * gb b3 b4 b5 * ig
       b2 b5 * ig b3 b4) = (∑ b6, ∑ b0, cg b0 j * ig b0 b6 *
       (ig b7 b1 * dg i b6 b7 * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4)) from Finset.sum_congr
-      rfl (fun b6 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs j b0]; try ring))]
+      rfl (fun b6 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs j b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b6 => ig b7 b1 * dg i b6 b7 * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4) j
   rw [hstep]
@@ -1630,7 +1616,6 @@ private lemma rz14 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg dig gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul, mul_neg, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, ∑ b7, cg j b0 *
     (ig b0 b6 * ig b7 b1 * dg i b6 b7) * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * f b c * gb d e r * ig a b * ig c r * ig d
@@ -1672,7 +1657,7 @@ private lemma rz15_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dig gb : Fi
     rw [show (∑ b5, ∑ b0, cg j b0 * dig i b1 b2 * f b1 b3 * ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b4 b5))
       * ig b3 b4) = (∑ b5, ∑ b0, cg b0 j * ig b0 b5 *
       ((1 / 2 : ℝ) * dig i b1 b2 * f b1 b3 * gb b2 b4 b5 * ig b3 b4)) from Finset.sum_congr rfl
-      (fun b5 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs j b0]; try ring))]
+      (fun b5 _ => Finset.sum_congr rfl (fun b0 _ => by rw [hcgs j b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b5 => (1 / 2 : ℝ) * dig i b1 b2 * f b1 b3 * gb b2 b4 b5 * ig b3 b4) j
   rw [hstep]
@@ -1698,7 +1683,6 @@ private lemma rz15 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dig ga1 gb : F
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, cg j b0 * dig i b1 b2 * f b1 b3 *
     ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b4 b5)) * ig b3 b4 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig i a b * f a c * gb b d j * ig c d)) := by
@@ -1745,7 +1729,7 @@ private lemma rz16_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [higs d b]
-  try ring
+  ring
 private lemma rz16 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg dig gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q) (i j : Fin n) :
@@ -1767,7 +1751,6 @@ private lemma rz16 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg dig gbg : F
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul, mul_neg, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * (ig b1 b5 * ig b6 b2 * dg i b5 b6)
     * f b1 b3 * gbg b2 b4 b0 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * dg i b c * f d e * gbg r s a * ig b d * ig c r
@@ -1825,7 +1808,7 @@ private lemma rz17_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fi
       (∑ b6, ∑ b0, cg b0 j * ig b0 b6 *
       ((1 / 2 : ℝ) * f b1 b2 * gb i b3 b6 * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs j b0]; try ring))]
+      (fun b0 _ => by rw [hcgs j b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b6 => (1 / 2 : ℝ) * f b1 b2 * gb i b3 b6 * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5) j
   rw [hstep]
@@ -1854,7 +1837,6 @@ private lemma rz17 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b6 * gb i b3 b6)) * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * ga1 c d e * gb i e j * ig a c * ig b
@@ -1907,7 +1889,7 @@ private lemma rz18_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gbg gb : Fi
       (∑ b6, ∑ b0, cg b0 j * ig b0 b6 *
       ((1 / 2 : ℝ) * f b1 b2 * gb i b3 b6 * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs j b0]; try ring))]
+      (fun b0 _ => by rw [hcgs j b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b6 => (1 / 2 : ℝ) * f b1 b2 * gb i b3 b6 * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5) j
   rw [hstep]
@@ -1936,7 +1918,6 @@ private lemma rz18 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : F
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b6 * gb i b3 b6)) * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * gb i c j * gbg d e c * ig a d * ig b
@@ -1965,7 +1946,7 @@ private lemma rz19_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hfs c b, higs r e]
-  try ring
+  ring
 private lemma rz19 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -1989,7 +1970,6 @@ private lemma rz19 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b1 b6 * gb i b3 b6)) * ga1 b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * ga1 d e a * gb i r s * ig
@@ -2041,7 +2021,6 @@ private lemma rz20 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : F
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b1 b6 * gb i b3 b6)) * gbg b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * gb i d e * gbg r s a * ig
@@ -2074,7 +2053,7 @@ private lemma rz21_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hfs c b, hga1s e d a]
-  try ring
+  ring
 private lemma rz21 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a) (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -2098,7 +2077,6 @@ private lemma rz21 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b4 b6 * gb i b3 b6)) * ga1 b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * ga1 d e a * gb i r s * ig
@@ -2133,7 +2111,7 @@ private lemma rz22_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gbg gb : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [higs s e, hgbgs s r a]
-  try ring
+  ring
 private lemma rz22 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -2157,7 +2135,6 @@ private lemma rz22 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gbg gb : F
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b4 b6 * gb i b3 b6)) * gbg b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * gb i d e * gbg r s a * ig
@@ -2190,7 +2167,7 @@ private lemma rz23_h1' {n : ℕ} (ig f : Fin n → Fin n → ℝ) (gb : Fin n �
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs b a, higs r d]
-  try ring
+  ring
 private lemma rz23_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a) (hfs : ∀ a b, f a b = f b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0) (i j : Fin n) :
@@ -2234,7 +2211,7 @@ private lemma rz23_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n 
       (∑ b7, ∑ b0, cg b0 j * ig b0 b7 *
       ((1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb i b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6)) from
       Finset.sum_congr rfl (fun b7 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs j b0]; try ring))]
+      (fun b0 _ => by rw [hcgs j b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b7 => (1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb i b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6)
       j
@@ -2266,7 +2243,6 @@ private lemma rz23 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, ∑ b7, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb i b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i c d * gb e r j * ig a c * ig b e *
@@ -2299,7 +2275,7 @@ private lemma rz24_h1' {n : ℕ} (ig f : Fin n → Fin n → ℝ) (gb : Fin n �
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs b a, higs r c]
-  try ring
+  ring
 private lemma rz24_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a) (hfs : ∀ a b, f a b = f b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0) (i j : Fin n) :
@@ -2343,7 +2319,7 @@ private lemma rz24_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (gb : Fin n 
       (∑ b7, ∑ b0, cg b0 j * ig b0 b7 *
       ((1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb i b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5)) from
       Finset.sum_congr rfl (fun b7 _ => Finset.sum_congr rfl
-      (fun b0 _ => by rw [hcgs j b0]; try ring))]
+      (fun b0 _ => by rw [hcgs j b0]; ring))]
     exact inverse_metric_contraction ig cg hcol
       (fun b7 => (1 / 2 : ℝ) * f b1 b2 * gb b3 b4 b7 * gb i b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5)
       j
@@ -2375,7 +2351,6 @@ private lemma rz24 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, ∑ b7, cg j b0 * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb i b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i c d * gb e r j * ig a d * ig b e *
@@ -2409,7 +2384,7 @@ private lemma rz25_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hdgs2 i c b, hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz25_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
@@ -2437,7 +2412,7 @@ private lemma rz25_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hdgs2 b c i, hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz25_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 * dg b4 i b3 * gbg b5 b6 b0 * ig b1
@@ -2467,7 +2442,7 @@ private lemma rz25_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hgbgs s r a, higs d c]
-  try ring
+  ring
 private lemma rz25 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
@@ -2502,7 +2477,6 @@ private lemma rz25 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 * dg i b4 b3 * gbg b5 b6 b0
     * ig b1 b3 * ig b2 b5 * ig b4 b6) +
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 * dg b3 b4 i * gbg b5 b6 b0 * ig b1
@@ -2551,7 +2525,7 @@ private lemma rz26_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz26_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
@@ -2579,7 +2553,7 @@ private lemma rz26_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hdgs2 b c i, hgbgs s r a, higs d c]
-  try ring
+  ring
 private lemma rz26_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 * dg b4 i b3 * gbg b5 b6 b0 * ig b1
@@ -2609,7 +2583,7 @@ private lemma rz26_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg : Fi
     (fun d _ => Finset.sum_congr rfl
     (fun e _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun s _ => ?_)))))))
   rw [hgbgs s r a, higs d b]
-  try ring
+  ring
 private lemma rz26 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
@@ -2644,7 +2618,6 @@ private lemma rz26 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ) (dg gbg gb : Fi
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 * dg i b4 b3 * gbg b5 b6 b0
     * ig b1 b4 * ig b2 b5 * ig b3 b6) +
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ∑ b6, cg j b0 * f b1 b2 * dg b3 b4 i * gbg b5 b6 b0 * ig b1
@@ -2690,7 +2663,7 @@ private lemma rz27_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 b d c, higs r d]
-  try ring
+  ring
 private lemma rz27_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b4 b5 b3 * ig b0 b1 * ig b2 b5 *
@@ -2720,7 +2693,7 @@ private lemma rz27_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 b d c, higs r d, higs c b]
-  try ring
+  ring
 private lemma rz27_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b5 b3 b4 * ig b0 b1 * ig b2 b5 *
@@ -2754,7 +2727,7 @@ private lemma rz27_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r b]
-  try ring
+  ring
 private lemma rz27 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -2782,7 +2755,6 @@ private lemma rz27 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b3 b5 b4 * ig b0 b1 * ig
     b2 b5 * ig b3 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b4 b5 b3 * ig
     b0 b1 * ig b2 b5 * ig b3 b4) -
@@ -2825,7 +2797,7 @@ private lemma rz28_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 b d c, higs r d]
-  try ring
+  ring
 private lemma rz28_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b4 b5 b3 * ig b0 b1 * ig b2 b5 *
@@ -2855,7 +2827,7 @@ private lemma rz28_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 b d c, higs r d, higs c b]
-  try ring
+  ring
 private lemma rz28_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b5 b3 b4 * ig b0 b1 * ig b2 b5 *
@@ -2889,7 +2861,7 @@ private lemma rz28_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r b]
-  try ring
+  ring
 private lemma rz28 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -2917,7 +2889,6 @@ private lemma rz28 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b3 b5 b4 * ig b0 b1 * ig
     b2 b5 * ig b3 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b4 b5 b3 * ig
     b0 b1 * ig b2 b5 * ig b3 b4) -
@@ -2967,7 +2938,6 @@ private lemma rz29 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga1 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 *
     ((1 / 2 : ℝ) * (ig b0 b5 * gb b3 b4 b5)) * ig b1 b3 * ig b2 b4 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * f b c * gb d e r * ig a r * ig b d *
@@ -3000,7 +2970,7 @@ private lemma rz30_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 b d c, higs r d]
-  try ring
+  ring
 private lemma rz30_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b4 b5 b3 * ig b0 b1 * ig b2 b5 *
@@ -3030,7 +3000,7 @@ private lemma rz30_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 b d c, higs r d, higs c b]
-  try ring
+  ring
 private lemma rz30_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b5 b3 b4 * ig b0 b1 * ig b2 b5 *
@@ -3064,7 +3034,7 @@ private lemma rz30_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r b]
-  try ring
+  ring
 private lemma rz30 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -3092,7 +3062,6 @@ private lemma rz30 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b3 b5 b4 * ig b0 b1 * ig
     b2 b5 * ig b3 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b4 b5 b3 * ig
     b0 b1 * ig b2 b5 * ig b3 b4) -
@@ -3139,7 +3108,7 @@ private lemma rz31_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e b, higs r d]
-  try ring
+  ring
 private lemma rz31_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b4 b5 b3 * ig b0 b5 * ig b1 b3 *
@@ -3177,7 +3146,7 @@ private lemma rz31_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs r d, higs e b]
-  try ring
+  ring
 private lemma rz31_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b5 b3 b4 * ig b0 b5 * ig b1 b3 *
@@ -3211,7 +3180,7 @@ private lemma rz31_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d]
-  try ring
+  ring
 private lemma rz31 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -3238,7 +3207,6 @@ private lemma rz31 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b3 b5 b4 * ig b0 b5 * ig
     b1 b3 * ig b2 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i j * f b1 b2 * dg b4 b5 b3 * ig
     b0 b5 * ig b1 b3 * ig b2 b4) -
@@ -3279,7 +3247,7 @@ private lemma rz32_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dgb : Fin n �
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c]
-  try ring
+  ring
 private lemma rz32 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dig gb : Fin n → Fin n → Fin n → ℝ)
     (dga1 dgb : Fin n → Fin n → Fin n → Fin n → ℝ) (higs : ∀ a b, ig a b = ig b a)
     (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
@@ -3301,7 +3269,6 @@ private lemma rz32 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dig gb : Fin n �
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul, mul_add, add_mul,
       Finset.sum_add_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, (1 / 2 : ℝ) * (dig i b2 b3 * gb b0 b1 b3) * f j b2 * ig b0 b1)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, (1 / 2 : ℝ) * (ig b2 b3 * dgb i b0 b1 b3) * f j b2 * ig b0 b1) =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dgb i a b c * f j d * ig a b * ig c d))
@@ -3336,7 +3303,7 @@ private lemma rz33_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dgb : Fin n �
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c]
-  try ring
+  ring
 private lemma rz33 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dig gb : Fin n → Fin n → Fin n → ℝ)
     (dga1 dgb : Fin n → Fin n → Fin n → Fin n → ℝ) (higs : ∀ a b, ig a b = ig b a)
     (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
@@ -3358,7 +3325,6 @@ private lemma rz33 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dig gb : Fin n �
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul, mul_add, add_mul,
       Finset.sum_add_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, (1 / 2 : ℝ) * (dig j b2 b3 * gb b0 b1 b3) * f i b2 * ig b0 b1)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, (1 / 2 : ℝ) * (ig b2 b3 * dgb j b0 b1 b3) * f i b2 * ig b0 b1) =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dgb j a b c * f i d * ig a b * ig c d))
@@ -3392,7 +3358,7 @@ private lemma rz34_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [higs d a]
-  try ring
+  ring
 private lemma rz34 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q) (i j : Fin n) :
@@ -3409,7 +3375,6 @@ private lemma rz34 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig ga0 : Fin 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.sum_mul, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ig b0 b3 * ig b4 b1 * dg i b3 b4 * f j b2 * ga0 b0 b1
     b2) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg i a b * f j c * ga0 d e c * ig a d * ig b e)) := by
@@ -3438,7 +3403,6 @@ private lemma rz35 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dig ga1 gb : Fin 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, dig i b0 b1 * f j b2 * ((1 / 2 : ℝ) * (ig b2 b3 * gb b0 b1 b3))
     =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig i a b * f j c * gb a b d * ig c d)) := by
@@ -3475,7 +3439,7 @@ private lemma rz36_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs c a]
-  try ring
+  ring
 private lemma rz36 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q) (i j : Fin n) :
@@ -3496,7 +3460,6 @@ private lemma rz36 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.sum_mul, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ig b0 b4 * ig b5 b1 * dg i b4 b5 * f b0 b2 * gb b1
     b3 j * ig b2 b3) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * f c d * gb e r j * ig a c * ig b e * ig d
@@ -3527,7 +3490,7 @@ private lemma rz37_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 i b a, higs r d]
-  try ring
+  ring
 private lemma rz37_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i b0 b1 * f b2 b3 * dg b5 j b4 * ig b0 b2 * ig b1 b4 *
@@ -3556,7 +3519,7 @@ private lemma rz37_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 i b a, higs r c]
-  try ring
+  ring
 private lemma rz37_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i b0 b1 * f b2 b3 * dg j b4 b5 * ig b0 b2 * ig b1 b4 *
@@ -3581,7 +3544,7 @@ private lemma rz37_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 i b a, higs r d]
-  try ring
+  ring
 private lemma rz37 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -3608,7 +3571,6 @@ private lemma rz37 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i b0 b1 * f b2 b3 * dg b4 j b5 * ig b0 b2 * ig
     b1 b4 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i b0 b1 * f b2 b3 * dg b5 j b4 * ig
     b0 b2 * ig b1 b4 * ig b3 b5) -
@@ -3648,7 +3610,7 @@ private lemma rz38_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [higs d a]
-  try ring
+  ring
 private lemma rz38 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q) (i j : Fin n) :
@@ -3665,7 +3627,6 @@ private lemma rz38 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig ga0 : Fin 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.sum_mul, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ig b0 b3 * ig b4 b1 * dg j b3 b4 * f i b2 * ga0 b0 b1
     b2) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg j a b * f i c * ga0 d e c * ig a d * ig b e)) := by
@@ -3694,7 +3655,6 @@ private lemma rz39 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dig ga1 gb : Fin 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, dig j b0 b1 * f i b2 * ((1 / 2 : ℝ) * (ig b2 b3 * gb b0 b1 b3))
     =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig j a b * f i c * gb a b d * ig c d)) := by
@@ -3731,7 +3691,7 @@ private lemma rz40_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs c a]
-  try ring
+  ring
 private lemma rz40 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q) (i j : Fin n) :
@@ -3752,7 +3712,6 @@ private lemma rz40 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg dig gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [Finset.sum_mul, neg_mul,
       Finset.sum_neg_distrib]
-    try ring
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, ig b0 b4 * ig b5 b1 * dg j b4 b5 * f b0 b2 * gb b1
     b3 i * ig b2 b3) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * f c d * gb e r i * ig a c * ig b e * ig d
@@ -3783,7 +3742,7 @@ private lemma rz41_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 j b a, higs r d]
-  try ring
+  ring
 private lemma rz41_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j b0 b1 * f b2 b3 * dg b5 i b4 * ig b0 b2 * ig b1 b4 *
@@ -3812,7 +3771,7 @@ private lemma rz41_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 j b a, higs r c]
-  try ring
+  ring
 private lemma rz41_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
@@ -3848,7 +3807,7 @@ private lemma rz41_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 j d c, hfs r e, higs c a, higs e b]
-  try ring
+  ring
 private lemma rz41 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hdgs2 : ∀ m a b, dg m a b = dg m b a)
@@ -3876,7 +3835,6 @@ private lemma rz41 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j b0 b1 * f b2 b3 * dg b4 i b5 * ig b0 b2 * ig
     b1 b4 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j b0 b1 * f b2 b3 * dg b5 i b4 * ig
     b0 b2 * ig b1 b4 * ig b3 b5) -
@@ -3904,7 +3862,7 @@ private lemma rz42_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga0 gb : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hga0s c b a]
-  try ring
+  ring
 private lemma rz42 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga0 ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -3925,7 +3883,6 @@ private lemma rz42 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga0 ga1 gb : Fin 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 *
     ((1 / 2 : ℝ) * (ig b1 b4 * gb j b3 b4)) * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f i a * ga0 b c a * gb j d e * ig b d * ig c
@@ -3951,7 +3908,7 @@ private lemma rz43_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hdgs2 j b a, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz43_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg b3 b4 j * ig b1 b3 * ig b2 b4) =
@@ -3971,7 +3928,7 @@ private lemma rz43_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hdgs2 a b j, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz43_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hga0s : ∀ a b k, ga0 a b k = ga0 b a k) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg b4 j b3 * ig b1 b3 * ig b2 b4) =
@@ -3997,7 +3954,7 @@ private lemma rz43_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hga0s e d c, higs e b, higs d a]
-  try ring
+  ring
 private lemma rz43 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
@@ -4021,7 +3978,6 @@ private lemma rz43 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg j b4 b3 * ig b1 b3 * ig b2 b4)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg b3 b4 j * ig b1 b3 * ig b2 b4) -
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg b4 j b3 * ig b1 b3 * ig b2 b4) =
@@ -4045,7 +4001,7 @@ private lemma rz44_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga0 gb : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hga0s c b a]
-  try ring
+  ring
 private lemma rz44 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga0 ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l) (i j : Fin n) :
@@ -4066,7 +4022,6 @@ private lemma rz44 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga0 ga1 gb : Fin 
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 *
     ((1 / 2 : ℝ) * (ig b1 b4 * gb i b3 b4)) * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f j a * ga0 b c a * gb i d e * ig b d * ig c
@@ -4092,7 +4047,7 @@ private lemma rz45_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hdgs2 i b a, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz45_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg b3 b4 i * ig b1 b3 * ig b2 b4) =
@@ -4112,7 +4067,7 @@ private lemma rz45_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hdgs2 a b i, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz45_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hga0s : ∀ a b k, ga0 a b k = ga0 b a k) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg b4 i b3 * ig b1 b3 * ig b2 b4) =
@@ -4138,7 +4093,7 @@ private lemma rz45_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hga0s e d c, higs e b, higs d a]
-  try ring
+  ring
 private lemma rz45 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
@@ -4162,7 +4117,6 @@ private lemma rz45 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg ga0 gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg i b4 b3 * ig b1 b3 * ig b2 b4)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg b3 b4 i * ig b1 b3 * ig b2 b4) -
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg b4 i b3 * ig b1 b3 * ig b2 b4) =
@@ -4186,7 +4140,7 @@ private lemma rz46_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hfs b a]
-  try ring
+  ring
 private lemma rz46 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a) (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
     (i j : Fin n) :
@@ -4207,7 +4161,6 @@ private lemma rz46 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n �
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * ((1 / 2 : ℝ) * (ig b0 b4 * gb i j b4)) * ga1 b2
     b3 b1 * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * ga1 c d a * gb i j e * ig b e * ig c
@@ -4233,7 +4186,7 @@ private lemma rz47_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (gb : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs b a]
-  try ring
+  ring
 private lemma rz47 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a) (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
     (i j : Fin n) :
@@ -4255,7 +4208,6 @@ private lemma rz47 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n �
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b3 b5)) *
     gb i j b4 * ig b1 b4 * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i j c * gb d e r * ig a c * ig b r *
@@ -4300,7 +4252,6 @@ private lemma rz48 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n �
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * ((1 / 2 : ℝ) * (ig b4 b5 * gb b2 b3 b5)) *
     gb i b4 j * ig b0 b2 * ig b1 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i c j * gb d e r * ig a d * ig b e *
@@ -4345,7 +4296,6 @@ private lemma rz49 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (ga1 gb : Fin n �
     simp (config := { maxSteps := 10000000 }) only
       [Finset.mul_sum, Finset.sum_mul,
       ]
-    try ring
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * ((1 / 2 : ℝ) * (ig b4 b5 * gb b2 b3 b5)) *
     gb j b4 i * ig b0 b2 * ig b1 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb j c i * gb d e r * ig a d * ig b e *
@@ -4365,7 +4315,7 @@ private lemma rz50_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 i a j, higs b a]
-  try ring
+  ring
 private lemma rz50_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg j b2 i * gb b3 b4 b5 * ig b0 b2 * ig b1 b5 *
@@ -4379,7 +4329,7 @@ private lemma rz50_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 j a i, higs b a]
-  try ring
+  ring
 private lemma rz50_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 i j * gb b3 b4 b5 * ig b0 b2 * ig b1 b5 *
@@ -4393,7 +4343,7 @@ private lemma rz50_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs b a]
-  try ring
+  ring
 private lemma rz50 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -4421,7 +4371,6 @@ private lemma rz50 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg i b2 j * gb b3 b4 b5 * ig b0 b2 * ig
     b1 b5 * ig b3 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg j b2 i * gb b3 b4 b5 * ig
     b0 b2 * ig b1 b5 * ig b3 b4) -
@@ -4464,7 +4413,7 @@ private lemma rz51_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 a j i]
-  try ring
+  ring
 private lemma rz51_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg j i b2 * gb b3 b4 b5 * ig b0 b3 * ig b1 b4 *
@@ -4504,7 +4453,6 @@ private lemma rz51 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg i j b2 * gb b3 b4 b5 * ig b0 b3 * ig
     b1 b4 * ig b2 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 j i * gb b3 b4 b5 * ig
     b0 b3 * ig b1 b4 * ig b2 b5) -
@@ -4550,7 +4498,7 @@ private lemma rz52_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e b, higs r d]
-  try ring
+  ring
 private lemma rz52_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b4 b5 b3 * ig b0 b5 * ig b1 b3 *
@@ -4588,7 +4536,7 @@ private lemma rz52_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs r d, higs e b]
-  try ring
+  ring
 private lemma rz52_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b5 b3 b4 * ig b0 b5 * ig b1 b3 *
@@ -4622,7 +4570,7 @@ private lemma rz52_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d]
-  try ring
+  ring
 private lemma rz52 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -4649,7 +4597,6 @@ private lemma rz52 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b3 b5 b4 * ig b0 b5 * ig
     b1 b3 * ig b2 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg i j b0 * f b1 b2 * dg b4 b5 b3 * ig
     b0 b5 * ig b1 b3 * ig b2 b4) -
@@ -4695,7 +4642,7 @@ private lemma rz53_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e b, higs r d]
-  try ring
+  ring
 private lemma rz53_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b4 b5 b3 * ig b0 b5 * ig b1 b3 *
@@ -4733,7 +4680,7 @@ private lemma rz53_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs r d, higs e b]
-  try ring
+  ring
 private lemma rz53_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b5 b3 b4 * ig b0 b5 * ig b1 b3 *
@@ -4767,7 +4714,7 @@ private lemma rz53_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d]
-  try ring
+  ring
 private lemma rz53 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -4794,7 +4741,6 @@ private lemma rz53 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b3 b5 b4 * ig b0 b5 * ig
     b1 b3 * ig b2 b4) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg j i b0 * f b1 b2 * dg b4 b5 b3 * ig
     b0 b5 * ig b1 b3 * ig b2 b4) -
@@ -4832,7 +4778,7 @@ private lemma rz54_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gbg : Fin n
     (fun b _ => Finset.sum_congr rfl
     (fun c _ => Finset.sum_congr rfl (fun d _ => Finset.sum_congr rfl (fun e _ => ?_)))))
   rw [hdgs2 a j i]
-  try ring
+  ring
 private lemma rz54_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gbg : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg j i b2 * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4) =
@@ -4868,7 +4814,6 @@ private lemma rz54 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gbg gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg i j b2 * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg b2 j i * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4) -
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg j i b2 * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4) =
@@ -4903,7 +4848,7 @@ private lemma rz55_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 i b a, hgbs r e j, higs c a]
-  try ring
+  ring
 private lemma rz55_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
@@ -4925,7 +4870,7 @@ private lemma rz55_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 a b i, hgbs r e j, higs c a]
-  try ring
+  ring
 private lemma rz55_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b3 i b2 * gb b4 b5 j * ig b0 b2 * ig b1 b4 *
@@ -4948,7 +4893,7 @@ private lemma rz55_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hgbs r e j, higs c b]
-  try ring
+  ring
 private lemma rz55 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l)
@@ -4977,7 +4922,6 @@ private lemma rz55 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg i b3 b2 * gb b4 b5 j * ig b0 b2 * ig
     b1 b4 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 b3 i * gb b4 b5 j * ig
     b0 b2 * ig b1 b4 * ig b3 b5) -
@@ -5017,7 +4961,7 @@ private lemma rz56_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d]
-  try ring
+  ring
 private lemma rz56_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg b5 j b4 * ig b0 b2 * ig b1 b4 *
@@ -5045,7 +4989,7 @@ private lemma rz56_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r c]
-  try ring
+  ring
 private lemma rz56_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg j b4 b5 * ig b0 b2 * ig b1 b4 *
@@ -5078,7 +5022,7 @@ private lemma rz56_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz56 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -5105,7 +5049,6 @@ private lemma rz56 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg b4 j b5 * ig b0 b2 * ig
     b1 b4 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg b5 j b4 * ig
     b0 b2 * ig b1 b4 * ig b3 b5) -
@@ -5144,7 +5087,7 @@ private lemma rz57_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d]
-  try ring
+  ring
 private lemma rz57_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg b5 j b4 * ig b0 b4 * ig b1 b2 *
@@ -5172,7 +5115,7 @@ private lemma rz57_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r c]
-  try ring
+  ring
 private lemma rz57_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg j b4 b5 * ig b0 b4 * ig b1 b2 *
@@ -5205,7 +5148,7 @@ private lemma rz57_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs c a, higs e b]
-  try ring
+  ring
 private lemma rz57 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -5232,7 +5175,6 @@ private lemma rz57 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg b4 j b5 * ig b0 b4 * ig
     b1 b2 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 i b1 * f b2 b3 * dg b5 j b4 * ig
     b0 b4 * ig b1 b2 * ig b3 b5) -
@@ -5270,7 +5212,7 @@ private lemma rz58_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hgbs r e j, higs c a]
-  try ring
+  ring
 private lemma rz58_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
@@ -5292,7 +5234,7 @@ private lemma rz58_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 a b i, hgbs r e j, higs c b]
-  try ring
+  ring
 private lemma rz58_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b3 i b2 * gb b4 b5 j * ig b0 b3 * ig b1 b4 *
@@ -5315,7 +5257,7 @@ private lemma rz58_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hgbs r e j, higs c a]
-  try ring
+  ring
 private lemma rz58 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l)
@@ -5343,7 +5285,6 @@ private lemma rz58 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg i b3 b2 * gb b4 b5 j * ig b0 b3 * ig
     b1 b4 * ig b2 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 b3 i * gb b4 b5 j * ig
     b0 b3 * ig b1 b4 * ig b2 b5) -
@@ -5423,7 +5364,6 @@ private lemma rz59 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg j i b2 * gb b3 b4 b5 * ig b0 b3 * ig
     b1 b4 * ig b2 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 i j * gb b3 b4 b5 * ig
     b0 b3 * ig b1 b4 * ig b2 b5) -
@@ -5495,7 +5435,6 @@ private lemma rz60 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gbg gb : Fin n
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg j i b2 * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg b2 i j * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4) -
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f b0 b1 * dg i j b2 * gbg b3 b4 b2 * ig b0 b3 * ig b1 b4) =
@@ -5530,7 +5469,7 @@ private lemma rz61_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 j b a, hgbs r e i, higs c a]
-  try ring
+  ring
 private lemma rz61_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
@@ -5552,7 +5491,7 @@ private lemma rz61_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 a b j, hgbs r e i, higs c a]
-  try ring
+  ring
 private lemma rz61_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b3 j b2 * gb b4 b5 i * ig b0 b2 * ig b1 b4 *
@@ -5575,7 +5514,7 @@ private lemma rz61_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hgbs r e i, higs c b]
-  try ring
+  ring
 private lemma rz61 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l)
@@ -5604,7 +5543,6 @@ private lemma rz61 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg j b3 b2 * gb b4 b5 i * ig b0 b2 * ig
     b1 b4 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 b3 j * gb b4 b5 i * ig
     b0 b2 * ig b1 b4 * ig b3 b5) -
@@ -5653,7 +5591,7 @@ private lemma rz62_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz62_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg b5 i b4 * ig b0 b2 * ig b1 b4 *
@@ -5690,7 +5628,7 @@ private lemma rz62_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs d b, higs e a]
-  try ring
+  ring
 private lemma rz62_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg i b4 b5 * ig b0 b2 * ig b1 b4 *
@@ -5723,7 +5661,7 @@ private lemma rz62_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs d a, higs e b]
-  try ring
+  ring
 private lemma rz62 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -5750,7 +5688,6 @@ private lemma rz62 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg b4 i b5 * ig b0 b2 * ig
     b1 b4 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg b5 i b4 * ig
     b0 b2 * ig b1 b4 * ig b3 b5) -
@@ -5798,7 +5735,7 @@ private lemma rz63_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs c a, higs e b]
-  try ring
+  ring
 private lemma rz63_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg b5 i b4 * ig b0 b4 * ig b1 b2 *
@@ -5835,7 +5772,7 @@ private lemma rz63_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs c b, higs e a]
-  try ring
+  ring
 private lemma rz63_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg i b4 b5 * ig b0 b4 * ig b1 b2 *
@@ -5868,7 +5805,7 @@ private lemma rz63_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg : Fin n →
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hfs r e, higs c a, higs e b]
-  try ring
+  ring
 private lemma rz63 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hfs : ∀ a b, f a b = f b a)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b) (i j : Fin n) :
@@ -5895,7 +5832,6 @@ private lemma rz63 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg b4 i b5 * ig b0 b4 * ig
     b1 b2 * ig b3 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, dg b0 j b1 * f b2 b3 * dg b5 i b4 * ig
     b0 b4 * ig b1 b2 * ig b3 b5) -
@@ -5933,7 +5869,7 @@ private lemma rz64_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hgbs r e i, higs c a]
-  try ring
+  ring
 private lemma rz64_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
@@ -5955,7 +5891,7 @@ private lemma rz64_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hdgs2 a b j, hgbs r e i, higs c b]
-  try ring
+  ring
 private lemma rz64_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hgbs : ∀ a b l, gb a b l = gb b a l) (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b3 j b2 * gb b4 b5 i * ig b0 b3 * ig b1 b4 *
@@ -5978,7 +5914,7 @@ private lemma rz64_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n 
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [hgbs r e i, higs c a]
-  try ring
+  ring
 private lemma rz64 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a) (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hgbs : ∀ a b l, gb a b l = gb b a l)
@@ -6006,7 +5942,6 @@ private lemma rz64 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
     simp (config := { maxSteps := 10000000 }) only
       [mul_add, add_mul, mul_sub, sub_mul,
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   have h3 : (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg j b3 b2 * gb b4 b5 i * ig b0 b3 * ig
     b1 b4 * ig b2 b5) + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, f b0 b1 * dg b2 b3 j * gb b4 b5 i * ig
     b0 b3 * ig b1 b4 * ig b2 b5) -

@@ -76,9 +76,9 @@ private theorem exists_transverse_disk_field
   have hV : ContMDiff 𝓘(ℝ, ℂ) (𝓡 3).tangent ∞
       (fun z : diskInterior => (⟨U z, V z⟩ : TangentBundle (𝓡 3) M)) := by
     intro z
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨C.contMDiff z, ?_⟩
-    exact (Bundle.contMDiffAt_totalSpace.mp (V.contMDiff z)).2
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp (V.contMDiff z)).2
   exact ⟨V, hV, htrans⟩
 
 theorem exists_normalAtlas_unitNormal_of_isEmbedding

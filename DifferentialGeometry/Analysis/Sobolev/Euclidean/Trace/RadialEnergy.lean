@@ -255,7 +255,7 @@ theorem integral_norm_radial_boundary_sub_sq_le
     exact ⟨hz.1, hz.2.trans (hb1 n).le⟩
   have hmono : (∫ z in {z : ℂ | ‖z‖ ∈ Icc a (b n)}, ‖fderiv ℝ f z‖ ^ 2) ≤
       ∫ z in {z : ℂ | ‖z‖ ∈ Icc a 1}, ‖fderiv ℝ f z‖ ^ 2 :=
-    setIntegral_mono_set hEi (Eventually.of_forall fun _ => sq_nonneg _) hsub.eventuallyLE
+    setIntegral_mono_set hEi (Eventually.of_forall fun _ => sq_nonneg _) hsub.eventuallySubset
   exact he.trans ((mul_le_mul_of_nonneg_left hmono (by nlinarith [hab n])).trans
     (mul_le_mul_of_nonneg_right (by nlinarith [hb1 n]) hE0))
 
@@ -452,7 +452,8 @@ theorem exists_inner_radii_tendsto_scaled_boundary_rates
       apply setIntegral_mono_set (t := {z : ℂ | ‖z‖ ∈ Icc (1 - h n) 1})
         (hEc.mono_set (fun z hz => by
         simpa only [mem_closedBall, dist_zero_right] using hz.2))
-        (Eventually.of_forall fun z => sq_nonneg _) (Eventually.of_forall fun z hz => ⟨
+        (Eventually.of_forall fun z => sq_nonneg _)
+        (Eventually.of_forall fun z (hz : z ∈ {z : ℂ | ‖z‖ ∈ Icc (a n) 1}) => ⟨
           (ha n).1.trans hz.1, hz.2⟩)
     have hmul := mul_le_mul_of_nonneg_left hbound (inv_nonneg.mpr (hw0 n).le)
     have : width n ≠ 0 := (hw0 n).ne'

@@ -12,8 +12,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -240,8 +240,8 @@ private theorem rm04_of_localPullMetric
     (x : M) (a b c d : TangentSpace I x) :
     S'.base.rm04 t (f x) (vec4 (mfderiv I J f x a) (mfderiv I J f x b)
       (mfderiv I J f x c) (mfderiv I J f x d)) = S.base.rm04 t x (vec4 a b c d) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   change metricRm04 (S'.base.metric t) (f x) _ = metricRm04 (S.base.metric t) x _
   have hvec4 : (fun i => mfderiv I J f x (vec4 a b c d i)) =
       vec4 (mfderiv I J f x a) (mfderiv I J f x b) (mfderiv I J f x c)
@@ -259,8 +259,8 @@ private theorem nablaRicci_of_localPullMetric
     totalNabla0SFun (𝕜 := ℝ) 2 (S'.base.connection t) (S'.ricci t) (f x)
         (vec3 (mfderiv I J f x u) (mfderiv I J f x v) (mfderiv I J f x w)) =
       totalNabla0SFun (𝕜 := ℝ) 2 (S.base.connection t) (S.ricci t) x (vec3 u v w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have key := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric
     (S'.base.metric t) f hf (r := 2) (metricRicci (localPullMetric (S'.base.metric t) f hf))
     (metricRicci (S'.base.metric t)) (fun y v => by
@@ -307,8 +307,8 @@ private theorem hessianScalar_of_localPullMetric
         (scalarSmoothOfSolution S' t) (f x) (vec2 (mfderiv I J f x u) (mfderiv I J f x w)) =
       hessianSec (S.base.connection t) (metricCov_smooth (S.base.metric t)) (S.scalar t)
         (scalarSmoothOfSolution S t) x (vec2 u w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)

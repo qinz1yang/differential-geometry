@@ -89,7 +89,7 @@ lemma g_inner_chartTargetUnit_continuousOn
       (b := id) hg hv hv
   intro x hx
   have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact (hpx.2.continuousWithinAt)
 
 noncomputable def chartTargetUnitSqSumSupOnPouTsupport

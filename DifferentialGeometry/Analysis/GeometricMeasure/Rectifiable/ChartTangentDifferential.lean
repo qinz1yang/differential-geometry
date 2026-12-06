@@ -12,6 +12,11 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Integral.CompactlySupported
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Operator.Prod
 
 @[expose] public section
 
@@ -87,7 +92,7 @@ private theorem normDet_le_opNorm_pow : ∀ (n N : ℕ) (A : EuclideanSpace ℝ 
   rw [hfin] at h3
   have h4 : ENNReal.ofReal A.toLinearMap.normDet ≤ ENNReal.ofReal (‖A‖ ^ n) := by
     rw [ENNReal.ofReal_pow (norm_nonneg _)]
-    simpa [ofReal_norm, enorm_eq_nnnorm] using h3
+    simpa [ofReal_norm, eNorm_eq_nnNorm] using h3
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp h4
 
 private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N : ℕ) (B : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K : ℝ≥0), IsOpen B → LipschitzOnWith K ψ B → InjOn ψ B → ∀ g : EuclideanSpace ℝ (Fin N) → ℝ, Continuous g → ∫ y in ψ '' B, g y ∂μHE[n] = ∫ v in B, g (ψ v) * (fderiv ℝ ψ v).toLinearMap.normDet := by
@@ -374,10 +379,10 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
     constructor
     · calc _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 *
             ∫⁻ x in s ∩ t i, ENNReal.ofReal (fderiv ℝ G x).toLinearMap.normDet :=
-            ENNReal.tsum_le_tsum fun i ↦ (hpiece i).1
+            tsum_le_tsum fun i ↦ (hpiece i).1
         _ = _ := ENNReal.tsum_mul_left
     · calc _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 * μHE[n] (G '' (s ∩ t i)) :=
-            ENNReal.tsum_le_tsum fun i ↦ (hpiece i).2
+            tsum_le_tsum fun i ↦ (hpiece i).2
         _ = _ := ENNReal.tsum_mul_left
   have area_inj : ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
       [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] (s : Set (EuclideanSpace ℝ (Fin n))) (G : EuclideanSpace ℝ (Fin n) → F),
@@ -509,7 +514,7 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
         exact tsum_eq_single (⟨a.1, a.2, rfl⟩ : ↥(t i ∩ G ⁻¹' {(t i).domRestrict G a}))
           fun b hb ↦ absurd (Subtype.ext (hinj i b.2.1 a.2 (show G b.1 = G a.1 from b.2.2))) hb
       · rw [Function.extend_apply' _ _ _ hy]
-        exact ENNReal.tsum_eq_zero.mpr fun b ↦ absurd ⟨⟨b.1, b.2.1⟩, b.2.2⟩ hy
+        exact tsum_eq_zero_iff.mpr fun b ↦ absurd ⟨⟨b.1, b.2.1⟩, b.2.2⟩ hy
     have hbrm : ∀ i, Measurable (fun y ↦ ∑' x : ↥(t i ∩ G ⁻¹' {y}), w x) := by
       intro i
       simp only [hbr]
@@ -521,7 +526,7 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
         intro y hy
         by_contra hy'
         apply hy
-        exact ENNReal.tsum_eq_zero.mpr fun b ↦ absurd ⟨b.1, b.2.1, b.2.2⟩ hy'
+        exact tsum_eq_zero_iff.mpr fun b ↦ absurd ⟨b.1, b.2.1, b.2.2⟩ hy'
       rw [← setLIntegral_eq_of_support_subset hsupp,
         area_inj_weighted F (t i) G (ht i) (fun x hx ↦ hd x (hts i hx)) (fun x hx ↦ hreg x (hts i hx)) (hinj i)
           _ (hbrm i)]
@@ -534,7 +539,7 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
       have he : s ∩ G ⁻¹' {y} = ⋃ i, t i ∩ G ⁻¹' {y} := by
         rw [← iUnion_inter, hcover]
       rw [he]
-      exact ENNReal.tsum_biUnion fun i _ j _ hij ↦
+      exact tsum_iUnion fun i _ j _ hij ↦
         (hdisj hij).mono inter_subset_left inter_subset_left
     simp only [hsum]
     refine ⟨Measurable.tsum hbrm, ?_⟩
@@ -747,7 +752,7 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
         · rw [indicator_of_notMem hvE,
             indicator_of_notMem (show ψ v ∉ E ∩ ψ '' B from fun h ↦ hvE h.1)]
       · rw [indicator_of_notMem (show y ∉ E ∩ ψ '' B from fun h ↦ hy h.2)]
-        exact ENNReal.tsum_eq_zero.mpr fun b ↦ absurd ⟨b.1, b.2.1, b.2.2⟩ hy
+        exact tsum_eq_zero_iff.mpr fun b ↦ absurd ⟨b.1, b.2.1, b.2.2⟩ hy
     rw [lintegral_congr hfib, lintegral_indicator_one (hE.inter hΓ)] at harea
     rw [harea, ← lintegral_indicator₀ (hψae.nullMeasurable hE)]
     refine setLIntegral_congr_fun hBmeas fun x _ ↦ ?_
@@ -994,7 +999,7 @@ private theorem setIntegral_blowUpMap_image : ∀ (N n : ℕ) (x : EuclideanSpac
     have hT : ⇑e ⁻¹' T = (fun y ↦ y + -x) ⁻¹' ((fun z ↦ r⁻¹ • z) ⁻¹' T) := by
       ext y
       simp [he, blowUp, sub_eq_add_neg]
-    rw [e.map_apply, Measure.smul_apply, hT, measure_preimage_add_right,
+    rw [e.map_apply, smul_apply, hT, measure_preimage_add_right,
       preimage_smul_inv₀ hr.ne', Measure.euclideanHausdorffMeasure_smul₀ n hr.ne']
   have hres : ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).map e =
       (‖r‖₊ ^ n) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (e '' A) := by
@@ -1002,7 +1007,7 @@ private theorem setIntegral_blowUpMap_image : ∀ (N n : ℕ) (x : EuclideanSpac
   have hint : ∫ z in A, g (blowUp x r z) ∂μHE[n] =
       r ^ n * ∫ y in blowUp x r '' A, g y ∂μHE[n] := by
     rw [← he, ← integral_map_equiv, hres, integral_smul_nnreal_measure, NNReal.smul_def,
-      NNReal.coe_pow, coe_nnnorm, Real.norm_of_nonneg hr.le, smul_eq_mul]
+      NNReal.coe_pow, coe_nnNorm, Real.norm_of_nonneg hr.le, smul_eq_mul]
   rw [hint, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero n hr.ne'), one_mul]
 
 private theorem exists_ball_biLipschitz_of_contDiffOn_injective_fderiv : ∀ (n N : ℕ) (V : Set (EuclideanSpace ℝ (Fin n)))
@@ -1210,7 +1215,7 @@ private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (Eucli
         exact mem_iUnion.2 ⟨⟨b, hbu⟩, hsub (Metric.mem_closedBall_self hρ.1.le)⟩
       · calc ∑' b : u, ENNReal.ofReal (((k : ℝ) + 1)⁻¹ * b.1.2 ^ n)
             ≤ ∑' b : u, ν (Metric.closedBall b.1.1 b.1.2) :=
-              ENNReal.tsum_le_tsum fun b => (huB b.2).2.2.2.2
+              tsum_le_tsum fun b => (huB b.2).2.2.2.2
           _ = ν (⋃ b ∈ u, Metric.closedBall b.1 b.2) :=
               (measure_biUnion hucount hudisj fun b _ =>
                 Metric.isClosed_closedBall.measurableSet).symm
@@ -1263,7 +1268,7 @@ private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (Eucli
         calc ∑' b : u m, Metric.ediam (Metric.closedBall b.1.1 (5 * b.1.2)) ^ (n : ℝ)
             ≤ ∑' b : u m, ENNReal.ofReal (10 ^ n / ((k : ℝ) + 1)⁻¹) *
                 ENNReal.ofReal (((k : ℝ) + 1)⁻¹ * b.1.2 ^ n) :=
-              ENNReal.tsum_le_tsum fun b => hterm _ _ (hur m b.1 b.2).1
+              tsum_le_tsum fun b => hterm _ _ (hur m b.1 b.2).1
           _ = ENNReal.ofReal (10 ^ n / ((k : ℝ) + 1)⁻¹) *
                 ∑' b : u m, ENNReal.ofReal (((k : ℝ) + 1)⁻¹ * b.1.2 ^ n) :=
               ENNReal.tsum_mul_left
@@ -1275,7 +1280,7 @@ private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (Eucli
             field_simp
   have hSμ : ∀ k, (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) (S k) = 0 := by
     intro k
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, hSH k, smul_zero]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, hSH k, smul_zero]
   rw [ae_iff]
   refine measure_mono_null (fun x hx => ?_) (measure_iUnion_null hSμ)
   simp only [mem_ofPred_eq, not_imp] at hx
@@ -1304,12 +1309,12 @@ private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (Eucli
         ν (Metric.closedBall x ρ) := by
       calc ENNReal.ofReal (∫ z in A ∩ Metric.ball x ρ, |w z| ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))))
           = ‖∫ z in A ∩ Metric.ball x ρ, |w z| ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N)))‖ₑ :=
-            (Real.enorm_of_nonneg hI0).symm
+            (Real.eNorm_of_nonneg hI0).symm
         _ ≤ ∫⁻ z in A ∩ Metric.ball x ρ, ‖|w z|‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) :=
-            enorm_integral_le_lintegral_enorm _
+            eNorm_integral_le_lintegral_eNorm _
         _ = ∫⁻ z in A₀ ∩ Metric.ball x ρ, ‖w z‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
-            simp only [Real.enorm_abs]
-            exact setLIntegral_congr (hA₀ae.symm.inter (EventuallyEq.refl _ _))
+            simp only [Real.eNorm_abs]
+            exact setLIntegral_congr (hA₀ae.symm.inter EventuallyEqSet.rfl)
         _ ≤ ∫⁻ z in Metric.closedBall x ρ ∩ A₀, ‖w z‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) :=
             lintegral_mono_set fun z hz => ⟨Metric.ball_subset_closedBall hz.2, hz.1⟩
         _ = ν (Metric.closedBall x ρ) :=
@@ -1355,7 +1360,7 @@ private theorem ae_mem_tendsto_lebesgue_point_density : ∀ (n N : ℕ) (S : Set
           rw [Measure.restrict_restrict measurableSet_ball, inter_comm S]
       _ ≤ ∫ z in Metric.closedBall x ρ, |w z - w x| ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S) :=
           setIntegral_mono_set hint.integrableOn (Eventually.of_forall fun _ ↦ abs_nonneg _)
-            Metric.ball_subset_closedBall.eventuallyLE
+            Metric.ball_subset_closedBall.eventuallySubset
       _ = ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S).real (Metric.closedBall x ρ) *
             ⨍ y in Metric.closedBall x ρ, ‖w y - w x‖ ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S) := by
           rw [← smul_eq_mul, measure_smul_setAverage _ (measure_ne_top _ _)]

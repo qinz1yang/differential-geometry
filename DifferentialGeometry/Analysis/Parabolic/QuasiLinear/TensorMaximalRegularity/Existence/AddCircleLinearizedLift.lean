@@ -416,8 +416,9 @@ private theorem exists_unique_affineHeatLift
       (principalOperatorLow g a₂) (driftOperatorLow g a₂) (timeH1ToH0 g T fhigh) G) :
     ExistsUnique (affineHeatLift (ι := ι) g hT
       (principalOperatorHigh g a₂) (driftOperatorHigh g a₂) fhigh G) := by
-  exact affineHeatLiftOfCoefficients (ι := ι) g hT a₂ C2h C2l hC2h hC2l
-    fhigh hsmallh hsmalll G hG
+  refine affineHeatLiftOfCoefficients (ι := ι) g hT a₂ C2h C2l hC2h hC2l
+    fhigh hsmallh hsmalll G ?_
+  exact hG
 
 theorem exists_unique_parameterDerivativeDuhamelForcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

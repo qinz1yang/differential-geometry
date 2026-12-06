@@ -382,7 +382,7 @@ theorem chartLeviCivita_contMDiffCovariantDerivativeOn
         (trivializationAt E (TangentSpace I) α).baseSet
       exact ⟨hx_base, hx_base⟩
     rw [(trivializationAt (E →L[ℝ] E)
-          (fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b) α).contMDiffWithinAt_section
+          (fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b) α).contMDiffWithinAt_section_iff
       (chartLeviCivitaGoodSet (I := I) α) hx_hom_base]
     refine ((h_sum x hx).congr_of_eventuallyEq ?_ ?_)
     · filter_upwards

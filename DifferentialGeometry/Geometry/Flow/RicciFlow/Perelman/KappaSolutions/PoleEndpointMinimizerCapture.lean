@@ -53,7 +53,7 @@ private theorem metric_inner_at_later_time_le_of_ancient
     {kappa : ℝ} (hG : IsAncientKappaSolution kappa G)
     {s t : ℝ} (hst : s ≤ t) (ht : t ≤ 0) (x : G.M) (v : TangentSpace I x) :
     (G.S.base.metric t).inner x v v ≤ (G.S.base.metric s).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 G.M := IsManifold.of_le (n := ∞) (by decide)
   have hRic : ∀ r ∈ Ioo s t, ∀ y : G.M, ∀ w : TangentSpace I y,
       0 ≤ G.S.ricciAt r y (vec2 w w) := by
@@ -98,7 +98,7 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
             (Phi.map (co.φ k) y) tau →
         alpha '' Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
           (Real.sqrt tau) ⊆ Phi.map (co.φ k) '' K := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
@@ -199,7 +199,7 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_boun
             (Phi.map (co.φ k) y) tau →
         alpha '' Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
           (Real.sqrt tau) ⊆ Phi.map (co.φ k) '' K := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero

@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 public section
 

@@ -311,9 +311,9 @@ theorem exists_fderiv_eq_fromAugmentedFlow_coprod_timePieceFn
       have h_pre : ‖fderiv ℝ (f τ) z‖ ≤ K_pre :=
         hK_pre_bd ((τ, z) : ℝ × E) hp_in
       have h_le_K_orig : ‖fderiv ℝ (f τ) z‖ ≤ K_orig := by rw [hK_orig_def]; linarith
-      rw [← NNReal.coe_le_coe, coe_nnnorm, hK_origN_eq]
+      rw [← NNReal.coe_le_coe, coe_nnNorm, hK_origN_eq]
       exact h_le_K_orig
-    exact (convex_closedBall x₀ r₀_lip).lipschitzOnWith_of_nnnorm_fderiv_le
+    exact (convex_closedBall x₀ r₀_lip).lipschitzOnWith_of_nnNorm_fderiv_le
       (f := f τ) (C := K_origN) (fun z _ => hf_τ_diff_at z) hbound
   have ht₀_Ioo_final : t₀ ∈ Ioo (t₀ - T_final) (t₀ + T_final) :=
     ⟨by linarith, by linarith⟩

@@ -354,7 +354,7 @@ private theorem contMDiffAt_curveAt_slice_nonneg [FiniteDimensional ℝ E]
         rw [min_eq_right h1, min_eq_right h2]
       simpa [hP, hs] using hPi
   have hPle : ∀ i : ℕ, 0 ≤ i → hP i :=
-    Nat.le_induction (m := 0) (P := fun i _ => hP i) hP0 (fun i _ hPi => hPsucc i hPi)
+    Nat.le_induction (m := 0) (motive := fun i _ => hP i) hP0 (fun i _ hPi => hPsucc i hPi)
   have hPn : hP n := hPle n (Nat.zero_le n)
   simpa [hP, hsn] using hPn
 
@@ -675,7 +675,7 @@ theorem contMDiff_curveAt [FiniteDimensional ℝ E] [I.Boundaryless]
     (hv : CMDiff ∞ (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => curveAt v hcomplete p.2 p.1) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rintro ⟨t₀, x₀⟩
   exact contMDiffAt_curveAt_of_slice v hv hcomplete t₀ x₀
     (contMDiffAt_curveAt_slice v hv hcomplete t₀ x₀)

@@ -117,7 +117,7 @@ theorem metricRm04StandardAt_eq_chart [T2Space M] (h : SmoothRiemannianMetric I 
       DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_def] at e1
     unfold DifferentialGeometry.Analysis.coefficientSectional at e1
     rw [chartCoeff_mfderiv h q hx, chartCoeff_mfderiv h q hx, chartCoeff_mfderiv h q hx] at e1
-    exact ((div_left_inj' hden.ne').mp e1).symm
+    exact ((div_left_inj₀ hden.ne').mp e1).symm
   · have hdep : ¬LinearIndependent ℝ ![mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v,
         mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w] := by
       intro hli
@@ -206,7 +206,7 @@ theorem sqrt_normSq0S_metricRm04_le_of_chart [T2Space M] (h : SmoothRiemannianMe
     Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S h x 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04 h x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (18 * C * lam⁻¹ ^ 2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x
   have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal h basis hON
   have hB : DifferentialGeometry.Geometry.Curvature.IsAlgCurvForm

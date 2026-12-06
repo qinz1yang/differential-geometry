@@ -1366,7 +1366,6 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
   refine And.imp_right (fun projectionTail => ?_) projectionTail
   refine And.imp_right (fun projectionTail => ?_) projectionTail
   refine And.imp_right (fun radialProjectionh68 => ?_) projectionTail
-  try dsimp only at radialProjectionh68 ⊢
   refine Exists.imp (fun P radialProjectionh69 => ?_) radialProjectionh68
   refine And.imp_right (fun projectionTail => ?_) radialProjectionh69
   refine And.imp_right (fun projectionTail => ?_) projectionTail

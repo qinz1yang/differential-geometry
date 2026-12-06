@@ -35,9 +35,9 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Immersion
@@ -314,7 +314,8 @@ private theorem isOpen_superlevelComponents {X : Type*} [TopologicalSpace X]
       show s ≤ g y from (min_le_right _ _).trans
         (show y ∈ {z | g q / 2 < g z} from connectedComponentIn_subset _ _ hy).le
     have hzs : z ∈ connectedComponentIn {z | s ≤ g z} p :=
-      connectedComponentIn_mono p (fun y (hy : t ≤ g y) => show s ≤ g y from
+      connectedComponentIn_mono p (F := {z | t ≤ g z}) (G := {z | s ≤ g z})
+        (fun y (hy : t ≤ g y) => show s ≤ g y from
         (min_le_left _ _).trans hy) hzt
     have hNs : connectedComponentIn {z | g q / 2 < g z} q ⊆ connectedComponentIn {z | s ≤ g z} z :=
       isPreconnected_connectedComponentIn.subset_connectedComponentIn hz hsub
@@ -386,7 +387,7 @@ def core : CompactSurface.{u} where
   Carrier := {x : B.Carrier // D.level 0 ≤ D.f x}
   topology := inferInstance
   hausdorff := inferInstance
-  secondCountable := TopologicalSpace.Subtype.secondCountableTopology _
+  secondCountable := TopologicalSpace.Subtype.secondCountableTopology {x | D.level 0 ≤ D.f x}
   charts := D.coreAtlas.toChartedSpace
   smooth := D.coreAtlas.isManifold
   compact := isCompact_iff_compactSpace.mp

@@ -24,14 +24,14 @@ private noncomputable def zeroExtendWitness
     MemW1pWitness 2 (W.indicator v) Omega where
   memLp := by
     have hglobal : MemLp (W.indicator v) 2 (volume : Measure E) :=
-      (memLp_indicator_iff_restrict hW.measurableSet).mpr hv.memLp
+      (memLp_indicator_iff_restrict hW.measurableSet.nullMeasurableSet).mpr hv.memLp
     exact hglobal.restrict Omega
   weakGrad := fun x => WithLp.toLp 2 fun i => W.indicator (fun y => hv.weakGrad y i) x
   weakGrad_component_memLp := by
     intro i
     have hglobal : MemLp (W.indicator (fun y => hv.weakGrad y i)) 2
         (volume : Measure E) :=
-      (memLp_indicator_iff_restrict hW.measurableSet).mpr (hv.weakGrad_component_memLp i)
+      (memLp_indicator_iff_restrict hW.measurableSet.nullMeasurableSet).mpr (hv.weakGrad_component_memLp i)
     exact hglobal.restrict Omega
   isWeakGrad := by
     intro i
@@ -87,7 +87,7 @@ theorem MemH01.indicator_of_subset
             zero_outside_of_tsupport_subset (hphi_sub n) hx
           simp [hx, hphi_zero]
       rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-        (μ := (volume : Measure E).restrict Omega) hW.measurableSet]
+        (μ := (volume : Measure E).restrict Omega) hW.measurableSet.nullMeasurableSet]
       rw [Measure.restrict_restrict_of_subset hsub]
     rw [hEq]
     exact hphi_fun
@@ -118,7 +118,7 @@ theorem MemH01.indicator_of_subset
                 (hphi_sub n)) hx
           simp [hExt, zeroExtendWitness_weakGrad_apply, hx, hdx]
       rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-        (μ := (volume : Measure E).restrict Omega) hW.measurableSet]
+        (μ := (volume : Measure E).restrict Omega) hW.measurableSet.nullMeasurableSet]
       rw [Measure.restrict_restrict_of_subset hsub]
     rw [hEq]
     exact hphi_grad i

@@ -98,7 +98,7 @@ theorem memWkpChart_zero_of_lp
     · rw [Set.indicator_of_mem hyK]
     · rw [Set.indicator_of_notMem hyK, h_zero_off y hy hyK]
   have h_ind_memLp_global : MemLp (Set.indicator K f) 2 (volume : Measure EuclN) := by
-    rw [MeasureTheory.memLp_indicator_iff_restrict hK_meas]
+    rw [MeasureTheory.memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
     exact h_memLp_K
   have h_ind_memLp_chartTarget : MemLp (Set.indicator K f) 2
       ((volume : Measure EuclN).restrict

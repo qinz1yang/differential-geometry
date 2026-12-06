@@ -319,7 +319,7 @@ private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
       mvfderiv W.model f p (leviCivitaConnection g P p v) := by
   have hσ : ContMDiffAt W.model (W.model.prod 𝓘(ℝ, ℝ)) 2 (fun y =>
       (⟨y, f y⟩ : TotalSpace ℝ (Bundle.Trivial W.Carrier ℝ))) p :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) p).mpr hf2
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) p).mpr hf2
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
       (CovariantDerivative.trivial W.model W.Carrier ℝ) ∞ :=
     inferInstance

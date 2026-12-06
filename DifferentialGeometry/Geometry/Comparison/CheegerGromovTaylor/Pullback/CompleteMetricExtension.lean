@@ -1536,9 +1536,8 @@ private theorem intrinsicExtJoin_budget
       (I := 𝓘(Real, E)) (γ := γ) (f := f)
       (a := 0) (b := 1) zero_le_one hmonoF hfDiff
       (hγinf.mdifferentiable (by simp)).mdifferentiableOn using 1
-    all_goals
-      simp only [f, Real.smoothTransition.zero_of_nonpos le_rfl,
-        Real.smoothTransition.one_of_one_le le_rfl, mul_zero, mul_one]
+    simp only [f, Real.smoothTransition.zero_of_nonpos le_rfl,
+      Real.smoothTransition.one_of_one_le le_rfl, mul_zero, mul_one]
   have hprefix :
       Manifold.pathELength 𝓘(Real, E) γ 0 τ ≤
         ENNReal.ofReal L := by

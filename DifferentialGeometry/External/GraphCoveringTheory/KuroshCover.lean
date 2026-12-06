@@ -3,6 +3,8 @@ Module imports, diagnostic #print commands, and original autoImplicit setting ad
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
 /- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
 cleanup; no conclusion, object or name changed: unused simp arguments removed; `let`/`have` for `letI`/`haveI` in proofs. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshFreeCorollary
@@ -505,8 +507,8 @@ noncomputable def coverPathFreeLoop {ι : Type v} (G : ι → Type u)
         (rawBassSerreOrbitQuiver.inst G H))
       (rawBassSerreOrbitRoot G H) a) :
     KuroshFreePart G H :=
-  coverFreeGroupoidPathHom G H p ≫
-    Groupoid.inv (quotientTreePathHom G H a)
+  End.of (coverFreeGroupoidPathHom G H p ≫
+    Groupoid.inv (quotientTreePathHom G H a))
 
 theorem coverQuotientTreePathHom_root {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G)) :
@@ -558,9 +560,10 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
           coverPathFreeLoop G H (p.cons (Sum.inl f)) =
             quotientEdgeLoop G H f * coverPathFreeLoop G H p := by
         unfold coverPathFreeLoop
+        apply CategoryTheory.End.ext
         rw [coverFreeGroupoidPathHom_cons]
         simp only
-        rw [quotientEdgeLoop, CategoryTheory.End.mul_def]
+        rw [quotientEdgeLoop, CategoryTheory.End.mul_asHom]
         change
           (coverFreeGroupoidPathHom G H p ≫
               (Quiver.FreeGroupoid.of
@@ -582,8 +585,9 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
           coverPathFreeLoop G H (p.cons (Sum.inr f)) =
             (quotientEdgeLoop G H f)⁻¹ * coverPathFreeLoop G H p := by
         unfold coverPathFreeLoop
+        apply CategoryTheory.End.ext
         rw [coverFreeGroupoidPathHom_cons]
-        rw [quotientEdgeLoop, CategoryTheory.End.mul_def]
+        rw [quotientEdgeLoop, CategoryTheory.End.mul_asHom]
         change
           (coverFreeGroupoidPathHom G H p ≫
               Groupoid.inv

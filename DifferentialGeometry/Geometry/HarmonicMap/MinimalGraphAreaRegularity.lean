@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 public section
 

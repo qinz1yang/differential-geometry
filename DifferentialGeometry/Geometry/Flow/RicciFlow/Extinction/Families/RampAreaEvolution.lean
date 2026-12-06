@@ -43,7 +43,7 @@ theorem projected_leastArea_slope_le_of_angle_le
           loopFamilyLeastArea B.family.metric γ t) / h ≤
         -2 * Real.pi - halfScalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t +
           eta ^ 2 / Real.sqrt (1 - eta ^ 2) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))) + eps := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : Nonempty Q := ⟨γ a 0⟩
   obtain ⟨τ, hτ, hτb, hi, herr⟩ :=
     c.exists_projection_immersedOn_areaError_le B.family.metric hlambda hc ht heta heta_one hu

@@ -527,10 +527,10 @@ theorem exists_lipschitzOnWith_riemann_map_comp_of_buffered_disk
     have hdW := (hW.contDiffAt (W.open_source.mem_nhds (hball
       (ball_subset_closedBall hz)))).differentiableAt (by simp)
     exact (((hf _ hzW).differentiableAt (f.open_source.mem_nhds hzW)).restrictScalars ℝ).comp z hdW
-  refine ⟨C, (convex_ball (0 : ℂ) 1).lipschitzOnWith_of_nnnorm_fderiv_le hdiff ?_⟩
+  refine ⟨C, (convex_ball (0 : ℂ) 1).lipschitzOnWith_of_nnNorm_fderiv_le hdiff ?_⟩
   intro z hz
   apply NNReal.coe_le_coe.mp
-  rw [coe_nnnorm, hC]
+  rw [coe_nnNorm, hC]
   have hzW : W z ∈ f.source := hfsource ▸ mem_image_of_mem W hz
   have hdf := (hf _ hzW).differentiableAt (f.open_source.mem_nhds hzW)
   have hdW := (hW.contDiffAt (W.open_source.mem_nhds (hball

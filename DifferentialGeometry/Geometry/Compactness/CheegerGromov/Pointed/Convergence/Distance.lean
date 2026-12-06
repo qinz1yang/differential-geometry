@@ -36,7 +36,7 @@ theorem eventually_riemannianEDistOf_map_lt_of_metric_convergence
     (x y : L.M) {r : ℝ} (hxy : riemannianEDistOf L.metric x y < ENNReal.ofReal r) :
     ∀ᶠ k in atTop, riemannianEDistOf (X.obj (subseq k)).metric (F.map k x) (F.map k y) <
       ENNReal.ofReal r := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : RiemannianBundle (fun x : L.M => TangentSpace I x) := L.riemBundle
   let : IsContinuousRiemannianBundle E (fun x : L.M => TangentSpace I x) := L.riemBundle_cont
   let : ∀ k, RiemannianBundle (fun x : (X.obj (subseq k)).M => TangentSpace I x) :=
@@ -86,7 +86,7 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
         closure (V : Set P.M) ⊆ F.source n ∧
         ∀ x ∈ (V : Set P.M), riemannianEDistOf (X.obj (f n)).metric
           (X.obj (f n)).basepoint (F.map n x) < ENNReal.ofReal r := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨R, hR, hcompact, _⟩ :=
     Geometry.Metric.exists_pos_isCompact_riemannianClosedBallOf_subset_of_mem_nhds
       P.metric P.basepoint (Filter.univ_mem : (univ : Set P.M) ∈ 𝓝 P.basepoint)

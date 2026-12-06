@@ -57,7 +57,7 @@ theorem exists_normalGeodesicFamily_of_contMDiff
         (fun s => mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => F (r, q)) s (1 : ℝ)) 0 = 0) ∧
       (∀ q : N, φ q = 0 → ∀ t : ℝ, (t, q) ∈ V ∧ F (t, q) = U q) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let w : (q : N) → TangentSpace I (U q) := fun q => φ q • ν q
   let Ψ : ℝ × N → TangentBundle I M := fun p => ⟨U p.2, p.1 • w p.2⟩
   let V : Set (ℝ × N) := Ψ ⁻¹' g.expDomain
@@ -153,8 +153,8 @@ private theorem contMDiff_tangent_smul_opens :
       (𝓘(ℝ, E₂).prod 𝓘(ℝ, E₂)) ∞
       (Prod.snd : ℝ × TangentBundle 𝓘(ℝ, E₂) M₂ → TangentBundle 𝓘(ℝ, E₂) M₂) z :=
     contMDiffAt_snd
-  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace.mp hs
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace_iff.mp hs
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hb, (contMDiffAt_fst.smul hv).congr_of_eventuallyEq ?_⟩
   let e := trivializationAt E₂ (TangentSpace 𝓘(ℝ, E₂)) z.2.proj
   have he : ∀ᶠ y : ℝ × TangentBundle 𝓘(ℝ, E₂) M₂ in 𝓝 z, y.2.proj ∈ e.baseSet :=
@@ -178,7 +178,7 @@ theorem exists_normalGeodesicFamily_of_contMDiff_opens
         (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E₂) (fun r : ℝ => F (r, z)) s (1 : ℝ)) 0 = 0) ∧
       (∀ (z : ℂ) (hz : z ∈ N), φ ⟨z, hz⟩ = 0 → ∀ t : ℝ, (t, z) ∈ V ∧ F (t, z) = U z) := by
   classical
-  have : CompleteSpace E₂ := FiniteDimensional.complete ℝ E₂
+  have : CompleteSpace E₂ := FiniteDimensional.completeSpace ℝ E₂
   let w : ∀ z : ℂ, TangentSpace 𝓘(ℝ, E₂) (U z) := fun z =>
     if h : z ∈ N then (φ ⟨z, h⟩ • ν ⟨z, h⟩ : TangentSpace 𝓘(ℝ, E₂) (U z)) else 0
   let F : ℝ × ℂ → M₂ := fun p => Riemannian.Exponential.expMap g (U p.2) (p.1 • w p.2)

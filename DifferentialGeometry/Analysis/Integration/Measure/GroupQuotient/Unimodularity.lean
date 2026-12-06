@@ -24,12 +24,12 @@ variable [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]
 variable {μ : Measure G} [IsHaarMeasure μ] [InnerRegular μ]
 
 theorem quasiMeasurePreserving_right (g : G) :
-    QuasiMeasurePreserving (fun x : G => x * g) μ μ where
-  measurable := (continuous_mul_const g).measurable
-  absolutelyContinuous := by
-    rw [map_right_mul_eq_modularCharacterFun_smul μ g]
-    intro A hA
-    rw [Measure.smul_apply, hA, smul_zero]
+    Measurable (fun x : G => x * g) ∧ QuasiMeasurePreserving (fun x : G => x * g) μ μ := by
+  have hm : Measurable (fun x : G => x * g) := (continuous_mul_const g).measurable
+  refine ⟨hm, hm.aemeasurable, ?_⟩
+  rw [map_right_mul_eq_modularCharacterFun_smul μ g]
+  intro A hA
+  rw [smul_apply, hA, smul_zero]
 
 variable {Γ : Subgroup G} [Countable Γ]
 
@@ -37,7 +37,7 @@ omit [Countable Γ] in
 theorem isFundamentalDomain_preimage_right {F : Set G}
     (hF : IsFundamentalDomain Γ F μ) (g : G) :
     IsFundamentalDomain Γ ((fun x : G => x * g) ⁻¹' F) μ :=
-  hF.preimage_of_equiv (quasiMeasurePreserving_right g) bijective_id
+  hF.preimage_of_equiv (quasiMeasurePreserving_right g).2 bijective_id
     (fun γ x => by
       change ((γ : G) * x) * g = (γ : G) * (x * g)
       exact mul_assoc _ _ _)
@@ -48,10 +48,10 @@ theorem modularCharacterFun_eq_one {F : Set G}
   have hpos : μ F ≠ 0 := hF.measure_ne_zero (NeZero.ne μ)
   have hq := quasiMeasurePreserving_right (μ := μ) g
   have hmap : μ.map (fun x : G => x * g) F = μ F := by
-    rw [Measure.map_apply₀ hq.measurable.aemeasurable
-      (hF.nullMeasurableSet.mono_ac hq.absolutelyContinuous)]
+    rw [Measure.map_apply₀ hq.1.aemeasurable
+      (hF.nullMeasurableSet.mono_ac hq.2.absolutelyContinuous)]
     exact (isFundamentalDomain_preimage_right hF g).measure_eq hF
-  rw [map_right_mul_eq_modularCharacterFun_smul μ g, Measure.smul_apply] at hmap
+  rw [map_right_mul_eq_modularCharacterFun_smul μ g, smul_apply] at hmap
   change (modularCharacterFun g : ℝ≥0∞) * μ F = μ F at hmap
   apply ENNReal.coe_injective
   apply (ENNReal.mul_left_inj hpos hvol).mp

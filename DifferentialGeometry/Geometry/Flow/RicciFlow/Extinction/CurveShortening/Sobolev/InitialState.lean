@@ -64,11 +64,11 @@ private theorem contDiff_firstJetCoordinates (n : ℕ) :
     ContDiff ℝ ∞ (firstJetCoordinates n) := by
   have hz : ContDiff ℝ ∞ (fun z : Option (Fin n ⊕ Fin n) → ℝ =>
       WithLp.toLp 2 (fun i => z (some (Sum.inl i : Fin n ⊕ Fin n)))) :=
-    (contDiff_piLp 2).mpr (fun i => contDiff_apply ℝ _ (some (Sum.inl i : Fin n ⊕ Fin n)))
+    (contDiff_piLp 2).mpr (fun i => contDiff_apply ℝ (fun _ => _) (some (Sum.inl i : Fin n ⊕ Fin n)))
   have hp : ContDiff ℝ ∞ (fun z : Option (Fin n ⊕ Fin n) → ℝ =>
       WithLp.toLp 2 (fun i => z (some (Sum.inr i : Fin n ⊕ Fin n)))) :=
-    (contDiff_piLp 2).mpr (fun i => contDiff_apply ℝ _ (some (Sum.inr i : Fin n ⊕ Fin n)))
-  exact (contDiff_apply ℝ ℝ (none : Option (Fin n ⊕ Fin n))).prodMk (hz.prodMk hp)
+    (contDiff_piLp 2).mpr (fun i => contDiff_apply ℝ (fun _ => _) (some (Sum.inr i : Fin n ⊕ Fin n)))
+  exact (contDiff_apply ℝ (fun _ => ℝ) (none : Option (Fin n ⊕ Fin n))).prodMk (hz.prodMk hp)
 
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn

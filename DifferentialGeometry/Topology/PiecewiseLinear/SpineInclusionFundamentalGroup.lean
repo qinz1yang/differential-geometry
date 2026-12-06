@@ -20,8 +20,8 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private abbrev DiskModel := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
-private abbrev CircleModel := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
+private noncomputable abbrev DiskModel := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
+private noncomputable abbrev CircleModel := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
 
 private noncomputable def circleModelHomeomorph : Circle ≃ₜ CircleModel := by
   let e : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=

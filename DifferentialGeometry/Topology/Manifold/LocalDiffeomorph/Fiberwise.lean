@@ -18,7 +18,7 @@ theorem isLocalDiffeomorphAt_prod_of_injective_fderiv
     (hU : IsOpen U) (hF : ContDiffOn ℝ ∞ F U) {z : P × E} (hz : z ∈ U)
     (hinj : Function.Injective (fderiv ℝ (fun y => F (z.1, y)) z.2)) :
     IsLocalDiffeomorphAt 𝓘(ℝ, P × E) 𝓘(ℝ, P × E) ∞ (fun q => (q.1, F q)) z := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hFd : HasFDerivAt F (fderiv ℝ F z) z :=
     ((hF.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
   let A := (ContinuousLinearMap.fst ℝ P E).prod (fderiv ℝ F z)

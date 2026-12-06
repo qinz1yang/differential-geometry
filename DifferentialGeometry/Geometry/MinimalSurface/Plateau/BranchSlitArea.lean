@@ -24,7 +24,7 @@ private theorem slit_mul_lipschitz (c : ℂ) :
     LipschitzWith ‖c‖₊ (fun z : ℂ => c * z) := by
   apply LipschitzWith.of_dist_le_mul
   intro z w
-  simp only [dist_eq_norm, ← mul_sub, norm_mul, coe_nnnorm]
+  simp only [dist_eq_norm, ← mul_sub, norm_mul, coe_nnNorm]
   exact le_rfl
 
 private theorem slit_div_lipschitz (c : ℂ) :

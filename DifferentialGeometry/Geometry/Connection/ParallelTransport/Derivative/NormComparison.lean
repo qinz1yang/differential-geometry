@@ -37,7 +37,7 @@ theorem covDerivAlong_norm_le_of_metric_comparison
             (Y t) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)))
           (CovariantDerivative.difference (metricCov h) (metricCov g) (gamma t)
             (Y t) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))))) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A : TangentSpace I (gamma t) :=
     CovariantDerivative.difference (metricCov h) (metricCov g) (gamma t)
       (Y t) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))

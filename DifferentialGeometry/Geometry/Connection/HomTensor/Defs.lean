@@ -163,7 +163,7 @@ theorem homTensorRSCovariantDerivative_section_contMDiffOn (r a c : ℕ)
       (fun x : M => TotalSpace.mk' (E →L[ℝ] HomTensorRSModel r a c ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] HomTensorRSSpace r a c I z) x
         ((homTensorRSCovariantDerivative I M r a c cov).toFun Ψ x)) Set.univ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_le : ((∞ : WithTop ℕ∞) + 1) ≤ (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
   exact ((homTensorRSCovariantDerivative_contMDiff I M r a c cov).contMDiff).contMDiff
     (σ := Ψ) ((hΨ.of_le h_le).contMDiffOn)

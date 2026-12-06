@@ -24,7 +24,7 @@ structure BufferedChart (M : Type*) [TopologicalSpace M] (n : ℕ) where
   radii_lt : innerRadius < outerRadius
   outer_subset : closedBall center outerRadius ⊆ chart.target
 
-def BufferedChart.core (b : BufferedChart M n) : Set M :=
+noncomputable def BufferedChart.core (b : BufferedChart M n) : Set M :=
   b.chart.source ∩ b.chart ⁻¹' ball b.center b.innerRadius
 
 structure AdaptedPiecewiseLinearChart (K L : SimplicialComplex ℝ E) (g : C(K.space, M))

@@ -31,9 +31,9 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.Order.Notation
@@ -184,9 +184,9 @@ def shiftChart {n : ℕ∞ω}
 def shiftCoeff {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (bE : Module.Basis (Fin 2) ℝ E) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner (shiftChart g p ξ bE y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E)
-    (E' := E) (F' := E) (mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y : E →L[ℝ] E)
-    (mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y : E →L[ℝ] E)
+  (by exact g.inner (shiftChart g p ξ bE y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E)
+    (E'' := E) (F'' := E) (by exact mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y : E →L[ℝ] E)
+    (by exact mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y : E →L[ℝ] E)
 
 variable (bE : Module.Basis (Fin 2) ℝ E)
 

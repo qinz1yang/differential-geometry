@@ -187,7 +187,7 @@ theorem eq_of_cap_boundary_singletons_of_inter_eq
   have hbd : q '' stdSimplexBoundary 2 = r '' stdSimplexBoundary 2 :=
     hq.image_stdSimplexBoundary_congr hr
   have hbdC : q '' stdSimplexBoundary 2 ⊆ C :=
-    (image_mono (fun _ h => h.1)).trans hq.image_eq.subset
+    (image_mono (fun _ h => by exact h.1)).trans hq.image_eq.subset
   have hxy : {x} = ({y} : Set E) := by
     rw [← hA, ← hB, ← hbd]
     ext z

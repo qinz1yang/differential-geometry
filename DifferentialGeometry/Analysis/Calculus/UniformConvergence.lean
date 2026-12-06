@@ -33,7 +33,7 @@ theorem continuousWithinAt_prod_of_tendstoUniformlyOn
     have h := Metric.tendstoUniformlyOn_iff.mp hF (ε / 2) (half_pos hε)
     exact h.mono fun t ht z hz => by simpa only [dist_comm] using ht z hz
   have hcloseLE : ∀ᶠ t in 𝓝[≤] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    rw [← Iio_insert, nhdsWithin_insert, eventually_sup, eventually_pure]
+    rw [← insert_Iio, nhdsWithin_insert, eventually_sup, eventually_pure]
     exact ⟨fun z _ => by simpa only [dist_self] using half_pos hε, hclose⟩
   have hsmall : ∀ᶠ z in 𝓝[W] y, dist (F b z) (F b y) < ε / 2 :=
     Metric.tendsto_nhds.mp hcont (ε / 2) (half_pos hε)

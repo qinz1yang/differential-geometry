@@ -36,7 +36,7 @@ theorem exists_smooth_radial_chart
   have hnorm : ContDiffOn ℝ ∞ (fun x : E ↦ ‖x‖) T := fun x hx ↦
     (contDiffAt_norm ℝ hx.1).contDiffWithinAt
   have hchart : ContDiffOn ℝ ∞ (fun x : E ↦ e (sphereDirection v x)) T :=
-    (he.comp (hd.mono (fun _ hx ↦ hx.1)) (fun _ hx ↦ hx.2)).contDiffOn
+    (he.comp (hd.mono (fun _ hx ↦ by exact hx.1)) (fun _ hx ↦ by exact hx.2)).contDiffOn
   let c : PartialDiffeomorph 𝓘(ℝ, ℝ × F) 𝓘(ℝ, E) (ℝ × F) E ∞ :=
     { toFun := fun q ↦ q.1 • (e.symm q.2 : E)
       invFun := fun x ↦ (‖x‖, e (sphereDirection v x))

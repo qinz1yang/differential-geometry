@@ -124,7 +124,8 @@ theorem stage_input_mem_omega (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
           (S st * ρ (C.sel st ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)))) := by
     have tube := C.stage_input_mem_tube p
-    fin_cases st
+    fin_cases st <;>
+      dsimp only [stageIn, gafStageCutoff, Fin.reduceFinMk, Matrix.cons_val] at hsupp ⊢
     · exact tube.1 hsupp
     · exact tube.2.1 hsupp
     · exact tube.2.2 hsupp

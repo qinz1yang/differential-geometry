@@ -302,7 +302,7 @@ theorem sideSet_val (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {x :
     (hx : x ∈ sideSet F i hε) : ∃ t, x.1 = F.collar i (t, ε / 2) := by
   obtain ⟨t, rfl⟩ := hx
   refine ⟨t, ?_⟩
-  rcases hε with rfl | rfl <;> simp [sideTorus, sideParam]; try norm_num
+  rcases hε with rfl | rfl <;> simp [sideTorus, sideParam]; norm_num
 
 theorem sideSet_disjoint (i : Fin F.count) :
     Disjoint (sideSet F i (neg_one_eq_one_or_eq_neg_one)) (sideSet F i (one_eq_one_or_eq_neg_one)) := by

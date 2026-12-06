@@ -321,11 +321,11 @@ theorem exists_smooth_arc_attaching_ends
           · exact (hMR ⟨hy0.le, hy1⟩ ⟨hx1.le, hx.2⟩ hxy.symm).symm
           · exact hGR ⟨hx1.le, hx.2⟩ ⟨hy1.le, hy.2⟩ hxy
   have hleftimage : g '' Icc u 0 = α₀ '' Icc a b := by
-    rw [image_congr (fun t ht => hgL t ht.2), ← image_image,
+    rw [image_congr (fun t ht => by exact hgL t ht.2), ← image_image,
       D₀.continuous.continuousOn.image_Icc_of_monotoneOn hu.le (hm₀.monotone.monotoneOn _),
       huD, hDb₀]
   have hrightimage : g '' Icc 1 v = α₁ '' Icc a b := by
-    rw [image_congr (fun t ht => hgR t ht.1), ← image_image,
+    rw [image_congr (fun t ht => by exact hgR t ht.1), ← image_image,
       D₁.continuous.continuousOn.image_Icc_of_antitoneOn hv.le (hm₁.antitone.antitoneOn _),
       hvD, hDb₁]
   refine ⟨g, u, v, hu, hv, hg, hgreg, hi, by rw [hgL u hu.le, huD],

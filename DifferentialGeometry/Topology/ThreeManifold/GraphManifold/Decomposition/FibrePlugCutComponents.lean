@@ -847,7 +847,7 @@ theorem fibrePlugHostSide_connected (t : Bool) : IsConnected (E.fibrePlugHostSid
   let : ConnectedSpace A := isConnected_iff_connectedSpace.mp
     (SplitTube.fibrePlugPlanarSide_connected (E.fibrePlugFilledHostPort h) t)
   let g : A × Circle → pantsPlanarBase.{u}.surface.Carrier × Circle := fun q =>
-    (⟨ULift.up q.1.val, (mem_planarSet_iff (Or.inr rfl) (ULift.up q.1.val)).mpr
+    (⟨ULift.up q.1.val, (mem_planarSet_iff.{u} (Or.inr rfl) (ULift.up q.1.val)).mpr
       q.1.property.1⟩, q.2)
   have hg : Continuous g := by
     exact ((contMDiff_planeLift_up.continuous.comp

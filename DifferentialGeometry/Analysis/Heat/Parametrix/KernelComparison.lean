@@ -110,7 +110,7 @@ private theorem continuousOn_inner_gradient
         TotalSpace ℝ (Bundle.Trivial M ℝ))) q :=
     ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
       (b := id) g.contMDiff.contMDiffAt hgu hgv
-  rw [Bundle.contMDiffAt_totalSpace] at happ
+  rw [Bundle.contMDiffAt_totalSpace_iff] at happ
   exact happ.2.continuousAt.continuousWithinAt
 
 private theorem exists_cutoffHeatParametrix_coefficient_bound

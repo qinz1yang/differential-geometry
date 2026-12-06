@@ -307,19 +307,19 @@ theorem HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem quasiMeasurePreserving_symm_of_image_null (μ : Measure E) (f : E ≃ₜ E)
     (hN : ∀ s : Set E, μ s = 0 → μ (f '' s) = 0) :
-    QuasiMeasurePreserving f.symm μ μ where
-  measurable := f.symm.continuous.measurable
-  absolutelyContinuous := Measure.AbsolutelyContinuous.mk fun s hs hnull => by
-    rw [Measure.map_apply f.symm.continuous.measurable hs]
-    have he : f.symm ⁻¹' s = f '' s := by
-      ext x
-      constructor
-      · intro hx
-        exact ⟨f.symm x, hx, f.apply_symm_apply x⟩
-      · rintro ⟨y, hy, rfl⟩
-        simpa using hy
-    rw [he]
-    exact hN s hnull
+    Measurable f.symm ∧ QuasiMeasurePreserving f.symm μ μ := by
+  refine ⟨f.symm.continuous.measurable, f.symm.continuous.measurable.aemeasurable,
+    Measure.AbsolutelyContinuous.mk fun s hs hnull => ?_⟩
+  rw [Measure.map_apply f.symm.continuous.measurable hs]
+  have he : f.symm ⁻¹' s = f '' s := by
+    ext x
+    constructor
+    · intro hx
+      exact ⟨f.symm x, hx, f.apply_symm_apply x⟩
+    · rintro ⟨y, hy, rfl⟩
+      simpa using hy
+  rw [he]
+  exact hN s hnull
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem ae_inverse_fderiv_comp (μ : Measure E) (f : E ≃ₜ E)

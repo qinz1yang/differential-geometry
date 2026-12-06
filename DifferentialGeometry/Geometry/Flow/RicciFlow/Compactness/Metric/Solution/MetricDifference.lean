@@ -17,7 +17,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
@@ -64,7 +64,7 @@ theorem metricDerivNorm_le_add_of_ricci_difference_bound
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     metricDerivNorm q (S.base.metric s) (T.base.metric s) R x ≤
       metricDerivNorm q (S.base.metric t) (T.base.metric t) R x + 2 * L * |s - t| := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A := fun r => metricCovDeriv (S.base.metric r) R q x -
     metricCovDeriv (T.base.metric r) R q x
   let B := fun r => (-2 : ℝ) •

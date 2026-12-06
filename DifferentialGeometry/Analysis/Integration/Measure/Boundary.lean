@@ -67,7 +67,7 @@ theorem riemannianVolumeMeasure_boundary_eq_zero
     (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g (I.boundary M) = 0 := by
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply]
-  · apply ENNReal.tsum_eq_zero.mpr
+  · apply tsum_eq_zero_iff.mpr
     intro α
     exact withDensity_absolutelyContinuous _ _ (chartLocalMeasure_boundary_eq_zero g α)
   · exact (I.isClosed_boundary (by simp : (∞ : WithTop ℕ∞) ≠ 0)).measurableSet

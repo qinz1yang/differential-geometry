@@ -24,12 +24,12 @@ theorem one_minus_norm_mem_Ico {n : ℕ} {x : ClosedCell n}
 
 def radialStep (n : ℕ) (t : I) (x : ClosedCell n) : ClosedCell n :=
   ⟨(1 - (t : ℝ)) • (x : EuclideanSpace ℝ (Fin n)), by
-    have ht₀ : 0 ≤ 1 - (t : ℝ) := unitInterval.one_minus_nonneg t
+    have ht₀ : 0 ≤ 1 - (t : ℝ) := unitInterval.one_sub_nonneg t
     have hnorm : ‖(1 - (t : ℝ)) • (x : EuclideanSpace ℝ (Fin n))‖ =
         (1 - (t : ℝ)) * ‖(x : EuclideanSpace ℝ (Fin n))‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]
     rw [hnorm]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (unitInterval.one_minus_le_one t)).trans x.2⟩
+    exact (mul_le_of_le_one_left (norm_nonneg _) (unitInterval.one_sub_le_one t)).trans x.2⟩
 
 @[simp]
 theorem radialStep_zero (n : ℕ) (x : ClosedCell n) : radialStep n 0 x = x :=

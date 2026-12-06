@@ -30,7 +30,7 @@ theorem metric_inner_le_exp_scalar_bound_of_ancient
     (x : F.M) (hC : F.S.scalar b x ≤ C) (v : TangentSpace I x) :
     (F.S.base.metric a).inner x v v ≤
       Real.exp (C * (b - a)) * (F.S.base.metric b).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hslab : Icc a b ⊆ ancientTimeInterval.carrier := fun t ht => ht.2.trans hb
   have hreg : Ioo a b ⊆ ancientTimeInterval.regular := fun t ht => ht.2.trans_le hb
   have hRic : ∀ t ∈ Ioo a b, ∀ y ∈ ({x} : Set F.M), ∀ w : TangentSpace I y,
@@ -116,7 +116,7 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
     (hlength : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
     curveEnergy (F.S.base.metric (-tau)) alpha (Real.sqrt tau / 2) (Real.sqrt tau) ≤
       4 * Real.exp (24 * A) * Real.sqrt tau * A := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let b := Real.sqrt tau
   let c := b / 2
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -207,7 +207,7 @@ theorem riemannianEDist_endpoint_le_exp_redLength_on_half_tail_of_ancient
     (hlength : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
     riemannianEDistOf (F.S.base.metric (-tau)) (alpha s) (alpha (Real.sqrt tau)) ≤
       ENNReal.ofReal (Real.sqrt tau * Real.sqrt (2 * Real.exp (24 * A) * A)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let b := Real.sqrt tau
   let c := b / 2
   have hb : 0 ≤ b := Real.sqrt_nonneg tau
@@ -252,7 +252,7 @@ theorem riemannianEDist_scaled_endpoint_le_exp_redLength_on_half_tail_of_ancient
       (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau)))
       (alpha s) (alpha (Real.sqrt tau)) ≤
       ENNReal.ofReal (Real.sqrt (2 * Real.exp (24 * A) * A)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   have hdist := riemannianEDist_endpoint_le_exp_redLength_on_half_tail_of_ancient
     F hF alpha halpha p htau hs hgeo hcost hlength

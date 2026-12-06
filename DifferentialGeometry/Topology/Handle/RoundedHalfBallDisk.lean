@@ -56,7 +56,7 @@ private theorem contDiffOn_halfBallRounding_zero_snd {E : Type*}
   have hnorm : ContDiffOn ℝ ∞ (fun x : E => ‖x‖) {x | x ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε x} :=
     fun x hx => (contDiffAt_norm ℝ hx.1).contDiffWithinAt
   have h := ((((contDiff_diskRoundingRadiusSq (E := E) r ε).contDiffOn.sqrt
-    (fun x hx => hx.2.ne')).div hnorm (fun x hx => norm_ne_zero_iff.mpr hx.1)).smul
+    (fun x hx => by exact hx.2.ne')).div hnorm (fun x hx => norm_ne_zero_iff.mpr hx.1)).smul
       contDiffOn_id).prodMk (contDiff_diskRoundingHeight r ε).contDiffOn
   exact h.congr (fun x hx => halfBallRounding_zero_snd_eq r ε hx.1)
 

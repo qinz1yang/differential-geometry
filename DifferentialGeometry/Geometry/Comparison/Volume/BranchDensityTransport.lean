@@ -206,8 +206,6 @@ theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
       paramDensity g B.hom x / paramDensity g B.hom 0 := Real.sq_sqrt hpos.le
   rw [hs]
   have hxne : paramDensity g B.hom x ≠ 0 := ne_of_gt (paramDensity_pos_branch B hx)
-  first
-    | exact paramDensityInvSqrt_algebra_left hs hr'
-    | exact paramDensityInvSqrt_algebra_right hs hr'
+  exact paramDensityInvSqrt_algebra_right hs hr'
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

@@ -122,7 +122,7 @@ theorem exists_patch_for_strict_negative_outward_seam_flux
     rw [map_add]
     ring
   have hsumpos : 0 < ∫ s : ℝ, S.indicator FPlus s + S.indicator FMinus s := by
-    apply integral_pos_of_integrable_nonneg_nonzero (x := s₀)
+    apply integral_pos_of_integrable_nonneg_ne_zero (x := s₀)
       (hcPlus.add hcMinus) (hiPlus.add hiMinus)
     · intro s
       change 0 ≤ S.indicator FPlus s + S.indicator FMinus s
@@ -215,7 +215,7 @@ theorem continuousOn_gramWithin
           ((hF.of_le (by simp)) z hz)
       · exact hT z hz
       · exact hT z hz
-    exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
+    exact (contMDiffWithinAt_totalSpace_iff.mp h).2.contDiffWithinAt
   exact hc.continuousOn
 
 private theorem paired_seam_tangent_speed

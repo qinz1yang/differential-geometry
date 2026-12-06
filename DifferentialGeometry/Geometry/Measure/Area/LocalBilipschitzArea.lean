@@ -166,13 +166,13 @@ theorem area_precomp_of_local_bilipschitz_null
   have hmain := area_precomp_of_local_bilipschitz_exhaustion g hu hU (hSb.subset hUS)
     (hα.mono hUS) hinj hloc
   have hSU : S =ᵐ[volume] U :=
-    EventuallyLE.antisymm (ae_le_set.mpr hnull) (LE.le.eventuallySubset hUS)
+    EventuallySubset.antisymm (ae_subset.mpr hnull) (LE.le.eventuallySubset hUS)
   obtain ⟨Φ, hΦ, heΦ⟩ := hα.extend_finite_dimension
   have hz : volume (α '' (S \ U)) = 0 := by
     rw [(heΦ.mono sdiff_subset).image_eq]
     exact DifferentialGeometry.Analysis.volume_image_eq_zero_of_lipschitz hΦ hnull
   have himg : α '' S =ᵐ[volume] α '' U := by
-    refine EventuallyLE.antisymm (ae_le_set.mpr ?_) (LE.le.eventuallySubset
+    refine EventuallySubset.antisymm (ae_subset.mpr ?_) (LE.le.eventuallySubset
       (image_mono hUS))
     refine measure_mono_null ?_ hz
     rintro _ ⟨⟨x, hxS, rfl⟩, hxn⟩

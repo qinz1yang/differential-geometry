@@ -62,7 +62,7 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {b : ℝ} (hb : b < 0) :
     ∃ x : F.M, F.rmNormSq (I := I) b x ≠ 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨t, htb, ht, y, hy⟩ := exists_rmNormSq_ne_zero_before hF b
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨finrank_ne_zero_of_normSq0S_ne_zero (I := I) (F.S.base.metric t) y
@@ -253,7 +253,7 @@ theorem measurable_exp_neg_redLength
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {T tau : ℝ} (hT : T ≤ 0) (htau : 0 < tau) (p : F.M) :
     Measurable (fun x => Real.exp (-redLength F.S T p x tau)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hden := ancient_measurable_redDensity F hF hT htau p
   have heq : (fun x => Real.exp (-redLength F.S T p x tau)) = fun x =>
       redDensity F.S T p x tau * Real.exp
@@ -398,7 +398,7 @@ private theorem measurable_redLength_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {T tau : ℝ} (hT : T ≤ 0) (htau : 0 < tau) (p : F.M) :
     Measurable (fun x => redLength F.S T p x tau) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hden := ancient_measurable_redDensity F hF hT htau p
   have hlog := hden.log
   have heq : (fun x => redLength F.S T p x tau) = fun x =>
@@ -551,7 +551,7 @@ private theorem asymptoticReducedVolume_pole_eq_of_ancient
       ((poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma).term i).S
       0 p (q i) 1 ≤ A) :
     asymptoticReducedVolume F.S b p = asymptoticReducedVolume F.S 0 p := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let U := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let Y := poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma

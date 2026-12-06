@@ -77,8 +77,8 @@ private theorem mixed_curvature
         (productVectorField Y 0) (productVectorField 0 U) (productVectorField 0 V) p =
       (-(f p.1 * h.inner p.2 (U p.2) (V p.2)) •
         (leviCivitaConnection g) (gradFun g f) p.1 (Y p.1), 0) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let C := leviCivitaConnection (g.warpedProduct h f hf hpos)
   let X := productVectorField Y (0 : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
   let A := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) U
@@ -189,8 +189,8 @@ theorem metricRm04StandardAt_warpedProduct_mixed
       (u, 0) (0, v) (0, w) (z, 0) =
       -(f p.1 * h.inner p.2 v w) *
         g.inner p.1 z ((leviCivitaConnection g) (gradFun g f) p.1 u) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 u
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)

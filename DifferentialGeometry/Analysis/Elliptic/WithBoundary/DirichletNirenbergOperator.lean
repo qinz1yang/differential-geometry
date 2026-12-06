@@ -71,12 +71,12 @@ theorem exists_wkpNorm_chartInverse_H1ComplDirichletToLp_le
       ((chosenWeakPartialOrZero_memLp_of_mem hv.memW1p i).locallyIntegrable (by norm_num))
       ((Lp.memLp _).locallyIntegrable (by norm_num))
   have hzero : eLpNorm v 2 (volume.restrict Ω) ≤ ENNReal.ofReal (‖R‖ * ‖u‖) := by
-    rw [← eLpNorm_congr_ae heq, ← Lp.enorm_def, ← ofReal_norm]
+    rw [← eLpNorm_congr_ae heq, ← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (R.le_opNorm u)
   have hpart (i : Fin (Module.finrank ℝ EuN)) :
       eLpNorm (chosenWeakPartialOrZero 2 i v Ω) 2 (volume.restrict Ω) ≤
         ENNReal.ofReal (‖D i‖ * ‖u‖) := by
-    rw [eLpNorm_congr_ae (hD i), ← Lp.enorm_def, ← ofReal_norm]
+    rw [eLpNorm_congr_ae (hD i), ← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal ((D i).le_opNorm u)
   change iteratedWeakSobolevNorm 1 2 v Ω ≤ _
   rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial 0 2 Ω v]

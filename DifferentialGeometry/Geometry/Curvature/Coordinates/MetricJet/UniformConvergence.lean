@@ -174,7 +174,7 @@ private theorem continuousOn_coefficientRm04_limit (hU : IsOpen U) (hLU : L ⊆ 
       ((jet2 (coefficientGram c₀) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E))
       (L ×ˢ univ) :=
     (((continuousOn_jet2 hU (contDiffOn_coefficientGram hc₀)).mono hLU).comp
-      continuousOn_fst fun q hq => hq.1).prodMk continuousOn_snd
+      continuousOn_fst fun q hq => by exact hq.1).prodMk continuousOn_snd
   intro q hq
   exact ContinuousAt.comp_continuousWithinAt (x := q)
     (f := fun q : E × E × E × E × E =>
@@ -233,7 +233,7 @@ theorem tendstoUniformlyOn_coefficientRm04 (hU : IsOpen U) (hL : IsCompact L) (h
     ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _))))
   have hG₀ : ContinuousOn G₀ D :=
     (((continuousOn_jet2 hU (contDiffOn_coefficientGram hc₀)).mono hLU).comp
-      continuousOn_fst fun q hq => hq.1).prodMk continuousOn_snd
+      continuousOn_fst fun q hq => by exact hq.1).prodMk continuousOn_snd
   have hK : IsCompact (G₀ '' D) := hD.image_of_continuousOn hG₀
   have hΦ : ∀ P ∈ G₀ '' D, ContinuousAt Φ P := by
     rintro _ ⟨q, hq, rfl⟩

@@ -31,8 +31,9 @@ theorem simplyConnected_of_subsingleton_piOne [PathConnectedSpace X] (x : X)
     (FundamentalGroup.fundamentalGroupMulEquivOfPath
       (PathConnectedSpace.somePath x y)).surjective.subsingleton
   have heq := @Subsingleton.elim (FundamentalGroup X y) inferInstance
-    (Path.Homotopic.Quotient.mk p) (Path.Homotopic.Quotient.mk (Path.refl y))
-  exact Path.Homotopic.Quotient.eq.mp heq
+    (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+    (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (Path.refl y)))
+  exact Path.Homotopic.Quotient.eq.mp (congrArg FundamentalGroup.toPath heq)
 
 theorem genLoop_simplyConnected_of_subsingleton (x : X)
     [Subsingleton (HomotopyGroup N X x)]

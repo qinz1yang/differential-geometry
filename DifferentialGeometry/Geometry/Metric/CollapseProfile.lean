@@ -181,7 +181,7 @@ theorem monotone_collapseRadius (A : ℝ) : Monotone (collapseRadius A) :=
     (fun z => (deriv_collapseRadius_mem_Icc A z).1)
 
 theorem lipschitzWith_collapseRadius (A : ℝ) : LipschitzWith 1 (collapseRadius A) := by
-  apply lipschitzWith_of_nnnorm_deriv_le
+  apply lipschitzWith_of_nnNorm_deriv_le
     (fun z => (hasDerivAt_collapseRadius A z).differentiableAt)
   intro z
   change ‖deriv (collapseRadius A) z‖ ≤ (1 : ℝ)

@@ -48,6 +48,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
 @[expose] public section
 
@@ -256,7 +257,8 @@ def puncturedBallHomeomorph :
     (Homeomorph.refl _) (Homeomorph.refl _) (e.pairRestrictionHomeomorph c d)
     (fun _ => rfl) (by rintro ⟨b, z⟩; cases b <;> rfl)
   let C : {q : SelfAttachment.Quotient c d hcd a // q ∉ adjunctionLower (i := boundaryInclusion) φ '' Tᶜ} ≃ₜ e'.Punctured :=
-    Homeomorph.setCongr (by rw [retained_ball_hole e c d hcd a e' he'])
+    Homeomorph.setCongr (s := {q | q ∉ adjunctionLower (i := boundaryInclusion) φ '' Tᶜ})
+      (t := {x | x ∉ e'.chart '' Metric.ball 0 1}) (by rw [retained_ball_hole e c d hcd a e' he'])
   exact (E.symm.trans H).trans C
 
 theorem puncturedBallHomeomorph_cell (p : Band (n := 3)) :

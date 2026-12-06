@@ -133,7 +133,7 @@ theorem isProbabilityMeasure_probabilityMeasure
     (hfin : covolume Γ G μ ≠ ⊤) (hpos : covolume Γ G μ ≠ 0) :
     IsProbabilityMeasure (probabilityMeasure μ Γ) where
   measure_univ := by
-    rw [probabilityMeasure, Measure.smul_apply, quotientMeasure_univ]
+    rw [probabilityMeasure, smul_apply, quotientMeasure_univ]
     exact ENNReal.inv_mul_cancel hpos hfin
 
 theorem probabilityMeasure_right (g : G) :
@@ -147,7 +147,7 @@ omit [IsMulRightInvariant μ] in
 theorem probabilityMeasure_null_iff (hfin : covolume Γ G μ ≠ ⊤)
     {U : Set (FrameQuotient Γ)} (hU : MeasurableSet U) :
     probabilityMeasure μ Γ U = 0 ↔ μ (projection Γ ⁻¹' U) = 0 := by
-  rw [probabilityMeasure, Measure.smul_apply]
+  rw [probabilityMeasure, smul_apply]
   change (covolume Γ G μ)⁻¹ * quotientMeasure μ Γ U = 0 ↔ _
   rw [mul_eq_zero, ENNReal.inv_eq_zero, or_iff_right hfin, quotientMeasure_null_iff μ Γ hU]
 

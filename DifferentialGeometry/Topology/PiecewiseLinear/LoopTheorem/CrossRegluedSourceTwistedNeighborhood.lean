@@ -40,7 +40,7 @@ open DifferentialGeometry.Topology.Homotopy
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def sideRectangle : Set (ℝ × ℝ) := Icc (-3 / 4 : ℝ) (3 / 4) ×ˢ Icc (0 : ℝ) 1
+private noncomputable def sideRectangle : Set (ℝ × ℝ) := Icc (-3 / 4 : ℝ) (3 / 4) ×ˢ Icc (0 : ℝ) 1
 
 private noncomputable def sideCoordinates : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ × ℝ :=
   (((LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.fst ℝ (ℝ × ℝ) ℝ)).prod

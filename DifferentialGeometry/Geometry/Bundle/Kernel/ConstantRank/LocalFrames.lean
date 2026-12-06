@@ -76,7 +76,7 @@ theorem exists_smooth_constant_rank_kernel_coordinates
         ((hA b a).contMDiffAt (hs.mem_nhds hx))).mul contMDiffAt_const
   have hDsm (x : X) (hx : x ∈ s) :
       ContMDiffAt I 𝓘(ℝ, Fin r → Fin r → ℝ) ∞ (fun y i j => D y i j) x := by
-    refine contMDiffAt_pi_space.2 fun i => contMDiffAt_pi_space.2 fun j => ?_
+    refine contMDiffAt_pi_module_iff.2 fun i => contMDiffAt_pi_module_iff.2 fun j => ?_
     exact hNsm x hx (Sum.inl i) (Sum.inl j)
   have hdet₀ : (D x₀).det ≠ 0 := by
     simpa only [hD₀, Matrix.det_one] using one_ne_zero
@@ -120,7 +120,7 @@ theorem exists_smooth_constant_rank_kernel_coordinates
     have hBentry (i : Fin r) (j : Fin (d - r)) :
         ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞ (fun y => B y i j) W x :=
       (hNsm x (hW x hx).1 (Sum.inl i) (Sum.inr j)).contMDiffWithinAt
-    refine contMDiffWithinAt_pi_space.2 fun i => ?_
+    refine contMDiffWithinAt_pi_module_iff.2 fun i => ?_
     change ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞
       (fun y => ∑ j, U i j * (blockKernelGraph (D y) (B y) v) (e j)) W x
     refine ContMDiffWithinAt.sum fun j _ => contMDiffWithinAt_const.mul ?_

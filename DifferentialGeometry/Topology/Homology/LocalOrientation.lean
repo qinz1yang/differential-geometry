@@ -32,7 +32,7 @@ theorem integralLocalHomology_generator_of_orientation_coordinates
     (hc : Function.Bijective (fun z : ℤ => z • c))
     (a : integralLocalHomology (Module.finrank ℝ E) x)
     (ha : ((integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
         (show MapsTo (Homeomorph.subRight (chartAt E p x))
           ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from fun _ hz => sub_ne_zero.mpr hz)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E)

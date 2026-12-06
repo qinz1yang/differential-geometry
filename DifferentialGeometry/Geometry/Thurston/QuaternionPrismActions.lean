@@ -17,8 +17,8 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.CStarAlgebra.Classes
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Quaternion
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.Tactic.Abel
@@ -122,7 +122,7 @@ theorem characterComplex_zero (n : ℕ) [NeZero n] :
 theorem characterComplex_natCast (n : ℕ) [NeZero n] (k : ℕ) :
     characterComplex n (k : ZMod (2 * n)) = (rootUnit n) ^ k := by
   simp [characterComplex, characterSubgroup,
-    IsPrimitiveRoot.zmodEquivZPowers_apply_coe_nat]
+    IsPrimitiveRoot.zmodEquivZPowers_apply_natCast]
 
 private theorem characterComplex_mem_roots (n : ℕ) [NeZero n]
     (i : ZMod (2 * n)) : characterComplex n i ∈ rootsOfUnity (2 * n) ℂ := by

@@ -169,7 +169,7 @@ private theorem bf_infinite_fibre_null
       _ = ∑' z, volume (f '' (E ∩ g i ⁻¹' {z})) := by
           congr 1; ext z; rw [lintegral_indicator_one (hBm i z), hB, measure_toMeasurable]
       _ ≤ ∑' z, (K : ℝ≥0∞) ^ (m + 1) * μHE[m + 1] (E ∩ g i ⁻¹' {z}) :=
-          ENNReal.tsum_le_tsum fun z ↦ himage _
+          tsum_le_tsum fun z ↦ himage _
       _ = C := by rw [ENNReal.tsum_mul_left, hsplit i]
   have hlarge : ∀ y ∈ {y : EuclideanSpace ℝ (Fin (m + 1)) | (E ∩ f ⁻¹' {y}).Infinite}, ∀ M : ℕ,
       ∀ᶠ i in atTop, (M : ℝ≥0∞) ≤ n i y := by
@@ -194,7 +194,7 @@ private theorem bf_infinite_fibre_null
           have hyB : y ∈ B i (g i x) := subset_toMeasurable _ _ ⟨x, ⟨hxE.1, rfl⟩, hxE.2⟩
           rw [indicator_of_mem hyB]
           rfl
-      _ ≤ n i y := ENNReal.sum_le_tsum _
+      _ ≤ n i y := sum_le_tsum _
   set F : EuclideanSpace ℝ (Fin (m + 1)) → ℝ≥0∞ := fun y ↦ liminf (fun i ↦ n i y) atTop
   have hFm : Measurable F := Measurable.liminf hnm
   have hFint : ∫⁻ y, F y ≤ C :=
@@ -552,7 +552,7 @@ private theorem bf_cone_density
           exact measure_biUnion_le _ hIcount _
       _ ≤ ∑' b : I, 2 * ENNReal.ofReal (l * (2 * hfun b * s) ^ (m + 1)) := by
           rw [zero_add]
-          exact ENNReal.tsum_le_tsum fun b ↦ hcyl b (hIF1 b.2)
+          exact tsum_le_tsum fun b ↦ hcyl b (hIF1 b.2)
       _ = ∑' b : I, ENNReal.ofReal (2 * l * 40 ^ (m + 1)) *
             ENNReal.ofReal ((s * hfun b / 20) ^ (m + 1)) := by
           congr 1
@@ -602,7 +602,7 @@ private theorem bf_cone_density
         (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))) S =
           (kappa : ℝ≥0∞) * (μH[((m + 1 : ℕ) : ℝ)] : Measure (EuclideanSpace ℝ (Fin N))) S := by
       intro S
-      rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+      rw [Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul]
     have hkappapos : (0 : ℝ) < kappa := NNReal.coe_pos.2 (pos_iff_ne_zero.2 hkappa0)
     refine ⟨(kappa : ℝ) / 2, div_pos hkappapos two_pos, ?_⟩
     intro B rho0 hrho0 hB
@@ -671,7 +671,7 @@ private theorem bf_cone_density
               measure_iUnion_le _
           _ ≤ ∑' n, ENNReal.ofReal c *
                 ⨆ _ : (t n).Nonempty, ediam (t n) ^ (((m + 1 : ℕ) : ℝ)) :=
-              ENNReal.tsum_le_tsum hterm
+              tsum_le_tsum hterm
           _ = ENNReal.ofReal c *
                 ∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ (((m + 1 : ℕ) : ℝ)) :=
               ENNReal.tsum_mul_left
@@ -859,7 +859,7 @@ private theorem mickle_rado_vitali_bound
     calc psi T ≤ psi (⋃ b ∈ u, ball (z' b) (6 * d b)) := measure_mono hcover
       _ ≤ ∑' b : u, psi (ball (z' b) (6 * d b)) := measure_biUnion_le psi hu_count _
       _ ≤ ∑' b : u, C * 6 ^ (m + 1) * ENNReal.ofReal ((d b) ^ (m + 1)) := by
-        refine ENNReal.tsum_le_tsum fun b ↦ ?_
+        refine tsum_le_tsum fun b ↦ ?_
         have hb : (b : EuclideanSpace ℝ (Fin (m + 1))) ∈ T := huT b.2
         have hpos := hd_pos b hb
         have hlt := hd_lt b hb
@@ -1797,7 +1797,7 @@ private theorem bf_slice_density_null
                 simp only [div_eq_mul_inv, ENNReal.tsum_mul_right]
             _ ≤ ∑' i, ⨆ r ∈ Ioo (0 : ℝ) delta,
                   mu (ball a r ∩ KC (s i)) / ENNReal.ofReal (r ^ (m + 1)) :=
-                ENNReal.tsum_le_tsum fun i ↦ le_iSup₂ (f := fun r (_ : r ∈ Ioo (0 : ℝ) delta) ↦
+                tsum_le_tsum fun i ↦ le_iSup₂ (f := fun r (_ : r ∈ Ioo (0 : ℝ) delta) ↦
                   mu (ball a r ∩ KC (s i)) / ENNReal.ofReal (r ^ (m + 1))) r hr }
     have hpsi : ∀ C,
         psi C = ⨆ r ∈ Ioo (0 : ℝ) delta, mu (ball a r ∩ KC C) / ENNReal.ofReal (r ^ (m + 1)) :=

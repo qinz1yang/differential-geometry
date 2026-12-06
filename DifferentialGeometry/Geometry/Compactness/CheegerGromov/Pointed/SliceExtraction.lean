@@ -88,7 +88,6 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
   obtain ⟨f, hf, r, hr, hrlim, L, F, C, hdomain, hradial, hcompactL, hcapture, hbounds⟩ :=
     exists_pointed_convergence_with_uniform_metric_bounds_on_base_components X hRb hcompact
       hjets hvolX
-  try dsimp only at hcapture hbounds
   let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint
   let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
   let F' := F.liftTargetOpen U hp

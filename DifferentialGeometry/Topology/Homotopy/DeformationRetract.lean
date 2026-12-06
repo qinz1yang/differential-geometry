@@ -11,8 +11,8 @@ public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.NhdsWithin
 public import Mathlib.Tactic.Inclusion.Core.Elab
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Find
 import all Mathlib.Topology.NhdsWithin
 

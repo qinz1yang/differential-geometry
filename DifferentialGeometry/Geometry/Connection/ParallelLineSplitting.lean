@@ -22,9 +22,9 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Module.Convex
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Algebra.Structures
@@ -300,7 +300,7 @@ private theorem contMDiffAt_adaptedBaseMap (g : SmoothRiemannianMetric I M) (x :
   have haff : ContMDiffAt (perpModel g x e) 𝓘(ℝ, E) ∞
       (fun k : perpSpace g x e => extChartAt I x x + k.1) 0 := by
     convert (contMDiffAt_const (c := extChartAt I x x)).add hsub using 1
-    all_goals rfl
+    rfl
   have hsymm : ContMDiffAt 𝓘(ℝ, E) I ∞ (extChartAt I x).symm (extChartAt I x x) :=
     (contMDiffOn_extChartAt_symm x).contMDiffAt
       ((isOpen_extChartAt_target x).mem_nhds (mem_extChartAt_target x))
@@ -332,7 +332,7 @@ private theorem contMDiffAt_adaptedBaseMap_of_mem
   have haff : ContMDiffAt (perpModel g x e) 𝓘(ℝ, E) ∞
       (fun z : perpSpace g x e => extChartAt I x x + z.1) k := by
     convert (contMDiffAt_const (c := extChartAt I x x)).add hsub using 1
-    all_goals rfl
+    rfl
   have hsymm : ContMDiffAt 𝓘(ℝ, E) I ∞ (extChartAt I x).symm
       (extChartAt I x x + k.1) :=
     (contMDiffOn_extChartAt_symm x).contMDiffAt
@@ -371,7 +371,7 @@ private theorem mfderiv_adaptedBaseMap_zero (g : SmoothRiemannianMetric I M) (x 
     have hcont : ContMDiffAt (perpModel g x e) 𝓘(ℝ, E) ∞
         (fun k : perpSpace g x e => extChartAt I x x + k.1) 0 := by
       convert (contMDiffAt_const (c := extChartAt I x x)).add hsub using 1
-      all_goals rfl
+      rfl
     exact hcont.mdifferentiableAt (by
       intro h
       change ((↑(⊤ : ℕ∞) : WithTop ℕ∞) = (↑(0 : ℕ∞) : WithTop ℕ∞)) at h

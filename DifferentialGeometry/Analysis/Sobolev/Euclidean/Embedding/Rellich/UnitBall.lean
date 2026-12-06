@@ -102,7 +102,7 @@ theorem rellich_kondrachov_W12_seq_unitBall
     have hA : ∫⁻ x, ‖U n x‖ₑ ^ (2 : ℝ) ∂volume ≤ F := by
       simpa only [← ofReal_norm, Real.norm_eq_abs] using
         (hfb n).trans (mul_le_mul' le_rfl (hfunpow n))
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
       (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
     simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hWG (n : ℕ) : eLpNorm (hw n).weakGrad 2 volume ≤ G ^ (1 / 2 : ℝ) := by
@@ -111,7 +111,7 @@ theorem rellich_kondrachov_W12_seq_unitBall
     have hA : ∫⁻ x, (ENNReal.ofReal ‖(hw n).weakGrad x‖) ^ (2 : ℝ) ∂volume ≤ G := by
       exact (hgb n).trans (add_le_add (hgradpow n)
         (mul_le_mul' le_rfl (add_le_add (hfunpow n) (hgradpow n))))
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
       (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
     simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hboundfun (n : ℕ) : eLpNorm (U n) 2 (volume.restrict Ω) ≤ ENNReal.ofReal S.toReal := by

@@ -118,7 +118,7 @@ theorem chartCoeffOnE_comp_toEuclidean_symm_family_contDiffOn
   have hcoord : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => (e (TotalSpace.mk' E p.2 (X p.1 p.2))).2)
       (J ×ˢ e.baseSet) :=
-    ((e.contMDiffOn_iff (fun p hp => e.mem_source.mpr hp.2)).mp hX).2
+    ((e.contMDiffOn_iff (fun p hp => by exact e.mem_source.mpr hp.2)).mp hX).2
   let L := ((chartModelBasis E).coord i).toContinuousLinearMap
   have hc := L.contDiff.contMDiff.comp_contMDiffOn hcoord
   have hcomp := hc.comp (chartInverse_prod_contMDiffOn (I := I) α J)

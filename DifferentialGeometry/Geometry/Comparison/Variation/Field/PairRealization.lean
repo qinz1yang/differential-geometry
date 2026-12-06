@@ -75,7 +75,7 @@ theorem exists_var_pair
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (psi • geodesicVectorField (I := I) g)
     exact hpsic.smul_right
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let hcomplete : ∀ q : TangentBundle I M,
       ∃ c : Real → TangentBundle I M,
         c 0 = q ∧ IsMIntegralCurve c X :=

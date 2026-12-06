@@ -151,9 +151,7 @@ theorem localPull_affine_cylinderMetric (g : SmoothRiemannianMetric (𝓡 2) Spa
           (mul_pos hκ (lt_of_le_of_ne (sq_nonneg lam) (pow_ne_zero 2 hlam).symm))
           lineMetric)).restrictOpen (spatialNeckBuffer ε) := by
   have hline (t p q : ℝ) : lineMetric.inner t p q = p * q := by
-    first
-    | rfl
-    | exact mul_comm q p
+    exact mul_comm q p
   apply SmoothRiemannianMetric.ext_inner
   intro z a b
   rw [localPullMetric_inner, scaleMetric_inner, cylinderAxialAffineInto_mfderiv,

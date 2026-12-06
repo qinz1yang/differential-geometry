@@ -57,8 +57,8 @@ def multilinear (cov : CovariantDerivative I F V) : (k : ℕ) →
         (𝕜 := ℝ) (F := F) (E := V) x).toLinearEquiv)
       (contMDiff_curry_zero.of_le (by norm_num)) (trivial I M ℝ)
   | k + 1 => by
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    letI : CompleteSpace F := FiniteDimensional.complete ℝ F
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+    letI : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     exact pullbackFiberwiseLinearEquiv
       (fun x => (Bundle.continuousMultilinearMap.curryLeftEquiv
         (𝕜 := ℝ) (F := F) (E := V) k x).toLinearEquiv)
@@ -79,8 +79,8 @@ instance multilinear_contMDiff (cov : CovariantDerivative I F V)
     have hsucc :
         ContMDiffCovariantDerivative (multilinear cov (k + 1)) ∞
         := by
-          let : CompleteSpace E := FiniteDimensional.complete ℝ E
-          let : CompleteSpace F := FiniteDimensional.complete ℝ F
+          let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+          let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
           let := ih
           let covH := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
             I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
@@ -118,8 +118,8 @@ theorem multilinear_apply_succ (cov : CovariantDerivative I F V) (k : ℕ)
       multilinear cov k (fun y => Bundle.continuousMultilinearMap.curryLeftEquiv
         (𝕜 := ℝ) (F := F) (E := V) k y (T y) (Y y)) x X v -
       T x (Fin.cons (cov Y x X) v) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let A (y : M) := Bundle.continuousMultilinearMap.curryLeftEquiv
     (𝕜 := ℝ) (F := F) (E := V) k y (T y)
   obtain ⟨W, hWx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)

@@ -30,7 +30,7 @@ theorem homotopy_apply_eq_of_discrete {X Y : Type*} [TopologicalSpace X] [Topolo
     [DiscreteTopology Y] {f g : C(X, Y)} (H : f.Homotopy g) (x : X) : f x = g x := by
   have hc : Continuous fun t : I => H (t, x) :=
     H.continuous.comp (continuous_id.prodMk continuous_const)
-  have := PreconnectedSpace.constant inferInstance hc (x := 0) (y := 1)
+  have := hc.isConst_of_preconnectedSpace 0 1
   simpa using this
 
 theorem injective_homotopyEquiv_of_discrete {X Y : Type*} [TopologicalSpace X]

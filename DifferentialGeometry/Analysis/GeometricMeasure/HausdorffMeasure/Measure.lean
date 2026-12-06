@@ -383,7 +383,7 @@ theorem normalizedHausdorffMeasureReal_one :
   have hc := congrArg (fun ν : Measure ℝ => ν (Ioo 0 1)) hreal
   rw [normalizedHausdorffMeasure_eq_euclideanHausdorffMeasure,
     Measure.euclideanHausdorffMeasure_def] at hc
-  simp only [Measure.smul_apply, Nat.cast_one,
+  simp only [smul_apply, Nat.cast_one,
     hausdorffMeasure_real, Real.volume_Ioo, sub_zero,
     ENNReal.ofReal_one, ENNReal.smul_def, smul_eq_mul] at hc
   have hc' := ENNReal.coe_eq_one.mp (by simpa using hc)

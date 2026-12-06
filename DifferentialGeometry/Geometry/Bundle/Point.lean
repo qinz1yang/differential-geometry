@@ -25,7 +25,7 @@ variable {𝕜 B EB HB F : Type*} [NontriviallyNormedField 𝕜]
 theorem contMDiff_fiberInclusion (b : B) {n : ℕ∞ω} :
     ContMDiff 𝓘(𝕜, V b) (IB.prod 𝓘(𝕜, F)) n (TotalSpace.mk b : V b → TotalSpace F V) := by
   intro v
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_const, ?_⟩
   exact (VectorBundle.continuousLinearEquivAt 𝕜 F V b).contDiff.contMDiff.contMDiffAt
 
@@ -38,7 +38,7 @@ def vectorBundleFiberDiffeomorph [Subsingleton B] (b : B) {n : ℕ∞ω} :
       exact ⟨v, rfl⟩⟩
   refine ⟨e, contMDiff_fiberInclusion b, ?_⟩
   intro p
-  have hc := (Bundle.contMDiffAt_totalSpace.mp
+  have hc := (Bundle.contMDiffAt_totalSpace_iff.mp
     (contMDiffAt_id : ContMDiffAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
       (id : TotalSpace F V → TotalSpace F V) p)).2
   have hpb : p.proj = b := Subsingleton.elim _ _

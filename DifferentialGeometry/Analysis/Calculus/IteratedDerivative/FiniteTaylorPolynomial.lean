@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Analytic.IteratedFDeriv
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 
 @[expose] public section
 

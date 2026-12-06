@@ -546,7 +546,7 @@ private lemma local_grad_l2_le
       funext y
       simp only [Pi.smul_apply, smul_eq_mul]
     rw [hmul, eLpNorm_const_smul]
-    simp only [Real.enorm_eq_ofReal_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
+    simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
     gcongr
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.partials_l2_le_wkp
       (d := Module.finrank ℝ E)

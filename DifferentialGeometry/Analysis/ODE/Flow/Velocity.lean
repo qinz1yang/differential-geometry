@@ -56,7 +56,7 @@ theorem contMDiffOn_velocity [I.Boundaryless] [IsManifold I ∞ M] {G : ℝ × M
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x => (⟨x, Z x⟩ : TangentBundle I M)) S := by
   intro x₀ hx₀
-  rw [Bundle.contMDiffWithinAt_section]
+  rw [Bundle.contMDiffWithinAt_section_iff]
   set e := extChartAt I x₀ with he
   set Ĝ : ℝ × E → E := fun q => e (G (q.1, e.symm q.2)) with hĜdef
   set Û : Set (ℝ × E) :=

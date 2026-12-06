@@ -83,7 +83,7 @@ theorem riemannianEDistOf_symm_chart_le_of_segment
           fderivWithin_eq_fderiv (uniqueDiffOn_Icc zero_lt_one t ht)
             (ContinuousAffineMap.differentiableAt _)]
         simp only [η, ContinuousAffineMap.fderiv]
-        have hlin := (ContinuousAffineMap.lineMap (R := ℝ) x y).contLinear_map_vsub (1 : ℝ) 0
+        have hlin := (ContinuousAffineMap.lineMap (R := ℝ) x y).contLinear_apply_vsub (1 : ℝ) 0
         simp only [vsub_eq_sub, sub_zero, ContinuousAffineMap.coe_lineMap_eq,
           AffineMap.lineMap_apply_one, AffineMap.lineMap_apply_zero] at hlin
         convert hlin using 1; rfl

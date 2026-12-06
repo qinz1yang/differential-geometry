@@ -65,7 +65,7 @@ private theorem localMetricCoeff_contMDiffAt
             TotalSpace Real (Bundle.Trivial M Real))) x := by
     simpa [localMetricCoeff] using
       ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hg hi hj
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -132,7 +132,7 @@ private theorem localMetricBracket_contMDiffAt
               (VectorField.mlieBracket I (e.localFrame b j) (e.localFrame b k) y)⟩ :
             TotalSpace Real (Bundle.Trivial M Real))) x := by
     exact ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hg hi hbr
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
@@ -324,7 +324,7 @@ private theorem localInvMetricCoeff_contMDiffAt_of_isInvertible {ι : Type*} [Fi
     (hInv : (gramFlat (I := I) e b g x).IsInvertible) (k l : ι) :
     ContMDiffAt I 𝓘(Real, Real) ∞
       (fun y : M => localInvMetricCoeff (I := I) e b g k l y) x := by
-  have : CompleteSpace E := FiniteDimensional.complete Real E
+  have : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let εl : E →L[Real] Real := coordCLM (E := E) b l
   let εk : E →L[Real] Real := coordCLM (E := E) b k
   have hflat :=

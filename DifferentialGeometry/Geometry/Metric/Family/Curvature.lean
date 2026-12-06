@@ -500,11 +500,11 @@ theorem scalar_var_deriv
     (hf : MDifferentiableAt 𝓘(Real, Real) I (fun u : Real => f u tau) 0) :
     HasDerivAt (fun u : Real =>
         @DifferentialGeometry.RicciFlow.SolutionOn.scalar E _ _ _ H _ I M _ _ _ (IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide))
-          (FiniteDimensional.complete Real E) D S (T - tau) (f u tau))
+          (FiniteDimensional.completeSpace Real E) D S (T - tau) (f u tau))
       ((S.base.metric (T - tau)).inner (f 0 tau)
         (gradientFun (I := I) (S.base.metric (T - tau))
           (@DifferentialGeometry.RicciFlow.SolutionOn.scalar E _ _ _ H _ I M _ _ _ (IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide))
-            (FiniteDimensional.complete Real E) D S (T - tau)) (f 0 tau))
+            (FiniteDimensional.completeSpace Real E) D S (T - tau)) (f 0 tau))
         (DifferentialGeometry.RicciFlow.Perelman.lVelocity (I := I) (fun u : Real => f u tau) 0)) 0 := by
   have hRsm : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
       (S.scalar (T - tau)) := by
@@ -512,7 +512,7 @@ theorem scalar_var_deriv
       (fun x : M => metricScalarAt (I := I) (M := M)
         (S.base.metric (T - tau)) x)
     exact metricScalar_smooth (I := I) (M := M)
-      (completeSpaceE := FiniteDimensional.complete Real E) (S.base.metric (T - tau))
+      (completeSpaceE := FiniteDimensional.completeSpace Real E) (S.base.metric (T - tau))
   have hR : MDifferentiableAt I 𝓘(Real, Real)
       (S.scalar (T - tau)) (f 0 tau) :=
     hRsm.contMDiffAt.mdifferentiableAt (by simp)

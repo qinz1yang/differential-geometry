@@ -306,7 +306,7 @@ private theorem boundedExcisionPatch_compatible (a b : Bool) :
       ((boundedExcisionPatch C φ hφ a).trans (boundedExcisionPatch C φ hφ b).symm)
       ((boundedExcisionPatch C φ hφ a).trans (boundedExcisionPatch C φ hφ b).symm).source := by
   cases b
-  · apply ((boundedExcisionNative_smooth C φ hφ a).mono (fun z hz => hz.1)).congr
+  · apply ((boundedExcisionNative_smooth C φ hφ a).mono (fun z hz => by exact hz.1)).congr
     intro z hz
     exact boundedExcisionPatch_apply C φ hφ a z hz.1
   · apply ((productAtlas 2).contMDiffOn_iff_subtype_val _ _).mpr

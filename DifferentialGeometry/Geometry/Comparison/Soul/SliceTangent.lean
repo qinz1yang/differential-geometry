@@ -83,7 +83,7 @@ theorem sliceTangent_eq_comap {S : Set M} {x : M} (hx : x ∈ S)
     sliceTangent I S x = Submodule.comap (mfderiv I 𝓘(ℝ, E) c x).toLinearMap
       (show Submodule ℝ (TangentSpace 𝓘(ℝ, E) (c x)) from A.direction) := by
   have hfin : FiniteDimensional ℝ A.direction := hA
-  have hclosed : IsClosed (A.direction : Set E) := A.direction.closed_of_finiteDimensional
+  have hclosed : IsClosed (A.direction : Set E) := A.direction.isClosed_of_finiteDimensional
   have hcdiff : MDifferentiableAt I 𝓘(ℝ, E) c x := c.mdifferentiableAt (by simp) hxc
   have hxA : c x ∈ A := (himage.apply_mem_iff hxc).2 hx
   have hcx : c x ∈ c.target := c.toPartialEquiv.map_source hxc
@@ -256,7 +256,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
     hS.exists_param hx
   have hL'fin' : FiniteDimensional ℝ L' := hL'fin
   have hxL : x ∈ L := hSL hx
-  have hLclosed : IsClosed (L : Set E) := L.closed_of_finiteDimensional
+  have hLclosed : IsClosed (L : Set E) := L.isClosed_of_finiteDimensional
   have hfat : ContDiffAt ℝ ∞ f 0 := hfC.contDiffAt (hUopen.mem_nhds h0U)
   have hfdiff : DifferentiableAt ℝ f 0 := hfat.differentiableAt (by simp)
   have hfd : HasFDerivAt f (fderiv ℝ f 0) 0 := hfdiff.hasFDerivAt
@@ -315,7 +315,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
   have hgfd : HasFDerivAt (fun u : L' => πc (f u)) T 0 :=
     HasFDerivAt.comp (0 : L') (πc.hasFDerivAt) hfd
   have hstrict : HasStrictFDerivAt (fun u : L' => πc (f u)) (e : L' →L[ℝ] L) 0 := by
-    have h := hgC.hasStrictFDerivAt (by simp)
+    have h := hgC.hasStrictFDerivAt_fderiv (by simp)
     rwa [hgfd.fderiv, ← hecoe] at h
   have hmapnhds : Filter.map (fun u : L' => πc (f u)) (𝓝 0) = 𝓝 (πc (f 0)) :=
     hstrict.map_nhds_eq_of_equiv

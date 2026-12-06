@@ -59,7 +59,7 @@ theorem exists_iteratedFDeriv_bound_le_of_fderiv_eq_clm_apply_add
   classical
   intro r
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     intro hr
     cases r with
     | zero =>

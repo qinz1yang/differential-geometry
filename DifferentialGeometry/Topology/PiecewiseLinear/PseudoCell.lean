@@ -571,7 +571,7 @@ def IsEdgeCollarFamily (K : Geometry.SimplicialComplex ℝ E3) (C : E3 → Set E
     (∀ v ∈ e, IsConnected (h '' C v \ W e) ∧ W e ⊆ V v) ∧
     ∀ f ∈ K.faces, f.card = 2 → e ≠ f → Disjoint (W e) (W f)
 
-def handlePiece (K : Geometry.SimplicialComplex ℝ E3) (N' : Set E3) (Ec : Finset E3 → Set E3)
+noncomputable def handlePiece (K : Geometry.SimplicialComplex ℝ E3) (N' : Set E3) (Ec : Finset E3 → Set E3)
     (h : E3 → E3) (v : E3) : Set E3 :=
   closure (connectedComponentIn
     (N' \ ⋃ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, Ec e) (h v))

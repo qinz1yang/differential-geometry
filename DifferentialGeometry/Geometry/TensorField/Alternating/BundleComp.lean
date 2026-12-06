@@ -186,7 +186,7 @@ theorem mdifferentiableWithinAt_alternating_congrLeft_of_pointwise
   let C := (T p).trans (e.continuousLinearEquivAt 𝕜 (γ p) he)
   let : FiniteDimensional 𝕜 F₀ :=
     FiniteDimensional.of_injective C.toLinearMap C.injective
-  have : CompleteSpace F₀ := FiniteDimensional.complete 𝕜 F₀
+  have : CompleteSpace F₀ := FiniteDimensional.completeSpace 𝕜 F₀
   let A := fun q => (e.continuousLinearMapAt 𝕜 (γ q)).comp (T q).toContinuousLinearMap
   have hγ := ((mdifferentiableWithinAt_totalSpace I _).mp (hT 0)).1
   have hpre : ∀ᶠ q in 𝓝[J] p, γ q ∈ e.baseSet :=

@@ -11,7 +11,7 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
@@ -47,7 +47,7 @@ theorem reducedVolume_antitone_of_regular_base
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     {T : ℝ} (hT : T ∈ D.regular) :
     AntitoneOn (intrinsicReducedVolume F.S T p) (Ioi 0) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
     exact ⟨finrank_ne_zero_of_normSq0S_ne_zero

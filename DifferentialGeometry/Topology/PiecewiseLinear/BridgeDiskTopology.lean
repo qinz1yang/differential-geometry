@@ -94,7 +94,7 @@ theorem IsBridgeDisk.exists_compatible_triangulation
   have hA : IsPLBall 1 A := (isPLBall_Icc zero_lt_one).of_isPLHomeomorphOn hγ
   have hAB : A ⊆ B := by
     rw [← hbase]
-    exact (image_mono (fun _ hz => hz.1)).trans hq.image_eq.subset
+    exact (image_mono (fun _ hz => by exact hz.1)).trans hq.image_eq.subset
   have ha : a ∈ C := h.subset (h.inter_frontier.symm.subset (Or.inl rfl)).1
   have hb : b ∈ C := h.subset (h.inter_frontier.symm.subset (Or.inr rfl)).1
   obtain ⟨N, hN, hCN, _⟩ := exists_isPolyhedron_neighborhood hC.isCompact isOpen_univ

@@ -24,7 +24,7 @@ theorem LipschitzWith.addHaar_image_le {K : ℝ≥0} {f : E → E}
   have h := hf.hausdorffMeasure_image_le
     (show (0 : ℝ) ≤ Module.finrank ℝ E by positivity) s
   simp only [ENNReal.rpow_natCast] at h
-  rw [heq, Measure.smul_apply, Measure.smul_apply, ENNReal.smul_def,
+  rw [heq, smul_apply, smul_apply, ENNReal.smul_def,
     ENNReal.smul_def, smul_eq_mul, smul_eq_mul]
   exact (mul_le_mul_right h _).trans_eq (mul_left_comm _ _ _)
 
@@ -37,7 +37,7 @@ theorem AntilipschitzWith.addHaar_preimage_le {K : ℝ≥0} {f : E → E}
   have h := hf.hausdorffMeasure_preimage_le
     (show (0 : ℝ) ≤ Module.finrank ℝ E by positivity) s
   simp only [ENNReal.rpow_natCast] at h
-  rw [heq, Measure.smul_apply, Measure.smul_apply, ENNReal.smul_def,
+  rw [heq, smul_apply, smul_apply, ENNReal.smul_def,
     ENNReal.smul_def, smul_eq_mul, smul_eq_mul]
   exact (mul_le_mul_right h _).trans_eq (mul_left_comm _ _ _)
 
@@ -46,7 +46,7 @@ theorem AntilipschitzWith.map_addHaar_le {K : ℝ≥0} {f : E → E}
     μ.map f ≤ (K : ℝ≥0∞) ^ Module.finrank ℝ E • μ := by
   apply Measure.le_iff.mpr
   intro s hs
-  rw [Measure.map_apply hm hs, Measure.smul_apply, smul_eq_mul]
+  rw [Measure.map_apply hm hs, smul_apply, smul_eq_mul]
   exact hf.addHaar_preimage_le μ s
 
 theorem Homeomorph.setIntegral_comp_le_of_lipschitz_symm

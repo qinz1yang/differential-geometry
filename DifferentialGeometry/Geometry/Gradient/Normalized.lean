@@ -51,7 +51,7 @@ theorem contMDiff_normalizedGradient (g : SmoothRiemannianMetric I M) (f : M →
     (ϕ := fun x ↦ g.inner x (gradFun g f x)) (v := gradFun g f) h1 hgrad
   have hn : ContMDiff I 𝓘(ℝ) ∞ (fun x ↦ g.inner x (gradFun g f x) (gradFun g f x)) := by
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (h2 x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (h2 x)
   exact (hn.inv₀ (fun x ↦ (g.pos x _ (grad_ne_zero g f (hreg x))).ne')).smul_section hgrad
 
 end DifferentialGeometry.Geometry.Gradient

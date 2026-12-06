@@ -142,7 +142,7 @@ theorem exists_intrinsic_edist_eq_nhds_of_inner_eq {k l : ℕ∞ω}
   have hn : ∀ x ∈ Φ.source, ∀ v : TangentSpace I x,
       ‖mfderiv I J Φ x v‖ₑ = ‖v‖ₑ := by
     intro x hx v
-    rw [enorm_eq_iff_norm_eq, norm_eq_sqrt_real_inner, norm_eq_sqrt_real_inner]
+    rw [eNorm_eq_iff_norm_eq, norm_eq_sqrt_real_inner, norm_eq_sqrt_real_inner]
     change Real.sqrt (h.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x v)) =
       Real.sqrt (g.inner x v v)
     rw [hinner x hx v v]

@@ -47,7 +47,7 @@ theorem exists_infinite_order_of_translation_lattice
     [DiscreteTopology D] [IsZLattice ℝ D]
     (P : Subgroup (PO n 1)) (H : Subgroup P) (e : Multiplicative D ≃* H) :
     ∃ g : P, ¬IsOfFinOrder (g : PO n 1) := by
-  let : IsAddTorsionFree D := .of_isTorsionFree ℤ D
+  let : HasUniqueDiv D := .of_isTorsionFree ℤ D
   have hinf : Infinite (Multiplicative D) := not_finite_iff_infinite.mp (by
     intro hf
     let := hf

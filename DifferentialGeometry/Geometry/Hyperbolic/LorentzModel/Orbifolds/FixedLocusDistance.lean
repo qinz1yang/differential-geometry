@@ -88,7 +88,7 @@ theorem exists_normal_decomposition {σ : Set (HUpper n)}
     have hderiv : HasDerivAt F K 0 := by
       convert ((Real.hasDerivAt_cosh 0).mul_const R).add
         ((Real.hasDerivAt_sinh 0).mul_const K) using 1;
-        first | rfl | simp
+        simp
     have hK : K = 0 := hmin.hasDerivAt_eq_zero hderiv
     have hnum : Real.cosh (dist x a) - Real.cosh (dist p a) * R = 0 :=
       (div_eq_zero_iff.mp hK).resolve_right

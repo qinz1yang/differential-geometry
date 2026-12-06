@@ -161,7 +161,7 @@ theorem chart_pou_lip
         intro z hz
         change dist (chartPushedRaw (I := I) (M := M) α u z) 0 ≤ (B : ℝ)
         rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α u (hwΩ hz), Real.dist_eq, sub_zero,
-          ← Real.norm_eq_abs, ← coe_nnnorm, NNReal.coe_le_coe]
+          ← Real.norm_eq_abs, ← coe_nnNorm, NNReal.coe_le_coe]
         exact hB _
       have hρ0' : ∀ z ∈ w, |ρE z| ≤ 1 := by
         intro z hz

@@ -157,6 +157,7 @@ theorem exists_linearMap_fieldHurewiczOne [PathConnectedSpace X] (x : X)
     exact hbd c
   refine ⟨((LinearMap.range (fieldSingularBoundaryToCycles (k := k) (X := X) 0)).liftQ Φ₁
     hle).comp (fieldSingularHomologyCycleEquiv (k := k) (X := X) 0).toLinearMap, fun a => ?_⟩
+  obtain ⟨a⟩ := a
   induction a using Path.Homotopic.Quotient.ind with
   | mk γ =>
     rw [LinearMap.comp_apply, fieldHurewiczOne_apply]
@@ -348,7 +349,7 @@ theorem IsCombinatorialManifoldWithBoundary.eulerChar_add_card_le_two
     · intro y hy
       refine ⟨?_, ?_⟩
       · rw [← hΛJ, ← hrbd] at hy
-        exact image_mono ((image_mono fun x hx => hx.1).trans hr.image_eq.subset) hy
+        exact image_mono ((image_mono fun x hx => by exact hx.1).trans hr.image_eq.subset) hy
       · rw [hM'space]
         exact image_mono (hJM i.1 i.2) hy
   choose D r hr hrbd hDM hDpt using hdisk
@@ -674,7 +675,7 @@ theorem IsHandleDecompositionOfTube.inter_inter_eq_empty
         rcases Finset.mem_insert.mp hmem with h | h
         · exact huw h
         · exact huz (Finset.mem_singleton.mp h)
-      exact subset_eq_empty (hsub.trans (hd.pseudoCellDisjoint _ h1 (Finset.card_pair huw) _ h2
+      exact eq_empty_of_subset (hsub.trans (hd.pseudoCellDisjoint _ h1 (Finset.card_pair huw) _ h2
         (Finset.card_pair hwz) hne).inter_eq.subset) rfl
     · rw [inter_assoc, hd.handleNonEdge w hw z hz hwz h2, inter_empty]
   · rw [hd.handleNonEdge u hu w hw huw h1, empty_inter]
@@ -762,7 +763,7 @@ theorem IsTube.bettiOne_sdiff_image_eq (ht : IsTube K N C D Dbd h N') [Finite K.
   let BN := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) Nc
   have hFr : frontier (derivedNeighborhood A K).space = BN.space :=
     frontier_space_eq_boundaryComplex_space hNc
-  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BN := isCombinatorialManifold_boundaryComplex Nc hNc
   have hNcconn : IsConnected Nc.space := by
     obtain ⟨x₀, hx₀⟩ := hconn.nonempty
@@ -843,7 +844,7 @@ theorem pathConnectedSpace_frontier_and_homologyEulerChar [Finite XK.faces]
   classical
   let B := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = B.space := frontier_space_eq_boundaryComplex_space hX
-  let _ : Finite B.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite B.faces := ((Set.toFinite XK.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 B := isCombinatorialManifold_boundaryComplex XK hX
   rw [hFr] at hS ⊢
   have hBo := hBman.isOrientable_of_finrank_eq_three B finrank_euclideanSpace_fin hS

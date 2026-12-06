@@ -276,7 +276,7 @@ theorem boundaryGramMatrix_entry_contMDiffOn
       (b := id) hg hv hw
   intro α hα
   have hpα := happ α hα
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpα
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpα
   exact hpα.2
 
 omit [FiniteDimensional ℝ E] in

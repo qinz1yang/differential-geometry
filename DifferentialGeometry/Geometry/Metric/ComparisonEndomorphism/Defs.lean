@@ -20,7 +20,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def g0FlatCLM (g₀ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] Tensor0SSpace 1 I x := by

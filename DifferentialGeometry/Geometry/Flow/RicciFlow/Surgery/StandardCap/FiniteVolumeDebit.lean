@@ -26,7 +26,7 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Finite.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -245,7 +245,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
       (w b).data.outMetric (range (w b).data.capMap)) ≤ ∑' i : ι, capConst := by
     calc
       _ ≤ ∑' b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, capConst := by
-        apply ENNReal.tsum_le_tsum
+        apply tsum_le_tsum
         intro b
         exact hfactory (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b)
           g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b) Q hQ (hlocal b)
@@ -268,8 +268,8 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
     rw [Nat.card_eq_fintype_card]
     have he : (Fintype.card ι : ℝ≥0∞) * η = ∑' _ : ι, η := by
       simp [tsum_fintype, nsmul_eq_mul]
-    rw [he, ← ENNReal.tsum_add]
-    exact ENNReal.tsum_le_tsum hmargin
+    rw [he, ← tsum_add]
+    exact tsum_le_tsum hmargin
   exact volume_debit_of_bounds hbase hsource hscale_sum hm
 
 theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :

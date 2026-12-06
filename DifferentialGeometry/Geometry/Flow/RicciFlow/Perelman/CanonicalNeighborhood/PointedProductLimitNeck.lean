@@ -50,7 +50,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_exists_localNeck_of
         W.capTubeHasNeckChart eps → eps ≤ 1 / 1000 →
         ∃ neck : SpatialLocalNeck (X.obj (subseq k)).metric epsc x W.domain.carrier,
           W.alternative = SpatialCanonicalAlternative.neck neck := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   set r : ℝ := max A 0 + 2 * (max C1 0 / Real.sqrt q) with hrdef
   have hsq : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
   have hr0 : 0 ≤ r := by positivity

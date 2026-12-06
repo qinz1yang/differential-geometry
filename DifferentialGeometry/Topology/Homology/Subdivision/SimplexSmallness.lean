@@ -12,8 +12,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Basic.UnivLE
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Finite.Range
 import all Mathlib.Geometry.Convex.ConvexSpace.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -77,16 +77,17 @@ private theorem affineSingularSimplexCoordinateLift_embedding {n : ℕ}
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
 private theorem singularSubdivision_pow_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (m : ℕ) :
-    (End.of (singularSubdivision R X) ^ m) ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R =
-      SSet.chainComplexMap (TopCat.toSSet.map f) R ≫ (End.of (singularSubdivision R Y) ^ m) := by
+    (End.of (singularSubdivision R X) ^ m).asHom ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R =
+      SSet.chainComplexMap (TopCat.toSSet.map f) R ≫
+        (End.of (singularSubdivision R Y) ^ m).asHom := by
   induction m with
-  | zero => simp only [pow_zero, End.one_def, Category.id_comp, Category.comp_id]
+  | zero => simp only [pow_zero, End.one_asHom, Category.id_comp, Category.comp_id]
   | succ m hm =>
     rw [pow_succ' (End.of (singularSubdivision R X)) m,
-      pow_succ' (End.of (singularSubdivision R Y)) m, End.mul_def, End.mul_def]
+      pow_succ' (End.of (singularSubdivision R Y)) m, End.mul_asHom, End.mul_asHom]
     simp only [Category.assoc]
     rw [singularSubdivision_naturality]
-    rw [← Category.assoc (End.of (singularSubdivision R X) ^ m), hm]
+    rw [← Category.assoc (End.of (singularSubdivision R X) ^ m).asHom, hm]
     simp only [Category.assoc]
 
 variable (X : TopCat.{u}) {ι : Type v} (U : ι → Set X)
@@ -137,7 +138,7 @@ theorem exists_small_subdivision_power_generator
     (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x : X, ∃ i, x ∈ U i)
     {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
     ∃ N : ℕ, ∀ m ≥ N, ∀ r : R,
-      (End.of (singularSubdivision R X) ^ m).f n
+      (End.of (singularSubdivision R X) ^ m).asHom.f n
           ((TopCat.toSSet.obj X).ιChainComplex (R := R) σ r) ∈
         LinearMap.range ((smallChainMap X U R).f n).hom := by
   let v₀ : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ) :=
@@ -154,7 +155,7 @@ theorem exists_small_subdivision_power_generator
   intro m hm r
   let J := SSet.chainComplexMap (TopCat.toSSet.map (simplexCoordinateEmbedding n)) R
   let F := SSet.chainComplexMap (TopCat.toSSet.map (singularSimplexMap X σ)) R
-  let c := (End.of (singularSubdivision R (SimplexCategory.toTop.obj ⦋n⦌)) ^ m).f n
+  let c := (End.of (singularSubdivision R (SimplexCategory.toTop.obj ⦋n⦌)) ^ m).asHom.f n
     (fundamentalSimplexChain R n r)
   have hJfund : fundamentalSimplexChain R n ≫ J.f n =
       (TopCat.toSSet.obj (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))).ιChainComplex
@@ -163,14 +164,14 @@ theorem exists_small_subdivision_power_generator
       (SSet.chainComplexMap (TopCat.toSSet.map (simplexCoordinateEmbedding n)) R).f n = _
     rw [← singularSimplexMap_coordinateVertices, fundamentalSimplexChain_pushforward]
   have hJc : J.f n c =
-      (End.of (singularSubdivision R (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))) ^ m).f n
+      (End.of (singularSubdivision R (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))) ^ m).asHom.f n
         ((TopCat.toSSet.obj (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))).ιChainComplex
           (R := R) (affineSingularSimplex v₀) r) := by
     have hn := HomologicalComplex.congr_hom
       (singularSubdivision_pow_naturality R (simplexCoordinateEmbedding n) m) n
     have he := congrArg (fun q ↦ ModuleCat.Hom.hom q (fundamentalSimplexChain R n r)) hn
     change J.f n c =
-      (End.of (singularSubdivision R (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))) ^ m).f n
+      (End.of (singularSubdivision R (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))) ^ m).asHom.f n
         (J.f n (fundamentalSimplexChain R n r)) at he
     rw [show J.f n (fundamentalSimplexChain R n r) =
       (TopCat.toSSet.obj (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))).ιChainComplex
@@ -192,7 +193,7 @@ theorem exists_small_subdivision_power_generator
   have hn := HomologicalComplex.congr_hom
     (singularSubdivision_pow_naturality R (singularSimplexMap X σ) m) n
   have he := congrArg (fun q ↦ ModuleCat.Hom.hom q (fundamentalSimplexChain R n r)) hn
-  change F.f n c = (End.of (singularSubdivision R X) ^ m).f n
+  change F.f n c = (End.of (singularSubdivision R X) ^ m).asHom.f n
     (F.f n (fundamentalSimplexChain R n r)) at he
   rw [show F.f n (fundamentalSimplexChain R n r) =
     (TopCat.toSSet.obj X).ιChainComplex (R := R) σ r from

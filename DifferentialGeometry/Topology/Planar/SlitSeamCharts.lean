@@ -344,7 +344,7 @@ theorem scaledBranch_T {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
     simp [SlitRegluing.scaledBranch, SlitRegluing.branch, SlitRegluing.reflect,
       SlitRegluing.baseBranch, T, Bplus, Complex.mul_re, Complex.mul_im]
   all_goals field_simp [hlam]
-  all_goals ring
+  ring
 
 theorem scaledBranch_T_conj {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
     SlitRegluing.scaledBranch lam (true, false) 1 (T lam η (star w)) = Bminus lam η w := by
@@ -352,7 +352,7 @@ theorem scaledBranch_T_conj {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
     simp [SlitRegluing.scaledBranch, SlitRegluing.branch, SlitRegluing.reflect,
       SlitRegluing.baseBranch, T, Bminus, Complex.mul_re, Complex.mul_im]
   all_goals field_simp [hlam]
-  all_goals ring
+  ring
 
 theorem comp_scaledSlitMap_T {Y : Type*} {f : ℂ → Y} {lam η : ℝ}
     (hlam : 0 < lam) (hη : 0 < η) (hsmall : η < lam / 16)

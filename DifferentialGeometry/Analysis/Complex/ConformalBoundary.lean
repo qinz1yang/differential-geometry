@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
+public import Mathlib.Analysis.Calculus.Deriv.Linear
 
 public section
 

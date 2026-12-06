@@ -21,8 +21,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
@@ -137,7 +137,7 @@ def rescaleHornParameters (P : TerminalCorePresentation D eps Lambda)
     have he := P.horn_injOn c e ⟨mem_univ _, mem_Ici.mpr (div_nonneg hx.2 hlambda.le)⟩
       ⟨mem_univ _, mem_Ici.mpr (div_nonneg hy.2 hlambda.le)⟩ hxy
     have hh := Prod.mk.inj he
-    exact Prod.ext hh.1 ((div_left_inj' hlambda.ne').mp hh.2)
+    exact Prod.ext hh.1 ((div_left_inj₀ hlambda.ne').mp hh.2)
   horn_proper := by
     intro c e
     have h := (P.horn_proper c e).comp (halfAxialScaling lambda hlambda).isProperMap

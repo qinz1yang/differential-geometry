@@ -76,9 +76,10 @@ theorem fundamentalGroup_map_homeomorph_injective (e : X ≃ₜ Y) (x : X) :
   intro a b hab
   have h2 : FundamentalGroup.map (ContinuousMap.id X) x = MonoidHom.id _ := by
     ext p
-    simp only [FundamentalGroup.map]
-    induction p using Quotient.inductionOn with
-    | h q => exact congrArg Quotient.mk'' (Path.map_id q)
+    obtain ⟨q⟩ := p
+    change Path.Homotopic.Quotient x x at q
+    induction q using Path.Homotopic.Quotient.ind with
+    | mk q => exact congrArg Path.Homotopic.Quotient.mk (Path.map_id q)
   rw [h2] at hab
   exact hab
 

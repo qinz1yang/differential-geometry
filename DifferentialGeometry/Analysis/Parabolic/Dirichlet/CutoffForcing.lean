@@ -120,7 +120,7 @@ private theorem memLp_cutoff_gradient_flux_error
       MetricExtension.densityOnEuclid q α p.2 * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2)
         (J ×ˢ closure Ω) :=
     (((MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-      (fun p hp => htarget hp.2)).mul
+      (fun p hp => by exact htarget hp.2)).mul
         (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
   have hcoeff (i j) : MemLp (fun p : ℝ × EuStd =>
       (MetricExtension.densityOnEuclid q α p.2 * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
@@ -167,7 +167,7 @@ private theorem exists_local_dirichlet_main_flux_dual
   have hc (i j) : MemLp (c i j) ∞ (μ.prod (volume.restrict Ω)) := by
     have hcont : ContinuousOn (c i j) (J ×ˢ closure Ω) :=
       (((MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-        (fun p hp => (hΩs.trans (image_mono interior_subset)) hp.2)).mul
+        (fun p hp => by exact (hΩs.trans (image_mono interior_subset)) hp.2)).mul
         (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
     have h := hcont.memLp_top_of_subset_isCompact (hJc.prod hΩc)
       (hJc.measurableSet.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure)

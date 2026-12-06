@@ -42,7 +42,7 @@ private theorem ae_eq_of_hasFDerivWithinAt
       (fun y _ ↦ (sub_self (f y)).symm) (sub_self (f x)).symm)
   filter_upwards [hz] with x hx
   have hn : ‖L x - Q x‖₊ = 0 := le_antisymm (by simpa only [sub_zero] using hx) bot_le
-  exact sub_eq_zero.mp (nnnorm_eq_zero.mp hn)
+  exact sub_eq_zero.mp (nnNorm_eq_zero.mp hn)
 
 omit [MeasurableSpace F] [BorelSpace F] in
 private theorem ae_fderivWithin_eq_of_lipschitz_extension

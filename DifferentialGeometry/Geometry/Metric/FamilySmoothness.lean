@@ -60,7 +60,7 @@ theorem pullbackFamily_inner_contMDiffAt (g : ℝ → SmoothRiemannianMetric I M
     (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : ℝ × M => ψ p.1 p.2)
     hmetric (hvec W0) (hvec W1)
-  rw [Bundle.contMDiffAt_totalSpace] at happ
+  rw [Bundle.contMDiffAt_totalSpace_iff] at happ
   exact happ.2
 
 end DifferentialGeometry.Geometry

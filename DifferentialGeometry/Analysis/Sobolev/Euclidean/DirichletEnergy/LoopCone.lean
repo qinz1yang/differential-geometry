@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.BoundedVariation
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic

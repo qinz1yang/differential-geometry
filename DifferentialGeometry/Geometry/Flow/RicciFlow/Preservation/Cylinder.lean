@@ -19,8 +19,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
@@ -105,7 +105,7 @@ theorem normGradSqFun_height_eq_one_of_initial_cylinder
     ∀ t ∈ Icc a b, ∀ x, normGradSqFun (S.base.metric t) Prod.snd x = 1 := by
   let _ : NeZero (Module.finrank ℝ (E × ℝ)) := ⟨by
     rw [Module.finrank_prod, Module.finrank_self]; omega⟩
-  let _ : CompleteSpace (E × ℝ) := FiniteDimensional.complete ℝ (E × ℝ)
+  let _ : CompleteSpace (E × ℝ) := FiniteDimensional.completeSpace ℝ (E × ℝ)
   have hharmonic := laplacian_height_eq_zero_of_initial_cylinder S hS hbuffer hab hslab hreg hcomplete hcurv
     (hRic a ⟨le_rfl, hab.le⟩) g hinitial
   obtain ⟨K, hK, hcurv⟩ := hcurv

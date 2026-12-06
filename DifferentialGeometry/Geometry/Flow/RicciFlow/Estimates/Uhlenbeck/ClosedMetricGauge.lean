@@ -11,8 +11,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Order.Interval.Set.OrdConnected
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
@@ -70,7 +70,7 @@ theorem exists_uhlenbeck_isometry_on_closed_interval [I.Boundaryless] [SigmaComp
     S.family.metric (solution_metricCLMSection_contMDiffOn_closed S hS hac hcb hslab hreg)
     (h := h) (ι₀ := ι₀) (hι₀ := hι₀) (h₀ := h₀)
   intro t ht x v w
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
     metric_inner_hasDerivWithinAt_on_closed_interval S hS hcb

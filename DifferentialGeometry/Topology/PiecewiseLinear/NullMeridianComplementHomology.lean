@@ -332,8 +332,8 @@ private theorem surjective_meridian_of_homology_data {S G E : Set E3}
     (hjoint : ∀ a : integralSingularHomology 1 (Gᶜ : Set E3),
       ∃ p : integralSingularHomology 1 (S \ G : Set E3),
       ∃ q : integralSingularHomology 1 (E \ G : Set E3),
-        firstHomologyInclusion (fun _ hx => hx.2) p +
-          firstHomologyInclusion (fun _ hx => hx.2) q = a)
+        firstHomologyInclusion (fun _ (hx : _ ∈ S \ G) => hx.2) p +
+          firstHomologyInclusion (fun _ (hx : _ ∈ E \ G) => hx.2) q = a)
     (hInt : Function.Surjective
       (firstHomologyInclusion (interior_subset : interior S ⊆ S))) :
     Function.Surjective (firstHomologyInclusion hIG) := by

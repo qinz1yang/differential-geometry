@@ -22,8 +22,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -388,7 +388,9 @@ theorem mem_puncturedDomain {y : ℂ × Circle} : y ∈ C.puncturedDomain ↔ y.
 
 theorem isOpen_puncturedDomain : IsOpen C.puncturedDomain := by
   apply IsOpen.union ((planarOpen d.k).isOpen.preimage continuous_fst)
-  refine isOpen_iUnion fun m => IsOpen.inter ?_ ?_
+  refine isOpen_iUnion fun m => IsOpen.inter
+    (s := {y : ℂ × Circle | ‖y.1 - C.tubeCentre m‖ < C.collarRadius m})
+    (t := {y : ℂ × Circle | y.1 ≠ C.tubeCentre m}) ?_ ?_
   · exact isOpen_lt (continuous_norm.comp (continuous_fst.sub continuous_const)) continuous_const
   · exact isOpen_ne.preimage continuous_fst
 

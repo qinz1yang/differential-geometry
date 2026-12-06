@@ -91,7 +91,7 @@ theorem exists_h01_pos_mass (hΩ : IsOpen Ω) (hne : Ω.Nonempty) {ρ : E → �
     norm_num
   have hpos : 0 < ∫ x in Ω, f x ^ 2 := by
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero hout]
-    refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := x₀)
+    refine Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := x₀)
       (f.continuous.pow 2) ?_ (fun x => sq_nonneg _) ?_
     · exact f.hasCompactSupport.comp_left (g := fun t : ℝ => t ^ 2) (by norm_num)
     · rw [f.one_of_mem_closedBall (Metric.mem_closedBall_self f.rIn_pos.le)]

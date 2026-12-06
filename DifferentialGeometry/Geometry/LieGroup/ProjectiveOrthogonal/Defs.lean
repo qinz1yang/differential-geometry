@@ -82,7 +82,7 @@ instance : IsTopologicalRing (MatrixSum p q α) :=
 variable [StarRing α] [ContinuousStar α]
 
 instance : ContinuousStar (MatrixSum p q α) where
-  continuous_star := by rw [star]; fun_prop
+  continuous_star := by simp_rw [star]; fun_prop
 
 protected theorem MatrixSum.isClosed_unitary [T1Space α] :
     IsClosed (SetLike.coe <| unitary (MatrixSum p q α)) :=

@@ -31,7 +31,7 @@ theorem exists_metric_equivalence_bound_on_compact_time
       ∀ t ∈ K, ∀ x : M, ∀ v : TangentSpace I x,
         C⁻¹ * gRef.inner x v v ≤ (G t).inner x v v ∧
           (G t).inner x v v ≤ C * gRef.inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hsource : IsCompact
       (Set.univ : Set (K × MetricUnitTangent (I := I) (M := M) gRef)) := by

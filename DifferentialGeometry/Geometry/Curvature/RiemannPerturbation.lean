@@ -33,7 +33,7 @@ theorem riemann_difference_bound_of_small_metric_derivatives
     Real.sqrt (gRef.inner x d d) ≤
       240 * ε * Real.sqrt (gRef.inner x u u) *
         Real.sqrt (gRef.inner x v v) * Real.sqrt (gRef.inner x w w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hnn (z : TangentSpace I x) : 0 ≤ gRef.inner x z z := by
     by_cases hz : z = 0
@@ -187,7 +187,7 @@ theorem metricRm04_difference_norm_le_of_metricDerivNorm_le
       (Module.finrank ℝ E : ℝ)^2 * delta *
         (Real.sqrt (normSq0S g x 4 (metricRm04At g x)) + 360) := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hdelta0 : 0 ≤ delta := (Real.sqrt_nonneg _).trans (hjet 0 (by norm_num))
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   have hinv := metricInverseInBasis_of_orthonormal g basis hON
@@ -226,7 +226,7 @@ theorem sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le
       4 * (Real.sqrt (normSq0S g x 4 (metricRm04At g x)) +
         (Module.finrank ℝ E : ℝ)^2 * delta *
           (Real.sqrt (normSq0S g x 4 (metricRm04At g x)) + 360)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hequiv : MetricUniformEquivalentOn {x} g h 2 := by
     have hh := metricUniformEquivalentOn_of_quadFormDiff
       (K := {x}) (g := g) (h := h) (δ := 1/2) (by norm_num) (by norm_num) ?_

@@ -35,7 +35,7 @@ theorem edist_cusp_ray_le (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz 
   let σ : ℝ → CuspHalfSpace := fun r => (θ, halfSpaceOneLift r)
   have hσsm : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 σ (Icc 0 z) :=
     (contMDiffOn_const.prodMk (contMDiffOn_halfSpaceOneLift.mono
-      (fun r hr => hr.1))).of_le (by exact_mod_cast le_top)
+      (fun r hr => by exact hr.1))).of_le (by exact_mod_cast le_top)
   have hc : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 (T.cuspMap i ∘ σ) (Icc 0 z) :=
     (((T.cuspEmbedding i).contMDiff.of_le (by exact_mod_cast le_top)).contMDiffOn).comp hσsm
       Set.subset_preimage_univ

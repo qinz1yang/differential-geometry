@@ -215,7 +215,7 @@ theorem metricSmooth
         (fun t : ℝ => (co.gInf t).inner x v w) X.D.regular := by
       intro t ht
       have hpt := happ t ht
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+      rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
       exact hpt.2
     exact hscalar.contDiffOn
   · intro x v w

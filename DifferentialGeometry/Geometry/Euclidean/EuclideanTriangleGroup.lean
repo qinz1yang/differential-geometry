@@ -846,7 +846,6 @@ theorem orders_nat_eq : σ.p₂ * σ.p₃ + σ.p₁ * σ.p₃ + σ.p₁ * σ.p�
   all_goals
     obtain ⟨h1, h2, h3⟩ := h
     rw [h1, h2, h3]
-    try norm_num
 
 theorem vertexOne_re : σ.vertexOne.re = Real.sin σ.θ₂ * Real.cos σ.θ₃ := by
   simp only [vertexOne, mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,

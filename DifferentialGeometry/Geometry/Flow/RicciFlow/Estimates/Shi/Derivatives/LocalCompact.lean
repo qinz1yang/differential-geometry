@@ -19,7 +19,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Filter.AtTopBot.Basic
@@ -76,7 +76,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
         curvDerivNorm m ((S i).base.metric t) x ≤ C m := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
@@ -165,7 +165,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_eventual_interval
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
         curvDerivNorm m ((S i).base.metric t) x ≤ C m := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hcarrier.and hregular)
   let U : ℕ → SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le) :=
     fun i => (S (max i N)).timeRestrict (RealTimeInterval.closed a b hab.le)

@@ -71,7 +71,7 @@ private theorem contMDiff_tangentEnergy (g : SmoothRiemannianMetric I M) :
       (fun v : TangentBundle I M => g.inner v.proj v.snd v.snd) := by
     intro v
     have h := hi v
-    rw [Bundle.contMDiffAt_totalSpace] at h
+    rw [Bundle.contMDiffAt_totalSpace_iff] at h
     exact h.2
   exact contMDiff_const.mul hs
 

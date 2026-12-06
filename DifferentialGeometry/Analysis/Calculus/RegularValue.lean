@@ -39,7 +39,7 @@ theorem exists_open_isolated_fiber {f : E → E} {x : E}
     (hf : ContDiffAt ℝ 1 f x) (hdet : (fderiv ℝ f x).det ≠ 0) :
     ∃ V : Set E, IsOpen V ∧ x ∈ V ∧ ∀ y ∈ V, f y = f x → y = x := by
   let A := (fderiv ℝ f x).toContinuousLinearEquivOfDetNeZero hdet
-  have hd : HasStrictFDerivAt f (A : E →L[ℝ] E) x := hf.hasStrictFDerivAt one_ne_zero
+  have hd : HasStrictFDerivAt f (A : E →L[ℝ] E) x := hf.hasStrictFDerivAt_fderiv one_ne_zero
   let c := hd.toOpenPartialHomeomorph f
   exact ⟨c.source,c.open_source,hd.mem_toOpenPartialHomeomorph_source,
     fun y hy heq => c.injOn hy hd.mem_toOpenPartialHomeomorph_source heq⟩
@@ -107,7 +107,7 @@ theorem finite_zeros_of_rayInvariant {k l : ℕ} (hkl : k = l + 1)
         intro h0
         apply hwne
         simpa using congrArg Subtype.val h0
-      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hw').1 hfin ⟨h, LinearMap.mem_ker.2 hh⟩
+      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hw').1 hfin ⟨h, LinearMap.mem_ker.2 hh⟩
       exact ⟨c, by simpa using congrArg Subtype.val hc⟩
     obtain ⟨i, hi⟩ : ∃ i, w i ≠ 0 := by
       by_contra h

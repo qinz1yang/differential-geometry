@@ -287,7 +287,7 @@ theorem ae_nondegenerate_finitePerturbation {f : E → ℝ} {φ : Fin n → E �
     change ContDiff ℝ ∞ (fun q : (Fin n → ℝ) × E =>
       f q.2 + ∑ i, q.1 i * φ i q.2)
     refine (hf.comp contDiff_snd).add (ContDiff.sum (fun i _ => ?_))
-    exact ((contDiff_apply ℝ ℝ i).comp contDiff_fst).mul ((hφ i).comp contDiff_snd)
+    exact ((contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_fst).mul ((hφ i).comp contDiff_snd)
   let U : Set E := {x | Surjective (parameterDifferential (I := 𝓘(ℝ, E)) φ x)}
   have hU : IsOpen U := isOpen_regularPerturbationBase hφ
   have hlocal : ∀ x : U, ∃ K : Set E, IsCompact K ∧ x.val ∈ interior K ∧ K ⊆ U := by
@@ -356,7 +356,7 @@ theorem exists_relative_nondegenerate_finitePerturbation {f : E → ℝ} (hf : C
     change ContDiff ℝ ∞ (fun q : (Fin n → ℝ) × E =>
       f q.2 + ∑ i, q.1 i * φ i q.2)
     refine (hf.comp contDiff_snd).add (ContDiff.sum (fun i _ => ?_))
-    exact ((contDiff_apply ℝ ℝ i).comp contDiff_fst).mul ((hφ i).1.comp contDiff_snd)
+    exact ((contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_fst).mul ((hφ i).1.comp contDiff_snd)
   have hsurj : ∀ x ∈ K, ∀ v : Fin n → ℝ, Surjective
       (fderiv ℝ (fun v' => fderiv ℝ (Phi v') x) v) := by
     intro x hx v

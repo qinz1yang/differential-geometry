@@ -1040,7 +1040,7 @@ theorem exists_fiberwise_linear_ode_solution_on_interval
       ⟨(LinearEquiv.ofBijective L.toLinearMap hbij).toContinuousLinearEquiv, by ext; rfl⟩
     simpa only [L, ContinuousLinearMap.isInvertible_equiv_comp,
       ContinuousLinearMap.isInvertible_comp_equiv] using hinv
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   refine ⟨Φ, hΦ₀, hΦsmooth, hΦsmooth.clm_bundle_inverse
     (fun p hp => hΦinv p.1 hp.1 p.2), hΦ, hΦop, ?_, hΦbij⟩
   intro t ht x v

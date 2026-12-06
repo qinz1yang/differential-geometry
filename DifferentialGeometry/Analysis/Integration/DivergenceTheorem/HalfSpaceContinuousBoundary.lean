@@ -43,7 +43,7 @@ theorem integral_divergence_eq_neg_boundary_of_continuous_extension
     (hDcont.mono inter_subset_right).integrableOn_compact
       (hβcs.inter_right (isClosed_univ.prod isClosed_Ici))
   have hIKind : IntegrableOn (K.indicator D) H := by
-    apply (integrableOn_indicator_iff hKm).mpr
+    apply (integrableOn_indicator_iff hKm.nullMeasurableSet).mpr
     apply hIK.mono_set
     intro p hp
     refine ⟨hp.1, hp.2.1, ?_⟩
@@ -77,7 +77,7 @@ theorem integral_divergence_eq_neg_boundary_of_continuous_extension
     apply continuousOn_integral_of_compact_support (k := Prod.fst '' K)
       (hβcs.image continuous_fst)
     · exact (hβ.comp (continuous_snd.prodMk continuous_fst).continuousOn
-        (fun p hp => ⟨mem_univ _, hp.1⟩)).snd
+        (fun p hp => by exact ⟨mem_univ _, hp.1⟩)).snd
     · intro a s ha hs
       have hp : (s, a) ∉ tsupport β := fun hp => hs ⟨(s, a), hp, rfl⟩
       rw [image_eq_zero_of_notMem_tsupport hp]

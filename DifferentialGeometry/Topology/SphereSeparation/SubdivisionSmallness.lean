@@ -56,9 +56,9 @@ noncomputable def singularSimplexIteratedBarycentricPiece
     (s : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X))
     (w : BarycentricWord n k) :
     C(Convexity.StdSimplex ℝ (Fin (n + 1)), X) :=
-  s.comp ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
+  s.comp ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
     ((iteratedBarycentricSimplexMap n k w).comp
-      (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))))))
+      (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))))))
 
 theorem range_singularSimplexIteratedBarycentricPiece_subset
     {X : Type} [TopologicalSpace X] {n k : ℕ}

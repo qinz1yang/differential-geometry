@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Order.Setoid.Basic
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homeomorph.Quotient
 

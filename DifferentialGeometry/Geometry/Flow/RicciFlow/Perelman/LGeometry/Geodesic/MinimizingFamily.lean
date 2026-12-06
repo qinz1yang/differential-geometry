@@ -150,7 +150,7 @@ private theorem endpoint_mfderiv_injective_of_minimizing
     simpa only [gammaG, Yg, beta, Y] using hpairSmooth
   have hGSmooth : ContMDiff 𝓘(Real, Real) I ∞ gammaG := by
     intro s
-    exact (Bundle.contMDiffAt_totalSpace.mp hGYSmooth.contMDiffAt).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hGYSmooth.contMDiffAt).1
   have hb0 : 0 < b := hs00.trans hs0b
   have hgeoG : IsLRegularizedCurveOn S T gammaG (uIcc (0 : Real) b) x Z := by
     have h0Icc : (0 : Real) ∈ Icc (0 : Real) b := ⟨le_rfl, hb0.le⟩

@@ -33,7 +33,7 @@ theorem exists_metric_uniform_equivalent_on_compact
       (fun t x => Tensor0SBundle.metricTensorField (I := I) (G t) x)) :
     ∃ L : ℝ, 1 ≤ L ∧
       ∀ t ∈ J, MetricUniformEquivalentOn (I := I) K R (G t) L := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let DRef := RealTimeInterval.univ 0
   let GRef := (stationaryMetricFamily (I := I) (M := M) R).metric
   have hGRef : MetricFamilySmoothOn (I := I) (M := M) DRef GRef := by

@@ -30,7 +30,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -952,7 +952,7 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
         ((U).term (phi (co.φ k))).S 0 p
           (Φ.map (co.φ k) (beta r)) tau) ≤ᶠ[𝓝 (0 : ℝ)] ψ ∧
         deriv (deriv ψ) 0 ≤ D := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hwindowRegular : Icc (1 - T) (-(δ - 1) / 2) ⊆ ancientTimeInterval.regular := by
     intro t ht
     change t < 0

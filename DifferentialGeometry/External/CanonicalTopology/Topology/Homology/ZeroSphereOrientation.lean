@@ -1,3 +1,5 @@
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalZeroNaturality
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.Topology
 private theorem normalized_local_zero_vertex
     {X E : Type u} [TopologicalSpace X] [T1Space X] [NormedAddCommGroup E]
     (e : OpenPartialHomeomorph X E) (x : X) (hx : x ∈ e.source) :
-    integralRelativeHomologyMap 0 (toContinuousMap (Homeomorph.subRight (e x)))
+    integralRelativeHomologyMap 0 (ContinuousMap.ofClass (Homeomorph.subRight (e x)))
       (show MapsTo (Homeomorph.subRight (e x)) ({e x}ᶜ : Set E) ({0}ᶜ : Set E) from
         fun _ hz => sub_ne_zero.mpr hz)
       ((integralLocalHomologyOpenPartialHomeomorphIso 0 e x hx).hom.hom
@@ -27,7 +29,7 @@ private theorem normalized_local_zero_vertex
         (integralZeroChainClass (integralVertexChain (0 : E))) := by
   rw [integralLocalHomologyOpenPartialHomeomorphIso_zero_vertex]
   have h := integralRelativeHomologyMap_zero_vertex
-    (toContinuousMap (Homeomorph.subRight (e x)))
+    (ContinuousMap.ofClass (Homeomorph.subRight (e x)))
     (show MapsTo (Homeomorph.subRight (e x)) ({e x}ᶜ : Set E) ({0}ᶜ : Set E) from
       fun _ hz => sub_ne_zero.mpr hz) (e x)
   change _ = integralAbsoluteToRelative 0 ({0}ᶜ : Set E)
@@ -50,7 +52,7 @@ theorem zero_sphere_boundary_class_outward_chart_maps
     (p x : sphere (0 : ℝ) 1)
     (hx : x ∈ (chartAt (EuclideanSpace ℝ (Fin 0)) p).source) :
     integralRelativeHomologyMap 0
-      (toContinuousMap (Homeomorph.subRight (chartAt (EuclideanSpace ℝ (Fin 0)) p x)))
+      (ContinuousMap.ofClass (Homeomorph.subRight (chartAt (EuclideanSpace ℝ (Fin 0)) p x)))
       (show MapsTo (Homeomorph.subRight (chartAt (EuclideanSpace ℝ (Fin 0)) p x))
         ({chartAt (EuclideanSpace ℝ (Fin 0)) p x}ᶜ : Set (EuclideanSpace ℝ (Fin 0)))
         ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 0))) from fun _ hz => sub_ne_zero.mpr hz)
@@ -73,7 +75,7 @@ theorem zero_sphere_boundary_class_outward_chart_maps
   let N : integralLocalHomology 0 x →ₗ[ℤ]
       integralLocalHomology 0 (0 : EuclideanSpace ℝ (Fin 0)) :=
     (integralRelativeHomologyMap 0
-      (toContinuousMap (Homeomorph.subRight (chartAt (EuclideanSpace ℝ (Fin 0)) p x)))
+      (ContinuousMap.ofClass (Homeomorph.subRight (chartAt (EuclideanSpace ℝ (Fin 0)) p x)))
       (show MapsTo (Homeomorph.subRight (chartAt (EuclideanSpace ℝ (Fin 0)) p x))
         ({chartAt (EuclideanSpace ℝ (Fin 0)) p x}ᶜ : Set (EuclideanSpace ℝ (Fin 0)))
         ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 0))) from fun _ hz => sub_ne_zero.mpr hz)).comp

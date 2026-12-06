@@ -35,12 +35,12 @@ theorem affineMap_apply_eq_interp (A : ℝ →ᵃ[ℝ] F) {p q : ℝ} (hpq : p �
     A x = A p + ((x - p) / (q - p)) • (A q - A p) := by
   have hd : q - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hpq)
   have e1 : A x - A p = (x - p) • A.linear 1 := by
-    have h := A.linearMap_vsub x p
+    have h := A.linear_apply_vsub x p
     simp only [vsub_eq_sub] at h
     rw [← h, ← LinearMap.map_smul]
     simp
   have e2 : A q - A p = (q - p) • A.linear 1 := by
-    have h := A.linearMap_vsub q p
+    have h := A.linear_apply_vsub q p
     simp only [vsub_eq_sub] at h
     rw [← h, ← LinearMap.map_smul]
     simp
@@ -255,7 +255,8 @@ theorem segment_union_segment_of_mem_segment {E : Type*} [AddCommGroup E] [Modul
           exact h
         · rw [← hqe]
           have hd' : d ≠ 0 := ne_of_gt hd0
-          match_scalars <;> (field_simp; try ring)
+          match_scalars <;> field_simp
+          ring
     · refine Or.inr ?_
       rcases eq_or_lt_of_le hc with hc0 | hc0
       · have hb1 : b = 1 := by linarith
@@ -266,7 +267,8 @@ theorem segment_union_segment_of_mem_segment {E : Type*} [AddCommGroup E] [Modul
           linarith
         · rw [← hqe]
           have hc' : (1 : ℝ) - d ≠ 0 := ne_of_gt hc0
-          match_scalars <;> (field_simp; try ring)
+          match_scalars <;> field_simp
+          ring
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 

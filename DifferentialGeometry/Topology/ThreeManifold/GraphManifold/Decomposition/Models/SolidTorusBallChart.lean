@@ -100,7 +100,7 @@ theorem contMDiff_graphInv :
     Complex.imCLM.contDiff.contMDiff.comp contMDiff_sphereSecond
   have hF : ContMDiff (𝓡 3) 𝓘(ℝ, Fin 3 → ℝ) ∞
       (fun p : SphereCarrier.{0} => fun i => graphInv p i) := by
-    rw [contMDiff_pi_space]
+    rw [contMDiff_pi_module_iff]
     intro i
     fin_cases i
     · simpa [graphInv, ofCoords] using hre

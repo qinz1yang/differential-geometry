@@ -70,7 +70,7 @@ private theorem relativeDensityComparison_open_superset
     _ = ∑' b : D, τ * ν (closedBall b.val.1 b.val.2) := by
       rw [← hsumν, ENNReal.tsum_mul_left]
     _ ≤ ∑' b : D, μ (closedBall b.val.1 b.val.2) :=
-      ENNReal.tsum_le_tsum fun b => (hDB b.property).2.2.2
+      tsum_le_tsum fun b => (hDB b.property).2.2.2
     _ = μ (⋃ b ∈ D, closedBall b.1 b.2) := hsumμ
     _ ≤ μ U := μ.mono (iUnion₂_subset fun b hb => (hDB hb).2.2.1)
 

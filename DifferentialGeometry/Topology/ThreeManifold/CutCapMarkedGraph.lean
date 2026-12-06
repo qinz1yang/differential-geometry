@@ -433,11 +433,10 @@ theorem card_vertexBlock_eq_card_cappedCutPieceFactorSet (K : E.CutCapNeighborho
   have hblock : ((E.cutCapMarkedGraph K).vertexBlock Finset.univ
       (E.cutCapVertex a.1 false)).card = (E.cappedCutComponents C).ncard := by
     have hset : ((E.cutCapMarkedGraph K).vertexBlock Finset.univ (E.cutCapVertex a.1 false) :
-        Set (E.cutCapMarkedGraph K).Vertex) =
-        fun v : (E.cutCapMarkedGraph K).Vertex => v ∈ E.cappedCutComponents C :=
-      funext fun v => propext (hb C hC a v)
+        Set (E.cutCapMarkedGraph K).Vertex) = E.cappedCutComponents C :=
+      Set.ext fun v => hb C hC a v
     rw [← Set.ncard_coe_finset]
-    exact (congrArg Set.ncard hset).trans rfl
+    exact congrArg Set.ncard hset
   rw [hblock, hncard, ← E.card_cappedCutPieceFactorSet C]
 
 theorem exists_blockInvariant_of_isEmpty_edge (K : E.CutCapNeighborhoodFamily)

@@ -27,8 +27,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -318,7 +318,7 @@ private theorem continuousAt_normalTube_param
         (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt) hid
   have hdv : ContinuousAt (fun v : TangentBundle I M => mfderiv I 𝓘(ℝ, E) c v.proj v.snd)
       (⟨s₀, 0⟩ : TangentBundle I M) :=
-    (contMDiffAt_totalSpace.mp hsec).2.continuousAt
+    (contMDiffAt_totalSpace_iff.mp hsec).2.continuousAt
   exact (hcv.sub continuousAt_const).add (hBv.clm_apply hdv)
 
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]

@@ -636,7 +636,7 @@ theorem flow_ray_stable (D : GradientLikeStrip I f a b crit)
       {z | morseNorm n z ≤ morseNorm n y ∧ negPart (D.chart r hr).hk z = 0} := fun s hs =>
     GradientLikeStrip.flow_mem_of_negPart_eq_zero hr hyrm hyu hs
   have hball : ∀ s, 0 ≤ s → D.flow s x ∈ (D.chart r hr).χ '' {z | morseNorm n z < D.rm r hr} :=
-    fun s hs => image_mono (fun z hz => lt_of_le_of_lt hz.1 hyrm) (hstay s hs)
+    fun s hs => image_mono (fun z hz => by exact lt_of_le_of_lt hz.1 hyrm) (hstay s hs)
   have key : ∀ s, 0 ≤ s → ∃ l : ℝ, 1 ≤ l ∧
       (D.chart r hr).χ.symm (D.flow s x) = recombine (D.chart r hr).hk 0 ((l⁻¹ * t) • e) ∧
       D.flow s x = (D.chart r hr).χ (recombine (D.chart r hr).hk 0 ((l⁻¹ * t) • e)) := by
@@ -724,8 +724,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit)
     fun τ hτ => D.flow_mem_of_posPart_eq_zero hr hy hpos_y hτ
   have hmodel : ∀ τ, τ ≤ 0 → D.flow τ x ∈ (D.chart r hr).χ '' {z | morseNorm n z < D.rm r hr} :=
     fun τ hτ => image_mono
-      (fun z (hz : morseNorm n z ≤ morseNorm n y ∧ posPart (D.chart r hr).hk z = 0) =>
-        hz.1.trans_lt hy) (hstay τ hτ)
+      (fun z hz => by exact hz.1.trans_lt hy) (hstay τ hτ)
   have part1 : ∀ s, 0 ≤ s → ∃ t' ∈ Ioc 0 t,
       D.flow (-s) x = (D.chart r hr).χ (recombine (D.chart r hr).hk (t' • e) 0) := by
     intro s hs

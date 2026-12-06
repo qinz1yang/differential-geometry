@@ -90,18 +90,16 @@ theorem integralPathChain_map (f : C(X, Y)) {x y : X} (p : Path x y) :
 theorem hurewiczOne_map (f : C(X, Y)) (x : X) (γ : FundamentalGroup X x) :
     (hurewiczOne (f x) (FundamentalGroup.map f x γ)).toAdd =
       integralSingularHomologyMap 1 f (hurewiczOne x γ).toAdd := by
-  induction γ using Path.Homotopic.Quotient.ind with
-  | mk p =>
-    change integralLoopHomologyClass (p.map f.continuous) =
-      integralSingularHomologyMap 1 f (integralLoopHomologyClass p)
-    exact (integralOneCycleClass_map f (integralLoopCycle p)
-      (integralLoopCycle (p.map f.continuous)) (integralPathChain_map f p)).symm
+  obtain ⟨⟨p⟩⟩ := γ
+  change integralLoopHomologyClass (p.map f.continuous) =
+    integralSingularHomologyMap 1 f (integralLoopHomologyClass p)
+  exact (integralOneCycleClass_map f (integralLoopCycle p)
+    (integralLoopCycle (p.map f.continuous)) (integralPathChain_map f p)).symm
 
 theorem integralLoopHomologyClass_map (f : C(X, Y)) {x : X} (p : Path x x) :
     integralSingularHomologyMap 1 f (integralLoopHomologyClass p) =
       integralLoopHomologyClass (p.map f.continuous) := by
-  simpa only [FundamentalGroup.map_apply, ← Path.Homotopic.Quotient.mk_map p f,
-    hurewiczOne_apply] using (hurewiczOne_map f x (Path.Homotopic.Quotient.mk p)).symm
+  exact (hurewiczOne_map f x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))).symm
 
 end DifferentialGeometry.Topology
 

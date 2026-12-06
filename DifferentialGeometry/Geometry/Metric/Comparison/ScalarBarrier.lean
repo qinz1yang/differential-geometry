@@ -66,7 +66,7 @@ theorem riemannianEDistOf_ball_subset_of_frontier_gap
       ‖mfderiv I 𝓘(ℝ) f (γ s) (mfderiv 𝓘(ℝ) I γ s 1)‖ₑ ≤
         (C : ENNReal) * ‖mfderiv 𝓘(ℝ) I γ s 1‖ₑ := by
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
-    rw [enorm_tangentSpace_vectorSpace]
+    rw [eNorm_tangentSpace_vectorSpace]
     change ‖mvfderiv I f (γ s) (mfderiv 𝓘(ℝ) I γ s 1)‖ₑ ≤
       (C : ENNReal) * ‖mfderiv 𝓘(ℝ) I γ s 1‖ₑ
     erw [tensor0SBundle_enorm_eq_riemannianBundle_enorm g]

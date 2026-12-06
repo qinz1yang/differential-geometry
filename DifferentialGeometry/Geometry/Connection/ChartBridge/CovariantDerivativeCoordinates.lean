@@ -248,7 +248,7 @@ theorem nablaRicChartComp
       metricRicciAt_apply_eq_ricciTensor (I := I) g x,
       ricciTensor_chartBasisVec_alpha_eq (I := I) g α
         (if q = 0 then m else K 1) (if q = 1 then m else K 2) hx,
-      smul_eq_mul]
+      smul_eq_mul, RingHom.id_apply]
   rw [hleft, hraw]
   change mvfderiv (I := I) f x (X x) -
       (∑ q : Fin 2,

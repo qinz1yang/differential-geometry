@@ -61,7 +61,7 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
       ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x ∈ U, ∀ a ≤ p,
         metricDerivNorm a (g σ) (g σ') (g 0) x ≤ L * |σ - σ'| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let K' := |K| + 1
   have hK' : 0 < K' := by positivity
   let a₀ : ℝ := -(2 * T₂)

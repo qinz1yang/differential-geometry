@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
@@ -154,16 +156,16 @@ theorem eLpNorm_const_average_le
             calc ‖∫ x, f x ∂μ‖
                 ≤ ∫ x, ‖f x‖ ∂μ := norm_integral_le_integral_norm _
               _ = (∫⁻ x, ‖f x‖ₑ ∂μ).toReal :=
-                  integral_norm_eq_lintegral_enorm hf.aestronglyMeasurable
+                  integral_norm_eq_lintegral_eNorm hf.aestronglyMeasurable
               _ = (eLpNorm f 1 μ).toReal := by
-                  rw [eLpNorm_one_eq_lintegral_enorm hf.aestronglyMeasurable]
+                  rw [eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable]
     -- Convert ℝ bound to ENNReal
     have h_inv_eq : ENNReal.ofReal (μ.real Set.univ)⁻¹ = (μ Set.univ)⁻¹ := by
       rw [measureReal_def, ENNReal.ofReal_inv_of_pos (ENNReal.toReal_pos hμ_ne hμ_top),
         ENNReal.ofReal_toReal hμ_top]
     calc ‖⨍ x, f x ∂μ‖ₑ
         ≤ ENNReal.ofReal ((μ.real Set.univ)⁻¹ * (eLpNorm f 1 μ).toReal) := by
-          simp only [Real.enorm_eq_ofReal_abs, ← Real.norm_eq_abs]
+          simp only [Real.eNorm_eq_ofReal_abs, ← Real.norm_eq_abs]
           exact ENNReal.ofReal_le_ofReal h_avg_bound
       _ = ENNReal.ofReal (μ.real Set.univ)⁻¹ * ENNReal.ofReal (eLpNorm f 1 μ).toReal :=
           ENNReal.ofReal_mul (inv_nonneg.mpr measureReal_nonneg)

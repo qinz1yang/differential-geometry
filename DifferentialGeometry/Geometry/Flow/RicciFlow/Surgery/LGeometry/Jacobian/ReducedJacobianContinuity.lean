@@ -163,7 +163,7 @@ theorem exists_tendsto_seam_historyReducedJacobianAlong
   have hvreg : v ∈ {s : ℝ | T - s ^ 2 ∈ W.D.regular} := hreg v ⟨by linarith, by linarith⟩
   have hIc : ContinuousAt (fun v' => lRegularizedAction W.S T γ v₀ v') v :=
     (intervalIntegral.integral_hasDerivAt_right
-      ((hLcont.mono fun r hr => hreg r ⟨hr.1, hr.2.trans (by linarith)⟩).intervalIntegrable_of_Icc
+      ((hLcont.mono fun r hr => by exact hreg r ⟨hr.1, hr.2.trans (by linarith)⟩).intervalIntegrable_of_Icc
         (by linarith))
       (hLcont.stronglyMeasurableAtFilter hU v hvreg)
       (hLcont.continuousAt (hU.mem_nhds hvreg))).continuousAt

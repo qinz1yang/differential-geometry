@@ -164,15 +164,13 @@ theorem quaternionEightHom_injective : Function.Injective quaternionEightHom := 
       | rfl
       | norm_num [quaternionEightHom, quaternionEightValue, Quaternion.ext_iff] at hv
     | xa j =>
-      fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | norm_num [quaternionEightHom, quaternionEightValue, Quaternion.ext_iff] at hv
+      fin_cases i <;> fin_cases j <;>
+        norm_num [quaternionEightHom, quaternionEightValue, Quaternion.ext_iff] at hv
   | xa i =>
     cases r with
     | a j =>
-      fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | norm_num [quaternionEightHom, quaternionEightValue, Quaternion.ext_iff] at hv
+      fin_cases i <;> fin_cases j <;>
+        norm_num [quaternionEightHom, quaternionEightValue, Quaternion.ext_iff] at hv
     | xa j =>
       fin_cases i <;> fin_cases j <;> first
       | rfl

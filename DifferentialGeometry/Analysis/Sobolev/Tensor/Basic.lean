@@ -136,7 +136,7 @@ theorem tensorChartComp_eqOn_zero_of_wtwokTwoNorm_zero
         (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α) = 0 :=
     sum_zero_apply _
-      (sum_zero_apply _ ((ENNReal.tsum_eq_zero.mp htotal) α) Idx) Jdx
+      (sum_zero_apply _ ((tsum_eq_zero_iff.mp htotal) α) Idx) Jdx
   have heLp_zero := norm_zero_eLp _ _ _ _ hwkp_zero
   have hu_ae :
       tensorChartComp (I := I) (M := M) g r s T α Idx Jdx =ᵐ[
@@ -284,7 +284,7 @@ theorem wtwokTwoNormReal_smul
       ‖c‖ * wtwokTwoNormReal (I := I) (M := M) g k T := by
   unfold wtwokTwoNormReal
   rw [wtwokTwoNorm_smul (I := I) (M := M) g c h]
-  rw [ENNReal.toReal_mul, toReal_enorm]
+  rw [ENNReal.toReal_mul, toReal_eNorm]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma wtwokTwoNorm_le_succ_aux
@@ -293,7 +293,7 @@ lemma wtwokTwoNorm_le_succ_aux
     wtwokTwoNorm (I := I) (M := M) g k T ≤
       wtwokTwoNorm (I := I) (M := M) g (k + 1) T := by
   unfold wtwokTwoNorm
-  refine ENNReal.tsum_le_tsum ?_
+  refine tsum_le_tsum ?_
   intro α
   refine Finset.sum_le_sum ?_
   intro Idx _

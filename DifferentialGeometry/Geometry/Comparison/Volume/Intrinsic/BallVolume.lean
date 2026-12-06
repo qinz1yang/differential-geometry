@@ -34,7 +34,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space (TangentBundle I M)]
 
 private local instance : CompleteSpace E :=
-  FiniteDimensional.complete Real E
+  FiniteDimensional.completeSpace Real E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -62,7 +62,7 @@ theorem modelCoeffMin_le
   have hK : 0 < K :=
     add_pos_of_nonneg_of_pos (norm_nonneg L) one_pos
   have hanti :=
-    (ContinuousLinearEquiv.antilipschitz
+    (ContinuousLinearEquiv.antilipschitzWith
       ((toEuclidean (E := E)).symm)).le_mul_dist v 0
   have hone : 1 ≤ K * ‖w‖ := by
     simp only [map_zero, dist_zero_right, hv] at hanti

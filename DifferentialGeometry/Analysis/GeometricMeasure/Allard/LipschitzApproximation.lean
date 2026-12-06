@@ -376,7 +376,7 @@ private theorem measure_le_of_vitali_closedBall_bound : ∀ (N : ℕ) (ν Ψ : M
     _ ≤ ∑' b : u, ν (S ∩ closedBall (b : EuclideanSpace ℝ (Fin N)) (5 * r b)) :=
       measure_biUnion_le ν hu _
     _ ≤ ∑' b : u, M * Ψ (closedBall (b : EuclideanSpace ℝ (Fin N)) (r b)) :=
-      ENNReal.tsum_le_tsum fun b => (h b (huS b.2)).2.2.2
+      tsum_le_tsum fun b => (h b (huS b.2)).2.2.2
     _ = M * ∑' b : u, Ψ (closedBall (b : EuclideanSpace ℝ (Fin N)) (r b)) := ENNReal.tsum_mul_left
     _ = M * Ψ (⋃ b ∈ u, closedBall b (r b)) := by
       rw [measure_biUnion hu hdisj fun b _ => measurableSet_closedBall]
@@ -1491,7 +1491,7 @@ private theorem euclideanHausdorffMeasure_graphOver_diff_support_le : ∀ (n ℓ
     have hΨapp : ∀ B : Set (EuclideanSpace ℝ (Fin (n + ℓ))), MeasurableSet B → IntegrableOn τ B μ →
         Ψ B = μ (B \ Fhat) + ENNReal.ofReal (∫ x in B, τ x ∂μ) := by
       intro B hB hintB'
-      rw [hΨ_def, Measure.add_apply, Measure.restrict_apply hB, withDensity_apply _ hB, ← Set.sdiff_eq,
+      rw [hΨ_def, add_apply, Measure.restrict_apply hB, withDensity_apply _ hB, ← Set.sdiff_eq,
         ofReal_integral_eq_lintegral_ofReal hintB' (ae_of_all _ hτ)]
     set r : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ := fun y => 3 * (infDist y V.supportInDomain / 2) with hr_def
     set M : ℝ≥0∞ := ENNReal.ofReal (K * 15 ^ n * Ch) with hM_def

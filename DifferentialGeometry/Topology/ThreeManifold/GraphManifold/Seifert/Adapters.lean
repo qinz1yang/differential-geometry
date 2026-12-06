@@ -186,11 +186,12 @@ private theorem map_fst_mapOfEq_circleMapTorus (u : C(Circle, Circle)) (hu : u 1
     FundamentalGroup.map ContinuousMap.fst torusBase
         (FundamentalGroup.mapOfEq (circleMapTorus u) hf g) =
       FundamentalGroup.mapOfEq u hu (FundamentalGroup.map ContinuousMap.fst torusBase g) := by
+  obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p =>
     rw [FundamentalGroup.mapOfEq_apply]
     refine Eq.trans ?_ (FundamentalGroup.mapOfEq_apply u hu
-      (FundamentalGroup.map ContinuousMap.fst torusBase (Path.Homotopic.Quotient.mk p))).symm
+      (FundamentalGroup.map ContinuousMap.fst torusBase (.of (Path.Homotopic.Quotient.mk p)))).symm
     rfl
 
 theorem fundamentalGroupCircleEquivInt_mapOfEq (u : C(Circle, Circle)) (hu : u 1 = 1)
@@ -200,6 +201,7 @@ theorem fundamentalGroupCircleEquivInt_mapOfEq (u : C(Circle, Circle)) (hu : u 1
   have hf : circleMapTorus u torusBase = torusBase := by simp [circleMapTorus, hu]
   let g : FundamentalGroup Torus torusBase := FundamentalGroup.map circleSlice 1 a
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase g = a := by
+    obtain ⟨a⟩ := a
     induction a using Path.Homotopic.Quotient.ind
     rfl
   have h := congrFun (torusMapMatrix_mulVec (circleMapTorus u) g) 0

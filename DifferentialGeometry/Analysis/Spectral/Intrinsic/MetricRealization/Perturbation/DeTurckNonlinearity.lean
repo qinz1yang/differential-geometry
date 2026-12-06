@@ -23,8 +23,8 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Finite.Prod
 import all Mathlib.Data.Finset.BooleanAlgebra
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
@@ -257,7 +257,7 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
     tauto
   rw [hinter]
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set α : M := p₀.1 with hα
   set Bb := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2 with hBb
@@ -326,7 +326,7 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1⟩).2 :
           (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ))
       ((chartAt H x₀).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p₀ :=
-    contMDiffWithinAt_pi_space.2 (fun σ => hcoord σ)
+    contMDiffWithinAt_pi_module_iff.2 (fun σ => hcoord σ)
   have hsymm : ContMDiff 𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ)
       𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
       (fun c : (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ => Bb.equivFun.symm c) :=

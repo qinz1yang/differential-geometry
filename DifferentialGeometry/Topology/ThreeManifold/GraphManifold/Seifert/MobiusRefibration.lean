@@ -868,7 +868,7 @@ theorem eq_or_eq_neg_of_modelPoint_eq {p q : ℂ × ℂ}
     simp only [modelPoint, modelFibrePoint] at hf
     rw [hd, norm_mul, norm_pow, hk, one_mul] at hf
     have hn : (‖p.1 ^ 2 - p.2 ^ 2‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hp)
-    rw [div_left_inj' hn] at hf
+    rw [div_left_inj₀ hn] at hf
     exact mul_right_cancel₀ hp (by rw [hf, one_mul])
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp (hk2'.trans (one_pow 2).symm) with hk' | hk'
   · left

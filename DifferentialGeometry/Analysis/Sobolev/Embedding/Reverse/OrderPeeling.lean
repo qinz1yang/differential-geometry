@@ -1676,10 +1676,10 @@ private lemma exists_tensorPouSobolevHsNormSq_le
         rw [hzero, zero_mul, ENNReal.ofReal_zero]
       rw [hlhs0]; exact zero_le
   simp only [reverseLhsInner, reverseRhsInner] at h_perα
-  refine le_trans (ENNReal.tsum_le_tsum h_perα) (le_of_eq ?_)
+  refine le_trans (tsum_le_tsum h_perα) (le_of_eq ?_)
   rw [ENNReal.tsum_mul_left]
   congr 1
-  rw [Summable.tsum_finsetSum (fun i _ => ENNReal.summable)]
+  rw [Summable.tsum_finsetSum (fun i _ => CompleteLattice.summable)]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [tensorPouSobolevHsNormSq_eq_inner_sum]
 

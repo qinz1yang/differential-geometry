@@ -43,8 +43,10 @@ theorem simplyConnectedSpace_of_cylindrical_chain_of_boundary_collar
   apply simplyConnectedSpace_of_injective_comp_through_torsion_free f g x₀
   intro p q hpq
   apply hinj
-  change (Path.Homotopic.Quotient.map p f).map g =
-    (Path.Homotopic.Quotient.map q f).map g at hpq
+  apply CategoryTheory.End.ext
+  have hpq := congrArg CategoryTheory.End.asHom hpq
+  change (Path.Homotopic.Quotient.map p.toPath f).map g =
+    (Path.Homotopic.Quotient.map q.toPath f).map g at hpq
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp] at hpq
   exact hpq
 

@@ -49,7 +49,7 @@ private theorem exists_maximal_disjoint_subfamily
       exact not_nonempty_iff_eq_empty.mp (fun hij => h ⟨j, hj, hij⟩)
     have hnew : ((insert i t : Finset ι) : Set ι).PairwiseDisjoint S := by
       rw [Finset.coe_insert]
-      exact htd.insert_of_notMem hit hdis
+      exact htd.insert fun j hj _ => hdis j hj
     have hbound := hmax (insert i t)
       (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.insert_subset his hts), hnew⟩)
     rw [Finset.card_insert_of_notMem hit] at hbound

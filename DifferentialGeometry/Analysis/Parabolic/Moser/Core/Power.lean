@@ -773,7 +773,7 @@ theorem localized_energy_positive_rpow_of_supersolution
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     have hspace := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
-    exact (hspace.comp contMDiffOn_snd (fun p hp => hp.2)).congr (fun _ _ => rfl)
+    exact (hspace.comp contMDiffOn_snd Set.mapsTo_snd_prod).congr (fun _ _ => rfl)
   have hgrad_joint : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M =>
         g.inner p.2

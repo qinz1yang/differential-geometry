@@ -366,7 +366,7 @@ theorem chartPushedPartial_lipschitz_uniform_support
     · rw [Set.indicator_of_mem hy, mul_one]
       have h_enorm_le : ‖smoothChartExtPartial (I := I) (M := M) g α j v y‖ₑ ≤
           ENNReal.ofReal N := by
-        rw [Real.enorm_eq_ofReal_abs]
+        rw [Real.eNorm_eq_ofReal_abs]
         exact ENNReal.ofReal_le_ofReal (hN_bd y)
       calc ‖smoothChartExtPartial (I := I) (M := M) g α j v y‖ₑ ^ (2 : ℝ)
           ≤ (ENNReal.ofReal N) ^ (2 : ℝ) := ENNReal.rpow_le_rpow h_enorm_le (by norm_num)
@@ -379,10 +379,10 @@ theorem chartPushedPartial_lipschitz_uniform_support
         by_contra hne
         exact hy (smoothChartExtPartial_tsupport_subset_kPouCompact
           (I := I) (M := M) g α j v (subset_tsupport _ hne))
-      rw [h_f_zero, enorm_zero]
+      rw [h_f_zero, eNorm_zero]
       rw [Set.indicator_of_notMem hy, mul_zero]
       rw [ENNReal.zero_rpow_of_pos (by norm_num)]
-  rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal
+  rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
     h_cont.aestronglyMeasurable]

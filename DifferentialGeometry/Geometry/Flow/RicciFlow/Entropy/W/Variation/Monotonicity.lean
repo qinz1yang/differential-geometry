@@ -134,7 +134,7 @@ theorem w_rev_hasDerivAt
     have h := potential_joint (I := I) Dr G
       (fun r x => -S.scalar (T - r) x) u n huScalar hpos
     simpa only [f] using h.mono
-      (Set.prod_mono (fun _ hr => hr.1) Set.Subset.rfl)
+      (Set.prod_mono (fun _ hr => by exact hr.1) Set.Subset.rfl)
   have hrev :
       ContMDiff (𝓘(Real, Real).prod I) (𝓘(Real, Real).prod I) ∞
         (fun p : Real × M => (T - p.1, p.2)) :=

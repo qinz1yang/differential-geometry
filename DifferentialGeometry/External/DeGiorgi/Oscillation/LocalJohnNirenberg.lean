@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.Oscillation.BMO
@@ -91,7 +93,7 @@ theorem john_nirenberg_level_set_decay
       rw [hvol_inter, hvolU]
       calc ∑' i, volume (E_lam_A ∩ (B i).carrier)
           ≤ ∑' i, (ENNReal.ofReal (1 / 2) * volume ((B i).carrier)) :=
-            ENNReal.tsum_le_tsum (fun i => hmain i)
+            tsum_le_tsum (fun i => hmain i)
         _ = ENNReal.ofReal (1 / 2) * ∑' i, volume ((B i).carrier) :=
             ENNReal.tsum_mul_left
     have hfin : ENNReal.ofReal (1 / 2) * volume U ≠ ⊤ :=
@@ -861,7 +863,7 @@ theorem john_nirenberg_from_base
     exact hx.1
   have hF_meas : ∀ s, MeasurableSet (F s) := by
     intro s
-    refine hB_meas.inter ?_
+    refine hB_meas.inter (s₂ := {x | ‖u x - avg‖ > s + A}) ?_
     exact measurableSet_lt measurable_const ((hu_meas.sub_const avg).norm)
   have hF_anti : ∀ s₁ s₂, s₁ ≤ s₂ → F s₂ ⊆ F s₁ := by
     intro s₁ s₂ hs x hx
@@ -1436,7 +1438,7 @@ private lemma assigned_union_half_measure_real
       ∑' q : SLam, volume (V q)
           ≤ ∑' q : SLam,
               ENNReal.ofReal (1 / (2 * 5 ^ d)) * volume ((BLam q).carrier) :=
-            ENNReal.tsum_le_tsum hV_half_enn
+            tsum_le_tsum hV_half_enn
       _ = ENNReal.ofReal (1 / (2 * 5 ^ d)) *
             ∑' q : SLam, volume ((BLam q).carrier) := by
               rw [ENNReal.tsum_mul_left]

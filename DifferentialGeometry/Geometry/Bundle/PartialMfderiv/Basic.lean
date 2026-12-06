@@ -20,9 +20,9 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.Logic.Function.CompTypeclasses
@@ -344,7 +344,7 @@ theorem mvfderiv_apply_mlieBracket
         fderivWithin Real (fun y => fderivWithin Real g s y (V' y)) s y₀ :=
     hXf_eq_v.fderivWithin_eq (hXf_eq_v.self_of_nhdsWithin hy₀s)
   have hmain := VectorField.fderivWithin_apply_lieBracket hg_smooth h_two_le huniq
-    hy₀closure hy₀s hW'_diff hV'_diff
+    hy₀closure hy₀s hV'_diff hW'_diff
   rw [hV'_y₀, hW'_y₀] at hmain
   rw [hYf_fd, hXf_fd]
   exact hmain

@@ -87,7 +87,7 @@ theorem linear_intertwines (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Horizont
       simpa [t] using translationEquiv_apply ρ hρ
         (Multiplicative.ofAdd (⟨v, hv⟩ : translationModule ρ)) 0
     let c : (linearPart.comp ρ).ker :=
-      ⟨g * (t : G) * g⁻¹, Subgroup.Normal.conj_mem inferInstance _ t.property g⟩
+      ⟨g * (t : G) * g⁻¹, (linearPart.comp ρ).normal_ker.conj_mem _ t.property g⟩
     change L ((ρ g).linearIsometryEquiv v) = (σ g).linearIsometryEquiv (L v)
     rw [← ht, ← translationVector_conj ρ g t t.property, hL c,
       translationVector_conj σ g t (hker t.property), hL t]

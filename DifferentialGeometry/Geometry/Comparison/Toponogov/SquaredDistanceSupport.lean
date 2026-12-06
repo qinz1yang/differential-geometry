@@ -107,10 +107,10 @@ def lowerSupportAtSqSubSqOfEnergy
   · nlinarith [hcontact]
   · intro r hr
     convert! (hasDerivAt_pow 2 r).sub ((henergy r hr).const_mul L) using 1
-    all_goals ring
+    ring
   · convert! ((hasDerivAt_id r₀).const_mul 2).sub
       (henergy'.const_mul L) using 1
-    all_goals ring
+    ring
   · linarith
 
 def lowerSupportAtSqSubSqOfZero
@@ -142,7 +142,7 @@ def lowerSupportAtSqSubSqOfZero
     ring
   · intro r _hr
     convert! ((hasDerivAt_id r).const_mul (2 * r₀)).sub_const (r₀ ^ 2) using 1
-    all_goals ring
+    ring
   · exact hasDerivAt_const r₀ (2 * r₀)
 
 end DifferentialGeometry.Toponogov

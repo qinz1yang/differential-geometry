@@ -770,14 +770,10 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
         B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
     have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    first
-      | linarith only [h1, h2, mul_nonneg (zero_le_one.trans hK1) hRyn.le]
-      | linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le]
+    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le]
   · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hB0.le
         (by linarith only [hQy n, hRyn])
-    first
-      | linarith only [h1, mul_nonneg hn1 hRyn.le]
-      | linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
+    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

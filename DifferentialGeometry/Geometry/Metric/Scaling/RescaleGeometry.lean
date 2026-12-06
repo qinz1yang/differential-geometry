@@ -135,10 +135,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem riemannianEDist_eq_mul_of_enorm_eq_mul [TopologicalSpace M] [ChartedSpace H M]
     (n₁ n₂ : ∀ x : M, ENorm (TangentSpace I x))
     {a : ℝ≥0∞} (ha0 : a ≠ 0) (hatop : a ≠ ⊤)
-    (h : ∀ (x : M) (v : TangentSpace I x), @enorm _ (n₂ x) v = a * @enorm _ (n₁ x) v)
+    (h : ∀ (x : M) (v : TangentSpace I x), @eNorm _ (n₂ x) v = a * @eNorm _ (n₁ x) v)
     (x y : M) :
     (letI := n₂; riemannianEDist I x y) = a * (letI := n₁; riemannianEDist I x y) := by
-  simp only [Manifold.riemannianEDist]
+  simp only [Manifold.riemannianEDist_def]
   rw [ENNReal.mul_iInf_of_ne ha0 hatop]
   refine iInf_congr fun γ => ?_
   rw [ENNReal.mul_iInf_of_ne ha0 hatop]

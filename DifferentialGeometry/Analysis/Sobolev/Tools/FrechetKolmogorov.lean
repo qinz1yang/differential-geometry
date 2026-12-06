@@ -129,7 +129,7 @@ private lemma enorm_convolution_sub_le_lintegral
   have hf_norm_e :
       (‖∫ s, η s • (u (x - s) - u x) ∂volume‖ₑ : ℝ≥0∞) ≤
         ENNReal.ofReal (∫ s, ‖η s • (u (x - s) - u x)‖ ∂volume) := by
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     refine ENNReal.ofReal_le_ofReal ?_
     refine (?_ : |∫ s, η s • (u (x - s) - u x) ∂volume| ≤
       ‖∫ s, η s • (u (x - s) - u x) ∂volume‖).trans hReal_norm_le
@@ -180,7 +180,7 @@ theorem lintegral_rpow_convolution_sub_le_translationAverage
     intro x
     have h1 : Measurable (fun s : E => u (x - s) - u x) :=
       (hu_meas.comp (measurable_id.const_sub x)).sub measurable_const
-    exact h1.enorm.aemeasurable
+    exact h1.eNorm.aemeasurable
   have hPt_to_ν : ∀ x : E,
       ∫⁻ s, ρ s * (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ∂volume =
         ∫⁻ s, (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ∂ν := by
@@ -226,7 +226,7 @@ theorem lintegral_rpow_convolution_sub_le_translationAverage
     have h_diff : Measurable (fun p : E × E => u (p.1 - p.2) - u p.1) :=
       h_u_sub.sub h_u_first
     have h_e : Measurable (fun p : E × E => (‖u (p.1 - p.2) - u p.1‖ₑ : ℝ≥0∞)) :=
-      h_diff.enorm
+      h_diff.eNorm
     have h_e_pow : Measurable
         (fun p : E × E => ((‖u (p.1 - p.2) - u p.1‖ₑ : ℝ≥0∞) ^ pr)) :=
       h_e.pow_const pr
@@ -288,7 +288,7 @@ theorem eLpNorm_convolution_sub_le_of_ae_translation_bound
         p volume =
         (∫⁻ x, (‖(η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] u) x - u x‖ₑ : ℝ≥0∞)
             ^ pr ∂volume) ^ (1 / pr) := by
-    rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr hconv_meas]
+    rw [hp_eq, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0_pr hp_top_pr hconv_meas]
     simp [hpr_toReal]
   rw [hLHS_eq]
   have hcore := lintegral_rpow_convolution_sub_le_translationAverage hpr_ge_one
@@ -303,7 +303,7 @@ theorem eLpNorm_convolution_sub_le_of_ae_translation_bound
     have h_eq :
         eLpNorm (fun x => u (x - s) - u x) p volume =
           (∫⁻ x, (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ^ pr ∂volume) ^ (1 / pr) := by
-      rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr
+      rw [hp_eq, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0_pr hp_top_pr
         htranslate_meas]
       simp [hpr_toReal]
     rw [h_eq] at h
@@ -464,7 +464,7 @@ private lemma cauchy_lp_of_uniformly_cauchy_on_compact_support
       by_cases hx : x ∈ K
       · simp [hx]
       · simp [hx, h_diff_support x hx]
-    rw [h_indicator, eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
+    rw [h_indicator, eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
     have hbnd_ae : ∀ᵐ x ∂(volume.restrict K), ‖g j x - g l x‖ ≤ η :=
       Filter.Eventually.of_forall hbnd
     have h_le := eLpNorm_le_of_ae_bound (μ := volume.restrict K) (p := p)

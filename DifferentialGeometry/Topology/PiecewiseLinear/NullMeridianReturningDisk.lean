@@ -69,7 +69,7 @@ theorem IsPLHomeomorphOn.exists_returning_crosscut_disk_avoiding_hole
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hσrim : σ '' (r '' stdSimplexBoundary 2) = J := by
     rw [← image_comp]
     exact (hr.trans hσ).image_stdSimplexBoundary.trans
@@ -162,7 +162,7 @@ theorem exists_disk_of_lateral_returning_arc
   have hzside := (hFD hz).resolve_left hzC
   refine ⟨hzside.1, lt_of_le_of_ne hzside.2.1 ?_, hzside.2.2⟩
   intro heq
-  exact hzC ⟨(image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
+  exact hzC ⟨(image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 end
@@ -196,7 +196,7 @@ theorem IsCylindricalDiagram.exists_returning_disk_of_upper_height_arc
   classical
   have hP : IsPLBall 2 P := ⟨r, hr⟩
   have hBP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+    (image_mono fun _ hx => by exact hx.1).trans hr.image_eq.subset
   obtain ⟨a, γ, ha, ha1, hγ, hγside, hγtop, -, hγimage⟩ :=
     hf.exists_upper_returning_arc_in_strip hP.isPolyhedron hBP e he hβ hβside hlift
       hzero hone hopen hδ hδ1 hbound
@@ -338,7 +338,7 @@ theorem IsCylindricalDiagram.exists_returning_disk_of_nullhomotopic_circle_of_he
     hJ.exists_upper_returning_arc_of_integer_height_marks hn p (fun i => (hp i).1)
       hpinj hg hmarks hcross
   have hbase : d '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hd.image_eq.subset
+    (image_mono fun _ hx => by exact hx.1).trans hd.image_eq.subset
   have hβside : β '' Icc 0 1 ⊆ f' '' ((d '' stdSimplexBoundary 2) ×ˢ Icc 0 1) := by
     rw [hcarriers _ hbase]
     exact hβJ.trans hJside

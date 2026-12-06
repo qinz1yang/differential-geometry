@@ -269,7 +269,7 @@ theorem besicovitch_ratio_cover_estimate :
     _ ≤ ∑ i, ∑' x : s i, μ (B x) :=
         Finset.sum_le_sum fun i _ ↦ measure_biUnion_le μ (hcount i) B
     _ ≤ ∑ i, ∑' x : s i, t * ν (B x) :=
-        Finset.sum_le_sum fun i _ ↦ ENNReal.tsum_le_tsum fun x ↦ hσ _ x.1.2
+        Finset.sum_le_sum fun i _ ↦ tsum_le_tsum fun x ↦ hσ _ x.1.2
     _ = ∑ i, t * ν (⋃ x ∈ s i, B x) := by
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         rw [ENNReal.tsum_mul_left,

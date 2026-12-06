@@ -80,7 +80,7 @@ theorem ball_subset_image_ball (f : E ≃ₜ E) {x : E} {r s : ℝ} (hr : 0 < r)
     ball (f x) s ⊆ f '' ball x r := by
   intro w hw
   refine ⟨f.symm w, ?_, f.apply_symm_apply w⟩
-  by_contra! hnot
+  by_contra hnot
   simp only [mem_ball, not_lt] at hnot
   let p : ℝ → E := fun t => f.symm (f x + t • (w - f x))
   have hp : Continuous p := f.symm.continuous.comp (by fun_prop)

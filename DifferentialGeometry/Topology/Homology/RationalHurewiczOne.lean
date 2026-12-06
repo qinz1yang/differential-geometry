@@ -129,7 +129,7 @@ theorem tensorRational_abelianizationFundamentalGroup_equiv_of_hurewiczOne (x : 
     (hsurj : Function.Surjective (sphereHurewicz 0 x c))
     (hker : ∀ a : HomotopyGroup (Fin 1) X x, sphereHurewicz 0 x c a = 0 →
       a ∈ commutator (HomotopyGroup (Fin 1) X x)) :
-    Nonempty (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup X x)) ≃ₗ[ℚ]
+    Nonempty (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup X x)) ≃ₗ[ℚ]
       ℚ ⊗[ℤ] integralSingularHomology 1 X) := by
   obtain ⟨e⟩ := abelianizationHomotopyGroupOne_equiv_of_hurewiczOne x c hmul hsurj hker
   have e' :=

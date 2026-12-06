@@ -61,8 +61,8 @@ theorem matrixLapBoundedContinuousFunction_apply
       (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F)) (x : EuclideanSpace ℝ n) :
     matrixLapBoundedContinuousFunction A d2u x = matrixLap A (d2u x) := by
   simp only [matrixLapBoundedContinuousFunction, matrixLap,
-    BoundedContinuousFunction.sum_apply,
-    BoundedContinuousFunction.smul_apply, hessianComponentBoundedContinuousFunction_apply]
+    sum_apply,
+    smul_apply, hessianComponentBoundedContinuousFunction_apply]
 
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
@@ -73,7 +73,7 @@ theorem variableMatrixLap_apply
     variableMatrixLap a d2u x =
       matrixLap (fun i j ↦ a i j x) (d2u x) := by
   simp only [variableMatrixLap, matrixLap,
-    BoundedContinuousFunction.sum_apply]
+    sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   apply Finset.sum_congr rfl
@@ -355,8 +355,8 @@ theorem frozenMatrixLap_apply
     frozenMatrixLap a x0 d2u x =
       matrixLap (fun i j ↦ a i j x0) (d2u x) := by
   simp only [frozenMatrixLap, matrixLap,
-    BoundedContinuousFunction.sum_apply,
-    BoundedContinuousFunction.smul_apply, hessianComponentBoundedContinuousFunction_apply]
+    sum_apply,
+    smul_apply, hessianComponentBoundedContinuousFunction_apply]
 
 def matrixLapFreezeDefect
     (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real) (x0 : EuclideanSpace ℝ n)
@@ -378,7 +378,7 @@ theorem matrixLapFreezeDefect_apply
         d2u x (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j) := by
   simp only [matrixLapFreezeDefect,
-    BoundedContinuousFunction.sum_apply]
+    sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   apply Finset.sum_congr rfl
@@ -398,7 +398,7 @@ theorem frozenMatrixLap_eq_variableMatrixLap_add_defect
     frozenMatrixLap a x0 d2u =
       variableMatrixLap a d2u + matrixLapFreezeDefect a x0 d2u := by
   ext x
-  simp only [frozenMatrixLap_apply, BoundedContinuousFunction.add_apply,
+  simp only [frozenMatrixLap_apply, add_apply,
     variableMatrixLap_apply, matrixLapFreezeDefect_apply, matrixLap]
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
@@ -1047,9 +1047,9 @@ theorem variable_coefficient_schauder_estimate_of_interpolation_scale_on
     intro j hj x hx
     interval_cases j
     · rw [norm_iteratedFDeriv_zero]
-      simpa only [Cspatial, coe_nnnorm] using u.norm_coe_le_norm x
+      simpa only [Cspatial, coe_nnNorm] using u.norm_coe_le_norm x
     · rw [norm_iteratedFDeriv_one, (hu x).fderiv]
-      simpa only [Cspatial, coe_nnnorm] using du.norm_coe_le_norm x
+      simpa only [Cspatial, coe_nnNorm] using du.norm_coe_le_norm x
     · rw [← e.norm_map (iteratedFDeriv Real 2 (u : EuclideanSpace ℝ n → F) x), heq]
       simpa only [Cspatial] using hd2unorm0 x
   have hiterHolder : HolderWith Kd2u alpha
@@ -1149,9 +1149,9 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_on
     intro j hj x hx
     interval_cases j
     · rw [norm_iteratedFDeriv_zero]
-      simpa only [Cspatial, coe_nnnorm] using u.norm_coe_le_norm x
+      simpa only [Cspatial, coe_nnNorm] using u.norm_coe_le_norm x
     · rw [norm_iteratedFDeriv_one, (hu x).fderiv]
-      simpa only [Cspatial, coe_nnnorm] using du.norm_coe_le_norm x
+      simpa only [Cspatial, coe_nnNorm] using du.norm_coe_le_norm x
     · rw [← e.norm_map (iteratedFDeriv Real 2 (u : EuclideanSpace ℝ n → F) x), heq]
       simpa only [Cspatial] using hd2unorm0 x
   have hiterHolder : HolderWith Kd2u alpha

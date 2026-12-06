@@ -474,7 +474,7 @@ theorem tangentSectionAction_contMDiff
     hf.contMDiffAt.mfderiv_const (WithTop.coe_le_coe.mpr le_top)
   have hX : ContMDiffAt I 𝓘(ℝ, E) (∞ : WithTop ℕ∞)
       (fun x => (e₀ ⟨x, X x⟩).2) x₀ :=
-    (Bundle.contMDiffAt_section (n := (∞ : WithTop ℕ∞)) x₀).mp X.contMDiff.contMDiffAt
+    (Bundle.contMDiffAt_section_iff (n := (∞ : WithTop ℕ∞)) x₀).mp X.contMDiff.contMDiffAt
   refine (hdf.clm_apply hX).congr_of_eventuallyEq ?_
   filter_upwards
     [e₀.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E (TangentSpace I) x₀)]

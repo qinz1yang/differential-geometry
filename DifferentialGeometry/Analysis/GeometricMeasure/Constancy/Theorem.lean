@@ -120,7 +120,7 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
       refine (h1.add ((hasFDerivAt_id (0 : F)).sub (L.comp P).hasFDerivAt)).congr_fderiv ?_
       ext z
       simp
-    have hstrict := hΦc.hasStrictFDerivAt' hΦd (by norm_num)
+    have hstrict := hΦc.hasStrictFDerivAt hΦd (by norm_num)
     set e := hstrict.toOpenPartialHomeomorph Φ with he
     have h0s : (0 : F) ∈ e.source := hstrict.mem_toOpenPartialHomeomorph_source
     have hΦ0 : Φ 0 = φ a := by rw [hΦ]; simp
@@ -417,10 +417,10 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
           ENNReal.ofReal_mul hc0, measureReal_def, ENNReal.ofReal_toReal hvO]
       refine ⟨c₀, ext_of_generate_finite {s | IsOpen s} BorelSpace.measurable_eq isPiSystem_isOpen
         (fun s hs ↦ ?_) ?_⟩
-      · rw [Measure.restrict_apply (IsOpen.measurableSet hs), Measure.smul_apply,
+      · rw [Measure.restrict_apply (IsOpen.measurableSet hs), smul_apply,
           Measure.restrict_apply (IsOpen.measurableSet hs), smul_eq_mul]
         exact hO _ ((IsOpen.inter hs isOpen_ball)) inter_subset_right
-      · rw [Measure.restrict_apply_univ, Measure.smul_apply, Measure.restrict_apply_univ,
+      · rw [Measure.restrict_apply_univ, smul_apply, Measure.restrict_apply_univ,
           smul_eq_mul]
         exact hO _ isOpen_ball subset_rfl
     have hJ' : Measurable fun u ↦ ENNReal.ofReal (1 / J u) :=
@@ -498,7 +498,7 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
         rwa [dist_eq_norm, dist_eq_norm] at h
       set J := (L : E →ₗ[ℝ] F).normDet with hJ
       have hJ0 : 0 ≤ J := LinearMap.normDet_nonneg _
-      have hstrict : HasStrictFDerivAt φ L u := hL ▸ (hφ u hu).hasStrictFDerivAt one_ne_zero
+      have hstrict : HasStrictFDerivAt φ L u := hL ▸ (hφ u hu).hasStrictFDerivAt_fderiv one_ne_zero
       have hlin : ∀ t, μHE[d] ((L : E →ₗ[ℝ] F) '' closedBall u t) =
           ENNReal.ofReal J * μHE[d] (closedBall u t) :=
         fun t ↦ (L : E →ₗ[ℝ] F).euclideanHausdorffMeasure_image _
@@ -1127,11 +1127,11 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
     obtain ⟨C, hC⟩ := (isCompact_closedBall a (R / 2 / 2 / 2 / 2)).exists_bound_of_continuousOn
       (hDφ.continuousOn.mono fun w hw ↦ (hRD (hrR hw)).1)
     have hK : LipschitzOnWith (Real.toNNReal C) φ (ball a (R / 2 / 2 / 2 / 2)) :=
-      (convex_ball a _).lipschitzOnWith_of_nnnorm_hasFDerivWithin_le (fun w hw ↦
+      (convex_ball a _).lipschitzOnWith_of_nnNorm_hasFDerivWithin_le (fun w hw ↦
         ((hφc2.contDiffAt (hDo.mem_nhds (hBD w hw).1)).differentiableAt
             two_ne_zero).hasFDerivAt.hasFDerivWithinAt)
         fun w hw ↦ by
-          rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+          rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
           exact le_max_of_le_left (hC w (ball_subset_closedBall hw))
     have h5 := G5 φ ψ a (R / 2 / 2 / 2 / 2) _
         (fun u hu ↦ (hφc2.contDiffAt (hDo.mem_nhds (hBD u hu).1)).of_le
@@ -1193,10 +1193,10 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
     have hcc : ∀ x ∈ M ∩ U, ∀ y ∈ M ∩ U, y ∈ O x → c y = c x := by
       intro x hx y hy hyx
       have h1 : μ (O x ∩ O y) = c y * μHE[n] (O x ∩ (M ∩ O y)) := by
-        rw [← Measure.restrict_apply (hO x hx).measurableSet, hμO y hy, Measure.smul_apply,
+        rw [← Measure.restrict_apply (hO x hx).measurableSet, hμO y hy, smul_apply,
           Measure.restrict_apply (hO x hx).measurableSet, smul_eq_mul]
       have h2 : μ (O y ∩ O x) = c x * μHE[n] (O y ∩ (M ∩ O x)) := by
-        rw [← Measure.restrict_apply (hO y hy).measurableSet, hμO x hx, Measure.smul_apply,
+        rw [← Measure.restrict_apply (hO y hy).measurableSet, hμO x hx, smul_apply,
           Measure.restrict_apply (hO y hy).measurableSet, smul_eq_mul]
       rw [inter_comm (O y) (O x), show O y ∩ (M ∩ O x) = O x ∩ (M ∩ O y) from
         Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.2.2, h.2.1, h.1⟩, fun h ↦ ⟨h.2.2, h.2.1, h.1⟩⟩] at h2
@@ -1263,7 +1263,7 @@ theorem exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifo
     obtain ⟨O'', hO''O', hO''o, hxO''⟩ := _root_.mem_nhds_iff.mp hO'
     obtain ⟨O, -, -, hOU, -, -, -, -, hposO⟩ := hLC x hx
     refine lt_of_lt_of_le ?_ (measure_mono hO''O')
-    rw [hμc, Measure.smul_apply, Measure.restrict_apply hO''o.measurableSet, smul_eq_mul]
+    rw [hμc, smul_apply, Measure.restrict_apply hO''o.measurableSet, smul_eq_mul]
     exact ENNReal.mul_pos hc0 ((hposO O'' hO''o hxO'').trans_le
       (measure_mono (s := M ∩ O'' ∩ O) (t := O'' ∩ (M ∩ U))
         fun y hy ↦ ⟨hy.1.2, hy.1.1, hOU hy.2⟩)).ne'
@@ -1298,7 +1298,7 @@ theorem eq_constant_smul_planeVarifoldMeasure_of_stationary_of_support_subset_su
     exists_constant_measure_eq_map_of_stationary_of_support_subset_submanifold N n U V M hV hM hsupp hconn hne
   refine ⟨c.toReal, ENNReal.toReal_nonneg, fun A hA ↦ ?_⟩
   have hgraph : Measurable fun x : EuclideanSpace ℝ (Fin N) ↦ (x, T x) := measurable_id.prodMk hT
-  rw [ENNReal.ofReal_toReal hc, hVc, Measure.map_apply hgraph hA, Measure.smul_apply, smul_eq_mul,
+  rw [ENNReal.ofReal_toReal hc, hVc, Measure.map_apply hgraph hA, smul_apply, smul_eq_mul,
     Measure.restrict_apply (hgraph hA)]
   rcases eq_or_ne c 0 with rfl | hc0
   · rw [zero_mul, zero_mul]

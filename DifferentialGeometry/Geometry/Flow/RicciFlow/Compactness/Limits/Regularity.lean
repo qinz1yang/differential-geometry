@@ -119,7 +119,7 @@ private theorem metricFrameComp_Ioo
     (w := fun p : ℝ × M => frame j p.2) hψ hv hw
   intro p hp
   have hpx := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
@@ -191,7 +191,7 @@ private theorem metricFrameComp_regularity
     (w := fun p : ℝ × M => frame j p.2) hψ hv hw
   intro p hp
   have hpx := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 section OpenInterval
@@ -1989,7 +1989,7 @@ theorem metricSmooth
         (fun t : ℝ => (co.gInf t).inner x v w) X.D.regular := by
       intro t ht
       have hpt := happ t ht
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+      rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
       exact hpt.2
     exact hscalar.contDiffOn
   · intro x v w
@@ -2065,6 +2065,8 @@ theorem smoothMetric
     apply metricTensorCont_of_chartGram (I := I) (K := Set.Ioo a b) co.gInf
     intro x₀ i j
     have hcomp := (hgram x₀ i j).continuousOn.comp
+      (s := {q : {t : ℝ // t ∈ Set.Ioo a b} × P.M |
+        q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet})
       ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
       (fun q hq => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun q _ => rfl
@@ -2094,7 +2096,7 @@ theorem smoothMetric
         (fun t : ℝ => (co.gInf t).inner x X Y) (Set.Ioo a b) := by
       intro t ht
       have hpt := happ t ht
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+      rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
       exact hpt.2
     exact hscalar.contDiffOn
   · intro x X Y

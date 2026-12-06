@@ -26,8 +26,8 @@ import all Mathlib.Analysis.Normed.Module.Connected
 import all Mathlib.Analysis.Normed.Module.Convex
 import all Mathlib.Analysis.Normed.Module.RCLike.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
@@ -480,7 +480,7 @@ theorem exists_finite_disjoint_projective_cap_holes_of_spherical_frontier
       hregular (hKr i) (hKW i) hRc hfr ((hKf i).trans (hBs i).symm) hd
   have hfilled : W ∪ ⋃ i, K i = Ω := by
     apply finite_fill_eq_of_frontier K hregular hΩreg hΩconn
-      (closure_nonempty_iff.mp (hregular.symm ▸ (houter.mono fun _ hx => hx.2))) hW
+      (closure_nonempty_iff.mp (hregular.symm ▸ (houter.mono Set.inter_subset_right))) hW
       (fun i => (hKc i).isClosed) hKin
     · rw [hΩf]
       simp only [hKf]

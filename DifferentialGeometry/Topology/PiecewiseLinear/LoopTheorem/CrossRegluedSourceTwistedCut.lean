@@ -14,7 +14,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def verticalWall (s : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def verticalWall (s : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' ({s} ×ˢ Icc (0 : ℝ) 1)
 
 private theorem mem_verticalWall {s : ℝ} {z : EuclideanSpace ℝ (Fin 2)} :

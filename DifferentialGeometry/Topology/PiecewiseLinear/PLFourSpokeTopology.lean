@@ -1969,7 +1969,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
   · intro i
     refine ⟨hFr i, ?_⟩
     have hFP : F '' (T i ∩ E) = T' (π i) ∩ E' :=
-      (Set.image_congr (fun _ hx => hFg hx.2)).trans (hgT i)
+      (Set.image_congr (fun _ hx => by exact hFg hx.2)).trans (hgT i)
     have hFR : F '' (T i \ interior E) = T' (π i) \ interior E' :=
       (Set.image_congr (fun _ hx => hFr i hx)).trans (hr i).image_eq
     calc

@@ -139,7 +139,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.p
     (cut.grad_sq_le n t ht htpos x)
     (hgrad k hk t ht htpos x)
   convert h using 1
-  all_goals ring
+  ring
 
 end
 
@@ -1425,7 +1425,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
       t ^ m * B.w m t x ≤ (BernsteinTower.towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
   revert hgrad
   induction m using Nat.strong_induction_on with
-  | h m IH =>
+  | ind m IH =>
     intro hgrad
     rcases Nat.eq_zero_or_pos m with hm0 | hmpos
     · subst hm0
@@ -1538,7 +1538,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
         have hFcont : ContinuousOn (fun p : Real × M ↦ F p.1 p.2)
             (Set.Icc 0 B.T ×ˢ cut.support n) := by
           simpa only [F] using
-            (GfunCut_cont (I := I) B cut m n).mono (fun p hp ↦ ⟨hp.1, Set.mem_univ _⟩)
+            (GfunCut_cont (I := I) B cut m n).mono (fun p hp ↦ by exact ⟨hp.1, Set.mem_univ _⟩)
         have hinit : ∀ y : M, F 0 y ≤ aBar := by
           intro y
           have h0mem : (0 : Real) ∈ Set.Icc 0 B.T :=
@@ -1742,7 +1742,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
       t ^ m * B.w m t x ≤ (BernsteinTower.towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
   revert hgrad
   induction m using Nat.strong_induction_on with
-  | h m IH =>
+  | ind m IH =>
     intro hgrad
     rcases Nat.eq_zero_or_pos m with hm0 | hmpos
     · subst hm0

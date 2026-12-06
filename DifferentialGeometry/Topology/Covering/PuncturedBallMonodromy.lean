@@ -96,8 +96,8 @@ theorem exists_cyclic_monodromy_puncturedBall
     obtain ⟨η, hη⟩ :=
       DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.action_eval_surjective
         hp y e₀ v
-    obtain ⟨k, hk⟩ := hγ η
-    change γ ^ k = η at hk
+    obtain ⟨k, hk⟩ := hγ (FundamentalGroup.fromPath η)
+    change γ ^ k = FundamentalGroup.fromPath η at hk
     refine ⟨k, ?_⟩
     change ((hp.monodromyPerm y γ) ^ k) e₀ = v
     rw [← map_zpow, hk]

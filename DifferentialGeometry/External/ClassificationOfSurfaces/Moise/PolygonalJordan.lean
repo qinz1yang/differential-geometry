@@ -3,6 +3,8 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PlaneComplex
@@ -2194,7 +2196,7 @@ theorem isPathConnected_iUnion_of_reflTransGen {X ι : Type*} [TopologicalSpace 
         refine ⟨insert k p, Set.mem_insert_of_mem k hip, Set.mem_insert k p, ?_⟩
         rw [Set.biUnion_insert]
         refine (hs k).union hp ?_
-        exact hjk.mono fun x hx =>
+        exact hjk.mono fun x (hx : x ∈ s j ∩ s k) =>
           ⟨hx.2, Set.mem_iUnion₂.mpr ⟨j, hjp, hx.1⟩⟩
   rw [isPathConnected_iff]
   constructor
@@ -2446,7 +2448,7 @@ theorem isConnected_carrier : IsConnected J.carrier := by
         apply Relation.ReflTransGen.tail ih
         rw [Nat.cast_succ]
         convert hstep (i + (m : ZMod J.n)) using 1
-        all_goals ring_nf
+        ring_nf
   convert hwalk (j - i).val using 1
   rw [ZMod.natCast_zmod_val]
   ring

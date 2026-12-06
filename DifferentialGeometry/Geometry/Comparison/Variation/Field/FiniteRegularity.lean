@@ -35,7 +35,7 @@ theorem varField_contMDiff
         (E := (TangentSpace 𝓘(ℝ, ℝ × ℝ) : (ℝ × ℝ) → Type _))
         (0, t) (1, 0) : TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) := by
     intro t
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     have hbase : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) m
         (fun t : ℝ ↦ ((0 : ℝ), t)) :=
       (contDiff_const.prodMk contDiff_id).contMDiff

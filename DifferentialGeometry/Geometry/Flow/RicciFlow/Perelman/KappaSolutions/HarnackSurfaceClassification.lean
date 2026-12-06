@@ -37,7 +37,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Order.GroupWithZero.Basic
 import all Mathlib.Algebra.Order.ZeroLEOne
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section

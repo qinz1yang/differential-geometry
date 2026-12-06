@@ -61,12 +61,12 @@ theorem height_lt_iff_of_affine_on_faces
     (hverts : ∀ v ∈ R.vertices, (a v ≤ r → b (h v) ≤ t) ∧
       (r ≤ a v → t ≤ b (h v)) ∧ (a v = r ↔ b (h v) = t))
     {x : E} (hx : x ∈ R.space) : r < a x ↔ t < b (h x) := by
-  simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_lt_neg_iff] using
+  simpa only [FunLike.coe_neg, Pi.neg_apply, neg_lt_neg_iff] using
     lt_height_iff_of_affine_on_faces R (-a) (-b) (-r) (-t) hfaces (by
       intro s hs
-      simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_le_neg_iff] using (hside s hs).symm) (by
+      simpa only [FunLike.coe_neg, Pi.neg_apply, neg_le_neg_iff] using (hside s hs).symm) (by
       intro v hv
-      simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_le_neg_iff, neg_inj] using
+      simpa only [FunLike.coe_neg, Pi.neg_apply, neg_le_neg_iff, neg_inj] using
         ⟨(hverts v hv).2.1, (hverts v hv).1, (hverts v hv).2.2⟩) hx
 
 theorem isPLHomeomorphOn_simplicialMap_radialProj_of_radial [FiniteDimensional ℝ E]

@@ -43,9 +43,9 @@ noncomputable def barycentricFaceOfSingularSimplex
     (TopCat.toSSet.obj X) _⦋n⦌ :=
   (X.toSSetObjEquiv _).symm
     ((X.toSSetObjEquiv _ s).comp
-      ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 2))).symm).comp
+      ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 2))).symm).comp
         ((barycentricPermutationFaceMap σ j).comp
-          (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1)))))))
+          (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1)))))))
 
 theorem delta_barycentricPieceOfSingularSimplex
     (X : TopCat) {n : ℕ} (s : (TopCat.toSSet.obj X) _⦋n + 1⦌)

@@ -81,7 +81,7 @@ private theorem glue_step (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (h
   have hIcc : Icc b c ⊆ U ∩ Icc (0 : ℝ) 1 := fun s hs =>
     ⟨hIU hs, hb.trans hs.1, hs.2.trans hc⟩
   have hEb : E '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
-    image_slice ha (fun s hs => ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
+    image_slice ha (fun s hs => by exact ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
   have hτb : τ '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
     image_slice ha inter_subset_right hτπ hτim hbI
   set g : Q → Wt := fun z => E (z, b) with hg

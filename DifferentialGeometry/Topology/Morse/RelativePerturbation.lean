@@ -52,7 +52,7 @@ def localizedChartMap (b : SmoothBumpCovering ι I M K) (x : M) : ι → E :=
 
 theorem contMDiff_localizedChartMap (b : SmoothBumpCovering ι I M K) :
     ContMDiff I 𝓘(ℝ, ι → E) ∞ (localizedChartMap b) :=
-  contMDiff_pi_space.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt
+  contMDiff_pi_module_iff.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt
 
 theorem proj_mfderiv_localizedChartMap (b : SmoothBumpCovering ι I M K)
     {x : M} (hx : x ∈ K) :

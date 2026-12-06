@@ -186,7 +186,7 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_produc
           (mfderiv I (J.prod 𝓘(ℝ)) e p v)) :
     ∃ (η : N ≃ₘ⟮J, I⟯ M) (f : N → ℝ), ContMDiff J 𝓘(ℝ) ∞ f ∧
       ∀ p, (e (η p)).val = (p, f p) := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen (J.prod 𝓘(ℝ)) O.isOpen)
   let R := h.prod (euclideanMetric (E := ℝ))

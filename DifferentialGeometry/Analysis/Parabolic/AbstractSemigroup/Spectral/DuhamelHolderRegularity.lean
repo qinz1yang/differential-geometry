@@ -101,7 +101,7 @@ theorem abstractSpectralDuhamelHolderCorrection_intervalIntegrable
   have hGmeas : AEStronglyMeasurable G volume := by
     have hp : AEStronglyMeasurable
         ((Set.Iio t).piecewise Graw (0 : ℝ → X)) volume :=
-      AEStronglyMeasurable.piecewise (μ := volume) measurableSet_Iio
+      AEStronglyMeasurable.piecewise (μ := volume) measurableSet_Iio.nullMeasurableSet
       (hGraw.aestronglyMeasurable measurableSet_Iio)
       aestronglyMeasurable_zero
     refine hp.congr (ae_of_all _ fun s => ?_)
@@ -181,7 +181,7 @@ theorem abstractSpectralDuhamelHolderCorrection_continuousOn
       exact h.congr fun _ _ => rfl
     have hp : AEStronglyMeasurable
         ((Set.Ioi 0).piecewise Graw (0 : ℝ → X)) volume :=
-      AEStronglyMeasurable.piecewise measurableSet_Ioi
+      AEStronglyMeasurable.piecewise measurableSet_Ioi.nullMeasurableSet
         (hGraw.aestronglyMeasurable measurableSet_Ioi)
         aestronglyMeasurable_zero
     have hglobal : AEStronglyMeasurable (G q) volume := by

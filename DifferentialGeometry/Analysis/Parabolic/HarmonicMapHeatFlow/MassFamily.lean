@@ -120,7 +120,7 @@ theorem exists_forall_lipschitzOn_closedBall_of_contMDiffOn
   have hlip : ∀ x : M, LipschitzOnWith L (fun u : V ↦ F u x)
       (Metric.closedBall 0 r) := by
     intro x
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le
       (fun u hu ↦ hdiff x u hu)
     · intro u hu
       change ‖fderiv ℝ (fun z : V ↦ F z x) u‖ ≤ max C 0
@@ -310,7 +310,7 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
           harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S p.1 p.2)
         (Metric.ball 0 R ×ˢ (Set.univ : Set M)) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let P := 𝓘(ℝ, EuclideanSpace ℝ {i // i ∈ S}).prod I
   let b : {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
     fun i ↦ harmonicMapFlowCBasis {i // i ∈ S} i
@@ -344,7 +344,7 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
         harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2 p.1) D := by
     intro p hp
     have hat := hsecR none p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hat
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hat
     exact hat.1
   have hmetric : ContMDiffOn P
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) (1 : ℕ∞)
@@ -371,7 +371,7 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
       ((hsecR (some j)).of_le (by decide))
     intro p hp
     have hat := happ p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hat
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hat
     have hraw := hat.2
     simp only [Bundle.Trivial.fiberBundle_trivializationAt',
       Bundle.Trivial.trivialization_apply] at hraw
@@ -800,7 +800,7 @@ theorem harmonicMapFlowVolumeReal
       (I := I) (M := M) q
   have hle : μt Set.univ ≤ C * μq Set.univ := by
     have h := (hvol t ht).1 Set.univ
-    simpa only [μt, μq, Measure.smul_apply, smul_eq_mul] using h
+    simpa only [μt, μq, smul_apply, smul_eq_mul] using h
   have htop : C * μq Set.univ ≠ ⊤ :=
     ENNReal.mul_ne_top hCtop (measure_ne_top μq Set.univ)
   have hreal := ENNReal.toReal_mono htop hle

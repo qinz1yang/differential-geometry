@@ -9,9 +9,9 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Defs
@@ -199,7 +199,7 @@ lemma toModel_cons_sum_smul_deTurckLieConnectionDifferenceDerivative {n : ℕ}
     intro v
     rw [Fin.update_cons_zero]
   rw [h1 (∑ c, t c • u c)]
-  change (Zm.toMultilinearMap : MultilinearMap ℝ (fun _ : Fin (n + 1) => E) ℝ)
+  change (Zm.toMultilinearMap : MultilinearMap (RingHom.id ℝ) (fun _ : Fin (n + 1) => E) ℝ)
       (Function.update (Fin.cons (0 : E) rest) 0 (∑ c, t c • u c)) =
     ∑ c, t c * Zm (Fin.cons (u c) rest)
   rw [MultilinearMap.map_update_sum (f := Zm.toMultilinearMap) (t := Finset.univ) (i := 0)

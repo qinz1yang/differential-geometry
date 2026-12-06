@@ -207,7 +207,7 @@ private theorem ode_c0_on_compact
           ((hv_cd n).contDiffAt ((hJ.prod hV).mem_nhds hqU)).differentiableAt
             (by simp)
         exact hjoint.comp z ((differentiableAt_const t).prodMk differentiableAt_id)
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le hdiff ?_
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le hdiff ?_
         (convex_closedBall _ _)
       intro z hz
       have hqQ : (t, z) ∈ Q := hballQ z hz

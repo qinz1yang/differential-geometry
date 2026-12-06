@@ -46,7 +46,7 @@ theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (s : ℝ) -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
         ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) μ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let _ : SecondCountableTopology H := I.secondCountableTopology
   let _ : SecondCountableTopology P.M := ChartedSpace.secondCountable_of_sigmaCompact H P.M

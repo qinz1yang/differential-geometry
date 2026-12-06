@@ -26,6 +26,7 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 @[expose] public section
 

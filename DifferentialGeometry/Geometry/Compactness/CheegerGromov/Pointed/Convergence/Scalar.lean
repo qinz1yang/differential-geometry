@@ -484,7 +484,7 @@ theorem exists_positive_pointed_scalar_bounds_on_compact
       K ⊆ Phi.source i ∧ ∀ x ∈ K,
         c ≤ metricScalarAt (X.obj (subseq i)).metric (Phi.map i x) ∧
           metricScalarAt (X.obj (subseq i)).metric (Phi.map i x) ≤ B := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases K.eq_empty_or_nonempty with hKempty | hKne
   · subst K
     exact ⟨1,1,zero_lt_one,zero_lt_one,le_rfl,Eventually.of_forall fun _ => by simp⟩

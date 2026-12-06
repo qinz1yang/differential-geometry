@@ -252,7 +252,7 @@ theorem exists_isPLHomeomorphOn_rectangle_of_boundary_singleton
     hη.trans (hρ.symm.restrict hA.isPolyhedron hAD)
   have hA'P : A' ⊆ P := (image_mono hAD).trans hρ.symm.image_eq.subset
   have hbdD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hσbd : σ '' (r '' stdSimplexBoundary 2) = frontier P := by
     rw [← hρbd, image_image]
     exact (show EqOn (σ ∘ ρ) id (frontier P) from fun x hx =>

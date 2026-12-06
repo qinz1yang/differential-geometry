@@ -99,7 +99,7 @@ private theorem metricRm04_map_horizontal_lower_bound
   erw [hRm, hinner, hinner, hinner] at hbound
   apply (mul_le_mul_iff_right₀ nk.Q_pos).mp
   convert hbound using 1
-  first | rfl | ring
+  ring
 
 theorem SpatialNeck.metricRm04_section_lower_bound
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000)

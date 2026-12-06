@@ -120,7 +120,7 @@ theorem ccTensorBilinSymm_contMDiff (g : SmoothRiemannianMetric I M)
       ((ccTensorBilin_scalar_contMDiff (I := I) g T Y W).add
         (ccTensorBilin_scalar_contMDiff (I := I) g T W Y))
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change ccTensorBilinSymm (I := I) g T y (Y y) (W y) =

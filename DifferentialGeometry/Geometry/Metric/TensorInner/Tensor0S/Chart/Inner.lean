@@ -48,9 +48,9 @@ lemma chartGramMatrix_inv_entry_contMDiffOn
   have hA : ContMDiffOn I 𝓘(ℝ, Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ) ∞ A
       (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [contMDiffOn_pi_space]
+    rw [contMDiffOn_pi_module_iff]
     intro r
-    rw [contMDiffOn_pi_space]
+    rw [contMDiffOn_pi_module_iff]
     intro c
     exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
       (I := I) g α r c

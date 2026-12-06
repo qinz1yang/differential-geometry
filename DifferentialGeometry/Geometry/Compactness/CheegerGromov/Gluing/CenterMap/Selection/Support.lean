@@ -840,7 +840,7 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
         simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hout ⊢
         simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
           seqCenterD_subseq, NetLimitData.hatBall_subseq] at hout ⊢
-        convert hout using 1; rfl
+        convert hout using 1
       have hcoverPhi (k : Nat) :
           letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
           letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
@@ -863,7 +863,7 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
         simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hmem ⊢
         simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
           seqCenterD_subseq, NetLimitData.innerBall_subseq] at hmem ⊢
-        convert hmem.2 using 1; rfl
+        convert hmem.2 using 1
       have hgPhi : MapCInfConvergenceOnCompacts Set.univ
           (fun k _ gamma => normalCoordMetric (I := I) (X.obj (Lphi.φ k))
             (seqCenterD inp.decay P Lphi k (gamma.1 : Nat)) 0) gInf := by
@@ -1032,7 +1032,7 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
     simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hbuf ⊢
     simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
       seqCenterD_subseq, NetLimitData.hatSourceBall_subseq] at hbuf ⊢
-    convert hbuf using 1; rfl
+    convert hbuf using 1
   · intro k
     have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
     have hcoreK := hk.2.2.2.1

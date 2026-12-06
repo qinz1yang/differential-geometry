@@ -59,7 +59,7 @@ theorem redLength_time_deriv_add_laplacian_lower_test
     simp only [hlap, hdim, Nat.cast_zero, zero_div, redLength,
       lCost_eq_zero_of_finrank_eq_zero hdim, sub_self, add_zero, neg_eq_zero.mp hd, le_refl]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : PseudoMetricSpace M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric M
   apply le_of_forall_pos_le_add

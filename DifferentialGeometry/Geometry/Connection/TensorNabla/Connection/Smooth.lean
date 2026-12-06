@@ -14,6 +14,8 @@ public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Tactic.Cases
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 @[expose] public section
 

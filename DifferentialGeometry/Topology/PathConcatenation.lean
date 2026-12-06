@@ -81,7 +81,7 @@ theorem ContinuousOn.exists_continuousOn_Icc_of_tendsto_atTop
     fun t ht => sub_nonneg.mpr ((one_le_inv₀ ht.1).mpr ht.2)
   have hcont : ContinuousOn h (Ioc 0 1) := by
     apply (hg.comp ?_ hmap).congr heq
-    exact (continuousOn_id.inv₀ (fun t ht => ht.1.ne')).sub continuousOn_const
+    exact (continuousOn_id.inv₀ (fun t ht => by exact ht.1.ne')).sub continuousOn_const
   have hinv : Tendsto (fun t : ℝ => t⁻¹ - 1) (𝓝[>] (0 : ℝ)) atTop := by
     simpa only [sub_eq_add_neg] using tendsto_atTop_add_const_right _ (-1 : ℝ)
         tendsto_inv_nhdsGT_zero
@@ -94,7 +94,7 @@ theorem ContinuousOn.exists_continuousOn_Icc_of_tendsto_atTop
   · intro t ht
     rcases eq_or_lt_of_le ht.1 with ht0 | ht0
     · subst t
-      simpa only [Ioc_insert_left (show (0 : ℝ) ≤ 1 by norm_num)] using hzero.insert
+      simpa only [insert_left_Ioc (show (0 : ℝ) ≤ 1 by norm_num)] using hzero.insert
     · apply (hcont t ⟨ht0, ht.2⟩).mono_of_mem_nhdsWithin
       filter_upwards [self_mem_nhdsWithin,
         mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds ht0)] with s hs hs0

@@ -142,7 +142,7 @@ theorem exists_coercive [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[
   by_cases hne : (Kz ×ˢ sphere (0 : E) 1).Nonempty
   · have hcomp : IsCompact (Kz ×ˢ sphere (0 : E) 1) := hKz.prod (isCompact_sphere 0 1)
     have hcont : ContinuousOn (fun p : E × E => P p.1 p.2 p.2) (Kz ×ˢ sphere (0 : E) 1) :=
-      ((hPc.comp continuousOn_fst (fun p hp => hp.1)).clm_apply continuousOn_snd).clm_apply
+      ((hPc.comp continuousOn_fst Set.mapsTo_fst_prod).clm_apply continuousOn_snd).clm_apply
         continuousOn_snd
     obtain ⟨p0, hp0, hmin⟩ := hcomp.exists_isMinOn hne hcont
     have hp0ne : p0.2 ≠ 0 := by
@@ -269,7 +269,7 @@ theorem chart_value_set [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[
     ⟨_, rfl⟩
   have hKA : IsCompact KA := hKA_def ▸
     (hKz.prod (isCompact_closedBall 0 η)).image_of_continuousOn
-      (((hPc.mono hKzT).comp continuousOn_fst (fun p hp => hp.1)).add continuousOn_snd)
+      (((hPc.mono hKzT).comp continuousOn_fst Set.mapsTo_fst_prod).add continuousOn_snd)
   have hKAinv : KA ⊆ {A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} := by
     rw [hKA_def]
     rintro _ ⟨⟨z, X⟩, ⟨hz, hX⟩, rfl⟩

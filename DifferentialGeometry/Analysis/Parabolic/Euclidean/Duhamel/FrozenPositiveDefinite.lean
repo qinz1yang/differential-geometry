@@ -177,7 +177,7 @@ theorem lipschitzWith_pushHess (L : V ≃L[ℝ] V) :
   apply LipschitzWith.of_dist_le_mul
   intro B C
   rw [dist_eq_norm, ← map_sub]
-  simpa only [NNReal.coe_pow, coe_nnnorm, dist_eq_norm] using
+  simpa only [NNReal.coe_pow, coe_nnNorm, dist_eq_norm] using
     norm_pushHess_le L (B - C)
 
 def pullJet1 (L : V ≃L[ℝ] V)

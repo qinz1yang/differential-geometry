@@ -579,7 +579,8 @@ theorem contractibleSpace_attachedCellInner
       (0 : EuclideanSpace ℝ (Fin n)) 1) :=
     Metric.contractibleSpace_ball (by norm_num)
   let hcell : CellInterior n ≃ₜ Metric.ball
-      (0 : EuclideanSpace ℝ (Fin n)) 1 := Homeomorph.setCongr (by
+      (0 : EuclideanSpace ℝ (Fin n)) 1 :=
+    Homeomorph.setCongr (s := {x : EuclideanSpace ℝ (Fin n) | ‖x‖ < 1}) (by
     ext x
     change ‖x‖ < 1 ↔ dist x 0 < 1
     rw [dist_zero_right])
@@ -1083,11 +1084,11 @@ theorem attachedTwoCellKernelGeneratorLoop_mk
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)) =
-      (VanKampen.fundamentalGroupInterToLeft
+      FundamentalGroup.toPath ((VanKampen.fundamentalGroupInterToLeft
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
         (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
           (VanKampen.overlapBasepoint
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)) := by
+            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))) := by
   exact fundamentalGroupBasedCircleRepresentative_mk _
 
 open Classical in
@@ -1130,11 +1131,11 @@ theorem attachedTwoCellGeometricGeneratorLoop_mk_heq
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellGeometricGeneratorLoop e hboundary x₀ hx₀)) ≍
-      (VanKampen.fundamentalGroupInterToLeft
+      FundamentalGroup.toPath ((VanKampen.fundamentalGroupInterToLeft
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
         (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
           (VanKampen.overlapBasepoint
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)) := by
+            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))) := by
   let z := attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
     (VanKampen.overlapBasepoint
       (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)
@@ -1150,19 +1151,19 @@ theorem attachedTwoCellGeometricGeneratorLoop_mk_heq
     exact congrArg f (pathToCircle_coe (fundamentalGroupPathRepresentative z) t)
   have hmap : Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellGeometricGeneratorLoop e hboundary x₀ hx₀)) =
-      FundamentalGroup.map f
+      FundamentalGroup.toPath (FundamentalGroup.map f
         (VanKampen.overlapBasepoint
-          (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z := by
+          (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z) := by
     rw [hcircle, Path.Homotopic.Quotient.mk_map,
       fundamentalGroupPathRepresentative_mk]
     rfl
-  exact (heq_of_eq hmap).trans
+  exact (heq_of_eq hmap).trans (heq_of_eq (congrArg FundamentalGroup.toPath (eq_of_heq
     (VanKampen.fundamentalGroup_mapOfEq_heq_map f
       (VanKampen.overlapBasepoint
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)
       (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1)
       (VanKampen.interToLeft_overlapBasepoint
-        (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z).symm
+        (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z).symm)))
 
 open Classical in
 noncomputable def attachedTwoCellRadialBoundaryLoop

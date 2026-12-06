@@ -611,7 +611,7 @@ private theorem lActBranch_hess_le_of_min
     apply ContMDiffAt.contMDiffWithinAt
     have hWs := (hW8 s hs).contMDiffAt (hOopen.mem_nhds hs)
     have hJs := (hJ8 s hs).contMDiffAt (hOopen.mem_nhds hs)
-    rw [Bundle.contMDiffAt_totalSpace] at hWs hJs ⊢
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hWs hJs ⊢
     refine ⟨hWs.1, ?_⟩
     let e := trivializationAt E (TangentSpace I) (alpha s)
     apply (hWs.2.sub hJs.2).congr_of_eventuallyEq
@@ -642,7 +642,7 @@ private theorem lActBranch_hess_le_of_min
     intro s hs
     filter_upwards [hOopen.mem_nhds (hOuseg hs)] with r hr
     have hsec := (hJ2 r hr).contMDiffAt (hOopen.mem_nhds hr)
-    have hbase := (Bundle.contMDiffAt_totalSpace.mp hsec).1
+    have hbase := (Bundle.contMDiffAt_totalSpace_iff.mp hsec).1
     exact hbase.mdifferentiableAt (by norm_num)
   have hA : ∀ s ∈ uIcc (0 : ℝ) b,
       DifferentiableAt ℝ
@@ -950,7 +950,7 @@ theorem lActBranch_trace_le_of_bdd
     have hc : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 8
         (fun r : ℝ ↦ r / b) s :=
       (contMDiff_id.div_const b).contMDiffAt
-    rw [Bundle.contMDiffAt_totalSpace] at hsec ⊢
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hsec ⊢
     refine ⟨hsec.1, ?_⟩
     let e := trivializationAt E (TangentSpace I) (alpha s)
     apply (hc.smul hsec.2).congr_of_eventuallyEq
@@ -972,7 +972,7 @@ theorem lActBranch_trace_le_of_bdd
       MDifferentiableAt 𝓘(ℝ, ℝ) I alpha s := by
     have hsec := (hPtwo 0 s (hseg hs)).contMDiffAt
       (hΩ.mem_nhds (hseg hs))
-    exact (Bundle.contMDiffAt_totalSpace.mp hsec).1.mdifferentiableAt
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hsec).1.mdifferentiableAt
       (by norm_num)
   have hreg (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
       T - s ^ 2 ∈ D.regular :=

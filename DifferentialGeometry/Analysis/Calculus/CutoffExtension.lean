@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Tactic
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

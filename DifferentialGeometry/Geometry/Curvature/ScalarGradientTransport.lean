@@ -18,8 +18,8 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
@@ -56,7 +56,7 @@ theorem mfderiv_metricScalarAt_localPull_scaleMetric
     (v : TangentSpace I x) :
     (show ℝ from mfderiv I 𝓘(ℝ, ℝ) (metricScalarAt (localPullMetric (scaleMetric Q hQ g) Phi hPhi)) x v) =
       Q⁻¹ * (show ℝ from mfderiv J 𝓘(ℝ, ℝ) (metricScalarAt g) (Phi x) (mfderiv I J Phi x v)) := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
   have hg : MDifferentiableAt J 𝓘(ℝ, ℝ) (metricScalarAt g) (Phi x) :=
     (metricScalar_smooth g).mdifferentiableAt (by simp)

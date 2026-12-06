@@ -512,7 +512,7 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
     intro α Idx Jdx n
     have h := h_uniform_bound (S n) α Idx Jdx
     have h_coe : (‖S n‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S n‖ := by
-      rw [show ((‖S n‖₊ : ℝ≥0∞)) = ‖S n‖ₑ from (enorm_eq_nnnorm (S n)).symm,
+      rw [show ((‖S n‖₊ : ℝ≥0∞)) = ‖S n‖ₑ from (eNorm_eq_nnNorm (S n)).symm,
         ← ofReal_norm (S n)]
     rw [h_coe] at h
     have h_mul : ENNReal.ofReal C * ENNReal.ofReal ‖S n‖ =

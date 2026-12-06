@@ -36,7 +36,7 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

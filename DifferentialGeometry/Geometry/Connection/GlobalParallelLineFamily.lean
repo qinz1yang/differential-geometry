@@ -56,7 +56,7 @@ private theorem inner_product_product_formula_of_parallel_section_of_metric_dual
         g.inner (F (y, 0))
           (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, 0) (u, 0))
           (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, 0) (v, 0)) + r * q := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Phi : ℝ → M → M := fun a x =>
     DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x a
   let Ft : ℝ → N → M := fun a z => F (z, a)

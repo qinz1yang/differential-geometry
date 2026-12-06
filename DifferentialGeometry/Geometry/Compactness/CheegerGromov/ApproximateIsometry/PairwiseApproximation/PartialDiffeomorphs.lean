@@ -47,7 +47,7 @@ theorem HasPairwiseApproximateIsometries.of_partial_metric_approximations
             (riemannianClosedBallOf (X.obj k).metric (X.obj k).basepoint s)
             ε p Ψ (X.obj k).metric (X.obj l).metric)) :
     HasPairwiseApproximateIsometries (X := X) P := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨?_⟩
   intro r hr ε hε hε1 p
   obtain ⟨N, hN⟩ := hpartial (r + 1) (by linarith) ε hε hε1 p

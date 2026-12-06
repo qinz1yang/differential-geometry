@@ -224,7 +224,7 @@ private theorem bound_normalized_coeff
   have hΩ : IsOpen Ω :=
     (hs.preimage hA.continuous).inter (isClosed_singleton.isOpen_compl.preimage hR.continuous)
   have hF : ContDiffOn ℝ ∞ (fun p => dilation ^ 2 / (R p) ^ 2 * G (A p)) Ω :=
-    (contDiffOn_const.div (hR.pow 2).contDiffOn (fun _ hp => pow_ne_zero 2 hp.2)).mul
+    (contDiffOn_const.div (hR.pow 2).contDiffOn (fun _ hp => by exact pow_ne_zero 2 hp.2)).mul
       (hG.comp hA.contDiffOn (fun _ hp => hp.1))
   have hsub : K ×ˢ Z ⊆ Ω := by
     rintro ⟨p, z⟩ ⟨hp, hz⟩

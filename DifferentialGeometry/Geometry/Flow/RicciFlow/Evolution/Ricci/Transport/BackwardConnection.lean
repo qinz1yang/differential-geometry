@@ -359,7 +359,7 @@ private theorem connBack_low_sq_diff
             (metricCov (I := I) (S.base.metric (T - r ^ 2)))
             (metricCov (I := I) (S.base.metric (T - s ^ 2))) (alpha r)))) s := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : NormedAddCommGroup
       (ContinuousMultilinearMap Real (fun _ : Fin 3 => E) Real) :=
     ContinuousMultilinearMap.normedAddCommGroup
@@ -450,7 +450,7 @@ theorem connBack_along_sq
          N (vec3 (W s) (A s) (Y s))))
       s := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : NormedAddCommGroup
       (ContinuousMultilinearMap Real (fun _ : Fin 3 => E) Real) :=
     ContinuousMultilinearMap.normedAddCommGroup
@@ -705,7 +705,7 @@ theorem connBack_vec_sq
           (metricCov (I := I) (S.base.metric (T - s ^ 2)))
           (alpha r) (Y r) (A r)) s) s := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : NormedAddCommGroup
       (ContinuousMultilinearMap Real (fun _ : Fin 3 => E) Real) :=
     ContinuousMultilinearMap.normedAddCommGroup

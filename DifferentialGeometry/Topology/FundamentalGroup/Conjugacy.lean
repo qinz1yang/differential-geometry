@@ -37,14 +37,15 @@ theorem conjugacyClassMeets_comap_iff {G H : Type*} [Group G] [Group H]
 theorem eq_one_of_conj {X : Type*} [TopologicalSpace X] {a b : X}
     (γ : Path.Homotopic.Quotient a b) (za : FundamentalGroup X a)
     (zb : FundamentalGroup X b)
-    (h : Path.Homotopic.Quotient.trans γ zb = Path.Homotopic.Quotient.trans za γ)
+    (h : Path.Homotopic.Quotient.trans γ zb.toPath = Path.Homotopic.Quotient.trans za.toPath γ)
     (hb : zb = 1) : za = 1 := by
   let γ' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b := γ
-  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za
-  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb
+  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za.asHom
+  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb.asHom
   have h' : γ' ≫ zb' = za' ≫ γ' := h
-  have hb' : zb' = 𝟙 _ := hb
+  have hb' : zb' = 𝟙 _ := congrArg End.asHom hb
   rw [hb', Category.comp_id] at h'
+  apply End.ext
   change za' = 𝟙 _
   have := congrArg (fun q => q ≫ Groupoid.inv γ') h'
   simp only [Groupoid.comp_inv, Category.assoc, Category.comp_id] at this

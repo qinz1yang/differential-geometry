@@ -37,7 +37,7 @@ theorem exists_local_unitSpeedField
   have hB : ContMDiff J J.tangent ∞
       (fun z => (⟨z, B z⟩ : TangentBundle J (MorseModel (m + 1)))) := by
     intro z
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiffAt_id, ?_⟩
     simpa [B, J] using (contMDiffAt_const (c := (levelSetLastBasis : MorseModel (m + 1))))
   refine ⟨Φ.source, Φ.open_source, hx, V,

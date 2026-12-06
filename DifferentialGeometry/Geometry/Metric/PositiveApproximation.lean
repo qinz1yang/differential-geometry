@@ -184,7 +184,7 @@ theorem exists_pos_wform
   let : NeZero μ := ⟨by
     intro hμ
     have hz : μ Set.univ = 0 := by
-      rw [hμ, Measure.coe_zero, Pi.zero_apply]
+      rw [hμ, FunLike.coe_zero, Pi.zero_apply]
     exact (ne_of_gt hμpos) hz⟩
   let V : ℝ := μ.real Set.univ
   have hVpos : 0 < V := by

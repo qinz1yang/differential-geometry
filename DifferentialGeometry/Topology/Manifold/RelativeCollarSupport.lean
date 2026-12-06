@@ -124,7 +124,7 @@ theorem exists_isotopy_eq_collar_supported
       ∃ K : Set E, IsCompact K ∧ K ⊆ P ∧
         (∀ t, Set.EqOn (H t) id Kᶜ ∧ Set.EqOn (H t).symm id Kᶜ) ∧
         ∀ p ∈ A, ∀ t ∈ Set.Ioo (-ε) ε, H t (Φ (p, 0)) = Φ (p, t) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨V, hV, hVs, hVt, W, hW, htrace, hWt, hfield⟩ :=
     Φ.exists_contDiff_vector_field_eq_collar_velocity_supported hΦ hi hA hw hP hPsub hPt
   have hVeq (p : N) (hp : p ∈ A) (t : ℝ) (ht : t ∈ Set.Icc (-ε) ε) :

@@ -33,8 +33,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Data.Finset.BooleanAlgebra
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.Ray
@@ -193,7 +193,7 @@ theorem not_connectedSpace_tangentOrientationCover [T2Space M] [CompactSpace M]
   have := tangentOrientation_isManifold (M := M) hdim
   have := tangentOrientationCover_t2Space (M := M) hdim
   have := tangentOrientationCover_compactSpace (M := M) hdim
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨v, hv, hvpos⟩ := exists_positive_vectorField (I := 𝓘(ℝ, E))
     (M := tangentOrientationCover (M := M) hdim) hdim (tangentOrientationCanonical hdim)
     (tangentOrientationCanonical_compatible hdim)

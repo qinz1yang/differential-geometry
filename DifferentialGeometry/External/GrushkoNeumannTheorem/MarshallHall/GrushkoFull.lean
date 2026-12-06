@@ -3,6 +3,8 @@ Module imports, diagnostic #print commands, and original autoImplicit setting ad
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
 /- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
 cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); unused proof-local names prefixed with `_`. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): the unscoped `maxHeartbeats` option removed (the proofs run within the default limit); proof edits for the remaining compiler warnings. Integration repairs 2026-11-07 (compiled): a call adapted to the removed unused argument `hcard₁` of `exists_removed_of_unfold_fold`. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoReductionChain
@@ -396,7 +398,7 @@ theorem separated_generators_of_hasReducedNullFold
           Subgroup.closure (Set.range (separatedMap ∘ s)) = ⊤ := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro V hFV qV hV hHom n M hcard hfree hgen hconn hEuler
         by_cases hone : Fintype.card V = 1
         · exact exists_separated_generators_of_euler_bound M hfree hgen

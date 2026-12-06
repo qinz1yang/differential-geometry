@@ -302,7 +302,8 @@ theorem boundedPlugSideCappedMap_local (t : Bool) (q : ℂ × Circle) (h3 : ‖q
   · have hU : IsOpen ({q : ℂ × Circle | ‖q.1‖ < 3} ∩
         (fun q : ℂ × Circle => (E.boundedPlugSideFillDiffeomorph h hlin t).symm (torusPD q)) ⁻¹'
           E.boundedPlugSideFillGerm h hlin t) :=
-      (hct.mono fun q (hq : ‖q.1‖ < 3) => show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage
+      (hct.mono (t := {q : ℂ × Circle | ‖q.1‖ < 3}) fun q (hq : ‖q.1‖ < 3) =>
+        show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage
         hO3 hg.1
     refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       (E.boundedPlugSideFakeMap_local h hlin d hs hI A hA hav heq

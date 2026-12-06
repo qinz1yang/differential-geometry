@@ -165,7 +165,7 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
       (rescalePinchingFunction (Q i) Phi (metricScalarAt (g i) x))) :
     ∀ x : M, metricAlgebraicCurvatureTensorAt g₀ x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Q' : ℕ → ℝ := fun i => max (Q i) 1
   have hQ'pos : ∀ i, 0 < Q' i := fun i => lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   have hQ'top : Tendsto Q' atTop atTop :=
@@ -252,7 +252,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x))) :
     ∀ t ≤ 0, ∀ x : P.M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro t ht x
   obtain ⟨k, hxk⟩ := hcover x
   obtain ⟨l, hl⟩ := exists_nat_ge (-t)

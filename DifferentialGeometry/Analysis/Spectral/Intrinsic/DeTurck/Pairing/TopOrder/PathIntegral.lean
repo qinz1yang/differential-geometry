@@ -35,7 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 
 abbrev JointRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : Set Real)
@@ -96,12 +96,12 @@ private theorem joint_smul
     (hA : JointRS (I := I) g r s S A) :
     JointRS (I := I) g r s S (fun t => c • A t) := by
   intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x := p.1 with hx
   set e := trivializationAt (TensorRSModel r s Real E)
     (fun z : M => TensorRSSpace r s I z) x with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := TensorRSModel r s Real E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hA p hp)
   have hc : ContMDiffWithinAt (I.prod 𝓘(Real, Real)) 𝓘(Real, Real) ∞
@@ -129,12 +129,12 @@ private theorem joint_param_smul
     (hA : JointRS (I := I) g r s S A) :
     JointRS (I := I) g r s S (fun t => t • A t) := by
   intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x := p.1 with hx
   set e := trivializationAt (TensorRSModel r s Real E)
     (fun z : M => TensorRSSpace r s I z) x with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := TensorRSModel r s Real E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hA p hp)
   refine (contMDiffWithinAt_snd.smul hA'.2).congr_of_eventuallyEq ?_ ?_

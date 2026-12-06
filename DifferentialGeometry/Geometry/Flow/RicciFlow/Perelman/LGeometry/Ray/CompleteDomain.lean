@@ -111,7 +111,7 @@ theorem mem_lRegularizedDomain_of_complete_of_scalar_gradient_bound
       |(S.base.metric t).inner y (gradientFun (S.base.metric t) (S.scalar t) y) v| ≤
         G * Real.sqrt ((S.base.metric t).inner y v v)) :
     B ∈ lRegularizedDomain S T x Z := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
   have hP : 0 ≤ P := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   have hclock : ∀ q ∈ Icc (0 : ℝ) B, T - q ^ 2 ∈ Icc (T - B ^ 2) T := by

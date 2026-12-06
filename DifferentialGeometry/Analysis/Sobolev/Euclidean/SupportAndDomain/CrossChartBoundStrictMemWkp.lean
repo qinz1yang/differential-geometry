@@ -23,8 +23,8 @@ private lemma eLpNorm_restrict_eq_of_ae_zero_off
     (hΩΩ' : Ω' ⊆ Ω)
     (hf_zero : ∀ᵐ x ∂(μ.restrict (Ω \ Ω')), f x = 0) :
     eLpNorm f p (μ.restrict Ω) = eLpNorm f p (μ.restrict Ω') := by
-  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas,
-      ← eLpNorm_indicator_eq_eLpNorm_restrict hΩ'_meas]
+  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet,
+      ← eLpNorm_indicator_eq_eLpNorm_restrict hΩ'_meas.nullMeasurableSet]
   have h_ae : Ω.indicator f =ᵐ[μ] Ω'.indicator f := by
     have h_meas_diff : MeasurableSet (Ω \ Ω') := hΩ_meas.diff hΩ'_meas
     have h_ae_diff : ∀ᵐ x ∂(μ.restrict (Ω \ Ω')), Ω.indicator f x = Ω'.indicator f x := by

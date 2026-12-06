@@ -19,7 +19,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Filter.AtTopBot.Basic
 import all Mathlib.Order.Notation
@@ -61,7 +61,7 @@ private local instance scalarSigma : SigmaCompactSpace F.M := F.sigmaCompact
 theorem exists_neg_time_scalar_pos_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     ∃ b : ℝ, b < 0 ∧ ∃ x : F.M, 0 < F.S.scalar b x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨t, ht, x, hx⟩ := hF.notFlat
   have hop : metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
@@ -102,7 +102,7 @@ theorem exists_neg_time_rmNormSq_ne_zero_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     ∃ b : ℝ, b < 0 ∧ ∃ x : F.M,
       normSq0S (I := I) (F.S.base.metric b) x 4 (F.S.base.rm04 b x) ≠ 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb, x, hx⟩ := exists_neg_time_scalar_pos_of_ancient F hF
   refine ⟨b, hb, x, ?_⟩
   intro hzero

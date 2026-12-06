@@ -312,7 +312,7 @@ theorem exists_chart_parallel (hr : 1 ≤ r)
     (ht₁ : t₁ ∈ Ioo α β) (w : E) :
     ∃ V : ℝ → E, V t₁ = w ∧ ∀ τ ∈ Ioo α β, HasDerivAt (chartRepFinite g p q V)
       (parallelCoeffFinite g p q τ (chartRepFinite g p q V τ)) τ := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hA : ContinuousOn (Function.uncurry fun (_ : ℝ) => parallelCoeffFinite g p q)
       ((univ : Set ℝ) ×ˢ Ioo α β) := by
     intro z hz

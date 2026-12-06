@@ -63,7 +63,7 @@ theorem exists_metric_extension_covariant_derivative_bound_on_closed_interval
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   choose C hC using fun q : ℕ =>
     metricCovDerivNorm_bddOn hK q (gSeqExt Φ R bf hsrc htgt i a) R
   let B : ℝ := ∑ q ∈ Finset.range (p + 1), max (C q) 0

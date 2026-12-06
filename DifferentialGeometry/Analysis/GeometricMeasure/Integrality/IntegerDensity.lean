@@ -245,7 +245,7 @@ private theorem frame_geometry :
     simp only [hc, sub_self, norm_zero]
   · have hcl : closure {y : Eucl P | ‖p y‖ < 1 ∧ d y < 3 / 4} ⊆ closedBall (0 : Eucl P) (5 / 4) := by
       refine (closure_minimal (t := {y : Eucl P | ‖p y‖ ≤ 1 ∧ d y ≤ 3 / 4})
-        (fun y hy => ⟨hy.1.le, hy.2.le⟩) ?_).trans fun y hy => hball y hy.1 hy.2
+        (fun y hy => by exact ⟨hy.1.le, hy.2.le⟩) ?_).trans fun y hy => hball y hy.1 hy.2
       exact (isClosed_le p.continuous.norm continuous_const).inter
         (isClosed_le hLip.continuous continuous_const)
     refine ⟨?_, ?_, ?_⟩
@@ -612,7 +612,7 @@ private theorem massOn_le_of_isRestriction : ∀ (P k : ℕ) (U W A : Set (Eucl 
     have h1 : ∫ x in G \ F, |f x| ∂μ = (ν (G \ F)).toReal := by
       rw [hν_def, withDensity_apply _ hGF]
       simp_rw [← Real.norm_eq_abs]
-      exact integral_norm_eq_lintegral_enorm hfi.aestronglyMeasurable.restrict
+      exact integral_norm_eq_lintegral_eNorm hfi.aestronglyMeasurable.restrict
     rw [h1]
     simpa using ENNReal.toReal_mono ENNReal.coe_ne_top hνGF.le
   have hest : S ω ≤ X ω' + ε := by
@@ -850,7 +850,7 @@ private theorem ae_closedBall_growth : ∀ (P n : ℕ) (ν : Measure (Eucl P)), 
       calc
         ∑' b : D, (M : ℝ≥0∞) * (ω * ENNReal.ofReal b.val.2 ^ (n : ℝ)) ≤
             ∑' b : D, ν (closedBall b.val.1 b.val.2) :=
-          ENNReal.tsum_le_tsum fun b => (hDB b.property).2.2.2
+          tsum_le_tsum fun b => (hDB b.property).2.2.2
         _ = ν (⋃ b : D, closedBall b.val.1 b.val.2) :=
           (measure_iUnion hdisj' (fun _ => measurableSet_closedBall)).symm
         _ ≤ ν univ := measure_mono (subset_univ _)
@@ -885,13 +885,13 @@ private theorem ae_closedBall_growth : ∀ (P n : ℕ) (ν : Measure (Eucl P)), 
         calc
           η A ≤ η (⋃ b : D, closedBall b.val.1 (5 * b.val.2)) := measure_mono hAcov
           _ ≤ ∑' b : D, η (closedBall b.val.1 (5 * b.val.2)) := measure_iUnion_le _
-          _ ≤ _ := ENNReal.tsum_le_tsum hlarge
+          _ ≤ _ := tsum_le_tsum hlarge
       _ = 10 ^ n * ((M : ℝ≥0∞) * ∑' b : D, ω * ENNReal.ofReal b.val.2 ^ (n : ℝ)) := by
         rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
         ring
       _ ≤ 10 ^ n * ν univ := by gcongr
   have hHE : (μHE[n] : Measure (Eucl P)) A = 0 := by
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, hH, smul_zero]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, hH, smul_zero]
   have hae : ∀ᵐ x ∂(μHE[n] : Measure (Eucl P)),
       dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x < ∞ := by
     rw [ae_iff, ← hA]
@@ -964,7 +964,7 @@ private theorem rescaled_integral_tendsto :
       (ENNReal.ofReal ((r ^ n)⁻¹) • (μHE[n] : Measure (Eucl P))) μHE[n] := by
     refine ⟨hemb.measurable, ?_⟩
     ext B hB
-    rw [Measure.map_apply hemb.measurable hB, Measure.smul_apply]
+    rw [Measure.map_apply hemb.measurable hB, smul_apply]
     have hpre : Rectifiable.blowUp x r ⁻¹' B =
         (fun z => x + z) '' ((fun z => r • z) '' B) := by
       ext y
@@ -980,7 +980,7 @@ private theorem rescaled_integral_tendsto :
       smul_eq_mul, ← mul_assoc]
     have hc : ENNReal.ofReal ((r ^ n)⁻¹) * ((‖r‖₊ ^ n : ℝ≥0) : ℝ≥0∞) = 1 := by
       rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity), NNReal.coe_pow,
-        coe_nnnorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
+        coe_nnNorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
         ENNReal.ofReal_one]
     rw [hc, one_mul]
   rw [hmp.setIntegral_image_emb hemb _ M, Measure.restrict_smul, integral_smul_measure,
@@ -1008,7 +1008,7 @@ theorem blowUp_measurePreserving :
     he ▸ e.measurableEmbedding
   refine ⟨hemb, hemb.measurable, ?_⟩
   ext B hB
-  rw [Measure.map_apply hemb.measurable hB, Measure.smul_apply]
+  rw [Measure.map_apply hemb.measurable hB, smul_apply]
   have hpre : (fun y : Eucl P => r⁻¹ • (y - x)) ⁻¹' B =
       (fun z => x + z) '' ((fun z => r • z) '' B) := by
     ext y
@@ -1024,7 +1024,7 @@ theorem blowUp_measurePreserving :
     smul_eq_mul, ← mul_assoc]
   have hc : ENNReal.ofReal ((r ^ n)⁻¹) * ((‖r‖₊ ^ n : ℝ≥0) : ℝ≥0∞) = 1 := by
     rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity), NNReal.coe_pow,
-      coe_nnnorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
+      coe_nnNorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
       ENNReal.ofReal_one]
   rw [hc, one_mul]
 
@@ -1046,7 +1046,7 @@ theorem rectifiableCurrentIntegral_blowUp :
       (ENNReal.ofReal ((r ^ n)⁻¹) • (μHE[n] : Measure (Eucl P))) (μHE[n] : Measure (Eucl P)) := by
     refine ⟨hemb.measurable, ?_⟩
     ext B hB
-    rw [Measure.map_apply hemb.measurable hB, Measure.smul_apply]
+    rw [Measure.map_apply hemb.measurable hB, smul_apply]
     have hpre : (fun y : Eucl P => r⁻¹ • (y - x)) ⁻¹' B =
         (fun z => x + z) '' ((fun z => r • z) '' B) := by
       ext y
@@ -1062,7 +1062,7 @@ theorem rectifiableCurrentIntegral_blowUp :
       smul_eq_mul, ← mul_assoc]
     have hc : ENNReal.ofReal ((r ^ n)⁻¹) * ((‖r‖₊ ^ n : ℝ≥0) : ℝ≥0∞) = 1 := by
       rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity), NNReal.coe_pow,
-        coe_nnnorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
+        coe_nnNorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
         ENNReal.ofReal_one]
     rw [hc, one_mul]
   simp only [rectifiableCurrentIntegral]
@@ -1210,7 +1210,7 @@ private theorem ae_weighted_lebesgue_point :
     refine withDensity_absolutelyContinuous' hwm ?_
     filter_upwards [ae_restrict_mem₀ h.nullMeasurableSet] with y hy
     exact (ENNReal.ofReal_pos.2 (h.pos y hy)).ne'
-  have hdiff := VitaliFamily.ae_tendsto_lintegral_enorm_sub_div (E := NVector (Eucl P) n)
+  have hdiff := VitaliFamily.ae_tendsto_lintegral_eNorm_sub_div (E := NVector (Eucl P) n)
     (Besicovitch.vitaliFamily lam) (f := ξ) (by
       intro z
       refine ⟨closedBall z 1, closedBall_mem_nhds z one_pos, ?_⟩
@@ -1275,7 +1275,7 @@ private theorem orientation_error_tendsto_zero :
           ∫⁻ y in M ∩ closedBall x (R * r), ENNReal.ofReal (θ y) * ‖ξ y - ξ x‖ₑ
             ∂(μHE[n] : Measure (Eucl P)) := by
     intro r hr
-    refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     have hpt : ∀ᵐ y ∂((μHE[n] : Measure (Eucl P)).restrict M),
         ‖θ y * (ξ y - ξ x) ((r ^ n)⁻¹ • ω (r⁻¹ • (y - x)))‖ₑ ≤
           (closedBall x (R * r)).indicator
@@ -1357,7 +1357,7 @@ private theorem orientation_error_tendsto_zero :
   have hlim := ENNReal.Tendsto.const_mul (hε.comp hcomp)
     (Or.inr (ENNReal.ofReal_ne_top (r := B * R ^ n)))
   rw [mul_zero] at hlim
-  rw [tendsto_zero_iff_enorm_tendsto_zero]
+  rw [tendsto_zero_iff_eNorm_tendsto_zero]
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [self_mem_nhdsWithin] with r hr
@@ -1507,7 +1507,7 @@ theorem isRectifiableTriple_blowUp :
   have hnull : ∀ S : Set (Eucl P), (μHE[n] : Measure (Eucl P)) S = 0 →
       (μHE[n] : Measure (Eucl P)) (η '' S) = 0 := by
     intro S hS
-    rw [← hmp.map_eq, hemb.map_apply, preimage_image_eq _ hemb.injective, Measure.smul_apply, hS,
+    rw [← hmp.map_eq, hemb.map_apply, preimage_image_eq _ hemb.injective, smul_apply, hS,
       smul_zero]
   have hres : MeasurePreserving η (c • (μHE[n] : Measure (Eucl P)).restrict M)
       ((μHE[n] : Measure (Eucl P)).restrict (η '' M)) := by
@@ -1523,7 +1523,7 @@ theorem isRectifiableTriple_blowUp :
   · obtain ⟨M₀, hM₀, F, hF, hMF⟩ := hT.countablyRectifiable
     have hηL : LipschitzWith ‖r⁻¹‖₊ η := LipschitzWith.of_dist_le_mul fun a b => by
       change dist (r⁻¹ • (a - x)) (r⁻¹ • (b - x)) ≤ ‖r⁻¹‖₊ * dist a b
-      rw [dist_smul₀, dist_sub_right, coe_nnnorm]
+      rw [dist_smul₀, dist_sub_right, coe_nnNorm]
     refine ⟨η '' M₀, hnull M₀ hM₀, fun j => η ∘ F j, fun j => ?_, ?_⟩
     · obtain ⟨K, hK⟩ := hF j
       exact ⟨‖r⁻¹‖₊ * K, hηL.comp hK⟩
@@ -1949,7 +1949,7 @@ private theorem exists_cycle_slice_family : ∀ (P m : ℕ) (U W : Set (Eucl P))
     exact hR
   have hDd : ∀ᵐ x ∂(volume : Measure (Eucl P)), x ∈ W → ‖fderiv ℝ d x‖₊ ≤ L :=
     ae_of_all _ fun x _ => by
-      rw [← NNReal.coe_le_coe, coe_nnnorm]
+      rw [← NNReal.coe_le_coe, coe_nnNorm]
       exact norm_fderiv_le_of_lipschitz ℝ hd
   obtain ⟨g, hg, hgS, hgint⟩ :=
     Slicing.mass_bound P m U hU X hfin d L hd.lipschitzOnWith S hS W hW.1 (subset_closure.trans hW.2.2) L hDd a b hab R hRband
@@ -2028,7 +2028,7 @@ private theorem exists_localized_cycles :
   set W' : Set (Eucl P) := {y : Eucl P | ‖p y‖ < 1 ∧ d y < 3 / 4}
   set Q : Set (Eucl P) := (Submodule.span ℝ (Set.range τ) : Set (Eucl P))
   have hW'B : W' ⊆ B := subset_closure.trans hW'.2.2
-  have hQmeas : MeasurableSet Q := (Submodule.closed_of_finiteDimensional _).measurableSet
+  have hQmeas : MeasurableSet Q := (Submodule.isClosed_of_finiteDimensional _).measurableSet
   obtain ⟨X, hX⟩ := exists_constant_vector_current P (m + 1) B
     ((μHE[m + 1] : Measure (Eucl P)).restrict Q) (c • simpleNVector τ) hQfin
   have hXω : ∀ ω : TestFormOn B (m + 1), X ω = c * ∫ z in Q,
@@ -2444,7 +2444,7 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
     have h1 := AlternatingMap.eq_smul_basis_det b α.toAlternatingMap
     have h2 : α v = α ⇑b * b.det v := by
       have := congrArg (fun f => f v) h1
-      simpa only [AlternatingMap.coe_mk, ContinuousMultilinearMap.coe_coe, ContinuousAlternatingMap.coe_toContinuousMultilinearMap, AlternatingMap.smul_apply, smul_eq_mul] using this
+      simpa only [AlternatingMap.coe_mk, ContinuousMultilinearMap.coe_coe, ContinuousAlternatingMap.coe_toContinuousMultilinearMap, smul_apply, smul_eq_mul] using this
     rw [h2, hbe', hdx, wedgeCovectors_apply_det, Module.Basis.det_apply]
     congr 2
   have hP1' : ∀ (w : NVector (Eucl (m+1)) (m+1)) (α : Covector (Eucl (m+1)) (m+1)),
@@ -2759,14 +2759,14 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
       rw [ofReal_integral_eq_lintegral_ofReal (hint C₁ hC₁ (hC₁K.trans hKV))
         ((ae_restrict_iff' hC₁.measurableSet).2 (Eventually.of_forall (fun x hx => (hC₁P hx).2)))]
       exact setLIntegral_congr_fun hC₁.measurableSet (fun x hx => by
-        rw [Real.enorm_of_nonneg (hC₁P hx).2])
+        rw [Real.eNorm_of_nonneg (hC₁P hx).2])
     have e2 : ∫⁻ x in C₂, ‖f x‖ₑ = ENNReal.ofReal (-(∫ x in C₂, f x)) := by
       have hneg : IntegrableOn (fun x => -f x) C₂ := (hint C₂ hC₂ (hC₂K.trans hKV)).neg
       rw [← integral_neg, ofReal_integral_eq_lintegral_ofReal hneg
         ((ae_restrict_iff' hC₂.measurableSet).2 (Eventually.of_forall (fun x hx =>
           (neg_nonneg.2 (hC₂N hx).2.le))))]
       refine setLIntegral_congr_fun hC₂.measurableSet (fun x hx => ?_)
-      rw [← enorm_neg (f x), Real.enorm_of_nonneg (neg_nonneg.2 (hC₂N hx).2.le)]
+      rw [← eNorm_neg (f x), Real.eNorm_of_nonneg (neg_nonneg.2 (hC₂N hx).2.le)]
     have hKsplit : K = (C₁ ∪ (Pset \ C₁)) ∪ (C₂ ∪ (Nset \ C₂)) := by
       ext x
       constructor
@@ -3042,13 +3042,13 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
             funext z; ring
           rw [e, integral_sub hI3 hI2, integral_const_mul, hφint, mul_one, hGx]
         rw [hdiff]
-        refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq ?_)
+        refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq ?_)
         congr 1
         funext z
-        rw [enorm_mul, Real.enorm_of_nonneg (hφnn z)]
+        rw [eNorm_mul, Real.eNorm_of_nonneg (hφnn z)]
       have hjoint : Measurable (Function.uncurry
           (fun x z => ‖β j x - β j (x - z)‖ₑ * ENNReal.ofReal (φ z))) :=
-        ((((hβ j).comp measurable_fst).sub ((hβ j).comp (measurable_fst.sub measurable_snd))).enorm).mul
+        ((((hβ j).comp measurable_fst).sub ((hβ j).comp (measurable_fst.sub measurable_snd))).eNorm).mul
           (ENNReal.measurable_ofReal.comp (hφc0.measurable.comp measurable_snd))
       calc ∫⁻ x in K, ‖β j x - G j x‖ₑ
           ≤ ∫⁻ x in K, ∫⁻ z, ‖β j x - β j (x - z)‖ₑ * ENNReal.ofReal (φ z) :=
@@ -3075,15 +3075,15 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
       have h := tendsto_lintegral_filter_of_dominated_convergence (μ := volume.restrict K)
         (l := (atTop : Filter (ℕ × ℕ))) (F := fun p x => ‖G p.1 x - G p.2 x‖ₑ) (f := fun _ => 0)
         (fun _ => ENNReal.ofReal (2 * A))
-        (Eventually.of_forall (fun p => ((hGm p.1).sub (hGm p.2)).enorm))
+        (Eventually.of_forall (fun p => ((hGm p.1).sub (hGm p.2)).eNorm))
         (Eventually.of_forall (fun p => by
           filter_upwards [ae_restrict_mem hK.measurableSet] with x hx
           have h1 := hA p.1 x hx
           have h2 := hA p.2 x hx
           have hA0 : 0 ≤ A := (abs_nonneg _).trans h1
-          calc ‖G p.1 x - G p.2 x‖ₑ ≤ ‖G p.1 x‖ₑ + ‖G p.2 x‖ₑ := enorm_sub_le
+          calc ‖G p.1 x - G p.2 x‖ₑ ≤ ‖G p.1 x‖ₑ + ‖G p.2 x‖ₑ := eNorm_sub_le
             _ ≤ ENNReal.ofReal A + ENNReal.ofReal A := by
-                rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs]
+                rw [Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs]
                 exact add_le_add (ENNReal.ofReal_le_ofReal h1) (ENNReal.ofReal_le_ofReal h2)
             _ = ENNReal.ofReal (2 * A) := by rw [← ENNReal.ofReal_add hA0 hA0, two_mul]))
         (by rw [lintegral_const, Measure.restrict_apply_univ]
@@ -3095,8 +3095,8 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
             rw [← prod_atTop_atTop_eq]
             exact (hL.comp tendsto_fst).sub (hL.comp tendsto_snd)
           rw [sub_self] at h1
-          have h2 := (continuous_enorm.tendsto (0 : ℝ)).comp h1
-          rw [enorm_zero] at h2
+          have h2 := (continuous_eNorm.tendsto (0 : ℝ)).comp h1
+          rw [eNorm_zero] at h2
           exact h2)
       simpa only [lintegral_const, MeasurableSet.univ, Measure.restrict_apply, univ_inter, zero_mul] using h
     have hη2 : (0 : ℝ≥0∞) < ENNReal.ofReal (η / 2) := ENNReal.ofReal_pos.2 (half_pos hη)
@@ -3104,19 +3104,19 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
     refine ⟨max N2.1 N2.2, fun j hj k hk => ?_⟩
     have hjk : ∫⁻ x in K, ‖G j x - G k x‖ₑ ≤ ENNReal.ofReal (η / 2) :=
       hN2 (j, k) ⟨le_trans (le_max_left _ _) hj, le_trans (le_max_right _ _) hk⟩
-    have hm1 : Measurable (fun x => ‖β j x - G j x‖ₑ) := ((hβ j).sub (hGm j)).enorm
-    have hm2 : Measurable (fun x => ‖G j x - G k x‖ₑ) := ((hGm j).sub (hGm k)).enorm
+    have hm1 : Measurable (fun x => ‖β j x - G j x‖ₑ) := ((hβ j).sub (hGm j)).eNorm
+    have hm2 : Measurable (fun x => ‖G j x - G k x‖ₑ) := ((hGm j).sub (hGm k)).eNorm
     calc ∫⁻ x in K, ‖β j x - β k x‖ₑ
         ≤ ∫⁻ x in K, (‖β j x - G j x‖ₑ + ‖G j x - G k x‖ₑ + ‖β k x - G k x‖ₑ) := by
           refine lintegral_mono (fun x => ?_)
           calc ‖β j x - β k x‖ₑ = ‖(β j x - G j x) + (G j x - G k x) - (β k x - G k x)‖ₑ := by
                 congr 1; ring
-            _ ≤ ‖(β j x - G j x) + (G j x - G k x)‖ₑ + ‖β k x - G k x‖ₑ := enorm_sub_le
+            _ ≤ ‖(β j x - G j x) + (G j x - G k x)‖ₑ + ‖β k x - G k x‖ₑ := eNorm_sub_le
             _ ≤ ‖β j x - G j x‖ₑ + ‖G j x - G k x‖ₑ + ‖β k x - G k x‖ₑ :=
-                add_le_add (enorm_add_le _ _) le_rfl
+                add_le_add (eNorm_add_le _ _) le_rfl
       _ = (∫⁻ x in K, ‖β j x - G j x‖ₑ) + (∫⁻ x in K, ‖G j x - G k x‖ₑ) +
           (∫⁻ x in K, ‖β k x - G k x‖ₑ) := by
-          have hm3 : Measurable (fun x => ‖β k x - G k x‖ₑ) := ((hβ k).sub (hGm k)).enorm
+          have hm3 : Measurable (fun x => ‖β k x - G k x‖ₑ) := ((hβ k).sub (hGm k)).eNorm
           rw [lintegral_add_right _ hm3, lintegral_add_right _ hm2]
       _ ≤ ENNReal.ofReal (ε * B) + ENNReal.ofReal (η / 2) + ENNReal.ofReal (ε * B) :=
           add_le_add (add_le_add (herr j) hjk) (herr k)
@@ -3135,7 +3135,7 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
     have h1 : (1 : ℝ) ≤ |(p : ℝ) - q| := by
       rw [← Int.cast_sub, ← Int.cast_abs]
       exact_mod_cast Int.one_le_abs (sub_ne_zero.2 hpq)
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.one_le_ofReal.2 h1
   have hLeb : ∀ (f : Eucl (m+1) → ℝ) (C : Set (Eucl (m+1))), IsCompact C → IntegrableOn f C →
       ∀ᵐ x ∂(volume : Measure (Eucl (m+1))), ∀ ρ : ℝ, 0 < ρ → closedBall x ρ ⊆ C → ∀ R : ℝ, 0 < R →
@@ -3145,7 +3145,7 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
     let g := C.indicator f
     have hg : g = C.indicator f := rfl
     have hgi : Integrable g := (integrable_indicator_iff hC.measurableSet).2 hf
-    have hv := (Besicovitch.vitaliFamily (volume : Measure (Eucl (m+1)))).ae_tendsto_lintegral_enorm_sub_div
+    have hv := (Besicovitch.vitaliFamily (volume : Measure (Eucl (m+1)))).ae_tendsto_lintegral_eNorm_sub_div
       hgi.locallyIntegrable
     filter_upwards [hv] with x hx ρ hρ hxC R hR
     have hxC' : x ∈ C := hxC (mem_closedBall_self hρ.le)
@@ -3493,7 +3493,7 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
         _ ≤ (2⁻¹ : ℝ≥0∞) ^ (k + l) := hpair l (k + l) (k + l + 1) (by omega) (by omega)
         _ ≤ (2⁻¹ : ℝ≥0∞) ^ k := pow_le_pow_of_le_one (zero_le) (ENNReal.inv_le_one.2 one_le_two) (by omega)
     have hsum : ∑' k, volume (A k) ≠ ⊤ := by
-      refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hAle)
+      refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hAle)
       rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
       exact ENNReal.ofNat_ne_top
     filter_upwards [ae_eventually_notMem hsum] with x hx hxK
@@ -3551,12 +3551,12 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
     have hae : ∀ᵐ x ∂(volume.restrict (K l)),
         Tendsto (fun k' => ‖β (φ k) x - β (φ k') x‖ₑ) atTop (𝓝 ‖β (φ k) x - βh x‖ₑ) := by
       filter_upwards [ae_restrict_of_ae hlim, ae_restrict_mem (hKc l).measurableSet] with x hx hxK
-      exact (continuous_enorm.tendsto _).comp (tendsto_const_nhds.sub (hx (hKU l hxK)))
+      exact (continuous_eNorm.tendsto _).comp (tendsto_const_nhds.sub (hx (hKU l hxK)))
     calc ∫⁻ x in K l, ‖β (φ k) x - βh x‖ₑ
         = ∫⁻ x in K l, liminf (fun k' => ‖β (φ k) x - β (φ k') x‖ₑ) atTop :=
           lintegral_congr_ae (hae.mono fun x hx => hx.liminf_eq.symm)
       _ ≤ liminf (fun k' => ∫⁻ x in K l, ‖β (φ k) x - β (φ k') x‖ₑ) atTop :=
-          lintegral_liminf_le' (fun k' => (((hβm _).sub (hβm _)).enorm).aemeasurable)
+          lintegral_liminf_le' (fun k' => (((hβm _).sub (hβm _)).eNorm).aemeasurable)
       _ ≤ (2⁻¹ : ℝ≥0∞) ^ k :=
           liminf_le_of_frequently_le' ((eventually_atTop.2
             ⟨k, fun k' hk' => hpair l k k' hlk hk'⟩).frequently)
@@ -3570,9 +3570,9 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
     calc ∫⁻ x in K l, ‖βh x‖ₑ ≤ ∫⁻ x in K l, (‖β (φ l) x‖ₑ + ‖β (φ l) x - βh x‖ₑ) :=
           lintegral_mono (fun x => by
             calc ‖βh x‖ₑ = ‖β (φ l) x - (β (φ l) x - βh x)‖ₑ := by congr 1; ring
-              _ ≤ ‖β (φ l) x‖ₑ + ‖β (φ l) x - βh x‖ₑ := enorm_sub_le)
+              _ ≤ ‖β (φ l) x‖ₑ + ‖β (φ l) x - βh x‖ₑ := eNorm_sub_le)
       _ = (∫⁻ x in K l, ‖β (φ l) x‖ₑ) + ∫⁻ x in K l, ‖β (φ l) x - βh x‖ₑ :=
-          lintegral_add_left ((hβm _).enorm) _
+          lintegral_add_left ((hβm _).eNorm) _
       _ < ⊤ := ENNReal.add_lt_top.2 ⟨h1.hasFiniteIntegral,
           (hfatou l l le_rfl).trans_lt (ENNReal.pow_lt_top (ENNReal.inv_lt_top.2 two_pos))⟩
   have hL1 : ∀ C : Set (Eucl (m+1)), IsCompact C → C ⊆ U →
@@ -3622,13 +3622,13 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
           ENNReal.ofReal Ca * ∫⁻ x in KΩ, ‖β (φ k) x - βh x‖ₑ := by
         intro k
         rw [← integral_sub (hint _ (hβi (φ k) KΩ hKΩc hKΩU)) (hint _ (hβhi KΩ hKΩc hKΩU))]
-        refine (enorm_integral_le_lintegral_enorm _).trans ?_
+        refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
         rw [← lintegral_indicator hKΩc.measurableSet, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         refine lintegral_mono (fun x => ?_)
         by_cases hx : x ∈ KΩ
-        · rw [indicator_of_mem hx, ← sub_mul, enorm_mul, mul_comm (ENNReal.ofReal Ca)]
+        · rw [indicator_of_mem hx, ← sub_mul, eNorm_mul, mul_comm (ENNReal.ofReal Ca)]
           gcongr
-          rw [Real.enorm_eq_ofReal_abs]
+          rw [Real.eNorm_eq_ofReal_abs]
           exact ENNReal.ofReal_le_ofReal (hCa x)
         · rw [indicator_of_notMem hx, ha0 x hx]
           simp
@@ -3640,7 +3640,7 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
         tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h3 (fun k => zero_le) hbound
       rw [tendsto_iff_norm_sub_tendsto_zero]
       have h5 := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h4
-      simpa [Function.comp_def, toReal_enorm] using h5
+      simpa [Function.comp_def, toReal_eNorm] using h5
     have h1' : Tendsto (fun k => ∫ x, β (φ k) x * a x) atTop (𝓝 (T ω)) :=
       h1.congr (fun k => hβT (φ k) ω)
     exact tendsto_nhds_unique h1' h2
@@ -3672,15 +3672,15 @@ theorem top_dimensional_integrality : ∀ (m : ℕ) (U : Set (Eucl (m + 1))), Is
       filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
         (eventually_le_nhds (div_pos hρ0 hR))] with r hr hrρ
       have hRrρ : R * r ≤ ρ := (le_div_iff₀' hR).1 hrρ
-      refine mul_le_mul_right (setLIntegral_mono ((hβhm.sub measurable_const).enorm)
+      refine mul_le_mul_right (setLIntegral_mono ((hβhm.sub measurable_const).eNorm)
         (fun z hz => ?_)) _
       have hzU : z ∈ U := hρU (closedBall_subset_closedBall hRrρ hz)
       have hind : Mh.indicator (fun x => |βh x|) z = |βh z| := by
         by_cases h0 : βh z = 0
-        · rw [indicator_of_notMem (fun h => h.2 h0), h0, abs_zero]
+        · rw [indicator_of_notMem (fun h => by exact h.2 h0), h0, abs_zero]
         · rw [indicator_of_mem (show z ∈ Mh from ⟨hzU, h0⟩)]
       rw [hind, indicator_of_mem (mem_univ z)]
-      rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (abs_abs_sub_abs_le_abs_sub _ _)
   let ξ : Eucl (m+1) → NVector (Eucl (m+1)) (m+1) :=
     fun x => if 0 ≤ βh x then simpleNVector e else -simpleNVector e

@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Nat.SuccPred
 public import Mathlib.Tactic.Linarith.Frontend
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.NormNum.Abs
@@ -22,7 +21,7 @@ import all Mathlib.Algebra.Order.Ring.Nat
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Abs
 import all Mathlib.Tactic.NormNum.Basic

@@ -169,7 +169,7 @@ theorem scalar_quadratic_reaction_bound_cutoffs
         ((hasDerivAt_id t).const_mul (c * (A + 1)))
       simp only [zero_sub, mul_one] at hh
       convert hh using 1
-      all_goals rfl
+      rfl
     have hh := ((hasDerivAt_const t (A + 1)).div hlinear (hden t ht).ne').sub_const 1
     have he : (0 * (1 - c * (A + 1) * t) - (A + 1) * -(c * (A + 1))) /
         (1 - c * (A + 1) * t) ^ 2 = c * (v t + 1) ^ 2 := by

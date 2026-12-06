@@ -30,8 +30,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -163,7 +163,7 @@ omit [IsManifold I3 ∞ M] [TopologicalSpace N] [ChartedSpace E3 N] in
 def smallModelSublevelHomeomorph (f : S.Carrier → ℝ) (t : ℝ) :
     {x : S.Carrier // f x ≤ t} ≃ₜ {x : M // smallModelBackFunction S f x ≤ t} := by
   apply (S.diffeo.toHomeomorph.image {x : S.Carrier | f x ≤ t}).trans
-  apply Homeomorph.setCongr
+  apply Homeomorph.setCongr (t := {x : M | smallModelBackFunction S f x ≤ t})
   ext x
   simp only [mem_image, mem_ofPred_eq]
   constructor

@@ -45,7 +45,7 @@ theorem exists_relative_map_metric_approximation_of_pullback_bound
     {p : ℕ} {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1)
     (hbound : ∀ a ≤ p, ∀ z ∈ L, metricDerivNorm (I := I) a GΨ GΦ GΦ z ≤ eps) :
     Nonempty (MapMetricApproximationOn (I := J) K eps p (Φ.symm.trans Ψ : M → N) g h) := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hKK : K ⊆ K' := hKK'.trans interior_subset
   have hKsrc : K ⊆ (Φ.symm.trans Ψ).source := hKK.trans hsrc
   obtain ⟨P, A, hPA, hA, hP⟩ :=

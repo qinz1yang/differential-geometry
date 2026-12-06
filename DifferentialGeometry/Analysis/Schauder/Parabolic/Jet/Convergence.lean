@@ -306,9 +306,9 @@ theorem parabolic_jet_realizes_on_of_tendsto_locally_uniformly_on
     have hpTime : p.time ∈ timeDomain := by
       change parabolicPoint p.time p.space ∈ Q
       simpa only [parabolicPoint_time_space] using hp
-    have huTime := hu.comp timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
+    have huTime := hu.comp (t := timeDomain) timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
     have hdtimeUTime :=
-      hdtimeU.comp timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
+      hdtimeU.comp (t := timeDomain) timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
     have hderiv := hasDerivAt_of_tendstoLocallyUniformlyOn htimeDomain
       hdtimeUTime (Eventually.of_forall fun i t ht ↦ by
         have h := (hrealize i).hasDerivAt_time ht
@@ -321,8 +321,10 @@ theorem parabolic_jet_realizes_on_of_tendsto_locally_uniformly_on
     let spaceSlice : E → ParabolicPoint E := fun x ↦ parabolicPoint p.time x
     obtain ⟨hspaceSlice, hspaceDomain, hpSpace⟩ :=
       continuous_parabolic_time_slice hQ hp
-    have huSpace := hu.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
-    have hduSpace := hdu.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    have huSpace :=
+      hu.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    have hduSpace :=
+      hdu.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
     have hderiv := hasFDerivAt_of_tendstoLocallyUniformlyOn hspaceDomain
       hduSpace (fun i x hx ↦ by
         have h := (hrealize i).hasFDerivAt_space hx
@@ -335,8 +337,10 @@ theorem parabolic_jet_realizes_on_of_tendsto_locally_uniformly_on
     let spaceSlice : E → ParabolicPoint E := fun x ↦ parabolicPoint p.time x
     obtain ⟨hspaceSlice, hspaceDomain, hpSpace⟩ :=
       continuous_parabolic_time_slice hQ hp
-    have hduSpace := hdu.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
-    have hd2uSpace := hd2u.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    have hduSpace :=
+      hdu.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    have hd2uSpace :=
+      hd2u.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
     have hderiv := hasFDerivAt_of_tendstoLocallyUniformlyOn hspaceDomain
       hd2uSpace (fun i x hx ↦ by
         have h := (hrealize i).hasFDerivAt_gradient hx

@@ -590,8 +590,11 @@ theorem leastArea_metric_comparison (g h : SmoothRiemannianMetric I Q)
     standardModelLoop c g γ hctr hlipg
   let γh : Geometry.lipschitzContractibleLoop h' :=
     standardModelLoop c h γ hctr hliph
-  have htrace : γg.val = γh.val := rfl
-  have htrace' : γg.val.val = γh.val.val := congrArg Subtype.val htrace
+  have htraceg : γg.val.val =
+      Surgery.Topology.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ := rfl
+  have htraceh : Surgery.Topology.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ =
+      γh.val.val := rfl
+  have htrace' : γg.val.val = γh.val.val := htraceg.trans htraceh
   have hmetric' : ∀ q (v : TangentSpace 𝓘(ℝ, E) q),
       a ^ 2 * g'.inner q v v ≤ h'.inner q v v ∧
         h'.inner q v v ≤ b ^ 2 * g'.inner q v v := by

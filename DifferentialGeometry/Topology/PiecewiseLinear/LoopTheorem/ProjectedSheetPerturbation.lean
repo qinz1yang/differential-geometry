@@ -36,8 +36,8 @@ import all Mathlib.Analysis.Normed.Module.Convex
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -92,7 +92,7 @@ private theorem exists_homeomorph_adjust_displacement_preserving_halfSpace
     calc ‖ℓ (a x) - ℓ (a y)‖ * ‖d‖ ≤
           ((‖ℓ‖₊ * k : NNReal) * dist x y) * ‖d‖ :=
         mul_le_mul_of_nonneg_right hbound (norm_nonneg _)
-      _ = _ := by simp only [NNReal.coe_mul, coe_nnnorm]; ring
+      _ = _ := by simp only [NNReal.coe_mul, coe_nnNorm]; ring
   have hF := isPLHomeomorphOn_id_add_of_lipschitz hb hblip hk
   let F : E ≃ₜ E :=
     (Homeomorph.Set.univ E).symm.trans (hF.homeomorph.trans (Homeomorph.Set.univ E))
@@ -163,7 +163,7 @@ private theorem exists_homeomorph_generalPosition_fixing_flat_core
   let a : E → E := fun x => h x - x
   have ha : IsPiecewiseAffineOn a univ := by
     have hn := isPiecewiseAffineOn_of_affine (-(AffineMap.id ℝ E)) isOpen_univ
-    simpa only [a, sub_eq_add_neg, AffineMap.coe_neg, Pi.neg_apply, AffineMap.id_apply] using
+    simpa only [a, sub_eq_add_neg, FunLike.coe_neg, Pi.neg_apply, AffineMap.id_apply] using
       hh.isPiecewiseAffineOn.add hn
   have hk : (‖ℓ‖₊ * k) * ‖d‖₊ < 1 := by
     have hbound : (k : ℝ) * (2 * c) < 1 := (lt_div_iff₀ hc2).mp hkc
@@ -1045,7 +1045,7 @@ theorem SingularTwoCell.exists_generalPosition_preserving_flat_boundary_crossing
   have ha : IsPiecewiseAffineOn a univ := by
     have hn := isPiecewiseAffineOn_of_affine (-(AffineMap.id ℝ (EuclideanSpace ℝ (Fin 3))))
       isOpen_univ
-    simpa only [a, sub_eq_add_neg, AffineMap.coe_neg, Pi.neg_apply, AffineMap.id_apply] using
+    simpa only [a, sub_eq_add_neg, FunLike.coe_neg, Pi.neg_apply, AffineMap.id_apply] using
       hh.isPiecewiseAffineOn.add hn
   have halip : LipschitzWith k a := hklip
   have hzero : EqOn a (fun _ => 0) Uᶜ := by

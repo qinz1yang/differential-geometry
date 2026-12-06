@@ -239,7 +239,7 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa
     {b : ℝ} (hb : 0 ≤ b)
     (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
     b * lRegularizedLagrangian F.S 0 alpha b ≤ 3 * lRegularizedAction F.S 0 alpha 0 b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
     exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric t) x (by norm_num : 0 < 4)

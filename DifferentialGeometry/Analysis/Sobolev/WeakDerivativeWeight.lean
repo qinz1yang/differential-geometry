@@ -8,6 +8,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 public section
 

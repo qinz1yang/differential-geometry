@@ -84,7 +84,7 @@ theorem MetricComparisonOn.glue
             q r ⟨hac.trans (lt_of_not_ge hrc), hr⟩ y hy v).symm
       have hsets : Icc l b =ᶠ[𝓝 t] Icc l s := by
         filter_upwards [Iio_mem_nhds (htc.trans_lt hcs)] with r hr
-        exact propext ⟨fun h => ⟨h.1, hr.le⟩, fun h => ⟨h.1, hr.le.trans hsb⟩⟩
+        exact ⟨fun h => ⟨h.1, hr.le⟩, fun h => ⟨h.1, hr.le.trans hsb⟩⟩
       dsimp [jet]
       rw [ite_eq_left htc, hnear.derivWithin_eq_of_nhds, derivWithin_congr_set hsets]
       exact C₁.jet_succ q t ⟨ht.1, htc.trans hcs.le⟩ y hy v
@@ -95,7 +95,7 @@ theorem MetricComparisonOn.glue
         rw [ite_eq_right (not_le.mpr hr)]
       have hsets : Icc l b =ᶠ[𝓝 t] Icc a b := by
         filter_upwards [Ioi_mem_nhds (hac.trans hct)] with r hr
-        exact propext ⟨fun h => ⟨hr.le, h.2⟩, fun h => ⟨hla.trans h.1, h.2⟩⟩
+        exact ⟨fun h => ⟨hr.le, h.2⟩, fun h => ⟨hla.trans h.1, h.2⟩⟩
       dsimp [jet]
       rw [ite_eq_right htc, hnear.derivWithin_eq_of_nhds, derivWithin_congr_set hsets]
       exact C₂.jet_succ q t ⟨(hac.trans hct).le, ht.2⟩ y hy v

@@ -489,7 +489,7 @@ theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.SimplicialCo
   let Z (P : E → Prop) : Set E :=
     ⋃ σ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}, convexHull ℝ (σ : Set E)
   have hclosed (P : E → Prop) : IsClosed (Z P) :=
-    ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+    ((Set.toFinite K.faces).subset fun _ h => by exact h.1).isClosed_biUnion
       fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hlinkv : ∀ σ ∈ K.faces, v ∈ σ → ∀ x ∈ σ, x ≠ v → ({x} : Finset E) ∈ Lk.faces := by
     intro σ hσ hvσ x hx hxv

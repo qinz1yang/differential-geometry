@@ -60,7 +60,7 @@ private theorem zero_ambient_edist_le_induced_riemannianEDist
   let : RiemannianBundle (TangentSpace IZ : {x : M // (e x).fst = 0} → Type _) :=
     ⟨(inducedMetric g hr hnorm e).toRiemannianMetric⟩
   intro z w
-  rw [riemannianEDist]
+  rw [riemannianEDist_def]
   refine le_iInf fun γ => le_iInf fun hγ => ?_
   have hi : ContMDiff IZ I 1 (Subtype.val : {x : M // (e x).fst = 0} → M) :=
     (contMDiff_splittingFactor_val g hr hnorm e).of_le (by
@@ -72,7 +72,7 @@ private theorem zero_ambient_edist_le_induced_riemannianEDist
       congrArg Subtype.val γ.source, congrArg Subtype.val γ.target⟩
   have hη : ContMDiff (𝓡∂ 1) I 1 η := hi.comp hγ
   have hd : edist z.val w.val ≤ ∫⁻ t, ‖mfderiv (𝓡∂ 1) I η t 1‖ₑ := by
-    rw [IsRiemannianManifold.out (I := I), riemannianEDist]
+    rw [IsRiemannianManifold.out (I := I), riemannianEDist_def]
     exact (iInf_le _ η).trans (iInf_le _ hη)
   change edist z.val w.val ≤ _
   refine hd.trans_eq (lintegral_congr fun t => ?_)

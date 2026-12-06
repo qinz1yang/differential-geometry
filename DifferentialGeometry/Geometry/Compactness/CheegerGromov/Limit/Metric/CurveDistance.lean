@@ -44,7 +44,7 @@ theorem tendsto_dist_inverse_curve_of_chain_pullback_convergence
     (hgamma : ∀ C : ℝ≥0, 1 < C → ∀ᶠ k in atTop, LipschitzOnWith C (gamma k) (Icc a b))
     (hdist : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
       Tendsto (fun k => dist (gamma k s) (gamma k t)) atTop (𝓝 (dist s t))) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
     letI : LocallyCompactSpace H := I.locallyCompactSpace
     letI : LocallyCompactSpace S.toSeqSystem.Lim :=
@@ -62,7 +62,7 @@ theorem tendsto_dist_inverse_curve_of_chain_pullback_convergence
     ∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
       Tendsto (fun k => dist ((Φ k).symm (gamma k s)) ((Φ k).symm (gamma k t)))
         atTop (𝓝 (dist s t)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
   let G := S.limitMetric gInf hg
   let : LocallyCompactSpace H := I.locallyCompactSpace
@@ -123,7 +123,7 @@ theorem tendsto_dist_inverse_rescaled_segment_tail_of_chain_pullback_convergence
     (hsegment : ∀ k, ∀ s ∈ Icc 0 (length k), ∀ t ∈ Icc 0 (length k),
       dist (gamma k s) (gamma k t) = |s - t|)
     (htail : Tendsto (fun k => length k - start k) atTop (𝓝 ell)) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
     letI : LocallyCompactSpace H := I.locallyCompactSpace
     letI : LocallyCompactSpace S.toSeqSystem.Lim :=

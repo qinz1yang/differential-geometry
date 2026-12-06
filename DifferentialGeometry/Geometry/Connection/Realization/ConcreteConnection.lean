@@ -65,7 +65,7 @@ theorem concreteConn_add_right
   have hY : MDiffAt (T% fun x => Y x) x := Y.mdifferentiableAt
   have hZ : MDiffAt (T% fun x => Z x) x := Z.mdifferentiableAt
   rw [show (fun x => Y x + Z x) = ((fun x => Y x) + fun x => Z x) from rfl,
-    cov.isCovariantDerivativeOn.add hY hZ]
+    cov.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hY hZ]
   simp [add_apply]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -84,7 +84,7 @@ theorem concreteConn_leibniz
   have hf : MDiffAt (f : M → ℝ) x :=
     f.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hfY_eq : (fun x => (f : M → ℝ) x • Y x) = ((f : M → ℝ) • fun x => Y x) := rfl
-  rw [hfY_eq, cov.isCovariantDerivativeOn.leibniz hY hf]
+  rw [hfY_eq, cov.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hY hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
   change f x • cov Y x (X x) + mvfderiv (I := I) f x (X x) • Y x =

@@ -33,10 +33,10 @@ theorem prod_map {s : Set α} {t : Set β} {f : α → γ} {g : β → δ}
     mem_nhdsWithin_prod_iff.mpr ⟨u, hu, v, hv, Subset.rfl⟩, ?_⟩
   have hf' : LipschitzOnWith Kf (fun z : α × β => f z.1) (u ×ˢ v) := by
     simpa only [mul_one, Function.comp_def] using
-      hfu.comp LipschitzWith.prod_fst.lipschitzOnWith (fun _ hz => hz.1)
+      hfu.comp LipschitzWith.prod_fst.lipschitzOnWith Set.mapsTo_fst_prod
   have hg' : LipschitzOnWith Kg (fun z : α × β => g z.2) (u ×ˢ v) := by
     simpa only [mul_one, Function.comp_def] using
-      hgv.comp LipschitzWith.prod_snd.lipschitzOnWith (fun _ hz => hz.2)
+      hgv.comp LipschitzWith.prod_snd.lipschitzOnWith Set.mapsTo_snd_prod
   exact hf'.prodMk hg'
 
 end LocallyLipschitzOn

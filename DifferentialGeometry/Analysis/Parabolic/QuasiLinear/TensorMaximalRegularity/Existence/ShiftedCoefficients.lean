@@ -667,9 +667,9 @@ theorem exists_uniform_time_shifted_vector
   have huniform := shifted_remainder_uniform_tame_estimate m Q J D d q b₀ f₀ hδ hR.le
     alpha reaction (Icc (0 : ℝ) τ) K L Cb M₀ halip haclose hreaction hreaction_zero
   have hsmallA' : (Aconst : ℝ) * R ≤ 1 / 16 := by
-    simpa only [Aconst, NNReal.coe_mul, coe_nnnorm] using hsmallA
+    simpa only [Aconst, NNReal.coe_mul, coe_nnNorm] using hsmallA
   have hsmallC' : (Cconst : ℝ) * R ≤ 1 / 16 := by
-    simpa only [Cconst, NNReal.coe_mul, coe_nnnorm] using hsmallC
+    simpa only [Cconst, NNReal.coe_mul, coe_nnNorm] using hsmallC
   let T₀ := min τ (min 1 (min (1 / (64 * ((Bconst : ℝ) + 1) ^ 2))
     (((R / 4) / (2 * (D₀ + 1))) ^ 2)))
   have hT₀ : 0 < T₀ := by dsimp only [T₀]; positivity
@@ -792,9 +792,9 @@ theorem exists_uniform_time_translated_vector_lipschitz
   have huniform := shifted_remainder_uniform_tame_estimate m Q J D d q b₀ f₀ hδ hR.le
     alpha reaction (Icc (-ρ) ρ) K L Cb M₀ halip haclose hreaction hreaction_zero
   have hsmallA' : (Aconst : ℝ) * R ≤ 1 / 16 := by
-    simpa only [Aconst, NNReal.coe_mul, coe_nnnorm] using hsmallA
+    simpa only [Aconst, NNReal.coe_mul, coe_nnNorm] using hsmallA
   have hsmallC' : (Cconst : ℝ) * R ≤ 1 / 16 := by
-    simpa only [Cconst, NNReal.coe_mul, coe_nnnorm] using hsmallC
+    simpa only [Cconst, NNReal.coe_mul, coe_nnNorm] using hsmallC
   have hNmeas (p : Params) : TimeNemyMeas
       (show (0 : PiLp 2 (fun _ : ι => TensorHs g r s (a + 2))) ∈
         {v | ‖J v‖ ≤ R} by simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR.le)
@@ -831,7 +831,7 @@ theorem exists_uniform_time_translated_vector_lipschitz
       alpha reaction p.2 k.2 (v : _) p.1 k.1 t A₀ CaParam CbParam hAf ha hb
     have hdist : dist ((p.1 : ℝ), p.2) ((k.1 : ℝ), k.2) = dist p k := rfl
     rw [hdist] at h
-    simpa only [N, K₁, K₀, Hparam, NNReal.coe_add, NNReal.coe_mul, coe_nnnorm,
+    simpa only [N, K₁, K₀, Hparam, NNReal.coe_add, NNReal.coe_mul, coe_nnNorm,
       NNReal.coe_max, NNReal.coe_one, Real.coe_toNNReal _ hCq, Cq] using h
   have hfamily := exists_lipschitz_time_partial_tame_vector g r s a hR
     (by positivity : 0 < ρ / 4) N hNmeas Aconst Bconst Cconst D₀ hD₀

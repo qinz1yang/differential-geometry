@@ -167,11 +167,11 @@ private theorem exists_unit_field_integral_ge : ∀ (N : ℕ) (E : Type) [Normed
             ((fun x => ENNReal.ofReal (ρ x)) * fun x => ‖(u - g₀) x‖ₑ) x ∂μ := by
           refine lintegral_congr fun x => ?_
           change ENNReal.ofReal (ρ x * ‖g₀ x - u x‖) = ENNReal.ofReal (ρ x) * ‖u x - g₀ x‖ₑ
-          rw [ENNReal.ofReal_mul (hρ0 x), ofReal_norm, enorm_sub_rev]
+          rw [ENNReal.ofReal_mul (hρ0 x), ofReal_norm, eNorm_sub_rev]
       _ = ∫⁻ x, ‖(u - g₀) x‖ₑ ∂ν := by
           rw [hν, lintegral_withDensity_eq_lintegral_mul _ hρmeas
-            (hum.sub hg₀c.stronglyMeasurable).enorm]
-      _ ≤ eLpNorm (u - g₀) 1 ν := lintegral_enorm_le_eLpNorm_one
+            (hum.sub hg₀c.stronglyMeasurable).eNorm]
+      _ ≤ eLpNorm (u - g₀) 1 ν := lintegral_eNorm_le_eLpNorm_one
       _ ≤ ENNReal.ofReal (ε / 4) := hg₀L1
   obtain ⟨R'', hR''⟩ : ∃ R'' : ℝ, R'' = (R + R') / 2 := ⟨_, rfl⟩
   have hR'R'' : R' < R'' := by rw [hR'']; linarith
@@ -426,12 +426,12 @@ private theorem ae_tendsto_of_summable_lintegral :
     ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) (E : Type) [NormedAddCommGroup E] [CompleteSpace E] (f : ℕ → X → E), (∀ n, AEStronglyMeasurable (f n) μ) → (∑' n, ∫⁻ x, ‖f (n + 1) x - f n x‖ₑ ∂μ) ≠ ∞ → ∃ g : X → E, AEStronglyMeasurable g μ ∧ (∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) ∧ Tendsto (fun n => ∫⁻ x, ‖f n x - g x‖ₑ ∂μ) atTop (𝓝 0) := by
   intro X _ μ E _ _ f hf hsum
   set d : ℕ → X → ℝ≥0∞ := fun n x => ‖f (n + 1) x - f n x‖ₑ
-  have hd : ∀ n, AEMeasurable (d n) μ := fun n => ((hf (n + 1)).sub (hf n)).enorm
+  have hd : ∀ n, AEMeasurable (d n) μ := fun n => ((hf (n + 1)).sub (hf n)).eNorm
   have hS : ∫⁻ x, ∑' n, d n x ∂μ = ∑' n, ∫⁻ x, d n x ∂μ := lintegral_tsum hd
   have hfin : ∀ᵐ x ∂μ, ∑' n, d n x < ∞ :=
     ae_lt_top' (AEMeasurable.tsum hd) (by rw [hS]; exact hsum)
   have hedist : ∀ x n, edist (f n x) (f (n + 1) x) ≤ d n x := fun x n => by
-    rw [edist_comm, edist_eq_enorm_sub]
+    rw [edist_comm, eDist_eq_eNorm_sub]
   have hcauchy : ∀ᵐ x ∂μ, CauchySeq (fun n => f n x) := by
     filter_upwards [hfin] with x hx
     exact cauchySeq_of_edist_le_of_tsum_ne_top (fun n => d n x) (hedist x) hx.ne
@@ -443,7 +443,7 @@ private theorem ae_tendsto_of_summable_lintegral :
   have htail : ∀ n, ∀ᵐ x ∂μ, ‖f n x - g x‖ₑ ≤ ∑' m, d (n + m) x := by
     intro n
     filter_upwards [hfin, hlim] with x hx hxl
-    rw [← edist_eq_enorm_sub]
+    rw [← eDist_eq_eNorm_sub]
     exact edist_le_tsum_of_edist_le_of_tendsto (fun m => d m x) (hedist x) hxl n
   have hbound : ∀ n, ∫⁻ x, ‖f n x - g x‖ₑ ∂μ ≤ ∑' m, ∫⁻ x, d (n + m) x ∂μ := by
     intro n
@@ -626,7 +626,7 @@ private theorem ae_zero_density_off_set :
       · have := hucount.to_subtype
         calc ε * ∑' b : u, ENNReal.ofReal b.1.2 ^ n
             = ∑' b : u, ε * ENNReal.ofReal b.1.2 ^ n := ENNReal.tsum_mul_left.symm
-          _ ≤ ∑' b : u, m (closedBall b.1.1 b.1.2 ∩ Cᶜ) := ENNReal.tsum_le_tsum fun b => by
+          _ ≤ ∑' b : u, m (closedBall b.1.1 b.1.2 ∩ Cᶜ) := tsum_le_tsum fun b => by
               rw [inter_eq_left.mpr (hut b.2).2.2.1]
               exact (hut b.2).2.2.2.le
           _ = m (⋃ b : u, closedBall b.1.1 b.1.2 ∩ Cᶜ) := (measure_iUnion
@@ -661,7 +661,7 @@ private theorem ae_zero_density_off_set :
           refine liminf_le_liminf (Eventually.of_forall fun k => ?_)
           calc ∑' b : u k, ediam (closedBall b.1.1 (5 * b.1.2)) ^ (n : ℝ)
               ≤ ∑' b : u k, 10 ^ n * ENNReal.ofReal b.1.2 ^ n :=
-                ENNReal.tsum_le_tsum fun b => by
+                tsum_le_tsum fun b => by
                   rw [ENNReal.rpow_natCast, ← mul_pow]
                   gcongr
                   refine (hdiam _ _).trans ?_
@@ -691,7 +691,7 @@ private theorem ae_zero_density_off_set :
       exact measure_mono_null inter_subset_left hνA
     have hr : (0 : ℝ) < 1 / 3 := by norm_num
     refine ⟨_ ∩ ball x (1 / 3), inter_mem_nhdsWithin _ (ball_mem_nhds x hr), ?_⟩
-    rw [hμ, Measure.euclideanHausdorffMeasure_def, Measure.smul_apply]
+    rw [hμ, Measure.euclideanHausdorffMeasure_def, smul_apply]
     refine (congrArg _ (measure_mono_null ?_ (measure_iUnion_null fun k : ℕ =>
       hcore m hm hmA ((k : ℝ≥0∞) + 1)⁻¹ (by simp) (by simp)))).trans (smul_zero _)
     rintro y ⟨hy, hyx⟩
@@ -714,7 +714,7 @@ private theorem ae_zero_density_off_set :
     refine ENNReal.mul_lt_of_lt_div (lt_of_le_of_lt ?_ hρf)
     exact (ENNReal.inv_le_inv.mpr (by simp)).trans hk.le
   filter_upwards [hmain, hS.toMeasurable_ae_eq] with y hy hyA hyS
-  refine (hy fun h => hyS (hyA ▸ h)).congr fun ρ => ?_
+  refine (hy fun h => hyS (hyA.mp h)).congr fun ρ => ?_
   rw [hνB _ measurableSet_closedBall]
 private theorem approxTangent_iff_of_subset :
     ∀ (N k : ℕ) (E E' : Set (EuclideanSpace ℝ (Fin N))), E ⊆ E' → NullMeasurableSet E (μHE[k] : Measure (EuclideanSpace ℝ (Fin N))) →
@@ -1182,7 +1182,7 @@ theorem exists_isRectifiableTriple_limit_of_summable_density_diff : ∀ (N k : �
       have hint : IntegrableOn (θ p) (M p ∩ K) H := (hTri p).integrableOn K hK (subset_univ K)
       have hae : ∀ᵐ x ∂(H.restrict K), ‖f p x‖ₑ = (M p).indicator (fun y => ‖θ p y‖ₑ) x := by
         filter_upwards [ae_restrict_of_ae (hunit p)] with x hx
-        rw [← ofReal_norm, hx, ← enorm_indicator_eq_indicator_enorm, ← ofReal_norm]
+        rw [← ofReal_norm, hx, ← eNorm_indicator_eq_indicator_eNorm, ← ofReal_norm]
         congr 1
         rw [Real.norm_eq_abs, abs_of_nonneg]
         by_cases hxM : x ∈ M p
@@ -1202,9 +1202,9 @@ theorem exists_isRectifiableTriple_limit_of_summable_density_diff : ∀ (N k : �
       _ ≤ ∫⁻ x in K, ‖g x‖ₑ ∂H := lintegral_mono_set inter_subset_right
       _ ≤ ∫⁻ x in K, (‖f p x‖ₑ + ‖f p x - g x‖ₑ) ∂H := lintegral_mono fun x => by
             calc ‖g x‖ₑ = ‖f p x - (f p x - g x)‖ₑ := by rw [sub_sub_cancel]
-              _ ≤ ‖f p x‖ₑ + ‖f p x - g x‖ₑ := enorm_sub_le
+              _ ≤ ‖f p x‖ₑ + ‖f p x - g x‖ₑ := eNorm_sub_le
       _ = ∫⁻ x in K, ‖f p x‖ₑ ∂H + ∫⁻ x in K, ‖f p x - g x‖ₑ ∂H :=
-            lintegral_add_left' (hfmeas p).enorm.restrict _
+            lintegral_add_left' (hfmeas p).eNorm.restrict _
       _ < ∞ := ENNReal.add_lt_top.2 ⟨hfpK, (setLIntegral_le_lintegral _ _).trans_lt hp⟩
   have hLcont : Continuous L := by
     have : ContinuousAdd (NVector (EuclideanSpace ℝ (Fin N)) k) :=
@@ -1420,7 +1420,7 @@ theorem isIntegerMultiplicity_of_tendsto_mass : ∀ (N k : ℕ) (T : CurrentOn (
         (fun y => θ (φ (p + 1)) y • ξ (φ (p + 1)) y) x -
           (M (φ p)).indicator (fun y => θ (φ p) y • ξ (φ p) y) x) γ) ^ 2))
       ∂(μHE[k] : Measure (EuclideanSpace ℝ (Fin N)))) ≠ ∞ := by
-    refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum fun p =>
+    refine ne_top_of_le_ne_top ?_ (tsum_le_tsum fun p =>
       (lintegral_coordNorm_le_mass N k _ _ _ (hrepD p)).trans (hD p))
     rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
     norm_num

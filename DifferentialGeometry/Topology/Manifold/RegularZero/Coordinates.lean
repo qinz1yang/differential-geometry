@@ -14,8 +14,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Submodule
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
@@ -41,7 +41,7 @@ theorem exists_coordinates [FiniteDimensional ℝ B]
         A (B × (fderiv ℝ g a).ker) n,
       a ∈ Φ.source ∧ Φ.source ⊆ S ∧
       (∀ y, (Φ y).1 = g y) ∧ (Φ a).2 = 0 := by
-  let : CompleteSpace B := FiniteDimensional.complete ℝ B
+  let : CompleteSpace B := FiniteDimensional.completeSpace ℝ B
   exact DifferentialGeometry.Analysis.exists_coordinates_of_surjective_fderiv hn hS hg ha hreg
     (fderiv ℝ g a).ker_closedComplemented_of_finiteDimensional_range
 
@@ -54,7 +54,7 @@ theorem exists_coordinates_finrank [FiniteDimensional ℝ A] [FiniteDimensional 
         A (B × (Fin (Module.finrank ℝ A - Module.finrank ℝ B) → ℝ)) n,
       a ∈ Φ.source ∧ Φ.source ⊆ S ∧
       (∀ y, (Φ y).1 = g y) ∧ (Φ a).2 = 0 := by
-  let : CompleteSpace A := FiniteDimensional.complete ℝ A
+  let : CompleteSpace A := FiniteDimensional.completeSpace ℝ A
   let L := fderiv ℝ g a
   have hk : Module.finrank ℝ L.ker = Module.finrank ℝ A - Module.finrank ℝ B := by
     have hh := L.toLinearMap.finrank_range_add_finrank_ker
@@ -126,7 +126,7 @@ def fiberChart (g : A → B)
       (Φ.toOpenPartialHomeomorph.continuousOn.comp continuous_subtype_val.continuousOn
         (fun _ hx => hx)).snd
     continuousOn_invFun := by
-      apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+      apply Topology.IsEmbedding.subtypeVal.continuousOn_iff.mpr
       apply (Φ.symm.toOpenPartialHomeomorph.continuousOn.comp
         (continuous_const.prodMk continuous_id).continuousOn (fun _ hz => hz)).congr
       intro z hz

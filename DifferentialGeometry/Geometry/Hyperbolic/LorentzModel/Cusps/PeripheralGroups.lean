@@ -69,7 +69,7 @@ theorem parabolic_of_translation_lattice_iso {m n : ℕ} (hm : 2 ≤ m) (hn : 1 
       ∀ γ : Γ, γ ≠ 1 →
         ∀ η : BoundaryH n, (poBoundaryMulAction hn).smul (γ : PO n 1) η = η → η = ξ := by
   let : AddGroup.FG D := Module.Finite.iff_addGroup_fg.mp inferInstance
-  let : IsAddTorsionFree D := .of_isTorsionFree ℤ D
+  let : HasUniqueDiv D := .of_isTorsionFree ℤ D
   let : Group.FG Γ := Group.fg_of_surjective (f := f.toMonoidHom) f.surjective
   let : Group.IsNilpotent Γ := (Group.isNilpotent_congr f).mp inferInstance
   have hnot : ¬∃ a : Γ, (Subgroup.zpowers a).FiniteIndex := by

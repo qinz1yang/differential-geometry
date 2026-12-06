@@ -113,9 +113,8 @@ theorem heat_pot_add
             V (r - a) x * u (r - a) x) r := by
       simpa only [Function.comp_def, mul_one] using hcomp
     convert hcomp' using 1
-    all_goals
-      simp only [reverseFamily,
-        DifferentialGeometry.Geometry.Curvature.laplacianAt, htime]
+    simp only [reverseFamily,
+      DifferentialGeometry.Geometry.Curvature.laplacianAt, htime]
 
 def reverseHeat (T : Real) (u : Real → M → Real) : Real → M → Real :=
   fun s x => u (T - s) x

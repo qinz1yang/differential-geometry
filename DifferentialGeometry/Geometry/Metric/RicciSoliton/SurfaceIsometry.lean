@@ -24,8 +24,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Instances.Quotient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -420,7 +420,7 @@ private theorem round_sphere_isometry_of_innerProductSpace
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g ∧
           ∀ x, f x = b := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   rcases gradientRicciSoliton_classification_of_finrank_eq_two hcomplete hsol hsigma hdim
     with ⟨e, _, hmetric, _⟩ | h | ⟨e, _, _, _⟩
   · obtain ⟨x, hx⟩ := hnonflat

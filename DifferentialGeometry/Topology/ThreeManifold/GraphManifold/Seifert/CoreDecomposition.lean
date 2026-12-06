@@ -53,10 +53,10 @@ public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Basic.Real.Star
 public import Mathlib.Data.Finset.BooleanAlgebra
-public import Mathlib.Data.FunLike.Basic
-public import Mathlib.Data.FunLike.Equiv
+public import Mathlib.Basic.FunLike.Basic
+public import Mathlib.Basic.FunLike.Equiv
 public import Mathlib.Data.Nat.Basic
-public import Mathlib.Data.Nat.SuccPred
+public import Mathlib.Order.SuccPred.Nat
 public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Data.Set.Image
 public import Mathlib.Geometry.Manifold.Algebra.Structures

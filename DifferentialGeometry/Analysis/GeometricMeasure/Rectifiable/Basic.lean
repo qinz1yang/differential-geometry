@@ -98,7 +98,7 @@ theorem ae_hasApproximateTangentSpaceAt_submodule
     {n : ℕ} {P : Submodule ℝ E} (hP : finrank ℝ P = n) :
     ∀ᵐ x ∂(μHE[n] : Measure E).restrict (P : Set E),
       HasApproximateTangentSpaceAt n (P : Set E) x P := by
-  filter_upwards [ae_restrict_mem P.closed_of_finiteDimensional.measurableSet] with x hx
+  filter_upwards [ae_restrict_mem P.isClosed_of_finiteDimensional.measurableSet] with x hx
   exact hasApproximateTangentSpaceAt_submodule hP hx
 
 theorem support_euclideanHausdorffMeasure_restrict_submodule
@@ -108,7 +108,7 @@ theorem support_euclideanHausdorffMeasure_restrict_submodule
     ((μHE[n] : Measure E).restrict (P : Set E)).support = (P : Set E) := by
   apply Set.Subset.antisymm
   · refine (Measure.support_restrict_subset.trans ?_)
-    simp only [P.closed_of_finiteDimensional.closure_eq, inter_subset_left]
+    simp only [P.isClosed_of_finiteDimensional.closure_eq, inter_subset_left]
   · intro x hx
     rw [Measure.mem_support_iff_forall]
     intro U hU
@@ -150,7 +150,7 @@ theorem regular_euclideanHausdorffMeasure_restrict_submodule
     have : IsFiniteMeasureOnCompacts (μHE[n] : Measure P) := by
       rw [← hP]
       infer_instance
-    exact (P.closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.isCompact_preimage
+    exact (P.isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.isCompact_preimage
       hK).measure_lt_top
   let : IsLocallyFiniteMeasure
       ((μHE[n] : Measure E).restrict (P : Set E)) := inferInstance
@@ -334,7 +334,7 @@ theorem exists_measurable_rectifiable_sdiff_purelyUnrectifiable {n : ℕ} {A : S
   intro S hSA hS
   obtain ⟨B, hSB, hBmeas, hBrect⟩ := hS.exists_measurable_superset
   have hnull : ((μHE[n] : Measure E).restrict A) (B \ ⋃₀ D) = 0 :=
-    ae_le_set.mp (hDcover B ⟨hBmeas, hBrect⟩)
+    ae_subset.mp (hDcover B ⟨hBmeas, hBrect⟩)
   rw [Measure.restrict_apply (hBmeas.diff hDmeas)] at hnull
   have hsub : S ⊆ (B \ ⋃₀ D) ∩ A :=
     fun x hx ↦ ⟨⟨hSB hx, (hSA hx).2⟩, (hSA hx).1⟩
@@ -390,7 +390,7 @@ theorem measurable_rectifiable_purelyUnrectifiable_decomposition {n : ℕ} {A : 
     exists_measurable_rectifiable_sdiff_purelyUnrectifiable (n := n) (A := A)
   obtain ⟨R, hRsub, hRmeas, hRae⟩ :=
     (hA.inter hMmeas.nullMeasurableSet).exists_measurable_subset_ae_eq
-  have hnull : μHE[n] ((A ∩ M) \ R) = 0 := ae_le_set.mp hRae.symm.le
+  have hnull : μHE[n] ((A ∩ M) \ R) = 0 := ae_subset.mp hRae.symm.subset
   refine ⟨R, A \ R, ?_, disjoint_sdiff_right, hRmeas,
     hA.diff hRmeas.nullMeasurableSet, hM.mono (hRsub.trans inter_subset_right), ?_⟩
   · ext x

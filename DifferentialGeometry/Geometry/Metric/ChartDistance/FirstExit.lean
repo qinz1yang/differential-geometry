@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.FirstExit
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
 public section
 
@@ -39,8 +40,8 @@ theorem edist_comp_le_riemannianCurveELength_of_bound_on_path
     edist (f (γ a)) (f (γ b)) ≤ (C : ℝ≥0∞) * riemannianCurveELength g γ a b := by
   have hη : ContDiffOn ℝ 1 (f ∘ γ) (Icc a b) :=
     contMDiffOn_iff_contDiffOn.mp (hf.comp hγ hγU)
-  have hh := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hη hab
-  rw [← edist_eq_enorm_sub, edist_comm] at hh
+  have hh := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hη hab
+  rw [← eDist_eq_eNorm_sub, edist_comm] at hh
   apply hh.trans
   unfold riemannianCurveELength riemannianCurveSpeed
   rw [← restrict_Ioo_eq_restrict_Icc, ← lintegral_const_mul' _ _ ENNReal.coe_ne_top]

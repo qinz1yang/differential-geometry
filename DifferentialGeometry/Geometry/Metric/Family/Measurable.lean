@@ -50,7 +50,7 @@ theorem MetricFamilySmoothOn.aemeasurable_metricQuadratic_mfderiv
   apply Manifold.aemeasurable_continuous_tangentMap hΩ γ hγ hd
     (fun p => (g (τ p.1)).inner p.2.proj p.2.2 p.2.2)
   exact hg.metricQuadratic_continuousOn_carrier.comp
-    ((hτ.comp continuous_fst.continuousOn (fun p hp => hp.1)).prodMk
+    ((hτ.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).prodMk
       continuous_snd.continuousOn) (fun p hp => ⟨hclock hp.1, mem_univ _⟩)
 
 end DifferentialGeometry.Geometry.Curvature

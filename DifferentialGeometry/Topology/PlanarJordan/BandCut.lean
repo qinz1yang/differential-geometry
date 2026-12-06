@@ -463,7 +463,7 @@ theorem exists_cut_regions_of_attached_band
     · obtain rfl := mem_singleton_iff.mp ha
       norm_num
   intro a ha
-  exact ⟨hedgearc _ (fun v hv => ⟨by linarith [hv.1], hv.2⟩) V₀ A₀ hupper hcl₀ a ha,
-    hedgearc _ (fun v hv => ⟨hv.1, by linarith [hv.2]⟩) V₁ A₁ hlower hcl₁ a ha⟩
+  exact ⟨hedgearc _ (fun v hv => by exact ⟨by linarith [hv.1], hv.2⟩) V₀ A₀ hupper hcl₀ a ha,
+    hedgearc _ (fun v hv => by exact ⟨hv.1, by linarith [hv.2]⟩) V₁ A₁ hlower hcl₁ a ha⟩
 
 end DifferentialGeometry.Topology.PlanarJordan

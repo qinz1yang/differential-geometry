@@ -277,7 +277,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_add_of_eq_inter
       hTXT, hTsp, hTX]
   have hYint : Disjoint Y.space (interior X.space) := by
     rw [hYsp]
-    exact (Set.disjoint_left.mpr fun x hx hxi => hx.2 (interior_subset hxi)).closure_left
+    exact (Set.disjoint_left.mpr fun x hx hxi => by exact hx.2 (interior_subset hxi)).closure_left
       isOpen_interior
   have hmemY : ∀ x ∈ interior A.space, x ∉ interior X.space → x ∈ Y.space := by
     intro x hxA hxX

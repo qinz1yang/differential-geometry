@@ -92,7 +92,7 @@ theorem isFundamentalDomain_of_subgroupOf (hHΓ : H ≤ Γ) {F : Set G}
     (hF : IsFundamentalDomain (H.subgroupOf Γ) F μ) :
     IsFundamentalDomain H F μ := by
   let e := Subgroup.subgroupOfEquivOfLe hHΓ
-  have h := hF.preimage_of_equiv (Measure.QuasiMeasurePreserving.id μ)
+  have h := hF.preimage_of_equiv (MeasureTheory.QuasiMeasurePreserving.id μ)
     e.bijective (fun _ _ => rfl)
   simpa only [Set.preimage_id] using h
 

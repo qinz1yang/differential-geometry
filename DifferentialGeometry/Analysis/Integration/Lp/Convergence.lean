@@ -51,7 +51,7 @@ theorem tendsto_eLpNorm_of_tendstoUniformlyOn_of_support_subset
       · simp [hx]
       · simp [hx, h_diff_support k x hx]
     rw [hindicator]
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK]
+    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK.nullMeasurableSet]
     have hbnd_ae : ∀ᵐ x ∂(μ.restrict K), ‖g k x - g_lim x‖ ≤ ε :=
       Filter.Eventually.of_forall hbnd
     have h_le := eLpNorm_le_of_ae_bound (μ := μ.restrict K)

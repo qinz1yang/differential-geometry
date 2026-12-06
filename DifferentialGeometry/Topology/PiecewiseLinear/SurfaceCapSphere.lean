@@ -162,7 +162,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLSphere_cap
     · intro y hy
       refine ⟨?_, ?_⟩
       · rw [← hΛJ, ← hrbd] at hy
-        exact image_mono ((image_mono fun x hx => hx.1).trans hr.image_eq.subset) hy
+        exact image_mono ((image_mono fun x hx => by exact hx.1).trans hr.image_eq.subset) hy
       · rw [hM'space]
         exact image_mono (hJM i) hy
   choose D r hr hrbd hDM hDpt using hdisk

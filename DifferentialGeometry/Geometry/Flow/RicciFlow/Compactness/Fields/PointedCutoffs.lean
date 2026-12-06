@@ -54,7 +54,7 @@ theorem HalfLineMetricConvergenceData.exists_inverse_capture_cutoff_at
           (Phi.partialDiffeomorph (co.φ k))
             ((Phi.partialDiffeomorph (co.φ k)).symm y) = y ∧
           f ((Phi.partialDiffeomorph (co.φ k)).symm y) = 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Q : PointedRiemannianManifold.{u, uE, uH} (I := I) :=
     { P with metric := co.gInf t }
   let Psi : PointedRiemannianConvergenceMaps (I := I) (X.atTime t) Q (phi ∘ co.φ) :=

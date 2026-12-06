@@ -57,9 +57,10 @@ def covariantDerivativePolynomial {n N r : ℕ}
 private theorem sum_derivation_apply {σ : Type*} [Fintype σ]
     (f : σ → Derivation ℝ (MvPolynomial σ ℝ) (MvPolynomial σ ℝ)) (Q : MvPolynomial σ ℝ) :
     (∑ i : σ, f i) Q = ∑ i : σ, f i Q := by
-  have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := ℝ)
-    (A := MvPolynomial σ ℝ) (M := MvPolynomial σ ℝ)) f Finset.univ) Q
-  simpa only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply] using h
+  have h := congrFun (map_sum (FunLike.coeAddMonoidHom
+    (Derivation ℝ (MvPolynomial σ ℝ) (MvPolynomial σ ℝ)) (MvPolynomial σ ℝ)
+    (MvPolynomial σ ℝ)) f Finset.univ) Q
+  simpa only [FunLike.coeAddMonoidHom_apply, Finset.sum_apply] using h
 
 private theorem mkDerivation_C_eq_sum_pderiv {σ : Type*} [Fintype σ]
     (c : σ → ℝ) :
@@ -72,7 +73,7 @@ private theorem mkDerivation_C_eq_sum_pderiv {σ : Type*} [Fintype σ]
   have hsingle : ∀ x : σ, (c x • MvPolynomial.pderiv x (R := ℝ)) (MvPolynomial.X j)
       = (if x = j then MvPolynomial.C (c x) else 0) := by
     intro x
-    rw [Derivation.coe_smul, Pi.smul_apply]
+    rw [FunLike.coe_smul, Pi.smul_apply]
     by_cases hxj : x = j
     · subst hxj
       rw [MvPolynomial.pderiv_X_self]

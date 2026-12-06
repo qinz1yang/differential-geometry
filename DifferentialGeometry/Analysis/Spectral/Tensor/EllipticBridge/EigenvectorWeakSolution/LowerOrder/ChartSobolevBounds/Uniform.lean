@@ -22,7 +22,7 @@ import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Finite.Prod
 import all Mathlib.Data.Finset.BooleanAlgebra
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
 import all Mathlib.Order.Notation

@@ -593,7 +593,7 @@ private lemma galerkinCoordFieldSymm_affineBound
           (‖Diag‖ + ‖Rst‖ * (K₀ : ℝ) * ‖Emb‖) * ‖w‖ := by ring
     _ = ‖Rst‖ * N0 +
           ((‖Diag‖₊ + ‖Rst‖₊ * K₀ * ‖Emb‖₊ : ℝ≥0) : ℝ) * ‖w‖ := by
-        push_cast [coe_nnnorm]
+        push_cast [coe_nnNorm]
         ring
 
 open scoped Classical in

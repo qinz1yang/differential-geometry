@@ -50,7 +50,7 @@ theorem riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le
     (Q := Real.exp (2 * c)) (Real.exp_pos (2 * c)) hTU
     (fun y hy v => hcomp y hy.2 v)
   have hvol := Measure.le_iff.mp hrestrict (T ∩ U) hTU
-  simp only [Measure.restrict_apply hTU, Measure.smul_apply, smul_eq_mul,
+  simp only [Measure.restrict_apply hTU, smul_apply, smul_eq_mul,
     inter_self] at hvol
   rw [hroot] at hvol
   calc

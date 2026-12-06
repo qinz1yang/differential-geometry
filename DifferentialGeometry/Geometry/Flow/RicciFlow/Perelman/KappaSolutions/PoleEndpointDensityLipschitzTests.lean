@@ -806,7 +806,7 @@ private theorem poleEndpoint_density_time_conditions
   have hrhoSmooth (y : E) (hy : y ∈ W) :
       ContDiffOn ℝ 1 (fun t => ρ (t, y)) (Icc a' c') := by
     have hs := contDiffOn_chartDensity Phi co hregY x (hchart y hy)
-    exact (hs.comp (contDiffOn_const.sub contDiffOn_id) fun t ht =>
+    exact (hs.comp (contDiffOn_const.sub contDiffOn_id) fun t (ht : t ∈ Icc a' c') =>
       sub_neg.mpr ((ha.trans haa).trans_le ht.1)).of_le (by simp)
   have hrho : ∀ᵐ y ∂μ,
       AbsolutelyContinuousOnInterval (fun t => ρ (t, y)) a' c' := by

@@ -35,7 +35,7 @@ theorem hasFundamentalDomain_and_covolume_ne_top_of_map_eq_smul
   have hF := isFundamentalDomain_preimage_of_equivariant μ hp hequiv hD hrep
   refine ⟨hF.hasFundamentalDomain μ, ?_⟩
   rw [hF.covolume_eq_volume μ, ← Measure.map_apply hp hD, hmap,
-    Measure.smul_apply]
+    smul_apply]
   exact ENNReal.mul_ne_top hc hfin
 
 end MeasureTheory

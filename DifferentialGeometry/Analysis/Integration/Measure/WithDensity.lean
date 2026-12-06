@@ -81,7 +81,7 @@ theorem exists_restrict_le_smul_withDensity
   refine Measure.le_iff.2 ?_
   intro A hA
   rw [Measure.restrict_apply hA]
-  rw [Measure.smul_apply, Measure.restrict_apply hA]
+  rw [smul_apply, Measure.restrict_apply hA]
   rw [withDensity_apply _ (hA.inter hU.measurableSet)]
   have h_subset : A ∩ K ⊆ A ∩ U := Set.inter_subset_inter_right A hKU
   have h_setmono : (∫⁻ x in A ∩ K, ENNReal.ofReal (rho x) ∂mu) ≤

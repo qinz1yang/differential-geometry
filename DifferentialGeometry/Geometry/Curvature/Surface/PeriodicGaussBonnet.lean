@@ -219,9 +219,10 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
     (hf : IsLocalDiffeomorphAt 𝓘(ℝ, E) I m f y) (v w : E) :
     k.sectionalCurvature (f y) (mfderiv 𝓘(ℝ, E) I f y v) (mfderiv 𝓘(ℝ, E) I f y w) =
       DifferentialGeometry.Analysis.coefficientSectional
-        (fun z => (k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-          (E := E) (F := E) (E' := E) (F' := E)
-          (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)) y v w := by
+        (fun z => (by exact k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+          (E' := E) (F' := E) (E'' := E) (F'' := E)
+          (by exact mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)
+          (by exact mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)) y v w := by
   have hm0 : m ≠ 0 := fun h => by
     rw [h] at hm
     exact absurd hm (by decide)
@@ -239,17 +240,19 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
     rw [hes]
     exact h2.symm
   have hnhds : Ψ.target ∈ 𝓝 y := Ψ.open_target.mem_nhds hf.localInverse_mem_target
-  have hcoef : (fun z => (k.inner (e.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-        (mfderiv 𝓘(ℝ, E) I e.symm z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I e.symm z : E →L[ℝ] E)) =ᶠ[𝓝 y]
-      (fun z => (k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-        (E := E) (F := E) (E' := E) (F' := E)
-        (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)) := by
+  have hcoef : (fun z => (by exact k.inner (e.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (E' := E) (F' := E) (E'' := E) (F'' := E)
+        (by exact mfderiv 𝓘(ℝ, E) I e.symm z : E →L[ℝ] E)
+        (by exact mfderiv 𝓘(ℝ, E) I e.symm z : E →L[ℝ] E)) =ᶠ[𝓝 y]
+      (fun z => (by exact k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (E' := E) (F' := E) (E'' := E) (F'' := E)
+        (by exact mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)
+        (by exact mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)) := by
     filter_upwards [hnhds] with z hz
     have hev : (fun z => e.symm z) =ᶠ[𝓝 z] f :=
       Filter.eventuallyEq_of_mem (Ψ.open_target.mem_nhds hz) fun z' hz' => hsymm_eq z' hz'
     have hd : mfderiv 𝓘(ℝ, E) I e.symm z = mfderiv 𝓘(ℝ, E) I f z := hev.mfderiv_eq
     rw [hd, hsymm_eq z hz]
-    rfl
   have hinv : ∀ u : E, mfderiv I 𝓘(ℝ, E) e (f y) (mfderiv 𝓘(ℝ, E) I f y u) = u := by
     intro u
     have hcomp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Ψ ∘ f) y =
@@ -285,9 +288,10 @@ theorem sectionalCurvature_eq_zero_of_periodic_cover (hE : Module.finrank ℝ E 
     {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) (hper₁ : ∀ y, cov (y + v₁) = cov y)
     (hper₂ : ∀ y, cov (y + v₂) = cov y) (hK : ∀ x v w, 0 ≤ k.sectionalCurvature x v w) :
     ∀ x v w, k.sectionalCurvature x v w = 0 := by
-  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => (k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-    (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
+  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z =>
+    (by exact k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (E' := E) (F' := E) (E'' := E) (F'' := E)
+    (by exact mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (by exact mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
   have hF : ∀ y v w, k.sectionalCurvature (cov y) (mfderiv 𝓘(ℝ, E) I cov y v)
       (mfderiv 𝓘(ℝ, E) I cov y w) = DifferentialGeometry.Analysis.coefficientSectional B y v w :=
     fun y v w => sectionalCurvature_comp_eq_coefficientSectional k hn (by decide) (hcov y) v w
@@ -301,7 +305,8 @@ theorem sectionalCurvature_eq_zero_of_periodic_cover (hE : Module.finrank ℝ E 
   have hpos : ∀ y v, v ≠ 0 → 0 < B y v v := fun y v hv =>
     k.pos (cov y) _ (fun h => hv (hinj y (h.trans (map_zero _).symm)))
   let G : M → (E →L[ℝ] E) → (E →L[ℝ] E →L[ℝ] ℝ) := fun p D =>
-    (k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E) D D
+    (by exact k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E) (F'' := E)
+      D D
   have hper : ∀ {w : E}, (∀ y, cov (y + w) = cov y) → ∀ y, B (y + w) = B y := by
     intro w hw y
     have h2 : (mfderiv 𝓘(ℝ, E) I cov (y + w) : E →L[ℝ] E) =

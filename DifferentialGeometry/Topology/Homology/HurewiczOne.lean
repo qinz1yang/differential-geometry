@@ -72,20 +72,21 @@ theorem integralLoopHomologyClass_trans {x : X} (p q : Path x x) :
 
 noncomputable def hurewiczOne (x : X) :
     FundamentalGroup X x →* Multiplicative (integralSingularHomology 1 X) where
-  toFun := Quotient.lift (fun p => Multiplicative.ofAdd (integralLoopHomologyClass p))
+  toFun γ := Quotient.lift (s := Path.Homotopic.setoid x x)
+    (fun p => Multiplicative.ofAdd (integralLoopHomologyClass p))
     (fun _ _ h => congrArg Multiplicative.ofAdd (integralLoopHomologyClass_eq_of_homotopic h))
+    γ.toPath
   map_one' := congrArg Multiplicative.ofAdd (integralLoopHomologyClass_refl x)
   map_mul' p q := by
-    induction p using Path.Homotopic.Quotient.ind with
-    | mk p =>
-      induction q using Path.Homotopic.Quotient.ind with
-      | mk q =>
-        change Multiplicative.ofAdd (integralLoopHomologyClass (q.trans p)) =
-          Multiplicative.ofAdd (integralLoopHomologyClass p + integralLoopHomologyClass q)
-        rw [integralLoopHomologyClass_trans, add_comm]
+    obtain ⟨⟨p⟩⟩ := p
+    obtain ⟨⟨q⟩⟩ := q
+    change Multiplicative.ofAdd (integralLoopHomologyClass (q.trans p)) =
+      Multiplicative.ofAdd (integralLoopHomologyClass p + integralLoopHomologyClass q)
+    rw [integralLoopHomologyClass_trans, add_comm]
 
 theorem hurewiczOne_apply {x : X} (p : Path x x) :
-    (hurewiczOne x (Path.Homotopic.Quotient.mk p)).toAdd = integralLoopHomologyClass p := rfl
+    (hurewiczOne x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))).toAdd =
+      integralLoopHomologyClass p := rfl
 
 private noncomputable def oneChainClass :
     (integralSingularChains X).X 1 →+
@@ -180,7 +181,7 @@ theorem hurewiczOne_surjective [PathConnectedSpace X] (x : X) :
     | mem c hc =>
       obtain ⟨σ, rfl⟩ := hc
       rw [integralSingularChainBasis_apply, hg]
-      exact ⟨Additive.ofMul (Path.Homotopic.Quotient.mk (loops σ)), rfl⟩
+      exact ⟨Additive.ofMul (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (loops σ))), rfl⟩
     | zero => simpa only [map_zero] using S.zero_mem
     | add c d _ _ hc hd =>
       simpa only [map_add] using S.add_mem hc hd

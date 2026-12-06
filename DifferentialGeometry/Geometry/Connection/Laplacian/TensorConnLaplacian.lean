@@ -914,8 +914,8 @@ theorem rawTensorConnLap_psi_tensorialAt_left
     have h_covApply_smul : covApply cov_RS (f • X) T = f • covApply cov_RS X T := by
       funext z
       exact (cov_RS.toFun T z).map_smul (f z) (X z)
-    rw [h_covApply_smul, cov_RS.isCovariantDerivativeOn.leibniz (hApp X hX) hf,
-      cov_TM.isCovariantDerivativeOn.leibniz hX hf]
+    rw [h_covApply_smul, cov_RS.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) (hApp X hX) hf,
+      cov_TM.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hX hf]
     have h_covApply_pt : covApply cov_RS X T y = cov_RS.toFun T y (X y) := rfl
     simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
       ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul, smul_sub, h_covApply_pt]
@@ -925,8 +925,8 @@ theorem rawTensorConnLap_psi_tensorialAt_left
         covApply cov_RS X T + covApply cov_RS X' T := by
       funext z
       exact (cov_RS.toFun T z).map_add (X z) (X' z)
-    rw [h_covApply_add, cov_RS.isCovariantDerivativeOn.add (hApp X hX) (hApp X' hX'),
-      cov_TM.isCovariantDerivativeOn.add hX hX']
+    rw [h_covApply_add, cov_RS.isCovariantDerivativeOn.add (hx := Set.mem_univ _) (hApp X hX) (hApp X' hX'),
+      cov_TM.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hX hX']
     simp only [add_apply, ContinuousLinearMap.map_add]
     abel
 

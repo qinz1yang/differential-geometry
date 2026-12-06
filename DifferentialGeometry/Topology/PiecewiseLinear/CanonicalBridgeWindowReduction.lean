@@ -69,7 +69,7 @@ theorem IsCanonicalAnnularWindow.exists_window_bridge_reduction [d : DecidableEq
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   induction hn : windowComponentRank X rows using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hdone : ∀ i ∈ rows, Nat.card (ConnectedComponents (X i).space) = 1
     · exact ⟨X,
         { source := hX

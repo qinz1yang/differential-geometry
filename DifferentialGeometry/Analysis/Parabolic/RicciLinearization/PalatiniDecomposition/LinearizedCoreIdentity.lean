@@ -50,7 +50,7 @@ private local instance LinearizedCoreIdentity.tensorRSNormedAddCommGroupOfRieman
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => Tensor0SBundle.TensorRSSpace r s I y) x
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in

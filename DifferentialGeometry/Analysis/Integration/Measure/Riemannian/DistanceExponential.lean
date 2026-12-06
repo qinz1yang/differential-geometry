@@ -69,7 +69,7 @@ theorem radial_lintegral_le_inner_add_annuli
     _ ≤ (∫⁻ x in {x | d x < r}, f x ∂mu) + ∫⁻ x in ⋃ j, A j, f x ∂mu :=
       lintegral_union_le f _ _
     _ ≤ inner * mu {x | d x < r} + ∑' j, annular j * mu (A j) :=
-      add_le_add hfirst ((lintegral_iUnion_le A f).trans (ENNReal.tsum_le_tsum hshell))
+      add_le_add hfirst ((lintegral_iUnion_le A f).trans (tsum_le_tsum hshell))
 
 theorem gaussian_lintegral_le_inner_add_cubic_tail
     {X : Type*} [MeasurableSpace X] (mu : Measure X) (d ell : X → ℝ)
@@ -164,7 +164,7 @@ theorem lintegral_exp_neg_mul_dist_lt_top_of_exponential_ball_growth
     (Real.summable_exp_nat_mul_iff.mpr (sub_neg.mpr hdecay)).tsum_ofReal_lt_top
   refine hbound.trans_lt (ENNReal.add_lt_top.2 ⟨?_, ?_⟩)
   · exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hinner
-  · refine (ENNReal.tsum_le_tsum hterm).trans_lt ?_
+  · refine (tsum_le_tsum hterm).trans_lt ?_
     rw [ENNReal.tsum_mul_left]
     exact ENNReal.mul_lt_top
       (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC) ENNReal.ofReal_lt_top) hsum

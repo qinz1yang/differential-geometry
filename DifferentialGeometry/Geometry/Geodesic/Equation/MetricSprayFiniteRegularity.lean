@@ -72,7 +72,7 @@ theorem metricSpray_contDiffOn_succ
   have hdiag : ContDiffOn ℝ n
       (fun z : E × E => raisedKoszulOp (g z.1) (fderiv ℝ g z.1) z.2 z.2)
       (U ×ˢ Set.univ) :=
-    ((hR.comp contDiffOn_fst (fun z hz => hz.1)).clm_apply
+    ((hR.comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd
   exact contDiffOn_snd.prodMk hdiag.neg
 

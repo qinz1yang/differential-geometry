@@ -31,7 +31,7 @@ theorem exists_smooth_bilinear_normalized_eigenpair
     ∃ V : Set P, IsOpen V ∧ p₀ ∈ V ∧ V ⊆ U ∧
       ∃ (μ : P → ℝ) (w : P → E), ContDiffOn ℝ ∞ μ V ∧ ContDiffOn ℝ ∞ w V ∧
         μ p₀ = μ₀ ∧ w p₀ = w₀ ∧ ∀ p ∈ V, B p (w p) (w p) = 1 ∧ A p (w p) = μ p • w p := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let f : P × (ℝ × E) → ℝ × E := fun q ↦
     ((B q.1 q.2.2 q.2.2 - 1) / 2, A q.1 q.2.2 - q.2.1 • q.2.2)
   let q₀ : P × (ℝ × E) := (p₀, μ₀, w₀)
@@ -67,7 +67,7 @@ theorem exists_smooth_bilinear_normalized_eigenpair
   have hVo : IsOpen V := hU.inter (e.open_target.preimage (continuous_id.prodMk continuous_const))
   let s : P → ℝ × E := fun p ↦ (e.symm (p, 0)).2
   have hs : ContDiffOn ℝ ∞ s V :=
-    (hei.comp (contDiffOn_id.prodMk contDiffOn_const) (fun _ h ↦ h.2)).snd
+    (hei.comp (contDiffOn_id.prodMk contDiffOn_const) (fun _ h ↦ by exact h.2)).snd
   have hs₀ : s p₀ = (μ₀, w₀) := by
     change (e.symm (p₀, 0)).2 = (μ₀, w₀)
     rw [← heval, e.left_inv he₀]

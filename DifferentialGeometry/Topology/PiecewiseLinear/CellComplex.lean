@@ -261,7 +261,7 @@ theorem eq_zero_of_sum_smul_eq_zero {d : Finset (ι → SignType)} (hd : IsCellF
     obtain ⟨k, hk₀, hk₁⟩ := exists_ne_zero_of_signLE_ne (htop₀ s₁ (Finset.mem_of_mem_erase hs₁))
       (Finset.ne_of_mem_erase hs₁)
     have hl : ∀ q : E, (l k).linear q = l k q - l k 0 := fun q => by
-      have h := (l k).linearMap_vsub q 0
+      have h := (l k).linear_apply_vsub q 0
       rwa [vsub_eq_sub, sub_zero, vsub_eq_sub] at h
     have hlin : ∑ σ ∈ S, m σ * l k (c.point σ) = 0 := by
       have h := congrArg (l k).linear hsmulS

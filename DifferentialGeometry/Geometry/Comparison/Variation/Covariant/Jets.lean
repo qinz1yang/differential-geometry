@@ -782,7 +782,7 @@ theorem innerJet_deriv
     exact hWjJoint.comp hincl
   have hγ : ContMDiff (modelWithCornersSelf Real Real) I ∞ γ := by
     intro r
-    exact (Bundle.contMDiffAt_totalSpace.mp hVi.contMDiffAt).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hVi.contMDiffAt).1
   have hVidiff := CovariantDerivativeAlong.chartRep_diff
     (I := I) γ Vi hVi s
   have hWjdiff := CovariantDerivativeAlong.chartRep_diff

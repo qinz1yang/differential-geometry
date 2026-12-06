@@ -128,7 +128,7 @@ theorem hasDerivAt_integral_quadratic_form
     have hh := HasDerivAt.sum (u := Finset.univ) (fun (j : ι) _ =>
       hasDerivAt_quadraticVariation A (u x) (φ x) (v j x) (w j x) t
         ((hA.contDiffAt (hV.mem_nhds (hbu x hx t ht).1)).differentiableAt (by norm_num)))
-    convert hh using 1; try rfl
+    convert hh using 1
     funext s
     simp only [f, U, W, Finset.sum_apply]
   have hnear : Metric.ball (0 : ℝ) δ ∈ 𝓝 (0 : ℝ) := Metric.ball_mem_nhds 0 hδ

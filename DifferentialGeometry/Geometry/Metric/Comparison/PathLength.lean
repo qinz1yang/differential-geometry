@@ -34,7 +34,7 @@ theorem edist_comp_le_of_path_length_le
     edist (F x) (F y) ≤ K * edist x y := by
   rw [IsRiemannianManifold.out (I := I) (F x) (F y)]
   rw [IsRiemannianManifold.out (I := I) x y]
-  conv_rhs => rw [riemannianEDist]
+  conv_rhs => rw [riemannianEDist_def]
   rw [ENNReal.mul_iInf_of_ne hK0 hKtop]
   refine le_iInf ?_
   intro γ
@@ -45,7 +45,7 @@ theorem edist_comp_le_of_path_length_le
   have htarget :
       riemannianEDist I (F x) (F y) ≤
         ∫⁻ t, ‖mfderiv% η t 1‖ₑ := by
-    rw [riemannianEDist]
+    rw [riemannianEDist_def]
     exact (iInf_le _ η).trans (iInf_le _ hη)
   exact htarget.trans hlen
 

@@ -76,7 +76,7 @@ theorem iter_step (g : SmoothRiemannianMetric I M) (s : ℕ)
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
           (fun q => Tensor0SSpace s I q))) W)
     {y : E} (hy : y ∈ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (j k : ℕ) :
-    haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     let V := (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W
     let F : (j : ℕ) → E → Tensor0SModel (s + j) ℝ E := fun j =>
       tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j)
@@ -86,7 +86,7 @@ theorem iter_step (g : SmoothRiemannianMetric I M) (s : ℕ)
         ‖iteratedFDerivWithin ℝ (k - i) (F j) V y‖
     ‖iteratedFDerivWithin ℝ (k + 1) (F j) V y‖ ≤ ‖iteratedFDerivWithin ℝ k (F (j + 1)) V y‖ + R ∧
       ‖iteratedFDerivWithin ℝ k (F (j + 1)) V y‖ ≤ ‖iteratedFDerivWithin ℝ (k + 1) (F j) V y‖ + R := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro V F Γ R
   have hV : IsOpen V := isOpen_chartSet c hW
   have hU : UniqueDiffOn ℝ V := hV.uniqueDiffOn
@@ -160,7 +160,7 @@ theorem chartCovModel_within (g : SmoothRiemannianMetric I M) (c : M) {W : Set M
     obtain ⟨C₁, hC₁, h₁⟩ := ih j
     obtain ⟨C₂, hC₂, h₂⟩ := ih (j + 1)
     obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound g c hK (fun y hy => (hKW hy).1) k
-    have : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     set b := ‖corrBilin (E := E) (s + j)‖
     refine ⟨C₁ + C₂ + b * MΓ * C₁ * 2 ^ k, by positivity, fun T hT y hy k' hk' => ?_⟩
     set N : ℕ → ℝ := fun n => ‖tensor0SModelInChart (s + n) c
@@ -266,7 +266,7 @@ theorem chartCovModelRev_within (g : SmoothRiemannianMetric I M) (c : M) {W : Se
     intro k
     choose Cf hCf0 hCf using ih
     obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound g c hK (fun y hy => (hKW hy).1) k
-    have : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     set b := ‖corrBilin (E := E) (s + j)‖
     set A := ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * Cf (k - i)
     have hA0 : 0 ≤ A := Finset.sum_nonneg (fun i _ => mul_nonneg (by positivity) (hCf0 _))

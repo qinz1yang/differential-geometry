@@ -17,7 +17,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Filter.AtTopBot.Basic
@@ -65,7 +65,7 @@ theorem solution_metricCovDerivNorm_continuousAt_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {t : ℝ} (ht : t ∈ D.regular) (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
     ContinuousAt (fun s => metricCovDerivNorm q (S.base.metric s) R x) t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   classical
@@ -102,7 +102,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
     (slots : Fin (q + 2) → Fin (Module.finrank ℝ E)) :
     ContinuousWithinAt
       (fun t => component0S basis (metricCovDeriv (S.base.metric t) R q x) slots) (Iic b) b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I

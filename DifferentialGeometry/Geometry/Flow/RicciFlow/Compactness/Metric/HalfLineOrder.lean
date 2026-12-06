@@ -38,7 +38,7 @@ theorem HalfLineMetricConvergenceData.inner_le_of_eventually_source_inner_le
         ((X.term (phi (co.φ k))).S.base.metric t).inner y w w)
     (x : P.M) (v : TangentSpace I x) :
     (co.gInf s).inner x v v ≤ (co.gInf t).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconv (r : ℝ) (hr : r ≤ 0) :
       Tendsto (fun k => (gSeqExt Phi R bf hsrc htgt (co.φ k) r).inner x v v)
         atTop (𝓝 ((co.gInf r).inner x v v)) := by

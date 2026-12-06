@@ -1338,7 +1338,7 @@ private theorem reconstructedFiniteOrderIter_rawChartComponent_jointContMDiffOn_
     have hchart : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) (k : ℕ)
         (fun p : M × ℝ => extChartAt I α p.1) (U ×ˢ Set.Icc (0 : ℝ) T) :=
       ((contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).comp contMDiffOn_fst
-        (fun p hp => hU_source hp.1)).of_le (by exact_mod_cast le_top)
+        (fun p hp => by exact hU_source hp.1)).of_le (by exact_mod_cast le_top)
     exact (toEuclidean (E := E)).toContinuousLinearMap.contMDiff.comp_contMDiffOn hchart
   have hmaps : Set.MapsTo f (U ×ˢ Set.Icc (0 : ℝ) T) (Set.Icc (0 : ℝ) T ×ˢ R) := by
     rintro ⟨x, t⟩ ⟨hx, ht⟩

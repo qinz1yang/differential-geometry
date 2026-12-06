@@ -240,10 +240,10 @@ theorem contMDiffOn_heatParametrix
   apply ContMDiffOn.mul
   · apply contMDiffOn_const.mul
     apply Real.contDiff_exp.contMDiff.comp_contMDiffOn
-    exact ((contMDiffOn_branchEnergy B).mono (fun _ h => h.1)).neg.div_const (2 * t)
+    exact ((contMDiffOn_branchEnergy B).mono (fun _ h => by exact h.1)).neg.div_const (2 * t)
   · intro q hq
     exact ContMDiffWithinAt.sum fun k _ => contMDiffWithinAt_const.mul
-      ((contMDiffOn_heatParametrixCoefficient g p k).mono (fun _ h => h.2) q hq)
+      ((contMDiffOn_heatParametrixCoefficient g p k).mono (fun _ h => by exact h.2) q hq)
 
 private theorem laplacian_heatParametrix_scalar
     (t L R V D A : ℝ) (ht0 : t ≠ 0) :

@@ -32,7 +32,7 @@ theorem continuousOn_metric_mfderiv_norm (g : SmoothRiemannianMetric 𝓘(ℝ, E
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, V)).symm.continuous
   have hcont : ContinuousOn (fun p : V × V =>
       TotalSpace.mk' E (f p.1) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) f p.1 p.2)) (U ×ˢ univ) := by
-    apply (htf.comp hv.continuousOn (fun p hp => hp.1)).congr
+    apply (htf.comp hv.continuousOn (fun p hp => by exact hp.1)).congr
     intro p hp
     dsimp only [Function.comp_apply, tangentMapWithin]
     rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]

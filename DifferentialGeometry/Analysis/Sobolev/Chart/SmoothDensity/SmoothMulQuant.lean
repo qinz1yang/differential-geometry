@@ -228,8 +228,9 @@ theorem wkpNormChart_smooth_mul_le
   intro u hu
   unfold wkpNormChart
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum ?_
+  refine tsum_le_tsum ?_
   intro α
+  beta_reduce
   by_cases hαS : α ∈ S
   · calc DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) k p

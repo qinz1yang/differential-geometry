@@ -38,11 +38,13 @@ theorem torusMapMatrix_torusFst : torusMapMatrix torusFst = !![1, 0; 0, 0] := by
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map torusFst torusBase g) =
         FundamentalGroup.map ContinuousMap.fst torusBase g := by
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map torusFst torusBase g) = 1 := by
     refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) torusBase g)
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2' : fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.snd torusBase
@@ -68,11 +70,13 @@ theorem torusMapMatrix_torusSwap : torusMapMatrix torusSwap = !![0, 1; 1, 0] := 
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map torusSwap torusBase g) =
         FundamentalGroup.map ContinuousMap.snd torusBase g := by
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map torusSwap torusBase g) =
         FundamentalGroup.map ContinuousMap.fst torusBase g := by
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   rw [toAdd_torusCoordinates (FundamentalGroup.map torusSwap torusBase g),

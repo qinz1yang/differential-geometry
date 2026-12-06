@@ -125,7 +125,7 @@ theorem sides_of_cylinder {B X : Type*} [TopologicalSpace B] [ConnectedSpace B]
   let D : Set X := f '' (univ ×ˢ {t : T | 0 < t.val})
   have hnegative : IsConnected {t : T | t.val < 0} := by
     refine ⟨⟨⟨-ε / 2, by constructor <;> linarith⟩, by dsimp; linarith⟩, ?_⟩
-    apply (Topology.IsInducing.subtypeVal :
+    apply (Topology.IsEmbedding.subtypeVal.isInducing :
       _root_.Topology.IsInducing (Subtype.val : T → ℝ)).isPreconnected_image.mp
     have himage : Subtype.val '' {t : T | t.val < 0} = Ioo (-ε) 0 := by
       ext t
@@ -137,7 +137,7 @@ theorem sides_of_cylinder {B X : Type*} [TopologicalSpace B] [ConnectedSpace B]
     exact himage.symm ▸ isPreconnected_Ioo
   have hpositive : IsConnected {t : T | 0 < t.val} := by
     refine ⟨⟨⟨ε / 2, by constructor <;> linarith⟩, by dsimp; linarith⟩, ?_⟩
-    apply (Topology.IsInducing.subtypeVal :
+    apply (Topology.IsEmbedding.subtypeVal.isInducing :
       _root_.Topology.IsInducing (Subtype.val : T → ℝ)).isPreconnected_image.mp
     have himage : Subtype.val '' {t : T | 0 < t.val} = Ioo 0 ε := by
       ext t

@@ -11,8 +11,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import all Mathlib.Order.Notation
@@ -122,7 +122,7 @@ theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
     (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
     (leviCivitaConnection (S.family.metric b))
   let hcovsmooth : ContMDiffCovariantDerivative cov ∞ := by
-    let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+    let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     have hiinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
         (fun y => TotalSpace.mk' (E →L[ℝ] F) y ((ι b) y).symm.toContinuousLinearMap) := by
       simpa only [ContinuousLinearMap.inverse_equiv] using

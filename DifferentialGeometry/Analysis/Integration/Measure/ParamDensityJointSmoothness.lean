@@ -38,16 +38,16 @@ theorem contMDiffAt_paramGramMatrix_joint
         (fun p : P × E => (⟨Φ p.1 p.2,
           mfderiv 𝓘(ℝ, E) I (Φ p.1) p.2 (chartModelBasis E i)⟩ : TangentBundle I M)) p₀ :=
     hΦ.partial_mfderiv_apply (by
-      rw [contMDiffAt_totalSpace]
+      rw [contMDiffAt_totalSpace_iff]
       exact ⟨contMDiffAt_snd, by simpa using contMDiffAt_const⟩) le_rfl
-  refine contMDiffAt_pi_space.mpr fun i => contMDiffAt_pi_space.mpr fun j => ?_
+  refine contMDiffAt_pi_module_iff.mpr fun i => contMDiffAt_pi_module_iff.mpr fun j => ?_
   have hinner : ContMDiffAt (IP.prod 𝓘(ℝ, E)) (I.prod 𝓘(ℝ, ℝ)) n
       (fun p : P × E => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (Φ p.1 p.2)
         (g.inner (Φ p.1 p.2)
           (mfderiv 𝓘(ℝ, E) I (Φ p.1) p.2 (chartModelBasis E i))
           (mfderiv 𝓘(ℝ, E) I (Φ p.1) p.2 (chartModelBasis E j)))) p₀ :=
     hg.clm_bundle_apply₂ (hv i) (hv j)
-  have hvalue := (contMDiffAt_totalSpace.mp hinner).2
+  have hvalue := (contMDiffAt_totalSpace_iff.mp hinner).2
   simpa only [paramGramMatrix_apply, Bundle.Trivial.fiberBundle_trivializationAt',
     Bundle.Trivial.trivialization_apply] using hvalue
 

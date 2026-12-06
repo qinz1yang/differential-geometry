@@ -1043,7 +1043,7 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (S.base.metric q.1) q.2⟩)
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply continuousOn_of_locally_continuousOn
   intro q _
   let : NeZero (Module.finrank ℝ E) := by
@@ -1089,7 +1089,7 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_time
       ⟨S.base.rm04 t x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) x⟩)
       (Set.Icc 0 T) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : NeZero (Module.finrank ℝ E) := by
     have heq := ((trivializationAt E (TangentSpace I) x).linearEquivAt ℝ x
       (mem_baseSet_trivializationAt E (TangentSpace I) x)).finrank_eq
@@ -1142,7 +1142,7 @@ theorem curvatureOperatorImageAt_finrank_le_at_terminal
         (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) ≤ q) :
     Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric T) x
       (metricAlgebraicCurvatureTensorAt (S.base.metric T) x)) ≤ q := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     have heq := ((trivializationAt E (TangentSpace I) x).linearEquivAt ℝ x
       (mem_baseSet_trivializationAt E (TangentSpace I) x)).finrank_eq

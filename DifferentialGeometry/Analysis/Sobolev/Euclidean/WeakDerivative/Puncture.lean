@@ -94,7 +94,6 @@ private theorem puncture_integral_eq_zero_prod
     exact Filter.Eventually.of_forall fun _ => Measure.ae_ne volume 0
   have hcomplement : Uᶜ =ᵐ[volume] L := by
     filter_upwards [haxis] with p hp
-    apply propext
     simp only [U, L, mem_compl_iff, mem_prod, mem_univ, true_and, mem_Ioi,
       mem_Iio, not_lt]
     exact le_iff_lt_or_eq.trans (or_iff_left hp)

@@ -131,7 +131,7 @@ theorem metricCPConvergenceOn_of_uniform_approximation_of_lipschitz
     {t : ℕ → A} {a : A} (ht : ∀ᶠ i in atTop, t i ∈ U) (ha : a ∈ U)
     (hlim : Tendsto t atTop (𝓝 a)) :
     MetricCPConvergenceOn K p (fun i => G i (t i)) (g a) R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro ε hε
   obtain ⟨N, hN⟩ := hconv (ε / 3) (by positivity)
   obtain ⟨N', hN'⟩ := Metric.tendsto_atTop.mp hlim (ε / (3 * (L + 1))) (by positivity)
@@ -161,7 +161,7 @@ theorem metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
       ∀ q : ℕ, q ≤ p → ∀ x ∈ K,
         metricDerivNorm q (G i s) (G i t) R x ≤ L * |s - t|) :
     MetricCPConvergenceOn K p (fun i => G i (time i)) (g b) R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro ε hε
   let δ := ε / (3 * (2 * L + L' + 1))
   have hden : 0 < 3 * (2 * L + L' + 1) := by positivity

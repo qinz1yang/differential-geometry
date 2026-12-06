@@ -10,7 +10,7 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
@@ -51,7 +51,7 @@ theorem exists_metric_covariant_derivative_bounds_from_terminal_values_of_local_
         metricCovDerivNorm q (gSeq i b) gRef x ≤ A q) →
       ∀ q, 1 ≤ q → q ≤ N → ∀ i, ∀ t ∈ Icc c b, ∀ x ∈ U,
         metricCovDerivNorm q (gSeq i t) gRef x ≤ C q := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, hbound⟩ :=
     exists_metric_covariant_derivative_bounds_from_terminal_values_of_evolution
       (c := c) (b := b) gRef U U.isOpen N B hB K hK A hA

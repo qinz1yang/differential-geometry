@@ -372,7 +372,7 @@ private lemma lintegral_ofReal_mul_sq_le_of_eLpNorm_le
   have h_fun : (fun x => ENNReal.ofReal (A * (f x) ^ 2)) =
       (fun x => ENNReal.ofReal A * (‖f x‖ₑ : ℝ≥0∞) ^ 2) := by
     funext x
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
       sq_abs, ENNReal.ofReal_mul hA]
   rw [h_fun, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   calc ENNReal.ofReal A * (∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ)
@@ -411,7 +411,7 @@ private lemma eLpNorm_sqrt_sq_le_of_three_atoms
   have hptenn : ∀ x, (‖Real.sqrt (t x)‖ₑ : ℝ≥0∞) ^ 2 ≤
       f1 x + f2 x + f3 x := by
     intro x
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
       sq_abs, Real.sq_sqrt (ht x)]
     have h1 : 0 ≤ A * (f x) ^ 2 := mul_nonneg hA (sq_nonneg _)
     have h2 : 0 ≤ B * (h x) ^ 2 := mul_nonneg hB (sq_nonneg _)
@@ -626,10 +626,10 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     rw [h_l2_eq]
     exact SmoothCcTensorH1.l2NormSq_le_h1NormSq S
   have h_G4_S : eLpNorm rawInd 2 μ ≤ ENNReal.ofReal C₄ * ENNReal.ofReal ‖S‖ := by
-    rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm, ← ofReal_norm])]
+    rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm, ← ofReal_norm])]
     exact h_G4 S Idx Jdx
   have h_G2_S : eLpNorm h2 2 μ ≤ ENNReal.ofReal C₂ * ENNReal.ofReal ‖S‖ := by
-    rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm, ← ofReal_norm])]
+    rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm, ← ofReal_norm])]
     exact h_G2 S
   have h_sq_bound : (eLpNorm TinnerSqrt 2 μ) ^ 2 ≤
       ENNReal.ofReal (C_sq * ‖S‖ ^ 2) := by
@@ -648,7 +648,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     rw [Real.sqrt_mul hC_sq_nn, pow_two, Real.sqrt_mul_self hS_nn]
   rw [h_sqrt_fact, ENNReal.ofReal_mul hC_nn,
     show ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) from
-      (show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm, ← ofReal_norm])).symm]
+      (show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm, ← ofReal_norm])).symm]
 
 end TensorSpectral
 end Parabolic

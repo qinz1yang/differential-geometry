@@ -134,10 +134,10 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Module.Connected
 import all Mathlib.Analysis.Normed.Module.RCLike.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.Complex.FiniteDimensional

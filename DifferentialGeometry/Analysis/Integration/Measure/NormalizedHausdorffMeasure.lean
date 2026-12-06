@@ -37,7 +37,7 @@ theorem normalizedHausdorffMeasure_image_le
     normalizedHausdorffMeasure n (f '' s) ≤ (K : ℝ≥0∞) ^ n * normalizedHausdorffMeasure n s := by
   have h := hf.hausdorffMeasure_image_le (show (0 : ℝ) ≤ n by positivity)
   simp only [ENNReal.rpow_natCast] at h
-  simp only [normalizedHausdorffMeasure, Measure.smul_apply]
+  simp only [normalizedHausdorffMeasure, smul_apply]
   exact (mul_le_mul_right h _).trans_eq (mul_left_comm _ _ _)
 
 theorem volume_euclidean_coordinate_cube (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) (r : ℝ) :

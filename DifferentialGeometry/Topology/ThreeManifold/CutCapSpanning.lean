@@ -322,7 +322,7 @@ private noncomputable def piAppendMulEquiv (Φ : ConnectedClosedOrientedManifold
 
 theorem abelianization_fundamentalGroup_of_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :
-    Nonempty (Abelianization (FundamentalGroup S.Carrier (chosenPoint S)) ≃*
+    Nonempty (Group.Abelianization (FundamentalGroup S.Carrier (chosenPoint S)) ≃*
       Multiplicative ℤ) := by
   obtain ⟨f, -⟩ := hS
   have hh : S.Carrier ≃ₜ sphereTwoTimesCircleLift.Carrier :=
@@ -340,32 +340,32 @@ theorem abelianization_fundamentalGroup_of_isSphereTwoTimesCircleFactor
 private noncomputable def replicatePiMulEquiv
     (S : ConnectedClosedOrientedManifold.{u} 3) (b : ℕ) :
     (∀ j : Fin (List.replicate b S).length,
-        Abelianization (FundamentalGroup ((List.replicate b S).get j).Carrier
+        Group.Abelianization (FundamentalGroup ((List.replicate b S).get j).Carrier
           (chosenPoint ((List.replicate b S).get j)))) ≃*
-      (Fin b → Abelianization (FundamentalGroup S.Carrier (chosenPoint S))) :=
+      (Fin b → Group.Abelianization (FundamentalGroup S.Carrier (chosenPoint S))) :=
   (MulEquiv.piCongrRight fun j =>
       castMulEquiv
         (Φ := fun M : ConnectedClosedOrientedManifold.{u} 3 =>
-          Abelianization (FundamentalGroup M.Carrier (chosenPoint M))) (by
+          Group.Abelianization (FundamentalGroup M.Carrier (chosenPoint M))) (by
         rw [List.get_eq_getElem]
         exact List.getElem_replicate j.isLt)).trans
     (constPiReindexMulEquiv (List.length_replicate (a := S) (n := b))
-      (Abelianization (FundamentalGroup S.Carrier (chosenPoint S))))
+      (Group.Abelianization (FundamentalGroup S.Carrier (chosenPoint S))))
 
 theorem abelianization_fundamentalGroup_finiteConnectedSum_append_replicate
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
     (S : ConnectedClosedOrientedManifold.{u} 3) (hS : isSphereTwoTimesCircleFactor S) (b : ℕ) :
-    Nonempty (Abelianization (FundamentalGroup
+    Nonempty (Group.Abelianization (FundamentalGroup
         (finiteConnectedSum (L ++ List.replicate b S)).Carrier
         (chosenPoint (finiteConnectedSum (L ++ List.replicate b S)))) ≃*
-      Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
+      Group.Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
         (chosenPoint (finiteConnectedSum L))) × (Fin b → Multiplicative ℤ)) := by
   have hfree := (abelianization_fundamentalGroup_finiteConnectedSum_freeProduct
       (L ++ List.replicate b S)
       (fun i => chosenPoint ((L ++ List.replicate b S).get i))
       (chosenPoint (finiteConnectedSum (L ++ List.replicate b S)))).some
   have hsplit := piAppendMulEquiv (fun M : ConnectedClosedOrientedManifold.{u} 3 =>
-      Abelianization (FundamentalGroup M.Carrier (chosenPoint M))) L (List.replicate b S)
+      Group.Abelianization (FundamentalGroup M.Carrier (chosenPoint M))) L (List.replicate b S)
   have hleft := (abelianization_fundamentalGroup_finiteConnectedSum_freeProduct L
       (fun i => chosenPoint (L.get i)) (chosenPoint (finiteConnectedSum L))).some.symm
   have hrep := replicatePiMulEquiv S b
@@ -373,34 +373,34 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_append_replicate
     (abelianization_fundamentalGroup_of_isSphereTwoTimesCircleFactor hS).some
   exact ⟨hfree.trans (hsplit.trans ((MulEquiv.prodCongr hleft hrep).trans
     (MulEquiv.prodCongr
-      (MulEquiv.refl (Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
+      (MulEquiv.refl (Group.Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier
         (chosenPoint (finiteConnectedSum L))))) hSiso)))⟩
 
 theorem moduleFinite_abelianizationFundamentalGroup_standardThreeSphereLift
     (p : standardThreeSphereLift.{u}.Carrier) :
-    Module.Finite ℤ (Additive (Abelianization
+    Module.Finite ℤ (Additive (Group.Abelianization
       (FundamentalGroup standardThreeSphereLift.{u}.Carrier p))) := by
   have hsc : SimplyConnectedSpace standardThreeSphereLift.{u}.Carrier :=
     (Homeomorph.ulift (X := SphereThree)).toHomotopyEquiv.simplyConnectedSpace
-  have hsub : Subsingleton (Abelianization
+  have hsub : Subsingleton (Group.Abelianization
       (FundamentalGroup standardThreeSphereLift.{u}.Carrier p)) :=
-    (show Function.Surjective (Abelianization.of :
+    (show Function.Surjective (Group.Abelianization.of :
         FundamentalGroup standardThreeSphereLift.{u}.Carrier p → _) from
       Quot.mk_surjective).subsingleton
   exact @Module.Finite.of_finite ℤ
-    (Additive (Abelianization (FundamentalGroup standardThreeSphereLift.{u}.Carrier p)))
+    (Additive (Group.Abelianization (FundamentalGroup standardThreeSphereLift.{u}.Carrier p)))
     _ _ _ (@Finite.of_subsingleton _ hsub)
 
 theorem moduleFinite_abelianizationFundamentalGroup_sphereTwoTimesCircleLift
     (p : sphereTwoTimesCircleLift.Carrier) :
-    Module.Finite ℤ (Additive (Abelianization
+    Module.Finite ℤ (Additive (Group.Abelianization
       (FundamentalGroup sphereTwoTimesCircleLift.Carrier p))) := by
-  have h₁ : Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier p) ≃*
-      Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
+  have h₁ : Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier p) ≃*
+      Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
         (chosenPoint sphereTwoTimesCircleLift)) :=
     (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected p
       (chosenPoint sphereTwoTimesCircleLift)).abelianizationCongr
-  have h₂ : Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
+  have h₂ : Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
       (chosenPoint sphereTwoTimesCircleLift)) ≃* Multiplicative ℤ :=
     (abelianization_fundamentalGroup_sphereTwoTimesCircleLift).some
   exact Module.Finite.equiv (AddEquiv.toIntLinearEquiv
@@ -408,28 +408,28 @@ theorem moduleFinite_abelianizationFundamentalGroup_sphereTwoTimesCircleLift
 
 theorem moduleFinite_abelianizationFundamentalGroup_connectedSum_sphereTwoTimesCircleLift
     (p : (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift).Carrier) :
-    Module.Finite ℤ (Additive (Abelianization (FundamentalGroup
+    Module.Finite ℤ (Additive (Group.Abelianization (FundamentalGroup
       (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift).Carrier p))) := by
-  have h₁ : Abelianization (FundamentalGroup
+  have h₁ : Group.Abelianization (FundamentalGroup
         (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift).Carrier p) ≃*
-      Abelianization (FundamentalGroup
+      Group.Abelianization (FundamentalGroup
         (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift).Carrier
         (chosenPoint (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift))) :=
     (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected p
       (chosenPoint (connectedSum sphereTwoTimesCircleLift
         sphereTwoTimesCircleLift))).abelianizationCongr
-  have h₂ : Abelianization (FundamentalGroup
+  have h₂ : Group.Abelianization (FundamentalGroup
         (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift).Carrier
         (chosenPoint (connectedSum sphereTwoTimesCircleLift sphereTwoTimesCircleLift))) ≃*
-      Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
+      Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
           (chosenPoint sphereTwoTimesCircleLift)) ×
-        Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
+        Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
           (chosenPoint sphereTwoTimesCircleLift)) :=
     (abelianization_fundamentalGroup_connectedSum sphereTwoTimesCircleLift
       sphereTwoTimesCircleLift).some
-  have h₃ : Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
+  have h₃ : Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
           (chosenPoint sphereTwoTimesCircleLift)) ×
-        Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
+        Group.Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier
           (chosenPoint sphereTwoTimesCircleLift)) ≃* Multiplicative ℤ × Multiplicative ℤ :=
     (abelianization_fundamentalGroup_sphereTwoTimesCircleLift).some.prodCongr
       (abelianization_fundamentalGroup_sphereTwoTimesCircleLift).some
@@ -438,26 +438,26 @@ theorem moduleFinite_abelianizationFundamentalGroup_connectedSum_sphereTwoTimesC
 
 theorem moduleFinite_abelianizationFundamentalGroup_sphericalSpaceFormQuotient
     (G : SphericalSpaceFormGroup) (p : G.manifold.Carrier) :
-    Module.Finite ℤ (Additive (Abelianization (FundamentalGroup G.manifold.Carrier p))) := by
-  have h : Abelianization (FundamentalGroup G.manifold.Carrier p) ≃*
-      Abelianization G.group := (G.fundamentalGroupManifoldEquiv p).abelianizationCongr
-  have hfs : Finite (Abelianization G.group) :=
-    Finite.of_surjective (fun x : G.group => Abelianization.of x) Quot.mk_surjective
-  have hf : Finite (Abelianization (FundamentalGroup G.manifold.Carrier p)) :=
+    Module.Finite ℤ (Additive (Group.Abelianization (FundamentalGroup G.manifold.Carrier p))) := by
+  have h : Group.Abelianization (FundamentalGroup G.manifold.Carrier p) ≃*
+      Group.Abelianization G.group := (G.fundamentalGroupManifoldEquiv p).abelianizationCongr
+  have hfs : Finite (Group.Abelianization G.group) :=
+    Finite.of_surjective (fun x : G.group => Group.Abelianization.of x) Quot.mk_surjective
+  have hf : Finite (Group.Abelianization (FundamentalGroup G.manifold.Carrier p)) :=
     h.toEquiv.finite_iff.mpr hfs
   exact @Module.Finite.of_finite ℤ
-    (Additive (Abelianization (FundamentalGroup G.manifold.Carrier p))) _ _ _ hf
+    (Additive (Group.Abelianization (FundamentalGroup G.manifold.Carrier p))) _ _ _ hf
 
 def FinitelyGeneratedAbelianizationFundamentalGroupClosedThreeManifold : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3) (p : M.Carrier),
-    Module.Finite ℤ (Additive (Abelianization (FundamentalGroup M.Carrier p)))
+    Module.Finite ℤ (Additive (Group.Abelianization (FundamentalGroup M.Carrier p)))
 
 theorem exists_mulEquiv_abelianization_fundamentalGroup_of_orientedDiffeomorph
     {A B : ConnectedClosedOrientedManifold.{u} 3}
     (h : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph A.toClosedOrientedManifold
       B.toClosedOrientedManifold)) :
-    Nonempty (Abelianization (FundamentalGroup A.Carrier (chosenPoint A)) ≃*
-      Abelianization (FundamentalGroup B.Carrier (chosenPoint B))) := by
+    Nonempty (Group.Abelianization (FundamentalGroup A.Carrier (chosenPoint A)) ≃*
+      Group.Abelianization (FundamentalGroup B.Carrier (chosenPoint B))) := by
   obtain ⟨ρ⟩ := h
   have hh : A.Carrier ≃ₜ B.Carrier := ρ.1.toHomeomorph
   have hx : hh (hh.symm (chosenPoint B)) = chosenPoint B := hh.apply_symm_apply _
@@ -485,13 +485,13 @@ theorem sphericalSummandExponentUnique_of_finitelyGeneratedAbelianizationFundame
     (E.canonicalEnumeration C) S hS b).some
   have hsplitb' := (abelianization_fundamentalGroup_finiteConnectedSum_append_replicate
     (E.canonicalEnumeration C) S hS b').some
-  have hfing : Module.Finite ℤ (Additive (Abelianization (FundamentalGroup
+  have hfing : Module.Finite ℤ (Additive (Group.Abelianization (FundamentalGroup
       (finiteConnectedSum (E.canonicalEnumeration C)).Carrier
       (chosenPoint (finiteConnectedSum (E.canonicalEnumeration C)))))) :=
     hfin (finiteConnectedSum (E.canonicalEnumeration C))
       (chosenPoint (finiteConnectedSum (E.canonicalEnumeration C)))
   exact @DifferentialGeometry.Algebra.Module.nat_eq_of_mulEquiv_prod_fin_multiplicativeInt
-    (Abelianization (FundamentalGroup (finiteConnectedSum (E.canonicalEnumeration C)).Carrier
+    (Group.Abelianization (FundamentalGroup (finiteConnectedSum (E.canonicalEnumeration C)).Carrier
       (chosenPoint (finiteConnectedSum (E.canonicalEnumeration C))))) _ hfing _ _
     (hsplitb.symm.trans (hH.trans hsplitb'))
 

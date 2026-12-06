@@ -258,7 +258,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_prism_localDisk
   have hfin : {f : Finset E3 | f ∈ K.faces ∧ f.card = 2}.Finite :=
     hd.tube.facesFinite.subset fun f hf => hf.1
   set Oth := ⋃ e' ∈ {e' : Finset E3 | e' ∈ K.faces ∧ e'.card = 2 ∧ e' ≠ e}, Ec e' with hOthdef
-  have hOthc : IsClosed Oth := (hfin.subset fun e' he' => ⟨he'.1, he'.2.1⟩).isClosed_biUnion
+  have hOthc : IsClosed Oth := (hfin.subset fun e' he' => by exact ⟨he'.1, he'.2.1⟩).isClosed_biUnion
     fun e' he' => (hd.pseudoCell e' he'.1 he'.2.1).isClosed
   have hyOth : f z ∉ Oth := by
     intro hy

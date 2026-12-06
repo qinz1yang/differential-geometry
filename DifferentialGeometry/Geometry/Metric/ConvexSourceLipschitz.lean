@@ -53,6 +53,6 @@ theorem riemannian_edist_le_on_convex_source
     · simp only [Function.comp_apply, η, ContinuousAffineMap.coe_lineMap_eq, AffineMap.lineMap_apply_one]
   apply hd.trans
   simpa only [sub_zero, ENNReal.ofReal_one, mul_one, ENNReal.coe_mul,
-    ← edist_nndist, ← nndist_eq_nnnorm_sub, edist_comm] using hlen
+    ← edist_nndist, ← nnDist_eq_nnNorm_sub, edist_comm] using hlen
 
 end DifferentialGeometry.Geometry

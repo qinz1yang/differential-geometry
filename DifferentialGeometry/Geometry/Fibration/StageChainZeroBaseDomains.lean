@@ -98,7 +98,7 @@ theorem local_domain (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr
       exact hneg
     have hyint : y ∈ interior (zspDomain P.toLocalChartFamily P.zero k C.E) := by
       rw [mem_interior]
-      exact ⟨_, fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
+      exact ⟨_, fun z hz => by exact ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
     exact hyM (interior_mono (C.zspDomain_subset_zeroUnion k) hyint)
   · intro hpos
     obtain ⟨y, hyw⟩ := honto w hwB
@@ -164,7 +164,7 @@ theorem slim_local_domain (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c c
       C.slimMap q ∈ N ∧
       ∀ w ∈ N ∩ C.slimBs, (w ∈ C.slimC3 ↔ 0 ≤ zspBaseFun P k w) :=
   C.toStageChainWithPlanes.local_domain hεr C.continuous_slimMap
-    (fun w hw => C.toStageChainWithPlanes.slim_onto w hw.1) k
+    (fun w hw => by exact C.toStageChainWithPlanes.slim_onto w hw.1) k
     (fun _ hy => C.toStageChainWithPlanes.whole_fibre hεr 2 k hq hy)
     (C.baseFun_slimMap k)
 
@@ -183,7 +183,7 @@ theorem circle_local_domain (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c
   C.toStageChainWithPlanes.local_domain hεr
     ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection.continuous.comp
       C.toChain.stage_smooth.2.2.continuous)
-    (fun w hw => C.toStageChainWithPlanes.circle_onto w hw.1) k
+    (fun w hw => by exact C.toStageChainWithPlanes.circle_onto w hw.1) k
     (fun _ hy => C.toStageChainWithPlanes.whole_fibre hεr 0 k hq hy)
     (C.toChain.zero_base_function 0 k).1
 

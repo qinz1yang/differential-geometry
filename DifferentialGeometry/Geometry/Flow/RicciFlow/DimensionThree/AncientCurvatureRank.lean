@@ -18,7 +18,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.DedekindDomain.Basic
@@ -123,7 +123,7 @@ private theorem rm04_eq_zero_of_image_finrank_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hzero : Module.finrank ℝ (curvatureOperatorImageAt g x
       (metricAlgebraicCurvatureTensorAt g x)) = 0) : metricRm04At g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero g x hdim
   let _ : FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
@@ -148,7 +148,7 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
     {t : ℝ} (ht : t ≤ T) (x : M) :
     0 < Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
       (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hR (r : ℝ) (hr : r ≤ T) (z : M) :
       metricAlgebraicCurvatureTensorAt (S.base.metric r) z ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=

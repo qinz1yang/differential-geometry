@@ -27,7 +27,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
@@ -198,7 +198,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
             ((eigenSmooth (I := I) (M := M) g i).toSection x) ≤
         C * (1 + Λ) ^ ((mercerSobolevExp (E := E) : ℕ) : ℝ) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let instRB : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
   set k₂ : ℕ := mercerHalfOrder (E := E) with hk₂
@@ -355,7 +355,7 @@ omit [BoundarylessManifold I M] in
 private theorem eigenSmooth_toL2_norm_eq_one (g : SmoothRiemannianMetric I M)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖(eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g)‖ = 1 := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set b :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) (hCompact (I := I) (M := M) g) with hb_def
@@ -375,7 +375,7 @@ private theorem integral_riemannianFiberNormSq_eigenSmooth_eq_one
     ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
         ((eigenSmooth (I := I) (M := M) g i).toSection x)
       ∂riemannianVolumeMeasure I M g = 1 := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hkey := tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
     (I := I) (M := M) g 2 (eigenSmooth (I := I) (M := M) g i)
   have hnorm : tensorL2Norm (I := I) (M := M) g 0 2
@@ -394,7 +394,7 @@ theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
       (Nat.card {i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 |
         1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) ≤
         K * (1 + Λ) ^ ((mercerSobolevExp (E := E) : ℕ) : ℝ) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   obtain ⟨C, hC, hdiag⟩ := eigenProjector_diagonal_le (I := I) (M := M) g

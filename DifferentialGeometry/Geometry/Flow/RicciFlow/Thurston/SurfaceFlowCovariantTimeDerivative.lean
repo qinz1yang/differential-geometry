@@ -75,7 +75,7 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
     HasDerivAt (fun s => covStep (S.family.metric s) r (A s) x (Fin.cons w v))
       (covStep (S.family.metric t) r (Ad t) x (Fin.cons w v) -
         ∑ i, A t x (Function.update v i (leviCivitaVariation S.family.metric t x (v i) w))) t := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
     (n := (⊤ : ℕ∞)) x w
   choose V hV using fun a : Fin r => ContMDiffSection.exists_eq_at (I := I) (F := E)

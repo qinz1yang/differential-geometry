@@ -67,7 +67,7 @@ theorem tubeSeamCollar_source (hκ1 : κ < 1) (hB : tubeBand κ ⊆ φ.source)
     (tubeSeamCollar F Ψ φ hκ).source = signedCollarSource := by
   refine Subset.antisymm (tubeSeamCollar_source_subset F Ψ φ hκ) fun p hp => ?_
   have hs : -1 < p.2 ∧ p.2 < 1 := hp
-  have hb := mem_tubeBand hκ hκ1 p.1 hs.1 hs.2
+  have hb := mem_tubeBand.{u} hκ hκ1 p.1 hs.1 hs.2
   have hpol := fibreExcisionPolar_scale (κ := κ) p
   refine ⟨⟨mem_univ _, ?_, ?_⟩, hp⟩
   · change -2 < 2 * κ * p.2

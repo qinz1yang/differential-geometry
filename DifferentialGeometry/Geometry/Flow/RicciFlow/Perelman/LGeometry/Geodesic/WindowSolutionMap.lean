@@ -69,7 +69,7 @@ theorem exists_lPhaseFlow_of_regular (S : SolutionOn (I := I) (M := M) D)
           HasDerivAt (fun r => Ψ (p, r)) (lPhaseField S T x0 s (Ψ (p, s))) s ∧
             T - s ^ 2 ∈ D.regular ∧ (Ψ (p, s)).1 ∈ interior (extChartAt I x0).target := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Ω : Set (ℝ × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ D.regular ∧ p.2.1 ∈ interior (extChartAt I x0).target}
   have hΩ : IsOpen Ω :=

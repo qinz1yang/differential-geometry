@@ -147,7 +147,7 @@ theorem exists_compact_continuousOn_exhaustion {Y : Type*} [NormedAddCommGroup Y
       MeasurableSet.iUnion fun U ↦ (hO U).measurableSet.diff (hg'm (hb.isOpen U.2).measurableSet)
     have hνB : ν B < ε / 2 :=
       calc ν B ≤ ∑' U, ν (O U \ g' ⁻¹' U) := measure_iUnion_le _
-        _ ≤ ∑' U, (δ U : ℝ≥0∞) := ENNReal.tsum_le_tsum fun U ↦ (hOδ U).le
+        _ ≤ ∑' U, (δ U : ℝ≥0∞) := tsum_le_tsum fun U ↦ (hOδ U).le
         _ < ε / 2 := hδε
     obtain ⟨K, hKAB, hK, hKε⟩ := (hA''m.diff hBm).exists_isCompact_sdiff_lt (μ := ν)
       (measure_ne_top _ _) (ENNReal.half_pos hε).ne'

@@ -116,15 +116,15 @@ theorem CuspEmbedding.ofReal_mul_abs_height_sub_le_pathELength {W : CompactCarri
         (ContinuousLinearMap.contMDiff _).comp_contMDiffOn
           ((𝓡∂ 1).contMDiff.comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn hc))
       exact contMDiffOn_iff_contDiffOn.mp h1
-    have h := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hζ hab
+    have h := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hζ hab
     rw [← restrict_Ioo_eq_restrict_Icc] at h
-    rw [Real.enorm_eq_ofReal_abs] at h
+    rw [Real.eNorm_eq_ofReal_abs] at h
     refine h.trans (setLIntegral_mono' measurableSet_Ioo fun t ht => ?_)
     have hsnd := (hasMFDerivAt_snd (c t)).comp t (hdiff t ht).hasMFDerivAt
     have hderiv := (hasDerivAt_val_zero_of_hasMFDerivAt hsnd).deriv
     change ‖deriv (fun s => (c s).2.val 0) t‖ₑ ≤ _
     rw [show (fun s => (c s).2.val 0) = fun s => ((Prod.snd ∘ c) s).val 0 from rfl, hderiv,
-      Real.enorm_eq_ofReal_abs]
+      Real.eNorm_eq_ofReal_abs]
     rfl
   have hpt : ∀ t ∈ Ioo a b, ENNReal.ofReal (Real.sqrt (1 - δ)) * ENNReal.ofReal |A t| ≤
       ‖mfderiv 𝓘(ℝ, ℝ) W.model (e.toFun ∘ c) t 1‖ₑ := by

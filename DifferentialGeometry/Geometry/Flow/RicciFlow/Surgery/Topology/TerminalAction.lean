@@ -41,7 +41,7 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
@@ -986,10 +986,10 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
     exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_le_on_carrier
       G.flow (by
         apply @IsSolutionOn.smoothMetric
-        all_goals first | exact hManifold | exact G.equation) (by
+        exact G.equation) (by
         constructor
         apply @IsSolutionOn.scalarCont
-        all_goals first | exact hManifold | exact G.equation) T d b (A + V * D) hdb.le
+        exact G.equation) T d b (A + V * D) hdb.le
       (fun n => α (φ (χ₀ n))) (fun n => hαtail (φ (χ₀ n))) univ isCompact_univ
       (fun _ _ _ => mem_univ _) (fun n => huppertail (φ (χ₀ n))) γ' hconvtail htailclock
   have htailbound : lRegularizedAction G.flow T γ' d b ≤ z.2 := by

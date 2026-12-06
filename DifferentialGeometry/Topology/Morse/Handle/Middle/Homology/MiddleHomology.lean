@@ -2835,10 +2835,14 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
       intro x
       rcases lt_or_ge (Real.cos (ρ' * Real.pi)) ((x.down : EuclideanSpace ℝ (Fin (ℓ + 1))) 0) with hx | hx
       · left
-        exact interior_maximal (fun y (hy : Real.cos (ρ' * Real.pi) < _) => hy.le)
+        exact interior_maximal (s := U)
+          (t := {y | Real.cos (ρ' * Real.pi) < (y.down : EuclideanSpace ℝ (Fin (ℓ + 1))) 0})
+          (fun y (hy : Real.cos (ρ' * Real.pi) < _) => hy.le)
           (isOpen_lt continuous_const hcont0) hx
       · right
-        exact interior_maximal (fun y (hy : _ < Real.cos (ρ * Real.pi)) => hy.le)
+        exact interior_maximal (s := V ρ)
+          (t := {y | (y.down : EuclideanSpace ℝ (Fin (ℓ + 1))) 0 < Real.cos (ρ * Real.pi)})
+          (fun y (hy : _ < Real.cos (ρ * Real.pi)) => hy.le)
           (isOpen_lt hcont0 continuous_const) (lt_of_le_of_lt hx hcc)
     have hI3 := excision integerCoefficients hcover ℓ
     have hfac : bm ρ' h' = 𝟙 _ ≫ (homeoHom hh ≫ incl (Sphere.liftedSphere.{u} ℓ) U) := rfl
@@ -3488,7 +3492,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
             ⟨(ULift.up ((2 : ℝ) • x.down.1) : EuclideanSpaceULift.{u} (μ + 1)), hd1.2.1 x.down.2⟩,
             (hd1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
               (fun x => x.down.2)).subtype_mk _⟩,
-          fun x hx => hd1.2.2 hx, by rw [discClass, dite_eq_left hd1]; try rfl, fun y => rfl⟩
+          fun x hx => hd1.2.2 hx, by rw [discClass, dite_eq_left hd1], fun y => rfl⟩
       rw [hφeq, hψeq]
       apply hδinj
       rw [map_zsmul, δnat, δnat, hΓ, map_sub]
@@ -3547,7 +3551,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) => ⟨F x.down.1, hc.2.1 x.down.2⟩,
           (hc.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hc.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc]; try rfl,
+        fun x hx => hc.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc],
         fun x => rfl⟩
     have hs2 : ContinuousOn (fun z => F ((2 : ℝ) • z)) (unitSphere μ) ∧
         MapsTo (fun z => F ((2 : ℝ) • z)) (unitSphere μ) S :=
@@ -3562,7 +3566,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (unitSphere μ) => ⟨F ((2 : ℝ) • x.down.1), hs2.2 x.down.2⟩,
           (hs2.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        by rw [sphereClass, dite_eq_left hs2]; try rfl, fun x => rfl⟩
+        by rw [sphereClass, dite_eq_left hs2], fun x => rfl⟩
     obtain ⟨G₁, hG₁eq, hG₁def⟩ : ∃ G₁ : Sphere.liftedSphere.{u} μ ⟶ TopCat.of ↥S,
         sphereClass S T F gS =
           (singularHomologyMap integerCoefficients G₁ μ ≫ relπ integerCoefficients (TopCat.of ↥S) (Subtype.val ⁻¹' T) μ) gS ∧
@@ -3570,7 +3574,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (unitSphere μ) => ⟨F x.down.1, hs1.2 x.down.2⟩,
           (hs1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        by rw [sphereClass, dite_eq_left hs1]; try rfl, fun x => rfl⟩
+        by rw [sphereClass, dite_eq_left hs1], fun x => rfl⟩
     let ρ : TopCat.of ↥(Subtype.val ⁻¹' S : Set ↥W) ⟶ TopCat.of ↥S :=
       TopCat.ofHom ⟨fun x => (⟨x.1.1, x.2⟩ : ↥S),
         (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
@@ -3800,7 +3804,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) => ⟨F x.down.1, hcA.2.1 x.down.2⟩,
           (hcA.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hcA.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hcA]; try rfl,
+        fun x hx => hcA.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hcA],
         fun x => rfl⟩
     obtain ⟨ψ, hψ, hψeq, hψdef⟩ : ∃ (ψ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶ TopCat.of ↥B)
         (hψ : MapsTo ψ (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' (B \ C))),
@@ -3809,7 +3813,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (Disk (μ + 1)) => ⟨F (z₀ + r • x.down.1), hdA.2.1 x.down.2⟩,
           (hdA.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hdA.2.2 hx, by rw [discClass, dite_eq_left hdA]; try rfl, fun y => rfl⟩
+        fun x hx => hdA.2.2 hx, by rw [discClass, dite_eq_left hdA], fun y => rfl⟩
     have hφP : MapsTo φ P (Subtype.val ⁻¹' (B \ C)) := by
       intro x hx
       refine ⟨(φ x).2, fun hxC => hx ?_⟩

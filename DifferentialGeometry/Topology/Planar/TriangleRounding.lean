@@ -717,11 +717,11 @@ private theorem exists_triangle_carrier_eq_of_closure_inside_eq_convexHull
     have hc := congrArg (b.coord 2).linear ht
     have hc₂ : (b.coord 2).linear (b 2 - b 0) = 1 := by
       calc
-        _ = b.coord 2 (b 2) - b.coord 2 (b 0) := (b.coord 2).linearMap_vsub _ _
+        _ = b.coord 2 (b 2) - b.coord 2 (b 0) := (b.coord 2).linear_apply_vsub _ _
         _ = 1 := by norm_num [b.coord_apply, Fin.ext_iff]
     have hc₁ : (b.coord 2).linear (b 1 - b 0) = 0 := by
       calc
-        _ = b.coord 2 (b 1) - b.coord 2 (b 0) := (b.coord 2).linearMap_vsub _ _
+        _ = b.coord 2 (b 1) - b.coord 2 (b 0) := (b.coord 2).linear_apply_vsub _ _
         _ = 0 := by norm_num [b.coord_apply, Fin.ext_iff]
     rw [map_smul, hc₂, hc₁, smul_zero] at hc
     exact one_ne_zero hc

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.MetricSpace.Completion
 
 public section

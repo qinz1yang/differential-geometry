@@ -293,7 +293,7 @@ theorem exists_positive_surface_global_product_on_closed_past_of_curvatureOperat
               (∀ t ≤ T, ∀ y : N, 0 < G.scalar t y) ∧
               ∀ t ≤ T, Diffeomorph.pullbackMetricCross (S.family.metric t) Phi =
                 (G.family.metric t).prod (euclideanMetric (E := ℝ)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] MorseModel 3 :=
     (Module.finBasisOfFinrankEq ℝ E hdim).equivFun.toContinuousLinearEquiv
   let J := I.transContinuousLinearEquiv e

@@ -43,7 +43,7 @@ theorem graph_jet_integral_smooth
   let Ω : Set (ℂ × ℝ) := (O ×ˢ univ) ∩ K ⁻¹' D
   have hK : ContDiffOn ℝ ∞ K (O ×ˢ univ) :=
     contDiffOn_fst.prodMk (((contDiffOn_const.sub contDiffOn_snd).smul
-      (hJ₂.comp contDiffOn_fst (fun _ h => h.1))).add
+      (hJ₂.comp contDiffOn_fst Set.mapsTo_fst_prod)).add
       (contDiffOn_snd.smul (hJ₁.comp contDiffOn_fst (fun _ h => h.1))))
   have hΩ : IsOpen Ω := hK.continuousOn.isOpen_inter_preimage
     (hO.prod isOpen_univ) hD

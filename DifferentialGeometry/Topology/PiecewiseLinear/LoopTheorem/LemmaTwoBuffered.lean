@@ -542,8 +542,9 @@ theorem fundamentalGroupChangeBasepoint_loopRepresentativeAlong
   let b : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y := ⟦β⟧
   let c : FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk z := ⟦q⟧
   let g : FundamentalGroup X z := basedCircleFundamentalGroupClass γ
-  change (b ≫ ((c ≫ g) ≫ Groupoid.inv c)) ≫ Groupoid.inv b =
-    ((b ≫ c) ≫ g) ≫ Groupoid.inv (b ≫ c)
+  apply CategoryTheory.End.ext
+  change (b ≫ ((c ≫ g.asHom) ≫ Groupoid.inv c)) ≫ Groupoid.inv b =
+    ((b ≫ c) ≫ g.asHom) ≫ Groupoid.inv (b ≫ c)
   simp [Category.assoc]
 
 open Classical in
@@ -716,7 +717,7 @@ theorem exists_embeddedDisk_of_stallings_induction
         R.basepoint = R.boundaryLoop 0 → Nonempty (NormalSystem.EmbeddedDisk R) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k inductionHypothesis =>
+    | ind k inductionHypothesis =>
         intro M R hcomplexity hproperR hbaseR
         by_cases sphereBoundary : IsPLSphere 2 R.boundaryComponent
         · exact R.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent sphereBoundary
@@ -984,7 +985,7 @@ theorem exists_embeddedDisk_of_stallings_induction_buffered
         R.basepoint = R.boundaryLoop 0 → Nonempty (NormalSystem.EmbeddedDisk R) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k inductionHypothesis =>
+    | ind k inductionHypothesis =>
         intro M R hcomplexity hproperR hbaseR
         by_cases sphereBoundary : IsPLSphere 2 R.boundaryComponent
         · exact R.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent sphereBoundary

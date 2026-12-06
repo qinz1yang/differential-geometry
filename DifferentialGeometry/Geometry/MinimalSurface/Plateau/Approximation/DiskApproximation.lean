@@ -651,7 +651,7 @@ theorem exists_weakly_monotone_disk_approximation
   obtain ⟨B, hB, hBd⟩ := exists_bound_of_continuous_unit_periodic
     (hΓs.continuous_deriv (by simp)) hΓdper
   have hΓLip : LipschitzWith (Real.toNNReal B) Γ :=
-    lipschitzWith_of_nnnorm_deriv_le (hΓs.differentiable one_ne_zero)
+    lipschitzWith_of_nnNorm_deriv_le (hΓs.differentiable one_ne_zero)
       (fun t => (hBd t).trans (Real.le_coe_toNNReal B))
   have hqΦ : ContDiffOn ℝ 1 (Φ ∘ diskExtension q) (ball (0 : ℂ) 1) :=
     (((hΦ.of_le (by simp)).comp_contMDiffOn hq)).contDiffOn

@@ -27,7 +27,7 @@ import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.GroupTheory.GroupAction.Ring
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
 import all Mathlib.Order.Notation
@@ -134,7 +134,7 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_compact
       ENNReal.ofReal c_max • ((volume : Measure EuclN).restrict K) := by
     refine Measure.le_iff.2 ?_
     intro A hA
-    rw [Measure.restrict_apply hA, Measure.smul_apply, Measure.restrict_apply hA]
+    rw [Measure.restrict_apply hA, smul_apply, Measure.restrict_apply hA]
     unfold chartPulledWeightedMeasure
     rw [withDensity_apply _ (hA.inter hK_meas)]
     have h_pointwise_bd :
@@ -175,8 +175,8 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_compact
     · rw [Set.indicator_of_mem hyK]
     · rw [Set.indicator_of_notMem hyK, hy hyK]
   rw [eLpNorm_congr_ae h_ind_w, eLpNorm_congr_ae h_ind_v,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
+    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet,
+    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hK_in,
     Measure.restrict_restrict_of_subset hK_in]
   have h_mono :
@@ -488,7 +488,7 @@ private lemma componentLpLimit_eLpNorm_le_energy
           (tensorResolventL2_isCompactOperator (I := I) (M := M)
             g r s) i) α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)),
-    Real.enorm_of_nonneg hμ_nn]
+    Real.eNorm_of_nonneg hμ_nn]
   refine le_trans (mul_le_mul' (le_refl _) (hC_bd
     (tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)

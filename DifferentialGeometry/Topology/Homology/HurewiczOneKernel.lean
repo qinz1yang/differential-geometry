@@ -17,8 +17,8 @@ import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Algebra.Ring.Nat
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Convex.ConvexSpace.Defs
 import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 import all Mathlib.Tactic.NormNum.Basic
@@ -50,17 +50,17 @@ theorem mem_stdSimplex_fin_three {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc
 def simplexEdgePoint0 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm
     ⟨![0, 1 - (s : ℝ), (s : ℝ)],
-      mem_stdSimplex_fin_three le_rfl (unitInterval.one_minus_nonneg s) s.2.1 (by ring)⟩
+      mem_stdSimplex_fin_three le_rfl (unitInterval.one_sub_nonneg s) s.2.1 (by ring)⟩
 
 def simplexEdgePoint1 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm
     ⟨![1 - (s : ℝ), 0, (s : ℝ)],
-      mem_stdSimplex_fin_three (unitInterval.one_minus_nonneg s) le_rfl s.2.1 (by ring)⟩
+      mem_stdSimplex_fin_three (unitInterval.one_sub_nonneg s) le_rfl s.2.1 (by ring)⟩
 
 def simplexEdgePoint2 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm
     ⟨![1 - (s : ℝ), (s : ℝ), 0],
-      mem_stdSimplex_fin_three (unitInterval.one_minus_nonneg s) s.2.1 le_rfl (by ring)⟩
+      mem_stdSimplex_fin_three (unitInterval.one_sub_nonneg s) s.2.1 le_rfl (by ring)⟩
 
 theorem continuous_simplexEdgePoint0 : Continuous simplexEdgePoint0 := by
   apply (Convexity.StdSimplex.coordinateHomeomorph ℝ (Fin 3)).symm.continuous.comp
@@ -201,7 +201,7 @@ theorem simplexMap_succAbove_zero (s : unitInterval) :
     Convexity.StdSimplex.map (Fin.succAbove (0 : Fin 3)) (Convexity.StdSimplex.homeomorphI.symm s) =
       simplexEdgePoint0 s := by
   change Convexity.StdSimplex.map _ (Convexity.StdSimplex.duple 0 1
-    (unitInterval.one_minus_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
+    (unitInterval.one_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
   rw [Convexity.StdSimplex.map_duple]
   ext j
   fin_cases j <;> simp [simplexEdgePoint0, Fin.succAbove]
@@ -210,7 +210,7 @@ theorem simplexMap_succAbove_one (s : unitInterval) :
     Convexity.StdSimplex.map (Fin.succAbove (1 : Fin 3)) (Convexity.StdSimplex.homeomorphI.symm s) =
       simplexEdgePoint1 s := by
   change Convexity.StdSimplex.map _ (Convexity.StdSimplex.duple 0 1
-    (unitInterval.one_minus_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
+    (unitInterval.one_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
   rw [Convexity.StdSimplex.map_duple]
   ext j
   fin_cases j <;> simp [simplexEdgePoint1, Fin.succAbove]
@@ -219,7 +219,7 @@ theorem simplexMap_succAbove_two (s : unitInterval) :
     Convexity.StdSimplex.map (Fin.succAbove (2 : Fin 3)) (Convexity.StdSimplex.homeomorphI.symm s) =
       simplexEdgePoint2 s := by
   change Convexity.StdSimplex.map _ (Convexity.StdSimplex.duple 0 1
-    (unitInterval.one_minus_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
+    (unitInterval.one_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
   rw [Convexity.StdSimplex.map_duple]
   ext j
   fin_cases j <;> simp [simplexEdgePoint2, Fin.succAbove]
@@ -410,6 +410,7 @@ theorem pathLoopOfSimplex_delta_mul [PathConnectedSpace X] (x : X)
     pathLoopOfSimplex_delta_zero x τ, pathLoopOfSimplex_delta_one x τ]
   dsimp only [FundamentalGroup.fromPath, FundamentalGroup.fromArrow]
   simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
+  congr 1
   refine (Path.Homotopic.Quotient.trans_assoc _ _ _).trans ?_
   nth_rewrite 1 [Path.Homotopic.Quotient.trans_assoc]
   nth_rewrite 3 [← Path.Homotopic.Quotient.trans_assoc]
@@ -419,32 +420,32 @@ theorem pathLoopOfSimplex_delta_mul [PathConnectedSpace X] (x : X)
 
 theorem abelianization_face_product [PathConnectedSpace X] (x : X)
     (τ : integralSingularSimplex 2 X) :
-    Abelianization.of (FundamentalGroup.fromPath
+    Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x
           ((TopCat.toSSet.obj (TopCat.of X)).δ 0 τ)))) *
-      (Abelianization.of (FundamentalGroup.fromPath
+      (Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x
           ((TopCat.toSSet.obj (TopCat.of X)).δ 1 τ)))))⁻¹ *
-      Abelianization.of (FundamentalGroup.fromPath
+      Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x
           ((TopCat.toSSet.obj (TopCat.of X)).δ 2 τ)))) = 1 := by
-  have h := congrArg (Abelianization.of (G := FundamentalGroup X x))
+  have h := congrArg (Group.Abelianization.of (G := FundamentalGroup X x))
     (pathLoopOfSimplex_delta_mul x τ)
   rw [map_mul] at h
   rw [mul_right_comm, ← h]
   exact mul_inv_cancel _
 
 def hurewiczPairing [PathConnectedSpace X] (x : X) :
-    (integralSingularChains X).X 1 →ₗ[ℤ] Additive (Abelianization (FundamentalGroup X x)) :=
+    (integralSingularChains X).X 1 →ₗ[ℤ] Additive (Group.Abelianization (FundamentalGroup X x)) :=
   (integralSingularChainBasis 1 X).constr
-    (M' := Additive (Abelianization (FundamentalGroup X x))) ℕ
-    (fun σ => Additive.ofMul (Abelianization.of (FundamentalGroup.fromPath
+    (M' := Additive (Group.Abelianization (FundamentalGroup X x))) ℕ
+    (fun σ => Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
       (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x σ)))))
 
 theorem hurewiczPairing_simplex [PathConnectedSpace X] (x : X)
     (σ : integralSingularSimplex 1 X) :
     hurewiczPairing x (integralSimplexChain 1 σ) =
-      Additive.ofMul (Abelianization.of (FundamentalGroup.fromPath
+      Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x σ)))) := by
   rw [← integralSingularChainBasis_apply]
   exact (integralSingularChainBasis 1 X).constr_basis ℕ _ σ

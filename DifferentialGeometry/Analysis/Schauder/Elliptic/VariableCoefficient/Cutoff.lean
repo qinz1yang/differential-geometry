@@ -39,7 +39,7 @@ theorem matrixCutoffCrossTerm_apply
             du x (EuclideanSpace.basisFun n Real j) +
           (a i j x * dchi x (EuclideanSpace.basisFun n Real j)) •
             du x (EuclideanSpace.basisFun n Real i)) := by
-  simp only [matrixCutoffCrossTerm, BoundedContinuousFunction.sum_apply]
+  simp only [matrixCutoffCrossTerm, sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   apply Finset.sum_congr rfl
@@ -66,7 +66,7 @@ theorem matrixCutoffHessianTerm_apply
       ∑ i, ∑ j,
         (a i j x * d2chi x (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j)) • u x := by
-  simp only [matrixCutoffHessianTerm, BoundedContinuousFunction.sum_apply]
+  simp only [matrixCutoffHessianTerm, sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   apply Finset.sum_congr rfl
@@ -102,7 +102,7 @@ theorem matrixCutoffCommutator_apply
       (∑ i, ∑ j,
         (a i j x * d2chi x (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j)) • u x)) := by
-  simp only [matrixCutoffCommutator, BoundedContinuousFunction.add_apply,
+  simp only [matrixCutoffCommutator, add_apply,
     matrixCutoffCrossTerm_apply, matrixCutoffHessianTerm_apply]
 
 omit [DecidableEq n] [Nonempty n] in
@@ -122,7 +122,7 @@ theorem variableMatrixLap_cutoffJet2
   ext x
   simp only [variableMatrixLap_apply, matrixLap, cutoffJet2_apply,
     cutoffValue_apply, matrixCutoffCommutator_apply,
-    BoundedContinuousFunction.add_apply, add_apply,
+    add_apply, add_apply,
     smul_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.precompR, ContinuousLinearMap.precompL,
     ContinuousLinearMap.compL_apply, ContinuousLinearMap.comp_apply,

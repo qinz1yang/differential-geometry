@@ -55,7 +55,7 @@ theorem linearFunctional_eq_zero_iff_of_tangent {E : Type*} [NormedAddCommGroup 
             rw [hsub, norm_smul]
             simp only [Real.norm_eq_abs, dist_eq_norm]
           rw [Prod.dist_eq, dist_self, max_eq_right dist_nonneg, hdist]
-          simp only [coe_nnnorm]
+          simp only [coe_nnNorm]
           ring
     have hcontγ : Continuous γ := hγ.continuous
     have hy : Continuous y :=

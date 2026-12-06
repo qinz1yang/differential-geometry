@@ -1,4 +1,6 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Dilation
@@ -95,7 +97,7 @@ private theorem exists_unitBallDilate_close_of_continuous
     rw [show eLpNorm (fun _ : E => (1 : ℝ)) (ENNReal.ofReal p) μB = ENNReal.ofReal K by
           exact (ENNReal.ofReal_toReal hK_ne_top).symm]
     rw [ENNReal.ofReal_mul (le_of_lt hη_pos)]
-    simp [Real.enorm_eq_ofReal, hη_pos.le]
+    simp [Real.eNorm_eq_ofReal, hη_pos.le]
   have hconst_lt :
       eLpNorm (fun _ : E => η) (ENNReal.ofReal p) μB < ENNReal.ofReal ε := by
     rw [hconst_eq]
@@ -226,7 +228,7 @@ private theorem exists_unitBallDilate_close_of_memLp
   have hf0 : MemLp f0 q volume := by
     exact
       (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball).2 hf
+        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball.nullMeasurableSet).2 hf
   obtain ⟨g, hg_cont, hg_supp, hfg⟩ :=
     Lp_approx_by_continuous_compactly_supported
       (p := q) hq_ge_one hq_ne_top hf0 (δ := ENNReal.ofReal δr)
@@ -250,7 +252,7 @@ private theorem exists_unitBallDilate_close_of_memLp
   have ha0_aesm : AEStronglyMeasurable a0 μB := by
     dsimp [a0, DeGiorgi.unitBallDilate]
     have hqmp :
-        MeasureTheory.Measure.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
+        MeasureTheory.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
       exact
         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
@@ -376,7 +378,7 @@ private theorem exists_delta_unitBallDilate_close_of_continuous
     rw [show eLpNorm (fun _ : E => (1 : ℝ)) (ENNReal.ofReal p) μB = ENNReal.ofReal K by
           exact (ENNReal.ofReal_toReal hK_ne_top).symm]
     rw [ENNReal.ofReal_mul (le_of_lt hη_pos)]
-    simp [Real.enorm_eq_ofReal, hη_pos.le]
+    simp [Real.eNorm_eq_ofReal, hη_pos.le]
   have hconst_lt :
       eLpNorm (fun _ : E => η) (ENNReal.ofReal p) μB < ENNReal.ofReal ε := by
     rw [hconst_eq]
@@ -512,7 +514,7 @@ private theorem exists_delta_unitBallDilate_close_of_memLp
   have hf0 : MemLp f0 q volume := by
     exact
       (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball).2 hf
+        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball.nullMeasurableSet).2 hf
   obtain ⟨g, hg_cont, hg_supp, hfg⟩ :=
     Lp_approx_by_continuous_compactly_supported
       (p := q) hq_ge_one hq_ne_top hf0 (δ := ENNReal.ofReal δr)
@@ -556,7 +558,7 @@ private theorem exists_delta_unitBallDilate_close_of_memLp
   have ha0_aesm : AEStronglyMeasurable a0 μB := by
     dsimp [a0, DeGiorgi.unitBallDilate]
     have hqmp :
-        MeasureTheory.Measure.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
+        MeasureTheory.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
       exact
         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
@@ -794,7 +796,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
   have hf0 : MemLp f0 q volume := by
     exact
       (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball).2 hf
+        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball.nullMeasurableSet).2 hf
   have hEqAe :
       (fun x => DeGiorgi.unitBallDilate (d := d) lam f x) =ᵐ[μB]
         (fun x => DeGiorgi.unitBallDilate (d := d) lam f0 x) := by
@@ -807,7 +809,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
     exact hf0_dil.symm
   have hdil_aesm : AEStronglyMeasurable (fun x => DeGiorgi.unitBallDilate (d := d) lam f x) μB := by
     have hqmp :
-        MeasureTheory.Measure.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
+        MeasureTheory.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
       exact
         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
@@ -831,7 +833,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
                 rw [show (fun x => lam⁻¹ * (DeGiorgi.unitBallDilate (d := d) lam f x - f x)) =
                       lam⁻¹ • (fun x => DeGiorgi.unitBallDilate (d := d) lam f x - f x) by
                         ext x; simp, eLpNorm_const_smul]
-                simp [Real.enorm_eq_ofReal (inv_nonneg.mpr hlam_pos.le)]
+                simp [Real.eNorm_eq_ofReal (inv_nonneg.mpr hlam_pos.le)]
       _ ≤ eLpNorm (fun x => DeGiorgi.unitBallDilate (d := d) lam f x - f x) q μB := by
             calc
               ENNReal.ofReal lam⁻¹ *
@@ -847,7 +849,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
           = ENNReal.ofReal |lam⁻¹ - 1| * eLpNorm f q μB := by
                 rw [show (fun x => (lam⁻¹ - 1) * f x) = (lam⁻¹ - 1) • f by
                       ext x; simp, eLpNorm_const_smul]
-                rw [Real.enorm_eq_ofReal_abs]
+                rw [Real.eNorm_eq_ofReal_abs]
       _ ≤ ENNReal.ofReal |lam⁻¹ - 1| * ENNReal.ofReal M := by
             exact mul_le_mul' le_rfl hnorm_le_M
       _ = ENNReal.ofReal (|lam⁻¹ - 1| * M) := by

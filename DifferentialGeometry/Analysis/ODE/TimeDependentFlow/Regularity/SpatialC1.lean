@@ -53,7 +53,7 @@ theorem exists_lipschitzOnWith_of_contDiffOn
     intro s hs
     have hsT : s ∈ Set.Ioo (0 : ℝ) T := ⟨hs.1, lt_of_le_of_lt hs.2 hLlt⟩
     have hsIcc : s ∈ Set.Icc (0 : ℝ) L := ⟨hs.1.le, hs.2⟩
-    refine (convex_ball x₀ r).lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := ℝ) (fun y hy => ?_)
+    refine (convex_ball x₀ r).lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ) (fun y hy => ?_)
       (fun y hy => ?_)
     · have hy' : y ∈ Metric.ball x₀ r₀ := _root_.Metric.ball_subset_ball hrle hy
       have hd : DifferentiableAt ℝ (Function.uncurry f) (s, y) :=
@@ -141,7 +141,7 @@ theorem exists_lipschitzOnWith_of_hasFDerivWithin
     have hnorm : ‖Df t y‖ ≤ K := hbound (t, y) ⟨ht, hyc⟩
     rw [Real.le_toNNReal_iff_coe_le hKnonneg]
     exact hnorm
-  exact (convex_ball x₀ r).lipschitzOnWith_of_nnnorm_hasFDerivWithin_le hderOpen hboundOpen
+  exact (convex_ball x₀ r).lipschitzOnWith_of_nnNorm_hasFDerivWithin_le hderOpen hboundOpen
 
 end DifferentialGeometry.Analysis
 end

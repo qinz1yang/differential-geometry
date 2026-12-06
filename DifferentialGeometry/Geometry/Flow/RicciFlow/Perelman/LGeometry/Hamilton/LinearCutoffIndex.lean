@@ -91,7 +91,7 @@ theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
   have hweight : ContinuousOn (fun s ↦ (chi s / s) ^ 2) (uIcc a b) := by
     rw [uIcc_of_le hab.le]
     exact (hchi.continuous.continuousOn.div continuousOn_id
-      (fun s hs ↦ ne_of_gt (ha.trans_le hs.1))).pow 2
+      (fun s hs ↦ by exact ne_of_gt (ha.trans_le hs.1))).pow 2
   have hHam : IntervalIntegrable
       (fun s ↦ (chi s / s) ^ 2 * lHamSq S T gamma s) volume a b :=
     hHamBase.continuousOn_mul hweight

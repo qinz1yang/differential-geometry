@@ -198,7 +198,7 @@ private theorem sideBoundaryProfileField_flow_snd {V : G → G}
     (compactSupportFlowDiffeomorph (sideBoundaryProfileField V)
       (contMDiff_vectorSpace_iff_contDiff.mpr (sideBoundaryProfileField_contDiff hV))
       (sideBoundaryProfileField_compact hVc) t y).2 = y.2 := by
-  let completeG : CompleteSpace G := FiniteDimensional.complete ℝ G
+  let completeG : CompleteSpace G := FiniteDimensional.completeSpace ℝ G
   have hd : ∀ z : G × ℝ,
       mfderiv 𝓘(ℝ, G × ℝ) 𝓘(ℝ, ℝ) Prod.snd z (sideBoundaryProfileField V z) = 0 := by
     intro z
@@ -238,8 +238,8 @@ theorem exists_sideBoundary_profileFlow {P : M → G} {B : M → ℝ}
         sideProfile r (B (compactSupportFlowDiffeomorph X X.contMDiff hc t x)) =
           sideProfile r (B x) ∧
         (0 ≤ B (compactSupportFlowDiffeomorph X X.contMDiff hc t x) ↔ 0 ≤ B x) := by
-  let completeE : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let completeG : CompleteSpace G := FiniteDimensional.complete ℝ G
+  let completeE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let completeG : CompleteSpace G := FiniteDimensional.completeSpace ℝ G
   obtain ⟨X, hc, hd⟩ := exists_sideBoundary_profileLift hP hB V hV r hr hC hsP hsPB
   have hQ := hP.prodMk_space ((contDiff_sideProfile r).contMDiff.comp hB)
   have hm := compactSupportFlowDiffeomorph_map_of_mfderiv_eq

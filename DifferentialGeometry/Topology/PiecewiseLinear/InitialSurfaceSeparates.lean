@@ -31,7 +31,7 @@ theorem isClosed_preimage_val_of_forall_mem_closure {X : Type*} [TopologicalSpac
 theorem mem_of_mem_closure_of_inter_subset_isClosed {X : Type*} [TopologicalSpace X]
     {Z Y V : Set X} {z : X} (hV : IsOpen V) (hzV : z ∈ V) (hY : IsClosed Y) (hYZ : Y ⊆ Z)
     (hZV : Z ∩ V ⊆ Y) (hz : z ∈ closure Z) : z ∈ Z :=
-  hYZ (closure_minimal (fun _ hx => hZV ⟨hx.2, hx.1⟩) hY (hV.inter_closure ⟨hzV, hz⟩))
+  hYZ (closure_minimal (fun _ hx => by exact hZV ⟨hx.2, hx.1⟩) hY (hV.inter_closure ⟨hzV, hz⟩))
 
 end Closedness
 

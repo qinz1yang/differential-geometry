@@ -662,7 +662,7 @@ theorem exists_mem_wall_of_im_eq_zero_mem_idealTriangle {F : ℂ → ℂ} {U : S
     (mem_idealTriangleInterior_iff z).2 fun i => pos_wallSide_of_mem_idealTriangle hz (hcon i)
   have hopen : IsOpen (UpperHalfPlane.coe '' idealTriangleInterior) :=
     isOpenEmbedding_coe.isOpenMap _ (interior_idealTriangle ▸ isOpen_interior)
-  have hstrict := (hF.contDiffAt (hU.mem_nhds (hΔU z hz))).hasStrictFDerivAt (by decide)
+  have hstrict := (hF.contDiffAt (hU.mem_nhds (hΔU z hz))).hasStrictFDerivAt_fderiv (by decide)
   have hrange : LinearMap.range (fderiv ℝ F (z : ℂ) : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
     have hu : IsUnit ((fderiv ℝ F (z : ℂ)) : ℂ →ₗ[ℝ] ℂ) :=
       (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (hdet z hz))

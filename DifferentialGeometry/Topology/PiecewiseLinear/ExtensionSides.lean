@@ -51,7 +51,7 @@ theorem exists_connected_neighborhood_pair_sdiff_frontier_space
   let _ : Finite XK.faces := hfin.to_subtype
   let BX := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = BX.space := frontier_space_eq_boundaryComplex_space hX
-  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BX := isCombinatorialManifold_boundaryComplex XK hX
   rw [hFr] at hp ⊢
   exact hBman.exists_connected_neighborhood_pair_sdiff BX finrank_euclideanSpace_fin hp hU

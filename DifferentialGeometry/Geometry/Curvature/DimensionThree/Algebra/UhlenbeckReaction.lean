@@ -100,7 +100,7 @@ theorem cc_closed (hR : ∀ i j, R i j = R j i) (i j : Fin 3) :
   fin_cases i <;> fin_cases j <;>
     simp only [Cc, Rsq, normSq, rm, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 private theorem minor_a0 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
     R 0 c * R b d - R 0 d * R b c =
@@ -111,7 +111,7 @@ private theorem minor_a0 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
   fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp only [Rsq, normSq, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 private theorem minor_a1 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
     R 1 c * R b d - R 1 d * R b c =
@@ -122,7 +122,7 @@ private theorem minor_a1 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
   fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp only [Rsq, normSq, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 private theorem minor_a2 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
     R 2 c * R b d - R 2 d * R b c =
@@ -133,7 +133,7 @@ private theorem minor_a2 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
   fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp only [Rsq, normSq, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 theorem minor_adj3 (hR : ∀ i j, R i j = R j i) (a b c d : Fin 3) :
     R a c * R b d - R a d * R b c =
@@ -157,7 +157,7 @@ private theorem bt_a0 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
   fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp only [Bt, Rsq, normSq, rm, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 private theorem bt_a1 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
     Bt R 1 b c d = -(R 1 b * R c d) + 2 * R 1 c * R b d
@@ -170,7 +170,7 @@ private theorem bt_a1 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
   fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp only [Bt, Rsq, normSq, rm, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 private theorem bt_a2 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
     Bt R 2 b c d = -(R 2 b * R c d) + 2 * R 2 c * R b d
@@ -183,7 +183,7 @@ private theorem bt_a2 (hR : ∀ i j, R i j = R j i) (b c d : Fin 3) :
   fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp only [Bt, Rsq, normSq, rm, sc, kd, Fin.sum_univ_three, Fin.isValue,
       Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
-    (try simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
+    (simp only [hR 1 0, hR 2 0, hR 2 1]) <;> ring
 
 theorem bt_closed (hR : ∀ i j, R i j = R j i) (a b c d : Fin 3) :
     Bt R a b c d = -(R a b * R c d) + 2 * R a c * R b d

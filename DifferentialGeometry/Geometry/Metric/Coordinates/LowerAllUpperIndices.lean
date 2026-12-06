@@ -127,7 +127,7 @@ def chartLowerAllUpperIndicesModelFunction
 noncomputable def chartLowerAllUpperIndicesModelMultilinear
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) :
-    MultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ := by
+    MultilinearMap (RingHom.id ℝ) (fun _ : Fin (r + s) => E) ℝ := by
   classical
   refine MultilinearMap.mk'
     (fun v => chartLowerAllUpperIndicesModelFunction (I := I) (M := M) r s g α b T v)
@@ -162,14 +162,14 @@ noncomputable def chartLowerAllUpperIndicesModelMultilinear
           update_castAdd_eq_update]
       rw [chartSeparableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
-          smul_apply]
+          smul_apply, RingHom.id_apply]
     · intro j'
       simp only [chartLowerAllUpperIndicesModelFunction]
       rw [update_natAdd_apply_castAdd,
           update_natAdd_apply_castAdd,
           update_natAdd_eq_update,
           update_natAdd_eq_update]
-      rw [ContinuousMultilinearMap.map_update_smul]
+      rw [ContinuousMultilinearMap.map_update_smul, RingHom.id_apply]
 
 @[simp]
 private lemma chartLowerAllUpperIndicesModelMultilinear_apply

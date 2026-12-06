@@ -23,8 +23,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Basic
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -306,7 +306,7 @@ theorem finiteFullPreparedMetric_volume_le [CompactSpace M] :
       apply add_le_add
       · exact finiteFullPreparedMetric_old_volume_le I hδ f hf hdisj hs U g R hRet c hc
           x₀ order d₀ hOriginal hrec d hmap hside w
-      · apply ENNReal.tsum_le_tsum
+      · apply tsum_le_tsum
         intro b
         exact (finiteFullPreparedMetric_cap_volume I hδ f hf hdisj hs U g R hRet c hc
           x₀ order d₀ hOriginal hrec d hmap hside w b).le

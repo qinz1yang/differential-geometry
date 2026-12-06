@@ -175,9 +175,9 @@ theorem contMDiff_remodelEquiv {n : ℕ∞ω} [FiberBundle F V] [VectorBundle �
   let _ := remodelVectorBundle L hσ
   let _ := remodelContMDiffVectorBundle (IB := IB) (n := n) L hσ
   intro z
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨Bundle.contMDiffAt_proj (fun b => V b), ?_⟩
-  have hid := (contMDiffAt_totalSpace (IB := IB) (F := F') (E := V) (n := n)
+  have hid := (contMDiffAt_totalSpace_iff (IB := IB) (F := F') (E := V) (n := n)
     (f := id) (x₀ := z)).mp contMDiffAt_id
   have h2 : ContMDiffAt (IB.prod 𝓘(ℝ, F')) 𝓘(ℝ, F) n
       (fun x => (L.symm : F' →L[ℝ] F) ((trivializationAt F' V z.proj x).2)) z :=

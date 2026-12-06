@@ -68,7 +68,7 @@ theorem varField_smoothAt
     exact hf.comp (t, 0) (contMDiffAt_snd.prodMk contMDiffAt_fst)
   have hw : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ)).tangent ∞
       (fun p : ℝ × ℝ => (⟨p.2, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) (t, 0) := by
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_snd, ?_⟩
     convert (contMDiffAt_const (c := (1 : ℝ)) :
       ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞

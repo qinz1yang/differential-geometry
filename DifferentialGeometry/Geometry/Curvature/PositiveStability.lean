@@ -121,7 +121,7 @@ private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := Contin
 set_option backward.isDefEq.respectTransparency false in
 private theorem continuous_riemannOp_model (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
     Continuous (fun x : E => (show E →L[ℝ] E →L[ℝ] E →L[ℝ] E from by exact riemannOp (leviCivitaConnection g) x)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply continuous_iff_continuousAt.mpr
   intro x
   have h := (FiberBundle.continuousAt_section (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
@@ -146,14 +146,18 @@ private theorem exists_compact_frame_bounds
       a ≤ metricRm04StandardAt G x u v v u ∧
       Real.sqrt (G.inner x u u) ≤ C ∧ Real.sqrt (G.inner x v v) ≤ C ∧
       (let R := riemannOp (leviCivitaConnection G) x u v v; Real.sqrt (G.inner x R R) ≤ C) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let S : Set (E × E) := {p | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ⟪p.1, p.2⟫_ℝ = 0}
   have hS : IsCompact S := by
     have hprod := (isCompact_sphere (0 : E) 1).prod (isCompact_sphere (0 : E) 1)
     apply hprod.of_isClosed_subset
-    · exact (isClosed_eq (continuous_fst.norm) continuous_const).inter
-        ((isClosed_eq (continuous_snd.norm) continuous_const).inter
-          (isClosed_eq (continuous_fst.inner continuous_snd) continuous_const))
+    · have h1 : IsClosed {p : E × E | ‖p.1‖ = 1} :=
+        isClosed_eq continuous_fst.norm continuous_const
+      have h2 : IsClosed {p : E × E | ‖p.2‖ = 1} :=
+        isClosed_eq continuous_snd.norm continuous_const
+      have h3 : IsClosed {p : E × E | ⟪p.1, p.2⟫_ℝ = 0} :=
+        isClosed_eq (continuous_fst.inner continuous_snd) continuous_const
+      exact h1.inter (h2.inter h3)
     · intro p hp
       exact ⟨by simpa using hp.1, by simpa using hp.2.1⟩
   let T : Set (E × (E × E)) := K ×ˢ S
@@ -234,7 +238,7 @@ theorem exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn
       ∀ x : O, (x : E) ∈ K → ∀ u v : TangentSpace 𝓘(ℝ, E) x,
         g.inner x u u * g.inner x v v - g.inner x u v ^ 2 ≠ 0 →
         0 < sectionalCurvature g x u v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ProperSpace E := FiniteDimensional.proper ℝ E
   obtain ⟨a, C, ha, hC, hbounds⟩ := exists_compact_frame_bounds G hK hpos
   let D := 360 * C ^ 4 + C ^ 2 + 1

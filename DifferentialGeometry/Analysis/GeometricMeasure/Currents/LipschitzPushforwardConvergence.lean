@@ -69,7 +69,7 @@ private theorem chart_preimage_null : ∀ (P n : ℕ) (Φ : EuclideanSpace ℝ (
     rintro w ⟨hw, hwZ⟩
     exact ⟨Φ w, ⟨⟨w, hw, rfl⟩, hwZ⟩, hleft hw⟩
   have himg : (μHE[n] : Measure (EuclideanSpace ℝ (Fin n))) (Ψ '' (Φ '' Ω ∩ Z)) = 0 := by
-    have h1 := (hlip.mono fun _ hy => hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
+    have h1 := (hlip.mono fun _ hy => by exact hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
     have h2 : (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (Φ '' Ω ∩ Z) = 0 :=
       measure_mono_null (fun _ hy => hy.2) hZ
     rw [h2, mul_zero] at h1
@@ -376,7 +376,7 @@ private theorem signed_change_of_variables : ∀ (P k : ℕ) (Φ : EuclideanSpac
   obtain ⟨-, hnegm, hnegeq⟩ := chart_change_of_variables P k Φ Ω A
     (fun x => ENNReal.ofReal (-h x)) hΩ hΦLip hΦanti hAΦ hAm hh.neg.aemeasurable.ennreal_ofReal
   obtain ⟨-, -, habseq⟩ := chart_change_of_variables P k Φ Ω A
-    (fun x => ‖h x‖ₑ) hΩ hΦLip hΦanti hAΦ hAm hh.aemeasurable.enorm
+    (fun x => ‖h x‖ₑ) hΩ hΦLip hΦanti hAΦ hAm hh.aemeasurable.eNorm
   have hhΦ : AEMeasurable (fun w => h (Φ w)) ((volume : Measure (EuclideanSpace ℝ (Fin k))).restrict D) := by
     refine (hposm.ennreal_toReal.sub hnegm.ennreal_toReal).congr
       (Filter.Eventually.of_forall fun w => ?_)
@@ -392,7 +392,7 @@ private theorem signed_change_of_variables : ∀ (P k : ℕ) (Φ : EuclideanSpac
     have : ∫⁻ w in D, ‖h (Φ w) * J w‖ₑ = ∫⁻ x in A, ‖h x‖ₑ ∂(μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) := by
       rw [habseq]
       refine lintegral_congr fun w => ?_
-      rw [enorm_mul, Real.enorm_eq_ofReal_abs (J w), abs_of_nonneg (hJ0 w)]
+      rw [eNorm_mul, Real.eNorm_eq_ofReal_abs (J w), abs_of_nonneg (hJ0 w)]
     rw [this]
     exact hh.2
   refine ⟨hFint, ?_⟩
@@ -624,7 +624,7 @@ private theorem chart_integral_representation : ∀ (P Q k : ℕ) (U M : Set (Eu
       have hσ1 : |σ w| = 1 := by rcases hw.1 with h | h <;> simp [h]
       have hle : c ^ k ≤ J w := hJlow w hwD.1
       calc ‖F₁ w‖ₑ = ENNReal.ofReal (θ (Φ w)) := by
-            rw [hF₁, Real.enorm_eq_ofReal_abs, abs_mul, hσ1, abs_of_pos hθp, mul_one]
+            rw [hF₁, Real.eNorm_eq_ofReal_abs, abs_mul, hσ1, abs_of_pos hθp, mul_one]
         _ = (ENNReal.ofReal (c ^ k))⁻¹ * (ENNReal.ofReal (θ (Φ w)) * ENNReal.ofReal (c ^ k)) := by
             rw [mul_comm (ENNReal.ofReal (θ (Φ w))), ← mul_assoc,
               ENNReal.inv_mul_cancel hck0 ENNReal.ofReal_ne_top, one_mul]
@@ -635,7 +635,7 @@ private theorem chart_integral_representation : ∀ (P Q k : ℕ) (U M : Set (Eu
     refine ENNReal.mul_lt_top (ENNReal.inv_lt_top.mpr (by simpa using hck)) ?_
     refine lt_of_le_of_lt ?_ hθG.2
     refine lintegral_mono fun x => ?_
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (le_abs_self _)
   · intro f A α hfd hint
     obtain ⟨-, hcov⟩ := signed_change_of_variables P k Φ Ω G
@@ -918,7 +918,7 @@ theorem exists_contDiff_compactSupport_integral_sub_lt :
             (ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g ∧ HasCompactSupport g) := by
       intro v s hs hμs η hη
       obtain ⟨θ, hθ0, hθ⟩ := ENNReal.exists_nnreal_pos_mul_lt
-        (ENNReal.mul_ne_top ENNReal.ofNat_ne_top enorm_ne_top : 2 * ‖v‖ₑ ≠ ∞) hη
+        (ENNReal.mul_ne_top ENNReal.ofNat_ne_top eNorm_ne_top : 2 * ‖v‖ₑ ≠ ∞) hη
       have hθ0' : (θ : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.2 hθ0.ne'
       obtain ⟨A, hAs, hA, hsA⟩ := hs.exists_isCompact_sdiff_lt hμs.ne hθ0'
       obtain ⟨U, hsU, hU, -, hUs⟩ := hs.exists_isOpen_sdiff_lt hμs.ne hθ0'
@@ -975,9 +975,9 @@ theorem exists_contDiff_compactSupport_integral_sub_lt :
     refine ⟨g, hg, hgc, ?_⟩
     have hm : AEStronglyMeasurable (f - g) volume :=
       (hf.sub (hg.continuous.integrable_of_hasCompactSupport hgc)).aestronglyMeasurable
-    rw [eLpNorm_one_eq_lintegral_enorm hm] at hfg
+    rw [eLpNorm_one_eq_lintegral_eNorm hm] at hfg
     change ∫ w, ‖(f - g) w‖ ≤ ε
-    rw [integral_norm_eq_lintegral_enorm hm]
+    rw [integral_norm_eq_lintegral_eNorm hm]
     exact ENNReal.toReal_le_of_le_ofReal hε.le hfg
   have hKi : Integrable (K.indicator c) :=
     (integrable_indicator_iff hK.measurableSet).2 (hc.mono_set hKΩ')

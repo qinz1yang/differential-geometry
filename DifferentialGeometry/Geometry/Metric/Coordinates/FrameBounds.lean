@@ -77,7 +77,7 @@ theorem exists_pos_mul_dotProduct_le_gramE
       apply continuousOn_finsetSum
       intro j _
       exact (((gramE_entry_continuousOn e g basis i j).mono hKchart).comp
-        continuous_fst.continuousOn (fun _ hp => hp.1)).mul
+        continuous_fst.continuousOn Set.mapsTo_fst_prod).mul
           (((PiLp.continuous_apply 2 _ j).comp continuous_snd).continuousOn)
   have hnorm (v : V) : ‖v‖ ^ 2 = v.ofLp ⬝ᵥ v.ofLp := by
     simpa only [dotProduct, ← sq] using EuclideanSpace.real_norm_sq_eq v

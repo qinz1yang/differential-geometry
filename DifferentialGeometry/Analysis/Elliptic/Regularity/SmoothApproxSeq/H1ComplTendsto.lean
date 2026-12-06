@@ -63,7 +63,7 @@ lemma wkpNormChart_le_succ
       wkpNormChart (I := I) (M := M) (k + 1) p u := by
   classical
   unfold wkpNormChart
-  refine ENNReal.tsum_le_tsum (fun α => ?_)
+  refine tsum_le_tsum (fun α => ?_)
   exact wkpNorm_succ_ge (d := Module.finrank ℝ E) k p _ _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in

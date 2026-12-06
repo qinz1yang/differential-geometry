@@ -525,7 +525,7 @@ def pantsSlabDiffeomorph :
     letI := pantsSlabAtlas.toChartedSpace
     slabSet pantsHeight 0 1 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ planarSet.{w} 3 :=
   letI := pantsSlabAtlas.toChartedSpace
-  { toFun := fun x => ⟨ULift.up x.val, mem_planarSet_of_mem_pantsSlab x⟩
+  { toFun := fun x => ⟨ULift.up x.val, mem_planarSet_of_mem_pantsSlab.{w} x⟩
     invFun := fun y => ⟨y.val.down, mem_pantsSlab_of_mem_planarSet y⟩
     left_inv := fun _ => rfl
     right_inv := fun _ => rfl

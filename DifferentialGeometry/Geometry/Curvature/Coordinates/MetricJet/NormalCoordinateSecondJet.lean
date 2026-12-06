@@ -35,7 +35,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 private theorem minSmoothness_two_le_infty : minSmoothness ℝ 2 ≤ (∞ : ℕ∞ω) := by
-  rw [show minSmoothness ℝ 2 = (2 : ℕ∞ω) from by norm_num [minSmoothness]]
+  rw [show minSmoothness ℝ 2 = (2 : ℕ∞ω) from by norm_num [minSmoothness_of_isRCLikeNormedField]]
   exact WithTop.coe_le_coe.mpr le_top
 
 omit [T2Space (TangentBundle I M)] in

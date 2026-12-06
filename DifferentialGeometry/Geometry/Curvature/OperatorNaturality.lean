@@ -22,7 +22,7 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 theorem curvatureOperatorLowerBoundAt_iff_of_metricRm04StdAt_equiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

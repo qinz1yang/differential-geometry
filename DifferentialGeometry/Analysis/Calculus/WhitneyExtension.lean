@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 public section
 

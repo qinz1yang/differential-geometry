@@ -34,7 +34,7 @@ private theorem complexInner_tmul (z w : ℂ) (x y : H) :
   apply Complex.ext <;>
     simp [complexInner, smul_tmul', smul_eq_mul, inner_tmul,
       Complex.inner, Complex.mul_re, Complex.mul_im] <;> ring_nf
-  all_goals simp
+  simp
 
 theorem complexInner_conj_symm (u v : ℂ ⊗[ℝ] H) :
     conj (complexInner v u) = complexInner u v := by

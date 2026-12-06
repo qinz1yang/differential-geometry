@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

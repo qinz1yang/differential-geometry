@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Quotient.SecondCountable
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
 public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.Separation.Lemmas
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

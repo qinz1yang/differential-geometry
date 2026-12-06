@@ -150,11 +150,11 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux.{u} {E : Type*}
     ‖iteratedFDerivWithin ℝ n (g ∘ f) s x‖ ≤
       A * (ℓ ! : ℝ) * S ^ ℓ * H ^ n * risingF (((ℓ : ℝ) + 1) / 2) n := by
   induction n using Nat.case_strong_induction_on generalizing Gu ℓ with
-  | hz =>
+  | zero =>
     have h := hC 0 le_rfl
     simp only [add_zero, norm_iteratedFDerivWithin_zero] at h
     simpa [norm_iteratedFDerivWithin_zero] using h
-  | hi n IH =>
+  | succ n IH =>
   have M : (n : ℕ∞ω) < n.succ := Nat.cast_lt.2 n.lt_succ_self
   have I : ∀ i ∈ Finset.range (n + 1),
       ‖iteratedFDerivWithin ℝ i (fderivWithin ℝ g t ∘ f) s x‖ ≤
@@ -292,7 +292,7 @@ theorem exists_local_cauchy_bound {Γ : F → G} {y₀ : F} (h : AnalyticAt ℝ 
   rw [show y₀ + x = y by rw [hxdef]; abel] at hq
   have h1 := norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall hq m
   have hxrad : (‖x‖₊ : ℝ≥0∞) < p.radius := hxr.trans_le hp.r_le
-  have hco := p.nnnorm_changeOrigin_le m hxrad
+  have hco := p.nnNorm_changeOrigin_le m hxrad
   have hsm : Summable fun s : Σ l : ℕ, { s : Finset (Fin (m + l)) // s.card = l } =>
       ‖p (m + s.1)‖₊ * r₀ ^ s.1 * r₀ ^ m :=
     (NNReal.summable_sigma.1 hsumm).1 m

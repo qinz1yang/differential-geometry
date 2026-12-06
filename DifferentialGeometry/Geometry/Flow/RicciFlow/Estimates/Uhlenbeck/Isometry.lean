@@ -109,11 +109,11 @@ private theorem uhlenbeckFrameODE_solution
       have hentry : ∀ l : Idx, |(A - B) a l| ≤ (‖A - B‖₊ : ℝ) := by
         intro l
         have h2' : ‖(A - B) a l‖₊ ≤ ‖(A - B) a‖₊ := by
-          rw [Pi.nnnorm_def ((A - B) a)]
+          rw [Pi.nnNorm_def ((A - B) a)]
           exact Finset.le_sup (s := (Finset.univ : Finset Idx))
             (f := fun b : Idx => ‖(A - B) a b‖₊) (Finset.mem_univ l)
         have h1' : ‖(A - B) a‖₊ ≤ ‖A - B‖₊ := by
-          rw [Pi.nnnorm_def (A - B)]
+          rw [Pi.nnNorm_def (A - B)]
           exact Finset.le_sup (s := (Finset.univ : Finset Idx))
             (f := fun b : Idx => ‖(A - B) b‖₊) (Finset.mem_univ a)
         exact_mod_cast (le_trans h2' h1')
@@ -136,7 +136,7 @@ private theorem uhlenbeckFrameODE_solution
           (fun a : Idx => ‖(f t (A - B)) a‖₊) ≤ (K : ℝ≥0) * ‖A - B‖₊ := by
         refine Finset.sup_le_iff.mpr ?_
         intro a ha
-        rw [Pi.nnnorm_def]
+        rw [Pi.nnNorm_def]
         refine Finset.sup_le_iff.mpr ?_
         intro k hk
         dsimp [f]

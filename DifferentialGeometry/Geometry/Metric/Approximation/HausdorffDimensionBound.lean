@@ -53,7 +53,7 @@ theorem dimH_univ_le_finrank_of_riemannian_distance
     have hμ : μH[(Module.finrank ℝ E : ℝ)] (compactCovering M j) ≠ ⊤ := by
       intro htop
       apply hne
-      simp only [normalizedHausdorffMeasure, Measure.smul_apply]
+      simp only [normalizedHausdorffMeasure, smul_apply]
       rw [htop]
       exact ENNReal.mul_top (by exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure (volume : Measure (EuclideanSpace ℝ (Fin _))) _).ne')
     have hd := dimH_le_of_hausdorffMeasure_ne_top (d := (Module.finrank ℝ E : NNReal))
@@ -86,7 +86,7 @@ theorem dimH_univ_le_finrank_of_sigmaCompact (g : SmoothRiemannianMetric I M) :
     have hμ : μH[(Module.finrank ℝ E : ℝ)] (compactCovering M k) ≠ ⊤ := by
       intro htop
       apply hne
-      simp only [normalizedHausdorffMeasure, Measure.smul_apply]
+      simp only [normalizedHausdorffMeasure, smul_apply]
       rw [htop]
       exact ENNReal.mul_top (by exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure (volume : Measure (EuclideanSpace ℝ (Fin _))) _).ne')
     have hd := dimH_le_of_hausdorffMeasure_ne_top (d := (Module.finrank ℝ E : NNReal))

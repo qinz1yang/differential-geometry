@@ -252,7 +252,7 @@ private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
     ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
   have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
       (fun b : M => evalAtBasisCLE_local (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
+    rw [contMDiffOn_pi_module_iff]
     intro φ
     exact h φ
   have hsymm_smooth :
@@ -331,7 +331,7 @@ private lemma contMDiffOn_metricFormFun_baseSet
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α (ψ k))
   intro x hx
   have hpb := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpb
   exact hpb.2
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
@@ -493,7 +493,7 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
             (b := id) g.contMDiff (Y 0).contMDiff Yw.contMDiff
         intro z
         have hz := happ z
-        rw [Bundle.contMDiffAt_totalSpace] at hz
+        rw [Bundle.contMDiffAt_totalSpace_iff] at hz
         exact hz.2
       set fscal : C^∞⟮I, M; ℝ⟯ :=
         ⟨fun z : M => g.inner z (Y 0 z) (Yw z), hfscal_smooth⟩ with hfscal

@@ -151,7 +151,7 @@ theorem exists_global_lRegularizedGeodesic_smooth_tail
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma ∧
         IsLRegularizedGeodesicOn S T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
         lVelocity (I := I) gamma b = lVelocity (I := I) alpha b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, heq, hvel⟩ :=
     exists_lRegularizedGeodesic_smooth_tail S hS T hb halpha
   obtain ⟨rho, lo, hi, hlo, hhi, hrho, hrhoId, _, hrange⟩ :=
@@ -217,7 +217,7 @@ theorem exists_lRegularizedGeodesic_tail_variation
       f 0 =ᶠ[𝓝 c] alpha ∧
       (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta ∧
       lVelocity (I := I) (f 0) b = lVelocity (I := I) alpha b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨c0, hc0, gamma, hgamma, hgammaGeo, hgammaEq, hgammaVel⟩ :=
     exists_global_lRegularizedGeodesic_smooth_tail S hS T hb halpha
   let c := (c0 + b) / 2

@@ -145,7 +145,7 @@ private lemma F_ij_extended_memLp
     cthickening_K_0_isCompact (E := E) hK_0_compact
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
-  exact (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas).mpr
+  exact (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas.nullMeasurableSet).mpr
     (F_ij_memLp_restrict (I := I) (M := M) D hK_0_compact h_thick i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -164,7 +164,7 @@ lemma memLp_indicator_uChart_of_cthickening_subset
     cthickening_K_0_isCompact (E := E) hK_0_compact
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
-  refine (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas).mpr ?_
+  refine (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas.nullMeasurableSet).mpr ?_
   exact memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     D.u_chart_memLp_weighted h_thick_compact h_thick_meas h_thick
 
@@ -185,7 +185,7 @@ lemma memLp_indicator_weakPartial_of_cthickening_subset
     cthickening_K_0_isCompact (E := E) hK_0_compact
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
-  refine (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas).mpr ?_
+  refine (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas.nullMeasurableSet).mpr ?_
   exact D.weak_partial_locally_memLp j (Metric.cthickening |h| K_0)
     h_thick_compact h_thick
 

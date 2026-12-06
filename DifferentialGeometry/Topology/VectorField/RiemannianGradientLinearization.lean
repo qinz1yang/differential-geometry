@@ -60,7 +60,7 @@ theorem contDiffAt_gradientInChart (g : SmoothRiemannianMetric I M)
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
     ContDiffAt ℝ ∞ (gradientInChart g f x) (extChartAt I x x) := by
   have hc := gradientFun_contMDiffAt g hf
-  rw [contMDiffAt_section] at hc
+  rw [contMDiffAt_section_iff] at hc
   have hs := (contMDiffWithinAt_extChartAt_symm_range_self (I := I) (n := ∞) x).contMDiffAt
     (range_mem_nhds_isInteriorPoint hx)
   have hc' : ContMDiffAt I 𝓘(ℝ, E) ∞

@@ -117,7 +117,7 @@ def manifoldFiberChart (t : M → F) (Φ : PartialDiffeomorph I 𝓘(ℝ, F × P
     exact congrArg Prod.snd (Φ.right_inv hz)
   · exact (Φ.toOpenPartialHomeomorph.continuousOn.comp continuous_subtype_val.continuousOn
       (fun x hx => hx)).snd
-  · apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  · apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
     apply (Φ.symm.toOpenPartialHomeomorph.continuousOn.comp
       (continuous_const.prodMk continuous_id).continuousOn (fun z hz => hz)).congr
     intro z hz
@@ -263,7 +263,8 @@ theorem contMDiffWithinAt_manifold_lift_of_le {n : ℕ∞ω} (hn : n ≤ m)
   let Φ := manifoldCoordinates hm t ht hreg z
   have hz : f x ∈ Φ.source := (manifoldCoordinates_spec hm t ht hreg z).1
   rw [contMDiffWithinAt_iff_target]
-  refine ⟨(Topology.IsInducing.subtypeVal.continuousWithinAt_iff).mpr hf.continuousWithinAt, ?_⟩
+  refine ⟨(Topology.IsEmbedding.subtypeVal.isInducing.continuousWithinAt_iff).mpr
+    hf.continuousWithinAt, ?_⟩
   change ContMDiffWithinAt J
     𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) n
     (fun y => (Φ (f y)).2) s x

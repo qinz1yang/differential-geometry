@@ -69,7 +69,7 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
         hmeasure K
       _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) *
           riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : Real)) K := by
-        rw [Measure.smul_apply, smul_eq_mul]
+        rw [smul_apply, smul_eq_mul]
       _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) * B.volume :=
         mul_le_mul_right (measure_mono hKB) _
   let : NeZero (Module.finrank Real E) := ⟨hdim⟩
@@ -128,7 +128,7 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
     (S.base.metric ((time : Real) - eps * B.radius ^ 2))
     (Q := Q) (zero_lt_one.trans hQ) hKmeas hcomp
   have hKmeasure := Measure.le_iff.mp hmeasure K hKmeas
-  rw [Measure.restrict_apply hKmeas, Measure.smul_apply,
+  rw [Measure.restrict_apply hKmeas, smul_apply,
     Measure.restrict_apply hKmeas, smul_eq_mul, inter_self] at hKmeasure
   have hKB : K ⊆ B.set := by
     intro x hx

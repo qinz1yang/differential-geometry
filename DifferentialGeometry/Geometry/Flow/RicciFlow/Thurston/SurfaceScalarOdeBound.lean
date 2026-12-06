@@ -49,7 +49,7 @@ theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
     {a t q : ℝ} (ha : 0 < a) (hat : a < t) (htT : t < T) (hq : ∀ x, S.scalar a x ≤ q)
     (hq0 : 0 < q) (hqt : q * (t - a) < 1) (x : M) :
     S.scalar t x ≤ q / (1 - q * (t - a)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Dsub := RealTimeInterval.closed a t hat.le
   let U := S.timeRestrict Dsub
   have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS

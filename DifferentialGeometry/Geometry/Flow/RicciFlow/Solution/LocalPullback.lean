@@ -13,8 +13,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
@@ -94,7 +94,7 @@ theorem IsSolutionOn.localPullback
     (hS : IsSolutionOn S) (p : M → N) (hp : IsLocalDiffeomorph I J ∞ p) :
     IsSolutionOn (S.localPullback p hp) := by
   classical
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   choose Φ hΦmem hΦeq using fun x => hp x
   let U (x : M) : Opens M := ⟨(Φ x).source,(Φ x).open_source⟩
   apply isSolutionOn_of_open_cover (fun t => localPullMetric (S.base.metric t) p hp) U

@@ -150,7 +150,7 @@ theorem weakGrad_fixed_by_fderiv_retraction_on_ball
   let hb (i : ι) := (hf i).restrict Metric.isOpen_ball hBΩ
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   let ε (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hε (n : ℕ) : 0 < ε n := by dsimp [ε]; positivity
   have hε0 : Tendsto ε atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat

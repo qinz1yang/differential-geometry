@@ -29,7 +29,7 @@ theorem SectionalBoundedBelowAt.scaleMetric
     {g : SmoothRiemannianMetric I M} {Ksec : ℝ} {x : M}
     (hsec : SectionalBoundedBelowAt g x Ksec) (c : ℝ) (hc : 0 < c) :
     SectionalBoundedBelowAt (DifferentialGeometry.scaleMetric c hc g) x (Ksec / c) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   intro v w
   have h := hsec v w

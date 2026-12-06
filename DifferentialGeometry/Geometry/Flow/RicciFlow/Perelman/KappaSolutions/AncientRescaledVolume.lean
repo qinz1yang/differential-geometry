@@ -36,7 +36,7 @@ theorem volume_lower_bound_of_rescaled_distance_le
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := F.M) g
         {y : F.M | riemannianEDistOf g x y < ENNReal.ofReal r} := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
   have ht : -tau ∈ ancientTimeInterval.carrier := neg_nonpos.mpr htau.le
   let S := curvatureNormalizedSolution F.S (-tau) tau⁻¹ (inv_pos.mpr htau) ht

@@ -89,7 +89,7 @@ theorem riemannianVolumeMeasure_image_le_of_local_edist_le
         rw [hAB, image_iUnion]
     _ ≤ ∑' n, (normalizedHausdorffMeasure 3 : Measure Y) (f '' B n) := measure_iUnion_le _
     _ ≤ ∑' n, (normalizedHausdorffMeasure 3 : Measure X) (B n) := by
-        refine ENNReal.tsum_le_tsum fun n => ?_
+        refine tsum_le_tsum fun n => ?_
         have := normalizedHausdorffMeasure_image_le (hlip n) 3
         simpa using this
     _ = (normalizedHausdorffMeasure 3 : Measure X) (⋃ n, B n) :=

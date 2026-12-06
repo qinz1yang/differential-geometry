@@ -48,7 +48,7 @@ theorem FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_co
       riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) ≤
           ENNReal.ofReal B * riemannianEDistOf R x y := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let : T3Space P.M := inferInstance
   let : RiemannianBundle (fun x : P.M ↦ TangentSpace I x) := ⟨R.toRiemannianMetric⟩

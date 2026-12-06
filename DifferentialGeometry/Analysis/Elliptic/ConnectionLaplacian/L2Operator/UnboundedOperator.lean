@@ -38,7 +38,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def smoothCcToL2Submodule (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     Submodule ℝ (TensorL2 r s g) :=

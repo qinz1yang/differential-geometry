@@ -45,7 +45,7 @@ theorem integrable_of_tendsto_integral_of_eventually_le
   have hGintegral : ∀ n, (∫⁻ x, ‖G n x‖ₑ ∂μ) =
       ENNReal.ofReal ((∫ x, B x ∂μ) - ∫ x, F (n + N) x ∂μ) := by
     intro n
-    rw [← ofReal_integral_norm_eq_lintegral_enorm (hG n)]
+    rw [← ofReal_integral_norm_eq_lintegral_eNorm (hG n)]
     congr 1
     calc
       (∫ x, ‖G n x‖ ∂μ) = ∫ x, G n x ∂μ := by
@@ -65,9 +65,9 @@ theorem integrable_of_tendsto_integral_of_eventually_le
       (∫⁻ x, ‖B x - f x‖ₑ ∂μ) = ∫⁻ x, liminf (fun n => ‖G n x‖ₑ) atTop ∂μ := by
         apply lintegral_congr_ae
         filter_upwards [hGlim] with x hx
-        exact hx.enorm.liminf_eq.symm
+        exact hx.eNorm.liminf_eq.symm
       _ ≤ liminf (fun n => ∫⁻ x, ‖G n x‖ₑ ∂μ) atTop :=
-        lintegral_liminf_le' (fun n => (hG n).aestronglyMeasurable.aemeasurable.enorm)
+        lintegral_liminf_le' (fun n => (hG n).aestronglyMeasurable.aemeasurable.eNorm)
       _ < ⊤ := by rw [hGintlim.liminf_eq]; exact ENNReal.ofReal_lt_top
   have hfinal : Integrable (fun x => B x - (B x - f x)) μ := hB.sub hGfin
   simpa only [sub_sub_cancel] using hfinal

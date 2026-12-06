@@ -10,8 +10,8 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -107,7 +107,7 @@ theorem exists_pointed_convergence_of_injective_local_diffeomorphs
       (∀ i, IsCompact (closure (F.source i))) ∧ (∀ i, IsConnected (F.source i)) ∧
       ∃ C : MetricConvergenceData F,
         ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨k, hk, F, hmap, hsource, hcpt, hconn, _⟩ :=
     exists_pointed_maps_of_injective_local_diffeomorphs f U hp psi hpsi hinj hbase hexhaust

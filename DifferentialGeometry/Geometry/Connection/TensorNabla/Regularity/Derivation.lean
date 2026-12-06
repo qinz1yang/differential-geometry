@@ -883,7 +883,7 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
   let slots : Fin s -> E := fun a => Vm a y₀
   have hTdiff : DifferentiableWithinAt 𝕜 Tm (Set.range I) y₀ := by
     have hcd := (T.contMDiff x₀)
-    rw [contMDiffAt_section] at hcd
+    rw [contMDiffAt_section_iff] at hcd
     have hsymm :
         ContMDiffWithinAt 𝓘(𝕜, E) I (∞ : WithTop ℕ∞)
           (extChartAt I x₀).symm (Set.range I) y₀ := by

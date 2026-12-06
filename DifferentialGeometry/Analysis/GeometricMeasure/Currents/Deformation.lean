@@ -38,7 +38,7 @@ private theorem hasWeightedApproximateTangentSpaceAt_iff_subset :
   have hfin : ∀ K : Set (Eucl N), IsCompact K → K ⊆ univ →
       ∫⁻ z in (M \ E) ∩ K, ‖θ z‖ₑ ∂(μHE[k] : Measure (Eucl N)) < ∞ := fun K hK _ =>
     (lintegral_mono_set (inter_subset_inter_left K Set.sdiff_subset)).trans_lt
-      (hasFiniteIntegral_iff_enorm.mp (hθ K hK).hasFiniteIntegral)
+      (hasFiniteIntegral_iff_eNorm.mp (hθ K hK).hasFiniteIntegral)
   filter_upwards [ae_restrict_of_ae (AreaFormula.ae_zero_density_off_set N k univ (M \ E)
     (fun z => ‖θ z‖ₑ) isOpen_univ hS hfin), ae_restrict_mem₀ hE] with x hx hxE
   have hdens := hx (mem_univ x) fun h => h.2 hxE
@@ -48,7 +48,7 @@ private theorem hasWeightedApproximateTangentSpaceAt_iff_subset :
     intro ρ
     have hpt : ∀ z, ‖M.indicator θ z - E.indicator θ z‖ₑ =
         (M \ E).indicator (fun z => ‖θ z‖ₑ) z := fun z => by
-      rw [← enorm_indicator_eq_indicator_enorm, indicator_sdiff hEM, Pi.sub_apply]
+      rw [← eNorm_indicator_eq_indicator_eNorm, indicator_sdiff hEM, Pi.sub_apply]
     simp_rw [hpt]
     exact setLIntegral_indicator₀ _ (hS.mono Measure.restrict_le_self)
   refine Integrality.weighted_tangent_locality N k M E θ θ x hM hE rfl
@@ -122,9 +122,9 @@ private theorem hasWeightedApproximateTangentSpaceAt_congr_overlap :
       rintro y ⟨⟨⟨hy, hyc⟩, -⟩, hyK⟩
       refine ⟨?_, hy, hyK⟩
       simp only [mem_ofPred_eq] at hyc ⊢
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (hyc.trans (le_abs_self _))
-    have hcheb := mul_meas_ge_le_lintegral₀ (hint₁ K hK).aestronglyMeasurable.enorm
+    have hcheb := mul_meas_ge_le_lintegral₀ (hint₁ K hK).aestronglyMeasurable.eNorm
       (ENNReal.ofReal (1 / ((j : ℝ) + 1)))
     exact ((measure_mono hsub).trans (Measure.le_restrict_apply _ _)).trans_lt
       (ENNReal.lt_top_of_mul_ne_top_right (hcheb.trans_lt (hint₁ K hK).hasFiniteIntegral).ne

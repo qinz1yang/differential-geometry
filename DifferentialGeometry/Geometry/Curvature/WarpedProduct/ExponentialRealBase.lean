@@ -177,7 +177,7 @@ private theorem leviCivita_exponential_realBaseField (b : ℝ)
         (show E from (leviCivitaConnection h) Y p.2 v.2) -
           (1 / 2 : ℝ) • (v.1 • (show E from Y p.2) + b • (show E from v.2))) := by
   dsimp only [TangentSpace] at *
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
   let : FiniteDimensional ℝ (ℝ × E) := inferInstance
   let : TopologicalSpace (TotalSpace (ℝ × E)
@@ -266,7 +266,7 @@ theorem connectionDifference_exponentialRealBase (p : ℝ × M)
   let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
   let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
   let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ContMDiffVectorBundle (⊤ : ℕ∞) E (TangentSpace I : M → Type _) I := inferInstance
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 w.2
@@ -408,7 +408,7 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
       (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
   let : VectorBundle ℝ (ℝ × E)
       (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
   let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
   let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance

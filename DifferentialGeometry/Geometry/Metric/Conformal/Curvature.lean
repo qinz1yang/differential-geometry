@@ -124,7 +124,7 @@ private theorem inner_LeviCivita_gradientFun_symm
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     g.inner x (leviCivitaConnection g (gradientFun g u) x (X x)) (Y x) =
       g.inner x (leviCivitaConnection g (gradientFun g u) x (Y x)) (X x) := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hgrad := gradientFun_mdiffAt g u.contMDiff x
   have hxy := (leviCivitaConnection_isMetricCompatible g).apply
     hgrad Y.mdifferentiableAt (X x)
@@ -161,7 +161,7 @@ theorem riemannOp_conformalMetric
         normGradSqFun g u x * g.inner x v z) • w +
       (mvfderiv I (u : M → Real) x v * g.inner x w z -
         mvfderiv I (u : M → Real) x w * g.inner x v z) • gradientFun g u x := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x v
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at

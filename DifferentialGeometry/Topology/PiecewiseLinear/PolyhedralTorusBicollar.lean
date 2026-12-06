@@ -77,7 +77,7 @@ private theorem sqPolar_toCircle {w : ℂ} (hw : w ≠ 0) : sqPolar (sqN w) (toC
   rw [h, Complex.ofReal_one, one_mul]
 
 private theorem continuousOn_toCircle : ContinuousOn toCircle {0}ᶜ := by
-  have hind : IsInducing ((↑) : Circle → ℂ) := IsInducing.subtypeVal
+  have hind : IsInducing ((↑) : Circle → ℂ) := IsEmbedding.subtypeVal.isInducing
   refine hind.continuousOn_iff.mpr ?_
   refine ContinuousOn.congr (f := fun w : ℂ => ((‖w‖⁻¹ : ℝ) : ℂ) * w) ?_ ?_
   · exact (Complex.continuous_ofReal.comp_continuousOn

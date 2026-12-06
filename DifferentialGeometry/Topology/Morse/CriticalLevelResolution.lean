@@ -78,7 +78,7 @@ theorem exists_isotopy_graph_critical_value_shift
           (∀ x, H 1 (x, f x) = (x, f x + s * ρ x)) ∧
           ∃ K : Set (E × ℝ), IsCompact K ∧ K ⊆ O ∧ ∀ t : ℝ,
             EqOn (H t) id Kᶜ ∧ EqOn (H t).symm id Kᶜ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V := U ∩ (fun x => (x, f x)) ⁻¹' O
   have hV : IsOpen V := hU.inter (hO.preimage (continuous_id.prodMk hf.continuous))
   obtain ⟨ρ, hρ, hρc, hρV, hρone, ε, hε, hcritical⟩ :=

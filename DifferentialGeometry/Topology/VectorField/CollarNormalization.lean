@@ -121,7 +121,7 @@ theorem contMDiff_collarReparametrization [IsManifold I 1 M] {n : ℕ∞ω}
   have hR : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent n
       (fun p : M × ℝ => (⟨p.2, (V (p.1, φ p.2)).2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro p
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiff_snd p, ?_⟩
     convert hN p using 1
     simp only [mfld_simps]
@@ -161,7 +161,7 @@ theorem contMDiff_collarNormalization_joint [IsManifold I 1 M]
         (V (q.2.1, collarNormalizationTimeHomotopy ε q.1 q.2.2)).2⟩ :
           TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro q
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨(contMDiff_snd.comp contMDiff_snd) q, ?_⟩
     convert hN q using 1
     simp only [mfld_simps]

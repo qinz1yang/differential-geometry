@@ -393,7 +393,7 @@ private theorem strongChartRadiusSq_lt_imp_mem_core
     sub_pos.mpr hc_dist
   have hs : 0 < s := by
     dsimp [s]
-    positivity
+    exact div_pos hgap (mul_pos two_pos hC)
   have hxc_eucl : ‖(toEuclidean (E := E))
       (extChartAt I a x - extChartAt I a c)‖ < s := by
     apply (sq_lt_sq₀ (norm_nonneg _) hs.le).mp

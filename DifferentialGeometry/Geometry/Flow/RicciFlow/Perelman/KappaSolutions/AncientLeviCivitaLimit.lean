@@ -19,8 +19,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -265,7 +265,7 @@ theorem solution_nabla0S_mem_at_terminal
     (x : M) (K : Submodule ℝ (Tensor0SSpace n I x))
     (hmem : ∀ t ∈ Ioo a b, nabla0SFun n (S.family.connection t) X α x ∈ K) :
     nabla0SFun n (S.family.connection b) X α x ∈ K := by
-  apply K.closed_of_finiteDimensional.mem_of_tendsto
+  apply K.isClosed_of_finiteDimensional.mem_of_tendsto
     ((solution_nabla0S_continuousWithinAt S hS hcarrier hregular le_rfl n X α x).mono
       Iio_subset_Iic_self)
   filter_upwards [Ioo_mem_nhdsLT hab] with t ht

@@ -25,7 +25,7 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -441,7 +441,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
     exact mul_le_mul_of_nonneg_left h_double_sum_le (zero_le)
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step_chain :
       ENNReal.ofReal i.fst.val *

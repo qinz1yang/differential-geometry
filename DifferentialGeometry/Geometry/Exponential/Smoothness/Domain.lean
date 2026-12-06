@@ -94,7 +94,7 @@ private theorem exists_contMDiff_eq_expMap_nhds
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (χ • geodesicVectorField (I := I) g)
     exact hχc.smul_right
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hcomplete : ∀ q : TangentBundle I M,
       ∃ η : ℝ → TangentBundle I M, η 0 = q ∧ IsMIntegralCurve η X :=
     exists_globalIntegralCurve_of_compactSupport

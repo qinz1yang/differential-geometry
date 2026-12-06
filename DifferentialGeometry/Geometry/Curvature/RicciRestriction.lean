@@ -41,7 +41,7 @@ theorem riemannOp_restrictOpen
     mfderiv I I (Subtype.val : U → M) x (riemannOp (leviCivitaConnection (g.restrictOpen U)) x u v w) =
       riemannOp (leviCivitaConnection g) (x : M) (mfderiv I I (Subtype.val : U → M) x u)
         (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply tangentFlatLinear_injective (I := I) g (x : M)
   ext z
   simp only [tangentFlatLinear_apply]

@@ -42,7 +42,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
     refine ⟨id, strictMono_id, fun _ => gRef, fun K _ p epsilon hepsilon =>
       ⟨0, fun i _ t _ => ?_⟩⟩
     simpa [metricDerivNormSupOn] using hepsilon
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   have hfull : ∀ K : Set M, IsCompact K → ∀ p : ℕ,

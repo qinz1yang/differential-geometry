@@ -91,13 +91,13 @@ private theorem exists_small_lipschitz_partition :
         (⋃ k, D k) = E ∧ ∀ k, LipschitzOnWith ε h (D k) := by
   intro n h E ε hh hE hE0 hε
   have hdiff : Differentiable ℝ h := hh.differentiable one_ne_zero
-  have hcont : Continuous fun z => ‖fderiv ℝ h z‖₊ := (hh.continuous_fderiv one_ne_zero).nnnorm
+  have hcont : Continuous fun z => ‖fderiv ℝ h z‖₊ := (hh.continuous_fderiv one_ne_zero).nnNorm
   have hrad : ∀ w ∈ E, ∃ r > 0, ∀ z ∈ ball w r, ‖fderiv ℝ h z‖₊ < ε := fun w hw =>
     Metric.eventually_nhds_iff_ball.1 <|
       (hcont.tendsto' w 0 (by simp [hE0 w hw])).eventually (gt_mem_nhds hε)
   choose! r hr0 hr using hrad
   have hlip : ∀ w ∈ E, LipschitzOnWith ε h (ball w (r w)) := fun w hw =>
-    Convex.lipschitzOnWith_of_nnnorm_fderiv_le (fun z _ => hdiff z)
+    Convex.lipschitzOnWith_of_nnNorm_fderiv_le (fun z _ => hdiff z)
       (fun z hz => (hr w hw z hz).le) (convex_ball w (r w))
   obtain ⟨T, hTE, hTc, hET⟩ := TopologicalSpace.countable_cover_nhdsWithin
     (f := fun w => ball w (r w)) fun w hw => mem_nhdsWithin_of_mem_nhds (ball_mem_nhds w (hr0 w hw))
@@ -132,7 +132,7 @@ private theorem null_of_small_majorants :
           obtain ⟨k, hk⟩ := mem_iUnion.1 (hSA j hx.1)
           exact mem_iUnion.2 ⟨k, hk, hx.2⟩
       _ ≤ ∑' k, ν (A j k ∩ f ⁻¹' {t}) := measure_iUnion_le _
-      _ ≤ ∑' k, φ j k t := ENNReal.tsum_le_tsum fun k => hle j k t
+      _ ≤ ∑' k, φ j k t := tsum_le_tsum fun k => hle j k t
   have hψint : ∀ j, ∫⁻ t, ∑' k, φ j k t ≤ ((1 / ((j : ℝ≥0) + 1) : ℝ≥0) : ℝ≥0∞) * M := by
     intro j
     rw [lintegral_tsum fun k => (hφ j k).aemeasurable]
@@ -164,7 +164,7 @@ private theorem eilenberg_near_optimal_cover :
   · obtain ⟨i, hi⟩ := mem_iUnion.1 (hAt hx)
     exact mem_iUnion.2 ⟨i, hi, hx⟩
   · exact (ediam_mono inter_subset_left).trans (htr i)
-  · refine le_trans (ENNReal.tsum_le_tsum fun i => iSup_le fun hne => ?_) hsum.le
+  · refine le_trans (tsum_le_tsum fun i => iSup_le fun hne => ?_) hsum.le
     exact le_iSup_of_le (hne.mono inter_subset_left)
       (ENNReal.rpow_le_rpow (ediam_mono inter_subset_left) hd)
 
@@ -179,8 +179,8 @@ private theorem eilenberg_liminf_cover_bound :
             exact mem_iUnion.2 ⟨⟨i, x, hi⟩, hi⟩)
     _ ≤ liminf (fun k => ∑' i, ⨆ (_ : (T k i).Nonempty), ediam (T k i) ^ d) atTop :=
         liminf_le_liminf (.of_forall fun k =>
-          (ENNReal.tsum_le_tsum fun j => le_iSup_of_le j.2 le_rfl).trans
-            (ENNReal.tsum_comp_le_tsum_of_injective Subtype.val_injective
+          (tsum_le_tsum fun j => le_iSup_of_le j.2 le_rfl).trans
+            (tsum_comp_le_tsum_of_injective Subtype.val_injective
               fun i => ⨆ (_ : (T k i).Nonempty), ediam (T k i) ^ d))
 
 private theorem eilenberg_cover_majorant :
@@ -204,7 +204,7 @@ private theorem eilenberg_cover_majorant :
   refine ⟨fun t => ∑' i, (closedEBall (a i) (L * ediam (S i))).indicator
       (fun _ => ⨆ (_ : (S i).Nonempty), ediam (S i) ^ (m : ℝ)) t,
     Measurable.tsum fun i => measurable_const.indicator (hI i), fun t => ?_, ?_⟩
-  · refine ENNReal.tsum_le_tsum fun i => iSup_le fun ⟨y, hyS, _, hyt⟩ => ?_
+  · refine tsum_le_tsum fun i => iSup_le fun ⟨y, hyS, _, hyt⟩ => ?_
     have htI : t ∈ closedEBall (a i) (L * ediam (S i)) := by
       rw [mem_closedEBall, ← show f y = t from hyt]
       exact ha i y hyS
@@ -213,7 +213,7 @@ private theorem eilenberg_cover_majorant :
       (ENNReal.rpow_le_rpow (ediam_mono inter_subset_left) (Nat.cast_nonneg m))
   · rw [lintegral_tsum fun i => (measurable_const.indicator (hI i)).aemeasurable,
       ← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum fun i => ?_
+    refine tsum_le_tsum fun i => ?_
     rw [lintegral_indicator_const (hI i), Real.volume_closedEBall]
     rcases (S i).eq_empty_or_nonempty with h | h
     · simp [h]
@@ -251,11 +251,11 @@ private theorem slice_integrable :
     exact fun i => (hθ _ (hW i).2.1 (hKU i)).aestronglyMeasurable
   obtain ⟨θ₀, hθ₀, hθθ₀⟩ := hθm
   have hGL : ∀ x, ‖G x‖ₑ ≤ (L : ℝ≥0∞) := fun x =>
-    enorm_le_coe.2 (NNReal.coe_le_coe.1 (by simpa only [coe_nnnorm] using hG x))
+    eNorm_le_coe.2 (NNReal.coe_le_coe.1 (by simpa only [coe_nnNorm] using hG x))
   have hfin : ∀ᵐ t ∂(volume : Measure ℝ), ∀ i, ∫⁻ x in M ∩ f ⁻¹' {t},
       (closure (W i)).indicator (fun y => ‖θ₀ y‖ₑ) x ∂(μHE[m] : Measure (Eucl P)) < ∞ := by
     refine ae_all_iff.2 fun i => ?_
-    obtain ⟨hJm, hJ⟩ := hCA _ (hθ₀.measurable.enorm.indicator (hKm i))
+    obtain ⟨hJm, hJ⟩ := hCA _ (hθ₀.measurable.eNorm.indicator (hKm i))
     refine ae_lt_top' hJm (ne_top_of_le_ne_top ?_ hJ.le)
     refine ne_top_of_le_ne_top ?_ (lintegral_mono fun x => mul_le_mul_left (hGL x) _)
     have h₁ : ∫⁻ x in M ∩ closure (W i), ‖θ x‖ₑ ∂(μHE[m + 1] : Measure (Eucl P)) =
@@ -556,7 +556,7 @@ private theorem straightening : ∀ (m : ℕ) (h : Eucl (m + 1) → ℝ) (Ω : S
       simpa using Submodule.inner_right_of_mem_orthogonal huK hpu
   have hΨs : HasStrictFDerivAt (fun w => J (h w, pr w)) (J ∘L ((fderiv ℝ h w₀).prod pr)) w₀ :=
     J.hasStrictFDerivAt.comp w₀
-      ((hh.contDiffAt.hasStrictFDerivAt one_ne_zero).prodMk pr.hasStrictFDerivAt)
+      ((hh.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero).prodMk pr.hasStrictFDerivAt)
   have hΨc : ContDiff ℝ 1 (fun w => J (h w, pr w)) := J.contDiff.comp (hh.prodMk pr.contDiff)
   have hLinj : Function.Injective (J ∘L ((fderiv ℝ h w₀).prod pr)) := by
     refine (injective_iff_map_eq_zero _).2 fun u hu => ?_
@@ -851,7 +851,7 @@ private theorem lsc_local_graph :
   have hΦd : HasFDerivAt Φ (Φ₀e : (Eucl m × ℝ) →L[ℝ] Eucl m × ℝ) ((0 : Eucl m), (0 : ℝ)) :=
     hasFDerivAt_fst.prodMk hHd
   have hΦs : HasStrictFDerivAt Φ (Φ₀e : (Eucl m × ℝ) →L[ℝ] Eucl m × ℝ) ((0 : Eucl m), (0 : ℝ)) := by
-    have h1 := hΦC.contDiffAt.hasStrictFDerivAt (x := ((0 : Eucl m), (0 : ℝ))) one_ne_zero
+    have h1 := hΦC.contDiffAt.hasStrictFDerivAt_fderiv (x := ((0 : Eucl m), (0 : ℝ))) one_ne_zero
     rwa [hΦd.fderiv] at h1
   let T := hΦs.toOpenPartialHomeomorph Φ
   have hsrc : ((0 : Eucl m), (0 : ℝ)) ∈ T.source := hΦs.mem_toOpenPartialHomeomorph_source
@@ -931,7 +931,8 @@ private theorem lsc_local_graph :
   have hrε : r ≤ ε := (min_le_right _ _).trans (min_le_right _ _)
   let W : Set (Eucl (m + 1)) := {w | p (w - w₀) ∈ ball (0 : Eucl m) r ∧ ℓ (w - w₀) ∈ ball (0 : ℝ) ε}
   have hWo : IsOpen W := by
-    apply IsOpen.inter
+    apply IsOpen.inter (s := {w | p (w - w₀) ∈ ball (0 : Eucl m) r})
+      (t := {w | ℓ (w - w₀) ∈ ball (0 : ℝ) ε})
     · exact isOpen_ball.preimage (p.continuous.comp (continuous_id.sub continuous_const))
     · exact isOpen_ball.preimage (ℓ.continuous.comp (continuous_id.sub continuous_const))
   have hw₀W : w₀ ∈ W := by
@@ -1042,11 +1043,11 @@ theorem eilenberg : ∀ m : ℕ, ∃ C : ℝ≥0, ∀ (P : ℕ) (f : Eucl P → 
   refine ⟨2 * κ₀ / κ₁, fun P f L A hf => ?_⟩
   obtain ⟨ψ, hψm, hψt, hψi⟩ := eilenberg_unnormalized (Eucl P) m f L A hf
   refine ⟨fun t => (κ₀ : ℝ≥0∞) * ψ t, hψm.const_mul _, fun t => ?_, ?_⟩
-  · rw [hκ₀, Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+  · rw [hκ₀, smul_apply, Measure.nnreal_smul_coe_apply]
     dsimp only
     gcongr
     exact hψt t
-  · rw [lintegral_const_mul _ hψm, hκ₁, Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+  · rw [lintegral_const_mul _ hψm, hκ₁, smul_apply, Measure.nnreal_smul_coe_apply]
     have hC : ((2 * κ₀ / κ₁ : ℝ≥0) : ℝ≥0∞) * κ₁ = 2 * κ₀ := by
       rw [← ENNReal.coe_mul, div_mul_cancel₀ _ hκ₁0, ENNReal.coe_mul, ENNReal.coe_ofNat]
     calc (κ₀ : ℝ≥0∞) * ∫⁻ t, ψ t
@@ -1374,7 +1375,7 @@ private theorem box_coarea : ∀ (P m : ℕ) (Φ : Eucl (m + 1) → Eucl P) (Ω 
   have hslice_eq := fun t : ℝ => (hset t).symm ▸
     box_slice_area P m Φ Ω B χ S g hΦ hK hc hB hχ hχΩ hΛ hslice hS hg t
   have hbulk := box_bulk P (m + 1) Φ Ω B χ S (fun x => ‖G x‖ₑ * g x)
-    hΩ hK hc hB hχ hinj hχΩ hS hSB (hG.enorm.mul hg)
+    hΩ hK hc hB hχ hinj hχΩ hS hSB (hG.eNorm.mul hg)
   refine ⟨(funext hslice_eq ▸ hτ).aemeasurable, ?_⟩
   rw [lintegral_congr hslice_eq, ← hsplit, hbulk]
   refine lintegral_congr fun y => ?_
@@ -1673,7 +1674,7 @@ private theorem coarea_chart_critical :
     · calc ∑' k, ∫⁻ t, φ k t
           ≤ ∑' k, (C : ℝ≥0∞) * ((ε * c⁻¹ : ℝ≥0) : ℝ≥0∞) *
               ((K : ℝ≥0∞) ^ (m + 1) * volume (D k)) := by
-            refine ENNReal.tsum_le_tsum fun k => (hφint k).trans ?_
+            refine tsum_le_tsum fun k => (hφint k).trans ?_
             rw [← EuclideanSpace.euclideanHausdorffMeasure_eq_volume]
             gcongr
             exact LipschitzOnWith.euclideanHausdorffMeasure_image_le
@@ -1750,13 +1751,13 @@ theorem coarea :
     (fun i => (hWm i).inter hG0.compl) (fun i => inter_subset_left.trans (hWM i))
     (fun i j hij => Disjoint.mono inter_subset_left inter_subset_left (hWd hij)) ?_ ?_ ?_
   · have hmeas : MeasurableSet {x : Eucl P | ¬ (‖G x‖ₑ * g x = 0)} :=
-      ((hG.enorm.mul hg) (measurableSet_singleton 0)).compl
+      ((hG.eNorm.mul hg) (measurableSet_singleton 0)).compl
     rw [ae_iff, Measure.restrict_apply hmeas]
     refine measure_mono_null ?_ hZ
     rintro x ⟨hx0, hxM, hxW'⟩
     refine ⟨hxM, fun hxW => ?_⟩
     obtain ⟨i, hi⟩ := mem_iUnion.mp hxW
-    exact hxW' (mem_iUnion.mpr ⟨i, hi, fun hGx => hx0 (by rw [hGx, enorm_zero, zero_mul])⟩)
+    exact hxW' (mem_iUnion.mpr ⟨i, hi, fun hGx => hx0 (by rw [hGx, eNorm_zero, zero_mul])⟩)
   · obtain ⟨C, hC⟩ := eilenberg m
     obtain ⟨φ, hφm, hφ, hφi⟩ := hC P f L (M \ ⋃ i, W i) hf.lipschitzOnWith
     have hφ0 : φ =ᵐ[volume] 0 := by

@@ -30,7 +30,7 @@ theorem isSolutionOn_of_joint_metric
       HasDerivWithinAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (I := I) (g t) x v w) D.carrier t) :
     IsSolutionOn ({ base := { metric := g } } : SolutionOn (I := I) (M := M) D) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hgram := chartGramMatrix_joint_contMDiffOn g D.carrier hg
   apply isSolutionOn_of_reg g (metricFamilySmoothOn_of_contMDiffOn D g hg)
   · intro t ht x v w

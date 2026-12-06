@@ -134,7 +134,7 @@ private lemma chartPulledWeightedMeasure_le_smul_volume_on_kPouCompact
     (kPouCompact_isCompact (I := I) (M := M) α).measurableSet
   refine Measure.le_iff.2 ?_
   intro A hA
-  rw [Measure.smul_apply, Measure.restrict_apply hA, Measure.restrict_apply hA]
+  rw [smul_apply, Measure.restrict_apply hA, Measure.restrict_apply hA]
   unfold chartPulledWeightedMeasure
   rw [withDensity_apply _ (hA.inter hK_meas)]
   calc ∫⁻ y in A ∩ kPouCompact (I := I) (M := M) α,
@@ -212,9 +212,9 @@ private lemma eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
           exact hy (hf_support hy_ne)
         simp [Set.indicator_of_notMem hy, hy_zero]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (chartTargetEuclid_measurableSet (I := I) (M := M) α), h_target_indicator]
+          (chartTargetEuclid_measurableSet (I := I) (M := M) α).nullMeasurableSet, h_target_indicator]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet, h_kPou_indicator]
+          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet.nullMeasurableSet, h_kPou_indicator]
   have h_RHS_eq : eLpNorm f 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) =
@@ -238,9 +238,9 @@ private lemma eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
           exact hy (hf_support hy_ne)
         simp [Set.indicator_of_notMem hy, hy_zero]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (chartTargetEuclid_measurableSet (I := I) (M := M) α), h_target_indicator]
+          (chartTargetEuclid_measurableSet (I := I) (M := M) α).nullMeasurableSet, h_target_indicator]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet, h_kPou_indicator]
+          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet.nullMeasurableSet, h_kPou_indicator]
   rw [h_LHS_eq, h_RHS_eq]
   have h_mono : eLpNorm f 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
@@ -280,7 +280,7 @@ private lemma lintegral_enorm_v_toFun_sq_eq
       rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num]
       rw [ENNReal.rpow_natCast]
     rw [h1]
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     rw [show ((ENNReal.ofReal |v.toFun x|)^2 : ℝ≥0∞) =
         ENNReal.ofReal |v.toFun x| * ENNReal.ofReal |v.toFun x| from sq _]
     rw [← ENNReal.ofReal_mul (abs_nonneg _)]
@@ -299,7 +299,7 @@ private lemma eLpNorm_v_toFun_le_norm
     rw [@norm_sq_eq_re_inner ℝ]
     change @inner ℝ _ _ v v = _
     rw [h_inner_self]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
     v.smooth.continuous.aestronglyMeasurable]
   have h_two_toReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num
@@ -357,7 +357,7 @@ private lemma lintegral_enorm_sqrt_grad_v_sq_eq
       rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num]
       rw [ENNReal.rpow_natCast]
     rw [h1]
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     have h_sqrt_nn : 0 ≤ Real.sqrt (g.inner x (gradFun (I := I) g v.toFun x)
         (gradFun (I := I) g v.toFun x)) := Real.sqrt_nonneg _
     rw [abs_of_nonneg h_sqrt_nn]
@@ -398,7 +398,7 @@ private lemma eLpNorm_sqrt_grad_v_le_norm
       (g.inner x (gradFun (I := I) g v.toFun x) (gradFun (I := I) g v.toFun x)))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     (Real.continuous_sqrt.comp h_inner_grad_cont).aestronglyMeasurable
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
     h_sqrt_grad_meas]
   have h_two_toReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num

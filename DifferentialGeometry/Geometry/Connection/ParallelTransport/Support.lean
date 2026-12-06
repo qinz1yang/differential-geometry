@@ -259,7 +259,7 @@ theorem IsParallelSet.exists_projection_support_test_on_Icc
   let L := VectorBundle.continuousLinearEquivAt ℝ F V (γ t₀)
   have : FiniteDimensional ℝ (V (γ t₀)) :=
     FiniteDimensional.of_injective L.toLinearMap L.injective
-  have : CompleteSpace (V (γ t₀)) := FiniteDimensional.complete ℝ (V (γ t₀))
+  have : CompleteSpace (V (γ t₀)) := FiniteDimensional.completeSpace ℝ (V (γ t₀))
   obtain ⟨p, ⟨hp, hmin⟩, _⟩ :=
     existsUnique_norm_sub_eq_infDist hne hclosed.isComplete hconvex (Z t₀)
   have hnorm : ‖Z t₀ - p‖ = r := hmin.trans hcontact

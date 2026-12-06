@@ -594,9 +594,7 @@ theorem isHomotopyEquivInclusion_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hm : morseNorm n z < Real.sqrt (t - f r) := hz1.trans_le (min_le_right _ _)
     have hm2 : morseNorm n z ^ 2 < t - f r :=
       (Real.lt_sqrt (ModelField.morseNorm_nonneg z)).1 hm
-    first
-      | linarith only [hsq, hm2]
-      | nlinarith
+    nlinarith
   have hAB : f ⁻¹' Icc a t ⊆ f ⁻¹' Icc a t' \ D.slabCap τ := by
     intro y hy
     refine ⟨⟨hy.1, hy.2.trans (by linarith)⟩, fun hcap => ?_⟩
@@ -775,7 +773,7 @@ theorem isIso_excise_tubes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       refine ⟨D.flow T0 ⁻¹' ((D.chart r hr).χ '' {z | morseNorm n z < min ρ (D.rm r hr)}),
         ((D.chart r hr).isOpen_image_of_lt
           ((min_le_right _ _).trans (D.rm_lt_R' r hr).le)).preimage (D.continuous_flow T0),
-        image_mono (fun z hz => hz.1) (hT0 T0 le_rfl), ?_⟩
+        image_mono (fun z hz => by exact hz.1) (hT0 T0 le_rfl), ?_⟩
       refine Set.disjoint_left.2 fun y hyN hyC => ?_
       simp only [slabCap, mem_iUnion] at hyC
       obtain ⟨x, hx, hxτ, hyx⟩ := hyC
@@ -2326,9 +2324,7 @@ theorem tubeCoord_smallDisc (D : GradientLikeStrip I f a b crit) {x : M} (hx : x
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
       DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine,
       DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, norm_zero]
-    first
-      | nlinarith only [hun, hρ₁, norm_nonneg u]
-      | nlinarith [norm_nonneg u]
+    nlinarith [norm_nonneg u]
   have hsd : D.smallDiscMap x μ ρ₁ y = (D.chart x hx).χ w := by
     unfold smallDiscMap
     simp only [hx, ↓reduceDIte]
@@ -2596,7 +2592,6 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         SingularPair.relativeHomologyMap SingularPair.integerCoefficients ψ hψ (D.chart x hx).k g := by
     unfold Handle.discClass
     rw [dite_eq_left ⟨hcontD, hmapsB, hmapsA⟩]
-    rfl
   have e2 : Handle.euDiscClass (fun y => y) g =
       SingularPair.relativeHomologyMap SingularPair.integerCoefficients ι hι (D.chart x hx).k g := by
     unfold Handle.euDiscClass
@@ -2735,7 +2730,6 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         SingularPair.relativeHomologyMap SingularPair.integerCoefficients ψF hψF (D.chart x hx).k g := by
     unfold Handle.discClass
     rw [dite_eq_left ⟨hFrc, hFrB, hFrA⟩]
-    rfl
   have e2F : Handle.euDiscClass (fun y => Gt (r • y)) g =
       SingularPair.relativeHomologyMap SingularPair.integerCoefficients ιF hιF (D.chart x hx).k g := by
     unfold Handle.euDiscClass
@@ -2958,9 +2952,7 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         · rw [h]
           linarith
       · change (1 - s) * (Real.sqrt (2 * ε) / 2) + s * ρ₁ < D.rm x hx
-        first
-          | nlinarith only [hs.1, hs.2, hsrm, hρ₁R]
-          | nlinarith [hs.1, hs.2]
+        nlinarith [hs.1, hs.2]
     have hnδ : ∀ s ∈ Icc (0 : ℝ) 1, ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ
         (Fin (D.chart x hx).k)) 1, ‖δ s • y‖ ≤ (D.chart x hx).R := by
       intro s hs y hy
@@ -3197,7 +3189,6 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
           SingularPair.relativeHomologyMap SingularPair.integerCoefficients ψ hψ (D.chart x hx).k g := by
       unfold Handle.discClass
       rw [dite_eq_left ⟨hcontD, hmapsB, hmapsA⟩]
-      rfl
     have e2 : Handle.euDiscClass (fun y => y) g =
         SingularPair.relativeHomologyMap SingularPair.integerCoefficients ι hι (D.chart x hx).k g := by
       unfold Handle.euDiscClass
@@ -4372,7 +4363,9 @@ theorem sign_det_sphereSard (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     have hland2 : D.landing p hq ε c ε w₀ ∈
         (D.chart p hp).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y ≤
           (D.chart p hp).R} :=
-      image_mono (fun y (hy : DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y <
+      image_mono (s := {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y <
+          (D.chart p hp).R})
+        (fun y (hy : DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y <
         (D.chart p hp).R) => le_of_lt hy) hland
     rw [← (D.chart p hp).f_eq_nf_symm hland2,
       GradientLikeStrip.f_landing hp hf hε hε hεR hc₁.le hc₂.le hlev hw0']
@@ -5433,8 +5426,8 @@ theorem sphereClass_cap_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a 
     have h1 := hT (max T T') (le_max_left _ _)
     have h2 := hT' (max T T') (le_max_right _ _)
     exact Set.disjoint_left.1 (B.D.disjoint p hp p' hp' hne)
-      (B.D.modelBall_subset_image_ball p hp (image_mono (fun z hz => hz.1) h1))
-      (B.D.modelBall_subset_image_ball p' hp' (image_mono (fun z hz => hz.1) h2))
+      (B.D.modelBall_subset_image_ball p hp (image_mono (fun z hz => by exact hz.1) h1))
+      (B.D.modelBall_subset_image_ball p' hp' (image_mono (fun z hz => by exact hz.1) h2))
   have hcapsub : ∀ (p : M) (hp : p ∈ B.lowerIndexCriticalPoints) (x : M), x ∈ B.D.captured p (B.mem_lowerIndexCriticalPoints.1 hp).1 →
       x ∈ B.D.slabCap B.α := by
     intro p hp x hx

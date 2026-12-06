@@ -32,7 +32,7 @@ private theorem component_le_chart_sum {A B C : Type*} [Fintype B] [Fintype C]
   have hb : (∑ c', f a b c') ≤ ∑ b', ∑ c', f a b' c' :=
     Finset.single_le_sum (f := fun b' => ∑ c', f a b' c')
       (fun _ _ => zero_le) (Finset.mem_univ b)
-  exact hc.trans (hb.trans (ENNReal.le_tsum
+  exact hc.trans (hb.trans (le_tsum
     (f := fun a' => ∑ b', ∑ c', f a' b' c') a))
 
 private theorem linearMap_sum_smul_basis_eq

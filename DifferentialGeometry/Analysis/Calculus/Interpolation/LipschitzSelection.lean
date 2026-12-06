@@ -123,7 +123,7 @@ theorem exists_lipschitzWith_of_continuous_finite_affine_selection [FiniteDimens
   intro x y
   have hbound : ‖(A i).linear.toContinuousLinearMap‖₊ ≤ C :=
     Finset.le_sup (f := fun i => ‖(A i).linear.toContinuousLinearMap‖₊) (Finset.mem_univ i)
-  have hdiff : A i x - A i y = (A i).linear (x - y) := ((A i).linearMap_vsub x y).symm
+  have hdiff : A i x - A i y = (A i).linear (x - y) := ((A i).linear_apply_vsub x y).symm
   calc dist (A i x) (A i y) = ‖(A i).linear (x - y)‖ := by rw [dist_eq_norm, hdiff]
     _ ≤ ‖(A i).linear.toContinuousLinearMap‖ * ‖x - y‖ :=
       (A i).linear.toContinuousLinearMap.le_opNorm _

@@ -23,7 +23,6 @@ private theorem restrict_ball_eq_restrict_closedBall (x₀ : P) (a : ℝ) :
   have hz : ∀ᵐ x : P ∂volume, x ∉ Metric.sphere x₀ a :=
     measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume x₀ a)
   filter_upwards [hz] with x hx
-  apply propext
   change dist x x₀ < a ↔ dist x x₀ ≤ a
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hx⟩
 

@@ -35,7 +35,7 @@ theorem curve_c1_fin {gamma : Real → M} {t : Nat → Real} {m : Nat}
           (Icc (t k) (t (k + 1))) (t k)) :
     ContMDiffOn 𝓘(Real, Real) I 1 gamma (Icc (t 0) (t m)) := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
       cases m with
       | zero => exact (Nat.lt_asymm hm hm).elim
       | succ n =>
@@ -65,7 +65,6 @@ theorem curve_c1_fin {gamma : Real → M} {t : Nat → Real} {m : Nat}
               have h0prev : t 0 ≤ t (n - 1) := by
                 exact hmono.monotoneOn (by simp) (by simp; omega) (Nat.zero_le _)
               filter_upwards [Ioi_mem_nhds hprev] with x hx
-              apply propext
               constructor
               · intro h
                 exact ⟨hx.le, h.2⟩

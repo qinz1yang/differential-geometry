@@ -147,7 +147,7 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
           (ENNReal.ofReal ‖w‖ * earlyFluxC V *
             ((A₂ : ℝ≥0∞) ^ 2) ^ ((1 : ℝ) / 2)) *
             ENNReal.ofReal (fluxShellWeight n k) := by
-        apply ENNReal.tsum_le_tsum
+        apply tsum_le_tsum
         intro k
         obtain ⟨s, hcard, hcover⟩ := fluxShell_cover (V := V) ht x k
         exact fluxShellMass_le ht htT w f x k s hcard hcover hsrc
@@ -185,7 +185,7 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
         (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V))) :=
     (hk.aestronglyMeasurable.mono_measure Measure.restrict_le_self).smul
       (h.ae.mono_measure Measure.restrict_le_self)
-  refine ⟨hmeas, hasFiniteIntegral_iff_enorm.2 ?_⟩
+  refine ⟨hmeas, hasFiniteIntegral_iff_eNorm.2 ?_⟩
   simpa only [q] using hfinite
 
 omit [CompleteSpace F] in
@@ -272,7 +272,7 @@ theorem kochLammHeat1_norm {T t : ℝ} {A₂ Aₚ : ℝ≥0}
         ENNReal.ofReal
           (kochLammFluxSeries n *
             (‖w‖ * (kochLammFluxTailC V * (Aₚ : ℝ)))) := by
-    simpa only [ofReal_norm, enorm_eq_nnnorm] using
+    simpa only [ofReal_norm, eNorm_eq_nnNorm] using
       ENNReal.ofReal_le_ofReal hlate
   have hearly := KochLammSourceOne.earlyFlux_norm (V := V) ht htT w f x h
   unfold kochLammHeat1
@@ -281,8 +281,8 @@ theorem kochLammHeat1_norm {T t : ℝ} {A₂ Aₚ : ℝ≥0}
         kochLammFluxPotential (V := V) (Real.sqrt t) w f x‖₊ : ℝ≥0∞) ≤
         (↑‖heatEarly1 t w f x‖₊ : ℝ≥0∞) +
           (↑‖kochLammFluxPotential (V := V) (Real.sqrt t) w f x‖₊ : ℝ≥0∞) := by
-      simpa only [enorm_eq_nnnorm] using
-        enorm_add_le (heatEarly1 t w f x)
+      simpa only [eNorm_eq_nnNorm] using
+        eNorm_add_le (heatEarly1 t w f x)
           (kochLammFluxPotential (V := V) (Real.sqrt t) w f x)
     _ ≤ ENNReal.ofReal ‖w‖ * earlyFluxC V * (A₂ : ℝ≥0∞) *
           fluxShellSeries n +

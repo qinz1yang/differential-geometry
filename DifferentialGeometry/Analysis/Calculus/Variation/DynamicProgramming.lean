@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 
 public section
 

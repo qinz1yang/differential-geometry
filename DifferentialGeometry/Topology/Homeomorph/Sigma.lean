@@ -3,8 +3,8 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import Mathlib.Analysis.Convolution
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 
 public section
 

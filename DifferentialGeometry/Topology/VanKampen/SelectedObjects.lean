@@ -19,7 +19,7 @@ universe u v
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-abbrev FundamentalGroupoidOn (Y : Type u) [TopologicalSpace Y] (A : Set Y) :=
+noncomputable abbrev FundamentalGroupoidOn (Y : Type u) [TopologicalSpace Y] (A : Set Y) :=
   (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid Y | z.as ∈ A}).objs
 
 def selectedIn {X : Type u} (A B : Set X) : Set B := {x | x.1 ∈ A}

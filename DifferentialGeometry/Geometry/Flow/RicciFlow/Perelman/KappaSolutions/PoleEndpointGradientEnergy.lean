@@ -156,7 +156,7 @@ theorem tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
     have hgram := continuousOn_chartGramOp_gSeqExt
       Phi R bf hsrc htgt (co.φ (rho k)) x hKT
     have h := (Geometry.Curvature.continuousOn_smul_chartGradientBilin
-      Gk x (fun z hz => hKT hz.2) (hgram.mono hTcarrier) w' hw').comp
+      Gk x (fun z hz => by exact hKT hz.2) (hgram.mono hTcarrier) w' hw').comp
         hr.continuousOn hrC
     simpa only [B, hGk, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] using h
   have hB₀ : ContinuousOn B₀ C := by

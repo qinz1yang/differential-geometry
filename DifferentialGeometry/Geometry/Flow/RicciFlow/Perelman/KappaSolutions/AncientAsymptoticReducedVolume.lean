@@ -280,7 +280,7 @@ private theorem ancient_reducedVolume_le_one_of_regular_base
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {T : ℝ} (hT : T < 0) (p : F.M) {tau : ℝ} (htau : 0 < tau) :
     intrinsicReducedVolume F.S T p tau ≤ 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := neZero_finrank_of_isAncientKappaSolution F hF
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric T) :=
@@ -295,7 +295,7 @@ theorem ancient_reducedVolume_le_one
     intrinsicReducedVolume F.S T p tau ≤ 1 := by
   rcases hT.lt_or_eq with hT | rfl
   · exact ancient_reducedVolume_le_one_of_regular_base F hF hT p htau
-  · let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  · let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     apply le_of_tendsto (ancient_reducedVolume_tendsto_terminal F hF htau p)
     filter_upwards [self_mem_nhdsWithin] with t ht
     exact ancient_reducedVolume_le_one_of_regular_base F hF ht p htau
@@ -304,7 +304,7 @@ theorem ancient_reducedVolume_tendsto_atTop
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :
     Tendsto (intrinsicReducedVolume F.S 0 p) atTop
       (𝓝 (asymptoticReducedVolume F.S 0 p)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact redVolume_tendsto_atTop_of_antitone F.S 0 p (ancient_reducedVolume_antitone F hF p)
 
 theorem ancient_reducedVolume_tendsto_rescaled

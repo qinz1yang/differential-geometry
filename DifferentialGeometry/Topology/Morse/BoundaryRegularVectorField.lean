@@ -200,7 +200,7 @@ theorem exists_contDiff_boundary_tangent_vector_field_near_compact
     (hF.comp (contDiff_fst.fst.prodMk contDiff_snd)).fderiv
       (f := fun (p : ℝ × (Fin (n + 1) → ℝ)) z => F (p.1, z)) contDiff_snd (by simp)
   have htail : ContDiff ℝ ∞ (fun p : ℝ × (Fin (n + 1) → ℝ) => Fin.tail p.2) :=
-    contDiff_pi.mpr (fun i => (contDiff_apply ℝ ℝ i.succ).comp contDiff_snd)
+    contDiff_pi.mpr (fun i => (contDiff_apply ℝ (fun _ => ℝ) i.succ).comp contDiff_snd)
   have hB : ContDiff ℝ ∞ B := by
     have h := (hF.comp (contDiff_fst.fst.prodMk
       (boundaryInclusion.contDiff.comp contDiff_snd))).fderiv

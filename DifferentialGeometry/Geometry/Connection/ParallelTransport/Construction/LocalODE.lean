@@ -116,7 +116,7 @@ theorem parallel_lipschitz_bound_on_compact [I.Boundaryless]
   have hN : ContinuousOn
       (fun t : ℝ => ‖chartChristoffelContractionRightCLM (I := I) g α (uPrime t)
         (chartCurve (I := I) α γ t)‖₊) (Set.Icc a b) :=
-    hCLM.nnnorm
+    hCLM.nnNorm
   have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc
   have hne : (Set.Icc a b).Nonempty := Set.nonempty_Icc.mpr hab
   obtain ⟨tmax, htmax_mem, htmax_max⟩ := hcpt.exists_isMaxOn hne hN

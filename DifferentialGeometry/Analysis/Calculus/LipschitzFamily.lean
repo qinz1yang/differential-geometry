@@ -44,15 +44,15 @@ theorem eventually_lipschitzWith_sub_slice
   have hbound : ∀ᶠ p in 𝓝 p₀, ∀ y ∈ S, ‖D (p, y)‖₊ < ε := by
     apply hS.eventually_forall_of_forall_eventually
     intro y hy
-    exact (isOpen_lt hD.nnnorm continuous_const).mem_nhds (by simpa [hD₀] using hε)
+    exact (isOpen_lt hD.nnNorm continuous_const).mem_nhds (by simpa [hD₀] using hε)
   filter_upwards [hbound] with p hp
-  apply lipschitzWith_of_nnnorm_fderiv_le
+  apply lipschitzWith_of_nnNorm_fderiv_le
     ((hH.comp (contDiff_const.prodMk contDiff_id)).differentiable (by norm_num))
   intro y
   change ‖D (p, y)‖₊ ≤ ε
   by_cases hy : y ∈ S
   · exact (hp y hy).le
-  · rw [hDoff p hy, nnnorm_zero]
+  · rw [hDoff p hy, nnNorm_zero]
     exact zero_le
 
 end ContDiff
@@ -69,7 +69,7 @@ theorem exists_tendstoUniformly_nhdsLT_of_hasDerivAt_nnnorm_le
     ∃ YT : X → F, TendstoUniformly Y YT (𝓝[<] b) := by
   have hL : ∀ x, LipschitzOnWith C (fun s : ℝ => Y s x) (Set.Ioo a b) := by
     intro x
-    apply Convex.lipschitzOnWith_of_nnnorm_hasDerivWithin_le (convex_Ioo a b)
+    apply Convex.lipschitzOnWith_of_nnNorm_hasDerivWithin_le (convex_Ioo a b)
     · intro t ht
       exact (hderiv t ht x).hasDerivWithinAt
     · intro t ht

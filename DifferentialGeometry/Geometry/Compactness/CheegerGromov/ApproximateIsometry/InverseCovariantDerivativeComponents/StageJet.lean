@@ -61,7 +61,7 @@ theorem HasStageJetConvergence.inv_cov_comp_tail
     (hVr : Vrad < r)
     (e : Module.Basis (Fin (Module.finrank Real E)) Real E)
     (p : Nat) (eps : Real) (heps : 0 < eps) :
-    letI : CompleteSpace E := FiniteDimensional.complete Real E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace Real E
     letI : NormedAddCommGroup (E →L[Real] Real) :=
       ContinuousLinearMap.toNormedAddCommGroup
     letI : NormedSpace Real (E →L[Real] Real) :=
@@ -153,7 +153,7 @@ theorem HasStageJetConvergence.inv_cov_comp_tail
             ∀ a ≤ p, ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
               |tower alpha k l a (A alpha k l z) slots| < eps := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : NormedAddCommGroup (E →L[Real] Real) :=
     ContinuousLinearMap.toNormedAddCommGroup
   let : NormedSpace Real (E →L[Real] Real) :=

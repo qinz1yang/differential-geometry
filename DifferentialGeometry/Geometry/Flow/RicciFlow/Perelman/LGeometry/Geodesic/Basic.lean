@@ -413,7 +413,7 @@ theorem exists_lPhaseCurve
             (tangentSpaceModelContinuousLinearEquiv
               (I := modelWithCornersSelf Real (Real × (E × E))) p).symm
               ((1 : Real), lPhaseField S T x0 p.1 p.2)) 0 := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let vf0 : Real × (E × E) → Real × (E × E) := fun p =>
     ((1 : Real), lPhaseField S T x0 p.1 p.2)
   let vf : (p : Real × (E × E)) →
@@ -432,7 +432,7 @@ theorem exists_lPhaseCurve
         (fun p : Real × (E × E) =>
           (⟨p, vf p⟩ : TangentBundle (modelWithCornersSelf Real (Real × (E × E)))
             (Real × (E × E)))) (0, z0) := by
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     simpa only [vf, tangentSpaceModelContinuousLinearEquiv_symm_apply,
       trivializationAt_model_space_apply] using hvf.contMDiffAt
   exact exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
@@ -546,7 +546,7 @@ theorem lPhaseSolution_unique_at
         (fun p : Real × (E × E) =>
           (⟨p, vf p⟩ : TangentBundle (modelWithCornersSelf Real (Real × (E × E)))
         (Real × (E × E)))) (s0, z0) := by
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     simpa only [vf, tangentSpaceModelContinuousLinearEquiv_symm_apply,
       trivializationAt_model_space_apply] using hvf.contMDiffAt
   let c : Real → Real × (E × E) := fun s => (s, z s)

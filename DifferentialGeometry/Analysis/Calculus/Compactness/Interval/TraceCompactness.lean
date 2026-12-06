@@ -129,7 +129,7 @@ theorem norm_sub_sq_le_mul_dist_of_integral_deriv_sq_le
     rw [intervalIntegral.integral_of_le hst, ← integral_Icc_eq_integral_Ioc] at he
     have hsmall : (∫ z in Icc s t, ‖deriv f z‖ ^ 2) ≤ C :=
       (setIntegral_mono_set hi (Eventually.of_forall fun z => sq_nonneg ‖deriv f z‖)
-        hsub.eventuallyLE).trans hC
+        hsub.eventuallySubset).trans hC
     exact he.trans ((mul_le_mul_of_nonneg_left hsmall (sub_nonneg.mpr hst)).trans_eq
       (mul_comm _ _))
   rcases le_total x y with hxy | hyx

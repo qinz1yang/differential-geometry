@@ -63,7 +63,7 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 private lemma two_sum_le_four {a b z : ℝ} (ha : a ≤ z) (hb : b ≤ z) :
     2 * (a + b) ≤ 4 * z := by

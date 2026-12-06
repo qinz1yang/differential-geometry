@@ -23,7 +23,7 @@ theorem axis_projection_difference_bound
     let d := (g.inner x v z / g.inner x v v) • v - (gRef.inner x v z) • v
     Real.sqrt (gRef.inner x d d) ≤
       (2 * δ / (1 - δ)) * Real.sqrt (gRef.inner x z z) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hδ0 : 0 ≤ δ := (Real.sqrt_nonneg _).trans hmetric
   let s := g.inner x v v
   let a := g.inner x v z

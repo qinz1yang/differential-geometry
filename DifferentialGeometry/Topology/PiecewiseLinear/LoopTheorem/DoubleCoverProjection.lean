@@ -24,6 +24,7 @@ theorem mapOfEq_loopRepresentativeAlong
   rw [FundamentalGroup.mapOfEq_apply]
   unfold loopRepresentativeAlong basedCircleFundamentalGroupClass
   rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk
       (((q.trans (circleToPath ⟨γ, rfl⟩)).trans q.symm).map f.continuous) =
     Path.Homotopic.Quotient.mk

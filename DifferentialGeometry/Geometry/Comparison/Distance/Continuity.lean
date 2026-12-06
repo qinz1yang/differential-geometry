@@ -14,6 +14,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.PathBound
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 public section
 
@@ -71,7 +72,7 @@ theorem chart_symm_edist_le
     normedSpaceTangentSpaceVectorSpace y
   let D (y : E) : E →L[ℝ] TangentSpace I ((extChartAt I x).symm y) :=
     mfderivWithin 𝓘(ℝ, E) I (extChartAt I x).symm (range I) y
-  rcases eventually_enorm_mfderivWithin_symm_extChartAt_lt I x with
+  rcases eventually_eNorm_mfderivWithin_symm_extChartAt_lt I x with
     ⟨C, C_pos, hC⟩
   change ∀ᶠ y in 𝓝[range I] (extChartAt I x x), ‖D y‖ₑ < C at hC
   obtain ⟨r, r_pos, hr⟩ : ∃ r > 0,

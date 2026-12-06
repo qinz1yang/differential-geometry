@@ -427,7 +427,7 @@ theorem IsCylindricalDiagram.exists_essential_lateral_pullback_of_disjoint_seam
     ⟨(hKR hx).1, ha.trans_le (hKR hx).2.1, (hKR hx).2.2.trans_lt hb⟩, hfK, ?_⟩
   rintro ⟨Q, q, hq, hQA, hqK⟩
   have hKQ : K ⊆ Q := hqK ▸
-    (image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hq.image_eq.subset
   have hnull := (show IsPLBall 2 Q from ⟨q, hq⟩).nullhomotopic_inclusion hKQ hQA
   let φ : C(A, f '' A) := ⟨fun x => ⟨f x, ⟨x, x.2, rfl⟩⟩,
     (hside.isPiecewiseAffineOn.continuousOn.comp_continuous continuous_subtype_val
@@ -1181,7 +1181,7 @@ theorem IsPLHomeomorphOn.exists_outermost_crosscut_disk_avoiding_hole
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hσrim : σ '' (r '' stdSimplexBoundary 2) = frontier R := by
     rw [← image_comp]
     exact (hr.trans hσ).image_stdSimplexBoundary
@@ -1327,7 +1327,7 @@ theorem exists_innermost_disk_of_lateral_returning_arcs
     have hzside := (hFD hz).resolve_left hzC
     refine ⟨hzside.1, lt_of_le_of_ne hzside.2.1 ?_, hzside.2.2⟩
     intro heq
-    exact hzC ⟨(image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
+    exact hzC ⟨(image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
   · exact fun Z hZ hZS hZT hZC => havoid Z hZ
       (hZS.trans subset_union_right) hZT hZC
 
@@ -1648,7 +1648,7 @@ theorem IsCylindricalDiagram.exists_empty_source_returning_bigon
   classical
   let Z := r '' stdSimplexBoundary 2
   have hZ : IsPLSphere 1 Z := hr.isPLSphere_image_stdSimplexBoundary
-  have hZP : Z ⊆ P := (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+  have hZP : Z ⊆ P := (image_mono fun _ hx => by exact hx.1).trans hr.image_eq.subset
   have hside := hf.restrict_base_of_eq_ends hZ.isPolyhedron hZP hends
   obtain ⟨a, L, ha, hLfin, hL, hcard, hreg, -, -⟩ :=
     hside.exists_finite_regular_slice hZ.isPolyhedron hJ
@@ -1758,7 +1758,7 @@ theorem IsCylindricalDiagram.exists_empty_returning_bigon
     hf.exists_empty_source_returning_bigon hr hends hJ hJS hseam hγ hη hγside hγJ hγends
   have hP : IsPLBall 2 P := ⟨r, hr⟩
   have hZP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+    (image_mono fun _ hx => by exact hx.1).trans hr.image_eq.subset
   have ha1 : a < 1 := ha.2.trans hη.2
   have hstrip := hf.isPLHomeomorphOn_strip hP.isPolyhedron ha.1.le le_rfl (Or.inl ha.1)
   have hDstrip : D ⊆ P ×ˢ Icc a 1 :=
@@ -1933,7 +1933,7 @@ theorem IsCylindricalDiagram.exists_returning_source_arc_of_nullhomotopic_circle
     hJ.exists_upper_returning_arc_of_integer_height_marks hn p (fun i => (hp i).1)
       hpinj hg hmarks hcross
   have hbase : d '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hd.image_eq.subset
+    (image_mono fun _ hx => by exact hx.1).trans hd.image_eq.subset
   have hβside : β '' Icc 0 1 ⊆ f' '' ((d '' stdSimplexBoundary 2) ×ˢ Icc 0 1) := by
     rw [hcarriers _ hbase]
     exact hβJ.trans hJside
@@ -1980,7 +1980,7 @@ theorem IsCylindricalDiagram.exists_empty_bigon_of_nullhomotopic_circle
         (D ∩ J) ∪ (D ∩ f '' ((d '' stdSimplexBoundary 2) ×ˢ ({s} : Set ℝ))) := by
   have hP : IsPLBall 2 P := ⟨d, hd⟩
   let Z := d '' stdSimplexBoundary 2
-  have hZP : Z ⊆ P := (image_mono fun _ hx => hx.1).trans hd.image_eq.subset
+  have hZP : Z ⊆ P := (image_mono fun _ hx => by exact hx.1).trans hd.image_eq.subset
   have hs01 : s ∈ Ioo (0 : ℝ) 1 := ⟨ha.trans_lt hs.1, hs.2.trans_le hb⟩
   obtain ⟨g, hg, hge, hcarriers, hrot⟩ :=
     hf.exists_seam_rotation hP.isPolyhedron hends hs01
@@ -2134,7 +2134,7 @@ theorem MeridianPosition.exists_disjoint_image
     exact this _ J hpos rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro K hK hn
     by_cases hne : (K ∩ f '' (D.space ×ˢ {r})).Nonempty
     · obtain ⟨H, hH, hnew, hlt⟩ := hK.exists_strict_slide D M hD hM hf hends hdim hr hne

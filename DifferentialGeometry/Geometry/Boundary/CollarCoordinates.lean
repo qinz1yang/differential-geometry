@@ -87,7 +87,7 @@ theorem exists_collar_coordinates_of_one_sided
   have hf : ContDiffOn ℝ ∞ f (V ×ˢ Icc 0 ρ) := by
     have hparam : ContMDiffOn 𝓘(ℝ, hI.boundaryE × ℝ) (hI.boundaryI.prod 𝓘(ℝ)) ∞
         (fun z ↦ (k.symm z.1, z.2)) (V ×ˢ Icc 0 ρ) :=
-      (hki.comp contDiff_fst.contMDiff.contMDiffOn (fun z hz ↦ hz.1.1)).prodMk
+      (hki.comp contDiff_fst.contMDiff.contMDiffOn (fun z hz ↦ by exact hz.1.1)).prodMk
         contDiff_snd.contMDiff.contMDiffOn
     have hfamily := hφ.comp hparam (fun z hz ↦ ⟨hWB hz.1.2, htime hz.2⟩)
     exact ((contMDiffOn_extChartAt (I := I) (x := x.1)).comp hfamily
@@ -136,10 +136,10 @@ theorem exists_collar_coordinates_of_one_sided
   let C := k.prod (OpenPartialHomeomorph.refl (EuclideanHalfSpace 1))
   have hC : ContMDiffOn (hI.boundaryI.prod (𝓡∂ 1))
       ((𝓘(ℝ, hI.boundaryE)).prod (𝓡∂ 1)) ∞ C C.source :=
-    (hk.comp contMDiffOn_fst (fun z hz ↦ hz.1)).prodMk contMDiffOn_snd
+    (hk.comp contMDiffOn_fst Set.mapsTo_fst_prod).prodMk contMDiffOn_snd
   have hCi : ContMDiffOn ((𝓘(ℝ, hI.boundaryE)).prod (𝓡∂ 1))
       (hI.boundaryI.prod (𝓡∂ 1)) ∞ C.symm C.target :=
-    (hki.comp contMDiffOn_fst (fun z hz ↦ hz.1)).prodMk contMDiffOn_snd
+    (hki.comp contMDiffOn_fst Set.mapsTo_fst_prod).prodMk contMDiffOn_snd
   let C' : PartialDiffeomorph (hI.boundaryI.prod (𝓡∂ 1))
       ((𝓘(ℝ, hI.boundaryE)).prod (𝓡∂ 1)) (BoundaryManifold I M × EuclideanHalfSpace 1)
       (hI.boundaryE × EuclideanHalfSpace 1) ∞ :=

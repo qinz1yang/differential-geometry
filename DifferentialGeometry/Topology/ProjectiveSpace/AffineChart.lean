@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

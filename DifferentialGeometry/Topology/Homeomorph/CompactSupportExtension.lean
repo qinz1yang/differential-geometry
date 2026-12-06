@@ -6,8 +6,8 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Topology.Order
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods

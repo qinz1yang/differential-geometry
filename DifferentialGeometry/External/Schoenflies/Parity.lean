@@ -6,6 +6,8 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.Schoenflies.Subdivide
@@ -522,7 +524,7 @@ theorem isClosedChain_subdivide (h : IsClosedChain L) (points : List Plane) :
 /-! ### What a list of edges occupies -/
 
 theorem mem_cover {P : Piece} (hP : P ∈ L) (hz : z ∈ P.seg) : z ∈ cover L :=
-  Set.mem_biUnion hP hz
+  Set.mem_iUnion₂_of_mem hP hz
 
 theorem isCompact_cover (L : List Piece) : IsCompact (cover L) := by
   induction L with

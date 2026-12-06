@@ -213,7 +213,7 @@ theorem exists_nocommon_radius (hf : MorseStrip I f a b)
     · by_cases hu : negPart d.hk y = 0
       · have h1 := GradientLikeStrip.flow_mem_of_negPart_eq_zero (D := D) hq (by linarith only [hy, hr'q, hr₀rmq]) hu
           ht.le
-        exact hnotq _ (fun z hz => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hz.1 (by linarith only [hy, hr'q, hr₀rmq, hrmR'q])))
+        exact hnotq _ (fun z hz => by exact mem_ball_of_morseNorm_lt (lt_of_le_of_lt hz.1 (by linarith only [hy, hr'q, hr₀rmq, hrmR'q])))
           h1
       · have hball : 2 * ε + 2 * ‖posPart d.hk y‖ ^ 2 < D.rm q hq ^ 2 := by
           linarith only [hsq, hysq, hr'sqε, hε, hcst.2, sq_nonneg ‖negPart d.hk y‖, sq_nonneg ‖posPart d.hk y‖]

@@ -66,7 +66,7 @@ theorem domDomCongr_sum {ι : Type*}
 variable {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] [DecidableEq ι₁] [DecidableEq ι₂]
 
 theorem alternatization_domDomCongr
-    (e : ι₁ ≃ ι₂) (T : MultilinearMap 𝕜 (fun _ : ι₁ => M) N) :
+    (e : ι₁ ≃ ι₂) (T : MultilinearMap (RingHom.id 𝕜) (fun _ : ι₁ => M) N) :
     MultilinearMap.alternatization (T.domDomCongr e) =
       (MultilinearMap.alternatization T).domDomCongr e := by
   ext v; simp only [MultilinearMap.alternatization_apply, AlternatingMap.domDomCongr_apply,

@@ -33,7 +33,7 @@ theorem _root_.ContMDiffAt.velocityLift {γ : 𝕜 → M} {t : 𝕜}
     ContMDiffAt 𝓘(𝕜, 𝕜) I.tangent m (velocityLift (I := I) γ) t := by
   have hv : ContMDiffAt 𝓘(𝕜, 𝕜) (𝓘(𝕜, 𝕜)).tangent m
       (fun s : 𝕜 => (⟨s, (1 : 𝕜)⟩ : TangentBundle 𝓘(𝕜, 𝕜) 𝕜)) t := by
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa using (contMDiffAt_const (I := 𝓘(𝕜, 𝕜)) (I' := 𝓘(𝕜, 𝕜))
       (n := m) (c := (1 : 𝕜)) (x := t))

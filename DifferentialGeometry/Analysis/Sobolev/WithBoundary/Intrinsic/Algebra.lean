@@ -195,7 +195,7 @@ theorem wkpNormChart_zero_mul_le_const_mul_wkpNormChart_withBoundary
   classical
   unfold wkpNormChart
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum (fun α => ?_)
+  refine tsum_le_tsum (fun α => ?_)
   exact wkpNormHalfSpace_zero_chartPushed_mul_le (n := n) (M := M) α hu_bound (hf α) p
 
 private noncomputable def chartPullbackZeroExtend (α : M) (f : M → ℝ) :

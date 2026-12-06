@@ -76,8 +76,8 @@ theorem metricScalarAt_pullback_scaleMetricCross
     (c : ℝ) (hc : 0 < c) (x : M) :
     metricScalarAt (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ) x =
       metricScalarAt g (Φ x) / c := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let e := Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
   have hdim : Module.finrank ℝ E = Module.finrank ℝ F := e.toLinearEquiv.finrank_eq
   let : NeZero (Module.finrank ℝ F) := ⟨by rw [← hdim]; exact NeZero.ne _⟩
@@ -89,7 +89,7 @@ theorem metricScalarAt_pullback_scaleMetric_restrictOpenCross [SigmaCompactSpace
     metricScalarAt
         (Diffeomorph.pullbackMetricCross (scaleMetric c hc (g.restrictOpen V)) Φ) x =
       metricScalarAt g (Φ x : N) / c := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hrange : Set.range Φ = Set.univ := Φ.surjective.range_eq
   let : SigmaCompactSpace V := isSigmaCompact_univ_iff.mp
     (hrange ▸ isSigmaCompact_range Φ.continuous)

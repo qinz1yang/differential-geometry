@@ -293,10 +293,9 @@ theorem surjective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Surjective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
   let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.TorusPresentation.pieceInteriorHomotopyEquiv G i)
-  change Function.Surjective (E.functor.map :
-    (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
-      (E.functor.obj (FundamentalGroupoid.mk y) ⟶
-        E.functor.obj (FundamentalGroupoid.mk y)))
-  exact (E.fullyFaithfulFunctor.map_bijective _ _).surjective
+  intro q
+  obtain ⟨p, hp⟩ := (E.fullyFaithfulFunctor.map_bijective (FundamentalGroupoid.mk y)
+    (FundamentalGroupoid.mk y)).surjective q.asHom
+  exact ⟨.of p, CategoryTheory.End.ext hp⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

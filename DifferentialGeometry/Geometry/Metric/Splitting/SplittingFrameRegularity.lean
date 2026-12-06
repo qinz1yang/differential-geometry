@@ -66,7 +66,7 @@ private theorem contMDiffAt_frameLocalMetric
   have hw := DifferentialGeometry.Geometry.contMDiffAt_tangent_symmL_frame
     (I := I) (n := ((r : ℕ∞ω) + 1)) a w
   have h := g.contMDiff.contMDiffAt.clm_bundle_apply₂ hv hw
-  exact (contMDiffAt_totalSpace.mp h).2
+  exact (contMDiffAt_totalSpace_iff.mp h).2
 
 private def frameLocalDifferential (e : M ≃ᵢ WithLp 2 (F × Y)) (a x : M) : E →L[ℝ] F :=
   (mvfderiv I (fun y => (e y).fst) x).comp
@@ -173,7 +173,7 @@ theorem contMDiff_splittingFrame_apply
   have hu : ContMDiff ((𝓘(ℝ, F)).prod I) (I.prod 𝓘(ℝ, F)) ((r : ℕ∞ω) + 1)
       (fun p : F × M => (⟨p.2, p.1⟩ : TotalSpace F (Bundle.Trivial M F))) := by
     intro p
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_snd, ?_⟩
     convert contMDiffAt_fst using 1
     rfl

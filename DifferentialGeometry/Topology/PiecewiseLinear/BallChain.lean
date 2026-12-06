@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
 public section
 

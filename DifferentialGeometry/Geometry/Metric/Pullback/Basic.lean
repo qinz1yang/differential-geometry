@@ -181,7 +181,7 @@ noncomputable def Diffeomorph.pullbackMetric
             (mfderiv I I (Φ : M → N) x (W x))) := by
       intro x
       have h_at := h_total x
-      rw [contMDiffAt_totalSpace] at h_at
+      rw [contMDiffAt_totalSpace_iff] at h_at
       simpa using h_at.2
     have h_pullback_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Diffeomorph.pullbackInner g Φ x (Y x) (W x)) := by
@@ -191,7 +191,7 @@ noncomputable def Diffeomorph.pullbackMetric
         funext x; exact pullbackInner_eval g Φ x (Y x) (W x)
       rw [h_eq]; exact h_scalar
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine (h_pullback_smooth.contMDiffAt).congr_of_eventuallyEq ?_
     filter_upwards with y
     change Diffeomorph.pullbackInner g Φ y (Y y) (W y) =

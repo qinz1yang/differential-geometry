@@ -1106,7 +1106,7 @@ private theorem exists_compact_source_metric_mfderiv_bound {F : Type*} [NormedAd
       (TotalSpace.mk' E (r p.1) (mfderiv 𝓘(ℝ, F) I r p.1 p.2) : TangentBundle I Q))
       (U ×ˢ univ) := DifferentialGeometry.Geometry.continuousOn_source_tangentMap hU hr
   have hc : ContinuousOn A (S ×ˢ Metric.closedBall (0 : F) 1) :=
-    ((hcont.comp_continuousOn hsrc).mono (fun p hp => ⟨hSU hp.1, mem_univ _⟩)).congr
+    ((hcont.comp_continuousOn hsrc).mono (fun p hp => by exact ⟨hSU hp.1, mem_univ _⟩)).congr
       (fun p _ => rfl)
   obtain ⟨B, hB⟩ :=
     ((hS.prod (isCompact_closedBall (0 : F) 1)).image_of_continuousOn hc).isBounded.exists_norm_le

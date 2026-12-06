@@ -87,7 +87,7 @@ theorem gBall_model_eucl
       rw [hfun, setLIntegral_const]
     _ = (ENNReal.ofReal (normalChartDensity (I := I) g x 0) •
           modelHaar (E := E)) (closedGBall (I := I) g x R) := by
-      simp only [Measure.smul_apply, smul_eq_mul]
+      simp only [smul_apply, smul_eq_mul]
     _ = (Measure.map L (volume : Measure E))
         (closedGBall (I := I) g x R) := by
       with_unfolding_all exact

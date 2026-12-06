@@ -37,7 +37,7 @@ theorem covDerivAlong_velocity_norm_le_of_reference_geodesic
       (covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)
       (covDerivAlong h beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)) ≤
       Real.sqrt Λ * (A * V ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hbetaC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 beta t :=
     (contMDiffAt_of_isGeodesicAt hbeta).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))

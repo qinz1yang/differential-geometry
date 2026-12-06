@@ -71,7 +71,7 @@ theorem IsCanonicalSurface.exists_window_closed_reduction [d : DecidableEq E3]
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   induction hn : windowComponentRank X rows using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hdone : ∀ i ∈ rows, ∀ c : ConnectedComponents (X i).space,
         (boundaryComplex 2 (connectedComponentComplex (X i) c)).space ≠ ∅
     · exact ⟨X,

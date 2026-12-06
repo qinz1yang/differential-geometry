@@ -120,13 +120,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem isClosed_totalSpace_hamiltonIveyRegion {K : ℝ} (hK : 0 < K) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := n)
     letI := S.totalSpaceTopology
     IsClosed {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
       z.snd ∈ hamiltonIveyRegion K} := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := n)
   let := S.totalSpaceTopology
   let := S.fiberBundle
@@ -187,7 +187,7 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
     (cov : CovariantDerivative I F V) (hmetric : cov.IsMetricCompatible)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞) (K : ℝ) :
     let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     let := S.totalSpaceTopology
     let := S.fiberBundle
@@ -247,7 +247,7 @@ theorem isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion
     (hcov : ∀ q, CovariantDerivative.ContMDiffCovariantDerivative (cov q) ∞)
     (hdim : Module.finrank ℝ F = 3) {K : ℝ} (hK : 0 < K) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
@@ -258,7 +258,7 @@ theorem isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion
       {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
         z.snd ∈ hamiltonIveyRegion K} := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
   let := S.totalSpaceTopology
   let := S.fiberBundle

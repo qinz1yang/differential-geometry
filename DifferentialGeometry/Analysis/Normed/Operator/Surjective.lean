@@ -17,7 +17,7 @@ theorem isOpen_setOf_surjective
     {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B] :
     IsOpen {L : A →L[ℝ] B | Function.Surjective L} := by
-  let : CompleteSpace B := FiniteDimensional.complete ℝ B
+  let : CompleteSpace B := FiniteDimensional.completeSpace ℝ B
   apply isOpen_iff_mem_nhds.mpr
   intro L hL
   obtain ⟨r, hr⟩ :=

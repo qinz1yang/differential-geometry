@@ -631,7 +631,7 @@ theorem multilinearTensorFiberwiseEquiv_smooth
       (E₁ := Bundle.continuousMultilinearMap 𝕜 s F E)
       (E₂ := Bundle.continuousMultilinearMap 𝕜 q F E)).contMDiffVectorBundle IB
   intro p₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun x => Bundle.continuousMultilinearMap 𝕜 (s + q) F E x)).contMDiffAt
@@ -641,7 +641,7 @@ theorem multilinearTensorFiberwiseEquiv_smooth
         (fun p => (trivializationAt (MLF (s + q))
           (fun x => Bundle.continuousMultilinearMap 𝕜 (s + q) F E x) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine ((contMDiffAt_const (c := modelToTensorCLM s q)).clm_apply
         h_fiber).congr_of_eventuallyEq ?_
     filter_upwards [
@@ -680,7 +680,7 @@ theorem multilinearTensorFiberwiseEquiv_symm_smooth
       (E₁ := Bundle.continuousMultilinearMap 𝕜 s F E)
       (E₂ := Bundle.continuousMultilinearMap 𝕜 q F E)).contMDiffVectorBundle IB
   intro p₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x ⊗[𝕜]
@@ -692,7 +692,7 @@ theorem multilinearTensorFiberwiseEquiv_symm_smooth
           (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x ⊗[𝕜]
                      Bundle.continuousMultilinearMap 𝕜 q F E x) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine ((contMDiffAt_const (c := modelFromTensorCLM s q)).clm_apply
         h_fiber).congr_of_eventuallyEq ?_
     filter_upwards [

@@ -46,11 +46,11 @@ theorem contMDiffAt_ιMulti (k : ℕ) (n : ℕ∞ω) (Y : Fin k → ∀ x, V x) 
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
   let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
-  rw [contMDiffAt_section]
-  have hYc := fun i => (contMDiffAt_section _).mp (hY i)
+  rw [contMDiffAt_section_iff]
+  have hYc := fun i => (contMDiffAt_section_iff _).mp (hY i)
   have hpi : ContMDiffAt IB 𝓘(ℝ, Fin k → F) n
       (fun y i => (trivializationAt F V x ⟨y, Y i y⟩).2) x :=
-    contMDiffAt_pi_space.mpr hYc
+    contMDiffAt_pi_module_iff.mpr hYc
   have h := ((exteriorPower.contDiff_ιMulti (E := F) k n).contMDiff.contMDiffAt).comp x hpi
   apply h.congr_of_eventuallyEq
   let e := trivializationAt F V x

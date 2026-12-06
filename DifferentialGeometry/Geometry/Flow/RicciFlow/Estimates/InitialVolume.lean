@@ -37,7 +37,7 @@ theorem exists_uniform_initial_ball_volume_lower_bound
             ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
               riemannianVolumeMeasure (I := I) (M := M) (S.base.metric t)
                 (riemannianBallOf (S.base.metric t) x r) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨ρ, κ₀, hρ, hκ₀, hvolume⟩ :=
     Geometry.Riemannian.VolumeComparison.exists_uniform_small_ball_volume_lower_bound g
   by_cases hdim : Module.finrank ℝ E = 0

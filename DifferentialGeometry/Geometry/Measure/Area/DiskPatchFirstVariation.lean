@@ -58,7 +58,7 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
       HasDerivAt (fun t => riemannianArea g ((Φ t) ∘ U) (Metric.closedBall (p : ℂ) r))
         ((∫ z in S, diskMapGramMetricVariationDensity G 0 U z) +
           ∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z) 0 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U : ℂ → M := diskExtension u
   let S : Set ℂ := Metric.ball (p : ℂ) r ∩ {z : ℂ | 0 < z.im}
   let T : Set ℂ := Metric.ball (p : ℂ) r ∩ {z : ℂ | z.im < 0}
@@ -107,7 +107,6 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     simp
   have hcover : K =ᵐ[volume] S ∪ T := by
     filter_upwards [hnosphere, ae_complex_im_ne 0] with z hz hzi
-    apply propext
     change dist z (p : ℂ) ≤ r ↔
       (dist z (p : ℂ) < r ∧ 0 < z.im) ∨ (dist z (p : ℂ) < r ∧ z.im < 0)
     constructor

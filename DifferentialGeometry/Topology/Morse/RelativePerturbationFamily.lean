@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.RelativePerturbation
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 @[expose] public section
 

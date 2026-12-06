@@ -85,7 +85,7 @@ private theorem tiltReal_mono_set {n : ℕ} {E : Type*} [NormedAddCommGroup E]
       ∫ x in B, ((P x).starProjection - T.starProjection).hilbertSchmidtInner
         ((P x).starProjection - T.starProjection) ∂V.weight :=
   setIntegral_mono_set (integrableOn_tilt_weight hP hVP hK hKU T)
-    (Eventually.of_forall fun _ => hilbertSchmidtInner_self_nonneg _) hsub.eventuallyLE
+    (Eventually.of_forall fun _ => hilbertSchmidtInner_self_nonneg _) hsub.eventuallySubset
 
 private theorem tiltReal_triangle {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -465,7 +465,7 @@ private theorem integral_norm_le_of_subset {n ℓ : ℕ} {U : Set (Amb n ℓ)}
     {V : Varifold n U} {H : Amb n ℓ → Amb n ℓ} {A B : Set (Amb n ℓ)}
     (hint : IntegrableOn H B V.weight) (hsub : A ⊆ B) :
     ∫ x in A, ‖H x‖ ∂V.weight ≤ ∫ x in B, ‖H x‖ ∂V.weight :=
-  setIntegral_mono_set hint.norm (Eventually.of_forall fun _ => norm_nonneg _) hsub.eventuallyLE
+  setIntegral_mono_set hint.norm (Eventually.of_forall fun _ => norm_nonneg _) hsub.eventuallySubset
 
 private abbrev Rn (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
@@ -702,7 +702,7 @@ private theorem lintegral_sq_norm_sub_inv_smul_le {n ℓ : ℕ} (hn : 1 ≤ n) {
     · congr 1
       rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hlam1,
         integral_inv_of_pos hlam one_pos]
-    · exact ((continuousOn_inv₀.mono fun t ht => (hlam.trans_le ht.1).ne').integrableOn_Icc).mono_set
+    · exact ((continuousOn_inv₀.mono fun t ht => by exact (hlam.trans_le ht.1).ne').integrableOn_Icc).mono_set
         Ioo_subset_Icc_self
     · filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
       exact inv_nonneg.mpr (hlam.trans ht.1).le

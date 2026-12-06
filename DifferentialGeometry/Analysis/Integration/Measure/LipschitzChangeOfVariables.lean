@@ -85,7 +85,6 @@ theorem integral_image_eq_integral_abs_det_of_lipschitz {f : E → E} {K : ℝ�
   have ht : MeasurableSet t := hs.inter (measurableSet_of_differentiableAt ℝ f)
   have hts : t =ᵐ[volume] s := by
     filter_upwards [hf.ae_differentiableAt (μ := volume)] with x hx
-    apply propext
     change (x ∈ s ∧ DifferentiableAt ℝ f x) ↔ x ∈ s
     exact and_iff_left hx
   have hnull : volume (s \ t) = 0 := by
@@ -105,7 +104,6 @@ theorem integral_image_eq_integral_abs_det_of_lipschitz {f : E → E} {K : ℝ�
       ext x
       simp only [mem_ofPred_eq, not_not]
     filter_upwards [ha] with x hx
-    apply propext
     exact ⟨fun hxt => image_mono (show t ⊆ s from inter_subset_left) hxt, fun hxs =>
       not_not.mp (fun hxt => hx ⟨hxs, hxt⟩)⟩
   rw [← setIntegral_congr_set himage, ← setIntegral_congr_set hts]

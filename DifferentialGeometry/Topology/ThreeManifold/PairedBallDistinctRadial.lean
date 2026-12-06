@@ -9,8 +9,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.BourbakiWitt
@@ -308,7 +308,9 @@ theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
   by_cases hi : endpoint e.val t = endpoint s false
   · let p : PairedBallDistinctLocalMaps.LFlag endpoint s := ⟨(e.val,t),e.property,hi⟩
     obtain ⟨y,hy,hyval⟩ := left_radial_representative_of_factor_representatives
-      N endpoint chart hdisj s a hends p (b (Sum.inl p)) (hbL p) (split ∘ H) hL (z,⟨r,hr⟩)
+      N endpoint chart hdisj s a hends p (b (Sum.inl p)) (hbL p)
+      (K := {q | q ∉ ⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1}) (⇑split ∘ H) hL
+      (z,⟨r,hr⟩)
     obtain ⟨q,hq,hqval⟩ := (mergePuncturedFactorHomeomorph_eq_inl_iff N endpoint chart s a hends b _ y).mp hy
     rw [hq]
     apply sigma_subtype_val_injective N endpoint chart s a b
@@ -320,7 +322,9 @@ theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
   · by_cases hj : endpoint e.val t = endpoint s true
     · let p : PairedBallDistinctLocalMaps.RFlag endpoint s := ⟨(e.val,t),e.property,hj⟩
       obtain ⟨y,hy,hyval⟩ := right_radial_representative_of_factor_representatives
-        N endpoint chart hdisj s a hends p (b (Sum.inr p)) (hbR p) (split ∘ H) hR (z,⟨r,hr⟩)
+        N endpoint chart hdisj s a hends p (b (Sum.inr p)) (hbR p)
+        (K := {q | q ∉ ⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1}) (⇑split ∘ H) hR
+        (z,⟨r,hr⟩)
       obtain ⟨q,hq,hqval⟩ := (mergePuncturedFactorHomeomorph_eq_inl_iff N endpoint chart s a hends b _ y).mp hy
       rw [hq]
       apply sigma_subtype_val_injective N endpoint chart s a b

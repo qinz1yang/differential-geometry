@@ -343,7 +343,7 @@ theorem integral_mul_eq_of_smooth_compactSupport_eq : ∀ (P : ℕ) (μ₁ μ₂
       exists_contDiff_tsupport_subset (n := ⊤) (ball_mem_nhds (0 : EuclideanSpace ℝ (Fin P)) hδ)
     have hψ₀nn : ∀ y, 0 ≤ ψ₀ y := fun y => (hψ₀r (mem_range_self y)).1
     have hψ₀int : 0 < ∫ y, ψ₀ y :=
-      hψ₀d.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hψ₀c (fun y => hψ₀nn y)
+      hψ₀d.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hψ₀c (fun y => hψ₀nn y)
         (hψ₀0.symm ▸ one_ne_zero : ψ₀ 0 ≠ 0)
     set ψ : EuclideanSpace ℝ (Fin P) → ℝ := fun y => (∫ z, ψ₀ z)⁻¹ * ψ₀ y with hψ_def
     have hψd : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ := contDiff_const.mul hψ₀d
@@ -967,7 +967,7 @@ private theorem restriction_theory : (∀ (P k : ℕ) (U : Set (EuclideanSpace �
         ≤ ‖∫ x in A, v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x) ∂μ‖ₑ := by
           rw [← ofReal_norm]
           exact ENNReal.ofReal_le_ofReal (le_abs_self _)
-      _ ≤ ∫⁻ x in A, ‖v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x)‖ₑ ∂μ := enorm_integral_le_lintegral_enorm _
+      _ ≤ ∫⁻ x in A, ‖v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x)‖ₑ ∂μ := eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ x in A, W.indicator 1 x ∂μ := lintegral_mono hpt
       _ = μ (W ∩ A) := by rw [lintegral_indicator_one hW, Measure.restrict_apply hW]
   have massEq : ∀ {P k : ℕ} {U : Set (EuclideanSpace ℝ (Fin P))} (hU : IsOpen U) {X : CurrentOn U k}
@@ -1568,7 +1568,7 @@ private theorem restriction_theory : (∀ (P k : ℕ) (U : Set (EuclideanSpace �
               rw [← ofReal_norm]
               exact ENNReal.ofReal_le_ofReal (le_abs_self _)
           _ ≤ ∫⁻ x, ‖v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x)‖ₑ ∂μ₀.map Subtype.val :=
-              enorm_integral_le_lintegral_enorm _
+              eNorm_integral_le_lintegral_eNorm _
           _ ≤ ∫⁻ x, W.indicator 1 x ∂μ₀.map Subtype.val := lintegral_mono hpt
           _ = μ₀.map Subtype.val W := lintegral_indicator_one hW.1.measurableSet
     exact ⟨μ₀.map Subtype.val, v, hmass, hrepX, hfin, hvb⟩
@@ -1670,7 +1670,7 @@ theorem exists_local_finite_mass_extension : (∀ (P m : ℕ) (U : Set (Euclidea
       ‖fderiv ℝ (fun x : EuclideanSpace ℝ (Fin P) => dist x x₀) x‖₊ ≤ (1 : ℝ≥0) := by
     refine Filter.Eventually.of_forall (fun x _ => ?_)
     have h := norm_fderiv_le_of_lipschitz ℝ hfLip (x₀ := x)
-    rw [← NNReal.coe_le_coe, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
     simpa using h
   obtain ⟨g, -, hgS, hgint⟩ := hmass _ isOpen_ball hWU 1 hder (r₀ / 2) r₀ (by linarith) R hR
   have hgfin : ∫⁻ t in Ioo (r₀ / 2) r₀, g t < ∞ := by

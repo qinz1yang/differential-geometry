@@ -62,10 +62,10 @@ noncomputable def lpFunctionalCLMInterior
     ContinuousLinearMap.compL ℝ (H1ComplInterior g)
       (Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.halfSpaceModel n) (M := M) g)) ℝ
   ((ContinuousLinearMap.flip (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜₃ := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.halfSpaceModel n) (M := M) g) →L[ℝ] ℝ)
-      (F := H1ComplInterior g →L[ℝ]
+      (E' := Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.halfSpaceModel n) (M := M) g) →L[ℝ] ℝ)
+      (F' := H1ComplInterior g →L[ℝ]
         Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.halfSpaceModel n) (M := M) g))
-      (G := H1ComplInterior g →L[ℝ] ℝ) applyL) (H1ComplInteriorToLp g) :
+      (G' := H1ComplInterior g →L[ℝ] ℝ) applyL) (H1ComplInteriorToLp g) :
       (Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.halfSpaceModel n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
         (H1ComplInterior g →L[ℝ] ℝ)).comp
     (innerSL ℝ : Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.halfSpaceModel n) (M := M) g) →L[ℝ]

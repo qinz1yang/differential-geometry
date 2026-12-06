@@ -35,7 +35,7 @@ theorem affineMap_eq_iff_of_mem_openSimplex_of_ge (a : E →ᵃ[ℝ] ℝ) {s : F
 theorem affineMap_eq_iff_of_mem_openSimplex_of_le (a : E →ᵃ[ℝ] ℝ) {s : Finset E}
     {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, a v ≤ r) :
     a x = r ↔ ∀ v ∈ s, a v = r := by
-  simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_inj] using
+  simpa only [FunLike.coe_neg, Pi.neg_apply, neg_inj] using
     affineMap_eq_iff_of_mem_openSimplex_of_ge (-a) hx
       (fun v hv => neg_le_neg (hside v hv))
 

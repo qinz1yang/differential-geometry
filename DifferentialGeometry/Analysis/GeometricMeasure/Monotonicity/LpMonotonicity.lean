@@ -239,14 +239,14 @@ private theorem abs_integral_mul_inner_le_of_lintegral_rpow (p : ℝ) (hp : 1 < 
     intro x hx
     apply hψt x
     simpa [B, mem_closedBall, dist_eq_norm] using hx
-  have hψe : ∀ x, ‖ψ x‖ₑ = ENNReal.ofReal (ψ x) := fun x => Real.enorm_of_nonneg (hψ01 x).1
+  have hψe : ∀ x, ‖ψ x‖ₑ = ENNReal.ofReal (ψ x) := fun x => Real.eNorm_of_nonneg (hψ01 x).1
   have hψle : ∀ x, ‖ψ x‖ₑ ≤ 1 := fun x => (hψe x).trans_le (ENNReal.ofReal_le_one.2 (hψ01 x).2)
   have hψind : ∀ x, ‖ψ x‖ₑ ≤ B.indicator 1 x := by
     intro x
     by_cases hx : x ∈ B
     · rw [indicator_of_mem hx, Pi.one_apply]
       exact hψle x
-    · rw [hψB x hx, enorm_zero]
+    · rw [hψB x hx, eNorm_zero]
       exact zero_le
   have hψlin : ∫⁻ x, ‖ψ x‖ₑ ∂μ < ∞ :=
     calc ∫⁻ x, ‖ψ x‖ₑ ∂μ ≤ ∫⁻ x, B.indicator 1 x ∂μ := lintegral_mono hψind
@@ -276,9 +276,9 @@ private theorem abs_integral_mul_inner_le_of_lintegral_rpow (p : ℝ) (hp : 1 < 
         _ ≤ ENNReal.ofReal (t * (‖H x‖ * ψ x)) := ENNReal.ofReal_le_ofReal hreal
         _ = ENNReal.ofReal t * (‖H x‖ₑ * ‖ψ x‖ₑ) := by
           rw [ENNReal.ofReal_mul ht, ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm, hψe]
-    · rw [indicator_of_notMem hx, hψB x hx, zero_mul, enorm_zero]
+    · rw [indicator_of_notMem hx, hψB x hx, zero_mul, eNorm_zero]
   have hHolder := ENNReal.lintegral_mul_le_Lp_mul_Lq (μ.restrict B) hpq
-    hHint.aestronglyMeasurable.enorm hψm.restrict.enorm
+    hHint.aestronglyMeasurable.eNorm hψm.restrict.eNorm
   simp only [Pi.mul_apply] at hHolder
   have hψq : ∫⁻ x in B, ‖ψ x‖ₑ ^ q ∂μ ≤ ENNReal.ofReal (∫ x, ψ x ∂μ) :=
     calc ∫⁻ x in B, ‖ψ x‖ₑ ^ q ∂μ ≤ ∫⁻ x in B, ‖ψ x‖ₑ ∂μ :=
@@ -288,7 +288,7 @@ private theorem abs_integral_mul_inner_le_of_lintegral_rpow (p : ℝ) (hp : 1 < 
   have key : ‖∫ x, ψ x * inner ℝ (x - y) (H x) ∂μ‖ₑ ≤ ENNReal.ofReal t *
       ((∫⁻ x in B, ‖H x‖ₑ ^ p ∂μ) ^ (1 / p) * ENNReal.ofReal (∫ x, ψ x ∂μ) ^ (1 / q)) :=
     calc ‖∫ x, ψ x * inner ℝ (x - y) (H x) ∂μ‖ₑ
-        ≤ ∫⁻ x, ‖ψ x * inner ℝ (x - y) (H x)‖ₑ ∂μ := enorm_integral_le_lintegral_enorm _
+        ≤ ∫⁻ x, ‖ψ x * inner ℝ (x - y) (H x)‖ₑ ∂μ := eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ x, B.indicator (fun x => ENNReal.ofReal t * (‖H x‖ₑ * ‖ψ x‖ₑ)) x ∂μ :=
           lintegral_mono hpt
       _ = ∫⁻ x in B, ENNReal.ofReal t * (‖H x‖ₑ * ‖ψ x‖ₑ) ∂μ := lintegral_indicator hBm _
@@ -307,7 +307,7 @@ private theorem abs_integral_mul_inner_le_of_lintegral_rpow (p : ℝ) (hp : 1 < 
       (ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg hpq.one_div_nonneg hHp.ne)
         (ENNReal.rpow_ne_top_of_nonneg hpq.symm.one_div_nonneg ENNReal.ofReal_ne_top))
   have h := ENNReal.toReal_mono hfin key
-  rw [toReal_enorm, ENNReal.toReal_mul, ENNReal.toReal_mul, ← ENNReal.toReal_rpow,
+  rw [toReal_eNorm, ENNReal.toReal_mul, ENNReal.toReal_mul, ← ENNReal.toReal_rpow,
     ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal ht, ENNReal.toReal_ofReal hψnn,
     Real.norm_eq_abs] at h
   rw [hq1, mul_assoc]

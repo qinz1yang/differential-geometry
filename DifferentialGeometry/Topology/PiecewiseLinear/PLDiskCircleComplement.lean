@@ -52,7 +52,7 @@ theorem IsPLHomeomorphOn.exists_disk_complement_of_circle {Δ J : Set E}
   let Rp := closure (Pl \ Qp)
   have hRPl : Rp ⊆ Pl := closure_minimal sdiff_subset hPlcl
   have hRint : Disjoint Rp (interior Qp) :=
-    ((Set.disjoint_left.mpr fun x hx hx' => hx'.2 (interior_subset hx)).closure_right
+    ((Set.disjoint_left.mpr fun x hx hx' => by exact hx'.2 (interior_subset hx)).closure_right
       isOpen_interior).symm
   have hRQ : Rp ∩ Qp = σ '' J := by
     apply Subset.antisymm

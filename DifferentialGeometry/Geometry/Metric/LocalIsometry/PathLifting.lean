@@ -23,8 +23,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
@@ -318,7 +318,7 @@ private theorem continuousOn_close_lift
     · exact ite_eq_left htb
   · have hteq : t = b := le_antisymm ht.2 (le_of_not_gt htb)
     subst t
-    rw [← Ico_insert_right hab]
+    rw [← insert_right_Ico hab]
     apply ContinuousWithinAt.insert
     change Tendsto (fun t => if t < b then η t else x) (𝓝[Ico a b] b)
       (𝓝 (if b < b then η b else x))

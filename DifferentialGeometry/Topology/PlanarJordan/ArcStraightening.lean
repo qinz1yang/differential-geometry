@@ -184,7 +184,7 @@ theorem exists_homeomorph_polygonal_arc_of_polygonal_ends
   obtain ⟨D', hD', hCD', hD'V, hD'Z, hfinite⟩ :=
     hD.exists_isPLBall_finite_frontier_inter hCA.isArc.isClosed hCD hZclosed
       (disjoint_left.mpr fun x hx => (hDV hx).2) hT hTI hV
-      (hDV.trans inter_subset_left)
+      (hDV.trans sdiff_subset)
   have hfin : ((f '' unitInterval) ∩ frontier D').Finite := hfinite.subset fun x hx =>
     ⟨hx.2, (hcover hx.1).resolve_right fun h => hx.2.2 (hCD' h)⟩
   have hout : IsPolyhedron ((f '' unitInterval) \ interior D') := by

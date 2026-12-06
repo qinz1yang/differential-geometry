@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Data.ZMod.Basic
 public import DifferentialGeometry.Topology.Homology.SingularPair
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
 @[expose] public section
 

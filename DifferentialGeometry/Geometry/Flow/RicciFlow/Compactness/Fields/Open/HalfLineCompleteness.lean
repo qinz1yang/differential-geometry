@@ -48,7 +48,7 @@ theorem metric_lower_on_window_of_pointed_convergence
     ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ t ∈ Icc (-T) 0, ∀ x : P.M, ∀ v : TangentSpace I x,
         c * P.metric.inner x v v ≤ (co.gInf t).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro T hT
   obtain ⟨c, hc, hlowerPull⟩ :=
     exists_eventually_pointed_pullback_lower_bound_on_window X hphi F C0 hcanonical hlower T hT

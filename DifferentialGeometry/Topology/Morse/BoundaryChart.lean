@@ -92,13 +92,13 @@ theorem exists_diffeomorph_image_boundaryMorsePerturbation_sublevels_in_chart
       exact (hp z).mp hz
     · intro z hz
       exact ⟨ψ.symm z, (hp (ψ.symm z)).mpr (by rw [ψ.apply_symm_apply]; exact hz), ψ.apply_symm_apply z⟩
-  have h0 := htransport (fun z => z 0 = 0) (fun z => z 0 = 0)
+  have h0 := htransport {z | z 0 = 0} {z | z 0 = 0}
     (hpreserve (fun z => z 0 = 0) (fun z => (hnormal z).1))
-  have h1 := htransport (fun z => 0 ≤ z 0) (fun z => 0 ≤ z 0)
+  have h1 := htransport {z | 0 ≤ z 0} {z | 0 ≤ z 0}
     (hpreserve (fun z => 0 ≤ z 0) (fun z => (hnormal z).2))
   have hlev (r : ℝ) (hr : r ∈ ({lower, upper} : Set ℝ)) :=
-    htransport (fun z : Fin (n + 1) → ℝ => 0 ≤ z 0 ∧ ((∑ i : Fin n, d i * z i.succ ^ 2) + z 0) ≤ r)
-      (fun z : Fin (n + 1) → ℝ => 0 ≤ z 0 ∧ boundaryMorsePerturbation d b a z ≤ r) (himages r hr)
+    htransport {z : Fin (n + 1) → ℝ | 0 ≤ z 0 ∧ ((∑ i : Fin n, d i * z i.succ ^ 2) + z 0) ≤ r}
+      {z : Fin (n + 1) → ℝ | 0 ≤ z 0 ∧ boundaryMorsePerturbation d b a z ≤ r} (himages r hr)
   refine ⟨Φ, hΦU, h0, h1, ?_, hlev, (fun y : V => (c.symm y : M)) '' K', hΞK.1, ?_,
     (hΞK.2 0).1, (hΞK.2 0).2⟩
   · intro x hx

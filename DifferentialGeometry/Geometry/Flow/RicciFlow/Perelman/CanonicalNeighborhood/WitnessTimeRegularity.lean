@@ -22,7 +22,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -155,7 +155,6 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
     (hpull.sub hmodel).congr (fun r _ => W.comparison.jet_zero r y v)
   apply (hzero s ⟨hcs.le, hs.2⟩).congr_set
   filter_upwards [Ioi_mem_nhds hcs] with r hr
-  apply propext
   change (c ≤ r ∧ r ≤ 0) ↔ (-modelDepth delta ≤ r ∧ r ≤ 0)
   have hcr : c < r := hr
   have har : -modelDepth delta < r := hac.trans hcr
@@ -175,7 +174,6 @@ theorem WindowedModelWitness.comparison_jet_contDiffWithinAt
   have hset (r : ℝ) (hr : r ∈ Ioc (-modelDepth delta) 0) :
       Ioc (-modelDepth delta) 0 =ᶠ[𝓝 r] Icc (-modelDepth delta) 0 := by
     filter_upwards [Ioi_mem_nhds hr.1] with x hx
-    apply propext
     exact ⟨fun h => ⟨h.1.le, h.2⟩, fun h => ⟨hx, h.2⟩⟩
   have hzero : ContDiffOn ℝ ∞ (fun r => W.comparison.jet 0 r y v)
       (Ioc (-modelDepth delta) 0) := by
@@ -312,7 +310,6 @@ private theorem StrongNeck.comparison_jet_zero_contDiffWithinAt
   have hzero := nk.comparison_jet_zero_contDiffOn hS hac hc hslab hreg' y hy v
   apply (hzero s ⟨hcs.le, hs.2⟩).congr_set
   filter_upwards [Ioi_mem_nhds hcs] with r hr
-  apply propext
   change (c ≤ r ∧ r ≤ 0) ↔ (-1 ≤ r ∧ r ≤ 0)
   have hcr : c < r := hr
   have har : -1 < r := hac.trans hcr
@@ -329,7 +326,6 @@ theorem StrongNeck.comparison_jet_contDiffWithinAt
   have hset (r : ℝ) (hr : r ∈ Ioc (-1 : ℝ) 0) :
       Ioc (-1 : ℝ) 0 =ᶠ[𝓝 r] Icc (-1 : ℝ) 0 := by
     filter_upwards [Ioi_mem_nhds hr.1] with x hx
-    apply propext
     exact ⟨fun h => ⟨h.1.le, h.2⟩, fun h => ⟨hx, h.2⟩⟩
   have hzero : ContDiffOn ℝ ∞ (fun r => nk.comparison.jet 0 r y v)
       (Ioc (-1 : ℝ) 0) := by

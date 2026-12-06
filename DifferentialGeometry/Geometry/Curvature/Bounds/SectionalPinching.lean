@@ -36,7 +36,7 @@ private theorem riemannOp_bound_of_sectionalCurvature_eq_neg
       (riemannOp (leviCivitaConnection G) x u v w)) ≤
       (2 * κ) * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
         Real.sqrt (G.inner x w w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)

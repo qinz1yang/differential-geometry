@@ -27,7 +27,7 @@ private theorem exists_nhds_fderiv_injOn [FiniteDimensional ℝ E]
     ∃ s ∈ nhds a, Set.InjOn (fderiv ℝ g) s := by
   have hsymm : ∀ u v, chartHessianBilinAt g a u v = chartHessianBilinAt g a v u := by
     intro u v
-    exact (hg.isSymmSndFDerivAt (by norm_num [minSmoothness])).eq u v
+    exact (hg.isSymmSndFDerivAt (by norm_num)).eq u v
   have hB : QuadraticMap.associated (R := ℝ) (chartHessianAt g a) =
       chartHessianBilinAt g a :=
     QuadraticMap.associated_left_inverse ℝ hsymm
@@ -48,7 +48,7 @@ private theorem exists_nhds_fderiv_injOn [FiniteDimensional ℝ E]
   let L : E ≃L[ℝ] (E →L[ℝ] ℝ) :=
     ((fderiv ℝ (fderiv ℝ g) a).toLinearMap.linearEquivOfInjective hinj hdim).toContinuousLinearEquiv
   have hstrict : HasStrictFDerivAt (fderiv ℝ g) (L : E →L[ℝ] (E →L[ℝ] ℝ)) a := by
-    exact (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt (by norm_num)
+    exact (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt_fderiv (by norm_num)
   let e := hstrict.toOpenPartialHomeomorph (fderiv ℝ g)
   exact ⟨e.source, e.open_source.mem_nhds hstrict.mem_toOpenPartialHomeomorph_source, e.injOn⟩
 

@@ -680,7 +680,7 @@ theorem sharpGradKoszulKernelBilin_homSection_contMDiff
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x)))) :=
     (hs1.add hs2).sub (hs3.add hs4)
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change sharpGradKoszulKernelBilin (I := I) g₀ g₁ S y (p y) (q y) (V0 y) (W y) =

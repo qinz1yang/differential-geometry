@@ -398,7 +398,7 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution (hT :
           ← MeasureTheory.integral_Icc_eq_integral_Ioc]
         refine MeasureTheory.setIntegral_mono_set (hφi_cont.pow 2).integrableOn_Icc ?_ ?_
         · filter_upwards with x; positivity
-        · exact LE.le.eventuallyLE (Set.Icc_subset_Icc le_rfl ht.2)
+        · exact LE.le.eventuallySubset (Set.Icc_subset_Icc le_rfl ht.2)
       rw [hforcing, hIcc_eq]
       exact mul_le_mul_of_nonneg_left htint (tensorSobolevWeight_nonneg (I := I) (M := M) i c)
   · intro t ht i

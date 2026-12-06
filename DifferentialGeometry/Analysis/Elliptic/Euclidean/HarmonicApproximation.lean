@@ -325,7 +325,7 @@ theorem exists_harmonic_close_of_almost_weakly_harmonic [NeZero d] {ε : ℝ} (h
     refine lintegral_congr_ae (hu0w.mono fun x hx => ?_)
     dsimp only
     rw [hx, show w x + lam (φ1 (σ n)) - F (φ1 (σ n)) x =
-      -(F (φ1 (σ n)) x - lam (φ1 (σ n)) - w x) by ring, enorm_neg]
+      -(F (φ1 (σ n)) x - lam (φ1 (σ n)) - w x) by ring, eNorm_neg]
   rw [heq] at hclose
   exact lt_irrefl _ (hclose.trans hn)
 

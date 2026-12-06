@@ -48,7 +48,7 @@ theorem eventually_pointed_pullback_lower_bound
         (c / 2) * P.metric.inner x v v ≤
           ((X.term (phi i)).S.base.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro K hK
   obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control
     C hreference K hK (1 / 2) (by norm_num)
@@ -143,7 +143,7 @@ theorem exists_eventually_pointed_metric_extension_lower_bound
           c * P.metric.inner x v v ≤
             (gSeqExt (pointedCGHMapsOfManifold X P phi F)
               P.metric bf hsrc htgt i t).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro T hT
   obtain ⟨c, hc, hlow⟩ := exists_eventually_pointed_pullback_lower_bound_on_window
     X hphi F C hcanonical hlower T hT

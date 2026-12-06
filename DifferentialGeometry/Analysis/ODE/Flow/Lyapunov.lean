@@ -73,7 +73,7 @@ private theorem exists_pos_lt_of_hasDerivAt_pos {g : ℝ → ℝ} {r : ℝ} (hr 
     (hg : HasDerivAt g r 0) : ∃ t₀ : ℝ, 0 < t₀ ∧ g 0 < g t₀ := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < slope g 0 t :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne'))).1
+    ((tendsto_order.1 (hslope.mono_left (nhdsGT_le_nhdsNE 0))).1
       0 hr)
   obtain ⟨t₀, ht₀, hpos⟩ := (hev.and self_mem_nhdsWithin).exists
   have ht₀' : (0 : ℝ) < t₀ := hpos

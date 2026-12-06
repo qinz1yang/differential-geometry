@@ -236,7 +236,7 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
   · have hD : ContDiffOn ℝ 1 (fderiv ℝ G₀) Y := hG₀.fderiv_of_isOpen hY (WithTop.coe_le_coe.2 le_top)
     have hΦ : ContDiffOn ℝ 1 (fun z : (Fin 2 → ℝ) × (Fin 2 → ℝ) => fderiv ℝ G₀ z.1 z.2)
         (A ×ˢ {u | u ≠ 0}) :=
-      (hD.comp contDiffOn_fst (fun z hz => hAY hz.1)).clm_apply contDiffOn_snd
+      (hD.comp contDiffOn_fst (fun z hz => by exact hAY hz.1)).clm_apply contDiffOn_snd
     refine lt_of_le_of_lt (dimH_mono ?_) ((key (hA.prod isOpen_ne) hΦ (contDiff_const (c := (0 : ℝ))) contDiff_snd
       (fun z hz => Or.inr hz.2)).trans_lt ?_)
     · rintro w ⟨y, hy, hni⟩
@@ -272,7 +272,7 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
         ((hY.preimage continuous_snd).inter (isOpen_ne_fun continuous_snd continuous_fst))
     have hΦ : ContDiffOn ℝ 1 (fun z : (Fin 2 → ℝ) × (Fin 2 → ℝ) => G₀ z.1 - G₀ z.2)
         {z : (Fin 2 → ℝ) × (Fin 2 → ℝ) | z.1 ∈ A ∧ z.2 ∈ Y ∧ z.2 ≠ z.1} :=
-      (hG1.comp contDiffOn_fst (fun z hz => hAY hz.1)).sub
+      (hG1.comp contDiffOn_fst (fun z hz => by exact hAY hz.1)).sub
         (hG1.comp contDiffOn_snd (fun z hz => hz.2.1))
     have hc : ContDiff ℝ 1 (fun z : (Fin 2 → ℝ) × (Fin 2 → ℝ) => β z.1 - β z.2) :=
       (hβ1.comp contDiff_fst).sub (hβ1.comp contDiff_snd)
@@ -310,7 +310,7 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
       linear_combination (norm := module) heq
     · rw [dimH_iUnion]
       refine lt_of_le_of_lt (iSup_le fun i => key (hA.prod (hU i))
-        ((hG1.comp contDiffOn_fst (fun z hz => hAY hz.1)).sub
+        ((hG1.comp contDiffOn_fst (fun z hz => by exact hAY hz.1)).sub
           ((hg i).comp contDiffOn_snd (fun z hz => hz.2)))
         (hβ1.comp contDiff_fst) ((hβ1.comp contDiff_fst).smul contDiff_fst)
         (fun z hz => Or.inl (by rw [hβA hz.1]; exact one_ne_zero))) ?_
@@ -554,14 +554,14 @@ theorem exists_whitney_perturbation_family {c : ℝ}
     simp [Φ, levelProj]
   have hlp : ContDiff ℝ ∞ (levelProj i₀ : (Fin n → ℝ) → Fin n → ℝ) := by
     unfold levelProj
-    exact contDiff_id.sub ((contDiff_apply ℝ ℝ i₀).smul contDiff_const)
+    exact contDiff_id.sub ((contDiff_apply ℝ (fun _ => ℝ) i₀).smul contDiff_const)
   have hL : ContDiff ℝ ∞ (fun p : (Fin 2 → ℝ) × ((Fin n → ℝ) × (Fin 2 → Fin n → ℝ)) =>
       levelProj i₀ (p.2.1 + ∑ k, p.1 k • p.2.2 k)) := by
     refine hlp.comp ?_
     refine (contDiff_fst.comp contDiff_snd).add ?_
     refine ContDiff.sum (fun k _ => ?_)
-    exact ((contDiff_apply ℝ ℝ k).comp contDiff_fst).smul
-      ((contDiff_apply ℝ (Fin n → ℝ) k).comp (contDiff_snd.comp contDiff_snd))
+    exact ((contDiff_apply ℝ (fun _ => ℝ) k).comp contDiff_fst).smul
+      ((contDiff_apply ℝ (fun _ => (Fin n → ℝ)) k).comp (contDiff_snd.comp contDiff_snd))
   set W' : Set (Fin 2 → ℝ) := W ∩ h ⁻¹' ψ.target with hW'_def
   have hW' : IsOpen W' := hsm.continuousOn.isOpen_inter_preimage hW ψ.open_target
   have hgd : ContDiffOn ℝ ∞ (fun y => ψ.symm (h y)) W' := by

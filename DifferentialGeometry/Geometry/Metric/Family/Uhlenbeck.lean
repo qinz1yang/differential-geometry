@@ -80,7 +80,7 @@ private theorem exists_linear_ode_inverse
       ⟨(LinearEquiv.ofBijective L.toLinearMap hbij).toContinuousLinearEquiv, by ext; rfl⟩
     simpa only [L, ContinuousLinearMap.isInvertible_equiv_comp,
       ContinuousLinearMap.isInvertible_comp_equiv] using hinv
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   refine ⟨Φ, hΦ₀, hΦsmooth, hΦsmooth.clm_bundle_inverse
     (fun p hp => hΦinv p.1 hp.1 p.2), hΦderiv, ?_⟩
   intro t ht x v
@@ -149,7 +149,7 @@ private theorem metricGaugeVelocity_contMDiffAt
       (fun p : ℝ × M =>
         (⟨p.2, metricGaugeVelocity g p.1 p.2⟩ : TotalSpace (E →L[ℝ] E)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x))) p₀ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hginv := ContMDiffAt.clm_bundle_inverse (𝕜 := ℝ) (I := I)
     (J := 𝓘(ℝ, ℝ).prod I) (F₁ := E) (F₂ := E →L[ℝ] ℝ)
     (V₁ := TangentSpace I) (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
@@ -207,7 +207,7 @@ theorem metricGaugeVelocityWithin_contMDiffOn
       (fun p : ℝ × M =>
         (⟨p.2, metricGaugeVelocityWithin g s p.1 p.2⟩ : TotalSpace (E →L[ℝ] E)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x))) (s ×ˢ (univ : Set M)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ∀ x : M, NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
     fun _ => inferInstanceAs (NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ))
   let : ∀ x : M, NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
@@ -393,7 +393,7 @@ theorem exists_metric_freezing_isometry_on_interval [I.Boundaryless]
   · intro p hp
     let e : E ≃L[ℝ] F := (ι₀ p.2).symm.trans (VectorBundle.continuousLinearEquivAt ℝ F V p.2)
     let : FiniteDimensional ℝ F := e.toLinearEquiv.finiteDimensional
-    let : CompleteSpace F := FiniteDimensional.complete ℝ F
+    let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     have hinv := (hιsmooth p hp).clm_bundle_inverse
       (show ((ι p.1 p.2).toContinuousLinearMap).IsInvertible from ⟨ι p.1 p.2, rfl⟩)
     simpa only [ContinuousLinearMap.inverse_equiv] using hinv

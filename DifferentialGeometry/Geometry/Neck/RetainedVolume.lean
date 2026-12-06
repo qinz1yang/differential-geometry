@@ -88,7 +88,7 @@ theorem retained_core_add_negative_bands_volume_le
   change μ C + _ ≤ μ (C ∪ ⋃ i, B i)
   rw [hadd]
   apply add_le_add_right
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro i
   exact (d i).negative_closed_band_volume_ge (hδ i)
 

@@ -837,7 +837,7 @@ theorem chartCurve_contDiffAt_top_of_isGeodesicOn
       (DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve
         (I := I) (γ t) γ) t := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set α : M := γ t with hα_def
   set u : ℝ → E := DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve
     (I := I) α γ with hu_def

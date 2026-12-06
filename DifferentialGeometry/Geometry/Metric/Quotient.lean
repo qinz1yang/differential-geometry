@@ -26,8 +26,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.NNReal.Basic
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.SMul
 import all Mathlib.Geometry.Manifold.Instances.Quotient
@@ -718,8 +718,8 @@ theorem RiemannianMetricComplete.of_coveringMap_localPullMetric
     (hpull : localPullMetric h f hf = g)
     (hg : RiemannianMetricComplete (I := I) g) :
     RiemannianMetricComplete (I := J) h := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   let : IsManifold J 1 P :=
     IsManifold.of_le (I := J) (M := P) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)

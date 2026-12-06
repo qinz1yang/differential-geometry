@@ -53,7 +53,7 @@ theorem HasPLBoundaryCrossingAt.not_eventuallyEq
   intro hAB
   have hW : {z | z ∈ A ↔ z ∈ B} ∈ 𝓝 y := by
     filter_upwards [hAB] with z hz
-    exact iff_of_eq hz
+    exact hz
   obtain ⟨e, hye, heW, he0, _, _, _, _, hA, hB, _⟩ :=
     hcross.exists_openPartialHomeomorph_halfSpace hW
   have htarget : e.target ∈ 𝓝 (0 : ℝ × ℝ × ℝ) :=

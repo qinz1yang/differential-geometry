@@ -73,7 +73,7 @@ theorem integral_mul_diffQuot_eq_neg_integral_diffQuot_mul_local
     (∫ x in Ω, F x * diffQuot k (-h) G x) = -∫ x, diffQuot k h F x * G x := by
   by_cases hh : h = 0
   · simp [hh]
-  have hF0 : MemLp (Ω.indicator F) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hF
+  have hF0 : MemLp (Ω.indicator F) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hF
   have hi := integral_diffQuot_mul_eq_neg_integral_mul_diffQuot k hh hF0 hG
   have hleft : (∫ x, Ω.indicator F x * diffQuot k (-h) G x) =
       ∫ x in Ω, F x * diffQuot k (-h) G x := by

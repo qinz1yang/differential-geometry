@@ -4,8 +4,8 @@ public import DifferentialGeometry.Geometry.Comparison.LineSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq

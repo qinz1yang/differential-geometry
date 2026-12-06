@@ -182,7 +182,7 @@ theorem exists_tubeImage_disjoint
   let f : (PlaneLift.{u} × Circle) × (PlaneLift.{u} × Circle) → M × M := fun z => (φ z.1, φ' z.2)
   have hf : ContinuousOn f (T ×ˢ T) :=
     ((φ.contMDiffOn.continuousOn.mono (hT3.trans h3)).comp continuous_fst.continuousOn
-      fun z hz => hz.1).prodMk
+      fun z hz => by exact hz.1).prodMk
     ((φ'.contMDiffOn.continuousOn.mono (hT3.trans h3')).comp continuous_snd.continuousOn
       fun z hz => hz.2)
   let Z := T ×ˢ T ∩ f ⁻¹' diagonal M

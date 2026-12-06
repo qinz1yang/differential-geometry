@@ -54,7 +54,7 @@ theorem exists_iteratedDeriv_bound_of_weightedDeriv {α : Type*} (n : ℕ)
       ‖((weightedDeriv (fun y => (v a y)⁻¹))^[k] (q a)) (x a)‖ ≤ C) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ a, ‖iteratedDeriv n (q a) (x a)‖ ≤ C := by
   induction n using Nat.strong_induction_on generalizing q with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simpa using hqb 0 le_rfl
     | succ n =>

@@ -46,7 +46,7 @@ theorem contMDiff_trivial_fiberCoord :
 theorem contMDiff_trivial_mk_const (b₀ : B) :
     ContMDiff 𝓘(ℝ, E) (IB.prod 𝓘(ℝ, E)) ∞ (fun x : E => (⟨b₀, x⟩ : TotalSpace E (Trivial B E))) := by
   intro x
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨contMDiffAt_const, ?_⟩
   simp only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply]
   exact contMDiffAt_id

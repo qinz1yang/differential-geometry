@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Convex.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+public import Mathlib.Topology.EMetricSpace.Paracompact
 
 public section
 
@@ -185,9 +186,9 @@ private theorem exists_isCompact_continuousOn_of_measurable : ∀ (P N : ℕ) (�
             · exact Or.inl ⟨⟨hx.1, hxb⟩, fun h => hk (Or.inl h)⟩
             · exact Or.inr ⟨⟨hx.1, hxb⟩, fun h => hk (Or.inr h)⟩
         _ ≤ ∑' k, μ ((A ∩ f ⁻¹' b k) \ G k ∪ (A \ f ⁻¹' b k) \ H k) := measure_iUnion_le _
-        _ ≤ ∑' k, ((δ k : ℝ≥0∞) + δ k) := ENNReal.tsum_le_tsum fun k =>
+        _ ≤ ∑' k, ((δ k : ℝ≥0∞) + δ k) := tsum_le_tsum fun k =>
             (measure_union_le _ _).trans (add_le_add (hGlt k).le (hHlt k).le)
-        _ = ∑' k, (δ k : ℝ≥0∞) + ∑' k, (δ k : ℝ≥0∞) := ENNReal.tsum_add
+        _ = ∑' k, (δ k : ℝ≥0∞) + ∑' k, (δ k : ℝ≥0∞) := tsum_add
         _ < η / 2 + η / 2 := ENNReal.add_lt_add hδη hδη
         _ = η := ENNReal.add_halves η
     · rw [hb.continuousOn_iff]
@@ -407,7 +408,7 @@ private theorem eq_zero_of_euclideanCovectorCoordinate_eq_zero :
   refine Module.Basis.ext_alternating (EuclideanSpace.basisFun (Fin P) ℝ).toBasis fun v hv => ?_
   simp only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply,
     ContinuousAlternatingMap.coe_toAlternatingMap, ContinuousAlternatingMap.toAlternatingMap_zero,
-    AlternatingMap.zero_apply]
+    zero_apply]
   have hsm : StrictMono (v ∘ Tuple.sort v) :=
     (Tuple.monotone_sort v).strictMono_of_injective (hv.comp (Tuple.sort v).injective)
   have h := hα (OrderEmbedding.ofStrictMono _ hsm)
@@ -478,7 +479,7 @@ private theorem exists_testForm_norm_sub_le : ∀ (P k : ℕ) (U V : Set (Euclid
     exists_contDiff_tsupport_subset (n := ⊤) (ball_mem_nhds (0 : EuclideanSpace ℝ (Fin P)) hδ)
   have hbnn : ∀ y, 0 ≤ b y := fun y => (hbr (mem_range_self y)).1
   have hbint : 0 < ∫ y, b y :=
-    hbd.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hbc (fun y => hbnn y)
+    hbd.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hbc (fun y => hbnn y)
       (hb0.symm ▸ one_ne_zero : b 0 ≠ 0)
   set ψ : EuclideanSpace ℝ (Fin P) → ℝ := fun y => (∫ z, b z)⁻¹ * b y with hψ_def
   have hψd : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ := contDiff_const.mul hbd
@@ -998,7 +999,7 @@ private theorem riesz_representation_vectorFunctional : ∀ (Y : Type) [Topologi
     have hsupp : tsupport (mk ((|C| + 1)⁻¹ • φ.toReal) (b i)) ⊆ tsupport f := by
       refine closure_mono fun y hy => ?_
       rw [Function.mem_support] at hy ⊢
-      contrapose! hy
+      contrapose hy
       have : φ y = 0 := le_antisymm ((hφ y).trans hy.le) zero_le
       simp [mk_apply, this]
     have h := hB _ hnorm hsupp
@@ -1018,7 +1019,7 @@ private theorem riesz_representation_vectorFunctional : ∀ (Y : Type) [Topologi
   let μ₀ : Measure Y := ∑ i, (RealRMK.rieszMeasure (Λ i) + RealRMK.rieszMeasure (Q i))
   have hμ₀ : ∀ s, μ₀ s = ∑ i, (RealRMK.rieszMeasure (Λ i) s + RealRMK.rieszMeasure (Q i) s) := by
     intro s
-    simp only [μ₀, Measure.coe_finsetSum, Finset.sum_apply, Measure.coe_add, Pi.add_apply]
+    simp only [μ₀, FunLike.coe_sum, Finset.sum_apply, FunLike.coe_add, Pi.add_apply]
   have : IsFiniteMeasureOnCompacts μ₀ := ⟨fun K hK => by
     rw [hμ₀]
     exact ENNReal.sum_lt_top.2 fun i _ =>
@@ -1096,10 +1097,10 @@ private theorem riesz_representation_vectorFunctional : ∀ (Y : Type) [Topologi
       _ ≤ ∫⁻ y in K, ∑ i, ((RealRMK.rieszMeasure (Λ i)).rnDeriv μ₀ y +
             (RealRMK.rieszMeasure (Q i)).rnDeriv μ₀ y) ∂μ₀ := by
           refine lintegral_mono fun y =>
-            (enorm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-          rw [enorm_smul, hbe i, mul_one]
-          refine enorm_sub_le.trans (add_le_add ?_ ?_) <;>
-            rw [Real.enorm_eq_ofReal ENNReal.toReal_nonneg] <;> exact ENNReal.ofReal_toReal_le
+            (eNorm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+          rw [eNorm_smul, hbe i, mul_one]
+          refine eNorm_sub_le.trans (add_le_add ?_ ?_) <;>
+            rw [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg] <;> exact ENNReal.ofReal_toReal_le
       _ = ∑ i, (∫⁻ y in K, (RealRMK.rieszMeasure (Λ i)).rnDeriv μ₀ y ∂μ₀ +
             ∫⁻ y in K, (RealRMK.rieszMeasure (Q i)).rnDeriv μ₀ y ∂μ₀) := by
           rw [lintegral_finsetSum']
@@ -1118,14 +1119,14 @@ private theorem riesz_representation_vectorFunctional : ∀ (Y : Type) [Topologi
     · rw [h, inv_zero, zero_mul]
       exact zero_le_one
     · rw [inv_mul_cancel₀ h]
-  · refine (ae_withDensity_iff hw.enorm).2 (ae_of_all _ fun y hy => ?_)
+  · refine (ae_withDensity_iff hw.eNorm).2 (ae_of_all _ fun y hy => ?_)
     change ‖‖w y‖⁻¹ • w y‖ = 1
-    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 (enorm_ne_zero.1 hy))]
-  · rw [hrep g, integral_withDensity_eq_integral_toReal_smul hw.enorm
-      (ae_of_all _ fun y => enorm_lt_top)]
+    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 (eNorm_ne_zero.1 hy))]
+  · rw [hrep g, integral_withDensity_eq_integral_toReal_smul hw.eNorm
+      (ae_of_all _ fun y => eNorm_lt_top)]
     refine integral_congr_ae (ae_of_all _ fun y => ?_)
     change inner ℝ (g y) (w y) = (‖w y‖ₑ).toReal • inner ℝ (g y) (‖w y‖⁻¹ • w y)
-    rw [toReal_enorm, smul_eq_mul, real_inner_smul_right]
+    rw [toReal_eNorm, smul_eq_mul, real_inner_smul_right]
     rcases eq_or_ne ‖w y‖ 0 with h | h
     · rw [norm_eq_zero.1 h, inner_zero_right, mul_zero, mul_zero]
     · rw [← mul_assoc, mul_inv_cancel₀ h, one_mul]
@@ -1404,16 +1405,16 @@ theorem restriction_massOn_eq : ∀ (P k : ℕ) (U : Set (EuclideanSpace ℝ (Fi
         (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k)).indicator 1 x := by
       intro x
       by_cases hx : x ∈ tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k)
-      · rw [indicator_of_mem hx, Pi.one_apply, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_le_one]
+      · rw [indicator_of_mem hx, Pi.one_apply, Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_one]
         exact (hv x _).trans (hω.2 x)
       · refine le_of_eq ?_
-        rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport hx, map_zero, enorm_zero]
+        rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport hx, map_zero, eNorm_zero]
     calc ENNReal.ofReal (S ω)
         = ENNReal.ofReal (∫ x in A, v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x) ∂μ) := by
           rw [hS]
-      _ ≤ ‖∫ x in A, v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x) ∂μ‖ₑ := Real.ofReal_le_enorm _
+      _ ≤ ‖∫ x in A, v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x) ∂μ‖ₑ := Real.ofReal_le_eNorm _
       _ ≤ ∫⁻ x in A, ‖v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x)‖ₑ ∂μ :=
-          enorm_integral_le_lintegral_enorm _
+          eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ x in A, (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k)).indicator 1 x ∂μ :=
           lintegral_mono hpt
       _ = μ (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) ∩ A) := by

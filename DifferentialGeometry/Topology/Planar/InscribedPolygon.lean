@@ -36,7 +36,7 @@ private theorem mesh_vertex_injective
   intro i j hij
   apply ZMod.val_injective (m + 3)
   have heq := hinj (hmem i) (hmem j) hij
-  have heq' := (div_left_inj' hN.ne').mp heq
+  have heq' := (div_left_inj₀ hN.ne').mp heq
   exact_mod_cast heq'
 
 theorem exists_inscribed_prePolygon

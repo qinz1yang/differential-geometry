@@ -7,6 +7,8 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.PolarRepresentation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.IntegerSeries
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
 public section
 
@@ -734,7 +736,7 @@ private theorem pullback_top_form_bound :
   have hΦsupp : Function.support Φf ⊆ Function.support f := by
     intro z hz
     rw [Function.mem_support] at hz ⊢
-    contrapose! hz
+    contrapose hz
     simp [Φf, hz]
   have hΦts : tsupport Φf ⊆ tsupport f := closure_mono hΦsupp
   let Φ : TestFormOn U m := ⟨Φf, ⟨⟨hΦsmooth, hfc.mono hΦsupp⟩, hΦts.trans (hfW.trans hWU)⟩⟩

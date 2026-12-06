@@ -21,7 +21,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 abbrev EuclideanPlane := EuclideanSpace ℝ (Fin 2)
 
-abbrev CircleOne := Metric.sphere (0 : EuclideanPlane) 1
+noncomputable abbrev CircleOne := Metric.sphere (0 : EuclideanPlane) 1
 
 abbrev PuncturedPlane := ({0}ᶜ : Set EuclideanPlane)
 

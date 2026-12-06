@@ -31,8 +31,8 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Finset.SDiff
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Filter.AtTopBot.Basic
 import all Mathlib.Order.Notation
@@ -297,7 +297,7 @@ private lemma partialSumFun_wkpNorm_le (g : SmoothRiemannianMetric I M) (r s' : 
     rw [h_smul]
     have h_enorm : ‖spectralCoeff (I := I) (M := M) g r s' u i‖ₑ =
         ENNReal.ofReal |spectralCoeff (I := I) (M := M) g r s' u i| := by
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
     rw [h_enorm]
     refine (mul_le_mul_of_nonneg_left (hC_bd i) (zero_le)).trans (le_of_eq ?_)
     rw [← ENNReal.ofReal_mul (abs_nonneg _)]
@@ -539,7 +539,7 @@ private lemma gateElement_chartComponent_memWkp_of_tail
           hΩ_open (h_useq_mem n) (h_useq_mem m)
       rw [wkpNorm_const_smul (d := Module.finrank ℝ E)
         (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_nm_mem (-1)]
-      rw [show ‖(-1 : ℝ)‖ₑ = 1 by rw [enorm_neg, enorm_one], one_mul]
+      rw [show ‖(-1 : ℝ)‖ₑ = 1 by rw [eNorm_neg, eNorm_one], one_mul]
       exact key hm hmn
     · exact key hn hnm
   obtain ⟨F_lim, hF_lim_mem, hF_lim_tendsto⟩ :=

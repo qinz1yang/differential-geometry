@@ -92,7 +92,7 @@ theorem exists_linearMap_eq_add_const [FiniteDimensional ℝ E] {S : Finset E}
     ∃ (ℓ : E →ₗ[ℝ] ℝ) (s : ℝ), ∀ v ∈ S, ℓ v = s + q v := by
   obtain ⟨g, hg⟩ := exists_affineMap_eqOn hS q
   refine ⟨g.linear, -g 0, fun v hv => ?_⟩
-  have h := g.linearMap_vsub v 0
+  have h := g.linear_apply_vsub v 0
   simp only [vsub_eq_sub, sub_zero, hg v hv] at h
   rw [h]
   ring

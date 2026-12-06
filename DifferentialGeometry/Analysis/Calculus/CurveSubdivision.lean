@@ -7,6 +7,7 @@ public import Mathlib.Topology.UnitInterval
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Topology.Compactness.Nonvanishing
 public import DifferentialGeometry.Topology.FiniteSubdivision
+public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 public section
 

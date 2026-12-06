@@ -1123,7 +1123,7 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
   have h_main : (∑' α : M, lhsInner α) ≤
       ENNReal.ofReal Cmax * ∑' α : M, rhsInner α := by
     rw [← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum (fun α => ?_)
+    refine tsum_le_tsum (fun α => ?_)
     exact covGrad_per_alpha_inner_bound (I := I) (M := M) g r s σ T α
       Γfun Γmax hΓmax_nn hΓfun hΓmax_ge Cmax hCmax_def
       hlhsInner_def hrhsInner_def

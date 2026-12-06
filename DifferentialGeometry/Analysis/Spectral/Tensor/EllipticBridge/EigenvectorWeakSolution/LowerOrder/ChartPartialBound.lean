@@ -334,7 +334,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
       (mul_nonneg (Nat.cast_nonneg Npair) (mul_nonneg hCcoeff_nn hCcomp_nn)), ?_⟩
   intro S Idx Jdx
   have hnorm_cast : ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) :=
-    (ofReal_norm S).trans (enorm_eq_nnnorm S)
+    (ofReal_norm S).trans (eNorm_eq_nnNorm S)
   have hconstant (k : ℕ) (D : ℝ) :
       (k : ℝ≥0∞) * (ENNReal.ofReal D * (‖S‖₊ : ℝ≥0∞)) =
         ENNReal.ofReal ((k : ℝ) * D) * (‖S‖₊ : ℝ≥0∞) := by

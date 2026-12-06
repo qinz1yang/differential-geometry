@@ -10,9 +10,9 @@ import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Embedding
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Embedding
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
@@ -212,7 +212,7 @@ private theorem metricRm04StandardAt_eq_inner_riemannOp_local
     (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) g x X Y Z W =
       g.inner x W (riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   rw [metricRm04StandardAt_apply,
     show metricRm04At (I := I) g x =
         riemannCurvature04At g (metricCov (I := I) g)

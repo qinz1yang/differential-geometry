@@ -1,3 +1,5 @@
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orientation
@@ -70,7 +72,7 @@ theorem sphereOutwardOrientation_neg
   congr 1
   ext v
   simp only [AlternatingMap.compLinearMap_apply, AlternatingMap.curryLeft_apply_apply,
-    Orientation.volumeForm_neg_orientation, AlternatingMap.neg_apply]
+    Orientation.volumeForm_neg_orientation, neg_apply]
 
 end DifferentialGeometry.Topology
 

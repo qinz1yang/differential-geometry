@@ -24,7 +24,7 @@ def tentSlope (T c : Real) (z : X) : Real → X :=
 namespace timeH1
 
 noncomputable def tent (T c : Real) (z : X) : timeH1 X T :=
-  mk 0 (((MemLp.piecewise measurableSet_Iic (memLp_const _)
+  mk 0 (((MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
     (memLp_const _)) : MemLp (tentSlope T c z) 2 (timeMeasure T)).toLp
       (tentSlope T c z))
 
@@ -43,7 +43,7 @@ theorem tent_deriv_left {T c : Real} (z : X) (hcT : c < T) :
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
   have h0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
-    (MemLp.piecewise measurableSet_Iic (memLp_const _)
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
       (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
   have h := h0.filter_mono (ae_mono hle)
   filter_upwards [h, ae_restrict_mem measurableSet_Ioo] with t ht htc
@@ -62,7 +62,7 @@ theorem tent_deriv_right {T c : Real} (z : X) (hc : 0 < c) :
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
   have h0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
-    (MemLp.piecewise measurableSet_Iic (memLp_const _)
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
       (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
   have h := h0.filter_mono (ae_mono hle)
   filter_upwards [h, ae_restrict_mem measurableSet_Ioo] with t ht htc
@@ -81,7 +81,7 @@ theorem tent_toFun_left {T c t : Real} (z : X) (hcT : c < T)
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
   have hder0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
-    (MemLp.piecewise measurableSet_Iic (memLp_const _)
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
       (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
   have hder := hder0.filter_mono (ae_mono hle)
   have hint : (∫ s in (0 : Real)..t, (tent T c z).deriv s) =
@@ -114,7 +114,7 @@ theorem tent_toFun_right {T c t : Real} (z : X) (hc : 0 < c) (hcT : c < T)
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
   have hder0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
-    (MemLp.piecewise measurableSet_Iic (memLp_const _)
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
       (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
   have hder := hder0.filter_mono (ae_mono hle)
   have hint : (∫ s in c..t, (tent T c z).deriv s) =

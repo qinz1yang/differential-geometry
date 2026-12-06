@@ -191,7 +191,8 @@ theorem normalExpJacobian_contDiffOn_segInt
       {z : E | normalFrame (I := I) (E := E) g p z ∈
         SegmentInt (I := I) g hEnorm p} := by
   have hsqrt := (intrinsicFrameGram_det_contDiff (I := I) g hEnorm p).contDiffOn.sqrt
-    (fun z hz => (intrinsicFrameGram_det_pos_of_mem_segInt
+    (fun z (hz : z ∈ {z : E | normalFrame (I := I) (E := E) g p z ∈
+        SegmentInt (I := I) g hEnorm p}) => (intrinsicFrameGram_det_pos_of_mem_segInt
       (I := I) g hEnorm p z hz).ne')
   exact hsqrt.congr fun z _ =>
     normalExpJacobian_eq_sqrt_det_intrFrameGram (I := I) g hEnorm p z

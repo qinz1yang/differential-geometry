@@ -140,7 +140,7 @@ private theorem contDiffOn_lRegularizedLagrangian_family_two
   have htotal := ContMDiffAt.clm_bundle_apply₂
     (E₁ := TangentSpace I) (E₂ := TangentSpace I)
     (E₃ := fun _ : M ↦ Real) hmetric hvel hvel
-  rw [Bundle.contMDiffAt_totalSpace] at htotal
+  rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
   have hscalar₀ : ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
       (fun p : Real × M ↦ S.scalar p.1 p.2) (T - q.2 ^ 2, alpha q) :=
     ((scalar_joint (I := I) S hS).contMDiffAt
@@ -210,7 +210,7 @@ theorem contDiffOn_lRegularizedAction_joint
     contDiffOn_lRegularizedLagrangian_family_two S hS T hVopen hKopen halpha
       (fun q hq ↦ hreg q.2 hq.2)
   have hG : ContDiffOn Real 2 G Ω := by
-    have hcomp := hlag.comp hQ.contDiffOn (fun _ hq ↦ hq)
+    have hcomp := hlag.comp (hQ.contDiffOn (s := Ω)) (fun _ hq ↦ hq)
     have hlen : ContDiff Real 2
         (fun q : (P × Real) × Real ↦ q.1.2 - a) :=
       (contDiff_snd.comp contDiff_fst).sub contDiff_const

@@ -128,21 +128,21 @@ theorem firstVariationNormOn_le_of_polarRepresentation
     if X.unitSupportedIn W then ENNReal.ofReal |V.firstVariation X| else 0) ≤ μ W
   refine iSup_le fun X ↦ ?_
   split_ifs with hX
-  · rw [(hrep.2.2 X).2, abs_neg, ← Real.enorm_eq_ofReal_abs]
-    apply (enorm_integral_le_lintegral_enorm (fun x ↦ inner ℝ (ν x) (X x))).trans
+  · rw [(hrep.2.2 X).2, abs_neg, ← Real.eNorm_eq_ofReal_abs]
+    apply (eNorm_integral_le_lintegral_eNorm (fun x ↦ inner ℝ (ν x) (X x))).trans
     apply le_trans ?_ (lintegral_indicator_one_le W)
     apply lintegral_mono_ae
     filter_upwards [hrep.2.1] with x hx
     by_cases hxW : x ∈ W
     · rw [indicator_of_mem hxW]
       change ‖inner ℝ (ν x) (X x)‖ₑ ≤ 1
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       apply ENNReal.ofReal_le_one.mpr
       have hb : ‖inner ℝ (ν x) (X x)‖ ≤ ‖ν x‖ * ‖X x‖ := norm_inner_le_norm _ _
       rw [Real.norm_eq_abs, hx, one_mul] at hb
       exact hb.trans (hX.2 x)
     · have hz : X x = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hxW (hX.1 h))
-      simp only [hz, inner_zero_right, enorm_zero, indicator_of_notMem hxW]
+      simp only [hz, inner_zero_right, eNorm_zero, indicator_of_notMem hxW]
       exact le_rfl
   · exact zero_le
 

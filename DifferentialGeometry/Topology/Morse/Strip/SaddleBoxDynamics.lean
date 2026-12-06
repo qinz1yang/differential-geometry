@@ -458,6 +458,8 @@ theorem flow_chart_eq (hk : (ch D).k = 1) {y : MorseModel 2} {T : ℝ} (i : Fin 
     saddleQ w ∈ uIcc (saddleQ y) (saddleQ y - T) ∧ 0 ≤ w i * y i} with hSdef
   have hSann : S ⊆ annulus D := fun w hw => (hgood w hw.1 hw.2.1).1
   have hSclosed : IsClosed S := by
+    change IsClosed ({w : MorseModel 2 | saddleK w = saddleK y} ∩
+      (saddleQ ⁻¹' uIcc (saddleQ y) (saddleQ y - T) ∩ {w | 0 ≤ w i * y i}))
     refine (isClosed_eq continuous_saddleK continuous_const).inter
       ((isClosed_Icc.preimage continuous_saddleQ).inter ?_)
     exact isClosed_le continuous_const ((continuous_apply i).mul continuous_const)

@@ -65,10 +65,10 @@ private theorem outerMeasure_le_tsum_of_fiveTimesCovering
     _ ≤ (∑ j ∈ F, w j) + ∑' j : {j : D // j ∉ F}, C * w j := by
       apply add_le_add
       · exact (measure_biUnion_finset_le _ _).trans (Finset.sum_le_sum fun j _ => hsmall j)
-      · exact (measure_iUnion_le _).trans (ENNReal.tsum_le_tsum fun j => hlarge j)
+      · exact (measure_iUnion_le _).trans (tsum_le_tsum fun j => hlarge j)
     _ ≤ (∑' j, w j) + C * ∑' j : {j : D // j ∉ F}, w j := by
       rw [ENNReal.tsum_mul_left]
-      exact add_le_add (ENNReal.sum_le_tsum F) le_rfl
+      exact add_le_add (sum_le_tsum F) le_rfl
 
 private theorem ediam_closedBall_le_twice_ofReal (x : X) (r : ℝ) :
     ediam (closedBall x r) ≤ 2 * ENNReal.ofReal r := by
@@ -194,7 +194,7 @@ theorem hausdorffOuterMeasure_le_measure_univ_of_lt_dimensionalUpperDensity
     rw [mul_comm, ← ENNReal.tsum_mul_left]
     calc
       (∑' b : D, τ * w b) ≤ ∑' b : D, ν (closedBall b.val.1 b.val.2) :=
-        ENNReal.tsum_le_tsum fun b => (hDB b.property).2.2.2
+        tsum_le_tsum fun b => (hDB b.property).2.2.2
       _ = ν (⋃ b : D, closedBall b.val.1 b.val.2) :=
         (measure_iUnion hdisj' (fun _ => measurableSet_closedBall)).symm
       _ ≤ ν univ := measure_mono (subset_univ _)

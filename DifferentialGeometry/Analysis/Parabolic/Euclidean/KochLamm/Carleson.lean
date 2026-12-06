@@ -25,7 +25,7 @@ omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 theorem eLpNorm_two_sq (d : ℝ × V → G) (μ : Measure (ℝ × V))
     (hd : AEStronglyMeasurable d μ) :
     eLpNorm d 2 μ ^ 2 = ∫⁻ z, ENNReal.ofReal (‖d z‖ ^ 2) ∂μ := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hd]
   have hpow :
       (∫⁻ z, ‖d z‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) =

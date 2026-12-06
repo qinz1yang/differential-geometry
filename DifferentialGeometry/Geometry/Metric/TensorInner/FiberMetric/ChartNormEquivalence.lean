@@ -157,7 +157,7 @@ theorem chartCovModelRevUnif_iter (g : SmoothRiemannianMetric I M) (c : M) {K : 
     intro k
     choose Cf hCf0 hCf using ih
     obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound g c hK hKt k
-    have : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     set b := ‖corrBilin (E := E) (s + j)‖
     have hb : 0 ≤ b := norm_nonneg (corrBilin (E := E) (s + j))
     set A := ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * Cf (k - i)

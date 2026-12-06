@@ -301,7 +301,7 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
       TotalSpace.mk' (F →L[ℝ] F) p.2 (A' p.1 p.2) :
         ℝ × M → TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))
       (Icc 0 t ×ˢ (Set.univ : Set M)) := by
-    apply (hAcont.mono (fun p hp => ⟨hsub hp.1, hp.2⟩)).congr
+    apply (hAcont.mono (fun p hp => by exact ⟨hsub hp.1, hp.2⟩)).congr
     intro p hp
     exact congrArg (fun B : Cₛ^∞⟮I; F →L[ℝ] F, (fun z : M ↦ V z →L[ℝ] V z)⟯ =>
       (TotalSpace.mk' (F →L[ℝ] F) p.2 (B p.2) :

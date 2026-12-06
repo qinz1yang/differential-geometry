@@ -39,7 +39,7 @@ theorem contDiffAt_riemannianCurveSpeed (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     · exact g.contMDiff.contMDiffAt.comp t hγ.contMDiffAt
     · exact hV.contMDiffAt
     · exact hV.contMDiffAt
-  exact (contMDiffAt_totalSpace.mp hs).2.contDiffAt.sqrt (ne_of_gt (g.pos _ _ ht))
+  exact (contMDiffAt_totalSpace_iff.mp hs).2.contDiffAt.sqrt (ne_of_gt (g.pos _ _ ht))
 
 theorem contDiff_riemannianCurveSpeed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)

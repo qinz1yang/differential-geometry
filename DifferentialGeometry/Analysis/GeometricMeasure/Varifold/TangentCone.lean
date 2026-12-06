@@ -129,10 +129,10 @@ private theorem exists_restricted_varifold :
     ∀ (N n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)))) (c : ℝ≥0∞), IsOpen Ω → c ≠ ∞ → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ Ω → μ (K ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) ≠ ∞) → ∃ W : Varifold n Ω, W.toMeasure = c • μ.restrict (Ω ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
   intro N n Ω μ c hΩ hc hμ
   refine ⟨⟨hΩ, c • μ.restrict (Ω ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))), ?_, ?_⟩, rfl⟩
-  · rw [Measure.smul_apply, Measure.restrict_apply (hΩ.measurableSet.compl.prod MeasurableSet.univ),
+  · rw [smul_apply, Measure.restrict_apply (hΩ.measurableSet.compl.prod MeasurableSet.univ),
       prod_inter_prod, compl_inter_self, empty_prod, measure_empty, smul_zero]
   · intro K hK hKΩ
-    rw [Measure.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact ENNReal.mul_ne_top hc
       (ne_top_of_le_ne_top (hμ K hK hKΩ) (Measure.restrict_apply_le _ _))
 
@@ -189,7 +189,7 @@ private theorem rescaledMeasure_prod_univ :
         {z | t⁻¹ • (z - x) ∈ A} ×ˢ univ := by
       ext z
       simp [rescalePointMap]
-    rw [rescaledMeasure, Measure.smul_apply, smul_eq_mul,
+    rw [rescaledMeasure, smul_apply, smul_eq_mul,
       Measure.map_apply hm (hA.prod MeasurableSet.univ), hmap, V.weight_apply hA']
   refine ⟨hcyl, fun y ρ ↦ ?_⟩
   have hball : {z : EuclideanSpace ℝ (Fin N) | t⁻¹ • (z - x) ∈ closedBall y ρ} =
@@ -243,7 +243,7 @@ private theorem bad_set_weight_le :
     _ = c * (V.rescaledMeasure x t).restrict
           (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))))
           ({y | x + t • y ∈ Eh} ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
-        rw [hW, Measure.smul_apply, smul_eq_mul]
+        rw [hW, smul_apply, smul_eq_mul]
     _ ≤ c * (V.rescaledMeasure x t) ({y | x + t • y ∈ Eh} ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
         gcongr
         exact Measure.restrict_le_self
@@ -270,7 +270,7 @@ private theorem restricted_hasDensity :
     calc ‖w‖ = ‖(w - y) + y‖ := by rw [sub_add_cancel]
       _ ≤ ‖w - y‖ + ‖y‖ := norm_add_le _ _
       _ < R := by linarith
-  rw [W.weight_apply measurableSet_closedBall, hW, Measure.smul_apply, smul_eq_mul,
+  rw [W.weight_apply measurableSet_closedBall, hW, smul_apply, smul_eq_mul,
     Measure.restrict_apply (measurableSet_closedBall.prod MeasurableSet.univ),
     Set.inter_eq_left.2 (Set.prod_mono hsub subset_rfl),
     (rescaledMeasure_prod_univ N n U V x t ht).2 y ρ]
@@ -281,9 +281,9 @@ private theorem ae_hasDensity_of_restricted :
   have hΩ : MeasurableSet Ω := W.isOpen_domain.measurableSet
   have hweight : W.weight = c • V.weight.restrict Ω := by
     ext A hA
-    rw [W.weight_apply hA, hW, Measure.smul_apply,
+    rw [W.weight_apply hA, hW, smul_apply,
       Measure.restrict_apply (hA.prod MeasurableSet.univ), prod_inter_prod, inter_univ,
-      Measure.smul_apply, Measure.restrict_apply hA, V.weight_apply (hA.inter hΩ)]
+      smul_apply, Measure.restrict_apply hA, V.weight_apply (hA.inter hΩ)]
   have hac : V.weight.restrict Ω ≪ W.weight := by
     rw [hweight]
     exact Measure.absolutelyContinuous_smul hc0
@@ -292,7 +292,7 @@ private theorem ae_hasDensity_of_restricted :
   obtain ⟨δ, hδ, hδΩ⟩ := Metric.isOpen_iff.1 W.isOpen_domain y hyΩ
   refine ⟨c⁻¹ * θ, hasDensity_of_closedBall_scaling N n W.weight
     V.weight y y 1 δ c⁻¹ θ one_pos hδ (ENNReal.inv_ne_top.2 hc0) (fun ρ _ hρδ ↦ ?_) hθ, ?_⟩
-  · rw [inv_one, one_pow, ENNReal.ofReal_one, one_mul, one_mul, hweight, Measure.smul_apply,
+  · rw [inv_one, one_pow, ENNReal.ofReal_one, one_mul, one_mul, hweight, smul_apply,
       Measure.restrict_apply measurableSet_closedBall,
       inter_eq_left.2 ((closedBall_subset_ball hρδ).trans hδΩ), smul_eq_mul, ← mul_assoc,
       ENNReal.inv_mul_cancel hc0 hctop, one_mul]
@@ -898,7 +898,7 @@ private theorem measure_homogeneous :
       smul_eq_mul]
     exact hg f f.continuous f.hasCompactSupport
   have hA : s • A = T ⁻¹' A := (Set.preimage_smul_inv₀ hs.ne' A).symm
-  rw [hA, ← MeasurableEquiv.map_apply T A, hν, Measure.smul_apply, smul_eq_mul]
+  rw [hA, ← MeasurableEquiv.map_apply T A, hν, smul_apply, smul_eq_mul]
 
 theorem homogeneous_of_stationary :
     ∀ (N n : ℕ) (C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N)))), C.isStationary → (∀ᵐ z ∂C.toMeasure, z.2.starProjection z.1 = z.1) → ∀ (s : ℝ) (A : Set (EuclideanSpace ℝ (Fin N))), 0 < s → C.weight (s • A) = ENNReal.ofReal s ^ n * C.weight A := by

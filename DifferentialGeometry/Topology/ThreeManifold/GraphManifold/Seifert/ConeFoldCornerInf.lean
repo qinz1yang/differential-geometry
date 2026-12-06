@@ -184,6 +184,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     have := hηpos 0
     rw [hκ]
     positivity
+  rw [ofReal_re]
   split_ifs with h0
   · positivity
   · have : 0 < coneProfile K (η 0) := by linarith

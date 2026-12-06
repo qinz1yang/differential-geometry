@@ -101,7 +101,7 @@ theorem ContMDiff.alternating_bundle_congrLeft
         (F := 𝕜)).toContinuousLinearMap⟩ : TotalSpace
           ((F₁ [⋀^Fin k]→L[𝕜] 𝕜) →L[𝕜] F₂ [⋀^Fin k]→L[𝕜] 𝕜)
           (fun x => (V₁ x [⋀^Fin k]→L[𝕜] 𝕜) →L[𝕜] V₂ x [⋀^Fin k]→L[𝕜] 𝕜))) := by
-  let _ : CompleteSpace F₁ := FiniteDimensional.complete 𝕜 F₁
+  let _ : CompleteSpace F₁ := FiniteDimensional.completeSpace 𝕜 F₁
   let _ : FiniteDimensional 𝕜 (F₁ [⋀^Fin k]→L[𝕜] 𝕜) :=
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
       (Module.finBasis 𝕜 F₁)).finiteDimensional_of_finite

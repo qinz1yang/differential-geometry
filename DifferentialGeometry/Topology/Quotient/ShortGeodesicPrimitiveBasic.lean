@@ -61,6 +61,7 @@ theorem loopDegreeClass_comp (f : C(X, Y)) (γ : freeLoop X) :
       FundamentalGroup.mapOfEq f (rfl : f (γ 0) = (f.comp γ) 0) (loopDegreeClass γ 1) := by
   rw [FundamentalGroup.mapOfEq_apply]
   unfold loopDegreeClass
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
   congr 1
 

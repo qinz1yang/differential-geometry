@@ -443,9 +443,9 @@ theorem isHandleDecomposition_of_edgeCollars (ht : IsTube K N C D Dbd h N')
       (∀ z ∈ K.vertices, y ∈ h '' C z → z ∈ e) := by
     intro e he hc x hxe
     have hF1 : IsClosed (⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2 ∧ f ≠ e}, W f) :=
-      (hEfin.subset fun f hf => ⟨hf.1, hf.2.1⟩).isClosed_biUnion fun f hf => (hW f hf.1 hf.2.1).1
+      (hEfin.subset fun f hf => by exact ⟨hf.1, hf.2.1⟩).isClosed_biUnion fun f hf => (hW f hf.1 hf.2.1).1
     have hF2 : IsClosed (⋃ z ∈ {z : E3 | z ∈ K.vertices ∧ z ∉ e}, h '' C z) :=
-      (hVfin.subset fun z hz => hz.1).isClosed_biUnion fun z hz => hclosedP z hz.1
+      (hVfin.subset fun z hz => by exact hz.1).isClosed_biUnion fun z hz => hclosedP z hz.1
     refine ⟨((⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2 ∧ f ≠ e}, W f) ∪
       ⋃ z ∈ {z : E3 | z ∈ K.vertices ∧ z ∉ e}, h '' C z)ᶜ,
       (hF1.union hF2).isOpen_compl.mem_nhds ?_, ?_⟩
@@ -563,7 +563,7 @@ theorem isHandleDecomposition_of_edgeCollars (ht : IsTube K N C D Dbd h N')
       have hF1 : IsClosed (⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2}, W f) :=
         hEfin.isClosed_biUnion fun f hf => (hW f hf.1 hf.2).1
       have hF2 : IsClosed (⋃ z ∈ {z : E3 | z ∈ K.vertices ∧ z ≠ w}, h '' C z) :=
-        (hVfin.subset fun z hz => hz.1).isClosed_biUnion fun z hz => hclosedP z hz.1
+        (hVfin.subset fun z hz => by exact hz.1).isClosed_biUnion fun z hz => hclosedP z hz.1
       refine ⟨((⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2}, W f) ∪
         ⋃ z ∈ {z : E3 | z ∈ K.vertices ∧ z ≠ w}, h '' C z)ᶜ,
         (hF1.union hF2).isOpen_compl.mem_nhds ?_, fun y hy hyX => ?_⟩
@@ -619,7 +619,7 @@ theorem isHandleDecomposition_of_edgeCollars (ht : IsTube K N C D Dbd h N')
       rw [hReq]
       have hFcl : IsClosed
           (⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2 ∧ w ∈ f ∧ f ≠ e}, W f) :=
-        (ht.facesFinite.subset fun f hf => hf.1).isClosed_biUnion fun f hf => (hW f hf.1 hf.2.1).1
+        (ht.facesFinite.subset fun f hf => by exact hf.1).isClosed_biUnion fun f hf => (hW f hf.1 hf.2.1).1
       refine isPreconnected_union_of_subset_union_of_disjoint_closed hconn.isPreconnected hQ
         ⟨h w, hwQ⟩ ?_ inter_subset_right ?_ inter_subset_left (hW e he₁ he₂).1 hFcl ?_
       · rintro y ⟨hyC, hyW⟩

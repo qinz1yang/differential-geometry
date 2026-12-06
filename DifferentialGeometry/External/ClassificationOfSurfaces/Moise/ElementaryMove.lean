@@ -3,6 +3,8 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.AmbientHomeomorph
@@ -813,7 +815,7 @@ theorem diamondPatch_eq_inDiamond : diamondPatch = {p | InDiamond p} := by
         ring
       · ext i
         fin_cases i <;> simp [w, planePoint]
-        all_goals ring
+        ring
     · right
       rw [diamondRightRegion]
       have hx' : 0 ≤ p 0 := le_of_not_ge hx
@@ -827,7 +829,7 @@ theorem diamondPatch_eq_inDiamond : diamondPatch = {p | InDiamond p} := by
         ring
       · ext i
         fin_cases i <;> simp [w, planePoint]
-        all_goals ring
+        ring
 
 /-- Points satisfying all four diamond inequalities strictly form an open subset of the patch. -/
 def StrictlyInDiamond : Set Plane :=

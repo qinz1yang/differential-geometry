@@ -220,7 +220,7 @@ theorem exists_PL_disk_pseudoisotopy_with_prescribed_side
   let J := r '' stdSimplexBoundary 2
   have hD : IsPLBall 2 D := ⟨r, hr⟩
   have hJ : IsPolyhedron J := hr.isPLSphere_image_stdSimplexBoundary.isPolyhedron
-  have hJD : J ⊆ D := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJD : J ⊆ D := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have huJ : u '' J = J := by
     have h := (hr.trans hu).image_stdSimplexBoundary_congr hr
     rwa [image_comp] at h
@@ -307,7 +307,7 @@ theorem exists_PL_disk_family_pseudoisotopy_with_prescribed_sides
   have hJ (i : ι) : IsPolyhedron (J i) :=
     (hr i).isPLSphere_image_stdSimplexBoundary.isPolyhedron
   have hJD (i : ι) : J i ⊆ D i :=
-    (image_mono (fun _ hx => hx.1)).trans (hr i).image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans (hr i).image_eq.subset
   have hsub (i : ι) : J i ×ˢ Icc (0 : ℝ) 1 ⊆ (⋃ i, J i) ×ˢ Icc (0 : ℝ) 1 :=
     prod_mono_left (subset_iUnion J i)
   have hφi (i : ι) : IsPLHomeomorphOn φ (J i ×ˢ Icc (0 : ℝ) 1)

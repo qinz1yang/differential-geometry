@@ -26,8 +26,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Module.Connected
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -208,7 +208,7 @@ theorem fibre_monodromyDiffeomorph {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮
 
 theorem closedCell_two_preconnectedSpace : PreconnectedSpace (ClosedCell 2) := by
   let e : ClosedCell 2 ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
-    Homeomorph.setCongr (by
+    Homeomorph.setCongr (s := {x | ‖x‖ ≤ 1}) (by
       ext x
       change ‖x‖ ≤ 1 ↔ dist x 0 ≤ 1
       rw [dist_zero_right])

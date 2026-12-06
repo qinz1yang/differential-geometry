@@ -23,8 +23,11 @@ theorem fundamentalGroup_mapOfEq_leftInverse
     Function.LeftInverse (FundamentalGroup.mapOfEq r (hr x₀))
       (FundamentalGroup.map f x₀) := by
   intro p
+  obtain ⟨q⟩ := p
   rw [FundamentalGroup.mapOfEq_apply]
-  induction p using Path.Homotopic.Quotient.ind with
+  apply CategoryTheory.End.ext
+  change Path.Homotopic.Quotient x₀ x₀ at q
+  induction q using Path.Homotopic.Quotient.ind with
   | mk p =>
     change Path.Homotopic.Quotient.mk
       (((p.map f.continuous).map r.continuous).cast (hr x₀).symm (hr x₀).symm) =
@@ -93,7 +96,9 @@ theorem surjective_fundamentalGroup_map_of_clopen_retract
     Function.Surjective (FundamentalGroup.map i z) := by
   intro γ
   refine ⟨FundamentalGroup.mapOfEq r (hr z) γ, ?_⟩
-  induction γ using Path.Homotopic.Quotient.ind with
+  obtain ⟨q⟩ := γ
+  change Path.Homotopic.Quotient (i z) (i z) at q
+  induction q using Path.Homotopic.Quotient.ind with
   | mk p =>
     have hpS : ∀ s, p s ∈ S := by
       have hcl : IsClopen (p ⁻¹' S) := hS.preimage p.continuous
@@ -106,6 +111,7 @@ theorem surjective_fundamentalGroup_map_of_clopen_retract
       have hs : s ∈ p ⁻¹' S := huniv ▸ Set.mem_univ s
       exact hs
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk
       (((p.map r.continuous).cast (hr z).symm (hr z).symm).map i.continuous) =
         Path.Homotopic.Quotient.mk p

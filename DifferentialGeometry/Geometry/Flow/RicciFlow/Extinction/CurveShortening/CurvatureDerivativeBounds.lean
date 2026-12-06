@@ -399,7 +399,7 @@ theorem exists_uniform_iteratedDs_curvature_bounds
   have horders : ∀ m : ℕ, ∃ A : ℝ, 0 < A ∧ Good m A := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       by_cases hm0 : m = 0
       · subst m
         refine ⟨4, by norm_num, ?_⟩

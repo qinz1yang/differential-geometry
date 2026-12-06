@@ -167,7 +167,7 @@ theorem mul_measure_le_lintegral_of_localInj
       intro n
       exact lintegral_indicator_one (hQmeas n)
     _ ≤ ∑' n : ℕ, ∫⁻ x in P n, rho x ∂lambda :=
-      ENNReal.tsum_le_tsum fun n =>
+      tsum_le_tsum fun n =>
         harea (P n) (hPU n) (hPmeas n) (hPinj n)
     _ = ∫⁻ x in ⋃ n, P n, rho x ∂lambda :=
       (lintegral_iUnion hPmeas hPdisj _).symm

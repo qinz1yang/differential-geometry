@@ -605,7 +605,7 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
         exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, hHB₁ k h.2⟩, h.2⟩⟩)
       (fun k l h1 h2 => by
         have hl : l ≠ k - 1 := fun h => h2 (by rw [h, sub_add_cancel])
-        exact subset_eq_empty (inter_subset_inter_left _ inter_subset_left) (hDo k l hl h1))
+        exact eq_empty_of_subset (inter_subset_inter_left _ inter_subset_left) (hDo k l hl h1))
       (fun k => by
         rw [(hg₁ k).2.2, ← hrHb k]
         exact hq k)
@@ -647,6 +647,6 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
       rw [hqΩb]
       exact Or.inr (mem_iUnion.mpr ⟨k, hzA, hk⟩)
     rw [← hqΩ.image_eq]
-    exact image_mono (fun x hx => hx.1) hzb
+    exact image_mono (fun x hx => by exact hx.1) hzb
 
 end DifferentialGeometry.Topology.PiecewiseLinear

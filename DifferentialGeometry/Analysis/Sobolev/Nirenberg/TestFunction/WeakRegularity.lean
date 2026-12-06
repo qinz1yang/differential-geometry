@@ -131,7 +131,7 @@ private lemma eLpNorm_const_mul
     funext x; rw [Pi.smul_apply, smul_eq_mul]
   rw [h_eq]
   rw [eLpNorm_const_smul c f]
-  simp [Real.enorm_eq_ofReal_abs]
+  simp [Real.eNorm_eq_ofReal_abs]
 
 omit [NeZero d] in
 lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :

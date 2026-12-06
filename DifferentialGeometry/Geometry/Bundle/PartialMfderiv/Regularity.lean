@@ -29,7 +29,7 @@ theorem ContMDiffAt.tangentMap_const_apply
     have h := (hf.of_le (le_trans (le_add_of_nonneg_right zero_le_one) hmn)).comp
       x (contMDiffAt_id.prodMk contMDiffAt_const)
     simpa only [Function.comp_def, Function.uncurry_apply_pair, id_eq] using h
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hbase, ?_⟩
   have hs := ContMDiffAt.mfderiv_apply (I := I) (I' := I') (J := J) (J' := J)
     (f := f) (g := fun _ : N => y) (g₁ := id) (g₂ := fun _ : N => v)

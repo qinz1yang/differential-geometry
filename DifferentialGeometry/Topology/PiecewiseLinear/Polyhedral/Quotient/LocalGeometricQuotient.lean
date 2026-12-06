@@ -595,7 +595,7 @@ theorem convexHull_inter_subset_filter_of_vertexRestriction
   have hxS : x ∈ (vertexRestriction T S).space := hS.symm ▸ hx.2
   obtain ⟨u, hu, hxu⟩ := SimplicialComplex.mem_space_iff.mp hxS
   have h := T.inter_subset_convexHull ht hu.1 ⟨hx.1, hxu⟩
-  exact convexHull_mono (fun y hy => Finset.mem_filter.mpr ⟨hy.1, hu.2 hy.2⟩) h
+  exact convexHull_mono (fun y hy => by exact Finset.mem_filter.mpr ⟨hy.1, hu.2 hy.2⟩) h
 
 namespace FacewiseAffineInverse
 

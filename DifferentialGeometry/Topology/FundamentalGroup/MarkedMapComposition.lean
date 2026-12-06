@@ -17,7 +17,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 theorem fundamentalGroupChangeBasepoint_refl (x : X) :
     fundamentalGroupChangeBasepoint (Path.refl x) = MulEquiv.refl _ := by
   ext p
-  change ((𝟙 (FundamentalGroupoid.mk x)) ≫ p) ≫ Groupoid.inv (𝟙 _) = p
+  change ((𝟙 (FundamentalGroupoid.mk x)) ≫ p.asHom) ≫ Groupoid.inv (𝟙 _) = p.asHom
   simp
 
 theorem fundamentalGroupChangeBasepoint_trans {x y z : X} (α : Path x y) (β : Path y z) :
@@ -26,16 +26,16 @@ theorem fundamentalGroupChangeBasepoint_trans {x y z : X} (α : Path x y) (β : 
   ext p
   let a : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y := ⟦α⟧
   let b : FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk z := ⟦β⟧
-  change ((a ≫ b) ≫ p) ≫ Groupoid.inv (a ≫ b) =
-    (a ≫ ((b ≫ p) ≫ Groupoid.inv b)) ≫ Groupoid.inv a
+  change ((a ≫ b) ≫ p.asHom) ≫ Groupoid.inv (a ≫ b) =
+    (a ≫ ((b ≫ p.asHom) ≫ Groupoid.inv b)) ≫ Groupoid.inv a
   simp
 
 theorem fundamentalGroupChangeBasepoint_symm {x y : X} (α : Path x y) :
     fundamentalGroupChangeBasepoint α.symm = (fundamentalGroupChangeBasepoint α).symm := by
   ext p
   let a : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y := ⟦α⟧
-  change (Groupoid.inv a ≫ p) ≫ Groupoid.inv (Groupoid.inv a) =
-    (Groupoid.inv a ≫ p) ≫ a
+  change (Groupoid.inv a ≫ p.asHom) ≫ Groupoid.inv (Groupoid.inv a) =
+    (Groupoid.inv a ≫ p.asHom) ≫ a
   simp
 
 theorem fundamentalGroupChangeBasepoint_naturality (f : C(X, Y))
@@ -46,8 +46,8 @@ theorem fundamentalGroupChangeBasepoint_naturality (f : C(X, Y))
   ext p
   let a : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y := ⟦α⟧
   let F := FundamentalGroupoid.map f
-  change F.map ((a ≫ p) ≫ Groupoid.inv a) =
-    (F.map a ≫ F.map p) ≫ Groupoid.inv (F.map a)
+  change F.map ((a ≫ p.asHom) ≫ Groupoid.inv a) =
+    (F.map a ≫ F.map p.asHom) ≫ Groupoid.inv (F.map a)
   simp
 
 end DifferentialGeometry.Topology
@@ -69,7 +69,7 @@ theorem fundamentalGroup_map_comp_markedMap {X Y Z : Type*} [TopologicalSpace X]
     {y : Y} (γ : Path y (f x)) :
     (FundamentalGroup.map g y).comp (markedMap f x γ) =
       markedMap (g.comp f) x (γ.map g.continuous) := by
-  ext a
+  ext1 a
   simp only [markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
   change (FundamentalGroup.map g y) ((fundamentalGroupChangeBasepoint γ).toMonoidHom
     (FundamentalGroup.map f x a)) =
@@ -91,7 +91,7 @@ theorem markedMap_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X) {y : Y} {z : Z}
     (α : Path y (f x)) (β : Path z (g y)) :
     markedMap (g.comp f) x (β.trans (α.map g.continuous)) =
       (markedMap g y β).comp (markedMap f x α) := by
-  ext p
+  ext1 p
   change fundamentalGroupChangeBasepoint (β.trans (α.map g.continuous))
     (FundamentalGroup.map (g.comp f) x p) =
     fundamentalGroupChangeBasepoint β
@@ -115,7 +115,7 @@ theorem markedMap_eq_one_of_homotopy {X Y : Type*} [TopologicalSpace X]
 theorem markedMap_homotopy_track (f g : C(X, Y)) (H : f.Homotopy g)
     (x : X) {y : Y} (α : Path y (f x)) :
     markedMap g x (α.trans (H.evalAt x)) = markedMap f x α := by
-  ext p
+  ext1 p
   change fundamentalGroupChangeBasepoint (α.trans (H.evalAt x))
     (FundamentalGroup.map g x p) =
       fundamentalGroupChangeBasepoint α (FundamentalGroup.map f x p)

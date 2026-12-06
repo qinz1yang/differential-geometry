@@ -85,7 +85,7 @@ theorem ricci_eq_trace_rm04 (g : SmoothRiemannianMetric I M) {x : M}
       (Rm04.domDomCongr curvatureRicciContractionSlots) with hRdef
   suffices h : L.toMultilinearMap = R.toMultilinearMap by
     exact congrArg
-      (fun T : MultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real => T u) h
+      (fun T : MultilinearMap (RingHom.id Real) (fun _ : Fin 2 => TangentSpace I x) Real => T u) h
   refine Module.Basis.ext_multilinear (e := fun _ : Fin 2 => basis) ?_
   intro v
   change L (fun i => basis (v i)) = R (fun i => basis (v i))

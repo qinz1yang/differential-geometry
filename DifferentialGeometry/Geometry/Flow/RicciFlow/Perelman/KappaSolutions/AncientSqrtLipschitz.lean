@@ -327,7 +327,7 @@ theorem abs_sqrt_redLength_sub_le_rescaled_distance
     |Real.sqrt (redLength F.S 0 p x tau) - Real.sqrt (redLength F.S 0 p y tau)| ≤
       Real.sqrt 3 / 2 * (riemannianEDistOf
         (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) x y).toReal := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
@@ -355,7 +355,7 @@ theorem redLength_le_of_rescaled_distance_le
       (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) q x ≤
       ENNReal.ofReal D) :
     redLength F.S 0 p x tau ≤ (Real.sqrt A + Real.sqrt 3 / 2 * D) ^ 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
@@ -402,7 +402,7 @@ theorem scalar_le_on_past_of_rescaled_distance_le
     (scalar_le_three_mul_redLength_div_of_ancient F hF p x htau)
   have hlength := redLength_le_of_rescaled_distance_le F hF p q x htau hD hbase hdist
   have hmon : F.S.scalar s x ≤ F.S.scalar (-tau) x := by
-    let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
     let _ : NeZero (Module.finrank ℝ E) := by
       obtain ⟨t, _ht, y, hy⟩ := hF.notFlat
@@ -443,7 +443,7 @@ theorem rmNorm_le_on_past_of_rescaled_distance_le
     Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * D) ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric s)
   change Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) ≤ _
   have hop : metricAlgebraicCurvatureTensorAt (I := I) g x ∈

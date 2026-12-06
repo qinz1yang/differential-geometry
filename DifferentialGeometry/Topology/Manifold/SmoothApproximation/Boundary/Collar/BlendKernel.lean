@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 @[expose] public section
 
@@ -254,8 +255,8 @@ theorem collarBlend_hyp_of_jet (τ : E₂ →L[ℝ] ℝ) {C₂ : Set E₂} (hC�
       ⟨⟨hy, hv⟩, hzr⟩
     have hmvt := hT.norm_image_sub_le_of_norm_hasFDerivWithin_le'
       (f := G) (f' := G') (φ := G' (y₀, 0)) (C := ε₁)
-      (fun w hw => (hG w hw.1).mono inter_subset_left)
-      (fun w hw => hGc w ⟨hw.1, ball_subset_ball ((min_le_right _ _).trans (min_le_left _ _)) hw.2⟩)
+      (fun w hw => by exact (hG w hw.1).mono inter_subset_left)
+      (fun w hw => by exact hGc w ⟨hw.1, ball_subset_ball ((min_le_right _ _).trans (min_le_left _ _)) hw.2⟩)
       hy0mem hzmem
     have hdiff : ((y, v) : E₁ × E₂) - (y, 0) = (0, v) := by ext <;> simp
     rw [hdiff] at hmvt

@@ -43,7 +43,7 @@ private theorem quadratic_bounds_of_metricCkENormOn
     {x : M} (hx : x ∈ K) (v : TangentSpace I x) :
     (9 / 10 : ℝ) * g.inner x v v ≤ h.inner x v v ∧
       h.inner x v v ≤ (11 / 10 : ℝ) * g.inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hg : 0 ≤ g.inner x v v := by
     rcases eq_or_ne v 0 with rfl | hv
     · simp
@@ -62,7 +62,7 @@ private theorem connectionDifference_norm_le_of_metricCkENormOn
     let A := CovariantDerivative.difference
       (Geometry.Connection.leviCivitaConnection h) (Geometry.Connection.leviCivitaConnection g) x v v
     Real.sqrt (g.inner x A A) ≤ (5 / 243 : ℝ) * g.inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hlow (z : TangentSpace I x) : (9 / 10 : ℝ) * g.inner x z z ≤ h.inner x z z :=
     (quadratic_bounds_of_metricCkENormOn g h hsmall hx z).1
   have hJet : CheegerGromovCompactness.MetricCovDerivOrderBoundOn K 1 h g (1 / 100) := by

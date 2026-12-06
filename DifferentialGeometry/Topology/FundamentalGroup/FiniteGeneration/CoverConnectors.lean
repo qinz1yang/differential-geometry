@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteCoverGroups
+public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
 
 public section
 
@@ -72,10 +73,11 @@ private theorem actualCoverPath_coherent (i : ι) (x y : V i)
 
 include hpair in
 private theorem actualCoverPath_overlap (i j : ι) (x y : ↥(V i ∩ V j)) :
-    (actualCoverPath V x₀ i ⟨x.val, x.property.1⟩ ≫
-      Groupoid.inv (actualCoverPath V x₀ j ⟨x.val, x.property.2⟩) : FundamentalGroup X x₀) =
-    (actualCoverPath V x₀ i ⟨y.val, y.property.1⟩ ≫
-      Groupoid.inv (actualCoverPath V x₀ j ⟨y.val, y.property.2⟩) : FundamentalGroup X x₀) := by
+    (End.of (actualCoverPath V x₀ i ⟨x.val, x.property.1⟩ ≫
+      Groupoid.inv (actualCoverPath V x₀ j ⟨x.val, x.property.2⟩)) : FundamentalGroup X x₀) =
+    (End.of (actualCoverPath V x₀ i ⟨y.val, y.property.1⟩ ≫
+      Groupoid.inv (actualCoverPath V x₀ j ⟨y.val, y.property.2⟩)) : FundamentalGroup X x₀) := by
+  refine congrArg End.of ?_
   obtain ⟨W, hW, hsub⟩ := hpair i j ⟨x.val, x.property⟩
   let : SimplyConnectedSpace W := hW
   have hVi : V i ⊆ W := fun _ hx => hsub (Or.inl hx)

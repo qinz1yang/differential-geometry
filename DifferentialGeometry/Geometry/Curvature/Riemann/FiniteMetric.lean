@@ -18,9 +18,9 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -86,7 +86,7 @@ private theorem contDiffOn_pullbackCoefficients
   have hB := hG.clm_bundle_bilinearComp
     (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
     (U₄ := Bundle.Trivial M E) (U₅ := Bundle.Trivial M E) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
+  have h := (contMDiffAt_totalSpace_iff.mp hB).2.contDiffAt
   refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [] with y
   ext v w

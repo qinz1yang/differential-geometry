@@ -29,8 +29,8 @@ public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Data.FunLike.Basic
-public import Mathlib.Data.FunLike.Equiv
+public import Mathlib.Basic.FunLike.Basic
+public import Mathlib.Basic.FunLike.Equiv
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph

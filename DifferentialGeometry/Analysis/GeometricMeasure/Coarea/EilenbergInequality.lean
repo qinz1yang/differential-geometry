@@ -89,7 +89,7 @@ private theorem eilenberg_hausdorff_upper_integral_of_ne_top :
     calc ∑' j : {j : ℕ // y ∈ f '' C i j}, Metric.ediam (C i j.1) ^ (k : ℝ)
         = ∑' j, {j : ℕ | y ∈ f '' C i j}.indicator (fun j ↦ Metric.ediam (C i j) ^ (k : ℝ)) j :=
           tsum_subtype {j : ℕ | y ∈ f '' C i j} fun j ↦ Metric.ediam (C i j) ^ (k : ℝ)
-      _ ≤ G i y := ENNReal.tsum_le_tsum fun j ↦ by
+      _ ≤ G i y := tsum_le_tsum fun j ↦ by
           by_cases hj : y ∈ f '' C i j
           · rw [Set.indicator_of_mem (show j ∈ {j : ℕ | y ∈ f '' C i j} from hj),
               Set.indicator_of_mem (subset_closure hj)]
@@ -107,7 +107,7 @@ private theorem eilenberg_hausdorff_upper_integral_of_ne_top :
             tsum_congr fun j ↦ lintegral_indicator_const isClosed_closure.measurableSet _
         _ ≤ ∑' j, ω * (L : ℝ≥0∞) ^ m *
               ⨆ _ : (C i j).Nonempty, Metric.ediam (C i j) ^ ((m + k : ℕ) : ℝ) :=
-            ENNReal.tsum_le_tsum fun j ↦ by
+            tsum_le_tsum fun j ↦ by
               rcases (C i j).eq_empty_or_nonempty with h | h
               · simp [h]
               rw [iSup_pos h]
@@ -155,7 +155,7 @@ theorem eilenberg_inequality : ∀ (N m k : ℕ), ∃ C : ℝ≥0,
   have hc : ∀ d, c d ≠ 0 := fun d ↦ by
     rw [hc_eq]; exact Measure.addHaarScalarFactor_volume_hausdorffMeasure_ne_zero d
   have hHE : ∀ (d : ℕ) (S : Set (EuclideanSpace ℝ (Fin N))), μHE[d] S = c d * μH[(d : ℝ)] S := fun d S ↦ by
-    rw [hc_eq, Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def,
+    rw [hc_eq, Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def,
       smul_eq_mul]
   set ω := volume (Metric.ball (0 : EuclideanSpace ℝ (Fin m)) 1)
   have hω0 : ω ≠ 0 := (Metric.measure_ball_pos volume (0 : EuclideanSpace ℝ (Fin m)) one_pos).ne'

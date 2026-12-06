@@ -29,9 +29,9 @@ theorem groupFG_of_mulEquiv {G : Type u} {H : Type v} [Group G] [Group H] (e : G
   exact Group.fg_of_surjective (f := (e.symm : H →* G)) e.symm.surjective
 
 theorem groupFG_abelianization {G : Type u} [Group G] (h : Group.FG G) :
-    Group.FG (Abelianization G) := by
+    Group.FG (Group.Abelianization G) := by
   have := h
-  exact Group.fg_of_surjective (f := (Abelianization.of : G →* Abelianization G))
+  exact Group.fg_of_surjective (f := (Group.Abelianization.of : G →* Group.Abelianization G))
     (fun b => QuotientGroup.induction_on b (fun a => ⟨a, rfl⟩))
 
 theorem groupFG_coprodI {ι : Type v} [Finite ι] (G : ι → Type u) [∀ i, Group (G i)]
@@ -64,12 +64,12 @@ theorem groupFG_of_groupFG_coprodI {ι : Type v} (G : ι → Type u)
   exact Group.fg_of_surjective (f := Monoid.CoprodI.lift φ) hsurj
 
 theorem moduleFinite_int_additive_abelianization_of_fg {G : Type u} [Group G]
-    (h : Group.FG G) : Module.Finite ℤ (Additive (Abelianization G)) :=
+    (h : Group.FG G) : Module.Finite ℤ (Additive (Group.Abelianization G)) :=
   Module.Finite.iff_addGroup_fg.mpr (GroupFG.iff_add_fg.mp (groupFG_abelianization h))
 
 theorem moduleFinite_rat_tensor_additive_abelianization_of_groupFG {G : Type u} [Group G]
-    (h : Group.FG G) : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization G)) :=
-  Module.Finite.base_change (R := ℤ) (A := ℚ) (M := Additive (Abelianization G))
+    (h : Group.FG G) : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization G)) :=
+  Module.Finite.base_change (R := ℤ) (A := ℚ) (M := Additive (Group.Abelianization G))
     (h := moduleFinite_int_additive_abelianization_of_fg h)
 
 theorem groupFG_fundamentalGroup_finiteConnectedSum

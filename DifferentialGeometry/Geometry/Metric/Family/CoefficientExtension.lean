@@ -111,8 +111,8 @@ theorem exists_local_metric_coefficient_extension
     intro i _
     apply ContMDiffWithinAt.sum
     intro j _
-    exact contMDiffWithinAt_const.mul ((contMDiffWithinAt_pi_space.mp
-      (contMDiffWithinAt_pi_space.mp (hex q hq) i)) j)
+    exact contMDiffWithinAt_const.mul ((contMDiffWithinAt_pi_module_iff.mp
+      (contMDiffWithinAt_pi_module_iff.mp (hex q hq) i)) j)
   · intro t ht y hy v w
     have htime : t - a ∈ Icc 0 (b - a) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have he := hEq (t - a) htime (c y) (hWW₀ hy.2)

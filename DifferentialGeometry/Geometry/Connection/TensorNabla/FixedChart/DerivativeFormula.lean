@@ -20,20 +20,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 def corrBilin (σ : ℕ) :
     (E →L[ℝ] E →L[ℝ] E) →L[ℝ] Tensor0SModel σ ℝ E →L[ℝ] (E →L[ℝ] Tensor0SModel σ ℝ E) :=
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   (ContinuousLinearMap.flipₗᵢ ℝ E (Tensor0SModel σ ℝ E)
       (Tensor0SModel σ ℝ E)).toContinuousLinearEquiv.toContinuousLinearMap.comp
     (ContinuousLinearMap.compL ℝ E (E →L[ℝ] E)
       (Tensor0SModel σ ℝ E →L[ℝ] Tensor0SModel σ ℝ E) (lieDerivCorrectionOpL σ))
 
 theorem corrBilin_apply (σ : ℕ) (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) (X : E) :
-    haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     corrBilin (E := E) σ Γ α X = lieDerivCorrection σ (Γ X) α := by
   simp [corrBilin]
 
 theorem eq_curry_totalCov_add (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ ℝ E)
     (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) :
-    haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Dα = continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (σ + 1) => E) ℝ
         (totalCovDerivTensor0SModelAt σ Dα Γ α) + corrBilin (E := E) σ Γ α := by
   ext X slots
@@ -96,13 +96,13 @@ theorem fderiv_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
           (fun q => Tensor0SSpace s I q))) W)
     {y : E} (hy : y ∈ (extChartAt I c).target) (hyW : (extChartAt I c).symm y ∈ W) (j : ℕ) :
-    haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     fderiv ℝ (tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j)) y =
       continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + j + 1) => E) ℝ
           (tensor0SModelInChart (s + (j + 1)) c (iteratedMetricCovariantDerivative g s T (j + 1)) y) +
         corrBilin (E := E) (s + j) (connectionEndomorphismInChartL (leviCivitaConnection g) c y)
           (tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j) y) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hA := (hT.contMDiffAt (hW.mem_nhds hyW)).of_le
     (show ((1 + j : ℕ) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
   have h1 := contMDiffAt_iteratedMetricCovariantDerivative g (1 + j) s T _ hA j (by omega)

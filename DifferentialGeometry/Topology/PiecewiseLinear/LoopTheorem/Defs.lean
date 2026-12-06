@@ -111,7 +111,7 @@ open Classical in
   derivedNeighborhood (normalSystemBoundaryComplex T) C
 
 open Classical in
-abbrev normalSystemBoundaryNeighborhoodSpace
+noncomputable abbrev normalSystemBoundaryNeighborhoodSpace
     {K L : Geometry.SimplicialComplex ℝ E} (T : DerivedNeighborhoodTriangulation K L)
     (C : Geometry.SimplicialComplex ℝ E) :=
   (normalSystemBoundaryNeighborhood T C).space
@@ -175,7 +175,7 @@ open Classical in
   normalSystemBoundaryNeighborhood S.neighborhood S.loopComplex
 
 open Classical in
-abbrev boundaryNeighborhoodSpace (S : NormalSystem E) :=
+noncomputable abbrev boundaryNeighborhoodSpace (S : NormalSystem E) :=
   normalSystemBoundaryNeighborhoodSpace S.neighborhood S.loopComplex
 
 open Classical in

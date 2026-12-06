@@ -125,7 +125,7 @@ private theorem collarModelInverse_right {n k : ℕ} (hk : k ≤ n) [NeZero k]
 
 private theorem continuousOn_collarUnit {n k : ℕ} (hk : k ≤ n) [NeZero k] :
     ContinuousOn (collarUnit hk) {y : MorseModel n | negPart hk y ≠ 0} := by
-  apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  apply Topology.IsEmbedding.subtypeVal.continuousOn_iff.mpr
   have h : ContinuousOn (fun y : MorseModel n => ‖negPart hk y‖⁻¹ • negPart hk y)
       {y : MorseModel n | negPart hk y ≠ 0} :=
     ((CellAttachment.continuous_negPart hk).norm.continuousOn.inv₀

@@ -3,7 +3,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
 public import Mathlib.CategoryTheory.Abelian.CommSq
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Order.SuccPred.Fin
 public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
 public import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
 

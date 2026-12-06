@@ -45,7 +45,7 @@ theorem exists_smooth_least_ricci_field_close_to_gradient_from_neck_chart
         Module.End.eigenspace (ricciSharp g y).toLinearMap (ν y) = Submodule.span ℝ {Y y} ∧
         0 < mvfderiv J u y (Y y) ∧ |mvfderiv J u y (Y y) - 1| ≤ 92354 * ε ∧
         Real.sqrt (g.inner y (Y y - gradFun g u y) (Y y - gradFun g u y)) ≤ 184712 * ε := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let IC := (𝓡 2).prod 𝓘(ℝ)
   let gC := Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ
   obtain ⟨μ, w, hμ, hw, hprop⟩ :=

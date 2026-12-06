@@ -195,7 +195,7 @@ private lemma germ_deriv
         exact hρ.le
       _ ≤ ENNReal.ofReal δ := ENNReal.ofReal_le_ofReal h2ρδ
   have hSsmall : eLpNorm (S.indicator q) 2 (timeMeasure T) ≤ ENNReal.ofReal η :=
-    hsmall S hSmeas (hμS.trans (by simpa only [δ, ENNReal.ofReal_coe_nnreal] using hrδ₀.le))
+    hsmall S hSmeas.nullMeasurableSet (hμS.trans (by simpa only [δ, ENNReal.ofReal_coe_nnreal] using hrδ₀.le))
   let χ : ContDiffBump (T / 2) :=
     ⟨T / 2 - ρ, T / 2 - ρ / 2, by linarith [hρT], by linarith [hρ]⟩
   let q' : ℝ → X := fun t => χ t • q t
@@ -466,7 +466,7 @@ theorem exists_flat_dense [FiniteDimensional ℝ X]
         (∀ n, f n =ᶠ[𝓝 T] fun _ => u.toFun T) ∧
         Tendsto w atTop (𝓝 u) ∧
         Tendsto (fun n => (w n).deriv) atTop (𝓝 u.deriv) := by
-  let _ : CompleteSpace X := FiniteDimensional.complete ℝ X
+  let _ : CompleteSpace X := FiniteDimensional.completeSpace ℝ X
   obtain ⟨w, f, hf, hwf, hf0, hfT, hfg0, hfgT, hw, hwD⟩ :=
     exists_smooth_approximation_const_nhds_endpoints hT u
   exact ⟨w, f, fun n => (hf n).of_le (by norm_num),

@@ -30,10 +30,10 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Order.Basic
-import all Mathlib.Data.Int.Star
+import all Mathlib.Algebra.Order.Star.Int
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.SimpleRing.Basic
@@ -678,10 +678,10 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ sphReducedSet (
     rw [hF, hF'] at h₁
     have h00 : ‖((0 : ℂ), w).1‖ < 1 + C.ε := by
       change ‖(0 : ℂ)‖ < _; rw [norm_zero]
-      first | positivity | linarith only [C.ε_pos]
+      linarith only [C.ε_pos]
     have h00' : ‖((0 : ℂ), w').1‖ < 1 + C.ε := by
       change ‖(0 : ℂ)‖ < _; rw [norm_zero]
-      first | positivity | linarith only [C.ε_pos]
+      linarith only [C.ε_pos]
     have hjj := (C.closedHoleEquiv hc h3).injective
       ((C.tubeMap_eq_iff_of_core h00 h00').1 h₁).1
     subst hjj

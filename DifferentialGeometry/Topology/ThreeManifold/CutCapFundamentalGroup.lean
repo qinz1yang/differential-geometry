@@ -35,8 +35,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Order.BourbakiWitt
@@ -92,7 +92,9 @@ theorem bijective_map_val_of_isClopen {X : Type*} [TopologicalSpace X] {U : Set 
     change U.piecewise id (fun _ => x.val) u.val = u.val
     exact Set.piecewise_eq_of_mem _ _ _ u.2
   · intro p
-    induction p using Path.Homotopic.Quotient.ind with
+    obtain ⟨q⟩ := p
+    change Path.Homotopic.Quotient x.val x.val at q
+    induction q using Path.Homotopic.Quotient.ind with
     | mk γ =>
       have hγ (t) : γ t ∈ U :=
         (isConnected_range γ.continuous).isPreconnected.subset_isClopen hU
@@ -102,7 +104,8 @@ theorem bijective_map_val_of_isClopen {X : Type*} [TopologicalSpace X] {U : Set 
           continuous_toFun := γ.continuous.subtype_mk hγ
           source' := Subtype.ext γ.source
           target' := Subtype.ext γ.target }
-      refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
+      refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ), ?_⟩
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk (δ.map continuous_subtype_val) =
         Path.Homotopic.Quotient.mk γ
       congr 1
@@ -188,12 +191,12 @@ private theorem exists_eq_coreBoundarySphere_of_cap_eq (b : T.Boundary) {z : Clo
 private theorem isPathConnected_range_cap (b : T.Boundary) :
     IsPathConnected (range (C.cap b)) := by
   have : PathConnectedSpace (ClosedCell 3) := by
-    apply isPathConnected_iff_pathConnectedSpace.mp
+    apply (isPathConnected_iff_pathConnectedSpace
+      (F := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1})).mp
     have hcell : ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) =
         Metric.closedBall 0 1 := by
       ext x
       simp
-    change IsPathConnected {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}
     rw [hcell]
     exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1).isPathConnected ⟨0, by simp⟩
   exact isPathConnected_range (C.cap b).continuous
@@ -365,7 +368,7 @@ theorem fundamentalGroup_map_coreInclusion_bijective (x : T.core) :
       (FundamentalGroup.map (C.coreInclusion.comp ιD) ⟨x, mem_connectedComponent⟩) := by
     rw [hsq, fundamentalGroup_map_comp]
     exact (bijective_map_val_of_isClopen (C.isClopen_capPiece x s hs) _).comp hbij
-  rw [fundamentalGroup_map_comp] at hcomp
+  rw [fundamentalGroup_map_comp, MonoidHom.coe_comp] at hcomp
   exact (Bijective.of_comp_iff _
     (bijective_map_val_of_isClopen isClopen_connectedComponent _)).mp hcomp
 

@@ -55,7 +55,7 @@ theorem exists_homotopy_with_prescribed_initial_velocity
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (psi • geodesicVectorField (I := I) g)
     exact hpsic.smul_right
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hcomplete : ∀ q : TangentBundle I M,
       ∃ c : ℝ → TangentBundle I M,
         c 0 = q ∧ IsMIntegralCurve c X :=

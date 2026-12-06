@@ -36,7 +36,7 @@ theorem riemannianVolumeMeasure_le_on
   have h := DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le
     (I := I) (M := M) g h hQ hU hcomp
   have h' := Measure.le_iff.mp h U hU
-  simpa only [Measure.restrict_apply hU, Measure.smul_apply, smul_eq_mul, inter_self] using h'
+  simpa only [Measure.restrict_apply hU, smul_apply, smul_eq_mul, inter_self] using h'
 
 end DifferentialGeometry.Geometry.Measure
 

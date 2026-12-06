@@ -439,7 +439,7 @@ private theorem zmod_two_eq_add_card_of_between (F : Finset ℝ) (a b : ℝ)
     exact this _ u v hu hv huF hvF huv rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro u v hu hv huF hvF huv hcard
     by_cases hne : (F.filter (fun s => u < s ∧ s < v)).Nonempty
     · obtain ⟨s, hsG, hsmin⟩ : ∃ s ∈ F.filter (fun s => u < s ∧ s < v),

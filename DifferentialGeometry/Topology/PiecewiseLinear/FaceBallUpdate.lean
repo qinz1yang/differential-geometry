@@ -197,7 +197,7 @@ theorem faceBallInvariants_update_of_subset
   · rcases eq_or_ne s' s with rfl | hs
     · simpa only [Function.update_self] using hrim
     · simpa only [Function.update_of_ne hs] using hc2 s'
-  · exact subset_eq_empty (inter_subset_inter_left _ (hsub s')) (hc3 s' w hw)
+  · exact eq_empty_of_subset (inter_subset_inter_left _ (hsub s')) (hc3 s' w hw)
   · exact (inter_subset_inter (hsub s₁) (hsub s₂)).trans (hc4 s₁ s₂ hne)
   · rcases eq_or_ne s' s with rfl | hs
     · simpa only [Function.update_self] using h5

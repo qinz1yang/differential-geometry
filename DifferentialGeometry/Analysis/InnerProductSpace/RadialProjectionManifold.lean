@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 public section
 

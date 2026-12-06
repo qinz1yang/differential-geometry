@@ -1649,7 +1649,7 @@ noncomputable def modifiedCollarInclusionC {n k : ℕ} (hk : k ≤ n) (c ε δ :
   ⟨fun y => ⟨y.1, lowerCellUnion_subset_modifiedSublevel hk c ε δ hε hδ y.2⟩, by
     have hcont : Continuous (fun y : lowerUnion hk c ε => (y.1 : MorseModel n)) :=
       continuous_subtype_val
-    exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont⟩
+    exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2 hcont⟩
 
 noncomputable def modifiedCollarRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) :
@@ -1731,7 +1731,7 @@ theorem continuous_modifiedCollarRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n
       {y : MorseModel n // modifiedNormalForm hk c ε δ y ≤ c - ε} =>
       modifiedCollarHomotopy hk c ε (p.1 : ℝ) p.2.1) ∘ reparam)
     exact hcomp
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2 hcont
 
 theorem continuous_modifiedCollarInclusionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) :

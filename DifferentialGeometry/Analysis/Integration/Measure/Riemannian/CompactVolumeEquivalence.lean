@@ -265,13 +265,13 @@ theorem volume_uniform_equiv
     have h := (hlin t ht (Set.indicator s (1 : M → ℝ≥0∞))
       (measurable_const.indicator hs)).1
     rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+    rwa [smul_apply, smul_eq_mul]
   · rw [Measure.le_iff]
     intro s hs
     have h := (hlin t ht (Set.indicator s (1 : M → ℝ≥0∞))
       (measurable_const.indicator hs)).2
     rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+    rwa [smul_apply, smul_eq_mul]
 
 end Measure
 end Integral

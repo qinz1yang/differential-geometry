@@ -244,7 +244,9 @@ theorem exists_least_translation :
     exact ⟨hg, by rw [abs_of_pos hg0]; exact hgc⟩
   obtain ⟨c₀, ⟨hc₀, hc₀pos, hc₀le⟩, hmin⟩ :=
     Set.exists_min_image S id hS ⟨|c|, habs, abs_pos.mpr hne, le_rfl⟩
-  refine ⟨c₀, hc₀pos, AddSubgroup.cyclic_of_min ⟨⟨hc₀, hc₀pos⟩, ?_⟩⟩
+  refine ⟨c₀, hc₀pos, ?_⟩
+  rw [← AddSubgroup.zmultiples_eq_closure]
+  refine (AddSubgroup.zmultiples_eq_of_isLeast_mem_and_pos ⟨⟨hc₀, hc₀pos⟩, ?_⟩).symm
   rintro g ⟨hg, hgpos⟩
   by_cases hgc : g ≤ |c|
   · exact hmin g ⟨hg, hgpos, hgc⟩

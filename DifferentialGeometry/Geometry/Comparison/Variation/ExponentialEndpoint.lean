@@ -76,7 +76,7 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
   have hXcompact : IsCompact (tsupport X) := by
     change HasCompactSupport (ψ • geodesicVectorField (I := I) g)
     exact hψcompact.smul_right
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hcomplete : ∀ q : TangentBundle I M,
       ∃ c : ℝ → TangentBundle I M, c 0 = q ∧ IsMIntegralCurve c X :=
     exists_globalIntegralCurve_of_compactSupport
@@ -151,7 +151,7 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
     have hc0 : c 0 = init t := curveAt_zero X hcomplete (init t)
     rw [hc0] at hvel
     convert hvel using 1
-    all_goals rfl
+    rfl
   have hfField : ∀ t ∈ S,
       (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ ↦ f r t) 0 (1 : ℝ) : E) = W t := by
     intro t ht
@@ -290,7 +290,7 @@ theorem exists_centered_lift_of_isGeodesicAt
       B 0 = (TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) p v : TangentBundle I M) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨B, hBproj0, hBint0, hβB⟩ :=
     gc_cross_vf_projection_uniqueness (I := I) (g := g) (t₀ := 0) hβgeo
   have hBint : IsMIntegralCurveAt B

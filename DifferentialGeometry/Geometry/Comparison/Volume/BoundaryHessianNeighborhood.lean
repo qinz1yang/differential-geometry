@@ -207,7 +207,7 @@ private theorem boundary_ambient_hessian_continuous
     apply contMDiffOn_univ.mp
     apply dualSmooth.contMDiff.contMDiff
     simpa only [ENat.coe_top_add_one] using hdu.contMDiffOn
-  have hcoord := (contMDiffAt_section (IB := 𝓘(ℝ, E))
+  have hcoord := (contMDiffAt_section_iff (IB := 𝓘(ℝ, E))
     (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y : E => TangentSpace 𝓘(ℝ, E) y →L[ℝ]
       TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ) p).mp (hH p)

@@ -257,7 +257,7 @@ theorem tensorPouSobolevNorm_le_succ
                 ∂(volume :
                   Measure (EuclideanSpace ℝ
                     (Fin (Module.finrank ℝ E))))) := by
-    exact ENNReal.tsum_le_tsum hper_chart
+    exact tsum_le_tsum hper_chart
   exact ENNReal.rpow_le_rpow htsum_le (by norm_num)
 
 end Tensor

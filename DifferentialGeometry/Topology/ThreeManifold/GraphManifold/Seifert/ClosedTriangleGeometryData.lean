@@ -16,10 +16,10 @@ import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Algebra.Ring.Rat
 import all Mathlib.Algebra.Star.Rat
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Rat.Cast.Defs
-import all Mathlib.Data.Rat.Star
+import all Mathlib.Algebra.Order.Star.Rat
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.Linarith.Preprocessing

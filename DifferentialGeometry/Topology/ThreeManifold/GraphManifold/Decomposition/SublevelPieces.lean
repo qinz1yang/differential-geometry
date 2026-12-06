@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPreparedRows
+public import Mathlib.Tactic.Hint
 
 @[expose] public section
 
@@ -66,7 +67,7 @@ def carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) 
   haveI := DifferentialGeometry.Topology.Manifold.compactSpace_regularSublevel W f c hf.continuous
   haveI := DifferentialGeometry.Topology.Manifold.locallyConnectedSpace_regularSublevel W f c hf hreg hint
   { Piece := carrierSublevelComponent W f c hf hreg hint i
-    secondCountable := (Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal :
+    secondCountable := (Topology.IsEmbedding.subtypeVal.isInducing.comp Topology.IsInducing.subtypeVal :
       Topology.IsInducing (fun q : carrierSublevelComponent W f c hf hreg hint i =>
         ((q : {x : W.Carrier // f x ≤ c}) : W.Carrier))).secondCountableTopology
     compact := isCompact_iff_compactSpace.mp

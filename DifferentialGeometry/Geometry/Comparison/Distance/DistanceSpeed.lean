@@ -36,7 +36,7 @@ theorem riemannianEDistOf_div_tendsto_speed
           (mfderiv 𝓘(Real, Real) I gamma tau (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma tau (1 : Real))))) := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let p : M := gamma tau
   let psi := NormalCoordinates.normalChartAt (I := I) g p
   let c : Real → E := fun s ↦ psi (gamma s)

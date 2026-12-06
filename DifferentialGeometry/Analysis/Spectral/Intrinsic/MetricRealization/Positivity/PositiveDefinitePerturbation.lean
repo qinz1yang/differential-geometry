@@ -89,7 +89,7 @@ theorem perturbedInner_contMDiff
         g.contMDiff hY hW
     intro x
     have h_at := h_total x
-    rw [contMDiffAt_totalSpace] at h_at
+    rw [contMDiffAt_totalSpace_iff] at h_at
     exact h_at.2
   have hh_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => h x (Y x) (W x)) := by
@@ -107,7 +107,7 @@ theorem perturbedInner_contMDiff
         hsmooth hY hW
     intro x
     have h_at := h_total x
-    rw [contMDiffAt_totalSpace] at h_at
+    rw [contMDiffAt_totalSpace_iff] at h_at
     exact h_at.2
   have h_sum_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => perturbedInner g h x (Y x) (W x)) := by
@@ -116,7 +116,7 @@ theorem perturbedInner_contMDiff
       funext x; rw [perturbedInner_apply]
     rw [h_eq]; exact hg_scalar.add hh_scalar
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_sum_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change perturbedInner g h y (Y y) (W y) =

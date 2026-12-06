@@ -79,7 +79,7 @@ private noncomputable def twistedTubeAffine :
 
 private theorem twistedTubeAffine_apply (p : (ℝ × ℝ) × ℝ) :
     twistedTubeAffine p = twistedTubeLift p := by
-  ext <;> dsimp [twistedTubeAffine, twistedTubeLift] <;> ring
+  ext <;> simp [twistedTubeAffine, twistedTubeLift] <;> ring
 
 noncomputable def twistedTubePlacement : ((ℝ × ℝ) × ℝ) ≃ₜ EuclideanSpace ℝ (Fin 3) :=
   twistedTubeLift.trans spliceEmbedding.toHomeomorph

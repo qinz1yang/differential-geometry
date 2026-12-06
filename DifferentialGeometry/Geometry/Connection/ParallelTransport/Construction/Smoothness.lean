@@ -112,7 +112,7 @@ theorem parallelTransport_section_contMDiffOn [I.Boundaryless]
         (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t))
         (Set.Icc 0 L) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨V, hV0, hVdiff, hVpar⟩ :=
     exists_parallel_transport_on_Icc (I := I) g γ (N := 2) le_rfl
       (hγ.of_le (by exact_mod_cast le_top)) hL v₀
@@ -227,7 +227,7 @@ theorem parallelTransport_section_contMDiffOn [I.Boundaryless]
     (hY_smooth.contDiffWithinAt ht₀_mem_Icc).mono_of_mem_nhdsWithin hIcc_nhdsWithin
   have hY_cmwa : ContMDiffWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ Y (Set.Icc (0:ℝ) L) t₀ :=
     hY_cdwa.contMDiffWithinAt
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨(hγ t₀).contMDiffWithinAt, ?_⟩
   have hbase₀ : γ t₀ ∈ (trivializationAt E (TangentSpace I) (γ t₀)).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t₀)
@@ -259,7 +259,7 @@ theorem parallelTransport_section_contMDiffOn_Ioo [I.Boundaryless]
         (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t))
         (Set.Ioo (-δ) (L + δ)) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨δ, hδ_pos, V, hV0, hVdiff, hVpar⟩ :=
     exists_global_parallel_transport_on_Ioo (I := I) g γ (N := 2) le_rfl
       (hγ.of_le (by exact_mod_cast le_top)) hL v₀
@@ -379,7 +379,7 @@ theorem parallelTransport_section_contMDiffOn_Ioo [I.Boundaryless]
       (hY_smooth.contDiffWithinAt ht₀_mem_Icc).contDiffAt hIcc_nhds
     have hY_cmat : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ Y t₀ :=
       hY_cdat.contMDiffAt
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     refine ⟨hγ t₀, ?_⟩
     have hbase₀ : γ t₀ ∈ (trivializationAt E (TangentSpace I) (γ t₀)).baseSet :=
       FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t₀)

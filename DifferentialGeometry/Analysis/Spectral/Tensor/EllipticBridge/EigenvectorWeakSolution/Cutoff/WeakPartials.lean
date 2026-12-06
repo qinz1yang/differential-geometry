@@ -176,7 +176,7 @@ private lemma eigenvectorCutoffChartComponentL2_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Filter.Tendsto
       (fun n => tensorL2ChartComponentCutoff (I := I) (M := M) g r s
         ((i.fst.val)⁻¹ •
@@ -187,7 +187,7 @@ private lemma eigenvectorCutoffChartComponentL2_tendsto
         (tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           i) α P₀)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h_clm :=
     ((tensorL2ChartComponentCutoffCLM (I := I) (M := M)
         g r s α P₀).continuous.tendsto _).comp
@@ -201,7 +201,7 @@ theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P₀ k :
@@ -213,7 +213,7 @@ theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set uApprox : ℕ → EuclN → ℝ := fun n =>
     ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
         ((i.fst.val)⁻¹ •

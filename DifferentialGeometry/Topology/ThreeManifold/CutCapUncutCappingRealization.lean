@@ -12,8 +12,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -265,7 +265,7 @@ theorem isLocalDiffeomorphAt_uncutMap (C : ConnectedComponents M.Carrier)
       (ConnectedComponents.mk (E.capping.coreInclusion x)))
     (f := fun z : (M.component C).Carrier =>
       E.capping.coreInclusion (uncutCoreInclusion E C hC z)) (fun z => ?_) hcomp
-  · convert hres using 1 <;> try rfl
+  · convert hres using 1 <;> rfl
   · change E.capping.coreInclusion (uncutCoreInclusion E C hC z) ∈
       E.capped.componentSet (ConnectedComponents.mk (E.capping.coreInclusion x))
     rw [← E.image_coreComponentSet_eq_componentSet C hC hx]

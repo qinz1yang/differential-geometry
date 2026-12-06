@@ -25,8 +25,8 @@ theorem tendsto_of_ae_tendsto_of_ae_norm_le
       (memLp_const C : MemLp (fun _ : α => C) p μ).eLpNorm_indicator_le
         Fact.out hp hε
     refine ⟨δ, hδ, fun n s hs hμs => ?_⟩
-    rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs]
-    refine le_trans ?_ (hδbound s hs hμs)
+    rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
+    refine le_trans ?_ (hδbound s hs.nullMeasurableSet hμs)
     apply eLpNorm_mono_ae ((Lp.aestronglyMeasurable (F n)).indicator hs)
     filter_upwards [hbound n] with x hx
     by_cases hxs : x ∈ s

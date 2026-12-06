@@ -186,7 +186,7 @@ theorem exists_lRegularizedGeodesicFamily_of_smooth_phase
       (contMDiffOn_extChartAt (I := I) (x := x0) (n := ∞)).comp (hbase.mono (fun _ h => h.1.1))
         (fun a ha => by simpa only [extChartAt_source] using ha.2.2)
     have hv : ContMDiffOn 𝓘(ℝ, A) 𝓘(ℝ, E) ∞ (fun a => (e (ζ a)).2) V₀ :=
-      ((e.contMDiffOn_iff (fun a ha => ha.1.2)).mp (hζ.mono (fun _ h => h.1.1))).2
+      ((e.contMDiffOn_iff (fun a ha => by exact ha.1.2)).mp (hζ.mono (fun _ h => by exact h.1.1))).2
     exact hp.contDiffOn.prodMk hv.contDiffOn
   have hz0 : (seed a0).1 ∈ interior (extChartAt I x0).target := by
     apply mem_interior_iff_mem_nhds.mpr
@@ -200,7 +200,8 @@ theorem exists_lRegularizedGeodesicFamily_of_smooth_phase
   have hinput : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ))
       (𝓘(ℝ, E × E).prod 𝓘(ℝ, ℝ)) ∞ (fun p : A × ℝ => (seed p.1, p.2))
       (U ×ˢ Ioo (s0 - ε) (s0 + ε)) :=
-    ((hseed.contMDiffOn.mono (fun _ h => h.1)).comp contMDiffOn_fst (fun p hp => hp.1)).prodMk contMDiffOn_snd
+    ((hseed.contMDiffOn.mono (show U ⊆ V₀ from fun _ h => h.1)).comp contMDiffOn_fst
+      (fun p hp => by exact hp.1)).prodMk contMDiffOn_snd
   refine ⟨ε, hε, U, hU, ha0U, (fun _ h => h.1.1.1), α,
     hβ.comp hinput (fun p hp => ⟨hp.1.2, hp.2⟩), ?_⟩
   intro a ha
@@ -402,7 +403,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
     (extChartAt I x0).symm (phase p).1
   have hinput : ContDiffOn Real ∞ input (W ×ˢ K) := by
     have hseedW : ContDiffOn Real ∞ seed W := hseed.mono (fun _ h ↦ h.1)
-    exact (hseedW.comp contDiffOn_fst (fun p hp ↦ hp.1)).prodMk contDiffOn_snd
+    exact (hseedW.comp contDiffOn_fst Set.mapsTo_fst_prod).prodMk contDiffOn_snd
   have hinputMap : MapsTo input (W ×ˢ K) (U ×ˢ K) := by
     rintro ⟨A, r⟩ ⟨hA, hr⟩
     exact ⟨hA.2, hr⟩

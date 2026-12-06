@@ -90,9 +90,10 @@ theorem heat_subsolution_window_le
     contMDiff_const.mul (contMDiff_fst.sub contMDiff_const)
   have hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed t₁ t₂ h12) G
       (fun _ _ => 0) w :=
-    { jointSmooth := (hu.mono (prod_mono (fun s hs =>
+    { jointSmooth := (hu.mono (prod_mono (fun s (hs : s ∈ Ioo t₁ t₂) =>
           (⟨ha.trans hs.1, lt_trans hs.2 hb⟩ : s ∈ Ioo a b)) le_rfl)).sub hlin.contMDiffOn
-      jointCont := (hu.continuousOn.mono (prod_mono (fun s hs => hIcc s hs) le_rfl)).sub
+      jointCont := (hu.continuousOn.mono (prod_mono (fun s (hs : s ∈ Icc t₁ t₂) => hIcc s hs)
+          le_rfl)).sub
           hlin.continuous.continuousOn
       sliceSmooth := fun s hs => (hslice s (hIcc s hs)).sub contMDiff_const
       timeDiff := fun s hs y => by

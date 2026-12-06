@@ -38,7 +38,7 @@ theorem isLocalHomeomorph_of_isEmbedding_image_mem_nhds
   have hVopen : IsOpen V := isOpen_interior
   have hpre_subtype :
       ((↑) : A → X) ⁻¹' (f ⁻¹' V) ∈ nhds (⟨x, hxA⟩ : A) :=
-    hAemb.continuous.continuousAt (hVopen.mem_nhds hxV)
+    hAemb.continuous.continuousAt (x := (⟨x, hxA⟩ : A)) (hVopen.mem_nhds (by exact hxV))
   have hpre_within : f ⁻¹' V ∈ nhdsWithin x A :=
     preimage_coe_mem_nhds_subtype.mp hpre_subtype
   have hpre : f ⁻¹' V ∈ nhds x := by

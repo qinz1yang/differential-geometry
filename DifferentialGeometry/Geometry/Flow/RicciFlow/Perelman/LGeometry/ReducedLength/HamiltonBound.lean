@@ -680,7 +680,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     have hsec : Continuous (L.domRestrict fun u : Real ↦
         (TotalSpace.mk' E (beta u) (P i u) : TangentBundle I M)) := by
       simpa only [L, beta] using
-        ((hPsm i).continuousOn.mono (fun s hs ↦
+        ((hPsm i).continuousOn.mono (fun s (hs : s ∈ L) ↦
           hOmegaSegment ⟨ha0.le.trans hs.1, hs.2⟩)).domRestrict
     have hbase : Continuous (fun u : L ↦ beta u) :=
       (FiberBundle.continuous_proj E (TangentSpace I)).comp hsec
@@ -764,7 +764,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     have hc : ContMDiffAt (modelWithCornersSelf Real Real)
         (modelWithCornersSelf Real Real) 8 c s :=
       ((contMDiff_id.sub contMDiff_const).div_const (b - a)).contMDiffAt
-    rw [Bundle.contMDiffAt_totalSpace] at hsec ⊢
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hsec ⊢
     refine ⟨hsec.1, ?_⟩
     let e := trivializationAt E (TangentSpace I) (beta s)
     apply (hc.smul hsec.2).congr_of_eventuallyEq

@@ -259,7 +259,7 @@ private theorem radial_pairing_le
     rw [← (mem_segmentDom (I := I)).mp htDom]
     convert sqrt_gInner_smul_self (I := I) g p ht.1.le
       (u.1 : TangentSpace I p) using 1
-    all_goals rfl
+    rfl
   have hrad : ∀ t ∈ Ioo (0 : Real) b,
       HasDerivAt J
           (normalChartDensity (I := I) g p 0 *
@@ -465,7 +465,7 @@ theorem dist_gradient_pairing_le
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
   classical
   let _ : NeZero (Module.finrank Real E) := ⟨by omega⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : T2Space (TangentBundle I M) := inferInstance
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E)))

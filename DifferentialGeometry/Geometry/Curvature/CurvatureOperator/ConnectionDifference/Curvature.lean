@@ -310,7 +310,7 @@ theorem ricciTensor_sub_eq_basisSum (g₀ g₁ : SmoothRiemannianMetric I M) (x 
                 (smoothExtensionTangent (I := I) x v)
                 (smoothExtensionTangent (I := I) x w) x) i) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set b := DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb
   set V := smoothExtensionTangent (I := I) x v with hV
   set W := smoothExtensionTangent (I := I) x w with hW
@@ -368,7 +368,7 @@ theorem ricciTensor_sub_eq_basisSum_difference (g₀ g₁ : SmoothRiemannianMetr
                     (smoothExtensionTangent (I := I) x w) x)
                   (smoothExtensionTangent (I := I) x v x))) i := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [ricciTensor_sub_eq_basisSum (I := I) g₀ g₁ x v w]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   set B := smoothExtensionTangent (I := I) x

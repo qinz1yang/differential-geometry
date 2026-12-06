@@ -72,7 +72,7 @@ lemma wkpNormChartReal_const_smul
       ‖c‖ * wkpNormChartReal (I := I) (M := M) k p u := by
   unfold wkpNormChartReal
   rw [wkpNormChart_const_smul (I := I) (M := M) hp c hu]
-  rw [ENNReal.toReal_mul, toReal_enorm]
+  rw [ENNReal.toReal_mul, toReal_eNorm]
 
 def wkpChartFun
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -132,7 +132,7 @@ lemma wkpChart_seminormedSpace_core
       ‖c‖ * (wkpNormChart (I := I) (M := M) k p (wkpChartFun u)).toReal
     rw [wkpChartFun_smul]
     rw [wkpNormChart_const_smul (I := I) (M := M) hp c hu_mem]
-    rw [ENNReal.toReal_mul, toReal_enorm]
+    rw [ENNReal.toReal_mul, toReal_eNorm]
   norm_triangle u v := by
     have hu_mem := wkpChartFun_memWkpChart u
     have hv_mem := wkpChartFun_memWkpChart v
@@ -170,7 +170,7 @@ instance instNormedSpaceRealWkpChart
       ‖c‖ * (wkpNormChart (I := I) (M := M) k p (wkpChartFun u)).toReal
     rw [wkpChartFun_smul]
     rw [wkpNormChart_const_smul (I := I) (M := M) hp c hu_mem]
-    rw [ENNReal.toReal_mul, toReal_enorm]
+    rw [ENNReal.toReal_mul, toReal_eNorm]
 
 def WkpChartQuot
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]

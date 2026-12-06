@@ -3,6 +3,8 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
@@ -691,7 +693,7 @@ theorem affineMap_injective_of_injOn_of_interior_nonempty
   have hxA : x ∈ A := interior_subset hx
   have hgy : g y = g x := by
     change g (t • d +ᵥ x) = g x
-    rw [g.map_vadd, map_smul, show d = q -ᵥ p by rfl, g.linearMap_vsub, hpq,
+    rw [g.map_vadd, map_smul, show d = q -ᵥ p by rfl, g.linear_apply_vsub, hpq,
       vsub_self, smul_zero, zero_vadd]
   have hyx : y = x := hinj hyA hxA hgy
   have htd : t • d = 0 := by

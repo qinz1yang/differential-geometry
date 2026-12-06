@@ -495,7 +495,7 @@ private theorem scaled_field_deformation_is_admissible : ∀ (N : ℕ) (U : Set 
       Function.Bijective (fun x ↦ x + s • g x) := by
     intro s hs g hg
     have hκ : ‖s‖₊ * L < 1 := by
-      rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one]
+      rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, Real.norm_eq_abs, NNReal.coe_one]
       calc |s| * L ≤ c * L := mul_le_mul_of_nonneg_right hs.le L.2
         _ < 1 := hcL
     have hA : ApproximatesLinearOn (fun x ↦ x + s • g x)
@@ -507,7 +507,7 @@ private theorem scaled_field_deformation_is_admissible : ∀ (N : ℕ) (U : Set 
           s • (g x - g y) := by
         simp only [ContinuousLinearEquiv.coe_refl, ContinuousLinearMap.id_apply, smul_sub]
         abel
-      rw [h1, norm_smul, NNReal.coe_mul, coe_nnnorm, mul_assoc]
+      rw [h1, norm_smul, NNReal.coe_mul, coe_nnNorm, mul_assoc]
       exact mul_le_mul_of_nonneg_left (hg.norm_sub_le x y) (norm_nonneg s)
     have hA' : Subsingleton (EuclideanSpace ℝ (Fin N)) ∨ ‖s‖₊ * L <
         ‖(((ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin N)) : EuclideanSpace ℝ (Fin N) ≃L[ℝ] EuclideanSpace ℝ (Fin N)).symm : EuclideanSpace ℝ (Fin N) ≃L[ℝ] EuclideanSpace ℝ (Fin N)) :
@@ -516,7 +516,7 @@ private theorem scaled_field_deformation_is_admissible : ∀ (N : ℕ) (U : Set 
       · exact Or.inl h
       · right
         rw [ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.coe_refl,
-          ContinuousLinearMap.nnnorm_id, inv_one]
+          ContinuousLinearMap.nnNorm_id, inv_one]
         exact hκ
     exact ⟨injOn_univ.mp (hA.injOn hA'), hA.surjective hA'⟩
   refine ⟨c, hc, ⟨hU, hYc, hYU, ?_, ?_, ?_, ?_⟩, ?_⟩

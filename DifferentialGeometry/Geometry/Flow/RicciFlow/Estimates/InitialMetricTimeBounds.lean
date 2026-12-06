@@ -49,7 +49,7 @@ private theorem exists_local_closed_metric_covariant_bounds
         ∀ q, 1 ≤ q → q ≤ N → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
           metricCovDerivNorm q (S.base.metric t) R x ≤ C q := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Good := fun (D : RealTimeInterval) (θ : ℝ) (S : SolutionOn (I := I) (M := M) D) =>
     IsSolutionOn S ∧
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -68,7 +68,7 @@ private theorem exists_local_closed_metric_covariant_bounds
           metricCovDerivNorm q (S.base.metric t) R x ≤ C := by
     intro q
     induction q using Nat.strong_induction_on with
-    | h q ih =>
+    | ind q ih =>
       intro hqN
       by_cases hq : q = 0
       · subst q
@@ -122,7 +122,7 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_finite_ricci_bounds
         ∀ V : Set M, V ⊆ U → ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ,
           metricDerivNormSupOn V N (S.base.metric s) (S.base.metric t) R ≤ L * |s - t| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, hCbound⟩ := exists_local_closed_metric_covariant_bounds U hU R N T Λ K hΛ hK A hA
   let cf := fun q => ricTowerCoeffs (Module.finrank ℝ E) q Λ C K
   let Lq := fun q => if q = 0 then 2 * Λ * K else 2 * ((cf q).slope * C q + (cf q).offset)
@@ -190,7 +190,7 @@ private theorem ricci_quadratic_form_bound_of_movingRicci
       (ricCovTower (S.base.metric t) (S.base.metric t) 0 x)) ≤ K)
     (v : TangentSpace I x) :
     |ricciTensor (S.base.metric t) x v v| ≤ K * (S.base.metric t).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (S.base.metric t) x
   have hh := abs_apply_le_sqrt_normSq0S (S.base.metric t) x 2 basis hON
     (ricCovTower (S.base.metric t) (S.base.metric t) 0 x) (vec2 v v)

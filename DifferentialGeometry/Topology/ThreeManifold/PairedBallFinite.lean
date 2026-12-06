@@ -215,7 +215,7 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
   classical
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V E hV hE hcard N endpoint chart hdisj C assign L k hmem hnodup hnonempty hpres
     let := hV
     let := hE

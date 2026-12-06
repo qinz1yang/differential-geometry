@@ -179,7 +179,7 @@ def componentMap : ConnectedComponents T.core → ConnectedComponents N :=
 
 protected def toAttachment : DifferentialGeometry.Topology.Attachment.Capping T.toAttachment N :=
   let e : DifferentialGeometry.Topology.ClosedCell 3 ≃ₜ Topology.Manifold.ThreeBall :=
-    Homeomorph.setCongr (by
+    Homeomorph.setCongr (s := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}) (by
       ext x
       change ‖x‖ ≤ 1 ↔ dist x 0 ≤ 1
       rw [dist_zero_right])

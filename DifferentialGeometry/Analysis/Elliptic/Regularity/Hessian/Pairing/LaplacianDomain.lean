@@ -1039,10 +1039,10 @@ private lemma chartPushedRaw_chartContribSurrogate_le_rep
     have h_le : (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) ≤ 1 :=
       (chartAtlasPOU I M).le_one α _
-    rw [enorm_mul]
+    rw [eNorm_mul]
     have h_abs_le_one : ‖(chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ≤ 1 := by
-      rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg h_nn]
+      rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg h_nn]
       have : ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ≤
             ENNReal.ofReal 1 := ENNReal.ofReal_le_ofReal h_le
@@ -1082,7 +1082,7 @@ private lemma chartContribSurrogate_memLp_two
       eLpNorm (hessPairingChartLocalRep (I := I) (M := M) g α φ hu_h) 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) :=
-    eLpNorm_mono_enorm
+    eLpNorm_mono_eNorm
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_measurable
         (I := I) (M := M) α h_c_meas).aestronglyMeasurable
       (chartPushedRaw_chartContribSurrogate_le_rep

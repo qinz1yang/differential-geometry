@@ -35,7 +35,7 @@ theorem contDiffOn_ode2
         (fun q : ℝ × (E × E) => F q.2) ((Set.univ : Set ℝ) ×ˢ V) (t, z t) := by
       simpa only [Function.comp_def] using
         (hF (z t) (hmem t ht).2).comp (t, z t) contDiffWithinAt_snd
-          (fun q hq => hq.2)
+          Set.mapsTo_snd_prod
     have hsnd : ContDiffWithinAt ℝ ∞
         (fun q : ℝ × (E × E) => q.2.2) ((Set.univ : Set ℝ) ×ˢ V) (t, z t) := by
       simpa only [Function.comp_apply] using

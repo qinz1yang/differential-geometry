@@ -27,7 +27,7 @@ theorem chartGram_jets_uniform_of_metric_convergence
     ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (g n t) x₀ i j) y -
         iteratedFDeriv ℝ r (chartGramOnE (I := I) (g₀ t) x₀ i j) y‖ ≤ epsilon := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let Kc : Set M := (extChartAt I x₀).symm '' K
   have hKc : IsCompact Kc := hK.image_of_continuousOn

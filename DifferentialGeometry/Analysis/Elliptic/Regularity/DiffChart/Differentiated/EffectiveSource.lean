@@ -145,9 +145,9 @@ lemma memLp_two_mul_of_bounded
     refine lt_of_le_of_lt ?_
       (show (ENNReal.ofReal (max C 0) : ℝ≥0∞) < ⊤ from
         ENNReal.ofReal_lt_top)
-    refine eLpNormEssSup_le_of_ae_enorm_bound (C := ENNReal.ofReal (max C 0)) ?_
+    refine eLpNormEssSup_le_of_ae_eNorm_bound (C := ENNReal.ofReal (max C 0)) ?_
     refine hh_bd.mono (fun y hy => ?_)
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     apply ENNReal.ofReal_le_ofReal
     exact hy.trans (le_max_left _ _)
   exact hh_memLp_top.fun_mul (p := ∞) (q := 2) (r := 2) hf
@@ -214,7 +214,7 @@ lemma chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact
   refine ⟨c_max, lt_of_lt_of_le hc_min_pos hc_le, ?_⟩
   refine Measure.le_iff.2 ?_
   intro A hA
-  rw [Measure.restrict_apply hA, Measure.smul_apply,
+  rw [Measure.restrict_apply hA, smul_apply,
     Measure.restrict_apply hA]
   unfold chartPulledWeightedMeasure
   rw [withDensity_apply _ (hA.inter hK_meas)]
@@ -520,7 +520,7 @@ theorem diffChartForcing_memLp_two_weighted
   have hK_compact : IsCompact K := Kα_compact (I := I) (M := M) α
   have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     Kα_subset_target (I := I) (M := M) α
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   have h_double_restrict :
       ((chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)).restrict K =

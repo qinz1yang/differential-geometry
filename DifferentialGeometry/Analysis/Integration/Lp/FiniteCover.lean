@@ -25,7 +25,7 @@ theorem memLp_of_finite_ae_cover
   let b : α → ℝ := fun x => ∑ i, ‖(s i).indicator f x‖
   have hb : MemLp b p μ := by
     exact memLp_finsetSum Finset.univ (fun i _ =>
-      ((memLp_indicator_iff_restrict (hs i)).mpr (hf i)).norm)
+      ((memLp_indicator_iff_restrict (hs i).nullMeasurableSet).mpr (hf i)).norm)
   apply hb.mono' hfm
   filter_upwards [hcover] with x hx
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx

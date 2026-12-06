@@ -169,7 +169,7 @@ private theorem exists_strict_inward_barrier
     apply continuousOn_finsetSum
     intro j _
     exact (((EuclideanSpace.proj i).continuous.continuousOn.mul
-      ((hA_cont i j).mono fun _ hx => hx.1)).mul
+      ((hA_cont i j).mono fun _ hx => by exact hx.1)).mul
       (EuclideanSpace.proj j).continuous.continuousOn)
   have hQpos (x : EuclideanSpace ℝ (Fin d)) (hx : x ∈ K) : 0 < Q x := by
     have hx0 : (fun i : Fin d => x i) ≠ 0 := by
@@ -188,7 +188,7 @@ private theorem exists_strict_inward_barrier
       exact (hA_cont i i).mono fun _ hx => hx.1
     · apply continuousOn_finsetSum
       intro i _
-      exact ((hbeta_cont i).mono fun _ hx => hx.1).mul
+      exact ((hbeta_cont i).mono fun _ hx => by exact hx.1).mul
         (EuclideanSpace.proj i).continuous.continuousOn
   obtain ⟨M₀, hM₀⟩ := hK.exists_bound_of_continuousOn hTc
   let M : ℝ := max M₀ 0
@@ -274,7 +274,7 @@ private theorem centered_hopf_inward_pos_general
     linarith
   let v : EuclideanSpace ℝ (Fin d) → ℝ := fun x => u x + (-eps) * b x
   have hv_cont : ContinuousOn v K :=
-    (hu_cont.mono fun _ hx => hx.1).add (continuousOn_const.mul hb.continuous.continuousOn)
+    (hu_cont.mono fun _ hx => by exact hx.1).add (continuousOn_const.mul hb.continuous.continuousOn)
   have hvq : v q = 0 := by simp only [v, hzero, hbq, mul_zero, add_zero]
   have hvnonneg : ∀ x ∈ K, 0 ≤ v x := by
     intro x hx

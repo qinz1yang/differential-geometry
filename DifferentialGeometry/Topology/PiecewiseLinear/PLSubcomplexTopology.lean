@@ -264,7 +264,7 @@ theorem regularNeighborhoodIn_le (K : Geometry.SimplicialComplex ℝ E) (A : Set
 
 instance (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (A : Set E) :
     Finite (regularNeighborhoodIn K A).faces :=
-  ((Set.toFinite K.faces).subset fun _ ht => ht.1).to_subtype
+  ((Set.toFinite K.faces).subset fun _ ht => by exact ht.1).to_subtype
 
 theorem space_regularNeighborhoodIn_subset (K : Geometry.SimplicialComplex ℝ E) (A : Set E) :
     (regularNeighborhoodIn K A).space ⊆ K.space := by

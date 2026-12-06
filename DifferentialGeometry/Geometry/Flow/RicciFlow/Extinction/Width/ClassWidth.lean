@@ -186,7 +186,7 @@ theorem rfs_width_finiteness (g : SmoothRiemannianMetric I Q)
     else Γ.1
   have hevent : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε ∈ Ioo (0 : ℝ) ε₀ := Ioo_mem_nhdsGT hε₀
   have hT : Filter.Tendsto T (𝓝[>] (0 : ℝ)) (𝓝 Γ.1) := by
-    apply (ContinuousMap.isInducing_postcomp i IsInducing.subtypeVal).tendsto_nhds_iff.mpr
+    apply (ContinuousMap.isInducing_postcomp i IsEmbedding.subtypeVal.isInducing).tendsto_nhds_iff.mpr
     have heq : (fun ε => i.comp (T ε)) =ᶠ[𝓝[>] (0 : ℝ)] S := by
       filter_upwards [hevent] with ε hε
       ext k

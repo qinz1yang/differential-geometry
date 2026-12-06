@@ -30,7 +30,7 @@ theorem exists_geodesic_segment_with_initial_velocity
       ∀ s ∈ Icc (-epsilon) epsilon,
         Real.sqrt (g.inner (beta s) (mfderiv 𝓘(ℝ, ℝ) I beta s 1)
           (mfderiv 𝓘(ℝ, ℝ) I beta s 1)) ≤ Real.sqrt (g.inner p v v) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨beta, f, hfzero, hbetaf, hbetazero, hf, hbeta⟩ :=
     exists_geodesic_with_initial_velocity_at g p v
   have hvelocity : (mfderiv 𝓘(ℝ, ℝ) I beta 0 1 : E) = (v : E) := by

@@ -124,7 +124,7 @@ theorem hasDerivAt_integral_sqrt {Φ : ℝ × ℝ → ℝ} {a b s₀ ε : ℝ}
       LipschitzOnWith C.toNNReal (fun s : ℝ => Real.sqrt (Φ (s, t)))
         (Set.Ioo (s₀ - δ) (s₀ + δ)) := by
     intro t ht
-    apply Convex.lipschitzOnWith_of_nnnorm_deriv_le (𝕜 := ℝ) _ _ (convex_Ioo _ _)
+    apply Convex.lipschitzOnWith_of_nnNorm_deriv_le (𝕜 := ℝ) _ _ (convex_Ioo _ _)
     · intro s hs
       exact (hslice_deriv s hs t ht).differentiableAt
     · intro s hs

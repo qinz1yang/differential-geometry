@@ -35,7 +35,7 @@ private theorem metricRm04StdAt_eq_inner_riemannOp
     (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) g x X Y Z W =
       g.inner x W (riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   rw [metricRm04StandardAt_apply,
     show metricRm04At (I := I) g x =
         riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x
@@ -56,8 +56,8 @@ theorem ricciTensor_pullbackCross
       ricciTensor (I := J) g (Φ x)
         (mfderiv I J (Φ : M → N) x v)
         (mfderiv I J (Φ : M → N) x w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   classical
   obtain ⟨basis, hON⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis

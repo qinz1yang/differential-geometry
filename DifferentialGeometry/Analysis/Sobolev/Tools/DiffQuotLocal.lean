@@ -24,7 +24,7 @@ private theorem memLp_mul_cutoff
     MemLp (fun x => η x * u x) 2 volume := by
   have hm : MemLp (fun x => η x * u x) 2 (volume.restrict Ω) :=
     ((hη.memLp_of_hasCompactSupport hηc : MemLp η ∞ volume).restrict Ω).fun_mul hu
-  have hi := (memLp_indicator_iff_restrict hΩ).mpr hm
+  have hi := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hm
   have heq : Ω.indicator (fun x => η x * u x) = fun x => η x * u x := by
     funext x
     by_cases hx : x ∈ Ω
@@ -193,7 +193,7 @@ private theorem eLpNorm_diffQuot_le_inv
     simp only [diffQuot_apply_of_ne k hh, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
       Sobolev.translate, div_eq_mul_inv, mul_comm]
   have hnorm := eLpNorm_translate_two_eq k h u
-  rw [heq, eLpNorm_const_smul, Real.enorm_eq_ofReal_abs]
+  rw [heq, eLpNorm_const_smul, Real.eNorm_eq_ofReal_abs]
   calc
     ENNReal.ofReal |h⁻¹| * eLpNorm (Sobolev.translate k h u - u) 2 volume ≤
         ENNReal.ofReal |h⁻¹| * (eLpNorm u 2 volume + eLpNorm u 2 volume) :=

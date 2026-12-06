@@ -25,7 +25,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -118,7 +118,7 @@ private theorem unit_lRegularizedCurve_mem_ball
     b ∈ lRegularizedDomain S 0 x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
       riemannianEDistOf (S.base.metric 0) x (lRegularizedCurve S 0 x Z q) <
         ENNReal.ofReal (1 / 8) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn
   have hcar : Icc (-(1 / 2) : ℝ) 0 ⊆ D.carrier := fun t ht => by
     rcases eq_or_lt_of_le ht.2 with h | h
@@ -237,7 +237,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
       _ < 1 / 8 := by nlinarith [Real.sqrt_nonneg (A * Q)]
   refine ⟨σ, hσ, hσB.trans (by norm_num), ?_⟩
   intro M _ _ _ _ _ D S hS T r x hr hreg hT hcpt hRm Z hZ
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hr2 : 0 < r ^ 2 := pow_pos hr 2
   have hlam : 0 < (r ^ 2)⁻¹ := inv_pos.mpr hr2

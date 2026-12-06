@@ -309,7 +309,7 @@ theorem exists_normed_convolution_mem_of_integral_weakGrad_sq_lt
     have hball := (ae_restrict_iff' measurableSet_closedBall).mp
       (ae_mem_ball_of_measure_sphere_eq_zero (Measure.addHaar_sphere volume x φ.rOut))
     filter_upwards [hball] with y hy
-    exact propext ⟨hy, fun h => Metric.ball_subset_closedBall h⟩
+    exact ⟨hy, fun h => Metric.ball_subset_closedBall h⟩
   have hμ : volume.restrict t = volume.restrict s := Measure.restrict_congr_set hae
   let : IsFiniteMeasure (volume.restrict s) := isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
   have hfm : MemLp f 2 (volume.restrict s) := MemLp.of_eval_piLp fun i => (hf i).memLp
@@ -449,7 +449,7 @@ theorem tendsto_eLpNorm_partial_retracted_convolution_sub_weakGrad_on_ball
   let G : E → F := fun x => WithLp.toLp 2 (fun i => (hf i).weakGrad x j)
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   have hv (n : ℕ) : ContDiff ℝ ∞ (v n) :=
     (φ n).hasCompactSupport_normed.contDiff_convolution_left
       (lsmul ℝ ℝ) (φ n).contDiff_normed hglobal
@@ -637,7 +637,7 @@ theorem exists_pos_contDiffOn_retracted_indicator_convolution
   classical
   have hm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hm).locallyIntegrable (by norm_num)
   have hind : (Ω.indicator f) =ᵐ[volume.restrict Ω] f := by
     filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx
     exact Set.indicator_of_mem hx f

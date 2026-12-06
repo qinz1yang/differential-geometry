@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.Finset.BooleanAlgebra
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.IsManifold.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
@@ -81,7 +81,7 @@ private def halfLineUnit : Cₛ^∞⟮𝓡∂ 1; EuclideanSpace ℝ (Fin 1),
   toFun _ := WithLp.toLp 2 (fun _ => (1 : ℝ))
   contMDiff_toFun := by
     intro x
-    erw [contMDiffAt_section]
+    erw [contMDiffAt_section_iff]
     simp only [trivializationAt_model_space_apply]
     exact contMDiffAt_const
 
@@ -268,7 +268,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
     metricRm04StandardAt (g.exponentialWarpedEnd κ) p
       (0, u) (v, 0) (w, 0) (0, z) =
       -κ ^ 2 * Real.exp (-2 * κ * p.2.val 0) * u 0 * z 0 * g.inner p.1 v w := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let h := halfLineMetric.warpedProduct g (halfLineExp κ) (halfLineExp_smooth κ)
     (fun q => Real.exp_pos (-κ * halfLineDepth q))
   let Φ := Diffeomorph.prodComm I (𝓡∂ 1) M (EuclideanHalfSpace 1) ∞
@@ -335,7 +335,7 @@ private theorem halfLineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ
     (p : EuclideanHalfSpace 1 × N) (a b c : F) :
     metricRm04StandardAt (halfLineWarped h κ) p
       (0, a) (0, b) (0, c) (halfLineUnit p.1, 0) = 0 := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let Rf : F → F → F → F → ℝ := metricRm04StandardAt h p.2
   have hRf : IsAlgCurvForm Rf :=
     mem_algebraicCurvatureTensorSubmodule.mp
@@ -402,7 +402,7 @@ private theorem halfLineWarped_sectional_expansion
       Real.exp (-2 * κ * p.1.val 0) * (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2 -
         κ ^ 2 * Real.exp (-2 * κ * p.1.val 0) *
           (h.inner p.2 v.2 v.2 * h.inner p.2 w.2 w.2 - h.inner p.2 v.2 w.2 ^ 2)) := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let R : (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) →
       (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) → ℝ :=
     metricRm04StandardAt (halfLineWarped h κ) p
@@ -452,7 +452,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
       Real.exp (-2 * κ * p.2.val 0) * metricRm04StandardAt g p.1 v.1 w.1 w.1 v.1 -
       κ ^ 2 * ((g.exponentialWarpedEnd κ).inner p v v *
         (g.exponentialWarpedEnd κ).inner p w w - (g.exponentialWarpedEnd κ).inner p v w ^ 2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := halfLineMetric.warpedProduct g (halfLineExp κ) (halfLineExp_smooth κ)
     (fun q => Real.exp_pos (-κ * halfLineDepth q))
   let Φ := Diffeomorph.prodComm I (𝓡∂ 1) M (EuclideanHalfSpace 1) ∞

@@ -54,7 +54,7 @@ theorem not_solitonModelCovering_gaussian_and_roundThreeSphere
     (hSphere : solitonModelCovering roundThreeSphereShrinkerMetric
       roundThreeSphereShrinkerPotential g f sphereCover) :
     False := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let xGaussian : EuclideanSpace Real (Fin 3) := 0
   obtain ⟨xSphere, hxSphere⟩ :=
     solitonModelCovering_surjective hSphere (gaussianCover xGaussian)
@@ -90,7 +90,7 @@ theorem not_solitonModelCovering_gaussian_and_roundThreeCylinder
     (hCylinder : solitonModelCovering roundThreeCylinderShrinkerMetric
       roundThreeCylinderShrinkerPotential g f cylinderCover) :
     False := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let xGaussian : EuclideanSpace Real (Fin 3) := 0
   obtain ⟨xCylinder, hxCylinder⟩ :=
     solitonModelCovering_surjective hCylinder (gaussianCover xGaussian)
@@ -136,7 +136,7 @@ theorem not_solitonModelCovering_roundThreeSphere_and_roundThreeCylinder
     (hCylinder : solitonModelCovering roundThreeCylinderShrinkerMetric
       roundThreeCylinderShrinkerPotential g f cylinderCover) :
     False := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let xSphere : Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 :=
     ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
   obtain ⟨xCylinder, hxCylinder⟩ :=

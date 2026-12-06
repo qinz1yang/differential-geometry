@@ -96,8 +96,7 @@ theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
   · filter_upwards [self_mem_nhdsWithin,
       (continuousAt_snd.eventually (extChartAt_source_mem_nhds (I := I) α)).filter_mono
         inf_le_left] with r hr hsrc
-    have hsrc' : r.2 ∈ (chartAt H α).source := by
-      rwa [extChartAt_source (I := I) α] at hsrc
+    have hsrc' : r.2 ∈ (chartAt H α).source := hsrc.1
     simp only [Function.comp_apply]
     rw [hlap r.1 hr.1 r.2,
       voss_weyl_laplacian_formula_of_closed (g r.1) α (hus r.1 hr.1) hsrc',
@@ -116,7 +115,7 @@ theorem normSq0S_tracelessHessAt_eq (hdim : Module.finrank ℝ E = 2)
         metricScalarAt g x / 2 * g.inner x (gradientFun g f x) (gradientFun g f x) -
         g.inner x (gradientFun g f x) (gradientFun g (ΔG g f) x) - (ΔG g f x) ^ 2 / 2 := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
   have hinv := metricInverseInBasis_of_orthonormal g b hb
   set Hh := hessTensorAt g f x with hHh

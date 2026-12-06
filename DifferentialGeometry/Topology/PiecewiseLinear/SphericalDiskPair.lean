@@ -41,7 +41,7 @@ theorem exists_isPLHomeomorphOn_map_disk_eqOn_boundary
     rw [image_image]
     exact (hr.trans hφ).image_stdSimplexBoundary
   have hJ : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hsub {C : Set E} (hCD : C ⊆ D \ r '' stdSimplexBoundary 2) :
       φ '' C ⊆ interior T := by
     rintro _ ⟨x, hx, rfl⟩

@@ -873,7 +873,7 @@ theorem embeddedSlice_inclusion_preservesGeodesics
   have hunit : ContMDiff 𝓘(ℝ, ℝ) (ModelWithCorners.tangent 𝓘(ℝ, ℝ)) ∞
       (fun s : ℝ => (⟨s, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro s
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const (c := (1 : ℝ)))

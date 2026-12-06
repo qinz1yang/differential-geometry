@@ -57,7 +57,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
           g.inner (U z) (II (b i) (b j)) (II (b i) (b j))) / 2 -
         metricScalarAt gN z / 2 := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let gN := g.pullback (fun q : N => U q) hU hi
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U z)
   let n : E := ν

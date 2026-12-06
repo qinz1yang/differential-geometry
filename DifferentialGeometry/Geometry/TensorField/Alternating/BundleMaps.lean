@@ -42,7 +42,7 @@ theorem ContMDiffWithinAt.alternating_bundle_toMultilinear
       (fun p => (⟨b p, (a p).toContinuousMultilinearMap⟩ : TotalSpace
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin k => F) 𝕜)
         (Bundle.continuousMultilinearMap 𝕜 k F V))) s p₀ := by
-  rw [contMDiffWithinAt_totalSpace] at ha ⊢
+  rw [contMDiffWithinAt_totalSpace_iff] at ha ⊢
   refine ⟨ha.1, ?_⟩
   let L : (F [⋀^Fin k]→L[𝕜] 𝕜) →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin k => F) 𝕜 :=
@@ -73,7 +73,7 @@ theorem ContMDiffWithinAt.multilinear_bundle_alternatization
       (fun p => (⟨b p, ContinuousMultilinearMap.alternatizationCLM (T p)⟩ :
         TotalSpace (F [⋀^Fin k]→L[𝕜] 𝕜)
           (Bundle.continuousAlternatingMap 𝕜 (Fin k) V (Bundle.Trivial M 𝕜)))) s p₀ := by
-  rw [contMDiffWithinAt_totalSpace] at hT ⊢
+  rw [contMDiffWithinAt_totalSpace_iff] at hT ⊢
   refine ⟨hT.1, ?_⟩
   let L : ContinuousMultilinearMap 𝕜 (fun _ : Fin k => F) 𝕜 →L[𝕜]
       F [⋀^Fin k]→L[𝕜] 𝕜 := ContinuousMultilinearMap.alternatizationCLM

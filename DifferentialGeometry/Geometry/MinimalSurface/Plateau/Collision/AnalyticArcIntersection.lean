@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Analytic.Composition
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Analysis.Analytic.Linear
 
 public section
 

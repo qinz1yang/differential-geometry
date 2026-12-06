@@ -1,6 +1,9 @@
 module
 
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 public import DifferentialGeometry.Topology.FiberBundle.Associated.Equivariant
 public import DifferentialGeometry.Topology.GroupAction.Hom
 

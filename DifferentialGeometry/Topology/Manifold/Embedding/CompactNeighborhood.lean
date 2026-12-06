@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+public import Mathlib.FieldTheory.Finiteness
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ private def bumpCoordinateMap {ι : Type*} {S : Set M}
 private theorem contMDiff_bumpCoordinateMap {ι : Type*} [Fintype ι] {S : Set M}
     (f : SmoothBumpCovering ι I M S) :
     ContMDiff I 𝓘(ℝ, ι → E × ℝ) ∞ (bumpCoordinateMap f) :=
-  contMDiff_pi_space.mpr fun i =>
+  contMDiff_pi_module_iff.mpr fun i =>
     ((f i).contMDiff_smul contMDiffOn_extChartAt).prodMk_space (f i).contMDiff
 
 omit [IsManifold I ∞ M] in

@@ -67,7 +67,7 @@ theorem cuttingSphere_component_eq (b : ι × Bool) (y : (Metric.sphere (0 : Euc
       ConnectedComponents.mk (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, z⟩)) :=
     ConnectedComponents.continuous_coe.comp
       ((isClosedEmbedding_cuttingSphereAttachment hδ f hf hdisj).continuous.comp continuous_sigmaMk)
-  exact PreconnectedSpace.constant (inferInstance : PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) hc (x := y) (y := spherePoint)
+  exact hc.isConst_of_preconnectedSpace.eq y spherePoint
 
 theorem cuttingSphere_mem_retainedCore_iff (R : Set (ConnectedComponents (cutCore f)))
     (b : ι × Bool) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :

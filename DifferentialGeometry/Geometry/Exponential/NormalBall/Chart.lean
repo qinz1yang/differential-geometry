@@ -290,7 +290,7 @@ theorem metric_cont_diff_on (g : SmoothRiemannianMetric I M) {p : M}
         hg hv hw
     intro z hz
     have h_at := htotal z hz
-    rw [contMDiffWithinAt_totalSpace] at h_at
+    rw [contMDiffWithinAt_totalSpace_iff] at h_at
     exact h_at.2
   rw [contDiffOn_clm_apply]
   intro v

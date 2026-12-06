@@ -56,7 +56,7 @@ theorem exists_local_homeomorph_pow_of_analytic
       AnalyticAt ℂ e p ∧ deriv e p ≠ 0 ∧
       ∀ z ∈ e.source, f z = f p + e z ^ m := by
   have hf0 : AnalyticAt ℂ (fun z => f z - f p) p := hf.sub analyticAt_const
-  obtain ⟨m, g, hg, hgp, hfg⟩ := hf0.exists_eventuallyEq_pow_smul_nonzero_iff.mpr
+  obtain ⟨m, g, hg, hgp, hfg⟩ := hf0.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr
     (by simpa only [sub_eq_zero] using hnon)
   have hm : m ≠ 0 := by
     intro h

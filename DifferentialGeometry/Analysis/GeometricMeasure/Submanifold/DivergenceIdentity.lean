@@ -596,11 +596,11 @@ private theorem chart_setIntegral_eq_zero_of_trace_fderiv_eq : ∀ (n N : ℕ) (
         · calc
             _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 *
                 ∫⁻ x in B ∩ t i, ENNReal.ofReal (fderiv ℝ Φ x).toLinearMap.normDet :=
-              ENNReal.tsum_le_tsum (fun i ↦ (hpiece i).1)
+              tsum_le_tsum (fun i ↦ (hpiece i).1)
             _ = _ := ENNReal.tsum_mul_left
         · calc
             _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 * μHE[Module.finrank ℝ E] (Φ '' (B ∩ t i)) :=
-              ENNReal.tsum_le_tsum (fun i ↦ (hpiece i).2)
+              tsum_le_tsum (fun i ↦ (hpiece i).2)
             _ = _ := ENNReal.tsum_mul_left
       have hlimit (a : ℝ≥0∞) :
           Tendsto (fun q : ℝ≥0 ↦ (q : ℝ≥0∞) ^ 2 * a) (𝓝[>] 1) (𝓝 a) := by
@@ -831,7 +831,7 @@ theorem isEuclideanSubmanifold_hausdorff_finite_pos : ∀ (n N : ℕ) (r : ℕ�
         ((ContinuousLinearEquiv.refl ℝ (Rn n) : Rn n ≃L[ℝ] Rn n) : Rn n →L[ℝ] Rn n) x₀ := by
       rw [← hPL]
       exact P.hasStrictFDerivAt.comp x₀
-        ((hψ.contDiffOn.contDiffAt (hψ.isOpen_source.mem_nhds hx₀V)).hasStrictFDerivAt
+        ((hψ.contDiffOn.contDiffAt (hψ.isOpen_source.mem_nhds hx₀V)).hasStrictFDerivAt_fderiv
           (lt_of_lt_of_le zero_lt_one hr).ne')
     have hnhds : P '' (ψ '' (V ∩ ψ ⁻¹' (O ∩ W))) ∈ 𝓝 (P (ψ x₀)) := by
       rw [image_image, ← hPψ.map_nhds_eq_of_equiv]
@@ -1388,7 +1388,7 @@ private theorem exists_local_leftInverse_of_injective_fderiv : ∀ (n N : ℕ) (
   have hh : HasStrictFDerivAt (fun x ↦ L (ψ x))
       ((ContinuousLinearEquiv.refl ℝ (Rn n) : Rn n ≃L[ℝ] Rn n) : Rn n →L[ℝ] Rn n) x₀ := by
     rw [← hLA]
-    exact L.hasStrictFDerivAt.comp x₀ (hψ.hasStrictFDerivAt one_ne_zero)
+    exact L.hasStrictFDerivAt.comp x₀ (hψ.hasStrictFDerivAt_fderiv one_ne_zero)
   refine ⟨fun y ↦ hh.localInverse _ _ _ (L y), ?_, ?_⟩
   · exact hh.to_localInverse.differentiableAt.comp (ψ x₀) L.differentiableAt
   · exact hh.eventually_left_inverse

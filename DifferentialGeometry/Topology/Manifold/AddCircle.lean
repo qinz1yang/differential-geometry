@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 

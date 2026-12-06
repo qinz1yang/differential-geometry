@@ -162,7 +162,7 @@ theorem isLocallyClosed (hS : IsEmbeddedSliceOfOrder I k d S) : IsLocallyClosed 
     ext y
     exact (himage.apply_mem_iff y.property).symm
   rw [heq]
-  exact A.closed_of_finiteDimensional.preimage c.contMDiffOn_toFun.continuousOn.domRestrict
+  exact A.isClosed_of_finiteDimensional.preimage c.contMDiffOn_toFun.continuousOn.domRestrict
 
 section Chart
 

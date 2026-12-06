@@ -63,7 +63,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.Shri
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.GroupWithZero.NeZero
 import all Mathlib.Algebra.Order.ZeroLEOne
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal

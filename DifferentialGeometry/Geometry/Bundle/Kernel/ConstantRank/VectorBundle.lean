@@ -43,7 +43,7 @@ private theorem contMDiff_matrix_mulVecLin
       (fun x => (A x).mulVecLin.toContinuousLinearMap) := by
   have hcols : ContMDiff I 𝓘(ℝ, Fin d → Fin d → ℝ) ∞
       (fun x j i => A x i j) :=
-    contMDiff_pi_space.mpr fun j => contMDiff_pi_space.mpr fun i => hA i j
+    contMDiff_pi_module_iff.mpr fun j => contMDiff_pi_module_iff.mpr fun i => hA i j
   have h := (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := Fin d → ℝ)
     (Fin d)).symm.toContinuousLinearMap.contMDiff.comp hcols
   refine h.congr ?_

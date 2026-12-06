@@ -68,7 +68,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_reference_geodesic_acceleration_bound
       Φ R bf hsrc htgt co hG hreg hK

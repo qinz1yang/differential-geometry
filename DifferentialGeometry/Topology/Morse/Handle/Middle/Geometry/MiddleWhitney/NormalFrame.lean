@@ -221,7 +221,7 @@ theorem exists_normalFrame_boundary {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : �
         (Continuous.matrix_det (A := fun y : K1 => Matrix.of (Eh y)) hEhc.domRestrict)
     have hdE0 : ∀ y ∈ K1, dE y ≠ 0 := by
       intro y hy
-      have hu : IsUnit (Matrix.of (Eh y)) := Matrix.linearIndependent_rows_iff_isUnit.1 (hEhi y hy)
+      have hu : IsUnit (Matrix.of (Eh y)) := Matrix.linearIndependent_row_iff_isUnit.1 (hEhi y hy)
       exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
     have hdEpos : 0 < dE (fun _ => -1) * dE (fun _ => 1) := by
       let f : ℝ → ℝ := fun s => dE (fun _ => s)
@@ -412,7 +412,7 @@ theorem exists_normalFrame_boundary {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : �
       have hd : (W (tp y) * Matrix.of (Eh y)).det ≠ 0 := by
         rw [Matrix.det_mul]
         exact mul_ne_zero (hWdet _) (hdE0 y hy)
-      exact Matrix.linearIndependent_rows_iff_isUnit.2
+      exact Matrix.linearIndependent_row_iff_isUnit.2
         ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hd))
   have hK1mem : ∀ y : Fin 1 → ℝ, y ∈ K1 ↔ y 0 ∈ Icc (-1 : ℝ) 1 := by
     intro y

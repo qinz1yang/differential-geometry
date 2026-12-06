@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusSmooth
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 @[expose] public section
 

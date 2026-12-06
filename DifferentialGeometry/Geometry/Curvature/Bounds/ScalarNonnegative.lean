@@ -22,7 +22,7 @@ theorem metricScalarAt_nonnegative_of_sectional_nonnegative
       0 ≤ metricRm04StandardAt (I := I) g x v w w v)
     (x : M) : 0 ≤ metricScalarAt (I := I) g x := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal
     g b hb]

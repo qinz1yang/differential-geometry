@@ -16,6 +16,8 @@ Authors: Álvaro Begué
 The finite-exclusion density proof is retained privately from FreshDenseSelection.lean.
 See GEOMETRIC_FREE_EXISTENCE.json for the exact native source and provenance.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
@@ -777,7 +779,7 @@ theorem exists_two_geometrically_free_triangles_of_jordan_support
       M.IsGeometricallyFreeTriangle T ∧ M.IsGeometricallyFreeTriangle U := by
   classical
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M C with
-  | h n ih =>
+  | ind n ih =>
     have hfrontier : IsJordanCurve (frontier M.toPlaneComplex.support) := by
       rw [hsupport, frontier_closure_inside_eq_curve (jordan_curve_theorem hC)]
       exact hC

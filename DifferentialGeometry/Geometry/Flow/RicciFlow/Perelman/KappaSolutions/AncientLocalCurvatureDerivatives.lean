@@ -38,7 +38,7 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
     curvDerivNorm (I := I) m
       (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) x ≤
       shiLocalUniformBound (Module.finrank ℝ E) m K (Real.sqrt K) * K := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 F.M := IsManifold.of_le (n := ∞) (by decide)

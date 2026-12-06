@@ -350,7 +350,7 @@ theorem monotonicity_formula :
       V.annularMonotonicityDefect x σ ρ := by
     intro σ ρ hσ
     rw [Varifold.normalDefect, annularMonotonicityDefect,
-      Set.sdiff_singleton_eq_self (fun hx ↦ hx.2 (by
+      Set.sdiff_singleton_eq_self (fun hx ↦ by exact hx.2 (by
         rw [mem_closedBall, dist_self]; exact hσ.le))]
   have hreal : ∀ σ ρ : ℝ, 0 < σ → σ ≤ ρ → ρ < ρ₀ →
       Real.exp (Λ * σ) * (V.weight.real (closedBall x σ) / σ ^ n) +
@@ -664,7 +664,7 @@ theorem stationary_monotonicity_identity :
       V.annularMonotonicityDefect x σ ρ := by
     intro σ ρ hσ
     rw [Varifold.normalDefect, annularMonotonicityDefect,
-      Set.sdiff_singleton_eq_self (fun hx ↦ hx.2 (by
+      Set.sdiff_singleton_eq_self (fun hx ↦ by exact hx.2 (by
         rw [mem_closedBall, dist_self]; exact hσ.le))]
   have hann : ∀ (σ ρ : ℝ) (hσ : 0 < σ) (hσρ : σ ≤ ρ) (hρ : ρ < ρ₀),
       MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x σ +

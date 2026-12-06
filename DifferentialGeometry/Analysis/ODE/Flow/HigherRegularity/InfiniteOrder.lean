@@ -368,7 +368,7 @@ private theorem contDiffOn_timePieceFn_local
     ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
   have heq : timePieceFn f Φ = S ∘ (fun q : E × ℝ => f q.2 (Φ q)) := by
     funext q
-    simp [timePieceFn, S, ContinuousLinearMap.smulRightL]
+    simp [timePieceFn, S]
   rw [heq]
   exact horbit.continuousLinearMap_comp S
 
@@ -555,7 +555,7 @@ private theorem hasFDerivAt_flow_at_initial_local
         have := Metric.mem_closedBall.mp hz
         rw [dist_eq_norm] at this; exact this
       exact hf_diff_pt τ z (hr_tube τ hτ z (h_norm_le.trans hδ_K_strict_le_tube))
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le hdiff_on ?_ (convex_closedBall _ _)
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le hdiff_on ?_ (convex_closedBall _ _)
     intro z hz
     have h_norm_le : ‖z - Φ ⟨x₀, τ⟩‖ ≤ δ_K_strict := by
       have := Metric.mem_closedBall.mp hz

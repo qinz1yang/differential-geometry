@@ -191,7 +191,7 @@ private theorem tensor02CovDerivNormWith_eq_sqrt (A : Tensor0SField (𝕜 := ℝ
     (x : M) :
     tensor02CovDerivNormWith q A g g x =
       Real.sqrt (normSq0S g x (2 + q) (iterCov g 2 A q x)) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   exact tensor02CovDerivNormWith_eq_iterCov A g q basis
@@ -238,7 +238,7 @@ private theorem velField_norm_succ (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} 
         (iterCov (nMetric S (tOf Tm s)) 2 (velField S s) (q + 1) x) ≤
       4 * 2 ^ (q + 1 + 4) * ((2 * (Tm - tOf Tm s)) ^ (q + 3) *
         nablaKRm04NormSqIntrinsic S (q + 1) (tOf Tm s) x) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   set t := tOf Tm s with htdef
   have ht : t < Tm := tOf_lt hTm s

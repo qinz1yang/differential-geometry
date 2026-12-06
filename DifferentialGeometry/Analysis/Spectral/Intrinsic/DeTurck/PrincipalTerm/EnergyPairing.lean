@@ -653,7 +653,7 @@ theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro b
@@ -1802,7 +1802,7 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       C * ((∑ j ∈ Finset.range (m + k + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (m + k + 3), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨F, R, hF, hE2⟩ :=
     exists_secondCovGrad_swap_ricciDefect_homField (I := I) (M := M) g₀ 0 (2 + m)
   obtain ⟨cWm, hcWm_nn, hcWm⟩ := termAsm_operatorFieldApplication_jet_window (I := I) (M := M) g₀ (m + 1)
@@ -2695,7 +2695,7 @@ private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProd
       (I := I) (M := M) g₀ g₁ n
   obtain ⟨C₂, hC₂_nn, h₂⟩ := term_g0Term_abs_le_jetProduct (I := I) (M := M) g₀ g₁ n
   refine ⟨C₁ + C₂, add_nonneg hC₁_nn hC₂_nn, fun u₀ => ?_⟩
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set G₀ : SmoothCcTensor g₀ (2 + 1) (2 + 0) :=
     ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
       (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
@@ -2842,7 +2842,7 @@ theorem termPrincipalSlotPairing_le_dirichlet_top
       (δ / (1 - δ)) *
         ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀)‖ ^ 2 := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set A : SmoothCcTensor g₀ 0 ((2 + n) + 1) :=
     iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀ with hA_def
   set B : SmoothCcTensor g₀ 0 ((2 + n) + 1) :=

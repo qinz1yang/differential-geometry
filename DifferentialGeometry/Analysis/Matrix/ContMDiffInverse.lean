@@ -23,8 +23,8 @@ private theorem contMDiffOn_matrix_entry
     (hA : ContMDiffOn I 𝓘(ℝ, ι → ι → ℝ) ∞ A s) (i j : ι) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun x : M => A x i j) s := by
   have hrow : ContMDiffOn I 𝓘(ℝ, ι → ℝ) ∞ (fun x : M => A x i) s :=
-    (contMDiffOn_pi_space.mp hA) i
-  exact (contMDiffOn_pi_space.mp hrow) j
+    (contMDiffOn_pi_module_iff.mp hA) i
+  exact (contMDiffOn_pi_module_iff.mp hrow) j
 
 private theorem contMDiffOn_matrix_det_of_entries
     [DecidableEq ι] (A : M → ι → ι → ℝ) {s : Set M}

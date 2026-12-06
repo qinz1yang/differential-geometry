@@ -423,7 +423,7 @@ private lemma tendsto_setIntegral_of_eLpNorm_p_to_zero
         eLpNorm (fun x => F n x - g x) 1 (volume.restrict Ω) =
           ∫⁻ x, ‖F n x - g x‖ₑ ∂(volume.restrict Ω) := by
       intro n
-      rw [eLpNorm_one_eq_lintegral_enorm (h_diff_memLp n).aestronglyMeasurable]
+      rw [eLpNorm_one_eq_lintegral_eNorm (h_diff_memLp n).aestronglyMeasurable]
     refine (Filter.tendsto_congr h_eq).mp h_L1
   have hg_int : Integrable g (volume.restrict Ω) := by
     have h_one_le_p : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by

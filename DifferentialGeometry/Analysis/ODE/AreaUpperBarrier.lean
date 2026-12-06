@@ -56,7 +56,7 @@ theorem not_nonnegative_of_upper_barriers_div_time
       exact add_le_add (div_le_div_of_nonneg_right
         (hupper z ⟨hzU, hzT⟩) (hpos z hzT).le) le_rfl
     · convert (hdB.div hdtime (hpos t ht).ne').add (hdlog.const_mul b) using 1
-      all_goals first | rfl | simp [d]
+      simp [d]
     · have hder' : deriv B t * (t + c) < k * A t - b * (t + c) := by
         have h := (lt_div_iff₀ (hpos t ht)).mp (show deriv B t + b < k * A t / (t + c) by linarith)
         nlinarith

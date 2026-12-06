@@ -40,7 +40,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 
 def topOrderBilinearPairingAdjointCoefficient (g gm : SmoothRiemannianMetric I M)
     (P V : SmoothCcTensor g 0 2) (sigma : Equiv.Perm (Fin 4)) :
@@ -237,9 +237,8 @@ theorem topOrderBilinearPairingAdjointCoefficient_apply (g gm : SmoothRiemannian
     ContinuousMultilinearMap.domDomCongr_apply, pairProd4_eval,
     secondSlotMetricComparisonCoefficient_apply]
   congr 2
-  all_goals
-    funext k
-    fin_cases k <;> rfl
+  funext k
+  fin_cases k <;> rfl
 
 set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in

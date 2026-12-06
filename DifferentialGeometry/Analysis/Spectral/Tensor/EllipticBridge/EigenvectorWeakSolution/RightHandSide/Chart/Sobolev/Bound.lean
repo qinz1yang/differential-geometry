@@ -20,7 +20,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -912,7 +912,7 @@ theorem eigenvectorChartRHS_wkpNorm_le
     change iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
         (fun x => (i.fst.val)⁻¹ *
           eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀ x) Ω = _
-    rw [h, Real.enorm_of_nonneg hμ_inv_nn]
+    rw [h, Real.eNorm_of_nonneg hμ_inv_nn]
   rw [h_smul_eq]
   have h_step :
       ENNReal.ofReal (i.fst.val)⁻¹ *
@@ -1034,7 +1034,7 @@ theorem eigenvectorChartRHS_wkpNorm_le_uniform
         (fun x => a * f x) Ω ≤ ENNReal.ofReal a * B := by
     rw [wkpNorm_const_smul (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hf a,
-      Real.enorm_of_nonneg ha]
+      Real.eNorm_of_nonneg ha]
     exact mul_le_mul' le_rfl hB
   refine ⟨C, hC_nn, fun i => ?_⟩
   have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i

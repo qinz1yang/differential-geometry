@@ -15,8 +15,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -282,7 +282,7 @@ theorem canonicalMetric_positiveRicciMetric_iff
     positiveRicciMetric (I := I)
         (canonicalMetric (I := I) g f sigma hcomplete hsol ht) ↔
       positiveRicciMetric (I := I) g := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   simp only [positiveRicciMetric, metricRicciAt_apply_eq_ricciTensor]
   exact canonicalMetric_ricciTensor_pos_everywhere_iff g f sigma hcomplete hsol ht
 

@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem expMap_smul_eventually_eq_maximalGeodesic
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     (fun t : ℝ => expMap g p (t • v)) =ᶠ[𝓝 (0 : ℝ)] maximalGeodesic g p v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨f, hf0, hf⟩ := exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
   obtain ⟨ε, hε, hfon, _, hsource⟩ :=
     exists_interval_isGeodesicOnWithInitial_of_integralCurveAt g p v hf0 hf
@@ -61,7 +61,7 @@ theorem expMap_smul_eventually_hasGeodesicEquationAt
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     ∀ᶠ t in 𝓝 (0 : ℝ),
       HasGeodesicEquationAt g (fun s : ℝ => expMap g p (s • v)) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨f, hf0, hf⟩ := exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
   obtain ⟨ε, hε, hfon, hgeo, hsource⟩ :=
     exists_interval_isGeodesicOnWithInitial_of_integralCurveAt g p v hf0 hf
@@ -86,7 +86,7 @@ theorem exp_radial_d2_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     CovariantDerivativeAlong.covDerivAlong g (fun s : ℝ => expMap g p (s • v))
       (fun s => mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => expMap g p (r • v)) s (1 : ℝ)) 0 = 0 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨δ, hδ, hexp⟩ := expMap_contMDiffAt_infty_of_norm_lt g p
   have hzero := hexp 0 (by simpa only [norm_zero] using hδ)
   let a : E := v

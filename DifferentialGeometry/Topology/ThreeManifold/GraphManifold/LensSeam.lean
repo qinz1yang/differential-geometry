@@ -229,7 +229,8 @@ def collar :
     have hval := T.contMDiff_piece_val
     have htorus : ContMDiffOn (𝓡∂ 3) torusModel ∞ (fun w : T.pieceSet => (T.seamInv w.val).1)
         {w | -1 < T.height w.val} := by
-      have h := T.seam.symm.contMDiffOn.comp hval.contMDiffOn (fun w (hw : -1 < T.height w.val) =>
+      have h := T.seam.symm.contMDiffOn.comp
+        (hval.contMDiffOn (s := {w : T.pieceSet | -1 < T.height w.val})) (fun w (hw : -1 < T.height w.val) =>
         (⟨hw, by linarith [show T.height w.val ≤ 0 from w.2]⟩ : w.val ∈ T.seamTarget))
       exact contMDiff_fst.comp_contMDiffOn h
     have hheight : ContMDiff (𝓡∂ 3) (𝓡∂ 1) ∞

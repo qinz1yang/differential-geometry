@@ -139,7 +139,7 @@ private theorem exists_isClosed_continuousOn_of_measurable
     calc
       ν q ≤ ∑' n : ℕ, ν (A \ D n) := measure_iUnion_le _
       _ ≤ ∑' n : ℕ, (η / 2) * 2⁻¹ ^ n :=
-        ENNReal.tsum_le_tsum fun n => (hDsmall n).le
+        tsum_le_tsum fun n => (hDsmall n).le
       _ ≤ η := by
         rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two, mul_comm]
         exact ENNReal.mul_div_le

@@ -63,7 +63,7 @@ private lemma enorm_pou_mul_le (α : M) (u : M → ℝ) (x : M) :
     calc |(chartAtlasPOU I M α : M → ℝ) x| * |u x|
         ≤ 1 * |u x| := by gcongr
       _ = |u x| := one_mul _
-  rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs]
+  rw [Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal habsmul
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -290,7 +290,7 @@ private lemma eLpNorm_chartPulledWeighted_le_density_volume_on_kα
   have hvolS :
       eLpNorm f p ((volume : Measure EuclN).restrict S) =
         eLpNorm f p (volume : Measure EuclN) := by
-    rw [← eLpNorm_indicator_eq_eLpNorm_restrict hS_open.measurableSet,
+    rw [← eLpNorm_indicator_eq_eLpNorm_restrict hS_open.measurableSet.nullMeasurableSet,
       Set.indicator_eq_self.2 (hf_support_K.trans hK_sub_S)]
   have hmu :
       (chartPulledWeightedMeasure (I := I) g α).restrict K =
@@ -411,7 +411,7 @@ theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
     have h_step3 :
         eLpNorm v p (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           eLpNorm u p (riemannianVolumeMeasure (I := I) (M := M) g) := by
-      refine MeasureTheory.eLpNorm_mono_enorm hv_meas.aestronglyMeasurable (fun x => ?_)
+      refine MeasureTheory.eLpNorm_mono_eNorm hv_meas.aestronglyMeasurable (fun x => ?_)
       exact enorm_pou_mul_le (I := I) (M := M) α u x
     have h_bound := h_step1.trans
       (mul_le_mul' (le_refl (ENNReal.ofReal (M_sup ^ (1 / p.toReal))))

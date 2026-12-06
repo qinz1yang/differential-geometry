@@ -47,7 +47,7 @@ instance trivial_contMDiff : ContMDiffCovariantDerivative (trivial I M F) n wher
     rw [contMDiffAt_hom_bundle]
     refine ⟨contMDiffAt_id, ?_⟩
     have hσ' : ContMDiffAt I 𝓘(𝕜, F) (n + 1) σ x₀ :=
-      (contMDiffAt_section (F := F) (E := Bundle.Trivial M F) x₀).mp (hσ x₀)
+      (contMDiffAt_section_iff (F := F) (E := Bundle.Trivial M F) x₀).mp (hσ x₀)
     have h := hσ'.mfderiv_const (m := n) (le_refl _)
     convert h using 1
     ext x v

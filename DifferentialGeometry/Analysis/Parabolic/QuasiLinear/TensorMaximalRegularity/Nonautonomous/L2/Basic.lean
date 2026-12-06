@@ -214,8 +214,8 @@ theorem zeroRepr_norm_le (hT : 0 < T)
           ≤ ∫ s in Set.Icc (0 : ℝ) T, 2 * (‖u.highRegularity s‖ * ‖u.lowRegularity.deriv s‖) := by
             refine setIntegral_mono_set u.integrableOn_energyBound
               (Eventually.of_forall fun s => by positivity) ?_
-            exact LE.le.eventuallyLE
-              (fun x hx => ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩)
+            exact LE.le.eventuallySubset
+              (fun x (hx : x ∈ Set.Ioc (0 : ℝ) t) => ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩)
       _ = 2 * (∫ s in Set.Icc (0 : ℝ) T, ‖u.highRegularity s‖ * ‖u.lowRegularity.deriv s‖) := by
             rw [← MeasureTheory.integral_const_mul]
       _ ≤ 2 * (‖u.highRegularity‖ * ‖u.lowRegularity.deriv‖) :=

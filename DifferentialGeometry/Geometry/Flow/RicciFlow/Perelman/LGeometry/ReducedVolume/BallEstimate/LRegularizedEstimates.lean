@@ -453,7 +453,7 @@ theorem lMetric_slab [CompactSpace M]
           Q * (S.base.metric t).inner x v v ∧
         (S.base.metric t).inner x v v ≤
           Q * (S.base.metric T).inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨A, hA, hRic⟩ := lRicci_bound (I := I) S hS hreg
   refine ⟨Real.exp (2 * A * (t₁ - t₀)), ?_, ?_⟩
   · rw [show (1 : Real) = Real.exp 0 by simp]
@@ -541,7 +541,7 @@ theorem lMetric_scale [CompactSpace M]
             (S.base.metric t).inner x v v ≤
               Real.exp (2 * A * eps * r ^ 2) *
                 (S.base.metric T).inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨A, hA, hRic⟩ := lRicci_bound (I := I) S hS hreg
   refine ⟨A, hA, ?_⟩
   intro eps heps heps1 r hr hrho' t ht x v

@@ -247,7 +247,7 @@ def sigmaCurv0 (k : ℕ) :
     refine ⟨fun a b hab => ?_, by simp only [Fintype.card_fin]⟩
     apply Fin.ext
     simp only [tf0] at hab
-    split_ifs at hab <;> (try simp only [Fin.mk.injEq] at hab) <;> omega)
+    split_ifs at hab <;> (simp only [Fin.mk.injEq] at hab) <;> omega)
 
 theorem sigmaCurv0_cast_val (k : ℕ) (p : Fin (4 + (k + 1))) :
     ((sigmaCurv0 k) (Fin.castAdd (4 + 0) p)).val

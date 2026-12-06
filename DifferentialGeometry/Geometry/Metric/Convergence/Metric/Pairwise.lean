@@ -29,7 +29,7 @@ theorem MetricCPConvergenceOn.eventually_pairwise_metric_deriv_norm
     ∃ N : Nat, ∀ m : Nat, N ≤ m → ∀ l : Nat, N ≤ l →
       ∀ a : Nat, a ≤ p → ∀ x : M, x ∈ K →
         metricDerivNorm (I := I) a (G m) (G l) (G l) x < eps := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨δ, hδpos, hδlt, hδdim, hδbudget⟩ :=
     exists_metric_reference_change_delta (E := E) p (show 0 < eps / 2 by positivity)
   obtain ⟨N, hN⟩ := hconv δ hδpos
@@ -52,7 +52,7 @@ theorem MetricCInfConvergenceOnCompacts.eventually_pairwise_metric_deriv_norm
     ∃ N : Nat, ∀ m : Nat, N ≤ m → ∀ l : Nat, N ≤ l →
       ∀ a : Nat, a ≤ p → ∀ x : M, x ∈ K →
         metricDerivNorm (I := I) a (G m) (G l) (G l) x < eps := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   obtain ⟨L, hL, hKL, _⟩ := exists_compact_between hK isOpen_univ (Set.subset_univ K)

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
 public import Mathlib.Algebra.Homology.HomotopyCofiber
+public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -41,8 +42,8 @@ import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.UnivLE
 import all Mathlib.Data.Finset.BooleanAlgebra
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Int.Order.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
@@ -72,7 +73,7 @@ universe u v
 
 abbrev EuclideanLine := EuclideanSpace ℝ (Fin 1)
 
-abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
+noncomputable abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
 
 abbrev PuncturedLine := ({0}ᶜ : Set EuclideanLine)
 

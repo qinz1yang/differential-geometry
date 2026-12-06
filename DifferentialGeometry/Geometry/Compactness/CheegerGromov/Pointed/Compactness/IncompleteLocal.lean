@@ -212,7 +212,7 @@ private theorem exists_pointed_limit_for_complete_extensions
               ∀ y ∈ riemannianBallOf (g (f n)) (X.obj (sigma (f n))).basepoint R,
                 (g (f n)).inner y = (X.obj (sigma (f n))).metric.inner y := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨sigma, hsigma, g, hc, hgjets, hginj, hagree⟩ :=
     exists_complete_extensions_with_inner_bounds X hrho hcompact hjets hvol
   let Y : PointedRiemannianSeq.{u, uE, uH} I :=
@@ -317,7 +317,7 @@ theorem exists_canonical_pointed_convergence_of_eventually_compact_inner_balls
         ∀ R : ℝ, 0 < R → R < rho → ∀ᶠ n in atTop,
           riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint R ⊆ F.target n := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨sigma, hsigma, g, f, hf, r, hr, hrlim, L, F, C, hcanonical, htarget, hradial, hcpt, hagree⟩ :=
     exists_pointed_limit_for_complete_extensions X hconn hrho hcompact hjets hvol
   let Y : PointedRiemannianSeq.{u, uE, uH} I :=

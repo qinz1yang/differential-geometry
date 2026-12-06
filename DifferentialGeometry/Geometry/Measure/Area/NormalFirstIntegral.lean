@@ -137,7 +137,7 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
     fun t => Diffeomorph.pullbackMetric g (Φ t)
   let Q : ℂ → ℝ := diskMapGramMetricVariationDensity G 0 U
   let T := RealTimeInterval.univ 0
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconstant : MetricFamilySmoothOn T (fun _ : ℝ => g) :=
     metricFamilySmoothOn_stationary g T
   have hfamily : MetricFamilySmoothOn T G :=
@@ -207,7 +207,6 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
     measure_eq_zero_iff_ae_notMem.mp (MeasureTheory.Measure.addHaar_sphere volume (0 : ℂ) 1)
   have hsets : Metric.closedBall (0 : ℂ) 1 =ᵐ[volume] Metric.ball (0 : ℂ) 1 := by
     filter_upwards [hnosphere] with z hz
-    apply propext
     constructor
     · intro hzclosed
       exact lt_of_le_of_ne hzclosed hz

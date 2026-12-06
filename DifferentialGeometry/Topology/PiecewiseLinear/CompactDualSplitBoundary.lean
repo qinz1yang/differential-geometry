@@ -126,7 +126,7 @@ theorem compactDualCutBoundary_splitDisk_eq_union
       refine ⟨hxi.2, ?_⟩
       rw [frontier_eq_closure_inter_closure]
       refine ⟨subset_closure (hDN hxi.2), ?_⟩
-      exact closure_mono (fun y hy => hy.2) hxi.1
+      exact closure_mono (fun y hy => by exact hy.2) hxi.1
     · obtain ⟨q, hqe, hxq⟩ := mem_iUnion₂.mp hxQ
       subst e
       change x ∈ closure ((@boundaryComplex E3 _ _ dNative 2 G).space \ K.space) at hxq

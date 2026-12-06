@@ -52,7 +52,7 @@ theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three
     (hrank : metricCurvatureOperatorRankAt g x₀ hdim = 3) :
     ∃ cover : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → M,
       solitonModelCovering roundThreeSphereShrinkerMetric roundThreeSphereShrinkerPotential g f cover := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := (toEuclidean (E := E)).trans
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hdim)).toContinuousLinearEquiv
   let J := I.transContinuousLinearEquiv L

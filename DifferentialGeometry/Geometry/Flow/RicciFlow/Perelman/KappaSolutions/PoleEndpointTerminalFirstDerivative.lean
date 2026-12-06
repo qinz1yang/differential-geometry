@@ -245,7 +245,7 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
           have hk : ‖chartModelBasis E k‖ ≤
               ∑ j : Fin (Module.finrank ℝ E), ‖chartModelBasis E j‖ :=
             Finset.single_le_sum (fun j _ => norm_nonneg _) (Finset.mem_univ k)
-          simpa only [L, NNReal.coe_mul, NNReal.coe_sum, coe_nnnorm] using
+          simpa only [L, NNReal.coe_mul, NNReal.coe_sum, coe_nnNorm] using
             mul_le_mul_of_nonneg_left hk Kgrad.coe_nonneg
     have hnorm := gradientRicciSoliton_norm_fderiv_fderiv_scalarOnE_le
       (hsol n) α hx B B B L hG hQ
@@ -272,7 +272,7 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
   have hholder (n : ℕ) : HolderOnWith C 1 (fderiv ℝ (fn n))
       (Metric.ball center rMid) := by
     apply LipschitzOnWith.holderOnWith
-    apply (convex_ball center rMid).lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+    apply (convex_ball center rMid).lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
     · intro y hy
       exact ((hfn n y hy).fderiv_right (m := 1) (by decide)).differentiableAt_one
     · intro y hy

@@ -210,7 +210,7 @@ theorem IsArrangementGeneralFoldPair.hasPLCrossingAt [FiniteDimensional ℝ E]
     haPos, haNeg, hbPos, hbNeg⟩ := h
   have hvsub : ∀ y : E, (l k).linear (y - x) = l k y := by
     intro y
-    have hmap := (l k).linearMap_vsub y x
+    have hmap := (l k).linear_apply_vsub y x
     simpa only [vsub_eq_sub, hx, sub_zero] using hmap
   exact hasPLCrossingAt_of_two_fold_faces K L hK hL hdim hs ht hscard htcard
     hKpair hLpair (l k).linear hspan (by rwa [hvsub]) (by rwa [hvsub])
@@ -225,7 +225,7 @@ theorem IsArrangementGeneralFoldPair.foldDirections_ne [FiniteDimensional ℝ E]
     vectorSpan ℝ (s : Set E) ≠ vectorSpan ℝ (t : Set E) := by
   obtain ⟨k, aPos, _, _, _, _, _, hx, hspan, haPos, _, _, _⟩ := h
   have hlinPos : 0 < (l k).linear (aPos - x) := by
-    have hmap := (l k).linearMap_vsub aPos x
+    have hmap := (l k).linear_apply_vsub aPos x
     have heq : (l k).linear (aPos - x) = l k aPos := by
       simpa only [vsub_eq_sub, hx, sub_zero] using hmap
     rw [heq]

@@ -829,9 +829,9 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       · simp only [hQ1]; fun_prop
       · simp only [hQj _ _ hi]; fun_prop
     have ha0 : ∀ x : Fin (n - 1) → ℝ, ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => z i0) x :=
-      fun x => (contDiff_apply ℝ ℝ i0).contDiffAt
+      fun x => (contDiff_apply ℝ (fun _ => ℝ) i0).contDiffAt
     have ha1 : ∀ x : Fin (n - 1) → ℝ, ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => z i1) x :=
-      fun x => (contDiff_apply ℝ ℝ i1).contDiffAt
+      fun x => (contDiff_apply ℝ (fun _ => ℝ) i1).contDiffAt
     have hsqd : ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => √(1 - z i1 ^ 2)) 0 :=
       (contDiffAt_const.sub ((ha1 0).pow 2)).sqrt (by simp)
     have hPd : ContDiffAt ℝ 1 P 0 := by
@@ -843,7 +843,7 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       · simp only [hP1]
         exact (contDiffAt_const.mul ((ha0 0).add hsqd)).add (contDiffAt_const.mul (ha1 0))
       · simp only [hPj _ _ hi]
-        exact (contDiff_apply ℝ ℝ i).contDiffAt
+        exact (contDiff_apply ℝ (fun _ => ℝ) i).contDiffAt
     have hQd : DifferentiableAt ℝ Q (P 0) := by
       have hw1 : ContDiffAt ℝ 1 (fun y : Fin (n - 1) → ℝ => -u₀ 1 * y i0 + u₀ 0 * y i1) (P 0) :=
         (contDiffAt_const.mul (ha0 _)).add (contDiffAt_const.mul (ha1 _))
@@ -864,7 +864,7 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       · simp only [hQ1]
         exact hw1.differentiableAt one_ne_zero
       · simp only [hQj _ _ hi]
-        exact ((contDiff_apply ℝ ℝ i).contDiffAt (x := P 0) (n := 1)).differentiableAt one_ne_zero
+        exact ((contDiff_apply ℝ (fun _ => ℝ) i).contDiffAt (x := P 0) (n := 1)).differentiableAt one_ne_zero
     have hPinj : Function.Injective (fderiv ℝ P 0) := by
       have hcomp := fderiv_comp (0 : Fin (n - 1) → ℝ) hQd (hPd.differentiableAt one_ne_zero)
       have hid : Q ∘ P = id := funext hQP

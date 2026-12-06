@@ -202,7 +202,7 @@ theorem coordinateShiftLinear_inverse (k : CoordinateModel)
     coordinateShiftLinear k b a (coordinateShiftLinear k a b v) = v := by
   cases k <;> ext i <;> fin_cases i <;>
     simp [coordinateShiftLinear, CoordinateMetrics.coord, Real.exp_sub] <;> field_simp
-  all_goals ring
+  ring
 
 def coordinateShift (k : CoordinateModel) (a b x : ModelCoordinates) : ModelCoordinates :=
   b + coordinateShiftLinear k a b (x - a)
@@ -241,7 +241,7 @@ theorem coordinateShift_preserves_coframe (k : CoordinateModel)
   cases k <;> ext i <;> fin_cases i <;>
     simp [coordinateCoframe, coordinateShift, coordinateShiftLinear, CoordinateMetrics.coord,
       Real.exp_sub, Real.exp_add, Real.exp_neg] <;> field_simp
-  all_goals ring
+  ring
 
 theorem coordinateShift_preserves_inner (k : CoordinateModel)
     (a b x v w : ModelCoordinates) :

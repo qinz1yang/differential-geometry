@@ -45,7 +45,7 @@ omit [FiniteDimensional ℝ V] [IsManifold I (n + 1) M] in
 private theorem finite_frame_smooth (a : M) (v : V) :
     ContMDiffAt I I.tangent n (fun x => (⟨x,
       (trivializationAt V (TangentSpace I) a).symmL ℝ x v⟩ : TangentBundle I M)) a := by
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   let tau := trivializationAt V (TangentSpace I) a
   apply (contMDiffAt_const (c := v)).congr_of_eventuallyEq
   filter_upwards [tau.open_baseSet.mem_nhds (mem_baseSet_trivializationAt V _ a)] with x hx
@@ -131,7 +131,7 @@ theorem contMDiff_finiteProductInner
     (E₁ := TangentSpace J) (E₂ := TangentSpace J) (E₃ := Bundle.Trivial N ℝ)
     ((h.contMDiff.comp (contMDiff_snd (I := I) (J := J) (M := M) (N := N) (n := n))) a)
     ((hs _).comp a (hframe v)) ((hs _).comp a (hframe w))
-  rw [contMDiffAt_totalSpace] at hg hh
+  rw [contMDiffAt_totalSpace_iff] at hg hh
   apply (hg.2.add hh.2).congr_of_eventuallyEq
   filter_upwards [] with x
   simp only [finiteProductInner_apply, mfderiv_fst, mfderiv_snd]

@@ -47,7 +47,7 @@ theorem contMDiff_cylinderAxis :
   have h1 : ContMDiff 𝓘(ℝ) 𝓘(ℝ).tangent ∞
       (fun t : ℝ ↦ (⟨t, 1⟩ : TangentBundle 𝓘(ℝ) ℝ)) := by
     intro t
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     convert (contMDiffAt_const (I := 𝓘(ℝ)) (I' := 𝓘(ℝ)) (c := (1 : ℝ)) (x := t)) using 1
     funext s
     simp only [TangentBundle.trivializationAt_apply, mfld_simps]
@@ -152,7 +152,7 @@ theorem edist_snd_le_riemannianEDist_cylinderMetric (g : SmoothRiemannianMetric 
       rw [mfderiv_comp t mdifferentiableAt_snd (hγ.mdifferentiable (by simp) t),
         mfderiv_snd]
       rfl
-    rw [enorm_tangentSpace_vectorSpace, hheight]
+    rw [eNorm_tangentSpace_vectorSpace, hheight]
     exact hnorm (γ t) _
   have hdist : edist x.2 y.2 ≤
       pathELength 𝓘(ℝ) (fun t : ℝ => (γ t).2) 0 1 := by

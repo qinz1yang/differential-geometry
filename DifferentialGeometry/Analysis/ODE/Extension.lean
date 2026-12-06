@@ -411,7 +411,7 @@ theorem IsMaximalIntegralCurveOn.mem_of_isCompact_range_of_deriv_le
     change ‖deriv γ t‖ ≤ max Q 0
     exact (hspeed t ⟨hIooU ht, ⟨ht.1.le, ht.2.le.trans hc_le_B⟩⟩).trans (le_max_left Q 0)
   have hLip : LipschitzOnWith (α := ℝ) (β := X) C γ (Ioo (0 : ℝ) c) :=
-    (convex_Ioo (0 : ℝ) c).lipschitzOnWith_of_nnnorm_deriv_le hdiffAt hbound
+    (convex_Ioo (0 : ℝ) c).lipschitzOnWith_of_nnNorm_deriv_le hdiffAt hbound
   obtain ⟨u, _humono, hutend, huS⟩ := exists_seq_tendsto_sSup hSne hSbdd
   have hu_pos : ∀ᶠ n in atTop, 0 < u n :=
     hutend.eventually (Ioi_mem_nhds hcpos)

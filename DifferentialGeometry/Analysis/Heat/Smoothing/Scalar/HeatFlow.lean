@@ -49,9 +49,9 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.GroupTheory.GroupAction.Ring
@@ -128,7 +128,7 @@ open DifferentialGeometry.Tensor.TensorRSRiemannianBundle
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance completeSpaceE : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance completeSpaceE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance tensorRSModelNormedAddCommGroupLocal (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
@@ -8438,7 +8438,7 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     (hENorm : ∀ x : M, ENorm (TangentSpace I x))
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
-      @enorm (TangentSpace I x) (hENorm x) v =
+      @eNorm (TangentSpace I x) (hENorm x) v =
         ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (hedist : ∀ (x y : M), edist x y =
       @riemannianEDist E _ _ H _ I M _ _ hENorm x y)
@@ -8463,14 +8463,14 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     rfl
   have : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := hcrb
   let RBENorm : ∀ x : M, ENorm (TangentSpace I x) := fun x =>
-    (@SeminormedAddGroup.toContinuousENorm (TangentSpace I x)
+    (@SeminormedAddGroup.toESeminormedAddMonoid (TangentSpace I x)
       (@SeminormedAddCommGroup.toSeminormedAddGroup (TangentSpace I x)
         (@NormedAddCommGroup.toSeminormedAddCommGroup (TangentSpace I x) (RBNAG x)))).toENorm
   have hEnormRB : ∀ (x : M) (v : TangentSpace I x),
-      @enorm (TangentSpace I x) (RBENorm x) v =
+      @eNorm (TangentSpace I x) (RBENorm x) v =
         ENNReal.ofReal (Real.sqrt (g.inner x v v)) := by
     intro x v
-    have h₁ : @enorm (TangentSpace I x) (RBENorm x) v = ENNReal.ofReal ‖v‖ := by
+    have h₁ : @eNorm (TangentSpace I x) (RBENorm x) v = ENNReal.ofReal ‖v‖ := by
       change (‖v‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖v‖
       rw [ENNReal.ofReal_eq_coe_nnreal (norm_nonneg v)]
       rfl
@@ -8478,8 +8478,8 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     rw [norm_eq_sqrt_real_inner]
     congr 1
   have hnorm_eq : ∀ (x : M) (v : TangentSpace I x),
-      @enorm (TangentSpace I x) (hENorm x) v =
-        @enorm (TangentSpace I x) (RBENorm x) v := by
+      @eNorm (TangentSpace I x) (hENorm x) v =
+        @eNorm (TangentSpace I x) (RBENorm x) v := by
     intro x v
     rw [hEnorm x v, hEnormRB x v]
   have : IsRiemannianManifold I M := ⟨fun x y =>
@@ -8601,7 +8601,7 @@ theorem scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci
             (fun x : M => (inferInstance : ENorm (TangentSpace I x))) x y := by
         rw [riemannianEDist_def]
   have hEnormE : ∀ (x : M) (v : TangentSpace I x),
-      @enorm (TangentSpace I x)
+      @eNorm (TangentSpace I x)
         ((fun x : M => (inferInstance : ENorm (TangentSpace I x))) x) v =
         ENNReal.ofReal (Real.sqrt (g.inner x v v)) := by
     intro x v

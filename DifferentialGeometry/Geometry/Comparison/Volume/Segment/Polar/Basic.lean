@@ -46,9 +46,9 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Basic.Nontrivial.Defs
 import all Mathlib.Data.Finsupp.SMulWithZero
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -153,7 +153,7 @@ omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 theorem isCompact_closedGBall (g : SmoothRiemannianMetric I M) (x : M) (R : ℝ) :
     IsCompact (closedGBall (I := I) g x R) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine Metric.isCompact_iff_isClosed_bounded.mpr
     ⟨isClosed_closedGBall (I := I) g x R, ?_⟩
   rw [Metric.isBounded_iff_subset_ball (0 : E)]
@@ -241,7 +241,7 @@ theorem segmentBall_vol_le_int
           ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
           ∂(modelHaar (E := E)) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hcov := ball_sub_image_segmentDom_closed (I := I) g hEnorm x R
   have hK : IsCompact
       ({v : E | (show TangentSpace I x from v) ∈
@@ -286,7 +286,7 @@ theorem segmentDom_not_conj
     (hv : v ∈ SegmentDom (I := I) g hEnorm x) {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
     ¬ IsConjVec (I := I) g hEnorm x ((t • v : TangentSpace I x) : E) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set ℓ : ℝ := Real.sqrt (g.inner x v v) with hℓ_def
   by_cases hv0 : v = 0
   · have htz : ((t • v : TangentSpace I x) : E) = 0 := by simp [hv0]
@@ -3000,10 +3000,10 @@ theorem segmentBall_vol_rel
                   Set.indicator_of_mem hrt,
                   Set.indicator_of_mem hrS]
               · rw [Set.indicator_of_notMem
-                    (fun h => hrt ((hball r).mp h.2)),
+                    (fun h => by exact hrt ((hball r).mp h.2)),
                   Set.indicator_of_notMem hrt]
             · rw [Set.indicator_of_notMem
-                  (fun h => hrS (hseg.mpr h.1))]
+                  (fun h => by exact hrS (hseg.mpr h.1))]
               by_cases hrt : r ∈
                   Set.Iio (⟨t, ht⟩ : Set.Ioi (0 : ℝ))
               · rw [Set.indicator_of_mem hrt,

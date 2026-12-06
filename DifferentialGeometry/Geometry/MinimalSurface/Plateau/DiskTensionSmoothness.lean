@@ -209,7 +209,7 @@ theorem contMDiffOn_totalSpace_diskMapTension
     ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z => TotalSpace.mk' E (U z) (diskMapTension g U z)) s := by
   intro z₀ hz₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hU z₀ hz₀, ?_⟩
   have hUcont : ContinuousAt U z₀ := (hU.contMDiffAt (hs.mem_nhds hz₀)).continuousAt
   have hpre : U ⁻¹' (chartAt E (U z₀)).source ∈ 𝓝 z₀ :=

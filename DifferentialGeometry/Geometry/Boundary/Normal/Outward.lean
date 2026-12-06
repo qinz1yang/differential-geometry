@@ -43,9 +43,9 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Algebra.SMul
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -1120,7 +1120,7 @@ private lemma boundaryFunOfInwardAtChartedCLM_contMDiffAt
             (fun y : M => TangentSpace I y →L[ℝ] ℝ) (α₀ : M))
           ⟨(b : M),
             g.inner (b : M) (inwardCoordAt (M := M) α₀ b)⟩).2) α₀ := by
-    rw [Bundle.contMDiffAt_totalSpace] at h_inner_applied
+    rw [Bundle.contMDiffAt_totalSpace_iff] at h_inner_applied
     exact h_inner_applied.2
   have h_dincl_clm : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] E) ∞
       (fun b : BoundaryManifold I M =>
@@ -1343,7 +1343,7 @@ private lemma outwardDirAt_section_contMDiffAt
         TotalSpace.mk' E (b : M) (outwardDirAt (M := M) g α₀ b)) α₀ := by
   classical
   let T := trivializationAt E (TangentSpace I) (α₀ : M)
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · convert (boundaryInclusion_contMDiff (I := I) (M := M)).contMDiffAt using 1
     funext b
@@ -1392,7 +1392,7 @@ private lemma outwardDirAt_norm_squared_contMDiffAt
           (b : M) (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
             (outwardDirAt (M := M) g α₀ b))) α₀ :=
     hg.clm_bundle_apply₂ hdir hdir
-  rw [Bundle.contMDiffAt_totalSpace] at happly
+  rw [Bundle.contMDiffAt_totalSpace_iff] at happly
   exact happly.2
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_norm_squared_pos_basepoint
@@ -1418,7 +1418,7 @@ theorem outwardNormalAt_section_contMDiffAt
   have hscale : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞ (fun b => (Real.sqrt (q b))⁻¹) α₀ :=
     hsqrt.inv₀ (ne_of_gt (Real.sqrt_pos.mpr hpos))
   have hdir := outwardDirAt_section_contMDiffAt (M := M) g α₀
-  rw [Bundle.contMDiffAt_totalSpace] at hdir ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hdir ⊢
   refine ⟨hdir.1, ?_⟩
   refine (hscale.smul hdir.2).congr_of_eventuallyEq ?_
   have hpos_nhds : ∀ᶠ b in 𝓝 α₀, 0 < q b :=

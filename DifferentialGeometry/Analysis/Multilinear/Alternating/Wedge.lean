@@ -64,14 +64,14 @@ theorem factorial_nsmul_wedge_product_eq_alternatization
   have hφ : ∀ a b, φ (a ⊗ₜ[𝕜] b) = f a b := fun _ _ => rfl
   have h_factor : (tensorProductMap g h f).toMultilinearMap =
       (φ.compMultilinearMap (MultilinearMap.domCoprod
-        ↑g.toAlternatingMap ↑h.toAlternatingMap)).domDomCongr finSumFinEquiv := by
+        g.toAlternatingMap.toMultilinearMap h.toAlternatingMap.toMultilinearMap)).domDomCongr finSumFinEquiv := by
     ext x; simp [tensorProductMap, MultilinearMap.domDomCongr_apply,
       LinearMap.compMultilinearMap_apply, MultilinearMap.domCoprod_apply, hφ]; rfl
   rw [h_factor, ContinuousAlternatingMap.alternatization_domDomCongr,
     LinearMap.compMultilinearMap_alternatization,
-    MultilinearMap.domCoprod_alternization_eq, Fintype.card_fin, Fintype.card_fin]
+    MultilinearMap.domCoprod_alternatization_eq, Fintype.card_fin, Fintype.card_fin]
   simp only [AlternatingMap.domDomCongr_apply, LinearMap.compAlternatingMap_apply,
-    AlternatingMap.smul_apply, map_nsmul]
+    _root_.smul_apply, map_nsmul]
   change _ = _ • φ ((g.toAlternatingMap.domCoprod h.toAlternatingMap) (v ∘ ⇑finSumFinEquiv))
   rw [show φ ((g.toAlternatingMap.domCoprod h.toAlternatingMap) (v ∘ ⇑finSumFinEquiv)) =
     (uncurrySum (f.compContinuousAlternatingMap₂ g h)) (v ∘ ⇑finSumFinEquiv) from

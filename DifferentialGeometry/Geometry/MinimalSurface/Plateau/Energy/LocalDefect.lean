@@ -210,7 +210,6 @@ private theorem integral_annular_energy_eq_sub
     filter_upwards [(measure_eq_zero_iff_ae_notMem).mp (Measure.addHaar_sphere volume b r)]
       with z hz
     have hne : dist z b ≠ r := by simpa only [mem_sphere] using hz
-    apply propext
     change (r ≤ dist z b ∧ dist z b ≤ R) ↔ (dist z b ≤ R ∧ ¬ dist z b ≤ r)
     constructor
     · rintro ⟨hr, hR⟩

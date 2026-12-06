@@ -35,8 +35,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Order.BourbakiWitt
@@ -80,7 +80,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     ∃ e : OpenPartialHomeomorph (ℝ × ℝ) E,
       (0 : ℝ × ℝ) ∈ e.source ∧ e 0 = p ∧ e.target ⊆ D ∧
       ∀ z ∈ e.source, f (e z) = f p + z.2 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L := fderiv ℝ f p
   have hLn : L.toLinearMap ≠ 0 := by
     intro h
@@ -94,7 +94,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     rw [Module.finrank_self]
     omega
   let k : L.ker ≃L[ℝ] ℝ := ContinuousLinearEquiv.ofFinrankEq hkdim
-  have hstrict : HasStrictFDerivAt f L p := hf.hasStrictFDerivAt (by norm_num)
+  have hstrict : HasStrictFDerivAt f L p := hf.hasStrictFDerivAt_fderiv (by norm_num)
   let φ₀ := hstrict.implicitToOpenPartialHomeomorphOfComplemented f L hLr hLk
   let φ := φ₀.restrOpen D hD
   have hpφ : p ∈ φ.source :=
@@ -383,7 +383,7 @@ theorem locallyPathConnectedSpace_level_of_fderiv_ne_zero
   rw [Filter.hasBasis_self]
   intro s hs
   obtain ⟨T, hTs, hT, hpT⟩ := _root_.mem_nhds_iff.mp hs
-  obtain ⟨U, hU, hUT⟩ := _root_.Topology.IsInducing.subtypeVal.isOpen_iff.mp hT
+  obtain ⟨U, hU, hUT⟩ := _root_.Topology.IsEmbedding.subtypeVal.isInducing.isOpen_iff.mp hT
   have hpU : (p : E) ∈ U := by
     have h := Set.ext_iff.mp hUT p
     exact h.mpr hpT

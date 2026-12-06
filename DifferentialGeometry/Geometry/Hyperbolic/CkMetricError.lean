@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Set.Pairwise.Chain
+public import Mathlib.Order.Preorder.PairwiseChain
 public import Mathlib.Dynamics.Ergodic.Action.Regular
 public import Mathlib.Dynamics.Ergodic.Conservative
 public import Mathlib.Geometry.Manifold.Submersion

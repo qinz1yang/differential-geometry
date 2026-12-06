@@ -10,8 +10,8 @@ import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Convex.ConvexSpace.Defs
 import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 import all Mathlib.Tactic.Linarith.Lemmas

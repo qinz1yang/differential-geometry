@@ -31,25 +31,27 @@ theorem integralFirstHomology_prod_decomposition
   let iX : C(X, X × Y) := ⟨fun p => (p, y), continuous_id.prodMk continuous_const⟩
   let iY : C(Y, X × Y) := ⟨fun q => (x, q), continuous_const.prodMk continuous_id⟩
   have hX (p : FundamentalGroup X x) :
-      FundamentalGroup.map iX x p = Path.Homotopic.prod p (1 : FundamentalGroup Y y) := by
+      FundamentalGroup.map iX x p = FundamentalGroup.fromPath
+        (Path.Homotopic.prod p.toPath (1 : FundamentalGroup Y y).toPath) := by
+    obtain ⟨p⟩ := p
     induction p using Path.Homotopic.Quotient.ind with
     | mk p => rfl
   have hY (q : FundamentalGroup Y y) :
-      FundamentalGroup.map iY y q = Path.Homotopic.prod (1 : FundamentalGroup X x) q := by
+      FundamentalGroup.map iY y q = FundamentalGroup.fromPath
+        (Path.Homotopic.prod (1 : FundamentalGroup X x).toPath q.toPath) := by
+    obtain ⟨q⟩ := q
     induction q using Path.Homotopic.Quotient.ind with
     | mk q => rfl
   have hdecomp (p : FundamentalGroup (X × Y) (x, y)) :
       FundamentalGroup.map iX x (FundamentalGroup.map ContinuousMap.fst (x, y) p) *
         FundamentalGroup.map iY y (FundamentalGroup.map ContinuousMap.snd (x, y) p) = p := by
-    change FundamentalGroup.map iX x (Path.Homotopic.projLeft p) *
-      FundamentalGroup.map iY y (Path.Homotopic.projRight p) = p
-    rw [hX, hY]
-    apply (fundamentalGroupProdEquiv x y).injective
-    rw [map_mul]
-    simp only [fundamentalGroupProdEquiv_apply, Path.Homotopic.projLeft_prod,
-      Path.Homotopic.projRight_prod, Prod.mk_mul_mk]
-    exact Prod.ext (@mul_one (FundamentalGroup X x) inferInstance (Path.Homotopic.projLeft p))
-      (@one_mul (FundamentalGroup Y y) inferInstance (Path.Homotopic.projRight p))
+    change FundamentalGroup.map iX x
+        (FundamentalGroup.fromPath (Path.Homotopic.projLeft p.toPath)) *
+      FundamentalGroup.map iY y
+        (FundamentalGroup.fromPath (Path.Homotopic.projRight p.toPath)) = p
+    rw [hX, hY, ← fundamentalGroupProdEquiv_symm_apply, ← fundamentalGroupProdEquiv_symm_apply,
+      ← map_mul, Prod.mk_mul_mk, mul_one, one_mul, ← fundamentalGroupProdEquiv_apply,
+      MulEquiv.symm_apply_apply]
   obtain ⟨p, hp⟩ := hurewiczOne_surjective (x, y) (Multiplicative.ofAdd a)
   have ha : (hurewiczOne (x, y) p).toAdd = a := congrArg Multiplicative.toAdd hp
   rw [← ha]

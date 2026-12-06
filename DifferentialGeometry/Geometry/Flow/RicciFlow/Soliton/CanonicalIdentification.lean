@@ -38,7 +38,7 @@ theorem metric_eq_canonicalMetricFamily_of_gradientRicciSoliton
     {t : ℝ} (ht : t ∈ Icc a b) (hscale : 0 < 1 - sigma * (t - a)) :
     S.base.metric t =
       canonicalMetricFamily (S.base.metric a) f sigma hcomplete hsol (t - a) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases ht.1.eq_or_lt with hat | hat
   · subst t
     simp only [sub_self, canonicalMetricFamily_zero]

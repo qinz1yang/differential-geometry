@@ -59,7 +59,7 @@ private theorem exists_regular_lower_graph_of_parabolic_lens
   let f : (ℝ × ℝ) → ℝ := fun p => ψ.symm (g (F p)) - ℓ
   have hf : ContinuousOn f (X \ V) :=
     (ψ.symm.continuous.comp_continuousOn (hg.continuousOn.comp F.continuous.continuousOn
-      (fun p hp => hFO (mem_image_of_mem F hp.1)))).sub continuousOn_const
+      (fun p hp => by exact hFO (mem_image_of_mem F hp.1)))).sub continuousOn_const
   have hfp : ∀ p ∈ X \ V, a < f p := by
     intro p hp
     have hh : ℓ + a < ψ.symm (g (F p)) := hψ.lt_iff_lt.mp (by

@@ -163,7 +163,7 @@ private theorem canonical_metric_frame_contMDiffOn
       (canonicalTimeDomain sigma ×ˢ u) := by
     intro q hq
     have h := happ q hq
-    rw [contMDiffWithinAt_totalSpace] at h
+    rw [contMDiffWithinAt_totalSpace_iff] at h
     exact h.2
   have hscale : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun q : Real × M => 1 - sigma * q.1)

@@ -70,7 +70,8 @@ theorem exists_good_gradientLike [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       rcases Nat.lt_or_ge (D.chart p hp).k 2 with hk | hk
       · have hkp : (D.chart p hp).k = 1 := by have := hk1 p hp; omega
         exact hA3 p hp q hq hkp hkq hfp _ ⟨y, hy, rfl⟩ t ht
-          (image_mono (fun z (hz : morseNorm n z < _) => hz.trans (hsz p hp).2.2.2) hmem)
+          (image_mono (s := {z | morseNorm n z < (D.chart p hp).r₀})
+            (fun z (hz : morseNorm n z < _) => hz.trans (hsz p hp).2.2.2) hmem)
       · have := hkidx q hq p hp (by omega)
         linarith
     have hT : 0 ≤ f ((D.chart q hq).χ y) - a := by linarith [hwS.1]
@@ -1036,7 +1037,7 @@ theorem exists_loop_of_level_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
       (tendsto_order.1 hd).2 0 hneg
     have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
         slope (fun s => f (D.flow s ((D.chart p hp).χ (y 0)))) 0 t < 0 :=
-      h1.filter_mono (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne')
+      h1.filter_mono (nhdsWithin_mono _ (s := Ioi 0) fun t (ht : 0 < t) => ht.ne')
     obtain ⟨s, hs, hs0⟩ := (h2.and self_mem_nhdsWithin).exists
     have hs0' : (0 : ℝ) < s := hs0
     rw [slope_def_field, sub_zero, GradientLikeStrip.flow_zero] at hs

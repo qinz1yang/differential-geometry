@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 public section
 

@@ -28,8 +28,8 @@ theorem riemannOp_pullbackMetricCross
     mfderiv I J Φ x (riemannOp (leviCivitaConnection (Diffeomorph.pullbackMetricCross g Φ)) x u v w) =
       riemannOp (leviCivitaConnection g) (Φ x) (mfderiv I J Φ x u) (mfderiv I J Φ x v)
         (mfderiv I J Φ x w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let e := Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
   have he (z : TangentSpace I x) : e z = mfderiv I J Φ x z :=
     congrArg (fun A : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) ↦ A z)

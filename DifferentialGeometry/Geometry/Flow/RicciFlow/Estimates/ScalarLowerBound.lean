@@ -55,7 +55,7 @@ theorem scalar_parabolic_inequality_of_isSolution
     (2 / (Module.finrank ℝ E : ℝ)) * S.scalar t x ^ 2 ≤
       parabolicOperatorWithDrift (I := I) (flowG (I := I) S) t
         (fun _ y => (0 : TangentSpace I y)) S.scalar t x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) (by decide)
   have hderiv := ((scalar_curvature_evolution (I := I) S hS
@@ -100,7 +100,7 @@ private theorem scalar_curvature_lower_bound_of_compactly_supported_cutoff
     ∀ t ∈ Icc 0 T, ∀ x,
       -((Module.finrank ℝ E : ℝ) / 2) * (1 + T * (δ + 2 * ε)) ≤
         t * (χ t x * S.scalar t x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) (by decide)
   have hn : 0 < (Module.finrank ℝ E : ℝ) :=
@@ -375,7 +375,7 @@ theorem scalar_ge_of_initial_scalar_ge_on_Ico
   have hn : n ≠ 0 := by
     dsimp only [n]
     exact_mod_cast NeZero.ne (Module.finrank ℝ E)
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) (by decide)
   intro t ht x

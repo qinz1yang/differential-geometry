@@ -104,7 +104,7 @@ private theorem setIntegral_halfSpace_fderiv_eq_neg_setIntegral_orthogonal : ∀
       (isometry_subtype_coe (s := (Lᗮ : Set (EuclideanSpace ℝ (Fin (n + 1))))))
     rw [Subtype.range_coe] at hmap
     have hPm : MeasurableSet (Lᗮ : Set (EuclideanSpace ℝ (Fin (n + 1)))) :=
-      Lᗮ.closed_of_finiteDimensional.measurableSet
+      Lᗮ.isClosed_of_finiteDimensional.measurableSet
     have hvol : (μHE[finrank ℝ Lᗮ] : Measure Lᗮ) = volume :=
       InnerProductSpace.euclideanHausdorffMeasure_eq_volume
     rw [hfinP] at hvol
@@ -244,7 +244,7 @@ private theorem exists_contDiff_uniform_approx_of_support_ball : ∀ (N : ℕ) (
   obtain ⟨ψ, hψt, hψcs, hψd, hψr, hψ0⟩ :=
     exists_contDiff_tsupport_subset (n := 1) (Metric.ball_mem_nhds (0 : EuclideanSpace ℝ (Fin N)) hεpos)
   have hψnn : ∀ t, 0 ≤ ψ t := fun t => (hψr (mem_range_self t)).1
-  have hc : 0 < ∫ t, ψ t := hψd.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hψcs
+  have hc : 0 < ∫ t, ψ t := hψd.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hψcs
     (fun t => hψnn t) (x := 0) (by rw [hψ0]; exact one_ne_zero)
   set κ : EuclideanSpace ℝ (Fin N) → ℝ := fun t => (∫ t, ψ t)⁻¹ * ψ t with hκdef
   have hκd : ContDiff ℝ 1 κ := contDiff_const.mul hψd
@@ -463,7 +463,7 @@ private theorem blowUp_gaussGreen_identity : ∀ (n : ℕ) (U E : Set (Euclidean
     have hT : ⇑e ⁻¹' T = (fun y ↦ y + -x) ⁻¹' ((fun z ↦ r⁻¹ • z) ⁻¹' T) := by
       ext y
       simp [he, blowUp, sub_eq_add_neg]
-    rw [e.map_apply, Measure.smul_apply, hT, measure_preimage_add_right,
+    rw [e.map_apply, smul_apply, hT, measure_preimage_add_right,
       Set.preimage_smul_inv₀ hr.ne', Measure.addHaar_smul, finrank_euclideanSpace_fin,
       abs_of_pos (pow_pos hr _), smul_eq_mul]
   have hres : ((volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))).restrict E).map e =
@@ -1039,10 +1039,12 @@ private theorem exists_open_exhaustion_closure_compact : ∀ (N : ℕ) (U : Set 
   refine ⟨fun i ↦ {y | ‖y‖ < (i : ℝ) ∧ (i : ℝ≥0∞)⁻¹ < Metric.infEDist y Uᶜ}, fun i ↦ ?_, ?_⟩
   · have hK : closure {y : EuclideanSpace ℝ (Fin N) | ‖y‖ < (i : ℝ) ∧ (i : ℝ≥0∞)⁻¹ < Metric.infEDist y Uᶜ} ⊆
         {y | ‖y‖ ≤ (i : ℝ) ∧ (i : ℝ≥0∞)⁻¹ ≤ Metric.infEDist y Uᶜ} :=
-      closure_minimal (fun y hy ↦ ⟨hy.1.le, hy.2.le⟩)
-        ((isClosed_le continuous_norm continuous_const).inter
+      closure_minimal (fun y hy ↦ ⟨hy.1.le, hy.2.le⟩) (by
+        rw [ofPred_and]
+        exact (isClosed_le continuous_norm continuous_const).inter
           (isClosed_le continuous_const Metric.continuous_infEDist))
-    refine ⟨(isOpen_lt continuous_norm continuous_const).inter
+    refine ⟨IsOpen.inter (s := {y : EuclideanSpace ℝ (Fin N) | ‖y‖ < (i : ℝ)})
+      (t := {y | (i : ℝ≥0∞)⁻¹ < Metric.infEDist y Uᶜ}) (isOpen_lt continuous_norm continuous_const)
       (isOpen_lt continuous_const Metric.continuous_infEDist), ?_, fun y hy ↦ hKU i y (hK hy).2⟩
     exact (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin N)) (i : ℝ)).of_isClosed_subset isClosed_closure
       fun y hy ↦ mem_closedBall_zero_iff.2 (hK hy).1
@@ -1202,7 +1204,7 @@ private theorem HasApproxTangentPlaneWithMultiplicity.tendsto_measure_closedBall
       ext y
       rw [mem_preimage, mem_closedBall_zero_iff, mem_closedBall_iff_norm, blowUp, norm_smul,
         norm_inv, Real.norm_eq_abs, abs_of_pos hr, inv_mul_le_iff₀ hr]
-    rw [Measure.smul_apply, Measure.map_apply (hη r) Metric.isClosed_closedBall.measurableSet,
+    rw [smul_apply, Measure.map_apply (hη r) Metric.isClosed_closedBall.measurableSet,
       hpre, smul_eq_mul, ENNReal.div_eq_inv_mul]
   have hfin : ∀ᶠ r in 𝓝[>] (0 : ℝ), ν r (Metric.closedBall 0 2) < ∞ := by
     filter_upwards [Ioo_mem_nhdsGT (half_pos hδ)] with r hr
@@ -1236,8 +1238,8 @@ private theorem HasApproximateTangentSpaceAt.tendsto_euclideanHausdorffMeasure_i
     rw [himage, Set.image_smul, Measure.euclideanHausdorffMeasure_smul₀ n (inv_ne_zero hr.ne'),
       (IsometryEquiv.subRight x).isometry.euclideanHausdorffMeasure_image, ENNReal.smul_def,
       smul_eq_mul, div_eq_mul_inv, mul_comm, ← ENNReal.ofReal_inv_of_pos (pow_pos hr n), ← inv_pow,
-      ENNReal.ofReal_pow (inv_nonneg.2 hr.le), ENNReal.coe_pow, ← enorm_eq_nnnorm,
-      Real.enorm_eq_ofReal (inv_nonneg.2 hr.le)]
+      ENNReal.ofReal_pow (inv_nonneg.2 hr.le), ENNReal.coe_pow, ← eNorm_eq_nnNorm,
+      Real.eNorm_eq_ofReal (inv_nonneg.2 hr.le)]
   have hpre : ∀ r : ℝ, 0 < r → ∀ R : ℝ,
       blowUp x r ⁻¹' Metric.closedBall 0 R = Metric.closedBall x (r * R) := by
     intro r hr R
@@ -1355,7 +1357,7 @@ private theorem volume_unitBall_mul_hausdorffMeasure_eq :
       volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1) * μH[(n : ℝ)] s = 2 ^ n * μHE[n] s := by
   intro n N s
   rw [← HausdorffMeasure.normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure n,
-    normalizedHausdorffMeasureReal, Measure.smul_apply, smul_eq_mul,
+    normalizedHausdorffMeasureReal, smul_apply, smul_eq_mul,
     volume_ball_zero_one_eq_realUnitBallVolume, ENNReal.rpow_natCast, ← mul_assoc,
     ENNReal.mul_div_cancel (pow_ne_zero _ two_ne_zero) (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)]
 
@@ -1502,7 +1504,7 @@ private theorem countablyRectifiable_and_eq_restrict_of_tangentPlane : ∀ (n �
         _ ≤ μ (closure (W i)) := measure_mono subset_closure
         _ < ∞ := hμK _ hWc hWsub
     · rw [Measure.restrict_apply' hWo.measurableSet]
-      exact measure_mono_null (fun y hy hyS ↦ hy.1 ⟨hyS, hy.2⟩) hμS
+      exact measure_mono_null (t := Sᶜ) (fun y hy hyS ↦ hy.1 ⟨hyS, hy.2⟩) hμS
     · obtain ⟨P, hP⟩ := htan x hx.1
       exact ⟨P, HasApproxTangentPlaneWithMultiplicity.restrict_of_isOpen n (n + ℓ) μ (W i) x P 1 hWo
         hx.2 hP⟩

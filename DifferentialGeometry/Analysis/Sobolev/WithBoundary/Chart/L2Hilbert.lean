@@ -1006,7 +1006,7 @@ lemma wkpChartL2_seminormedSpace_core
       ‖c‖ * (wkpNormChartL2 (n := n) (M := M) k (wkpChartL2Fun u)).toReal
     rw [wkpChartL2Fun_smul]
     rw [wkpNormChartL2_const_smul (n := n) (M := M) c hu_mem]
-    rw [ENNReal.toReal_mul, toReal_enorm]
+    rw [ENNReal.toReal_mul, toReal_eNorm]
   norm_triangle u v := by
     have hu_mem := wkpChartL2Fun_memWkpChart u
     have hv_mem := wkpChartL2Fun_memWkpChart v
@@ -1044,7 +1044,7 @@ instance instNormedSpaceRealWkpChartL2
       ‖c‖ * (wkpNormChartL2 (n := n) (M := M) k (wkpChartL2Fun u)).toReal
     rw [wkpChartL2Fun_smul]
     rw [wkpNormChartL2_const_smul (n := n) (M := M) c hu_mem]
-    rw [ENNReal.toReal_mul, toReal_enorm]
+    rw [ENNReal.toReal_mul, toReal_eNorm]
 
 def WkpChartL2Quot
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]

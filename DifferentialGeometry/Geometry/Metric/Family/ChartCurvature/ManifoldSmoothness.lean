@@ -63,9 +63,9 @@ theorem chartInvGramMatrix_jointContMDiffOn
   have hA : ContMDiffOn (I.prod 𝓘(ℝ))
       𝓘(ℝ, (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)) ∞ A
       ((chartAt H α).source ×ˢ D.regular) := by
-    apply contMDiffOn_pi_space.mpr
+    apply contMDiffOn_pi_module_iff.mpr
     intro k
-    apply contMDiffOn_pi_space.mpr
+    apply contMDiffOn_pi_module_iff.mpr
     intro l
     exact (chartGramMatrix_joint_contMDiffOn g_fam D.regular
       (hG.metricCLMSection_contMDiffOn Subset.rfl) α k l).comp
@@ -208,7 +208,7 @@ theorem contDiffOn_two_metric_inner_variation_field
         (S.base.metric (T - q.1)).inner (f u q.2)
           (lVelocity (I := I) (fun v : Real => f v q.2) u)
           (lVelocity (I := I) (fun v : Real => f v q.2) u)) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     convert htotal.2 using 1 ; rfl
   have hcd : ContDiffAt Real 2
       (fun q : Real × Real =>

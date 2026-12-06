@@ -179,7 +179,7 @@ theorem modelDeriv_eq_coordDeriv0SAt {s : ℕ}
       modelWithCornersSelf_coe, Function.id_def]
   have hα_model := by
     have h := α.contMDiff x₀
-    rw [contMDiffAt_section] at h
+    rw [contMDiffAt_section_iff] at h
     simpa [tensor0SModelAt, Tensor0SModel] using h
   have hsymm :
       ContMDiffWithinAt 𝓘(𝕜, E) I (∞ : WithTop ℕ∞)

@@ -305,12 +305,12 @@ theorem ofReal_abs_sub_le_riemannianEDistOf
     have hint : MeasureTheory.IntegrableOn (deriv fun s : ℝ => f (γ s))
         (Set.Ioo (0 : ℝ) 1) := by
       refine ⟨(measurable_deriv (fun s : ℝ => f (γ s))).aestronglyMeasurable.restrict, ?_⟩
-      rw [MeasureTheory.hasFiniteIntegral_iff_enorm]
+      rw [MeasureTheory.hasFiniteIntegral_iff_eNorm]
       calc ∫⁻ t in Set.Ioo (0 : ℝ) 1, ‖deriv (fun s : ℝ => f (γ s)) t‖ₑ
           = ∫⁻ t in Set.Ioo (0 : ℝ) 1,
               ENNReal.ofReal |deriv (fun s : ℝ => f (γ s)) t| := by
             refine MeasureTheory.lintegral_congr fun t => ?_
-            rw [Real.enorm_eq_ofReal_abs]
+            rw [Real.eNorm_eq_ofReal_abs]
         _ ≤ pathELength I γ 0 1 := hbdd
         _ < ⊤ := hLtop.lt_top
     have hIint : IntervalIntegrable (deriv fun s : ℝ => f (γ s)) MeasureTheory.volume 0 1 := by

@@ -37,7 +37,7 @@ private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem scalar_monotoneOn {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (x : F.M) :
     MonotoneOn (fun t : ℝ => F.S.scalar t x) (Iic 0) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := hF.notFlat
     exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric t) y (by norm_num : 0 < 4)
@@ -83,7 +83,7 @@ theorem metric_inner_le_exp_scalar_bound {kappa : ℝ}
     (x : F.M) (hC : F.S.scalar b x ≤ C) (v : TangentSpace I x) :
     (F.S.base.metric a).inner x v v ≤
       Real.exp (C * (b - a)) * (F.S.base.metric b).inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hslab : Icc a b ⊆ D.carrier := by
     intro t ht
     simpa only [hF.carrier_eq, mem_Iic] using ht.2.trans hb

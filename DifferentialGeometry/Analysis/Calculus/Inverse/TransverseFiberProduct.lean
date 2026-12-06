@@ -62,14 +62,14 @@ theorem exists_local_transverse_fiber_curve
       (∀ t ∈ Set.Ioo (-r) r,
         deriv (fun s : ℝ => (c s).1) t ≠ 0 ∧
         deriv (fun s : ℝ => (c s).2) t ≠ 0) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨A₀, hA₀, ha₀, hA₀A, hiA₀⟩ := exists_open_injective_fderiv hA ha hf hfi
   obtain ⟨B₀, hB₀, hb₀, hB₀B, hiB₀⟩ := exists_open_injective_fderiv hB hb hg hgi
   let H : E × F → G := fun z => f z.1 - g z.2
   let L : E × F →L[ℝ] G := (fderiv ℝ f a).coprod (-(fderiv ℝ g b))
   have hH : ContDiffOn ℝ ∞ H (A₀ ×ˢ B₀) :=
-    ((hf.mono hA₀A).comp contDiffOn_fst (fun _ hz => hz.1)).sub
+    ((hf.mono hA₀A).comp contDiffOn_fst Set.mapsTo_fst_prod).sub
       ((hg.mono hB₀B).comp contDiffOn_snd (fun _ hz => hz.2))
   have hL : HasFDerivAt H L (a, b) := by
     have hLeq : L = (fderiv ℝ f a).comp (ContinuousLinearMap.fst ℝ E F) -
@@ -240,7 +240,7 @@ theorem DifferentialGeometry.Analysis.surjective_coprod_graphs_of_ne
     change ℓ₁ w - ℓ₂ w = 0 at hw
     exact sub_eq_zero.mp hw
   have hsurj : Function.Surjective (ℓ₁ - ℓ₂) :=
-    surjective_of_nonzero_of_finrank_eq_one (K := ℝ) (A := ℝ)
+    surjective_of_ne_zero_of_finrank_eq_one (K := ℝ) (A := ℝ)
       (f := (ℓ₁ - ℓ₂).toLinearMap) (by simp) hnonzero
   intro v
   obtain ⟨w, t, hv⟩ := hspan v

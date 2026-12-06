@@ -229,7 +229,7 @@ private lemma exists_measurable_norming :
     refine cauchySeq_of_le_geometric (1 / 2 : ℝ) 3 (by norm_num) (fun n => ?_)
     simpa only [mul_comm] using hstep n x
   have hlim : ∀ x, ∃ y, Tendsto (fun n => c n x) atTop (𝓝 y) := by
-    let : CompleteSpace (StrongDual ℂ H) := FiniteDimensional.complete ℂ (StrongDual ℂ H)
+    let : CompleteSpace (StrongDual ℂ H) := FiniteDimensional.completeSpace ℂ (StrongDual ℂ H)
     exact fun x => cauchySeq_tendsto_of_complete (hcauchy x)
   let g : H → StrongDual ℂ H := fun x => Classical.choose (hlim x)
   have hglim : ∀ x, Tendsto (fun n => c n x) atTop (𝓝 (g x)) :=

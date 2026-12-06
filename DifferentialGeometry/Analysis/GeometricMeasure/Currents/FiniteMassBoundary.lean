@@ -7,6 +7,9 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 public section
 
@@ -1493,7 +1496,7 @@ theorem CurrentOn.IsLatticeChain.boundary_isIntegerMultiplicity :
       rw [← hM] at hmem
       exact hmem
     have hLmeas : MeasurableSet ((L : Set (EuclideanSpace ℝ (Fin P))) ∩ ball 0 R) :=
-      (L.closed_of_finiteDimensional.measurableSet).inter measurableSet_ball
+      (L.isClosed_of_finiteDimensional.measurableSet).inter measurableSet_ball
     have key : ∀ r : ℝ, 0 < r → r * R ≤ δ →
         ∫ y in blowUp x r '' M,
             f y * θ (x + r • y) ∂(μHE[d] : Measure (EuclideanSpace ℝ (Fin P))) =
@@ -2253,7 +2256,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
       fun τ hτ => ?_⟩
     · have := congrArg (fun f => f v) (AlternatingMap.eq_smul_basis_det
         (EuclideanSpace.basisFun (Fin (m + 1)) ℝ).toBasis α.toAlternatingMap)
-      simp only [AlternatingMap.smul_apply, ContinuousAlternatingMap.coe_toAlternatingMap,
+      simp only [smul_apply, ContinuousAlternatingMap.coe_toAlternatingMap,
         smul_eq_mul, hb] at this
       rw [hdet]; exact this
     · rw [hdet, ← hb, Module.Basis.det_self]
@@ -2406,7 +2409,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
               rw [hψ0, indicator_of_notMem (fun h => hxUW ⟨hAU h, hKW (hAK h)⟩)]; simp
         · have hνS : ν ((U ∩ W) \ F) = ∫⁻ x in (U ∩ W) \ F, ‖w x‖ₑ := by
             rw [withDensity_apply _ hSm, Measure.restrict_restrict hSm,
-              inter_eq_left.2 (fun x hx => hWL hx.1.2)]
+              inter_eq_left.2 (fun x hx => by exact hWL hx.1.2)]
           have hle : ν ((U ∩ W) \ F) < ENNReal.ofReal (2 * ε) := by
             calc ν ((U ∩ W) \ F) ≤ ν ((U \ A) ∪ (A \ F)) := by
                   apply measure_mono
@@ -2417,7 +2420,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
               _ ≤ ν (U \ A) + ν (A \ F) := measure_union_le _ _
               _ < ENNReal.ofReal ε + ENNReal.ofReal ε := ENNReal.add_lt_add hνU hνF
               _ = ENNReal.ofReal (2 * ε) := by rw [← ENNReal.ofReal_add hε.le hε.le]; ring_nf
-          have h1 := integral_norm_eq_lintegral_enorm (μ := volume.restrict ((U ∩ W) \ F))
+          have h1 := integral_norm_eq_lintegral_eNorm (μ := volume.restrict ((U ∩ W) \ F))
             hw.aestronglyMeasurable
           simp only [Real.norm_eq_abs] at h1
           rw [h1, ← hνS]
@@ -2433,13 +2436,13 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
         by_cases hxK : x ∈ K
         · rw [indicator_of_mem hxK]
           rcases lt_trichotomy (w x) 0 with h | h | h
-          · rw [indicator_of_notMem (fun hx => absurd hx.2 (not_lt.2 h.le)),
+          · rw [indicator_of_notMem (fun hx => by exact absurd hx.2 (not_lt.2 h.le)),
               indicator_of_mem (show x ∈ K ∩ {x | w x < 0} from ⟨hxK, h⟩), abs_of_neg h]; simp
           · rw [h]; simp
           · rw [indicator_of_mem (show x ∈ K ∩ {x | 0 < w x} from ⟨hxK, h⟩),
-              indicator_of_notMem (fun hx => absurd hx.2 (not_lt.2 h.le)), abs_of_pos h]; simp
-        · rw [indicator_of_notMem hxK, indicator_of_notMem (fun hx => hxK hx.1),
-            indicator_of_notMem (fun hx => hxK hx.1)]; simp
+              indicator_of_notMem (fun hx => by exact absurd hx.2 (not_lt.2 h.le)), abs_of_pos h]; simp
+        · rw [indicator_of_notMem hxK, indicator_of_notMem (fun hx => by exact hxK hx.1),
+            indicator_of_notMem (fun hx => by exact hxK hx.1)]; simp
       have hIK : ∫ x in K, |w x| ≤ c := by
         apply le_of_forall_pos_le_add
         intro ε hε
@@ -2503,7 +2506,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
             (K ∩ {x | w x < 0}).indicator 1 x) := by
           simp_rw [hId]; rw [integral_indicator hK.measurableSet]
         linarith only [hK_eq, e1, m, e2, hH, hSAe, hSBe]
-      rw [← ofReal_integral_norm_eq_lintegral_enorm hwK]
+      rw [← ofReal_integral_norm_eq_lintegral_eNorm hwK]
       exact ENNReal.ofReal_le_ofReal (by simpa [Real.norm_eq_abs] using hIK)
     rw [← setLIntegral_univ, ← iUnion_closedBall_nat (0 : EuclideanSpace ℝ (Fin (m + 1))),
       ← withDensity_apply _ (MeasurableSet.iUnion fun _ => measurableSet_closedBall),
@@ -2799,7 +2802,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
           _ ≤ ∫⁻ x in {x | (bz : ℝ) ≤ u x} ∩ H z, ‖u x - a‖ₑ :=
             setLIntegral_mono' (hfm bz) fun x hx => by
               have hx1 : (bz : ℝ) ≤ u x := hx.1
-              rw [Real.enorm_eq_ofReal_abs]
+              rw [Real.eNorm_eq_ofReal_abs]
               exact ENNReal.ofReal_le_ofReal (abs_le_abs (by linarith) (by linarith))
           _ ≤ ∫⁻ x in H z, ‖u x - a‖ₑ := lintegral_mono_set inter_subset_right
       · have hD : ENNReal.ofReal (ρ ^ (m + 1) / 2) ≤
@@ -2823,7 +2826,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
               have hle : u x ≤ bz := by
                 rw [hk] at hlt ⊢
                 exact_mod_cast Int.lt_add_one_iff.1 (by exact_mod_cast hlt)
-              rw [Real.enorm_eq_ofReal_abs, abs_sub_comm, abs_sub_comm (u x)]
+              rw [Real.eNorm_eq_ofReal_abs, abs_sub_comm, abs_sub_comm (u x)]
               exact ENNReal.ofReal_le_ofReal (abs_le_abs (by linarith) (by linarith))
           _ ≤ ∫⁻ x in H z, ‖u x - a‖ₑ := lintegral_mono_set sdiff_subset
     choose b hb using hmed
@@ -2860,10 +2863,10 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
               (∫⁻ x in H z, ‖u x - u y‖ₑ) + ENNReal.ofReal (ρ ^ (m + 1)) * ‖u y - b z‖ₑ := by
             calc ∫⁻ x in H z, ‖u x - b z‖ₑ ≤ ∫⁻ x in H z, (‖u x - u y‖ₑ + ‖u y - b z‖ₑ) :=
                   lintegral_mono fun x => by
-                    simpa only [sub_add_sub_cancel] using enorm_add_le (u x - u y) (u y - b z)
+                    simpa only [sub_add_sub_cancel] using eNorm_add_le (u x - u y) (u y - b z)
               _ = _ := by rw [lintegral_add_right _ measurable_const, setLIntegral_const, hHv, mul_comm]
           have h2 : ENNReal.ofReal (ρ ^ (m + 1)) * ‖u y - b z‖ₑ ≤ 2 * ∫⁻ x in H z, ‖u x - u y‖ₑ := by
-            rw [mul_comm, Real.enorm_eq_ofReal_abs, abs_sub_comm]; exact hb z (u y)
+            rw [mul_comm, Real.eNorm_eq_ofReal_abs, abs_sub_comm]; exact hb z (u y)
           calc ∫⁻ x in H z, ‖u x - b z‖ₑ
               ≤ (∫⁻ x in H z, ‖u x - u y‖ₑ) + 2 * ∫⁻ x in H z, ‖u x - u y‖ₑ :=
                 h1.trans (add_le_add le_rfl h2)
@@ -2875,7 +2878,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
           _ = 3 * ∫⁻ y in H z, ∫⁻ h in Q, ‖u (y + h) - u y‖ₑ := lintegral_const_mul' _ _ (by norm_num)
       have hswap : ∫⁻ y, ∫⁻ h in Q, ‖u (y + h) - u y‖ₑ = ∫⁻ h in Q, ∫⁻ y, ‖u (y + h) - u y‖ₑ :=
         lintegral_lintegral_swap (((hu_meas.comp measurable_add).sub
-          (hu_meas.comp measurable_fst)).enorm.aemeasurable)
+          (hu_meas.comp measurable_fst)).eNorm.aemeasurable)
       have hQb : ∫⁻ h in Q, ∫⁻ y, ‖u (y + h) - u y‖ₑ ≤
           ENNReal.ofReal (Real.sqrt ((m : ℝ) + 1) * ρ * Mb) * ENNReal.ofReal ((2 * ρ) ^ (m + 1)) := by
         rw [← hQv, ← setLIntegral_const]
@@ -2884,7 +2887,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
       have hne : ENNReal.ofReal (ρ ^ (m + 1)) ≠ 0 := (ENNReal.ofReal_pos.2 (by positivity)).ne'
       rw [← ENNReal.mul_le_mul_iff_right hne ENNReal.ofReal_ne_top, ← ENNReal.tsum_mul_left]
       calc ∑' z, ENNReal.ofReal (ρ ^ (m + 1)) * ∫⁻ x in H z, ‖u x - b z‖ₑ
-          ≤ ∑' z, 3 * ∫⁻ y in H z, ∫⁻ h in Q, ‖u (y + h) - u y‖ₑ := ENNReal.tsum_le_tsum hPM
+          ≤ ∑' z, 3 * ∫⁻ y in H z, ∫⁻ h in Q, ‖u (y + h) - u y‖ₑ := tsum_le_tsum hPM
         _ = 3 * ∫⁻ y, ∫⁻ h in Q, ‖u (y + h) - u y‖ₑ := by rw [ENNReal.tsum_mul_left, hpart]
         _ ≤ 3 * (ENNReal.ofReal (Real.sqrt ((m : ℝ) + 1) * ρ * Mb) *
             ENNReal.ofReal ((2 * ρ) ^ (m + 1))) := by rw [hswap]; gcongr
@@ -3016,7 +3019,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
       rw [integral_const_mul]
       refine mul_le_mul_of_nonneg_left ?_ hc0
       have h2 : ∫ x, |u x - v x| = (∫⁻ x, ‖u x - v x‖ₑ).toReal := by
-        rw [← integral_norm_eq_lintegral_enorm huv.aestronglyMeasurable]
+        rw [← integral_norm_eq_lintegral_eNorm huv.aestronglyMeasurable]
         simp only [Real.norm_eq_abs]
       rw [h2]
       refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
@@ -3059,27 +3062,27 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
           _ ≤ ∫⁻ x in H z, (‖u x - b z‖ₑ + ‖u (x + ρ • EuclideanSpace.single i (1 : ℝ)) - u x‖ₑ +
               ‖u (x + ρ • EuclideanSpace.single i (1 : ℝ)) - b (z + Pi.single i 1)‖ₑ) :=
               lintegral_mono fun x => by
-                rw [← Real.enorm_eq_ofReal_abs, ← edist_eq_enorm_sub, ← edist_eq_enorm_sub,
-                  ← edist_eq_enorm_sub, ← edist_eq_enorm_sub, edist_comm (u x),
+                rw [← Real.eNorm_eq_ofReal_abs, ← eDist_eq_eNorm_sub, ← eDist_eq_eNorm_sub,
+                  ← eDist_eq_eNorm_sub, ← eDist_eq_eNorm_sub, edist_comm (u x),
                   edist_comm (u (x + ρ • EuclideanSpace.single i (1 : ℝ)))]
                 exact edist_triangle4 _ _ _ _
           _ = _ := by
               have hm1 : Measurable fun x : EuclideanSpace ℝ (Fin (m + 1)) =>
                   ‖u (x + ρ • EuclideanSpace.single i (1 : ℝ)) - (b (z + Pi.single i 1) : ℝ)‖ₑ :=
-                ((hu_meas.comp (measurable_add_const _)).sub_const _).enorm
+                ((hu_meas.comp (measurable_add_const _)).sub_const _).eNorm
               have hm2 : Measurable fun x : EuclideanSpace ℝ (Fin (m + 1)) =>
                   ‖u (x + ρ • EuclideanSpace.single i (1 : ℝ)) - u x‖ₑ :=
-                ((hu_meas.comp (measurable_add_const _)).sub hu_meas).enorm
+                ((hu_meas.comp (measurable_add_const _)).sub hu_meas).eNorm
               rw [lintegral_add_right _ hm1, lintegral_add_right _ hm2]
       calc ∑' z, ENNReal.ofReal (|(b z : ℝ) - b (z + Pi.single i 1)| * ρ ^ (m + 1))
           ≤ ∑' z, ((∫⁻ x in H z, ‖u x - b z‖ₑ) + (∫⁻ x in H z,
             ‖u (x + ρ • EuclideanSpace.single i (1 : ℝ)) - u x‖ₑ) +
             ∫⁻ y in H (z + Pi.single i 1), ‖u y - b (z + Pi.single i 1)‖ₑ) :=
-            ENNReal.tsum_le_tsum hz
+            tsum_le_tsum hz
         _ = (∑' z, ∫⁻ x in H z, ‖u x - b z‖ₑ) + (∑' z, ∫⁻ x in H z,
             ‖u (x + ρ • EuclideanSpace.single i (1 : ℝ)) - u x‖ₑ) +
             ∑' z, ∫⁻ y in H (z + Pi.single i 1), ‖u y - b (z + Pi.single i 1)‖ₑ := by
-            rw [ENNReal.tsum_add, ENNReal.tsum_add]
+            rw [tsum_add, tsum_add]
         _ ≤ ENNReal.ofReal (3 * 2 ^ (m + 1) * Real.sqrt ((m : ℝ) + 1) * ρ * Mb) +
             ENNReal.ofReal (ρ * Mb) +
             ENNReal.ofReal (3 * 2 ^ (m + 1) * Real.sqrt ((m : ℝ) + 1) * ρ * Mb) := by
@@ -3208,7 +3211,7 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
                 ENNReal.ofReal (ρ * (|(b (w - e) : ℝ) - b w| * ρ ^ m))
               ≤ ∑' w, ENNReal.ofReal (|(b (w - e) : ℝ) - b w| * ρ ^ (m + 1)) := by
                 refine le_trans (le_of_eq (Finset.sum_congr rfl fun w _ => by ring_nf))
-                  (ENNReal.sum_le_tsum _)
+                  (sum_le_tsum _)
             _ = ∑' z, ENNReal.ofReal (|(b z : ℝ) - b (z + e)| * ρ ^ (m + 1)) := by
                 rw [← (Equiv.addRight e).tsum_eq]
                 simp only [Equiv.coe_addRight, add_sub_cancel_right]

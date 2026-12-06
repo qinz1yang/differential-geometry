@@ -111,7 +111,7 @@ theorem exists_small_compact_extension_of_zero_derivative
     change ‖x‖ ≤ a / 2 at hn
     linarith
   have hflip : LipschitzOnWith δ f (closedBall 0 r) :=
-    (convex_closedBall (0 : E) (r : ℝ)).lipschitzOnWith_of_nnnorm_fderiv_le
+    (convex_closedBall (0 : E) (r : ℝ)).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun x hx ↦ (hf.contDiffAt (hU.mem_nhds (hball x hx).1)).differentiableAt (by simp))
       (fun x hx ↦ (hball x hx).2.le)
   let ψ : E → ℝ := fun x ↦ b ((r : ℝ)⁻¹ • x)

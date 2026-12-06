@@ -49,9 +49,9 @@ import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.Immersion
@@ -866,8 +866,8 @@ theorem isImmersion_mobiusEmbed :
   have : FiniteDimensional ℝ hg0.complement :=
     FiniteDimensional.of_injective (hg0.equiv.toLinearMap.comp (LinearMap.inr ℝ _ _))
       (hg0.equiv.injective.comp LinearMap.inr_injective)
-  have : CompleteSpace hf0.complement := FiniteDimensional.complete ℝ _
-  have : CompleteSpace hg0.complement := FiniteDimensional.complete ℝ _
+  have : CompleteSpace hf0.complement := FiniteDimensional.completeSpace ℝ _
+  have : CompleteSpace hg0.complement := FiniteDimensional.completeSpace ℝ _
   exact (hf0.isImmersionAtOfComplement_complement.comp_of_isInteriorPoint_map
     hg0.isImmersionAtOfComplement_complement (by simp)
     (BoundarylessManifold.isInteriorPoint (I := 𝓘(ℝ, ℝ × ℝ)))).isImmersionAt

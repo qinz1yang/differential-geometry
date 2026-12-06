@@ -48,7 +48,7 @@ def metricLoweredConnectionDifferenceCovector (g₀ g₁ : SmoothRiemannianMetri
         fin_cases i <;>
           simp only [Fin.reduceFinMk, Fin.isValue, Function.update_self, ne_eq,
             Function.update_of_ne, h01, h02, h10, h12, h20, h21, not_false_eq_true,
-            map_smul, smul_apply]
+            map_smul, smul_apply, RingHom.id_apply]
       cont := by
         have hconn : Continuous (fun m : Fin 3 → TangentSpace I x =>
             RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) :=
@@ -84,7 +84,7 @@ private lemma metricLoweredConnectionDifference_scalar_contMDiffAt (g₀ g₁ : 
     (ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
       g₀.contMDiff.contMDiffOn hconn.contMDiffOn V2.contMDiff.contMDiffOn x₀
       (mem_univ x₀)).contMDiffAt univ_mem
-  rw [Bundle.contMDiffAt_totalSpace] at h_total
+  rw [Bundle.contMDiffAt_totalSpace_iff] at h_total
   exact h_total.2
 
 omit [CompactSpace M] [I.Boundaryless] in

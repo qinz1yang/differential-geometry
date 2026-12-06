@@ -214,7 +214,7 @@ private theorem principal_ae_sub_nnnorm_le :
       ‖AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t) -
         AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a0 t)‖ ≤
           ((principalCoefficientConstant g * ‖a - a0‖₊ : ℝ≥0) : ℝ) := by
-  simpa only [NNReal.coe_mul, coe_nnnorm] using principal_ae_sub_norm_le (ι := ι) g a a0
+  simpa only [NNReal.coe_mul, coe_nnNorm] using principal_ae_sub_norm_le (ι := ι) g a a0
 
 private abbrev parameterPrincipalResidualNormBound :=
   by
@@ -253,7 +253,7 @@ private theorem parameter_residual_sub_norm_le :
       (principalCoefficientConstant g : ℝ) * ‖a - a0‖ * (1 + T) +
         Real.sqrt (1 + T) * ((driftCoefficientConstant g : ℝ) * ‖b - b0‖) := by
   with_reducible_and_instances
-    simpa only [NNReal.coe_mul, coe_nnnorm] using
+    simpa only [NNReal.coe_mul, coe_nnNorm] using
       parameterResidualCoefficientNormBound g hT a a0 b b0 C C0 hC hC0
 
 end ParameterBound
@@ -309,7 +309,7 @@ private theorem parameter_residual_tendsto :
       (𝓝 (parameterResidualL g hT a0 b0 C0 hC0)) := by
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   with_reducible_and_instances
-    try change Tendsto (fun x => parameterResidualDifferenceNorm (ι := ι) (T := T)
+    change Tendsto (fun x => parameterResidualDifferenceNorm (ι := ι) (T := T)
       g hT (a x) a0 (b x) b0 (C x) C0 (hC x) hC0) l (𝓝 0)
   with_reducible_and_instances
     exact squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)

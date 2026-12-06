@@ -287,7 +287,7 @@ theorem norm_apply_le_integral_norm_vectorFunctionalEnvelopeMeasure
     ‖L ω‖ ≤ ∫ x, ‖ω x‖ ∂vectorFunctionalEnvelopeMeasure L hL := by
   let f : C_c(X, ℝ≥0) :=
     { toFun := fun x => ‖ω x‖₊
-      continuous_toFun := ω.continuous.nnnorm
+      continuous_toFun := ω.continuous.nnNorm
       hasCompactSupport' := ω.hasCompactSupport.comp_left (by simp) }
   exact abs_apply_le_integral_vectorFunctionalEnvelopeMeasure L hL f ω (fun _ => le_rfl)
 

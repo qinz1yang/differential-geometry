@@ -61,7 +61,7 @@ private theorem eilenberg_fixed_scale_majorant
   obtain ⟨hEC, hlt⟩ := iInf_lt_iff.1 hlt
   obtain ⟨hCr, hlt⟩ := iInf_lt_iff.1 hlt
   have hsum : ∑' l, ediam (C l ∩ E) ^ ((m : ℝ) + k) ≤ μH[(m : ℝ) + k] E + ε := by
-    refine le_trans (ENNReal.tsum_le_tsum fun l ↦ ?_) hlt.le
+    refine le_trans (tsum_le_tsum fun l ↦ ?_) hlt.le
     rcases (C l ∩ E).eq_empty_or_nonempty with h | h
     · rw [h, Metric.ediam_empty, ENNReal.zero_rpow_of_pos hs]
       exact zero_le
@@ -96,7 +96,7 @@ private theorem eilenberg_fixed_scale_majorant
       _ = ∑' l, realUnitBallVolume k / 2 ^ k *
           ⨆ (_ : (C l ∩ E ∩ f ⁻¹' {y}).Nonempty), ediam (C l ∩ E ∩ f ⁻¹' {y}) ^ k :=
           ENNReal.tsum_mul_left.symm
-      _ ≤ _ := ENNReal.tsum_le_tsum fun l ↦ ?_
+      _ ≤ _ := tsum_le_tsum fun l ↦ ?_
     rcases (C l ∩ E ∩ f ⁻¹' {y}).eq_empty_or_nonempty with h | h
     · simp [h]
     · have hy : y ∈ closure (f '' (C l ∩ E)) := by
@@ -109,7 +109,7 @@ private theorem eilenberg_fixed_scale_majorant
       (measurable_const.indicator isClosed_closure.measurableSet).aemeasurable]
     calc _ ≤ ∑' l, realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
           (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) * ediam (C l ∩ E) ^ ((m : ℝ) + k) := by
-          refine ENNReal.tsum_le_tsum fun l ↦ ?_
+          refine tsum_le_tsum fun l ↦ ?_
           rw [lintegral_indicator_const isClosed_closure.measurableSet, ← hexp]
           gcongr
           exact volume_closure_image_le_of_lipschitzOn m (C l ∩ E) f (hf.mono inter_subset_right)
@@ -238,8 +238,8 @@ private theorem hausdorffMeasure_compact_eq_iSup_open_content
             (fun i _ => ⟨isOpen_thickening, hOdiam i⟩) (iInf_le_of_le hI le_rfl)))
       _ ≤ ∑ i ∈ I, ((⨆ _ : (C i).Nonempty, ediam (C i) ^ k) + e i) :=
           Finset.sum_le_sum fun i _ => hcost i
-      _ ≤ ∑' i, ((⨆ _ : (C i).Nonempty, ediam (C i) ^ k) + e i) := ENNReal.sum_le_tsum I
-      _ = (∑' i, ⨆ _ : (C i).Nonempty, ediam (C i) ^ k) + ∑' i, e i := ENNReal.tsum_add
+      _ ≤ ∑' i, ((⨆ _ : (C i).Nonempty, ediam (C i) ^ k) + e i) := sum_le_tsum I
+      _ = (∑' i, ⨆ _ : (C i).Nonempty, ediam (C i) ^ k) + ∑' i, e i := tsum_add
       _ ≤ ((⨅ (t : ℕ → Set X) (_ : F ⊆ ⋃ n, t n) (_ : ∀ n, ediam (t n) ≤ δ / 2),
             ∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ k) + ε / 2) + ε / 2 :=
           add_le_add hCsum.le hesum.le
@@ -292,7 +292,7 @@ theorem measurable_normalizedHausdorffMeasureReal_fiber_of_isCompact
     simp_rw [fun y ↦ hausdorffMeasure_compact_eq_iSup_open_content hk (hfib y)]
     exact Measurable.iSup fun n ↦
       (upperSemicontinuous_fiber_open_content m k _ hQ hf).measurable
-  simp only [normalizedHausdorffMeasureReal, Measure.smul_apply, smul_eq_mul]
+  simp only [normalizedHausdorffMeasureReal, smul_apply, smul_eq_mul]
   exact hμ.const_mul _
 
 private theorem exists_compact_exhaustion_nullMeasurable
@@ -340,7 +340,7 @@ private theorem eilenberg_covering_majorant
   have hs : (0 : ℝ) ≤ m + k := add_nonneg (Nat.cast_nonneg m) hk.le
   have hnorm (s : ℝ) (S : Set X) : normalizedHausdorffMeasureReal s S =
       realUnitBallVolume s / 2 ^ s * μH[s] S := by
-    rw [normalizedHausdorffMeasureReal, Measure.smul_apply, smul_eq_mul]
+    rw [normalizedHausdorffMeasureReal, smul_apply, smul_eq_mul]
   have hω₀ : realUnitBallVolume (m + k) ≠ 0 := (realUnitBallVolume_pos hs).ne'
   have hω : realUnitBallVolume (m + k) ≠ ⊤ := realUnitBallVolume_ne_top _
   have h2₀ : (2 : ℝ≥0∞) ^ ((m : ℝ) + k) ≠ 0 := (ENNReal.rpow_pos (by norm_num) (by norm_num)).ne'

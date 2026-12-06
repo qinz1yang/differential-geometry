@@ -481,7 +481,7 @@ theorem lMinDomain_slice_eq_univ_of_redVolume_eq_one
       simpa only [heq] using h
     obtain ⟨K, hK⟩ := hRm sigma (htau.trans hsigma) hreg
     exact lMinDomain_down_of_rm S hS K T x Z hmin htau hsigma.le hK
-  exact propext (iff_of_true hmin (mem_univ Z))
+  exact (iff_of_true hmin (mem_univ Z))
 
 theorem lInjDomain_eq_univ_of_redVolume_eq_one
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

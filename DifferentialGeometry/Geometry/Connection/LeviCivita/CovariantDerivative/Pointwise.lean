@@ -10,8 +10,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
@@ -81,7 +81,7 @@ private lemma pushforward_mdiffAt
     MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (Diffeomorph.pushforward Φ Y y) : TangentBundle I M))
       (Φ x) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hfun_eq := Diffeomorph.pushforward_eq_mpullback_symm (I := I) Φ Y
   have hY' : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (Y y) : TangentBundle I M))

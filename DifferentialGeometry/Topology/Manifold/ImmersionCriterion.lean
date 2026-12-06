@@ -58,7 +58,7 @@ theorem isImmersionAtOfComplement_of_hasFDerivAt
   have hβmax : β ∈ IsManifold.maximalAtlas 𝓘(𝕜, F) n F := by
     apply β.mem_maximalAtlas_of_contMDiffOn
     · exact (A.contDiff.comp_contDiffOn (heinv.mono inter_subset_left)).contMDiffOn
-    · exact (he.comp A.symm.contDiff.contDiffOn (fun _ h => h.2)).contMDiffOn
+    · exact (he.comp A.symm.contDiff.contDiffOn (fun _ h => by exact h.2)).contMDiffOn
   have hGzero (z : E) : e (z, (0 : C)) = f z := by
     rw [heq]
     simp [G]
@@ -80,9 +80,9 @@ theorem isImmersionAt_of_injective_hasFDerivAt
     (hn : n ≠ 0) (hU : IsOpen U) (hx : x ∈ U) (hf : ContDiffOn 𝕜 n f U)
     (hdf : HasFDerivAt f L x) (hinj : Function.Injective L) :
     IsImmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f x := by
-  let : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  let : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl L.range
-  let : CompleteSpace C := FiniteDimensional.complete 𝕜 C
+  let : CompleteSpace C := FiniteDimensional.completeSpace 𝕜 C
   let A : (E × C) ≃L[𝕜] F :=
     ((LinearEquiv.prodCongr (LinearEquiv.ofInjective L.toLinearMap hinj)
       (LinearEquiv.refl 𝕜 C)).trans (L.range.prodEquivOfIsCompl C hC)).toContinuousLinearEquiv

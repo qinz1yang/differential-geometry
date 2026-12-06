@@ -59,7 +59,7 @@ theorem eq_or_eq_neg_of_mem_sliceTangent_dim_one
   have hw0 : (⟨w, hw⟩ : sliceTangent I S y) ≠ 0 := by
     intro h
     exact ne_zero_of_inner_self_eq_one g hw1 (congrArg Subtype.val h)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hw0).1 hfr ⟨v, hv⟩
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hw0).1 hfr ⟨v, hv⟩
   have hcv : c • w = v := congrArg Subtype.val hc
   have hc2 : c ^ 2 = 1 := by
     have h1 : g.inner y (c • w) (c • w) = c ^ 2 * g.inner y w w :=
@@ -317,7 +317,7 @@ theorem exists_closedGeodesic_of_slice_dim_one
     apply isClosed_of_closure_subset
     intro t₁ ht₁
     have hy₁ : γ t₁ ∈ S :=
-      closure_minimal (image_subset_iff.2 fun t ht => ht.1) hSclosed
+      closure_minimal (image_subset_iff.2 fun t ht => by exact ht.1) hSclosed
         (mem_closure_image hγc.continuousAt ht₁)
     set y := γ t₁ with hydef
     have hN : γ ⁻¹' U y ∩ ball t₁ (Δ y / 2) ∈ 𝓝 t₁ :=

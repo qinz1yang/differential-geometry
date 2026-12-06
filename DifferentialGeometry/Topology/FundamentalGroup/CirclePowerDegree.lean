@@ -45,10 +45,13 @@ private theorem circlePowerMap_naturality (k : ℤ)
       ((AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)) : C(loopCircle, Circle))
       addCircleHomeomorph_zero
       (FundamentalGroup.mapOfEq (unitAddCircleMultiply k) (unitAddCircleMultiply_zero k) a) := by
+  obtain ⟨a⟩ := a
+  change Path.Homotopic.Quotient (0 : loopCircle) 0 at a
   induction a using Path.Homotopic.Quotient.ind with
   | mk p =>
     simp only [FundamentalGroup.mapOfEq_apply,
       ← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_cast]
+    apply CategoryTheory.End.ext
     apply congrArg Path.Homotopic.Quotient.mk
     apply Path.ext
     funext t

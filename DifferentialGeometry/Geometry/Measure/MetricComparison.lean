@@ -66,6 +66,6 @@ theorem riemannianVolumeMeasure_apply_le_of_inner_le
     ENNReal.ofReal R * ∫⁻ x, F x ∂riemannianVolumeMeasure I M g
   rw [riemannianVolumeMeasure_def, riemannianVolumeMeasure_def,
     riemannianMeasure_lintegral_eq h _ hF, riemannianMeasure_lintegral_eq g _ hF]
-  exact (ENNReal.tsum_le_tsum hlocal).trans_eq ENNReal.tsum_mul_left
+  exact (tsum_le_tsum hlocal).trans_eq ENNReal.tsum_mul_left
 
 end DifferentialGeometry.Geometry.Measure

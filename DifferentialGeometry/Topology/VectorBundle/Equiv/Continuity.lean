@@ -55,7 +55,7 @@ theorem ContinuousLinearEquiv.continuousOn_bundle_apply_of_symm
     ContinuousOn (fun z : TotalSpace F V => (z.proj, q z.proj z.snd))
       (TotalSpace.proj ⁻¹' U) := by
   intro z hz
-  let := FiniteDimensional.complete k W
+  let := FiniteDimensional.completeSpace k W
   let t := trivializationAt F V z.proj
   have ht : z.proj ∈ t.baseSet := mem_baseSet_trivializationAt F V z.proj
   let A (y : B) : W →L[k] F :=

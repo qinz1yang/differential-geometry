@@ -388,7 +388,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
         rw [this, hχx, zero_mul]
     have h_indicator_lp :
         MemLp ((tsupport χ).indicator f_g) 2 (volume : Measure EuclN) :=
-      (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_restrict_lp
+      (MeasureTheory.memLp_indicator_iff_restrict h_support_meas.nullMeasurableSet).mpr h_restrict_lp
     rw [h_indicator_eq] at h_indicator_lp
     exact h_indicator_lp
   have hf_g_l2_local : ∀ {Ω'_in : Set EuclN}, IsCompact (closure Ω'_in) →

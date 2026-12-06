@@ -27,7 +27,7 @@ theorem iff_components {𝕜 EM H M V ι : Type*}
   · intro h
     let e : V ≃L[𝕜] (ι → 𝕜) := b.equivFun.toContinuousLinearEquiv
     have hpi : ContMDiffOn I 𝓘(𝕜, ι → 𝕜) n (fun x => e (f x)) U := by
-      rw [contMDiffOn_pi_space]
+      rw [contMDiffOn_pi_module_iff]
       intro i
       refine (h i).congr ?_
       intro x _
@@ -58,7 +58,7 @@ theorem iff_components {𝕜 EM H M V ι : Type*}
   · intro h
     let e : V ≃L[𝕜] (ι → 𝕜) := b.equivFun.toContinuousLinearEquiv
     have hpi : ContMDiffAt I 𝓘(𝕜, ι → 𝕜) n (fun y => e (f y)) x := by
-      rw [contMDiffAt_pi_space]
+      rw [contMDiffAt_pi_module_iff]
       intro i
       refine (h i).congr_of_eventuallyEq ?_
       filter_upwards with y

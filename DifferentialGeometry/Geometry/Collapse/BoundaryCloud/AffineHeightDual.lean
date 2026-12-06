@@ -48,7 +48,7 @@ theorem exists_lt_abs_sub_le_of_slopes (g : SmoothRiemannianMetric I M) (x : M)
   let _ : InnerProductSpace ℝ (TangentSpace I x) :=
     InnerProductSpace.ofCoreOfTopology K hKcont hKbounded
   have _ : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have _ : CompleteSpace (TangentSpace I x) := FiniteDimensional.complete ℝ _
+  have _ : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ _
   have hinner (v w : TangentSpace I x) : inner ℝ v w = g.inner x v w := rfl
   have hnorm (v : TangentSpace I x) : ‖v‖ = Real.sqrt (g.inner x v v) := by
     rw [norm_eq_sqrt_real_inner, hinner]

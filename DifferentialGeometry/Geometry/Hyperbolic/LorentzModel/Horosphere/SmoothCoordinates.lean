@@ -23,7 +23,7 @@ private theorem contMDiff_upper_coordinate (n : ℕ) (r : ℕ∞ω) (i : Fin n) 
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, ℝ) r
       (fun x : Hyperbolic.HUpper n => x.val (Sum.inl i)) := by
   have hc : ContDiff ℝ r (fun y : EuclideanSpace ℝ (Fin n) => y i) :=
-    (contDiff_apply ℝ ℝ i).comp
+    (contDiff_apply ℝ (fun _ => ℝ) i).comp
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).contDiff
   exact hc.contMDiff.comp
     (Hyperboloid.contMDiff_space.comp (Hyperboloid.hUpperDiffeomorph n r).contMDiff)
@@ -77,7 +77,7 @@ private theorem contMDiff_horizontal (m : ℕ) (r : ℕ∞ω) :
       (horizontal : HUpper (m + 1) → Horizontal m) := by
   have hraw : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) 𝓘(ℝ, Fin m → ℝ) r
       (fun x : HUpper (m + 1) => fun i : Fin m => x.val (Sum.inl i.castSucc)) :=
-    contMDiff_pi_space.mpr fun i => contMDiff_upper_coordinate (m + 1) r i.castSucc
+    contMDiff_pi_module_iff.mpr fun i => contMDiff_upper_coordinate (m + 1) r i.castSucc
   have hs := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin m => ℝ)).symm.contDiff.contMDiff.comp hraw
   exact (contMDiff_height m r).smul hs
 
@@ -103,12 +103,12 @@ theorem contMDiff_ofCoords (m : ℕ) (r : ℕ∞ω) :
     (contDiff_norm_sq ℝ).contMDiff.comp contMDiff_fst
   have hc (i : Fin m) : ContMDiff I 𝓘(ℝ, ℝ) r
       (fun p : Horizontal m × P => p.1 i) :=
-    ((contDiff_apply ℝ ℝ i).comp
+    ((contDiff_apply ℝ (fun _ => ℝ) i).comp
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin m => ℝ)).contDiff).contMDiff.comp contMDiff_fst
   have hraw : ContMDiff I 𝓘(ℝ, Fin (m + 1) → ℝ) r
       (fun p : Horizontal m × P => fun j =>
         (ofCoords p.1 p.2.val p.2.property).val (Sum.inl j)) := by
-    apply contMDiff_pi_space.mpr
+    apply contMDiff_pi_module_iff.mpr
     intro j
     refine Fin.lastCases ?_ (fun i => ?_) j
     · simp only [ofCoords, ofCoordsVec, Pi.add_apply, Pi.smul_apply, smul_eq_mul,

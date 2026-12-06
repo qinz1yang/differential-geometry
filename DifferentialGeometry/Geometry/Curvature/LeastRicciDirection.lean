@@ -40,7 +40,7 @@ theorem exists_least_ricci_direction_of_axis_error
       (TangentMetricData.realizes_inner (tangentMetricData g x) a b)
   have hn (a : TangentSpace I x) : ‖a‖ = Real.sqrt (g.inner x a a) := by
     rw [← hi, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  let : CompleteSpace (TangentSpace I x) := FiniteDimensional.complete ℝ (TangentSpace I x)
+  let : CompleteSpace (TangentSpace I x) := FiniteDimensional.completeSpace ℝ (TangentSpace I x)
   let A := Module.End.toContinuousLinearMap (TangentSpace I x) (ricciSharp g x).toLinearMap
   have hA : IsSelfAdjoint A := by
     apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr

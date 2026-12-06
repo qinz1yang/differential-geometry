@@ -75,7 +75,7 @@ theorem abstractHessian_eq_deriv_deriv_expMap_of_contMDiffAt_two
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (v : TangentSpace I x) :
     abstractHessian g f x v v =
       deriv (deriv (fun u : ℝ => f (expMap g x (u • v)))) 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let vE : E := v
   let gamma : ℝ → M := fun u => expMap g x (u • v)
   have hzero : (0 : TangentSpace I x) ∈ expDomain g x := zero_mem_expDomain g x

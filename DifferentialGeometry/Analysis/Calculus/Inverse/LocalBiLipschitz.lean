@@ -61,7 +61,7 @@ theorem exists_local_biLipschitz {f : E → F} {f' : E →L[ℝ] F} {x : E}
     (hf : HasStrictFDerivAt f f' x) (hinj : Function.Injective f') :
     ∃ U ∈ 𝓝 x, ∃ K L : ℝ≥0, LipschitzOnWith K f U ∧
       ∀ y ∈ U, ∀ z ∈ U, edist y z ≤ (L : ℝ≥0∞) * edist (f y) (f z) := by
-  obtain ⟨U₁, hU₁, hlip⟩ := hf.exists_lipschitzOnWith_of_nnnorm_lt (‖f'‖₊ + 1) (by simp)
+  obtain ⟨U₁, hU₁, hlip⟩ := hf.exists_lipschitzOnWith_of_nnNorm_lt (‖f'‖₊ + 1) (by simp)
   obtain ⟨U₂, hU₂, L, hL⟩ := exists_antilipschitzOnWith hf hinj
   exact ⟨U₁ ∩ U₂, Filter.inter_mem hU₁ hU₂, ‖f'‖₊ + 1, L, hlip.mono inter_subset_left,
     fun y hy z hz => hL y hy.2 z hz.2⟩

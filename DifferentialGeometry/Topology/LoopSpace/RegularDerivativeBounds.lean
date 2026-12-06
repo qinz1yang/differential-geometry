@@ -41,7 +41,7 @@ theorem exists_regular_loop_lipschitz_factor (g : SmoothRiemannianMetric 𝓘(�
   refine ⟨C, fun γ θ η => ?_⟩
   let D := ‖regularLoopDerivative e he₁ γ‖₊
   have hLip : LipschitzWith D (fun t : ℝ => e (γ.val (t : loopCircle))) := by
-    apply lipschitzWith_of_nnnorm_deriv_le ((regularLoop_embedded_contDiff e he₁ γ).differentiable one_ne_zero)
+    apply lipschitzWith_of_nnNorm_deriv_le ((regularLoop_embedded_contDiff e he₁ γ).differentiable one_ne_zero)
     intro t
     exact_mod_cast (regularLoopDerivative e he₁ γ).norm_coe_le_norm (t : loopCircle)
   have hlift : LipschitzWith (C * D) (fun t : ℝ => γ.val (t : loopCircle)) := by

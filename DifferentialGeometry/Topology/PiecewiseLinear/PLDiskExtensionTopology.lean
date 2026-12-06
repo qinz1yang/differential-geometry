@@ -200,7 +200,7 @@ theorem exists_isPLBall_frontier_eq_of_four_disks {B₁ B₂ : Set E3} (hB₁ : 
         ext z
         exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, hHB₁ k h.2⟩, h.2⟩⟩)
       (fun k l h1 h2 =>
-        subset_eq_empty (inter_subset_inter_left _ inter_subset_left) (hfar k l h1 h2))
+        eq_empty_of_subset (inter_subset_inter_left _ inter_subset_left) (hfar k l h1 h2))
       hbout hbin
   obtain ⟨R, A, Ω, qA, qΩ, hR, hRf, hAXY, hqA, hqAb, hqΩ, hqΩb, hΩB₂, hΩB₁, hdisj⟩ :=
     exists_isPLBall_frontier_eq_of_two_balls hB₁ hB₂ hrH hHdisj h12 hH₁ hH₂ hHint
@@ -227,7 +227,7 @@ theorem exists_isPLBall_frontier_eq_of_four_disks {B₁ B₂ : Set E3} (hB₁ : 
       rw [hqΩb]
       exact Or.inr (mem_iUnion.mpr ⟨k, hzA, hk⟩)
     rw [← hqΩ.image_eq]
-    exact image_mono (fun x hx => hx.1) hzb
+    exact image_mono (fun x hx => by exact hx.1) hzb
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 

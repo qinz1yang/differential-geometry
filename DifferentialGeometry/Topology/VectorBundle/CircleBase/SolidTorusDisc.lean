@@ -46,7 +46,7 @@ def sublevelToDiscCircle (z : {z : TotalSpace E2 (Trivial S1 E2) // fiberRadiusS
 private theorem contMDiff_trivial_snd :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E2)) 𝓘(ℝ, E2) ∞
       (fun z : TotalSpace E2 (Trivial S1 E2) => (z.2 : E2)) :=
-  fun z₀ => ((Bundle.contMDiffAt_totalSpace (f := id) (x₀ := z₀) (IB := 𝓘(ℝ, ℝ))
+  fun z₀ => ((Bundle.contMDiffAt_totalSpace_iff (f := id) (x₀ := z₀) (IB := 𝓘(ℝ, ℝ))
     (n := ∞)).mp contMDiffAt_id).2
 
 private theorem contMDiff_trivial_mk {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
@@ -55,7 +55,7 @@ private theorem contMDiff_trivial_mk {EM : Type*} [NormedAddCommGroup EM] [Norme
     (hβ : ContMDiff IM 𝓘(ℝ, ℝ) ∞ β) (hγ : ContMDiff IM 𝓘(ℝ, E2) ∞ γ) :
     ContMDiff IM (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E2)) ∞
       (fun x => (⟨β x, γ x⟩ : TotalSpace E2 (Trivial S1 E2))) :=
-  fun x₀ => Bundle.contMDiffAt_totalSpace.mpr ⟨hβ x₀, hγ x₀⟩
+  fun x₀ => Bundle.contMDiffAt_totalSpace_iff.mpr ⟨hβ x₀, hγ x₀⟩
 
 private theorem contMDiff_discCircleToSublevel :
     letI := closedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := Trivial S1 E2)

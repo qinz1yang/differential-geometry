@@ -56,7 +56,7 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
       subst t
       exact hfin
     · simp only [sub_self, mul_zero, ENNReal.ofReal_zero, add_zero, le_refl]
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let U := connectedComponentOpen (I := I) p
   let _ : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := I) p

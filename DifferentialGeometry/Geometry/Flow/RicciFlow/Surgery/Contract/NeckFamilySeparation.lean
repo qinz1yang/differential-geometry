@@ -104,7 +104,8 @@ private theorem scalar_lower_on_closure_chart
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k) (B : ℝ)
     (hlower : ∀ q, B ≤ metricScalarAt D.terminal.metric (N.chart q)) :
     ∀ x ∈ closure (range N.chart), B ≤ metricScalarAt D.terminal.metric x := by
-  apply closure_minimal
+  intro x hx
+  refine closure_minimal (t := {x | B ≤ metricScalarAt D.terminal.metric x}) ?_ ?_ hx
   · rintro x ⟨q,rfl⟩
     exact hlower q
   · exact isClosed_le continuous_const (metricScalar_smooth D.terminal.metric).continuous

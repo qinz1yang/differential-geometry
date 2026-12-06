@@ -225,9 +225,8 @@ theorem exists_isPreconnected_sideGerm_of_isTwoSidedBranchCollar [T2Space M]
       ⟨hpe, by rw [mem_preimage, hep]; exact Metric.mem_ball_self hr⟩
     have hevent : ∀ᶠ s in 𝓝[Icc (0 : ℝ) 1] 0, s ∈ Icc (0 : ℝ) 1 ∧
         ⇑D (ρ (a, -s)) ∈ e.source ∩ e ⁻¹' Metric.ball (0 : ℝ × ℝ × ℝ) r ∧ ρ (a, -s) ∈ Pa := by
-      refine Filter.inter_mem self_mem_nhdsWithin (Filter.inter_mem ?_ ?_)
+      refine eventually_mem_nhdsWithin.and (Filter.Eventually.and ?_ ?_)
       · exact (hφA 0 h0).preimage_mem_nhdsWithin (by
-          change e.source ∩ e ⁻¹' Metric.ball (0 : ℝ × ℝ × ℝ) r ∈ 𝓝 (⇑D (ρ (a, -0)))
           rw [hρA0]
           exact hW₁.mem_nhds hpW₁)
       · exact (hρA 0 h0).preimage_mem_nhdsWithin (by
@@ -271,9 +270,8 @@ theorem exists_isPreconnected_sideGerm_of_isTwoSidedBranchCollar [T2Space M]
     have hevent : ∀ᶠ s in 𝓝[Icc (0 : ℝ) 1] 0, s ∈ Icc (0 : ℝ) 1 ∧
         ⇑D (ρ (τ a, s)) ∈ e.source ∩ e ⁻¹' Metric.ball (0 : ℝ × ℝ × ℝ) r ∧
           ρ (τ a, s) ∈ Pb := by
-      refine Filter.inter_mem self_mem_nhdsWithin (Filter.inter_mem ?_ ?_)
+      refine eventually_mem_nhdsWithin.and (Filter.Eventually.and ?_ ?_)
       · exact (hφB 0 h0).preimage_mem_nhdsWithin (by
-          change e.source ∩ e ⁻¹' Metric.ball (0 : ℝ × ℝ × ℝ) r ∈ 𝓝 (⇑D (ρ (τ a, 0)))
           rw [hρB0, hDτ]
           exact hW₁.mem_nhds hpW₁)
       · exact (hρB 0 h0).preimage_mem_nhdsWithin (by

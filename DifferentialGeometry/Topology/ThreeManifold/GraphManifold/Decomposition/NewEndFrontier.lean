@@ -194,7 +194,7 @@ theorem frontier_M₂ (R : CutRows A D) (cov : CutCoverFacts A D)
         exact hF e he
       have hxM : x ∈ D.M₂ := ⟨hxM1, fun hr => hxS ((relInterior_subset _ _ hr).2)⟩
       refine ⟨subset_closure hxM, fun hint => ?_⟩
-      exact hxb.2 (interior_mono (fun y hy => hy.1) hint)
+      exact hxb.2 (interior_mono (fun y hy => by exact hy.1) hint)
     · have hxM : x ∈ D.M₂ :=
         newEnd_subset_M₂ R cov e (hfree e) hxFl
       have hlevel : R.slimPieces.endSet e.1 =

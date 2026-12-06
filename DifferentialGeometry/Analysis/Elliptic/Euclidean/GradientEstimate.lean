@@ -70,7 +70,7 @@ theorem eq_heatSup_sub_heatDuhamel [Nontrivial V]
     (hdu : ∀ x : V, HasFDerivAt (du : V → V →L[ℝ] F) (d2u x) x) :
     (u : V → F) = (fun y => heatSup t u y) - heatDuhamel t (fun _ => coreLap d2u) := by
   have hulip : LipschitzWith ‖du‖₊ (u : V → F) := by
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
     · exact fun y => (hu y).differentiableAt
     · intro y
       rw [(hu y).fderiv]

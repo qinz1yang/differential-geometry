@@ -135,7 +135,7 @@ theorem arc_eq : c.arc =
   have hlandB : c.D.landing p hqC c.ε c.c c.ε c.w₀ ∈ c.dp.χ '' Metric.ball 0 c.dp.R' :=
     c.dp.image_lt_subset_image_ball c.dp.normalFormRadius_lt_chartBallRadius.le hlandR
   have hlandLe : c.D.landing p hqC c.ε c.c c.ε c.w₀ ∈ c.dp.χ '' {y | morseNorm n y ≤ c.dp.R} :=
-    image_mono (fun y (hy : morseNorm n y < c.dp.R) => le_of_lt hy) hlandR
+    image_mono (fun y hy => by exact le_of_lt hy.out) hlandR
   have hχy₀ : c.dp.χ c.y₀ = c.D.landing p hqC c.ε c.c c.ε c.w₀ := c.dp.symm_image_eq hlandB
   have hεR : 2 * c.ε ≤ c.dq.R ^ 2 := by
     have h1 := (c.D.hrm q hqC).2
@@ -482,7 +482,7 @@ theorem p_ray_mem_arc {t : ℝ} (ht : 0 < t) (ht' : t ^ 2 ≤ 3 * c.ε) :
     GradientLikeStrip.f_landing (D := c.D) (mem_pair_left p q) hsmooth hε hε hRq c.hc₁.le c.hc₂.le c.hlev hw0'
   have hland2 : c.D.landing p (mem_pair_right p q) c.ε c.c c.ε c.w₀ ∈
       c.dp.χ '' {y | morseNorm n y ≤ c.dp.R} :=
-    image_mono (fun y (hy : morseNorm n y < c.dp.R) => le_of_lt hy) hland
+    image_mono (fun y hy => by exact le_of_lt hy.out) hland
   have hnf : morseNormalForm c.dp.hk (f p) c.y₀ = f p + c.ε := by
     rw [← hfL, c.dp.f_eq_nf_symm hland2]
     rfl

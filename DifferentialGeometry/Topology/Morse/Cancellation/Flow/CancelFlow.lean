@@ -32,8 +32,8 @@ theorem exists_pos_lt_of_hasDerivAt_pos {g : ℝ → ℝ} {r : ℝ} (hr : 0 < r)
     (hg : HasDerivAt g r 0) : ∃ t₀ : ℝ, 0 < t₀ ∧ g 0 < g t₀ := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < slope g 0 t :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne'))).1
-      0 hr)
+    ((tendsto_order.1 (hslope.mono_left
+      (nhdsWithin_mono _ (s := Ioi 0) fun t (ht : 0 < t) => ht.ne'))).1 0 hr)
   obtain ⟨t₀, ht₀, hpos⟩ := (hev.and self_mem_nhdsWithin).exists
   have ht₀' : (0 : ℝ) < t₀ := hpos
   rw [slope_def_field, sub_zero] at ht₀
@@ -57,8 +57,8 @@ theorem eventually_gt_of_hasDerivAt_pos {g : ℝ → ℝ} {r t : ℝ} (hr : 0 < 
     (hg : HasDerivAt g r t) : ∀ᶠ s in 𝓝[>] t, g t < g s := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ s in 𝓝[>] t, 0 < slope g t s :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun s (hs : t < s) => hs.ne'))).1
-      0 hr)
+    ((tendsto_order.1 (hslope.mono_left
+      (nhdsWithin_mono _ (s := Ioi t) fun s (hs : t < s) => hs.ne'))).1 0 hr)
   filter_upwards [hev, self_mem_nhdsWithin] with s hs hts
   have hts' : t < s := hts
   rw [slope_def_field] at hs
@@ -129,8 +129,8 @@ variable [DecidableEq M] {a' b' : ℝ} {p q : M} (c : IndexZeroCancellingPair I 
 
 theorem f_mem_of_mem_smallBall {x : M} {p' : M} {hp' : p' ∈ ({p, q} : Finset M)}
     (hx : x ∈ c.D.smallBall p' hp') : a' + c.η₀ < f x ∧ f x < b' - c.η₀ :=
-  c.η₀_spec p' hp' x (image_mono (fun y (hy : morseNorm n y < _) =>
-    hy.le.trans (c.D.r₀_lt_R p' hp').le) hx)
+  c.η₀_spec p' hp' x (image_mono (by
+    exact fun y (hy : morseNorm n y < _) => hy.le.trans (c.D.r₀_lt_R p' hp').le) hx)
 
 def dζ (V : (x : M) → TangentSpace I x) (x : M) : EuclideanSpace ℝ (Fin (n - c.d.k)) :=
   (NormedSpace.fromTangentSpace (c.ζ x))

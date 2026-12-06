@@ -743,12 +743,11 @@ theorem lCost_hasDeriv
     exact hInv.hasMFDerivAt.comp tau hq
   let eT : E × Real := ((0 : E), (1 : Real))
   let v : E × Real := mfderiv K J hloc.localInverse (q tau) eT
-  have hJointP : HasMFDerivAt J (modelWithCornersSelf Real Real)
-      A (p tau) L := by
+  have hJointP : HasFDerivAt A L (p tau) := by
     rw [hp0]
-    exact hJoint.hasMFDerivAt
+    exact hJoint
   have hbranch : HasDerivAt (fun r : Real ↦ A (p r)) (L v) tau := by
-    have hcomp := hJointP.hasFDerivAt.comp tau hpM.hasFDerivAt
+    have hcomp := hJointP.comp tau hpM.hasFDerivAt
     have hraw := hcomp.hasDerivAt
     change HasDerivAt (A ∘ p) (L v) tau
     exact hraw

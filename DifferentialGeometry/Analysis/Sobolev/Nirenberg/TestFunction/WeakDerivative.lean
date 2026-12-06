@@ -25,7 +25,7 @@ theorem memLp_cutoff_mul
     (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hχs : tsupport χ ⊆ Ω) :
     MemLp (fun x => χ x * u x) 2 volume := by
   have hm : MemLp (fun x => χ x * u x) 2 (volume.restrict Ω) := ((hχ.memLp_of_hasCompactSupport hχc : MemLp χ ∞ volume).restrict Ω).fun_mul hu
-  have hi := (memLp_indicator_iff_restrict hΩ.measurableSet).mpr hm
+  have hi := (memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hm
   have heq : Ω.indicator (fun x => χ x * u x) = fun x => χ x * u x := by
     funext x
     by_cases hx : x ∈ Ω

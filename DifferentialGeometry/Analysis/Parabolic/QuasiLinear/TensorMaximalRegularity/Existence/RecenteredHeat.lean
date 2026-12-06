@@ -720,7 +720,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
     rw [hBt, Real.norm_eq_abs, abs_of_nonneg hBt0]
     apply hraw.trans
     dsimp only [Aconst, Cconst, Kb, Db]
-    simp only [NNReal.coe_mul, coe_nnnorm]
+    simp only [NNReal.coe_mul, coe_nnNorm]
     have hQ := mul_le_mul_of_nonneg_left (Q.le_opNorm (h t))
       (mul_nonneg (norm_nonneg m) L.coe_nonneg)
     have hcoef : ‖m‖ * (L : ℝ) * ‖Q (h t)‖ + (B : ℝ) + ‖d‖ * ‖D‖ ≤

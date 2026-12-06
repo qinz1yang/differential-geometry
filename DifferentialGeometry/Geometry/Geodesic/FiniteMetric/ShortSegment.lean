@@ -272,7 +272,7 @@ theorem eq_expMap_of_short_segment [NeZero (Module.finrank ℝ E)] (hr : 2 ≤ r
   have hUeq : ∀ t ∈ Ioc 0 ℓ, t⁻¹ • e.symm (c t) = ℓ⁻¹ • e.symm (c ℓ) := by
     intro t ht
     have hcont : ContinuousOn (fun s : ℝ => s⁻¹ • e.symm (c s)) (Icc t ℓ) :=
-      (continuousOn_id.inv₀ (fun s hs => (ht.1.trans_le hs.1).ne')).smul
+      (continuousOn_id.inv₀ (fun s hs => by exact (ht.1.trans_le hs.1).ne')).smul
         (hwc.mono (Icc_subset_Icc ht.1.le le_rfl))
     have h := constant_of_has_deriv_right_zero hcont (fun s hs =>
       (hU' s ⟨ht.1.trans_le hs.1, hs.2⟩).hasDerivWithinAt) ℓ ⟨ht.2, le_rfl⟩

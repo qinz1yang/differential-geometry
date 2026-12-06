@@ -44,7 +44,7 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_jointContMDiffOn_metri
     S hS T a b hab gamma hgamma hint U hU htime hreg _ _ hmin
   · intro p
     apply chartGramOp_spatial_fderiv_continuousOn S.family p
-      (fun _ hz => interior_subset hz.2)
+      (fun _ hz => by exact interior_subset hz.2)
     intro i j
     have hh := chartGramOnE_contDiffOn_of_contMDiffOn S.base.metric hmetric p i j
     exact (hh.iteratedFDeriv_snd

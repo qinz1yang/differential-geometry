@@ -181,7 +181,7 @@ theorem boundary_original_phase_flow_matches (g : SmoothRiemannianMetric I M)
   let P : Set (E × ℝ) := W ×ˢ univ
   let phase : E × ℝ → TangentBundle 𝓘(ℝ, E) U × ℝ := fun q => (σ q.1, q.2)
   have hphase : ContMDiffOn K ((𝓘(ℝ, E)).tangent.prod 𝓘(ℝ)) ∞ phase P :=
-    (hσ.comp contMDiff_fst.contMDiffOn (fun q hq => hq.1)).prodMk
+    (hσ.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
       contMDiff_snd.contMDiffOn
   have hPopen : IsOpen P := hWopen.prod isOpen_univ
   have kopen := k.isOpen_geodesicFlowDomain (r := ⊤) le_top

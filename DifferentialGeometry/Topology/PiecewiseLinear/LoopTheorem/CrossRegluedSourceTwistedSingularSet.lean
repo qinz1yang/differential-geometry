@@ -233,7 +233,7 @@ private theorem second_sheet_image :
     rw [normalizedStripMap_second hs]
     ext <;> dsimp <;> ring
 
-private def sourceInChart : Set (ℝ × ℝ) :=
+private noncomputable def sourceInChart : Set (ℝ × ℝ) :=
   twistedSourceRect ∩ twistedStripMap ⁻¹' (halfTurnSlabChart 0).source
 
 private theorem stripSheet_nhds {l u s t : ℝ} (hl : l < s) (hu : s < u) :

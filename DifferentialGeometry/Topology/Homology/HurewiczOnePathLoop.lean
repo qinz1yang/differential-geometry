@@ -313,7 +313,7 @@ theorem abelianizationHomotopyGroupOne_equiv_of_circleSphereFundamentalClass
     (hker : ∀ a : HomotopyGroup (Fin 1) X x,
       sphereHurewicz 0 x circleSphereFundamentalClass a = 0 →
         a ∈ commutator (HomotopyGroup (Fin 1) X x)) :
-    Nonempty (Abelianization (HomotopyGroup (Fin 1) X x) ≃*
+    Nonempty (Group.Abelianization (HomotopyGroup (Fin 1) X x) ≃*
       Multiplicative (integralSingularHomology 1 X)) :=
   abelianizationHomotopyGroupOne_equiv_of_hurewiczOne x circleSphereFundamentalClass
     (fun a b => sphereHurewicz_circleSphereFundamentalClass_mul x a b) hsurj hker

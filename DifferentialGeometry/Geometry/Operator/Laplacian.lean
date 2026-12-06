@@ -36,7 +36,7 @@ theorem laplacian_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc 
     (ψ : M ≃ₘ⟮I, I⟯ M) (u : C^∞⟮I, M; ℝ⟯) (x : M) :
     ΔG (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap) x =
       c⁻¹ * ΔG g u (ψ x) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have h1 := laplacian_levi_eq (I := I) (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
     (u.comp ψ.toContMDiffMap).contMDiff x

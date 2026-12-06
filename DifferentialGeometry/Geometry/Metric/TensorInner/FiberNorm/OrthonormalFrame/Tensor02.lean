@@ -136,7 +136,7 @@ lemma tensor02_coframe_expansion
         coframePair (I := I) (M := M) g x e a b
   suffices h : Acmm.toMultilinearMap = Rcmm.toMultilinearMap by
     exact congrArg
-      (fun (T : MultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ) => T u) h
+      (fun (T : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 2 => TangentSpace I x) ℝ) => T u) h
   refine Module.Basis.ext_multilinear (e := fun _ : Fin 2 => bse) ?_
   intro v
   have hbtuple : (fun i : Fin 2 => bse (v i)) = (fun i : Fin 2 => e (v i)) := by

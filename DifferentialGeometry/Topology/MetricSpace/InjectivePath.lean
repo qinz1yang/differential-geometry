@@ -22,7 +22,7 @@ private theorem exists_pos_le_dist_of_injOn_aux {X : Type*} [PseudoMetricSpace X
       (isClosed_le (continuous_fst.add continuous_const) continuous_snd)
   have hcont : ContinuousOn (fun q : ℝ × ℝ => dist (p q.2) (p q.1)) K := by
     have hpair : ContinuousOn (fun q : ℝ × ℝ => (p q.2, p q.1)) K :=
-      ((hp.comp continuousOn_snd (fun q hq => hq.1.2)).prodMk
+      ((hp.comp continuousOn_snd (fun q hq => by exact hq.1.2)).prodMk
         (hp.comp continuousOn_fst (fun q hq => hq.1.1)))
     exact continuous_dist.comp_continuousOn hpair
   rcases K.eq_empty_or_nonempty with hKe | hKne

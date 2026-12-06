@@ -93,12 +93,12 @@ private theorem contMDiff_sum_smul_along {EM : Type*} [NormedAddCommGroup EM] [N
     ContMDiff IM (IB.prod 𝓘(ℝ, F)) ∞
       (fun x => (⟨β x, ∑ i, c i x • σ i x⟩ : TotalSpace F V)) := by
   intro x₀
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hβ x₀, ?_⟩
   let e := trivializationAt F V (β x₀)
   have hcoord : ∀ i, ContMDiffAt IM 𝓘(ℝ, F) ∞
       (fun x => (e (⟨β x, σ i x⟩ : TotalSpace F V)).2) x₀ :=
-    fun i => (Bundle.contMDiffAt_totalSpace.mp (hσ i x₀)).2
+    fun i => (Bundle.contMDiffAt_totalSpace_iff.mp (hσ i x₀)).2
   have hsum : ContMDiffAt IM 𝓘(ℝ, F) ∞
       (fun x => ∑ i, c i x • (e (⟨β x, σ i x⟩ : TotalSpace F V)).2) x₀ :=
     contMDiffAt_finsetSum fun i _ => (hc i x₀).smul (hcoord i)
@@ -134,7 +134,7 @@ theorem exists_normPreserving_trivialization_of_orthonormal {k : ℕ}
     fun z => ⟨z.proj, (EuclideanSpace.equiv (Fin k) ℝ).symm (fun i => ⟪s i z.proj, z.2⟫_ℝ)⟩
   have hsnd : ContMDiff (IB.prod 𝓘(ℝ, Ek)) 𝓘(ℝ, Ek) ∞
       (fun z : TotalSpace Ek (Trivial B Ek) => (z.2 : Ek)) :=
-    fun z₀ => ((Bundle.contMDiffAt_totalSpace (f := id) (x₀ := z₀) (IB := IB) (n := ∞)).mp
+    fun z₀ => ((Bundle.contMDiffAt_totalSpace_iff (f := id) (x₀ := z₀) (IB := IB) (n := ∞)).mp
       contMDiffAt_id).2
   have hfwd : ContMDiff (IB.prod 𝓘(ℝ, Ek)) (IB.prod 𝓘(ℝ, F)) ∞ fwd := by
     refine contMDiff_sum_smul_along (Bundle.contMDiff_proj _)
@@ -143,11 +143,11 @@ theorem exists_normPreserving_trivialization_of_orthonormal {k : ℕ}
     exact ((EuclideanSpace.proj i : Ek →L[ℝ] ℝ).contMDiff).comp hsnd
   have hbwd : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, Ek)) ∞ bwd := by
     intro z₀
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨(Bundle.contMDiff_proj _) z₀, ?_⟩
     have hcoef : ContMDiffAt (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, Fin k → ℝ) ∞
         (fun z : TotalSpace F V => fun i => ⟪s i z.proj, z.2⟫_ℝ) z₀ := by
-      refine contMDiffAt_pi_space.mpr fun i => ?_
+      refine contMDiffAt_pi_module_iff.mpr fun i => ?_
       exact ContMDiffAt.inner_bundle (b := fun z : TotalSpace F V => z.proj)
         (v := fun z => s i z.proj) (w := fun z => z.2)
         ((hs i).comp (Bundle.contMDiff_proj _) z₀) contMDiffAt_id

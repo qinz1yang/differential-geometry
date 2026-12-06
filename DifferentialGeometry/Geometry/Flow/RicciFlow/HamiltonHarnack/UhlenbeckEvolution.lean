@@ -161,7 +161,7 @@ private theorem hamiltonMOrigin_time_differentiableAt
     (fun m => by
     have hm := (hamiltonMAt_hasDerivWithinAt_of_ricci_flow S hS clock ht x basis
       horth (m 0) (m 1)).hasDerivAt (D.regular_mem_nhds ht)
-    convert hm.differentiableAt using 1; try rfl
+    convert hm.differentiableAt using 1
     funext s
     change hamiltonMOriginField clock.origin s (S.base.metric s) x
       (fun q => A s (basis (m q))) = _

@@ -41,7 +41,7 @@ theorem exists_regular_family_lipschitz_bound (g : SmoothRiemannianMetric 𝓘(�
   have hDbound (k : K) (t : ℝ) : ‖deriv (fun s : ℝ => e ((Γ k).val (s : loopCircle))) t‖ ≤ D :=
     (hB _ (mem_range_self (k, (t : loopCircle)))).trans (le_max_left _ _)
   have hLip (k : K) : LipschitzWith D (fun t : ℝ => e ((Γ k).val (t : loopCircle))) := by
-    apply lipschitzWith_of_nnnorm_deriv_le
+    apply lipschitzWith_of_nnNorm_deriv_le
       ((regularLoop_embedded_contDiff e he₁ (Γ k)).differentiable one_ne_zero)
     intro t
     exact_mod_cast hDbound k t

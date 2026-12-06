@@ -34,7 +34,7 @@ theorem rawBundleConnLap_scaleMetric
       simp [hdim]
     simp [rawBundleConnLap]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e := fun i => smoothOrthoFrame g x i x
   have he : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0 :=
     smoothOrthoFrame_orthonormal_at_center g x

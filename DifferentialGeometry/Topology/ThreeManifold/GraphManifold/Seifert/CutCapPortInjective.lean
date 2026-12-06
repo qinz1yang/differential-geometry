@@ -36,8 +36,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Order.BourbakiWitt
@@ -255,8 +255,7 @@ theorem cuttingSphereTwoSidedCollar_component_eq (hδ : ∀ i, 0 < precision i)
       (continuous_const.prodMk continuous_subtype_val)).subtype_mk _
   have he : ConnectedComponents.mk (g ⟨t, ht⟩) =
       ConnectedComponents.mk (g ⟨0, (le_rfl : (0 : ℝ) ≤ 0)⟩) :=
-    PreconnectedSpace.constant (inferInstance : PreconnectedSpace (Iic (0 : ℝ)))
-      (ConnectedComponents.continuous_coe.comp hg)
+    (ConnectedComponents.continuous_coe.comp hg).isConst_of_preconnectedSpace _ _
   have hz : g ⟨0, (le_rfl : (0 : ℝ) ≤ 0)⟩ =
       cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ :=
     Subtype.ext (c.zero_eq y)
@@ -430,10 +429,11 @@ theorem injective_fundamentalGroup_retainedCoreAmbientInclusion
   intro p q hpq
   apply he
   apply hi
-  change (Path.Homotopic.Quotient.map p emap).map (VanKampen.subsetToAmbient K) =
-    (Path.Homotopic.Quotient.map q emap).map (VanKampen.subsetToAmbient K)
+  apply CategoryTheory.End.ext
+  change (Path.Homotopic.Quotient.map p.toPath emap).map (VanKampen.subsetToAmbient K) =
+    (Path.Homotopic.Quotient.map q.toPath emap).map (VanKampen.subsetToAmbient K)
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
-  exact hpq
+  exact congrArg CategoryTheory.End.asHom hpq
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 

@@ -147,10 +147,10 @@ import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Immersion
@@ -317,7 +317,7 @@ private theorem FibreBaseWithBoundaryExcision.puncturePatch_compatible (a b : Bo
       ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).trans (FibreBaseWithBoundaryExcision.puncturePatch B β hβ b).symm)
       ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).trans (FibreBaseWithBoundaryExcision.puncturePatch B β hβ b).symm).source := by
   cases b
-  · apply ((punctureNative_smooth B β hβ a).mono (fun z hz => hz.1)).congr
+  · apply ((punctureNative_smooth B β hβ a).mono (fun z hz => by exact hz.1)).congr
     intro z hz
     exact FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ a z hz.1
   · apply ((planarAtlas 2).contMDiffOn_iff_subtype_val _ _).mpr

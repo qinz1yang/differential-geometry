@@ -51,7 +51,7 @@ def geometricSingularMap : orderedSimplicialSet K.toPreAbstractSimplicialComplex
     TopCat.toSSet.obj (TopCat.of K.space) where
   app n := ↾fun s => (TopCat.toSSetObjEquiv (TopCat.of K.space) n).symm
     ((geometricSimplexMap K s).comp
-      (toContinuousMap (coordinateHomeomorph ℝ (Fin (n.unop.len + 1)))))
+      (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n.unop.len + 1)))))
   naturality {m n} f := by
     ext s
     apply (TopCat.toSSetObjEquiv (TopCat.of K.space) n).injective

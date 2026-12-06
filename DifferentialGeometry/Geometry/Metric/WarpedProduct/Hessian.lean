@@ -231,7 +231,7 @@ theorem inner_covariantDerivative_axis (φ : ℝ → ℝ) (hφ : ContDiff ℝ �
     (v w : TangentSpace (I.prod 𝓘(ℝ)) p) :
     G.inner p ((leviCivitaConnection G) cylinderAxis p v) w =
       φ p.2 * deriv φ p.2 * h.inner p.1 v.1 w.1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 v.1
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)

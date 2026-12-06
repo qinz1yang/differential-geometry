@@ -30,7 +30,7 @@ theorem exists_timeDependentFlow_on
             HasDerivAt (fun s => Φ (w, s)) (v t (Φ (w, t))) t) ∧
           (∀ w ∈ U, ∀ t ∈ Set.Ioo (t₀ - ε) (t₀ + ε),
             (t, Φ (w, t)) ∈ Ω) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let vf : ℝ × E → ℝ × E := fun p => ((1 : ℝ), v p.1 p.2)
   have hvf : ContDiffOn ℝ ∞ vf Ω := by
     change ContDiffOn ℝ ∞

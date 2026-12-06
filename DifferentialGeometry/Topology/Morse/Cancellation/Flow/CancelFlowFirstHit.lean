@@ -160,8 +160,8 @@ theorem eventually_lt_left_of_hasDerivAt_pos {g : ℝ → ℝ} {r t : ℝ} (hr :
     (hg : HasDerivAt g r t) : ∀ᶠ s in 𝓝[<] t, g s < g t := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ s in 𝓝[<] t, 0 < slope g t s :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun s (hs : s < t) => hs.ne))).1
-      0 hr)
+    ((tendsto_order.1 (hslope.mono_left
+      (nhdsWithin_mono _ (s := Iio t) fun s (hs : s < t) => hs.ne))).1 0 hr)
   filter_upwards [hev, self_mem_nhdsWithin] with s hs hst
   have hst' : s < t := hst
   rw [slope_def_field] at hs

@@ -54,14 +54,14 @@ theorem joint_rs_sub {r s : ℕ} {S : Set ℝ}
       ((Set.univ : Set M) ×ˢ S) := by
   let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun z : M => TensorRSSpace r s I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := TensorRSModel r s ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := TensorRSModel r s ℝ E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := TensorRSModel r s ℝ E)
+  have hB' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := TensorRSModel r s ℝ E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hB p₀ hp₀)
   refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
   · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S),
@@ -89,14 +89,14 @@ theorem joint_rs_add {r s : ℕ} {S : Set ℝ}
       ((Set.univ : Set M) ×ˢ S) := by
   let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun z : M => TensorRSSpace r s I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := TensorRSModel r s ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := TensorRSModel r s ℝ E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := TensorRSModel r s ℝ E)
+  have hB' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := TensorRSModel r s ℝ E)
     (E := fun z : M => TensorRSSpace r s I z)).mp (hB p₀ hp₀)
   refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
   · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S),

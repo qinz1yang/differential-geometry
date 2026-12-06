@@ -25,7 +25,7 @@ theorem exists_uniform_small_ball_volume_lower_bound
     ∃ ρ κ : ℝ, 0 < ρ ∧ 0 < κ ∧ ∀ p : M, ∀ r : ℝ, 0 < r → r ≤ ρ →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let D := RealTimeInterval.closedOpen 0 1 (by norm_num : (0 : ℝ) < 1)
   have hfamily : MetricFamilySmoothOn D (fun _ : ℝ => g) :=

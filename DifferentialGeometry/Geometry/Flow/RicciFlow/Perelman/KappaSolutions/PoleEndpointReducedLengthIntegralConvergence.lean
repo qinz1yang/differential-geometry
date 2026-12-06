@@ -88,7 +88,7 @@ private theorem integrable_limit_and_integral_convergence
   have hcoord : ContinuousOn
       (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2)) C :=
     (((continuousOn_extChartAt_symm x).mono hKt).comp continuous_fst.continuousOn
-      (fun _ hz => hz.1)).prodMk continuous_snd.continuousOn
+      Set.mapsTo_fst_prod).prodMk continuous_snd.continuousOn
   have hcoordJ : MapsTo (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2))
       C (J ×ˢ Icc a c) := fun _ hz => ⟨hKJ hz.1, hz.2⟩
   have hcontinuous := eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
@@ -217,7 +217,7 @@ theorem eventually_integrableOn_poleEndpoint_redLength_chart
   have hcoord : ContinuousOn
       (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2)) (K ×ˢ Icc a c) :=
     (((continuousOn_extChartAt_symm x).mono hKt).comp continuous_fst.continuousOn
-      (fun _ hz => hz.1)).prodMk continuous_snd.continuousOn
+      Set.mapsTo_fst_prod).prodMk continuous_snd.continuousOn
   have hcoordJ : MapsTo (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2))
       (K ×ˢ Icc a c) (J ×ˢ Icc a c) := fun _ hz => ⟨hKJ hz.1, hz.2⟩
   filter_upwards [eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval

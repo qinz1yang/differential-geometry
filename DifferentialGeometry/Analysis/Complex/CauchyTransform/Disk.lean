@@ -23,7 +23,7 @@ private theorem closedBall_ae_ball (a : ℂ) (R : ℝ) :
     rw [ae_iff]
     simpa only [not_not, Set.ofPred_mem_eq] using Measure.addHaar_sphere volume a R
   filter_upwards [hs] with w hw
-  exact propext (by
+  exact (by
     change dist w a ≤ R ↔ dist w a < R
     exact ⟨fun h => lt_of_le_of_ne h hw, le_of_lt⟩)
 

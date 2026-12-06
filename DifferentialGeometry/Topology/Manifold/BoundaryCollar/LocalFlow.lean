@@ -30,7 +30,7 @@ theorem exists_inward_halfSpace_localFlow
             Φ (x, t) ∈ U ∧ 0 ≤ (Φ (x, t)).1 ∧
             HasDerivAt (fun s => Φ (x, s)) (f (Φ (x, t))) t ∧
             (0 < t → 0 < (Φ (x, t)).1) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨g, hg, hgK, hgf⟩ := exists_contDiff_halfSpace_extension hU hz hf
   obtain ⟨Φ, hΦ, hzero, hadd, hinj, hder⟩ := exists_complete_smooth_flow g hg hgK
   have hgpos : 0 < (g (0, z)).1 := by

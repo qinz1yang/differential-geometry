@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
+public import Mathlib.Algebra.Order.Field.Pointwise
 
 @[expose] public section
 

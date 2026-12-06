@@ -73,7 +73,7 @@ theorem exists_radius_subseq_circle_energy_bound_and_ae_tendsto
         rw [Real.volume_Icc]
         exact ENNReal.ofReal_pos.mpr (by linarith)
       exact hp.ne' (by
-        simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
+        simpa only [μ, Measure.restrict_apply_univ, FunLike.coe_zero, Pi.zero_apply] using hz)
     let : NeZero μ := ⟨hμ⟩
     obtain ⟨ρ, hρ, hbρ, hcρ⟩ :=
       (ae_restrict_mem measurableSet_Icc |>.and (hb.and hc)).exists

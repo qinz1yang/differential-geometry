@@ -17,6 +17,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
 
 @[expose] public section
 
@@ -65,7 +66,7 @@ theorem velocity_converges_of_bounded_accel
     (hderiv : ∀ s : ℝ, s < b → HasDerivAt P (P' s) s)
     (hbound : ∀ s : ℝ, s < b → ‖P' s‖ ≤ C) :
     ∃ w : E, Tendsto P (𝓝[<] b) (𝓝 w) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact DifferentialGeometry.Analysis.tendsto_of_norm_deriv_le hderiv hbound
 
 
@@ -75,7 +76,7 @@ theorem velocity_converges_of_bounded_accel_Ioo
     (hderiv : ∀ s : ℝ, s ∈ Set.Ioo a b → HasDerivAt P (P' s) s)
     (hbound : ∀ s : ℝ, s ∈ Set.Ioo a b → ‖P' s‖ ≤ C) :
     ∃ w : E, Tendsto P (𝓝[<] b) (𝓝 w) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let m : ℝ := (a + b) / 2
   have ham : a < m := by dsimp [m]; linarith
   have hmb : m < b := by dsimp [m]; linarith
@@ -525,7 +526,7 @@ theorem exists_isGeodesicOn_Ioo_at
     (g : SmoothRiemannianMetric I M) (y : M) (w : TangentSpace I y) :
     ∃ (η : ℝ → M) (δ : ℝ), 0 < δ ∧ η 0 = y ∧
       IsGeodesicOn (I := I) g η (Set.Ioo (-δ) δ) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨η, f, hf0, hηproj, hη0, hf_int, _hgeo⟩ := exists_geodesic_with_initial_velocity_at
     (I := I) g y w
   subst hηproj
@@ -567,7 +568,7 @@ theorem exists_isGeodesicOn_Ioo_at_velocity
       (∀ t ∈ Set.Ioo (-δ) δ, MDifferentiableAt 𝓘(ℝ, ℝ) I η t) ∧
       (∀ t ∈ Set.Ioo (-δ) δ, η t ∈ (chartAt H y).source) ∧
       IsGeodesicOn (I := I) g η (Set.Ioo (-δ) δ) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨η, f, hf0, hηproj, hη0, hf_int, _hgeo⟩ := exists_geodesic_with_initial_velocity_at
     (I := I) g y w
   subst hηproj
@@ -722,7 +723,7 @@ theorem endpointCont_of_lim
     (hy_metric : Tendsto γ (nhdsWithin b (Set.Iio b))
       (@nhds M PseudoEMetricSpace.toUniformSpace.toTopologicalSpace y)) :
     hasGeodesicExtension (I := I) g γ b := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hγ_mdiff_on : MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Set.Ioo aL b) :=
     hγ_smooth.mdifferentiableOn (by norm_num)
   have hy_mfld : Tendsto γ (𝓝[<] b) (𝓝 y) :=
@@ -1217,7 +1218,7 @@ private theorem hasGeodesicEquationAt_congr_of_eventuallyEq
     {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M} {t : ℝ}
     (heq : γ =ᶠ[nhds t] γ') (h : HasGeodesicEquationAt (I := I) g γ' t) :
     HasGeodesicEquationAt (I := I) g γ t := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
     (heq.eq_of_nhds) heq h
 
@@ -1236,7 +1237,7 @@ theorem isGeodesicOn_Ici_of_endpointContinuation
       IsGeodesicOn (I := I) g γ (Set.Ici (0 : ℝ)) ∧
       (∀ t, t < b₀ → γ t = γ₀ t) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Good : (ℝ × (ℝ → M)) → Prop := fun br =>
     b₀ ≤ br.1 ∧ IsGeodesicOn (I := I) g br.2 (Set.Iio br.1) ∧
       (∀ t < b₀, br.2 t = γ₀ t)
@@ -1415,7 +1416,7 @@ theorem isGeodesicOn_Ioo_extend
       IsGeodesicOn (I := I) g γ' (Set.Ioo a₀ b') ∧
       ContinuousOn γ' (Set.Ioo a₀ b') ∧
       (∀ t < b, γ' t = γ t) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨η, δ, hδ, hη, hη_mdiff, hmatch⟩ := hcont
   set G : ℝ → M := fun t => if t < b then γ t else η (t - b) with hG_def
   have hη_cont : ContinuousOn η (Set.Ioo (-δ) δ) :=
@@ -1517,7 +1518,7 @@ theorem isGeodesicOn_Ioi_of_endpointContinuation
       ContinuousOn γ (Set.Ioi a₀) ∧
       (∀ t, t < b₀ → γ t = γ₀ t) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have ha₀b₀ : a₀ < b₀ := lt_trans ha₀ hb₀
   let Good : (ℝ × (ℝ → M)) → Prop := fun br =>
     b₀ ≤ br.1 ∧ IsGeodesicOn (I := I) g br.2 (Set.Ioo a₀ br.1) ∧

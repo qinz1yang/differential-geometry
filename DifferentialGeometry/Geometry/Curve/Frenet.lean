@@ -69,7 +69,7 @@ theorem contDiff_speed (g : SmoothRiemannianMetric I M) {c : ℝ → M}
       · exact g.contMDiff.contMDiffAt.comp x hc.contMDiffAt
       · exact hvel.contMDiffAt
       · exact hvel.contMDiffAt
-    exact (contMDiffAt_totalSpace.mp hs).2.contDiffAt
+    exact (contMDiffAt_totalSpace_iff.mp hs).2.contDiffAt
   change ContDiff ℝ ∞ (fun x => Real.sqrt
     (g.inner (c x) (mfderiv 𝓘(ℝ, ℝ) I c x (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I c x (1 : ℝ))))
@@ -122,7 +122,7 @@ theorem contDiff_curvatureSq [I.Boundaryless] (g : SmoothRiemannianMetric I M)
       · exact g.contMDiff.contMDiffAt.comp x hc.contMDiffAt
       · exact hH.contMDiffAt
       · exact hH.contMDiffAt
-    exact (contMDiffAt_totalSpace.mp hs).2.contDiffAt
+    exact (contMDiffAt_totalSpace_iff.mp hs).2.contDiffAt
   change ContDiff ℝ ∞ (fun x => g.inner (c x) (curvatureVector g c x) (curvatureVector g c x))
   exact hinner
 

@@ -97,7 +97,7 @@ theorem Field.smoothOn_inner {D : RealTimeInterval}
     (ψ := fun q : ℝ × ℝ => (g q.2).inner (c.lift q.1 q.2))
     (v := fun q : ℝ × ℝ => V q.1 q.2) (w := fun q : ℝ × ℝ => W q.1 q.2)
     hψ hv hw
-  rw [Bundle.contMDiffWithinAt_totalSpace] at happ
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at happ
   exact happ.2.contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
@@ -115,13 +115,13 @@ theorem Field.smoothOn_const_smul (c : CurveMap M) {J : Set ℝ} (hc : c.SmoothO
   have hVrep : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
       (fun q : ℝ × ℝ =>
         (e (⟨c.lift q.1 q.2, V q.1 q.2⟩ : TangentBundle I M)).2) (univ ×ˢ J) p :=
-    (Bundle.contMDiffWithinAt_totalSpace.mp (hV p hp)).2
+    (Bundle.contMDiffWithinAt_totalSpace_iff.mp (hV p hp)).2
   have hsm : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
       (fun q : ℝ × ℝ =>
         a q.1 q.2 • (e (⟨c.lift q.1 q.2, V q.1 q.2⟩ : TangentBundle I M)).2)
       (univ ×ˢ J) p :=
     ((contMDiffWithinAt_iff_contDiffWithinAt.mpr (ha.contDiffWithinAt hp)).smul hVrep)
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hlift, ?_⟩
   refine hsm.congr_of_eventuallyEq ?_ ?_
   · have hneigh : (fun q : ℝ × ℝ => c.lift q.1 q.2) ⁻¹' e.baseSet ∈ 𝓝[univ ×ˢ J] p :=
@@ -190,11 +190,11 @@ theorem Field.smoothOn_sub {c : CurveMap M} {J : Set ℝ} (hc : c.SmoothOn (I :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (c.lift p.1 p.2)
   have hVrep : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
       (fun q : ℝ × ℝ => (e (⟨c.lift q.1 q.2, V q.1 q.2⟩ : TangentBundle I M)).2)
-      (univ ×ˢ J) p := (Bundle.contMDiffWithinAt_totalSpace.mp (hV p hp)).2
+      (univ ×ˢ J) p := (Bundle.contMDiffWithinAt_totalSpace_iff.mp (hV p hp)).2
   have hWrep : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
       (fun q : ℝ × ℝ => (e (⟨c.lift q.1 q.2, W q.1 q.2⟩ : TangentBundle I M)).2)
-      (univ ×ˢ J) p := (Bundle.contMDiffWithinAt_totalSpace.mp (hW p hp)).2
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+      (univ ×ˢ J) p := (Bundle.contMDiffWithinAt_totalSpace_iff.mp (hW p hp)).2
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hc p hp, ?_⟩
   refine (hVrep.sub hWrep).congr_of_eventuallyEq ?_ ?_
   · have hneigh : (fun q : ℝ × ℝ => c.lift q.1 q.2) ⁻¹' e.baseSet ∈ 𝓝[univ ×ˢ J] p :=
@@ -1949,7 +1949,7 @@ theorem Field.smoothOn_Dx {D : RealTimeInterval}
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) :
     CurveMap.Field.SmoothOn (I := I) (c.Dx g V) J := by
   intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hc p hp, ?_⟩
   have hcd := chartRep_Dx_contDiffWithinAt (I := I) (M := M) (D := D) (g := g) hG hJ hJun
     c hc V hV p.1 p.2 hp.2
@@ -1988,7 +1988,7 @@ theorem Field.smoothOn_Dt {D : RealTimeInterval}
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) :
     CurveMap.Field.SmoothOn (I := I) (c.Dt g J V) J := by
   intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hc p hp, ?_⟩
   have hcd := chartRep_Dt_contDiffWithinAt (I := I) (M := M) (D := D) (g := g) hG hJ hJun
     c hc V hV p.1 p.2 hp.2

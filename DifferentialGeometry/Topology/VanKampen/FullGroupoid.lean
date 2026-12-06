@@ -21,8 +21,9 @@ namespace DifferentialGeometry.Topology.VanKampen
 section Anchored
 variable {C : Type u} [Groupoid.{u} C] {H : Type u} [Group H]
 
-theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) : h (x ≫ y) = h y * h x :=
-  h.map_mul y x
+theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) :
+    h (End.of (x ≫ y)) = h (End.of y) * h (End.of x) :=
+  h.map_mul (End.of y) (End.of x)
 
 end Anchored
 

@@ -21,6 +21,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Measure
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 public section
 
@@ -96,7 +97,7 @@ theorem ae_zero_density_off_set
       · have := hucount.to_subtype
         calc eps * ∑' b : u, ENNReal.ofReal b.1.2 ^ n
             = ∑' b : u, eps * ENNReal.ofReal b.1.2 ^ n := ENNReal.tsum_mul_left.symm
-          _ ≤ ∑' b : u, m (closedBall b.1.1 b.1.2 ∩ Cᶜ) := ENNReal.tsum_le_tsum fun b ↦ by
+          _ ≤ ∑' b : u, m (closedBall b.1.1 b.1.2 ∩ Cᶜ) := tsum_le_tsum fun b ↦ by
               rw [inter_eq_left.mpr (hut b.2).2.2.1]
               exact (hut b.2).2.2.2.le
           _ = m (⋃ b : u, closedBall b.1.1 b.1.2 ∩ Cᶜ) := (measure_iUnion
@@ -131,7 +132,7 @@ theorem ae_zero_density_off_set
           refine liminf_le_liminf (Eventually.of_forall fun k ↦ ?_)
           calc ∑' b : u k, ediam (closedBall b.1.1 (5 * b.1.2)) ^ (n : ℝ)
               ≤ ∑' b : u k, 10 ^ n * ENNReal.ofReal b.1.2 ^ n :=
-                ENNReal.tsum_le_tsum fun b ↦ by
+                tsum_le_tsum fun b ↦ by
                   rw [ENNReal.rpow_natCast, ← mul_pow]
                   gcongr
                   refine (hdiam _ _).trans ?_
@@ -164,7 +165,7 @@ theorem ae_zero_density_off_set
       rw [hm_def, Measure.restrict_apply hAm.compl]
       exact measure_mono_null inter_subset_left hnuA
     refine ⟨_ ∩ ball x (R / 3), inter_mem_nhdsWithin _ (ball_mem_nhds x hr), ?_⟩
-    rw [hmu, Measure.euclideanHausdorffMeasure_def, Measure.smul_apply]
+    rw [hmu, Measure.euclideanHausdorffMeasure_def, smul_apply]
     refine (congrArg _ (measure_mono_null ?_ (measure_iUnion_null fun k : ℕ ↦
       hcore m hm hmA ((k : ℝ≥0∞) + 1)⁻¹ (by simp) (by simp)))).trans (smul_zero _)
     rintro y ⟨hy, hyx⟩
@@ -187,7 +188,7 @@ theorem ae_zero_density_off_set
     refine ENNReal.mul_lt_of_lt_div (lt_of_le_of_lt ?_ hrhof)
     exact (ENNReal.inv_le_inv.mpr (by simp)).trans hk.le
   filter_upwards [hmain, hS.toMeasurable_ae_eq] with y hy hyA hyW hyS
-  refine (hy hyW fun h ↦ hyS (hyA ▸ h)).congr fun rho ↦ ?_
+  refine (hy hyW fun h ↦ hyS (hyA.mp h)).congr fun rho ↦ ?_
   rw [hnuB _ measurableSet_closedBall]
 
 theorem chart_fderiv_lower_bound
@@ -264,7 +265,7 @@ private theorem lpf_c1r_lusin_closed
           refine measure_mono fun x hx ↦ mem_iUnion.2 ⟨⌊‖x‖⌋₊, ⟨hx.1, hKcov x⟩, fun hxF ↦ ?_⟩
           exact hx.2 (mem_iUnion.2 ⟨_, hxF⟩)
       _ ≤ ∑' j, volume ((A ∩ K j) \ F j) := measure_iUnion_le _
-      _ ≤ ∑' j, (eta j : ℝ≥0∞) := ENNReal.tsum_le_tsum fun j ↦ (hFlt j).le
+      _ ≤ ∑' j, (eta j : ℝ≥0∞) := tsum_le_tsum fun j ↦ (hFlt j).le
       _ < delta := hetadelta
   obtain ⟨b, hb⟩ := TopologicalSpace.exists_seq_basis (EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
   have hbo : ∀ k, IsOpen (b k) := fun k ↦ hb.isOpen (mem_range_self k)
@@ -288,9 +289,9 @@ private theorem lpf_c1r_lusin_closed
           · exact Or.inl ⟨⟨hx.1, hxb⟩, fun h ↦ hk (Or.inl h)⟩
           · exact Or.inr ⟨⟨hx.1, hxb⟩, fun h ↦ hk (Or.inr h)⟩
       _ ≤ ∑' k, volume ((S ∩ f ⁻¹' b k) \ F k ∪ (S \ f ⁻¹' b k) \ G k) := measure_iUnion_le _
-      _ ≤ ∑' k, ((eta k : ℝ≥0∞) + eta k) := ENNReal.tsum_le_tsum fun k ↦
+      _ ≤ ∑' k, ((eta k : ℝ≥0∞) + eta k) := tsum_le_tsum fun k ↦
           (measure_union_le _ _).trans (add_le_add (hFlt k).le (hGlt k).le)
-      _ = ∑' k, (eta k : ℝ≥0∞) + ∑' k, (eta k : ℝ≥0∞) := ENNReal.tsum_add
+      _ = ∑' k, (eta k : ℝ≥0∞) + ∑' k, (eta k : ℝ≥0∞) := tsum_add
       _ < eps / 2 + eps / 2 := ENNReal.add_lt_add hetaeps hetaeps
       _ = eps := ENNReal.add_halves eps
   · rw [hb.continuousOn_iff]
@@ -360,7 +361,7 @@ private theorem lpf_c1r_egoroff_closed
         ≤ volume (⋃ j, (C ∩ S j) \ F j) := measure_mono fun x hx ↦
           mem_iUnion.2 ⟨⌊‖x‖⌋₊, ⟨hx.1, hScov x⟩, fun h ↦ hx.2 (mem_iUnion.2 ⟨_, h⟩)⟩
       _ ≤ ∑' j, volume ((C ∩ S j) \ F j) := measure_iUnion_le _
-      _ ≤ ∑' j, (delta j : ℝ≥0∞) := ENNReal.tsum_le_tsum fun j ↦ (hFmu j).le
+      _ ≤ ∑' j, (delta j : ℝ≥0∞) := tsum_le_tsum fun j ↦ (hFmu j).le
       _ < eps := hdeltasum
   · intro R u hu
     filter_upwards [(Finset.range (⌈R⌉₊ + 1)).eventually_all.2 fun j _ ↦ hFu j u hu]
@@ -1640,7 +1641,7 @@ theorem blowup_set_integral_image
       (ENNReal.ofReal ((r ^ n)⁻¹) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin Q)))) μHE[n] := by
     refine ⟨hemb.measurable, ?_⟩
     ext B hB
-    rw [Measure.map_apply hemb.measurable hB, Measure.smul_apply]
+    rw [Measure.map_apply hemb.measurable hB, smul_apply]
     have hpre : blowUp y r ⁻¹' B = (fun z ↦ y + z) '' ((fun z ↦ r • z) '' B) := by
       ext x
       simp only [mem_preimage, mem_image, blowUp]
@@ -1655,7 +1656,7 @@ theorem blowup_set_integral_image
       smul_eq_mul, ← mul_assoc]
     have hc : ENNReal.ofReal ((r ^ n)⁻¹) * ((‖r‖₊ ^ n : ℝ≥0) : ℝ≥0∞) = 1 := by
       rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity), NNReal.coe_pow,
-        coe_nnnorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
+        coe_nnNorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
         ENNReal.ofReal_one]
     rw [hc, one_mul]
   rw [hmp.setIntegral_image_emb hemb g S, Measure.restrict_smul, integral_smul_measure,
@@ -1686,13 +1687,13 @@ theorem chart_image_measurable_locally_finite
     obtain ⟨C, hC⟩ := (isCompact_closedBall w0 (D / c)).exists_bound_of_continuousOn
       (hPhi.continuous_fderiv one_ne_zero).continuousOn
     have hLip : LipschitzOnWith (Real.toNNReal C) Phi (closedBall w0 (D / c)) :=
-      (convex_closedBall w0 (D / c)).lipschitzOnWith_of_nnnorm_fderiv_le
+      (convex_closedBall w0 (D / c)).lipschitzOnWith_of_nnNorm_fderiv_le
         (fun x _ ↦ hPhi.differentiable one_ne_zero x)
         (fun x hx ↦ by
-          rw [← NNReal.coe_le_coe, coe_nnnorm]
+          rw [← NNReal.coe_le_coe, coe_nnNorm]
           exact (hC x hx).trans (Real.le_coe_toNNReal C))
     refine (measure_mono hsub).trans_lt ?_
-    rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+    rw [Measure.euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul]
     refine ENNReal.mul_lt_top ENNReal.coe_lt_top
       ((hLip.hausdorffMeasure_image_le n.cast_nonneg).trans_lt ?_)
     exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg n.cast_nonneg ENNReal.coe_ne_top)
@@ -1714,10 +1715,10 @@ private theorem lpf_wtc_caf_lipschitz_localization
   obtain ⟨C, hC⟩ := (isCompact_closedBall w0 (D / c + 1)).exists_bound_of_continuousOn
     (hPhi.continuous_fderiv one_ne_zero).continuousOn
   have hLip : LipschitzOnWith (Real.toNNReal C) Phi (closedBall w0 (D / c + 1)) :=
-    (convex_closedBall w0 (D / c + 1)).lipschitzOnWith_of_nnnorm_fderiv_le
+    (convex_closedBall w0 (D / c + 1)).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun x _ ↦ hPhi.differentiable one_ne_zero x)
       (fun x hx ↦ by
-        rw [← NNReal.coe_le_coe, coe_nnnorm]
+        rw [← NNReal.coe_le_coe, coe_nnNorm]
         exact (hC x hx).trans (Real.le_coe_toNNReal C))
   refine ⟨Omega ∩ ball w0 (D / c + 1), Real.toNNReal C, hOmega.inter isOpen_ball,
     inter_subset_left, fun v ⟨hv, hvK⟩ ↦ ⟨hv, ?_⟩, isBounded_ball.subset inter_subset_right,
@@ -1993,7 +1994,7 @@ theorem lusin_compact_pieces
       refine ⟨⋂ p, H p, isClosed_iInter hHc, (iInter_subset _ (0, true)).trans (hHE _), ?_, ?_⟩
       · calc mu (E \ ⋂ p, H p) = mu (⋃ p, E \ H p) := by rw [sdiff_iInter]
           _ ≤ ∑' p, mu (E \ H p) := measure_iUnion_le _
-          _ ≤ ∑' p, (delta p : ℝ≥0∞) := ENNReal.tsum_le_tsum fun p ↦ (hHmu p).le
+          _ ≤ ∑' p, (delta p : ℝ≥0∞) := tsum_le_tsum fun p ↦ (hHmu p).le
           _ < eps := hdeltasum
       · intro x hx
         have hxH : ∀ p, x ∈ H p := mem_iInter.1 hx
@@ -2053,7 +2054,7 @@ theorem lusin_compact_pieces
       calc ENNReal.ofReal ((j : ℝ) + 1)⁻¹ * mu (E i j)
           = ∫⁻ _ in E i j, ENNReal.ofReal ((j : ℝ) + 1)⁻¹ ∂mu := (setLIntegral_const _ _).symm
         _ ≤ ∫⁻ x in E i j, ‖theta x‖ₑ ∂mu := setLIntegral_mono' (hEm i j) fun x hx ↦ by
-            rw [Real.enorm_eq_ofReal_abs, hthetagB x hx.1.1]
+            rw [Real.eNorm_eq_ofReal_abs, hthetagB x hx.1.1]
             exact ENNReal.ofReal_le_ofReal (hx.2.le.trans (le_abs_self _))
         _ ≤ ∫⁻ x in M ∩ K i, ‖theta x‖ₑ ∂mu :=
             lintegral_mono_set fun x hx ↦ ⟨hBM hx.1.1, hx.1.2⟩

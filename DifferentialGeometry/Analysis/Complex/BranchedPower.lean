@@ -306,10 +306,10 @@ noncomputable def sectorPowerHomeomorph :
   right_inv w := by
     apply Subtype.ext
     exact sectorPower_inv w.property
-  continuous_toFun := continuousOn_sectorPower.mapsToRestrict
-    (fun z hz => sectorPower_re_nonneg hz)
-  continuous_invFun := continuousOn_sectorPowerInv.mapsToRestrict
-    (fun w hw => sectorPowerInv_mem hw)
+  continuous_toFun := continuousOn_sectorPower.mapsToRestrict (t := sectorTarget)
+    (fun z (hz : z ∈ sectorDomain) => sectorPower_re_nonneg hz)
+  continuous_invFun := continuousOn_sectorPowerInv.mapsToRestrict (t := sectorDomain)
+    (fun w (hw : w ∈ sectorTarget) => sectorPowerInv_mem hw)
 
 theorem sectorPowerHomeomorph_apply (z : {z : ℂ // 0 ≤ z.re ∨ 0 ≤ z.im}) :
     (sectorPowerHomeomorph z : ℂ) =

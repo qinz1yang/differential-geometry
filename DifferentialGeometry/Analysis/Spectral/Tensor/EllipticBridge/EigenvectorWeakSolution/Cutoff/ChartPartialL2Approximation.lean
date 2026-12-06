@@ -344,7 +344,7 @@ lemma smoothCutoffChartPartialLpLin_norm_le
     ENNReal.toReal_mono h_rhs_lt_top h_eLp
   refine h_toReal_le.trans ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC_nn,
-    ENNReal.coe_toReal, coe_nnnorm]
+    ENNReal.coe_toReal, coe_nnNorm]
 
 def smoothCutoffChartPartialLpCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)

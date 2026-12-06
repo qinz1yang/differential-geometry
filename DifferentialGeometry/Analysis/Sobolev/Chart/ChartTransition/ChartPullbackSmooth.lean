@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.BumpFunction.Gluing
 public import DifferentialGeometry.Analysis.Calculus.DiffeomorphismExtension
 public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.Separation.Lemmas
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

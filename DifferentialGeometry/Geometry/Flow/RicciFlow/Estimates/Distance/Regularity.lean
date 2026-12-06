@@ -35,7 +35,7 @@ theorem exists_lipschitzOnWith_riemannianEDistOf_toReal_of_abs_ricciTensor_le
     ∃ L : NNReal, LipschitzOnWith L
       (fun u => (riemannianEDistOf (S.base.metric (T - u)) (x u) (y u)).toReal)
       (Icc a b) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hpde : ∀ q ∈ Icc (T - b) (T - a), ∀ z : M, ∀ v : TangentSpace I z,
       HasDerivWithinAt (fun u => (S.base.metric u).inner z v v)
         (-2 * ricciTensor (S.base.metric q) z v v) (Icc (T - b) (T - a)) q := by
@@ -80,7 +80,7 @@ theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metr
     (hy : ContMDiffOn 𝓘(ℝ, ℝ) I 1 y (Icc a b)) :
     AbsolutelyContinuousOnInterval
       (fun u => (riemannianEDistOf (S.base.metric (T - u)) (x u) (y u)).toReal) a b := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions
     (fun _ : ℕ => S) Set.univ (T - b) (T - a) K (fun _ q hq z _ => hRm q hq z)
   apply absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_abs_ricciTensor_le

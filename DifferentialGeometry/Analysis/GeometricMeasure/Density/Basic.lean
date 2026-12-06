@@ -375,7 +375,7 @@ private theorem nullMeasurableSet_of_isCaratheodory_of_ne_top
     apply (ENNReal.add_left_inj hAfin).mp
     simpa only [zero_add, add_comm] using hsplit.symm.trans hTm
   exact hT.nullMeasurableSet.congr
-    ((ae_le_set.mpr hz).antisymm hAT.eventuallySubset)
+    ((ae_subset.mpr hz).antisymm hAT.eventuallySubset)
 
 private theorem nullMeasurableSet_of_isCaratheodory
     {Y : Type u} [MeasurableSpace Y]
@@ -405,7 +405,7 @@ private theorem ae_tendsto_measure_inter_div_of_nullMeasurableSet
     [Besicovitch.ae_tendsto_measure_inter_div_of_measurableSet μ
       (measurableSet_toMeasurable μ A), hBA] with x hx hxBA
   have heq : ∀ r, μ (B ∩ closedBall x r) = μ (A ∩ closedBall x r) :=
-    fun r => measure_congr (hBA.inter EventuallyEq.rfl)
+    fun r => measure_congr (hBA.inter EventuallyEqSet.rfl)
   change Tendsto (fun r => μ (B ∩ closedBall x r) / μ (closedBall x r))
     (𝓝[>] (0 : ℝ)) (𝓝 (B.indicator 1 x)) at hx
   classical

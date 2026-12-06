@@ -277,7 +277,7 @@ theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
   have hFs : ContDiffOn ℝ ∞ F φ.target := by
     refine (contDiffOn_id.sub contDiffOn_const).add ?_
     exact ((hgs.sub contDiffOn_const).sub
-      (((contDiff_apply ℝ ℝ i₀).contDiffOn).sub contDiffOn_const)).smul contDiffOn_const
+      (((contDiff_apply ℝ (fun _ => ℝ) i₀).contDiffOn).sub contDiffOn_const)).smul contDiffOn_const
   have hFi₀ : ∀ z, F z i₀ = g z - g z₀ := by
     intro z
     simp [hF, he₀]
@@ -318,7 +318,7 @@ theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
   have hE₀D : (E₀ : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) = D := by
     ext v; rfl
   have hstrict : HasStrictFDerivAt F (E₀ : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) z₀ := by
-    have h1 := (hFs.contDiffAt (hφt.mem_nhds hz₀t)).hasStrictFDerivAt (by simp)
+    have h1 := (hFs.contDiffAt (hφt.mem_nhds hz₀t)).hasStrictFDerivAt_fderiv (by simp)
     rwa [hFD.fderiv, ← hE₀D] at h1
   set U : Set (Fin n → ℝ) := φ.target ∩ (fderiv ℝ F) ⁻¹'
     Set.range (ContinuousLinearEquiv.toContinuousLinearMap :
@@ -1189,7 +1189,7 @@ private theorem exists_level_perturbation_family {c : ℝ}
         have e1 : ContDiffAt ℝ ∞
             (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) => ψ.symm (h q.1.1 q.1.2)) q₀ :=
           hg0'.comp q₀ contDiffAt_fst
-        have e2 : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ ℝ i₀
+        have e2 : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ (fun _ => ℝ) i₀
         have e3 : ContDiff ℝ ∞
             (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) =>
               (β q.1 * lam q.2) •

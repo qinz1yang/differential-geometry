@@ -285,7 +285,7 @@ theorem exists_radius_circle_energy_le_annular_disk_energy
   have hμ : μ ≠ 0 := by
     intro hz
     have h := hμreal
-    simp only [hz, Measure.real, Measure.coe_zero, Pi.zero_apply, ENNReal.toReal_zero] at h
+    simp only [hz, Measure.real, FunLike.coe_zero, Pi.zero_apply, ENNReal.toReal_zero] at h
     exact (sub_pos.mpr hrR).ne' h.symm
   let N : Set ℝ := {ρ | ¬ (ρ ∈ Icc r R ∧ IntegrableOn (fun t => (riemannianCurveSpeed g
     (fun s => u (circleMap 0 ρ (2 * Real.pi * s - Real.pi))) t) ^ 2) (Icc (0 : ℝ) 1))}

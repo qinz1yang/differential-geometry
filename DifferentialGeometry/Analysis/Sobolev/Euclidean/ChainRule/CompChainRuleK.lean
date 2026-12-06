@@ -740,19 +740,19 @@ theorem eLpNorm_comp_toFun_le_const
         (Real.rpow_pos_of_pos (one_div_pos.mpr hjLB_pos) _)))]
     exact le_top
   have hcomp : AEStronglyMeasurable (fun x => f (Φ.toFun x)) (volume.restrict Ω) :=
-    hf.comp_quasiMeasurePreserving Φ.toFun_quasiMeasurePreserving
+    hf.comp_quasiMeasurePreserving Φ.toFun_quasiMeasurePreserving.2
   have h_lint :=
     lintegral_rpow_enorm_comp_le (d := d) (p := p) hΩ Φ f
   have h_LHS_pow_eq :
       ∫⁻ x, ‖f (Φ.toFun x)‖ₑ ^ q ∂(volume.restrict Ω) =
         eLpNorm (fun x => f (Φ.toFun x)) p (volume.restrict Ω) ^ q := by
     rw [eLpNorm_eq_eLpNorm' hp_zero hp_top hcomp, hq_def]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hq_pos
+    exact lintegral_rpow_eNorm_eq_rpow_eLpNorm' hq_pos
   have h_RHS_pow_eq :
       ∫⁻ y, ‖f y‖ₑ ^ q ∂(volume.restrict Ω') =
         eLpNorm f p (volume.restrict Ω') ^ q := by
     rw [eLpNorm_eq_eLpNorm' hp_zero hp_top hf, hq_def]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hq_pos
+    exact lintegral_rpow_eNorm_eq_rpow_eLpNorm' hq_pos
   rw [h_LHS_pow_eq, h_RHS_pow_eq] at h_lint
   set A : ℝ≥0∞ := eLpNorm (fun x => f (Φ.toFun x)) p (volume.restrict Ω)
     with hA_def
@@ -982,7 +982,7 @@ private lemma eLpNorm_iterWeakPartial_comp_le
     funext x; simp [Pi.smul_apply, smul_eq_mul]
   rw [h_smul_eq, eLpNorm_const_smul]
   have hConst_norm : (‖Const‖ₑ : ℝ≥0∞) = ENNReal.ofReal Const :=
-    Real.enorm_of_nonneg hConst_nonneg
+    Real.eNorm_of_nonneg hConst_nonneg
   rw [hConst_norm]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   have h_pointwise_eq : (fun x => ∑ n ∈ Finset.range (k + 1),

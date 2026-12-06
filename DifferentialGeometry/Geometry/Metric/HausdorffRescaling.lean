@@ -39,7 +39,7 @@ theorem hausdorffEDist_rescaled_image
     hausdorffEDist_image htrans]
   have hc : (‖r⁻¹‖₊ : ℝ≥0∞) = ENNReal.ofReal r⁻¹ := by
     rw [← ENNReal.ofReal_coe_nnreal]
-    simp only [coe_nnnorm, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
+    simp only [coe_nnNorm, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
   rw [hc]
 
 theorem hausdorffEDist_rescaled_ball

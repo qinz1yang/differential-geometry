@@ -355,7 +355,7 @@ lemma chosenMthMixedPartialChartPushedU_memLp_weighted
       MemLp (K.indicator uChart) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)) := by
-    rw [memLp_indicator_iff_restrict hK_meas]
+    rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
     have h_double_restrict :
         ((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)).restrict K =

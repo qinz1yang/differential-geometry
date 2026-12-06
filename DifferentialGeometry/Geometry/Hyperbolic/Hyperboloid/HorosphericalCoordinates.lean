@@ -83,7 +83,7 @@ theorem contMDiff_horosphericalCoordinate :
   have hf : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, Fin 3 → ℝ) ∞
       (fun x : Hyperboloid E₃ => ![x.time - x.space 0,
         2 * x.space 1 / (x.time - x.space 0), 2 * x.space 2 / (x.time - x.space 0)]) := by
-    apply contMDiff_pi_space.mpr
+    apply contMDiff_pi_module_iff.mpr
     intro i
     fin_cases i
     · exact hh
@@ -100,7 +100,7 @@ theorem contMDiff_horosphericalPoint :
       (fun u : U => ![-u.val 0 / 2 + 1 / (2 * u.val 0) +
         u.val 0 * ((u.val 1) ^ 2 + (u.val 2) ^ 2) / 8,
         u.val 0 / 2 * u.val 1, u.val 0 / 2 * u.val 2]) := by
-    apply contMDiff_pi_space.mpr
+    apply contMDiff_pi_module_iff.mpr
     intro i
     fin_cases i
     · exact (((hc 0).neg.div_const 2).add

@@ -129,7 +129,8 @@ theorem exists_isPLOn_injOn_leftInvOn_dist_lt_of_stages {K : Set M₁} {h : M₁
       filter_upwards [(hGopen i).mem_nhds hi] with z hz
       apply propext
       exact ⟨fun _ => mem_iUnion.mpr ⟨i, hz⟩, fun _ => hz⟩
-    exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hcongr
+    exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set
+      (Filter.eventuallyEqSet_iff'.2 hset)).mp hcongr
   · intro y hy
     obtain ⟨i, hi⟩ := mem_iUnion.mp hy
     rw [hq i hi]

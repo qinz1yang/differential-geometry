@@ -24,7 +24,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Interval.Set.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
@@ -255,7 +255,7 @@ theorem exists_ancientKappa_lCost_terminal_le_sqrt_mul_add
       ∀ p q : F.M, lCost F.S 0 p q tau ≤
         (Real.sqrt (a ^ 2 + d) / a) * lCost F.S (-d) p q (tau - d) +
           2 * R * (Real.sqrt (a ^ 2 + d)) ^ 3 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M

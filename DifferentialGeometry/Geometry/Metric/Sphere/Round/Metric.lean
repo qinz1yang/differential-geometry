@@ -128,10 +128,10 @@ noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 
       rw [h_eq]
       intro x
       have h_at := h_total x
-      rw [contMDiffAt_totalSpace] at h_at
+      rw [contMDiffAt_totalSpace_iff] at h_at
       exact h_at.2
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl

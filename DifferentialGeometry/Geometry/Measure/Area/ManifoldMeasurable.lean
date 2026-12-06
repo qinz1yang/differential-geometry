@@ -48,7 +48,8 @@ theorem continuousOn_chart_derivative_apply (p : N) (v : ℂ) :
       (TotalSpace.mk' E q.1 (q.2 v) : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous.comp
       (continuous_fst.prodMk (continuous_snd.clm_apply continuous_const))
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp hv.continuousOn
+    (fun q (hq : q ∈ Prod.fst ⁻¹' (chartAt E p).target) => hq)
   apply hcomp.congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin]

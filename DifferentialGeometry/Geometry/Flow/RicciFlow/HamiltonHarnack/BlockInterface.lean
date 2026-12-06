@@ -307,7 +307,7 @@ theorem hamiltonBlockQuadratic_nonneg_of_shifted_family
       (1 / (2 * (t - α)) : Real) *
         (∑ a, ∑ b, Ric a b * W a * W b) at h
     convert h using 1
-    all_goals ring
+    ring
   · exact hRic
 
 theorem hamiltonShiftedBlockPosSemidef_of_gram

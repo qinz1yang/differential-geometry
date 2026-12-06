@@ -96,7 +96,7 @@ theorem contMDiffOn_halfPoint_max {E H M : Type*} [NormedAddCommGroup E] [Normed
   refine ⟨?_, ?_⟩
   · have hind : Topology.IsInducing
         (Subtype.val : EuclideanHalfSpace 1 → EuclideanSpace ℝ (Fin 1)) :=
-      Topology.IsInducing.subtypeVal
+      Topology.IsEmbedding.subtypeVal.isInducing
     exact hind.continuousWithinAt_iff.mpr (((PiLp.continuous_toLp 2 _).comp_continuousOn
       (continuousOn_pi.mpr fun _ => (continuous_id.max continuous_const).comp_continuousOn hcu)) x hx)
   · have hlin : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞

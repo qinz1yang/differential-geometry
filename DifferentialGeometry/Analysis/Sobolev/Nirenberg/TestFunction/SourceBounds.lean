@@ -101,7 +101,7 @@ private theorem integral_sq_nirenbergTestFunction_le
   change (∫ x, (nirenbergTestFunction k h η u x)^2) ≤ ∫ x, (G x)^2 at hbound
   have hηLp : MemLp η ∞ volume := hη.continuous.memLp_of_hasCompactSupport hηc
   have hmainLp : MemLp (fun x => η x * diffQuot k h g x) 2 volume := hηLp.fun_mul hdqg
-  have hduLp : MemLp ((tsupport η).indicator (diffQuot k h u)) 2 volume := hdqu.indicator (isClosed_tsupport η).measurableSet
+  have hduLp : MemLp ((tsupport η).indicator (diffQuot k h u)) 2 volume := hdqu.indicator (isClosed_tsupport η).measurableSet.nullMeasurableSet
   have hp (x : EuclideanSpace ℝ (Fin d)) :
       (G x)^2 ≤ 2 * (η x * diffQuot k h g x)^2 +
         8 * N^2 * ((tsupport η).indicator (diffQuot k h u) x)^2 := by
@@ -280,7 +280,7 @@ theorem abs_integral_mul_nirenbergTestFunction_le_local
     intro x hx
     exact congrArg (fun r : ℝ => r^2) (diffQuot_eqOn_tsupport k h heqv hx)
   have hfglobal : MemLp (Ω.indicator f) 2 volume :=
-    (memLp_indicator_iff_restrict hΩ.measurableSet).mpr hf
+    (memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hf
   have hb := abs_integral_mul_nirenbergTestFunction_le hv hw hfglobal k hweak' hη hηc hηb hηd hε h
   rw [htest, hlower] at hb
   change |∫ x, Ω.indicator f x * nirenbergTestFunction k h η u x| ≤

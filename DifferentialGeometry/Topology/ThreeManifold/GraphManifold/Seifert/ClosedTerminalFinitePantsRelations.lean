@@ -161,6 +161,7 @@ theorem closedPantsOuter_map_circleLoop :
       FundamentalGroup.fromPath ⟦closedPantsMidPath.symm.trans closedPantsRightPath⟧ *
         FundamentalGroup.fromPath ⟦closedPantsLeftPath.trans closedPantsMidPath⟧ := by
   rw [FundamentalGroup.mul_def]
+  apply CategoryTheory.End.ext
   change (⟦circleLoop.map closedPantsOuter.continuous⟧ : Path.Homotopic.Quotient _ _) = _
   rw [closedPantsOuter_circleLoop]
   have hq : ∀ {x y : ClosedPants} (q : Path x y),
@@ -175,6 +176,7 @@ theorem map_closedPantsLoopLeft :
     @id (FundamentalGroup ClosedPants closedPantsBase.1) (FundamentalGroup.map
         (subsetToAmbient closedPantsLeft) _ (FundamentalGroup.fromPath ⟦closedPantsLoopLeft⟧)) =
       FundamentalGroup.fromPath ⟦closedPantsLeftPath.trans closedPantsMidPath⟧ := by
+  apply CategoryTheory.End.ext
   change (⟦closedPantsLoopLeft.map (subsetToAmbient closedPantsLeft).continuous⟧ :
     Path.Homotopic.Quotient _ _) = _
   rw [closedPantsLoopLeft, Path.map_trans]
@@ -184,6 +186,7 @@ theorem map_closedPantsLoopRight :
     @id (FundamentalGroup ClosedPants closedPantsBase.1) (FundamentalGroup.map
         (subsetToAmbient closedPantsRight) _ (FundamentalGroup.fromPath ⟦closedPantsLoopRight⟧)) =
       FundamentalGroup.fromPath ⟦closedPantsMidPath.symm.trans closedPantsRightPath⟧ := by
+  apply CategoryTheory.End.ext
   change (⟦closedPantsLoopRight.map (subsetToAmbient closedPantsRight).continuous⟧ :
     Path.Homotopic.Quotient _ _) = _
   rw [closedPantsLoopRight, Path.map_trans, Path.map_symm]

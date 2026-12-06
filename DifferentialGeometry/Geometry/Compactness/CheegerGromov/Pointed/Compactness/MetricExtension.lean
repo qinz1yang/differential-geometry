@@ -133,7 +133,7 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_open_pullback
     (CanonicalMetricCompactness.canonicalSourceData Psi i).derivNormSupOn K p =
       metricDerivNormSupOn (Subtype.val ⁻¹' K) p G
         (P.metric.restrictOpen U) (P.metric.restrictOpen U) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let D := CanonicalMetricCompactness.canonicalSourceData Psi i
   let V : TopologicalSpace.Opens P.M := metricSourceOpenSubset Psi i
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -194,7 +194,7 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_pullback
         (mfderiv I I (Psi.map k) x v) (mfderiv I I (Psi.map k) x w)) :
     (CanonicalMetricCompactness.canonicalSourceData Psi k).derivNormSupOn K p =
       metricDerivNormSupOn K p G P.metric P.metric := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : TopologicalSpace.Opens P.M := ⟨U, hU⟩
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
@@ -229,7 +229,7 @@ theorem exists_canonicalMetricConvergenceData_of_metric_extension
         letI : ChartedSpace H (MetricSourceDomain Psi k) := D.charted
         letI : IsManifold I ∞ (MetricSourceDomain Psi k) := D.smooth
         D.referenceMetric = D.limitMetric) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply exists_metricConvergenceData_canonicalSourceData Psi
   intro K hK p epsilon hepsilon
   obtain ⟨N, hN⟩ := hconv K hK p epsilon hepsilon
@@ -254,7 +254,7 @@ theorem exists_canonicalMetricConvergenceData_of_local_pullback
                 (mfderiv I I (Psi.map i) x v) (mfderiv I I (Psi.map i) x w)) :
     ∃ C : MetricConvergenceData Psi,
       ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, _href⟩ := exists_metricConvergenceData_canonicalSourceData Psi (by
     intro K hK p epsilon hepsilon
     obtain ⟨U, hKU, G, hconv, hG⟩ := hlocal K hK

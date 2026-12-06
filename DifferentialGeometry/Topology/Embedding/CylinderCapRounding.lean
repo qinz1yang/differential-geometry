@@ -28,8 +28,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -433,7 +433,7 @@ theorem exists_diffeomorph_cylinderCap_rounding
       Φ '' range (EuclideanGeometry.cylinderCap (E := E) a) =
         {p : E × ℝ | Real.smoothAbs ε (1 - ‖p.1‖ ^ 2 - p.2) = 1 - ‖p.1‖ ^ 2 + p.2} ∧
       ∃ C : Set (E × ℝ), IsCompact C ∧ C ⊆ U ∧ EqOn Φ id Cᶜ ∧ EqOn Φ.symm id Cᶜ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := roundedCylinderCapGraph (E := E) ha hε hε1
   let D := cylinderCapCoordinates (E := E) a
   let K := closedBall (0 : E) (Real.sqrt (1 + ε / a))

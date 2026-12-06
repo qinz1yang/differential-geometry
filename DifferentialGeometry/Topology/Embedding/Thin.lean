@@ -27,7 +27,7 @@ theorem isThin_sphere (k : ℕ) (hk : 1 ≤ k) :
         @Fin.insertNth n (fun _ => ℝ) ib.1 (if ib.2 then (1 : ℝ) else -1) t j')
       induction j' using Fin.succAboveCases ib.1 with
       | x => simpa using contDiff_const
-      | p l => simpa using contDiff_apply ℝ ℝ l
+      | p l => simpa using contDiff_apply ℝ (fun _ => ℝ) l
     exact hg.contDiffOn.contMDiffOn
   · intro x hx
     have hxnorm : ‖x‖ = 1 := by

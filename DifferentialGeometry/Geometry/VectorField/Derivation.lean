@@ -42,7 +42,7 @@ noncomputable def smoothVectorFieldActionSmooth
     have hcomp : ContMDiffAt I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
         (fun x => tangentMap I 𝓘(ℝ, ℝ) f ⟨x, X x⟩) x₀ :=
       (htangent.contMDiffAt).comp x₀ (X.contMDiff.contMDiffAt)
-    rw [contMDiffAt_totalSpace] at hcomp
+    rw [contMDiffAt_totalSpace_iff] at hcomp
     obtain ⟨_, hfiber⟩ := hcomp
     convert hfiber using 1
     ext x
@@ -158,7 +158,7 @@ theorem smoothVectorFieldToDerivation_smul
   rw [ContinuousLinearMap.map_smul]
   change φ x • mvfderiv (I := I) f x (X x) =
     ((φ • smoothVectorFieldToDerivation I M X) f : M → ℝ) x
-  simp only [Derivation.coe_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   rfl
 
 noncomputable def smoothVectorFieldToDerivationLinearMap :
@@ -493,7 +493,7 @@ private theorem smoothVectorFieldToDerivation_bracket_apply
   rw [← hV_y₀, ← hW_y₀]
   exact VectorField.fderivWithin_apply_lieBracket hg_smooth
     (by rw [minSmoothness_of_isRCLikeNormedField]; norm_cast)
-    huniq hy₀_closure hy₀s hW_diff hV_diff
+    huniq hy₀_closure hy₀s hV_diff hW_diff
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 theorem smoothVectorFieldToDerivation_bracket

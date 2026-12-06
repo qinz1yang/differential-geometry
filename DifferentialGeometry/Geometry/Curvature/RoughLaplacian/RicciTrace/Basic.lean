@@ -41,7 +41,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def ricEndoRaisedFib (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
@@ -127,7 +127,7 @@ theorem ricEndoRaisedFib_contMDiff (g : SmoothRiemannianMetric I M) :
     rw [hbase_eq] at happ
     intro b hb
     have hpb := happ b hb
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpb
     exact hpb.2
   have hsmooth := metricSharp_contMDiff_total (I := I) g
     (cv := fun b : M => (ricciTensor (I := I) g b (Y b)).toLinearMap) hcv

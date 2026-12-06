@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Geometry.Measure
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 private local instance : MeasurableSpace (Metric.sphere (0 : E) 1 × ℝ) := borel _
 private local instance : BorelSpace (Metric.sphere (0 : E) 1 × ℝ) := ⟨rfl⟩
 

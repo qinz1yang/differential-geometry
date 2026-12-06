@@ -124,9 +124,9 @@ private theorem Psi_add_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   have hY'_T : MDiffAt (T% fun y => Y' y) x := hY'
   simp only [Psi]
-  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add hτY hτY']
+  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hτY hτY']
   rw [show (Y + Y' : Π x : M, U x) = (fun x => Y x) + (fun x => Y' x) from rfl,
-      cov_U.isCovariantDerivativeOn.add hY_T hY'_T]
+      cov_U.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hY_T hY'_T]
   simp only [add_apply, ContinuousLinearMap.map_add]
   abel
 
@@ -151,9 +151,9 @@ private theorem Psi_smul_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   simp only [Psi]
   rw [h_fun]
-  rw [cov_V.isCovariantDerivativeOn.leibniz hτY hf]
+  rw [cov_V.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hτY hf]
   rw [show (f • Y : Π x : M, U x) = f • (fun x => Y x) from rfl,
-      cov_U.isCovariantDerivativeOn.leibniz hY_T hf]
+      cov_U.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hY_T hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.map_add,
     ContinuousLinearMap.map_smul]
@@ -299,7 +299,7 @@ theorem homBundleCovariantDerivativeGenFun_isCovOn
     have hτ₂Y : MDiffAtV I M F V (fun y => τ₂ y (Y y)) x :=
       MDifferentiableAt.clm_bundle_apply (b := id) hτ₂' hY_diff
     simp only [Psi]
-    rw [h_funeq, cov_V.isCovariantDerivativeOn.add hτ₁Y hτ₂Y]
+    rw [h_funeq, cov_V.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hτ₁Y hτ₂Y]
     simp only [add_apply, Pi.add_apply]
     abel
   leibniz := by
@@ -329,7 +329,7 @@ theorem homBundleCovariantDerivativeGenFun_isCovOn
       MDifferentiableAt.clm_bundle_apply (b := id) hτ' hY_diff
     simp only [Psi]
     rw [h_funeq]
-    rw [cov_V.isCovariantDerivativeOn.leibniz hτY hg]
+    rw [cov_V.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hτY hg]
     have hgτ_apply : (g • τ) x = g x • τ x := rfl
     rw [hgτ_apply]
     simp only [add_apply, smul_apply,
@@ -481,9 +481,9 @@ private theorem homBundleCovGen_section_smooth
           TotalSpace.mk' F (E := V) x (s₁ x - s₂ x)
       rfl
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   have h_diff_at := h_diff x₀
-  rw [contMDiffAt_section] at h_diff_at
+  rw [contMDiffAt_section_iff] at h_diff_at
   refine h_diff_at.congr_of_eventuallyEq ?_
   filter_upwards with x
   rw [h_eq]

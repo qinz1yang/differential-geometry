@@ -385,7 +385,7 @@ private theorem flow_pushforward_chartCoord_cmwa
       : TangentBundle I M) with hF
   have hsection := flow_pushforward_chartBasisVec_section_cmwa
     (I := I) J Φ_fam hjoint x₀ i m t₀ ht₀ b₀ hb₀
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hsection
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hsection
   obtain ⟨hsec_proj, hsec_fib⟩ := hsection
   have hbase0 : α ∈ e.baseSet := by
     rw [he, hα]; exact FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α

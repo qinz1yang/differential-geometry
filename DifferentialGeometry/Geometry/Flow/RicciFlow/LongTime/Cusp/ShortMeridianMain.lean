@@ -166,6 +166,7 @@ theorem hshort {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeom
         FundamentalGroup.map (portLoopRegionMap E i q E'.start hEt) (γ 0)
           (loopDegreeClass γ 1) := by
       unfold loopDegreeClass
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
       congr 1
     rw [h]

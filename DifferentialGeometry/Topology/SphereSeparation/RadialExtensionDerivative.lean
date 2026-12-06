@@ -470,8 +470,8 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
       (fun A : EuclideanThree →L[ℝ] EuclideanThree ↦
         coordinateMatrix A i j) := by
     intro i j
-    exact (contDiff_apply ℝ ℝ j).comp
-      ((contDiff_apply ℝ (Fin 3 → ℝ) i).comp coordinateMatrix.contDiff)
+    exact (contDiff_apply ℝ (fun _ => ℝ) j).comp
+      ((contDiff_apply ℝ (fun _ => (Fin 3 → ℝ)) i).comp coordinateMatrix.contDiff)
   have hadjAmbient : ∀ i j : Fin 3, ContDiff ℝ ∞
       (fun A : EuclideanThree →L[ℝ] EuclideanThree ↦
         (coordinateMatrix A).adjugate i j) := by
@@ -513,7 +513,7 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
     exact (hadjAmbient i j).comp_contMDiff
       (contMDiff_radialExtensionDerivative he)
   have hx := contMDiff_sphereCoordinates
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   change ContMDiff
     (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
@@ -522,7 +522,7 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
       ∑ j, (coordinateMatrix (radialExtensionDerivative e x)).adjugate j i *
         e3coord (x : EuclideanThree) j)
   exact ContMDiff.sum fun j _ ↦
-    (hadj j i).mul ((contDiff_apply ℝ ℝ j).contMDiff.comp hx)
+    (hadj j i).mul ((contDiff_apply ℝ (fun _ => ℝ) j).contMDiff.comp hx)
 
 theorem contMDiff_embeddedSphereAdjugateNormal
     {e : SphereTwo → EuclideanThree}

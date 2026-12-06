@@ -28,7 +28,7 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
     Real.sqrt (g.inner x A A) ≤
       (3 / (2 * c)) * metricCovDerivNorm 1 h g x *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A := CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v
   let N := metricCovDerivNorm 1 h g x
   let S (z : TangentSpace I x) := Real.sqrt (g.inner x z z)
@@ -49,7 +49,7 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
           (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![w, v, A] -
           (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![A, v, w]
       := by
-        let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+        let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
         obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at
           (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x v
         obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at

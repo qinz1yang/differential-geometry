@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 public section
 
@@ -88,7 +89,7 @@ theorem finite_coincidences_of_hasMFDerivWithinAt_sub_injective [T2Space M]
   rw [Filter.le_pure_iff]
   obtain ⟨L, R, hL, hR, hLR⟩ := hderiv x hx.1 hx.2
   have h := eventually_eq_of_hasMFDerivWithinAt_sub_injective hL hR hx.2 hLR
-  filter_upwards [h.filter_mono (nhdsWithin_mono x (fun _ h => h.1)),
+  filter_upwards [h.filter_mono (nhdsWithin_mono x (fun _ h => by exact h.1)),
     self_mem_nhdsWithin] with y hy hyS
   exact hy hyS.2
 

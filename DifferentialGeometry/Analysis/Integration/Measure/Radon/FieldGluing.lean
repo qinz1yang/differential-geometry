@@ -64,7 +64,7 @@ private theorem disjointCore_ae_eq (S : ι → Set X)
   apply AEDisjoint.sdiff_ae_eq_left
   change μ (S i ∩ ⋃ j ∈ {j | j ≠ i ∧ (S j ∩ S i).Nonempty}, S j) = 0
   simp only [inter_iUnion]
-  apply (measure_biUnion_null_iff ((hcount i).mono fun _ h => h.2)).mpr
+  apply (measure_biUnion_null_iff ((hcount i).mono fun _ h => by exact h.2)).mpr
   intro j hj
   exact hdisj hj.1.symm
 
@@ -221,8 +221,8 @@ private theorem restrictedSupportCores_cover_compact_ae
     intro i _
     filter_upwards [restrictedSupportCore_ae_eq μ K hK hdisj i] with x hx hxi
     exact hx.mpr hxi
-  apply ae_le_set.mp
-  filter_upwards [ae_le_set.mpr hcover, hae] with x hx hxi hxC
+  apply ae_subset.mp
+  filter_upwards [ae_subset.mpr hcover, hae] with x hx hxi hxC
   obtain ⟨i, hxs⟩ := mem_iUnion.mp (hx hxC)
   exact mem_iUnion.mpr ⟨i, hxi i ⟨x, hxs, hxC⟩
     (support_restrict_subset_of_isCompact μ (hK i) hxs)⟩

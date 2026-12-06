@@ -74,7 +74,7 @@ theorem exists_globalIntegralCurve_of_unit_section
     (hunit : ∀ x, g.inner x (X x) (X x) = 1) :
     ∀ x : M, ∃ gamma : ℝ → M,
       And (gamma 0 = x) (IsMIntegralCurve gamma X) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let p : M := Classical.arbitrary M
   exact DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_linearGrowth
     g hg X X.contMDiff p zero_le_one fun x => by
@@ -750,7 +750,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
         DifferentialGeometry.Analysis.ODE.curveAt X hcomplete p.2 p.1) := by
     let _ : CompleteSpace
         (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) :=
-      FiniteDimensional.complete ℝ
+      FiniteDimensional.completeSpace ℝ
         (DifferentialGeometry.Topology.Morse.MorseModel (m + 1))
     exact DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_complete
       X X.contMDiff hcomplete

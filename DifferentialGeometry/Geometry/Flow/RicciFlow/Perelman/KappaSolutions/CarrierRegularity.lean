@@ -18,8 +18,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Group.Defs
@@ -121,7 +121,7 @@ theorem solution_chartScalar_jets_continuousOn_carrier
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
       (scalarOnE (I := I) p (S.scalar q.1)) q.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hW := isOpen_extChartAt_target (I := I) p
   have hs (t : ℝ) : ContDiffOn ℝ ∞
       (scalarOnE (I := I) p (S.scalar t)) (extChartAt I p).target :=

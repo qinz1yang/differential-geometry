@@ -91,7 +91,8 @@ private theorem range_boundaryι : Set.range (boundaryι (I := I)) = boundary I 
 omit [Nonempty I] in
 theorem isOpenEmbedding_openCellMap : IsOpenEmbedding (openCellMap (r := r)) := by
   let e : openCell I ≃ₜ {d : coordinateSet ℝ I // d ∉ Set.range (boundaryι (I := I))} :=
-    Homeomorph.setCongr (by rw [range_boundaryι, openCell_eq_compl_boundary]; rfl)
+    Homeomorph.setCongr (t := (Set.range (boundaryι (I := I)))ᶜ)
+      (by rw [range_boundaryι, openCell_eq_compl_boundary])
   exact (DifferentialGeometry.TopCat.Pushout.isOpenEmbedding_inlComplement h
     isClosedEmbedding_boundaryι).comp e.isOpenEmbedding
 

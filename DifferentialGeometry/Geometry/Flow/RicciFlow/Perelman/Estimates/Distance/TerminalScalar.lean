@@ -42,7 +42,7 @@ theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
       (riemannianEDistOf (S.base.metric b) x y).toReal ≤
       (20 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) *
         (Real.sqrt (b - a) - Real.sqrt (t - a)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let D' := RealTimeInterval.openClosed a b b ⟨ht.1.trans_le ht.2, le_rfl⟩
   let T := S.timeRestrict D'
@@ -140,7 +140,7 @@ theorem ricciFlow_additive_distance_bound_of_terminal_scalar
       (riemannianEDistOf (S.base.metric b) x y).toReal ≤
       (20 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) *
         (Real.sqrt (b - a) - Real.sqrt (t - a)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC⟩ := hbound
   let U : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
   have hU : 0 ≤ U := by dsimp [U]; positivity

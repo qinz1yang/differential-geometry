@@ -117,8 +117,8 @@ private theorem exists_family_step (S : SolutionOn (I := I) (M := M) D)
   have hηsm : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I ∞ η (V' ×ˢ L) := by
     have hin : ContDiffOn ℝ ∞ (fun q : P × ℝ => (((r', σ q.1) : ℝ × (E × E)), q.2))
         (V' ×ˢ L) :=
-      (contDiffOn_const.prodMk ((hσ.mono fun p hp => hp.1).comp contDiffOn_fst
-        fun q hq => hq.1)).prodMk contDiffOn_snd
+      (contDiffOn_const.prodMk ((hσ.mono (t := V') fun p hp => hp.1).comp contDiffOn_fst
+        fun q (hq : q ∈ V' ×ˢ L) => hq.1)).prodMk contDiffOn_snd
     have hmaps : MapsTo (fun q : P × ℝ => (((r', σ q.1) : ℝ × (E × E)), q.2)) (V' ×ˢ L)
         (W ×ˢ L) := fun q hq => ⟨hq.1.2, hq.2⟩
     have hph : ContDiffOn ℝ ∞ (fun q : P × ℝ => (Ψ ((r', σ q.1), q.2)).1) (V' ×ˢ L) :=

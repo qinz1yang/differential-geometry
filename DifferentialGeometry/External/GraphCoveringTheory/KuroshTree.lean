@@ -3,6 +3,8 @@ Module imports, diagnostic #print commands, and original autoImplicit setting ad
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
 /- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
 cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; current names for deprecated lemmas; `simp` for `simpa` where `simp` closes the goal; `@[instance_reducible]` on class-typed definitions; unused proof-local names prefixed with `_`. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.Kurosh
@@ -857,11 +859,12 @@ theorem testBassFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
       (BassSerreVertex.central Word.empty))) := by
   constructor
   intro f g
-  have hf : f = 𝟙 _ := by
+  apply CategoryTheory.End.ext
+  have hf : f.asHom = 𝟙 _ := by
     obtain ⟨p, hp⟩ :=
       (CategoryTheory.Quotient.full_functor
         (@Quiver.FreeGroupoid.redStep (BassSerreVertex G)
-          (bassSerreQuiver G))).map_surjective f
+          (bassSerreQuiver G))).map_surjective f.asHom
     rw [← hp]
     rw [← testBassPathHom_eq_quotient_map G p]
     have htree := testBassPathHom_eq_tree G p
@@ -881,11 +884,11 @@ theorem testBassFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
       exact Subsingleton.elim _ _
     rw [hroot]
     rfl
-  have hg : g = 𝟙 _ := by
+  have hg : g.asHom = 𝟙 _ := by
     obtain ⟨p, hp⟩ :=
       (CategoryTheory.Quotient.full_functor
         (@Quiver.FreeGroupoid.redStep (BassSerreVertex G)
-          (bassSerreQuiver G))).map_surjective g
+          (bassSerreQuiver G))).map_surjective g.asHom
     rw [← hp]
     rw [← testBassPathHom_eq_quotient_map G p]
     have htree := testBassPathHom_eq_tree G p
@@ -956,20 +959,23 @@ theorem testBassFreeGroupoid_end_subsingleton_at {ι : Type v}
         (BassSerreVertex.central Word.empty)) x
   constructor
   intro f g
-  have hroot : p ≫ f ≫ Groupoid.inv p =
-      p ≫ g ≫ Groupoid.inv p := by
-    exact @Subsingleton.elim _ (testBassFreeGroupoid_end_subsingleton G) _ _
+  apply CategoryTheory.End.ext
+  have hroot : p ≫ f.asHom ≫ Groupoid.inv p =
+      p ≫ g.asHom ≫ Groupoid.inv p :=
+    congrArg CategoryTheory.End.asHom
+      (@Subsingleton.elim _ (testBassFreeGroupoid_end_subsingleton G)
+        (CategoryTheory.End.of (p ≫ f.asHom ≫ Groupoid.inv p))
+        (CategoryTheory.End.of (p ≫ g.asHom ≫ Groupoid.inv p)))
   have hcancel := congrArg
     (fun z => Groupoid.inv p ≫ z ≫ p) hroot
-  unfold CategoryTheory.End at f g ⊢
   simpa [Category.assoc] using hcancel
 
 theorem testFunctor_map_injective_of_eq_id {C : Type u} [Category C]
     (F : C ⥤ C) (hF : F = CategoryTheory.Functor.id C) (x : C) :
-    Function.Injective (fun f : End x => F.map f) := by
+    Function.Injective (fun f : End x => F.map f.asHom) := by
   intro f g h
   rw [hF] at h
-  unfold CategoryTheory.End at f g ⊢
+  apply CategoryTheory.End.ext
   simpa only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.id_map] using h
 
 theorem testBass_factorCoset_append {ι : Type v} (G : ι → Type u)
@@ -1608,18 +1614,15 @@ theorem testRawFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
   have hRC : R ⋙ C =
       CategoryTheory.Functor.id (Quiver.FreeGroupoid (RawBassSerreVertex G)) :=
     testRawBassRawFunctor_eq_id G
-  have hmap : R.map f = R.map g := by
-    have : Subsingleton (R.obj
-        ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
-          (RawBassSerreVertex.central 1)) ⟶ R.obj
-        ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
-          (RawBassSerreVertex.central 1))) :=
-      testBassFreeGroupoid_end_subsingleton_at G
-        (R.obj ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
-          (RawBassSerreVertex.central 1)))
-    exact Subsingleton.elim _ _
-  have hmapC : (R ⋙ C).map f = (R ⋙ C).map g := by
-    change C.map (R.map f) = C.map (R.map g)
+  have hmap : R.map f.asHom = R.map g.asHom := by
+    have := testBassFreeGroupoid_end_subsingleton_at G
+      (R.obj ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
+        (RawBassSerreVertex.central 1)))
+    exact congrArg CategoryTheory.End.asHom
+      (Subsingleton.elim (CategoryTheory.End.of (R.map f.asHom))
+        (CategoryTheory.End.of (R.map g.asHom)))
+  have hmapC : (R ⋙ C).map f.asHom = (R ⋙ C).map g.asHom := by
+    change C.map (R.map f.asHom) = C.map (R.map g.asHom)
     exact congrArg (fun z => C.map z) hmap
   exact (testFunctor_map_injective_of_eq_id
     (R ⋙ C) hRC

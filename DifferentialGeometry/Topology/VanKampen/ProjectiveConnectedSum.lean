@@ -212,7 +212,7 @@ theorem ProjectiveConnectedSumPresentation.connectedSumFundamentalGroupEquiv_com
             DifferentialGeometry.Topology.realProjectiveThreeBasepoint)
           (i := false)) =
       p.step.leftFactorHom.comp p.leftFundamentalGroupEquiv.toMonoidHom := by
-  ext g
+  ext1 g
   change p.step.forwardFundamentalGroupEquiv
       (fundamentalGroupSourceFreeProductEquivCoprod p.left.basepoint p.right.basepoint
         ((coprodIMulEquiv
@@ -248,7 +248,7 @@ theorem ProjectiveConnectedSumPresentation.connectedSumFundamentalGroupEquiv_com
             DifferentialGeometry.Topology.realProjectiveThreeBasepoint)
           (i := true)) =
       p.step.rightFactorHom.comp p.rightFundamentalGroupEquiv.toMonoidHom := by
-  ext g
+  ext1 g
   change p.step.forwardFundamentalGroupEquiv
       (fundamentalGroupSourceFreeProductEquivCoprod p.left.basepoint p.right.basepoint
         ((coprodIMulEquiv

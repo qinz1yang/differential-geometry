@@ -817,7 +817,7 @@ theorem exists_uniform_radial_taylor_remainder
     rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
       hu_norm, mul_one, abs_of_nonneg hs.1]
     exact hs.2
-  have htaylor := taylor_mean_remainder_bound (n := 2) hρ.le hradial ht hthird
+  have htaylor := taylor_mean_remainder_bound (n := 2) hradial ht hthird
   have hpreopen : IsOpen (L ⁻¹' U) := hU.preimage L.continuous
   have hzeroPre : (0 : ℝ) ∈ L ⁻¹' U := by
     simpa only [Set.mem_preimage, map_zero] using h0U

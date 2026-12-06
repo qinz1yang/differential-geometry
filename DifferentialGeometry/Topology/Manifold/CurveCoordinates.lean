@@ -112,7 +112,7 @@ theorem deriv_comp_ne_zero_of_coordinate {N : Type*} [TopologicalSpace N]
     apply hd0
     ext u
     have hrank : Module.finrank ℝ (TangentSpace (𝓡 1) (γ s₀)) = 1 := finrank_euclideanSpace_fin
-    obtain ⟨k, hk⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp hrank u
+    obtain ⟨k, hk⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).mp hrank u
     rw [← hk, map_smul, hLv, smul_zero]
     rfl
   have hcompd : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s => d (γ s)) s₀ = L.comp

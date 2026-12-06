@@ -7,8 +7,8 @@ public import Mathlib.Topology.Gluing
 public import Mathlib.Topology.Bases
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.UnivLE
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Notation
 

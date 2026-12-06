@@ -22,7 +22,7 @@ import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -86,7 +86,7 @@ private theorem exists_ancientKappa_riemannianEDist_sub_le
         (riemannianEDistOf (F.S.base.metric t) x y).toReal ∧
       (riemannianEDistOf (F.S.base.metric s) x y).toReal -
         (riemannianEDistOf (F.S.base.metric t) x y).toReal ≤ C * (t - s) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨R, hR⟩ := hF.globalScalarBound
   have hRnonneg : 0 ≤ R :=
     (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
@@ -248,7 +248,7 @@ private theorem lCost_le_mul_action_add_of_distance_bound
     lCost F.S (-d) (alpha 0) (alpha c) (c ^ 2 - d) ≤
       (1 + 16 / (n + 1 : ℝ)) * lRegularizedAction F.S 0 alpha 0 c +
         2 * (C ^ 2 + R) * (L * (4 : ℝ) ^ n) ^ 3 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M

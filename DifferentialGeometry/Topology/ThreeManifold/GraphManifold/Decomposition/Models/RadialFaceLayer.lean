@@ -228,11 +228,10 @@ theorem radialFace_disjoint (f g : Fin 4) (hn : f ≠ g)
     (ht : ∀ c b, ¬ (radialFaceKind f = .torusSeam c b ∧
       radialFaceKind g = .torusSeam c (!b))) : Disjoint (radialFaceSet f) (radialFaceSet g) := by
   fin_cases f <;> fin_cases g
-  all_goals first | exact (hn rfl).elim | skip
-  all_goals first
+  all_goals try exact (hn rfl).elim
+  all_goals try first
     | exact (ht (0 : Fin 1) false ⟨rfl, rfl⟩).elim
     | exact (ht (0 : Fin 1) true ⟨rfl, rfl⟩).elim
-    | skip
   all_goals rw [disjoint_left]
   all_goals intro p hp hq
   all_goals norm_num [radialFaceSet, radialFaceHeight] at hp hq

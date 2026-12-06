@@ -260,7 +260,7 @@ theorem riemannCurvatureAt_contMDiff
     (M := M) 1 3
   let : FiniteDimensional Real (TensorRSModel 1 3 Real E) := inferInstance
   intro x₀
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   let e := trivializationAt (TensorRSModel 1 3 Real E)
     (fun p : M => TensorRSSpace 1 3 I p) x₀
   have hx₀ : x₀ ∈ e.baseSet := by

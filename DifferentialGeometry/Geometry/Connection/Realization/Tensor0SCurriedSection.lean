@@ -98,10 +98,10 @@ private theorem contMDiff_trivialSection_iff
     ContMDiff I 𝓘(ℝ, F) ∞ f := by
   constructor
   · intro h x
-    have hx := (contMDiffAt_section (F := F) (E := fun _ : M => F) x).mp (h x)
+    have hx := (contMDiffAt_section_iff (F := F) (E := fun _ : M => F) x).mp (h x)
     simpa using hx
   · intro h x
-    rw [contMDiffAt_section (F := F) (E := fun _ : M => F) x]
+    rw [contMDiffAt_section_iff (F := F) (E := fun _ : M => F) x]
     simpa using h x
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M]

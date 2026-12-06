@@ -87,7 +87,7 @@ private theorem exists_contDiffOn_supported_proportional_pair
           (fun q hq => ⟨mem_univ _, hq.1.2.1⟩),
           (fun q => ((-D q / L q w) • w, 0)), ?_, ?_⟩
         · exact ((hD.contDiffOn.neg.div hLw.contDiffOn
-            (fun q hq => hq.2)).smul contDiffOn_const).prodMk contDiffOn_const
+            (fun q hq => by exact hq.2)).smul contDiffOn_const).prodMk contDiffOn_const
         · intro q hq
           constructor
           · change D q + L q ((-D q / L q w) • w) = 0 * H q
@@ -183,7 +183,7 @@ private theorem exists_contDiff_compact_extension_of_spatial_vanishing
       EqOn V f U ∧ ∀ t x, x ∉ K → V (t, x) = 0 := by
   obtain ⟨χ, hχ, hsχ, hχone, hχΩ, _⟩ :=
     exists_bump_compact (isCompact_Icc.prod hK) hΩ
-      (fun z hz => hcover ⟨hz.1, hKW hz.2⟩)
+      (fun z hz => by exact hcover ⟨hz.1, hKW hz.2⟩)
   obtain ⟨N, hN, hKN, hNone⟩ := mem_nhdsSet_iff_exists.mp hχone
   let V : ℝ × E → F := fun z => χ z • f z
   let U := Ω ∩ (N ∪ (univ ×ˢ Kᶜ))

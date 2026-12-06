@@ -386,7 +386,7 @@ private theorem pullbackMetricCross_riemannianEDistOf
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
     riemannianEDistOf (I := I) (Diffeomorph.pullbackMetricCross g Φ) x y =
       riemannianEDistOf (I := J) g (Φ x) (Φ y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [edistOf_iInf (I := I), edistOf_iInf (I := J)]
   apply le_antisymm
   · refine le_iInf fun γ' => le_iInf fun hγ' => ?_

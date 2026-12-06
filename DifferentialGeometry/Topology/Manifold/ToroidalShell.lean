@@ -111,7 +111,7 @@ theorem homotopyEquiv_inclusion_of_isShell
     · intro x hx
       obtain hx | hx := hx
       · exact interior_subset (hAB hx)
-      · exact closure_minimal (fun y hy => hy.1) hB hx
+      · exact closure_minimal (fun y hy => by exact hy.1) hB hx
   let z : Set.Icc (0 : ℝ) 1 := ⟨0, by constructor <;> norm_num⟩
   let g₀ : C(Shell, Y) :=
     { toFun := fun x => (φ ((φ.symm x).1, z) : Y)

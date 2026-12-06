@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 

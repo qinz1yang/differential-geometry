@@ -1102,7 +1102,7 @@ theorem gauss_lemma
           (fun u : E => expMap (I := I) g p (show TangentSpace I p from u)) v
           (show TangentSpace I p from w)) =
       g.inner p v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hdom : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       (show TangentSpace I p from t • v) ∈ expDomain (I := I) g p :=
     fun _ ht => smul_mem_expDomain hv ht

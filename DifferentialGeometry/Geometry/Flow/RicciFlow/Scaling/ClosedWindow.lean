@@ -45,7 +45,7 @@ theorem isSolutionOn_parabolicClosedWindow {D : RealTimeInterval}
     (hcarrier : Icc (T - θ / Q) T ⊆ D.carrier)
     (hregular : Ioo (T - θ / Q) T ⊆ D.regular) :
     IsSolutionOn (S.parabolicClosedWindow T Q θ hQ hθ) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hT : T ∈ D.carrier := hcarrier ⟨sub_le_self T (div_nonneg hθ hQ.le), le_rfl⟩
   apply isSolutionOn_timeRestrict (parabolicSolution_isSolutionOn S hS T Q hQ hT)

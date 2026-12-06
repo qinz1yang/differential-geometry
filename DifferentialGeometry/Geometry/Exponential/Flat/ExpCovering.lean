@@ -148,7 +148,7 @@ theorem edist_expMapIntrinsic_le_of_flat
   have hc1 : c 1 = expMapIntrinsic (I := I) g hEnorm p v := by
     change F ((u : E) + (1 : ℝ) • ((v : E) - u)) = _
     rw [one_smul, add_sub_cancel]
-  rw [IsRiemannianManifold.out (I := I), enorm_sub_rev, ← hlen]
+  rw [IsRiemannianManifold.out (I := I), eNorm_sub_rev, ← hlen]
   exact Manifold.riemannianEDist_le_pathELength ((hc.of_le (by simp)).contMDiffOn) hc0 hc1
     zero_le_one
 

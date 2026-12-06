@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
 public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+public import Mathlib.Topology.EMetricSpace.Paracompact
 
 public section
 

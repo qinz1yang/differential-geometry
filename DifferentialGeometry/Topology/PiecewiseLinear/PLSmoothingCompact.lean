@@ -638,7 +638,8 @@ theorem exists_closedCell_homeomorph_of_range_eq {M : Type} [TopologicalSpace M]
       continuous_invFun :=
         (c₀.symm.continuous.comp (continuous_cellBoundaryInclusion 3)).subtype_mk _ }
   let sCB : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ CellBoundary 3 :=
-    Homeomorph.setCongr (by ext x; exact mem_sphere_zero_iff_norm)
+    Homeomorph.setCongr (t := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ = 1})
+      (by ext x; exact mem_sphere_zero_iff_norm)
   let β : CellBoundary 3 ≃ₜ CellBoundary 3 := c₀B.symm.trans (a₀.trans sCB)
   refine ⟨c₀.trans (closedCellHomeomorphExtension β), fun z => ?_, fun z u hu => ?_⟩
   · change ‖(closedCellHomeomorphExtension β (c₀ z) : EuclideanSpace ℝ (Fin 3))‖ = 1 ↔ _
@@ -946,7 +947,7 @@ theorem continuousOn_cornerModelVec {L : ℝ × ℝ → ℝ × ℝ} (hL : Contin
   have hdir : ContinuousOn (fun p : EuclideanSpace ℝ (Fin 2) × ℝ => ‖p.1‖⁻¹ • p.1)
       (cornerModelSource L Ω ∩ W) :=
     ((continuous_norm.comp continuous_fst).continuousOn.inv₀
-      fun p hp => norm_ne_zero_iff.mpr hp.1.1).smul continuous_fst.continuousOn
+      fun p hp => by exact norm_ne_zero_iff.mpr hp.1.1).smul continuous_fst.continuousOn
   have hg : ContinuousOn (fun p : EuclideanSpace ℝ (Fin 2) × ℝ =>
       ((L (‖p.1‖, p.2)).1, (L (‖p.1‖, p.2)).2, ‖p.1‖⁻¹ • p.1)) (cornerModelSource L Ω ∩ W) :=
     (continuous_fst.comp hLp).continuousOn.prodMk
@@ -1062,7 +1063,7 @@ def twoHandleFaceBottom : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
 def twoHandleFaceTop : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {p | ‖p.1‖ < 3 / 4 ∧ 0 < p.2}
 
-def twoHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
+noncomputable def twoHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
   Ioo (-(1 / 2)) a ×ˢ Ioo (-(1 / 2)) (1 / 2)
 
 def twoHandleBottomL (q : ℝ × ℝ) : ℝ × ℝ := (q.1 - 1, q.2 + 1)
@@ -1078,12 +1079,12 @@ def twoHandleRim : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {p | ‖p.1‖ = 1
 noncomputable def twoHandleRimIndex (p : EuclideanSpace ℝ (Fin 2) × ℝ) : Fin 5 :=
   if p.2 < 0 then 3 else 4
 
-def twoHandleChartSource (a : ℝ) : Fin 5 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+noncomputable def twoHandleChartSource (a : ℝ) : Fin 5 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   ![twoHandleInterior a, twoHandleFaceBottom, twoHandleFaceTop,
     cornerModelSource twoHandleBottomL (twoHandleCornerDomain a),
     cornerModelSource twoHandleTopL (twoHandleCornerDomain a)]
 
-def twoHandleChartTarget (a : ℝ) : Fin 5 → Set (EuclideanHalfSpace 3) :=
+noncomputable def twoHandleChartTarget (a : ℝ) : Fin 5 → Set (EuclideanHalfSpace 3) :=
   ![slabChartTarget 1 2 (twoHandleInterior a), slabChartTarget 1 1 twoHandleFaceBottom,
     slabChartTarget (-1) 1 twoHandleFaceTop, cornerModelTarget (twoHandleCornerDomain a),
     cornerModelTarget (twoHandleCornerDomain a)]
@@ -2485,7 +2486,7 @@ def oneHandleCollar (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
 def oneHandleInterior (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {p | (‖p.1‖ < 1 ∧ |p.2| < 1 + a) ∨ (‖p.1‖ < 3 / 2 ∧ 1 < |p.2| ∧ |p.2| < 1 + a)}
 
-def oneHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
+noncomputable def oneHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
   Ioo (-(3 / 4)) (a / 2) ×ˢ Ioo (-(1 / 4)) (1 / 4)
 
 noncomputable def oneHandleBottomL (q : ℝ × ℝ) : ℝ × ℝ := ((-1 - q.2) / 2, (1 - q.1) / 2)
@@ -2499,11 +2500,11 @@ def oneHandleTopLinv (q : ℝ × ℝ) : ℝ × ℝ := (1 - 2 * q.2, 1 + 2 * q.1)
 noncomputable def oneHandleRimIndex (p : EuclideanSpace ℝ (Fin 2) × ℝ) : Fin 3 :=
   if p.2 < 0 then 1 else 2
 
-def oneHandleChartSource (a : ℝ) : Fin 3 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+noncomputable def oneHandleChartSource (a : ℝ) : Fin 3 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   ![oneHandleInterior a, cornerModelSource oneHandleBottomL (oneHandleCornerDomain a),
     cornerModelSource oneHandleTopL (oneHandleCornerDomain a)]
 
-def oneHandleChartTarget (a : ℝ) : Fin 3 → Set (EuclideanHalfSpace 3) :=
+noncomputable def oneHandleChartTarget (a : ℝ) : Fin 3 → Set (EuclideanHalfSpace 3) :=
   ![slabChartTarget 1 2 (oneHandleInterior a), cornerModelTarget (oneHandleCornerDomain a),
     cornerModelTarget (oneHandleCornerDomain a)]
 

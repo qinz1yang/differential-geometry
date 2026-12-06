@@ -230,7 +230,7 @@ private theorem ae_exists_probabilityMeasure_slice_limit :
       V.weight_finite_on_compact _ (isCompact_closedBall x ρ)
         ((closedBall_subset_ball hρ.2).trans hrU)
     constructor
-    rw [hm, Measure.smul_apply, Measure.map_apply measurable_snd MeasurableSet.univ,
+    rw [hm, smul_apply, Measure.map_apply measurable_snd MeasurableSet.univ,
       preimage_univ, Measure.restrict_apply_univ, ← V.weight_apply measurableSet_closedBall,
       smul_eq_mul]
     exact ENNReal.inv_mul_cancel hpos.ne' hfin
@@ -776,11 +776,11 @@ theorem setIntegral_blowUp_image :
         simpa [η, smul_smul, inv_mul_cancel₀ hr.ne'] using hs
     rw [hS, (isometry_add_left x).euclideanHausdorffMeasure_image,
       Measure.euclideanHausdorffMeasure_smul₀ n hr.ne', ENNReal.smul_def, smul_eq_mul,
-      ENNReal.coe_pow, ← enorm_eq_nnnorm, Real.enorm_eq_ofReal hr.le, ENNReal.ofReal_pow hr.le]
+      ENNReal.coe_pow, ← eNorm_eq_nnNorm, Real.eNorm_eq_ofReal hr.le, ENNReal.ofReal_pow hr.le]
   have hmap : (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).map η =
       ENNReal.ofReal (r ^ n) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
     ext S hS
-    rw [Measure.map_apply hemb.measurable hS, hpre, Measure.smul_apply, smul_eq_mul]
+    rw [Measure.map_apply hemb.measurable hS, hpre, smul_apply, smul_eq_mul]
   have hres : ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).map η =
       ENNReal.ofReal (r ^ n) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (η '' M) := by
     rw [← Measure.restrict_smul, ← hmap, hemb.restrict_map, Set.preimage_image_eq M η.injective]
@@ -1359,7 +1359,7 @@ theorem measure_eq_tangent_graph_measure :
       =ᵐ[V.weight] (fun x ↦ (x, τ x)) ⁻¹' A := by
     filter_upwards [htan] with x htx
     obtain ⟨T, θ, hT⟩ := htx
-    refine propext ⟨fun ⟨T', θ', hT', hmem⟩ ↦ ?_, fun hmem ↦ ⟨T, θ, hT, ?_⟩⟩
+    refine ⟨fun ⟨T', θ', hT', hmem⟩ ↦ ?_, fun hmem ↦ ⟨T, θ, hT, ?_⟩⟩
     · change (x, τ x) ∈ A
       rwa [hτT x T' θ' hT']
     · rwa [← hτT x T θ hT]

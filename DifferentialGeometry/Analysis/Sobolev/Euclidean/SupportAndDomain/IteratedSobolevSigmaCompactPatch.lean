@@ -252,7 +252,7 @@ lemma exists_global_of_ae_coherent_monotone
       have hΩ_seq_n_meas : MeasurableSet (Ω_seq n) := (hΩ_seq_open n).measurableSet
       have h_eq : eLpNorm ((Ω_seq n).indicator g) p (volume.restrict Ω) =
           eLpNorm g p (volume.restrict (Ω_seq n)) := by
-        rw [eLpNorm_indicator_eq_eLpNorm_restrict hΩ_seq_n_meas]
+        rw [eLpNorm_indicator_eq_eLpNorm_restrict hΩ_seq_n_meas.nullMeasurableSet]
         congr 1
         rw [Measure.restrict_restrict hΩ_seq_n_meas]
         congr 1

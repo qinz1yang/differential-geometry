@@ -100,7 +100,7 @@ theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     (Tensor0SBundle.tangentMetricData (I := I) g x).metric rfl
   let i : E ≃L[ℝ] E := LinearEquiv.toContinuousLinearEquiv (e : E ≃ₗ[ℝ] E)
   have hi : ∀ a b : E, g.inner x (i a) (i b) = h.inner q a b := fun a b => he a b
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (by decide)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -173,7 +173,7 @@ theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
       ∀ (x : M) (X Y : TangentSpace I x),
         metricRm04StandardAt g x X Y Y X =
           κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   constructor
   · intro hsec x v w
     by_cases hLI : LinearIndependent ℝ ![v, w]
@@ -203,7 +203,7 @@ theorem riemannOp_eq_smul_of_hasConstantSectionalCurvature [I.Boundaryless] [T2S
     riemannOp (leviCivitaConnection (I := I) g)
       (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x X Y Z =
       κ • (g.inner x Y Z • X - g.inner x X Z • Y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
@@ -254,7 +254,7 @@ private def lineUnit : Cₛ^∞⟮𝓡 1; EuclideanSpace ℝ (Fin 1),
   toFun _ := WithLp.toLp 2 (fun _ => (1 : ℝ))
   contMDiff_toFun := by
     intro x
-    erw [contMDiffAt_section]
+    erw [contMDiffAt_section_iff]
     simp only [trivializationAt_model_space_apply]
     exact contMDiffAt_const
 
@@ -455,7 +455,7 @@ private theorem lineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ)
     (p : EuclideanSpace ℝ (Fin 1) × N) (a b c : F) :
     metricRm04StandardAt (lineWarped h κ) p
       (0, a) (0, b) (0, c) (lineUnit p.1, 0) = 0 := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let Rf : F → F → F → F → ℝ := metricRm04StandardAt h p.2
   have hRf : IsAlgCurvForm Rf :=
     mem_algebraicCurvatureTensorSubmodule.mp
@@ -522,7 +522,7 @@ private theorem lineWarped_sectional_expansion
       Real.exp (-2 * κ * p.1 0) * (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2 -
         κ ^ 2 * Real.exp (-2 * κ * p.1 0) *
           (h.inner p.2 v.2 v.2 * h.inner p.2 w.2 w.2 - h.inner p.2 v.2 w.2 ^ 2)) := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let R : (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) →
       (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) → ℝ :=
     metricRm04StandardAt (lineWarped h κ) p
@@ -674,7 +674,7 @@ private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
     Curvature.riemannOp (Connection.leviCivitaConnection g')
       (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') q X Y Z =
       κ • (g'.inner q Y Z • X - g'.inner q X Z • Y) := by
-  let _ : CompleteSpace E₃ := FiniteDimensional.complete ℝ E₃
+  let _ : CompleteSpace E₃ := FiniteDimensional.completeSpace ℝ E₃
   let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   let _ : IsManifold I 3 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)

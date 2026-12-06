@@ -1411,7 +1411,7 @@ private lemma wkpNorm_chartPushedRaw_gradInnerPiece_le
       (chartTargetEuclid_isOpen (I := I) (M := M) α) hS_mem 2
     rw [hmul]
     have hnorm_two : ‖(2 : ℝ)‖ₑ = ENNReal.ofReal 2 :=
-      Real.enorm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)
+      Real.eNorm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)
     rw [hnorm_two]
     calc
       ENNReal.ofReal 2 *
@@ -1652,7 +1652,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart
         (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
         (chartTargetEuclid_isOpen (I := I) (M := M) α) hP_grad (-1 : ℝ)]
     have : ‖(-1 : ℝ)‖ₑ = 1 := by
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       simp
     rw [this, one_mul]
   have h_neg_norm_lap :
@@ -1670,7 +1670,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart
         (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
         (chartTargetEuclid_isOpen (I := I) (M := M) α) hP_lap (-1 : ℝ)]
     have : ‖(-1 : ℝ)‖ₑ = 1 := by
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       simp
     rw [this, one_mul]
   rw [h_neg_norm_grad, h_neg_norm_lap]

@@ -24,8 +24,8 @@ theorem markedMap_refl (f : C(X, Y)) (x : X) :
   simp only [markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
   rw [fundamentalGroupChangeBasepoint_apply]
   change ((Path.Homotopic.Quotient.mk (Path.refl (f x))).trans
-      (FundamentalGroup.map f x a)).trans
-    (Path.Homotopic.Quotient.mk (Path.refl (f x))).symm = FundamentalGroup.map f x a
+      (FundamentalGroup.map f x a).toPath).trans
+    (Path.Homotopic.Quotient.mk (Path.refl (f x))).symm = (FundamentalGroup.map f x a).toPath
   rw [← Path.Homotopic.Quotient.mk_symm, Path.refl_symm, Path.Homotopic.Quotient.mk_refl,
     Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_refl]
 
@@ -87,11 +87,12 @@ theorem forall_conj_changeBasepoint {X T : Type*} [TopologicalSpace X] [Topologi
         (fundamentalGroupChangeBasepoint δ (FundamentalGroup.map f t a)) := by
     rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply,
       fundamentalGroupChangeBasepoint_apply]
+    apply CategoryTheory.End.ext
     change ((Path.Homotopic.Quotient.mk (β.trans δ)).trans
-        (FundamentalGroup.map f t a)).trans
+        (FundamentalGroup.map f t a).toPath).trans
       (Path.Homotopic.Quotient.mk (β.trans δ)).symm =
       ((Path.Homotopic.Quotient.mk β).trans
-        (((Path.Homotopic.Quotient.mk δ).trans (FundamentalGroup.map f t a)).trans
+        (((Path.Homotopic.Quotient.mk δ).trans (FundamentalGroup.map f t a).toPath).trans
           (Path.Homotopic.Quotient.mk δ).symm)).trans
         (Path.Homotopic.Quotient.mk β).symm
     rw [← Path.Homotopic.Quotient.mk_symm, Path.trans_symm,
@@ -136,12 +137,12 @@ theorem composite_kernel (f : C(X, Y)) (g : C(Y, Z)) (x : X)
 theorem homotopy_track (f g : C(X, Y)) (H : f.Homotopy g) (x : X) :
     markedMap g x (H.evalAt x) = FundamentalGroup.map f x := by
   ext p
-  have hn := (FundamentalGroupoidFunctor.homotopicMapsNatIso H).naturality p
-  change (FundamentalGroup.map f x p).trans (Path.Homotopic.Quotient.mk (H.evalAt x)) =
+  have hn := (FundamentalGroupoidFunctor.homotopicMapsNatIso H).naturality p.asHom
+  change (FundamentalGroup.map f x p).toPath.trans (Path.Homotopic.Quotient.mk (H.evalAt x)) =
     Path.Homotopic.Quotient.trans ((Path.Homotopic.Quotient.mk (H.evalAt x)) : Path.Homotopic.Quotient (f x) (g x))
-      (FundamentalGroup.map g x p) at hn
+      (FundamentalGroup.map g x p).toPath at hn
   change (Path.Homotopic.Quotient.trans ((Path.Homotopic.Quotient.mk (H.evalAt x)) : Path.Homotopic.Quotient (f x) (g x))
-    (FundamentalGroup.map g x p)).trans
+    (FundamentalGroup.map g x p).toPath).trans
       (Path.Homotopic.Quotient.symm (Path.Homotopic.Quotient.mk (H.evalAt x))) = _
   rw [← hn, Path.Homotopic.Quotient.trans_assoc,
     Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.trans_refl]

@@ -443,7 +443,7 @@ def discPlanarBase (p : ℕ) [NeZero p] : PlanarBase.{u} 1 where
     · rintro ⟨x, rfl⟩
       exact mem_closedBall_zero_iff.mpr ((mem_discSet_iff x.val).mp x.2)
     · intro hz
-      exact ⟨⟨ULift.up z, (mem_discSet_iff (ULift.up z)).mpr (mem_closedBall_zero_iff.mp hz)⟩,
+      exact ⟨⟨ULift.up z, (mem_discSet_iff.{u} (ULift.up z)).mpr (mem_closedBall_zero_iff.mp hz)⟩,
         rfl⟩
   embedding_collar j t := by
     rw [Subsingleton.elim j 0]

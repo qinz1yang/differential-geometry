@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 @[expose] public section
 

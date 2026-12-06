@@ -585,7 +585,7 @@ theorem mem_heightSingularPoints_congr {S T : Set E} {ℓ : E → ℝ} {p : E}
   have hnhds : 𝓝[S ∩ {x | ℓ x = ℓ p}] p = 𝓝[T ∩ {x | ℓ x = ℓ p}] p := by
     apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
     filter_upwards [hST] with x hx
-    exact propext (and_congr_left fun _ => hx)
+    exact (and_congr_left fun _ => hx)
   change (p ∈ S ∧ ¬ HasPLCrossingAt S {x | ℓ x = ℓ p} p ∧ _) ↔
     (p ∈ T ∧ ¬ HasPLCrossingAt T {x | ℓ x = ℓ p} p ∧ _)
   rw [hp, hcross, hnhds]

@@ -323,7 +323,7 @@ theorem curvatureTwoFormBasisAt_mem_curvatureOperatorKernelAt_iff
       ∀ j : Fin 3,
         DimensionThree.traceNormalizedCurvatureOperatorMatrixAt
           (I := I) x basis A i j = 0 := by
-  rw [mem_curvatureOperatorKernelAt_iff_basis]
+  rw [mem_curvatureOperatorKernelAt_iff_basis (basis := basis)]
   constructor
   · intro h j
     rw [← curvatureOperatorPairingAt_curvatureTwoFormBasisAt

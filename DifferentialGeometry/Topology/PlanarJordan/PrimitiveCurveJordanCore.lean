@@ -221,7 +221,7 @@ theorem degree_pm_one_of_inside (Ω : loopCircle → Plane) (hΩc : Continuous �
       have h1 : (u₀ θ : ℂ) = u₀ θ' := congrArg Subtype.val h
       rw [hu₀, hu₀] at h1
       have hrc : ((ε / 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-      have h2 := (div_left_inj' hrc).mp h1
+      have h2 := (div_left_inj₀ hrc).mp h1
       have h3 : Ω₀ θ = Ω₀ θ' := planeHomeo.symm.injective h2
       have h4 : P (0, ψ θ) = P (0, ψ θ') := Subtype.ext h3
       exact hψinj (Prod.mk.inj (P.injective h4)).2

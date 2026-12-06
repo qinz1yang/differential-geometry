@@ -27,7 +27,7 @@ theorem surface_scalar_eq_profile_of_terminal_constant
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hterminal : ∀ x, S.scalar b x = σ) :
     ∀ t ∈ Icc a b, ∀ x, S.scalar t x = σ / (1 + σ * (b - t)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U := S.timeRestrict (RealTimeInterval.closed a b hab.le)
   have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS hcar hreg
   let r := fun t : ℝ => σ / (1 + σ * (b - t))
@@ -99,7 +99,7 @@ theorem surface_metric_eq_scale_of_terminal_scalar_constant
     ∀ t ∈ Icc a b, ∀ x (v w : TangentSpace I x),
       (S.family.metric t).inner x v w =
         (1 + σ * (b - t)) * (S.family.metric b).inner x v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hR := surface_scalar_eq_profile_of_terminal_constant S hS hdim hab hσ hcar hreg hterminal
   intro t ht x v w
   let f := fun t => (S.family.metric t).inner x v w

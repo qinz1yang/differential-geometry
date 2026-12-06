@@ -56,7 +56,7 @@ theorem surfaceFlow_scalar_ge_of_initial (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     {m : ℝ} (hm : ∀ x, m ≤ S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) (x : M) :
     m ≤ S.scalar t x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases ht.1.eq_or_lt with h0 | _
   · rw [← h0]
     exact hm x

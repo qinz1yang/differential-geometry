@@ -781,7 +781,7 @@ private theorem compact_compression_of_shell_tube
     · rintro ⟨⟨hxW, hxi⟩, hxN⟩
       refine ⟨⟨hxW, fun h' => hxi ?_⟩, hxN⟩
       have hO' : IsOpen (interior (Xc ∪ Nt) ∩ Ntᶜ) := isOpen_interior.inter hNtc'.isOpen_compl
-      exact interior_maximal (fun y hy => (interior_subset hy.1).resolve_right hy.2) hO'
+      exact interior_maximal (fun y hy => by exact (interior_subset hy.1).resolve_right hy.2) hO'
         ⟨h', hxN⟩
   have hfrG : frontier G ∩ Ntᶜ = (Lout ∪ Bout ∪ (Lin ∪ Bin)) ∩ Ntᶜ := by
     rw [frontier_inter_eq_of_inter_eq hNtc'.isOpen_compl hGN,

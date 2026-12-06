@@ -36,7 +36,7 @@ theorem IsPseudoCell.exists_reduced_disk_of_finite_trace
       q '' stdSimplexBoundary 2 = J ∧ Δ' ⊆ Ω ∧ Δ' ∩ Ec = J := by
   classical
   induction n using Nat.strong_induction_on generalizing Δ r with
-  | h n ih =>
+  | ind n ih =>
     have hGΔ : ∀ i, G i ⊆ Δ := by
       intro i x hx
       have hxtr : x ∈ Δ ∩ Ec := htrace.symm ▸ mem_iUnion.mpr ⟨i, hx⟩
@@ -85,7 +85,7 @@ theorem IsPseudoCell.exists_reduced_disk_of_finite_trace
       rw [image_comp, (hFid.mono hbdR).image_eq, image_id, hrim]
     have hDΓ : D ⊆ (F ∘ r) '' Analysis.Convex.openSimplex (stdVertices 1) := by
       rw [hp.image_openSimplex_stdVertices, hpbd]
-      exact subset_inter subset_union_right (disjoint_left.mp hDJ)
+      exact subset_sdiff.mpr ⟨subset_union_right, hDJ⟩
     let T := ⋃ i : {i : Fin n | i ≠ j}, G i.1
     have hT : IsClosed T := isClosed_iUnion_of_finite fun i => (hG i.1).isPolyhedron.isClosed
     have hDT : Disjoint D T := by

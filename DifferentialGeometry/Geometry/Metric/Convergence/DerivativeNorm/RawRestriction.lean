@@ -43,10 +43,10 @@ theorem raw_contMDiffAt_of_open_tensor
     (I := I) (M := M) s
   let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := U) s
-  rw [Bundle.contMDiffAt_section]
+  rw [Bundle.contMDiffAt_section_iff]
   apply (contMDiffAt_subtype_iff (x := x)).mp
   have hAU := AU.contMDiff_toFun.contMDiffAt (x := x)
-  rw [Bundle.contMDiffAt_section] at hAU
+  rw [Bundle.contMDiffAt_section_iff] at hAU
   apply hAU.congr_of_eventuallyEq
   have hnb : {y : U | (y : M) ∈ (chartAt H (x : M)).source} ∈ 𝓝 x :=
     ((chartAt H (x : M)).open_source.preimage continuous_subtype_val).mem_nhds

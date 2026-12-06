@@ -56,7 +56,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
@@ -1637,7 +1637,6 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
       rw [hsplit, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
     exact linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _ hjA hjB
   · intro s hs x
-    try dsimp only
     rw [Real.sq_sqrt hS_nn]
     have h1 := hsupL T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
@@ -1738,7 +1737,7 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
       rw [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm (I := I) (M := M) g₀
         (fam s) g_bg]
       abel
-    try dsimp only
+    dsimp only
     rw [hsplit]
     simp only [operatorFieldApplication_add_left]
     rw [hidda s hs]
@@ -1747,7 +1746,7 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
     have h1 := hsupda s hs x
     have h2 := hsupdf s hs x
     have h3 := hsuprs s hs x
-    try dsimp only
+    dsimp only
     rw [Real.sq_sqrt hS_nn, SmoothCcTensor.toSection_add, ContMDiffSection.coe_add,
       Pi.add_apply, SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
     refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x _ _) ?_
@@ -1788,7 +1787,7 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
     have hc := henvrs i s hs
     have hW : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
-    try dsimp only
+    dsimp only
     have e1 := iteratedCovGrad_add (I := I) (g := g₀) (r := 2) (s := 2) (j := i)
       (C0da s
         + (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
@@ -1856,7 +1855,7 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
     have hW : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
     refine le_trans (henv2da i s hs) ?_
-    try dsimp only
+    dsimp only
     nlinarith only [mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
       mul_nonneg (hKrs_nn i) hW]
 
@@ -1971,11 +1970,11 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
       (linearizedRicci_orderZeroField_jointSmooth (I := I) g₀ T 0 hδ hδZ) hRmJ
   · intro s hs
     rw [operatorFieldApplication_add_left, hidRA s hs, hidLC s hs]
-    try dsimp only
+    dsimp only
     rw [operatorFieldApplication_add_left, operatorFieldApplication_add_left]
     abel
   · intro s hs x
-    try dsimp only
+    dsimp only
     have hadd := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
     have h1 := hsupC0ra s hs x
     have h2 := hsupC0lc s hs x
@@ -1989,7 +1988,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     rw [Real.sq_sqrt hsum_nn]
     linarith only [h, h2, h3]
   · intro s hs x
-    try dsimp only
+    dsimp only
     have hadd := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
     have h8 := hsupC2ra s hs x
     have h10 := hsupC2lc s hs x
@@ -2019,7 +2018,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
       rw [e10] at h10
       nlinarith only [hadd, h8, h10]
   · intro i s hs
-    try dsimp only
+    dsimp only
     have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 2 2 i (C0ra s) (C0lc s)
     have h1 := henvC0ra i s hs
     have h2 := henvC0lc i s hs
@@ -2032,7 +2031,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     rw [hexp]
     linarith only [hadd, h1, h2]
   · intro i s hs
-    try dsimp only
+    dsimp only
     have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 4 2 i (C2ra s) (C2lc s)
     have h1 := henvC2ra i s hs
     have h2 := henvC2lc i s hs

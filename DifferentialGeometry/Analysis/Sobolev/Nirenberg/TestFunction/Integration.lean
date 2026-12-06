@@ -156,8 +156,8 @@ theorem integral_mul_nirenbergTestFunction_eq_local
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
     (∫ x in Ω, w x * nirenbergTestFunction k h η v x) =
       -∫ x, diffQuot k h w x * (η x ^ 2 * diffQuot k h v x) := by
-  have hw0 : MemLp (Ω.indicator w) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hw
-  have hv0 : MemLp (Ω.indicator v) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hv
+  have hw0 : MemLp (Ω.indicator w) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hw
+  have hv0 : MemLp (Ω.indicator v) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hv
   have hid := integral_mul_nirenbergTestFunction_eq hw0 hv0 hη hηc k h
   rw [nirenbergTestFunction_indicator_eq k h hηs] at hid
   have hleft : (∫ x, Ω.indicator w x * nirenbergTestFunction k h η v x) =
@@ -227,10 +227,10 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge_local
     lam / 2 * (∫ x, (η x * diffQuot k h u x)^2) -
         A^2 / (2 * lam) * (∫ x, (η x * u x)^2) ≤
       -(∫ x in Ω, a x * u x * nirenbergTestFunction k h η u x) := by
-  have hu0 : MemLp (Ω.indicator u) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hu
+  have hu0 : MemLp (Ω.indicator u) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hu
   have hau0 : MemLp (fun x => a x * Ω.indicator u x) 2 volume := by
     have ht : MemLp (Ω.indicator (fun x => a x * u x)) 2 volume :=
-      (memLp_indicator_iff_restrict hΩ).mpr hau
+      (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hau
     apply ht.ae_eq
     filter_upwards with x
     by_cases hx : x ∈ Ω <;> simp [hx]

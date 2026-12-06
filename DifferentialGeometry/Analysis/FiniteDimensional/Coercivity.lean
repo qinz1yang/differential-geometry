@@ -142,7 +142,7 @@ theorem ContinuousOn.exists_uniform_bilin_quadratic_bounds
     ∃ C : ℝ, 1 ≤ C ∧ ∀ z ∈ K, ∀ v : E,
       C⁻¹ * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ C * ‖v‖ ^ 2 := by
   have hc : ContinuousOn (fun p : Z × E => B p.1 p.2 p.2) (K ×ˢ univ) :=
-    ((hB.comp continuous_fst.continuousOn (fun _ hp => hp.1)).clm_apply
+    ((hB.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).clm_apply
       continuous_snd.continuousOn).clm_apply continuous_snd.continuousOn
   obtain ⟨c, hcp, hc⟩ := hc.exists_uniform_bilin_quadratic_lower_bound hK hpos
   obtain ⟨A, hA⟩ := hK.exists_bound_of_continuousOn hB

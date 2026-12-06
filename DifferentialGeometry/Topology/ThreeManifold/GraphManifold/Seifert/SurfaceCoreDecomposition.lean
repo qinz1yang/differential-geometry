@@ -29,10 +29,10 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Finite.Sigma
 import all Mathlib.Basic.Finite.Sum
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Instances.Quotient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

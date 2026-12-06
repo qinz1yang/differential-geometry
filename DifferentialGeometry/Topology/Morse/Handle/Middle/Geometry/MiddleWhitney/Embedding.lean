@@ -62,12 +62,12 @@ theorem isThin_leftSphere (D : GradientLikeStrip I f a b crit) (q : M) (hq : q �
       refine contDiff_pi.2 fun j => ?_
       by_cases h1 : j.val < i.val
       · simp only [emb, h1, ↓reduceDIte]
-        exact contDiff_apply ℝ ℝ _
+        exact contDiff_apply ℝ (fun _ => ℝ) _
       · by_cases h2 : j.val = i.val
         · simp only [emb, h2, lt_self_iff_false, ↓reduceDIte]
           exact contDiff_const
         · simp only [emb, h1, h2, ↓reduceDIte]
-          exact contDiff_apply ℝ ℝ _
+          exact contDiff_apply ℝ (fun _ => ℝ) _
     refine ⟨Fin d.k × Bool, inferInstance, fun _ => univ,
       fun p t => D.flow (f q - ε - c) (d.χ (d.sphereParam ε (emb p.1 p.2 t))),
       fun _ => isOpen_univ, ?_, ?_⟩
@@ -153,7 +153,7 @@ theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p 
       have : ∑ l, w l ^ 2 < 2 * ε := hw
       linarith
     · simp only [V, h, ↓reduceDIte]
-      exact (contDiff_apply ℝ ℝ _).contDiffOn
+      exact (contDiff_apply ℝ (fun _ => ℝ) _).contDiffOn
   have hYsm : ∀ ib, ContDiffOn ℝ ∞ (Y ib) S := by
     intro ib
     refine contDiffOn_pi.2 fun t => ?_
@@ -732,8 +732,8 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have he : ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
       (fun y : Fin 2 → ℝ => (y 0 / 8, (y 1 + 4) / 8)) := by
     refine ContDiff.contMDiff ?_
-    exact ((contDiff_apply ℝ ℝ (0 : Fin 2)).div_const 8).prodMk
-      (((contDiff_apply ℝ ℝ (1 : Fin 2)).add contDiff_const).div_const 8)
+    exact ((contDiff_apply ℝ (fun _ => ℝ) (0 : Fin 2)).div_const 8).prodMk
+      (((contDiff_apply ℝ (fun _ => ℝ) (1 : Fin 2)).add contDiff_const).div_const 8)
   refine ⟨univ, N', ψ₁, isOpen_univ, subset_univ _, ?_, ?_, Metric.isOpen_thickening, ?_, ?_,
     hψ₁ψ₀, ?_⟩
   · exact ((D.contMDiff_π hf c).comp (hF'sm.comp he)).contMDiffOn

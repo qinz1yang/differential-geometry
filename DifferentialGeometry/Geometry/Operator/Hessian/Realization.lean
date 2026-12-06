@@ -85,7 +85,7 @@ theorem duFun_contMDiff
     convert congrArg
       (fun L : E →L[Real] TangentSpace I p => L (b j))
       (TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real) hp_source) using 1
-    all_goals rfl
+    rfl
   rw [continuousMultilinearMap_basis_repr]
   change ((trivializationAt (Tensor0SModel 1 Real E)
       (Bundle.continuousMultilinearMap Real 1 E (TangentSpace I : M -> Type _)) x₀

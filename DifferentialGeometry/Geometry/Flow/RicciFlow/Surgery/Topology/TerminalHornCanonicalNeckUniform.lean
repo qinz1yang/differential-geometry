@@ -676,7 +676,7 @@ theorem eventually_forall_neck_alternative_of_subset_hornHalfRange :
         {t : DifferentialGeometry.Topology.symmetricOpenInterval col.radius | (t : ℝ) < 0} := by
       have hind : Topology.IsInducing (Subtype.val :
           DifferentialGeometry.Topology.symmetricOpenInterval col.radius → ℝ) :=
-        Topology.IsInducing.subtypeVal
+        Topology.IsEmbedding.subtypeVal.isInducing
       apply hind.isPreconnected_image.mp
       convert (isPreconnected_Ioo : IsPreconnected (Ioo (-col.radius) (0 : ℝ))) using 1
       ext r

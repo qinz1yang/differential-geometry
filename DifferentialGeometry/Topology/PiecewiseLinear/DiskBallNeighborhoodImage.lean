@@ -142,7 +142,7 @@ theorem LocallyFinitePLPieceIn.exists_isPLBall_nhdsWithin_space_of_isPLBall_two
       ¬ ((t : Set Ea) ⊆ V₁)}, convexHull ℝ (t : Set Ea) := ⟨_, rfl⟩
   have hBadc : IsClosed Bad := by
     rw [hBad]
-    exact ((hTfin.subset fun t ht => ht.1).isCompact_biUnion
+    exact ((hTfin.subset fun t ht => by exact ht.1).isCompact_biUnion
       fun t _ => t.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hDBad : ∀ x ∈ D, x ∉ Bad := by
     intro x hx hxB

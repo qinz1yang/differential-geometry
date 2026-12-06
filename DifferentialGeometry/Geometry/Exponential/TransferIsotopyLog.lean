@@ -115,7 +115,7 @@ theorem exists_contMDiffOn_minimizing_log_diagonal :
     intro z hz
     obtain ⟨p, hp⟩ := mem_iUnion.mp hz
     refine ⟨V p, hV p, hp, ?_⟩
-    exact ((B p).inv_contMDiffOn.mono (fun y hy => (hagree p y hy.2).2)).congr
+    exact ((B p).inv_contMDiffOn.mono (fun y hy => by exact (hagree p y hy.2).2)).congr
       (fun y hy => (hagree p y hy.2).1)
   · intro z hz w hexp hlen
     obtain ⟨p, hp⟩ := mem_iUnion.mp hz

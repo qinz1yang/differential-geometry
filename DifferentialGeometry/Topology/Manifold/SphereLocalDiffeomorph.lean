@@ -21,7 +21,7 @@ theorem isLocalDiffeomorphOn_sphereDirection_comp_of_norm_eq_one
     (hder : ∀ x ∈ U, Function.Injective (fderiv ℝ f x))
     (hdim : Module.finrank ℝ E = n) :
     IsLocalDiffeomorphOn 𝓘(ℝ, E) (𝓡 n) ∞ (sphereDirection v ∘ f) U := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g := sphereDirection v ∘ f
   have hne (x : E) (hx : x ∈ U) : f x ≠ 0 :=
     norm_ne_zero_iff.mp ((hnorm x hx).trans_ne one_ne_zero)

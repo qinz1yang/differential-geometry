@@ -43,7 +43,7 @@ private theorem sqrt_sum_sq_sub_le_closed {ι : Type*} [Fintype ι] {β ψ L : �
         hasDerivAt_pi.mpr (fun i => hd i r hr)
       exact e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt r hh
     have hfl : LipschitzOnWith ⟨L, hL⟩ f (Ioo β ψ) := by
-      apply (convex_Ioo β ψ).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+      apply (convex_Ioo β ψ).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
         (fun r hr => (hfd r hr).hasDerivWithinAt)
       intro r hr
       change ‖f' r‖ ≤ L

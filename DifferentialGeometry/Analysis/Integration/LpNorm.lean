@@ -19,7 +19,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 theorem eLpNorm_two_sq_eq_lintegral_enorm_sq (f : α → ℝ)
     (hf : AEStronglyMeasurable f μ) :
     (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞)) hf]
   have h2 : (2 : ℝ≥0∞).toReal = 2 := by rfl
   rw [h2]
@@ -39,8 +39,8 @@ theorem integral_sq_eq_l2 {v : α → ℝ} (hv : MemLp v 2 μ) :
   have h_point : ∀ x : α,
       (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (v x ^ 2) := by
     intro x
-    rw [← Real.enorm_eq_ofReal (sq_nonneg _)]
-    rw [show v x ^ 2 = v x * v x by ring, enorm_mul]
+    rw [← Real.eNorm_eq_ofReal (sq_nonneg _)]
+    rw [show v x ^ 2 = v x * v x by ring, eNorm_mul]
     rw [show (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ‖v x‖ₑ * ‖v x‖ₑ by ring]
   have h_sq_int : Integrable (fun x => v x ^ 2) μ := hv.integrable_sq
   have h_sq_nonneg : 0 ≤ᵐ[μ] fun x => v x ^ 2 :=
@@ -63,11 +63,11 @@ theorem eLpNorm_two_le_of_integral_norm_sq_le {f : α → F} (hf : MemLp f 2 μ)
     {S : ℝ} (hS : ∫ x, ‖f x‖ ^ 2 ∂μ ≤ S) :
     eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
   have hnorm : MemLp (fun x ↦ ‖f x‖) 2 μ :=
-    hf.of_le_enorm hf.aestronglyMeasurable.norm
-      (Filter.Eventually.of_forall fun x ↦ (enorm_norm (f x)).le)
+    hf.of_le_eNorm hf.aestronglyMeasurable.norm
+      (Filter.Eventually.of_forall fun x ↦ (eNorm_norm (f x)).le)
   have heq : eLpNorm (fun x ↦ ‖f x‖) 2 μ = eLpNorm f 2 μ :=
-    eLpNorm_congr_enorm_ae hnorm.aestronglyMeasurable hf.aestronglyMeasurable
-      (Filter.Eventually.of_forall fun x ↦ enorm_norm (f x))
+    eLpNorm_congr_eNorm_ae hnorm.aestronglyMeasurable hf.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun x ↦ eNorm_norm (f x))
   rw [← heq, hnorm.eLpNorm_eq_integral_rpow_norm (by norm_num) (by norm_num)]
   norm_num [← Real.sqrt_eq_rpow]
   exact Real.sqrt_le_sqrt hS
@@ -79,8 +79,8 @@ theorem eLpNorm_two_le_of_integral_sum_norm_sq_le
     eLpNorm (f i) 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
   apply eLpNorm_two_le_of_integral_norm_sq_le (hf i hi)
   have hnorm : ∀ j ∈ s, MemLp (fun x ↦ ‖f j x‖) 2 μ :=
-    fun j hj ↦ (hf j hj).of_le_enorm (hf j hj).aestronglyMeasurable.norm
-      (Filter.Eventually.of_forall fun x ↦ (enorm_norm (f j x)).le)
+    fun j hj ↦ (hf j hj).of_le_eNorm (hf j hj).aestronglyMeasurable.norm
+      (Filter.Eventually.of_forall fun x ↦ (eNorm_norm (f j x)).le)
   have hsum : Integrable (fun x ↦ ∑ j ∈ s, ‖f j x‖ ^ 2) μ :=
     integrable_finsetSum s fun j hj ↦ (hnorm j hj).integrable_sq
   refine (integral_mono_ae (hnorm i hi).integrable_sq hsum ?_).trans hS

@@ -138,8 +138,9 @@ private theorem fundamentalGroup_map_mulEquivOfPath {X Y : Type*} [TopologicalSp
         (FundamentalGroup.map f x g) := by
   have h : (FundamentalGroupoid.map f).mapIso ((Groupoid.isoEquivHom _ _).symm ⟦γ⟧) =
       (Groupoid.isoEquivHom _ _).symm ⟦γ.map f.continuous⟧ := Iso.ext rfl
-  change (FundamentalGroupoid.map f).map (Iso.conj _ g) =
-    Iso.conj _ ((FundamentalGroupoid.map f).map g)
+  apply CategoryTheory.End.ext
+  change (FundamentalGroupoid.map f).map (Iso.conj _ g).asHom =
+    (Iso.conj _ ((FundamentalGroupoid.map f).mapEnd _ g)).asHom
   rw [Functor.map_conj, h]
   rfl
 
@@ -233,6 +234,9 @@ private theorem torusAut_eq_of_homotopy_aux {f g : C(Torus, Torus)} (F : f.Homot
         (⟦q⟧ : Path.Homotopic.Quotient a b) = Path.Homotopic.Quotient.mk q := fun _ => rfl
     simp only [fundamentalGroupChangeBasepoint_apply, hq, ← Path.Homotopic.Quotient.mk_symm,
       Path.trans_symm]
+    apply CategoryTheory.End.ext
+    dsimp only [FundamentalGroup.fromPath, FundamentalGroup.fromArrow, FundamentalGroup.toPath,
+      FundamentalGroup.toArrow]
     simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.trans_assoc]
   rw [htrans (X := Torus) (x := torusBase) (y := f torusBase) (z := g torusBase)
       (γ := PathConnectedSpace.somePath torusBase (f torusBase))
@@ -273,6 +277,8 @@ private theorem fundamentalGroup_map_mul_aux (F G : C(Torus, Torus)) (y : Torus)
           (FundamentalGroup.map (mulRightMapAux (G y)) (F y) (FundamentalGroup.map F y g)) *
         @id (FundamentalGroup Torus (F y * G y))
           (FundamentalGroup.map (mulLeftMapAux (F y)) (G y) (FundamentalGroup.map G y g)) := by
+  obtain ⟨g⟩ := g
+  change Path.Homotopic.Quotient y y at g
   induction g using Path.Homotopic.Quotient.ind with
   | mk γ =>
     let γF := γ.map F.continuous
@@ -283,6 +289,7 @@ private theorem fundamentalGroup_map_mul_aux (F G : C(Torus, Torus)) (y : Torus)
         (Path.Homotopy.transRefl γG).symm⟩
     have h2 := h1.map ⟨fun p : Torus × Torus => p.1 * p.2, continuous_mul⟩
     rw [← Path.trans_prod_eq_prod_trans, Path.map_trans] at h2
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (F * G).continuous) =
       Path.Homotopic.Quotient.mk ((γG.map (mulLeftMapAux (F y)).continuous).trans
         (γF.map (mulRightMapAux (G y)).continuous))

@@ -61,7 +61,7 @@ theorem sectionalBoundedBelow_transfer (g G : SmoothRiemannianMetric I M) (x : M
       Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w) (riemannOp (leviCivitaConnection G) x u v w)) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w)) :
     SectionalBoundedBelowAt g x (-((a + eps * (360 + K)) / (1 - eps) ^ 2)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heps0 : 0 ≤ eps := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have h1e : 0 < 1 - eps := sub_pos.mpr (heps.trans_lt (by norm_num))
   intro u v
@@ -123,7 +123,7 @@ theorem exists_eps_not_sectionalBoundedBelow (G : SmoothRiemannianMetric I M) (x
     (hs : 0 ≤ s) (hns : ¬ SectionalBoundedBelowAt G x (-s)) :
     ∃ eps : ℝ, 0 < eps ∧ eps ≤ 1 / 2 ∧ ∀ g : SmoothRiemannianMetric I M,
       (∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ eps) → ¬ SectionalBoundedBelowAt g x (-s) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   unfold SectionalBoundedBelowAt at hns
   push Not at hns
   obtain ⟨u, v, huv⟩ := hns

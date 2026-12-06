@@ -270,7 +270,6 @@ theorem imageMap_preimage_cylinder_ae_of_fixed
     imageMap (n := n) f ⁻¹' (K ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =ᵐ[V.toMeasure]
       K ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))) := by
   filter_upwards [V.ae_mem_domain] with z hz
-  apply propext
   change (f z.1 ∈ K ∧ True) ↔ (z.1 ∈ K ∧ True)
   simp only [and_true]
   constructor

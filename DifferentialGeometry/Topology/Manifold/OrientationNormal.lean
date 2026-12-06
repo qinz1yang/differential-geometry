@@ -22,7 +22,7 @@ theorem normalFirstOrientation_eq_of_pos_smul
     apply (ray_eq_iff _ _).mpr
     have hscale : normalFirstContraction e' form = (r ^ 3) • normalFirstContraction e form := by
       ext v
-      rw [AlternatingMap.smul_apply, normalFirstContraction_apply, normalFirstContraction_apply]
+      rw [smul_apply, normalFirstContraction_apply, normalFirstContraction_apply]
       change form (Matrix.vecCons (e' (1, 0)) (fun i => e' (0, v i))) =
         r ^ 3 • form (Matrix.vecCons (e (1, 0)) (fun i => e (0, v i)))
       simp_rw [he]

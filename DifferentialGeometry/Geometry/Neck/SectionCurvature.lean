@@ -193,7 +193,7 @@ theorem NormalizedNeck.metricRm04_chart_lower_bound_of_normalized
   rw [hRm, N.normalized_inner, N.normalized_inner, N.normalized_inner] at hbound
   apply (mul_le_mul_iff_right₀ N.scale_pos).mp
   convert hbound using 1
-  first | rfl | ring
+  ring
 
 theorem NormalizedNeck.metricRm04_centralSphere_lower_bound_of_normalized
     (N : NormalizedNeck g δ k) (c : ℝ) (y : Sphere 2)

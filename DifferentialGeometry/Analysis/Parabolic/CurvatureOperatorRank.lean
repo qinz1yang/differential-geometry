@@ -88,7 +88,7 @@ private theorem spacetime_endomorphism_contDiffOn_time
     let e := e₀.pullback c
     let _ : MemTrivializationAtlas e := ⟨⟨e₀, inferInstance, rfl⟩⟩
     have hpe : p ∈ e.baseSet := mem_baseSet_trivializationAt F V p.2
-    apply (e.contMDiffWithinAt_section _ hpe).mpr
+    apply (e.contMDiffWithinAt_section_iff _ hpe).mpr
     have hwcoord := (e₀.contMDiffAt_section_iff
       (mem_baseSet_trivializationAt F V p.2)).mp (w.contMDiff p.2)
     convert (hwcoord.comp p contMDiffAt_snd).contMDiffWithinAt using 1

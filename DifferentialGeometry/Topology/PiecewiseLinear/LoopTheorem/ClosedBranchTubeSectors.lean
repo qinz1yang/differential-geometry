@@ -409,7 +409,7 @@ noncomputable def tubeEdgeCoeffB (t : ℝ) : ℝ := if t ≤ 1 / 2 then 2 * t el
 noncomputable def tubeEdgeParam (k : Fin 4) (h t : ℝ) : (ℝ × ℝ) × ℝ :=
   (tubeEdgeCoeffA t • fourSpokeModelLeaf k + tubeEdgeCoeffB t • fourSpokeModelLeaf (k + 1), h)
 
-def tubeEdge (k : Fin 4) (h : ℝ) : Set ((ℝ × ℝ) × ℝ) := tubeEdgeParam k h '' Icc 0 1
+noncomputable def tubeEdge (k : Fin 4) (h : ℝ) : Set ((ℝ × ℝ) × ℝ) := tubeEdgeParam k h '' Icc 0 1
 
 theorem tubeEdgeCoeff_of_le {t : ℝ} (ht : t ≤ 1 / 2) :
     tubeEdgeCoeffA t = 1 ∧ tubeEdgeCoeffB t = 2 * t :=

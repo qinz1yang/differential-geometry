@@ -92,7 +92,7 @@ theorem finiteL1DualField_norm_le_one (T : Lp H 1 μ →L[ℝ] ℝ) (hT : ‖T�
   have hle : (fun x => ‖ν x‖ ^ 2) ≤ᵐ[μ] (fun x => ‖ν x‖) := by
     apply ae_le_of_forall_setIntegral_le hνsq hν1.norm
     intro S hS _
-    let hSν : MemLp (S.indicator (ν : X → H)) 2 μ := hν.indicator hS
+    let hSν : MemLp (S.indicator (ν : X → H)) 2 μ := hν.indicator hS.nullMeasurableSet
     let F : Lp H 1 μ := (hSν.mono_exponent (by norm_num)).toLp _
     have hbound : T F ≤ ‖F‖ := (le_abs_self _).trans
       ((T.le_opNorm F).trans (by simpa using mul_le_mul_of_nonneg_right hT (norm_nonneg F)))
@@ -135,7 +135,7 @@ variable {X : Type u} [MeasurableSpace X]
   (μ : Measure X) {s : Set X} (hs : MeasurableSet s)
 
 noncomputable def zeroExtendL1 (F : Lp H 1 (μ.restrict s)) : Lp H 1 μ :=
-  ((memLp_indicator_iff_restrict hs).mpr (Lp.memLp F)).toLp
+  ((memLp_indicator_iff_restrict hs.nullMeasurableSet).mpr (Lp.memLp F)).toLp
     (s.indicator (F : X → H))
 
 theorem zeroExtendL1_coeFn (F : Lp H 1 (μ.restrict s)) :
@@ -145,7 +145,7 @@ theorem zeroExtendL1_coeFn (F : Lp H 1 (μ.restrict s)) :
 theorem zeroExtendL1_norm (F : Lp H 1 (μ.restrict s)) :
     ‖zeroExtendL1 μ hs F‖ = ‖F‖ := by
   rw [Lp.norm_def, eLpNorm_congr_ae (zeroExtendL1_coeFn μ hs F),
-    eLpNorm_indicator_eq_eLpNorm_restrict hs, Lp.norm_def]
+    eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet, Lp.norm_def]
 
 section Linear
 
@@ -183,7 +183,7 @@ theorem zeroExtendL1Continuous_norm_le :
 
 theorem zeroExtendL1Continuous_toLp {f : X → H} (hf : MemLp f 1 (μ.restrict s)) :
     zeroExtendL1Continuous μ hs (hf.toLp f) =
-      ((memLp_indicator_iff_restrict hs).mpr hf).toLp (s.indicator f) := by
+      ((memLp_indicator_iff_restrict hs.nullMeasurableSet).mpr hf).toLp (s.indicator f) := by
   change zeroExtendL1 μ hs (hf.toLp f) = _
   apply Lp.ext
   exact (zeroExtendL1_coeFn μ hs (hf.toLp f)).trans
@@ -421,7 +421,7 @@ theorem exists_radon_local_L1_dual_field [MeasurableSpace H] [BorelSpace H]
         with x hx hxi hxK hxC
       exact (hx hxK).trans (hxi ⟨hxK, hxC⟩)
     apply (ae_restrict_iff' hC.measurableSet).mpr
-    filter_upwards [ae_le_set.mpr (hcover C hC), hae] with x hx hxi hxC
+    filter_upwards [ae_subset.mpr (hcover C hC), hae] with x hx hxi hxC
     obtain ⟨i, hxS⟩ := mem_iUnion.mp (hx hxC)
     exact hxi i ⟨x, hxS, hxC⟩
       (support_restrict_subset_of_isCompact μ (hK i).1 hxS) hxC

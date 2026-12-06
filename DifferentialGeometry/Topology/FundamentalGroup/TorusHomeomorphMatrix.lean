@@ -40,7 +40,7 @@ private theorem torusMarkedHomeomorph_apply (e : DifferentialGeometry.Topology.T
 private theorem torusMarkedHomeomorph_path_independent (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
     (β γ : Path (1, 1) (e (1, 1))) :
     torusMarkedHomeomorph e β = torusMarkedHomeomorph e γ := by
-  ext a
+  ext1 a
   apply torusFundamentalGroup.injective
   rw [torusMarkedHomeomorph_apply, torusMarkedHomeomorph_apply]
   change torusFundamentalGroup (fundamentalGroupChangeBasepoint β _) =

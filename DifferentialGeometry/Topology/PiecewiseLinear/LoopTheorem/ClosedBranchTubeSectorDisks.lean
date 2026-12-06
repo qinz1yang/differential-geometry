@@ -80,7 +80,7 @@ theorem exists_tubeSector_param (k : Fin 4) :
       mem_tubeCellSphere_iff.mpr (Or.inr ⟨fourSpokeModelLeaf_mem_spliceSquareBoundary _,
         by norm_num, by norm_num⟩), notMem_tubeSector_of_add_two k _⟩
 
-def tubeUpperArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
+noncomputable def tubeUpperArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
   tubeMeridianParam (fourSpokeModelLeaf k) '' Icc (1 / 4) 1
 
 noncomputable def tubeUpperArcParam (k : Fin 4) (t : ℝ) : (ℝ × ℝ) × ℝ :=

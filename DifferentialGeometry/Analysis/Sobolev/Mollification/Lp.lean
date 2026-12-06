@@ -213,7 +213,7 @@ theorem eLpNorm_convolution_le_of_integral_eq_one
   have hconv_memLp : MemLp (η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u : E → ℝ)
       2 μ := by
     rw [memLp_iff]
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ)
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (μ := μ)
       (f := (η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u : E → ℝ))
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
       hconv_cont.aestronglyMeasurable]

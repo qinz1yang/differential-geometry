@@ -275,7 +275,7 @@ theorem contMDiffAt_tcpEdge
     ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) ∞ (tcpEdge L Se τ) x := by
   have hpi : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, Option Se → ℝ) ∞
       (fun y => fun q : Option Se => Option.elim q (τ y) fun k => L.edge.coord k.1.1 y) x := by
-    rw [contMDiffAt_pi_space]
+    rw [contMDiffAt_pi_module_iff]
     intro q
     cases q with
     | none => exact hτ

@@ -115,7 +115,7 @@ theorem contMDiff_alternatingDualEquiv_map (k : ℕ) (n : ℕ∞ω) :
   have hd := (contMDiffAt_id :
     ContMDiffAt (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) n
       (fun q : TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) => q) p)
-  rw [contMDiffAt_totalSpace] at hd ⊢
+  rw [contMDiffAt_totalSpace_iff] at hd ⊢
   refine ⟨hd.1, ?_⟩
   have hL : ContMDiff 𝓘(ℝ, ⋀[ℝ]^k F) 𝓘(ℝ, (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) n
       (exteriorPower.alternatingDualEquiv (E := F) k) :=
@@ -156,7 +156,7 @@ theorem contMDiff_alternatingDualEquiv_symm (k : ℕ) (n : ℕ∞ω) :
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
   let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
-  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.completeSpace ℝ _
   have h := (contMDiff_alternatingDualEquiv (IB := IB) F V k n).clm_bundle_inverse
     (fun _ => ContinuousLinearMap.isInvertible_equiv)
   simpa only [ContinuousLinearMap.inverse_equiv] using h

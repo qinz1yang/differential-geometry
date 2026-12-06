@@ -299,7 +299,7 @@ theorem interior_biUnion_span_pair_eq_empty (h3 : 3 ≤ finrank ℝ E) (p : ℕ 
   | zero => simp
   | succ n ih =>
     rw [Finset.range_add_one, Finset.set_biUnion_insert,
-      interior_union_isClosed_of_interior_empty (Submodule.closed_of_finiteDimensional _) ih]
+      interior_union_isClosed_of_interior_empty (Submodule.isClosed_of_finiteDimensional _) ih]
     by_contra h
     exact span_pair_ne_top h3 (p n) (p (n + 1))
       ((Submodule.span ℝ _).eq_top_of_nonempty_interior' (Set.nonempty_iff_ne_empty.2 h))

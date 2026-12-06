@@ -52,10 +52,10 @@ omit [CompleteSpace 𝕜] in
   let _ : MemTrivializationAtlas e := ⟨⟨e₀, inferInstance, rfl⟩⟩
   have hx₀ : (x : M) ∈ e₀.baseSet := mem_baseSet_trivializationAt F V (x : M)
   have hxe : x ∈ e.baseSet := hx₀
-  apply (e.contMDiffWithinAt_section _ hxe).mpr
+  apply (e.contMDiffWithinAt_section_iff _ hxe).mpr
   have hcoord : ContMDiffWithinAt I 𝓘(𝕜, F) n
       (fun y : M => (e₀ (TotalSpace.mk' F y (w y))).2) W (x : M) :=
-    (e₀.contMDiffWithinAt_section W hx₀).mp (hw (x : M) hx)
+    (e₀.contMDiffWithinAt_section_iff W hx₀).mp (hw (x : M) hx)
   exact hcoord.comp x (c.contMDiff x).contMDiffWithinAt (fun y hy => hy)
 
 namespace ContMDiffVectorSubbundle
@@ -116,8 +116,8 @@ theorem exists_smooth_kernel_on_open
     let e := e₀.pullback c
     let _ : MemTrivializationAtlas e := ⟨⟨e₀, inferInstance, rfl⟩⟩
     have hxe : x ∈ e.baseSet := mem_baseSet_trivializationAt F₁ V₁ (x : M)
-    apply (e.contMDiffWithinAt_section _ hxe).mpr
-    have hscoord := (e₀.contMDiffWithinAt_section U
+    apply (e.contMDiffWithinAt_section_iff _ hxe).mpr
+    have hscoord := (e₀.contMDiffWithinAt_section_iff U
       (mem_baseSet_trivializationAt F₁ V₁ (x : M))).mp (hs.contMDiffOn i (x : M) hx)
     have hval : ContMDiffWithinAt I I n (Subtype.val : W → M)
         (Subtype.val ⁻¹' U) x :=

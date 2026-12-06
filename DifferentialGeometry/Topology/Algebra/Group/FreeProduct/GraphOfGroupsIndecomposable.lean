@@ -3,6 +3,7 @@ module
 public import Mathlib.GroupTheory.PushoutI
 public import Mathlib.GroupTheory.HNNExtension
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic.Group
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport

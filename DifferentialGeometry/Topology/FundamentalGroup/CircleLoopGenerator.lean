@@ -50,7 +50,7 @@ private theorem fundamentalGroupToMulOpposite_circleGeneratorPath :
     (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite circleFiberZero
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)) =
       MulOpposite.op (Multiplicative.ofAdd (⟨1, mem_zmultiples (1 : ℝ)⟩ : zmultiples (1 : ℝ))) := by
-  rw [IsAddQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_Iff,
+  rw [IsAddQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_iff,
     monodromy_circleGeneratorPath]
   simp only [MulOpposite.unop_op, circleFiberZero, circleFiberOne]
   exact add_zero (1 : ℝ)

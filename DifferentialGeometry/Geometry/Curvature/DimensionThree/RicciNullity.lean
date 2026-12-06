@@ -73,7 +73,7 @@ theorem traceNormalizedMetricCurvatureOperatorMatrixAt_eq_diagonal_of_curvature_
   simp only [hric]
   simp_rw [show ∀ i j, g.inner x (basis i) (basis j) = delta3 i j from horth]
   fin_cases i <;> fin_cases j <;> simp [delta3, Tensor.LinearAlgebra.bivectorIndex3, Matrix.diagonal]
-  all_goals ring
+  ring
 
 theorem sectionalCurvature_eq_half_scalar_of_orthonormal_curvature_nullity
     (g : SmoothRiemannianMetric I M) (x : M)

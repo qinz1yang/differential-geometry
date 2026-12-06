@@ -72,7 +72,8 @@ theorem fromPath_loopPow (p : Path x x) (k : ℕ) :
   induction k with
   | zero => exact (FundamentalGroup.one_def (x := x)).symm
   | succ k ih =>
-      change (Path.Homotopic.Quotient.mk (p.trans (loopPow p k)) : FundamentalGroup X x) = _
+      change (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (p.trans (loopPow p k))) :
+        FundamentalGroup X x) = _
       rw [Path.Homotopic.Quotient.mk_trans, pow_succ, ← ih, FundamentalGroup.mul_def]
 
 private theorem fromPath_symm (p : Path x x) :
@@ -117,6 +118,6 @@ theorem exists_homotopic_loopZPow_of_forall_exists_zpow
   obtain ⟨k, hk⟩ := h (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk m))
   refine ⟨k, Path.Homotopic.Quotient.eq.mp ?_⟩
   rw [← fromPath_loopZPow] at hk
-  exact hk
+  exact congrArg CategoryTheory.End.asHom hk
 
 end DifferentialGeometry.Topology

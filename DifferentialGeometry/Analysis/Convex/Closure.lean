@@ -33,6 +33,6 @@ theorem ConvexOn.closure_of_continuousOn {s : Set E} {f : E → F}
   have hsnd : ContinuousOn (fun w : E × E => f w.2) (closure (s ×ˢ s)) :=
     hc.comp continuous_snd.continuousOn
       (by intro w hw; rw [closure_prod_eq] at hw; exact hw.2)
-  exact le_on_closure (fun w hw => hf.2 hw.1 hw.2 ha hb hab)
+  exact le_on_closure (fun w hw => by exact hf.2 hw.1 hw.2 ha hb hab)
     hleft ((hfst.const_smul a).add (hsnd.const_smul b))
     (show (x, y) ∈ closure (s ×ˢ s) by rw [closure_prod_eq]; exact ⟨hx, hy⟩)

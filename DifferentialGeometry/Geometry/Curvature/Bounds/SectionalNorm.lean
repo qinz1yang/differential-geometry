@@ -23,7 +23,7 @@ theorem sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
     (g : SmoothRiemannianMetric I M) (x : M) {C : ℝ}
     (hC : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ C) :
     SectionalBoundedBelowAt g x (-C) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)

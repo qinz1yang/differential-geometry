@@ -488,7 +488,7 @@ theorem multilinearHomTensorEquivAt_bundle_smooth {r s : ℕ} :
             (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x ⊗[𝕜]
                       Bundle.continuousMultilinearMap 𝕜 s F E x))) := by
   intro p₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
@@ -506,7 +506,7 @@ theorem multilinearHomTensorEquivAt_bundle_smooth {r s : ℕ} :
           (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
                     Bundle.continuousMultilinearMap 𝕜 s F E x) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine ((contMDiffAt_const
       (c := modelMixedToTensorCLM 𝕜 F r s)).clm_apply
         h_fiber).congr_of_eventuallyEq ?_
@@ -540,7 +540,7 @@ theorem multilinearHomTensorEquivAt_bundle_symm_smooth {r s : ℕ} :
             (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
                       Bundle.continuousMultilinearMap 𝕜 s F E x))) := by
   intro p₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x ⊗[𝕜]
@@ -558,7 +558,7 @@ theorem multilinearHomTensorEquivAt_bundle_symm_smooth {r s : ℕ} :
           (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x ⊗[𝕜]
                     Bundle.continuousMultilinearMap 𝕜 s F E x) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine ((contMDiffAt_const
       (c := modelTensorToMixedCLM 𝕜 F r s)).clm_apply
         h_fiber).congr_of_eventuallyEq ?_

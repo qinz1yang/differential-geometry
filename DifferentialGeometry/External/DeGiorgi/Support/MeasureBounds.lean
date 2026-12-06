@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
@@ -205,7 +207,7 @@ theorem essInf_measurable_ennreal_smul_measure
   congr 1
   ext a
   change ((c • μ) {x | f x < a} = 0) ↔ (μ {x | f x < a} = 0)
-  simp [Measure.smul_apply, hc, mul_eq_zero]
+  simp [smul_apply, hc, mul_eq_zero]
 
 omit [NeZero d] in
 theorem essInf_comp_measurableEmbedding_eq

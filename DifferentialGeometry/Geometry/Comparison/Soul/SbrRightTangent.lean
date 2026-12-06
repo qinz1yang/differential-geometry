@@ -39,7 +39,7 @@ theorem exists_lipschitzOnWith_extChartAt_symm (p : M) :
       Metric.ball (extChartAt I p p) r ⊆ (extChartAt I p).target ∧
       LipschitzOnWith C (extChartAt I p).symm
         (Metric.ball (extChartAt I p p) r) := by
-  obtain ⟨C, hCpos, hC⟩ := eventually_enorm_mfderivWithin_symm_extChartAt_lt I p
+  obtain ⟨C, hCpos, hC⟩ := eventually_eNorm_mfderivWithin_symm_extChartAt_lt I p
   have hC' : ∀ᶠ y in 𝓝 (extChartAt I p p),
       ‖mfderivWithin 𝓘(ℝ, E) I (extChartAt I p).symm (range I) y‖ₑ < C := by
     simpa only [ModelWithCorners.Boundaryless.range_eq_univ, nhdsWithin_univ] using hC

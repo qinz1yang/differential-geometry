@@ -261,9 +261,9 @@ theorem isLocalDiffeomorphAt_circle_family {c : ℝ → ℂ} {r : ℝ → ℝ} {
         rw [cexp_eq, Circle.coe_exp]
       rw [he]
       exact Complex.contDiff_exp.comp ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul contDiff_id)).mul contDiff_const)
-    refine (hc.comp contDiffOn_snd (fun p hp => hp.2)).add
+    refine (hc.comp contDiffOn_snd Set.mapsTo_snd_prod).add
       (((Complex.ofRealCLM.contDiff.comp_contDiffOn (hr.comp contDiffOn_snd
-        (fun p hp => hp.2)))).mul (hcexp.comp contDiff_fst).contDiffOn)
+        Set.mapsTo_snd_prod))).mul (hcexp.comp contDiff_fst).contDiffOn)
   have hFl : IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℂ) ∞ F (t, ρ) := by
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_injective_mfderiv hsmooth.contMDiffOn

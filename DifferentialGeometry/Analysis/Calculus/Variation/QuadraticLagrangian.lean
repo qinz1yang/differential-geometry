@@ -331,7 +331,7 @@ private theorem timeCoeff_action_line_of_contDiffOn
   let K : Set (ℝ × ℝ) := Icc (-1 : ℝ) 1 ×ˢ Icc (0 : ℝ) L
   let pos : ℝ × ℝ → X := fun q => u.toFun q.2 + q.1 • v.toFun q.2
   have hpos : ContinuousOn pos K :=
-    (u.continuousOn_toFun.comp continuousOn_snd fun q hq => hq.2).add
+    (u.continuousOn_toFun.comp continuousOn_snd fun q hq => by exact hq.2).add
       (continuousOn_fst.smul
         (v.continuousOn_toFun.comp continuousOn_snd fun q hq => hq.2))
   have hpair : ContinuousOn (fun q : ℝ × ℝ => (q.2, pos q)) K :=

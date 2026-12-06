@@ -42,10 +42,10 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
   have hderivf : IntervalIntegrable (deriv f) volume a b :=
     hderivf_cont.intervalIntegrable _ _
   have hf_lip : LipschitzWith 1 f := by
-    apply lipschitzWith_of_nnnorm_deriv_le (hf.differentiable (by simp))
+    apply lipschitzWith_of_nnNorm_deriv_le (hf.differentiable (by simp))
     intro x
     rw [← NNReal.coe_le_coe]
-    simp only [coe_nnnorm, NNReal.coe_one, Real.norm_eq_abs,
+    simp only [coe_nnNorm, NNReal.coe_one, Real.norm_eq_abs,
       abs_of_nonneg (hmono x)]
     exact hlip x
   have hfmono : Monotone f :=
@@ -435,10 +435,10 @@ theorem exists_contDiff_monotone_lipschitzWith_one_interpolating {f : ℝ → �
   have hFmono : Monotone F :=
     monotone_of_deriv_nonneg (hFcont.differentiable (by simp)) fun x => (hFderiv x).1
   have hFlip : LipschitzWith 1 F := by
-    apply lipschitzWith_of_nnnorm_deriv_le (hFcont.differentiable (by simp))
+    apply lipschitzWith_of_nnNorm_deriv_le (hFcont.differentiable (by simp))
     intro x
     rw [← NNReal.coe_le_coe]
-    simp only [coe_nnnorm, NNReal.coe_one, Real.norm_eq_abs,
+    simp only [coe_nnNorm, NNReal.coe_one, Real.norm_eq_abs,
       abs_of_nonneg (hFderiv x).1]
     exact (hFderiv x).2
   refine ⟨F, hFcont, hFmono, hFlip, ?_, ?_, hFderiv⟩

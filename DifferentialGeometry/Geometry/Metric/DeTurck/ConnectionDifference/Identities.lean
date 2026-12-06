@@ -252,7 +252,7 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
             - connectionDifference (I := I) g g_bg x (Z x) (connectionDifference (I := I) g g_bg x (Y x) (X x))
             - connectionDifference (I := I) g g_bg x (connectionDifference (I := I) g g_bg x (Z x) (X x)) (Y x)) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set cov₀ := leviCivitaConnection (I := I) g_bg with hcov₀
   set cov₁ := leviCivitaConnection (I := I) g with hcov₁
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₀ ∞ :=

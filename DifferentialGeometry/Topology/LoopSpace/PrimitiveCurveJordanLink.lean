@@ -52,6 +52,7 @@ theorem standardLoop_class :
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)) := by
     rw [FundamentalGroup.mapOfEq_apply]
     unfold basedCircleFundamentalGroupClass
+    apply CategoryTheory.End.ext
     apply congrArg Path.Homotopic.Quotient.mk
     ext t
     rfl

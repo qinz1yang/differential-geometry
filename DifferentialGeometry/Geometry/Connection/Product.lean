@@ -35,8 +35,8 @@ private theorem koszulScalar_product
     koszulScalar (g.prod h) (productVectorField X X')
       (productVectorField Y Y') (productVectorField Z Z') x =
         koszulScalar g X Y Z x.1 + koszulScalar h X' Y' Z' x.2 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hm (A B : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :=
     (contMDiff_metric_inner g A B).mdifferentiable (by simp) x.1
   have hn (A B : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) :=
@@ -78,8 +78,8 @@ theorem leviCivita_productVectorField_apply
     (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 v.2
   have hv : productVectorField X X' x = v := Prod.ext hX hX'
   rw [← hv]
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let m := g.prod h
   let A := leviCivitaConnection m (productVectorField Y Y') x
     (productVectorField X X' x)

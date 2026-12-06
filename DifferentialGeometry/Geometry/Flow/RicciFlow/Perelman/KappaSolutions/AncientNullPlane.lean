@@ -43,8 +43,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Order.Notation
@@ -292,7 +292,7 @@ theorem exists_uniform_ancient_chart_ellipticity
   have hcont : ContinuousOn (fun q : (ℝ × E) × EuclideanSpace ℝ N => Q q.1 q.2)
       ((Icc a b ×ˢ K) ×ˢ univ) := by
     refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
-    exact (((hentry i j).comp continuous_fst.continuousOn (fun q hq => hq.1)).mul
+    exact (((hentry i j).comp continuous_fst.continuousOn Set.mapsTo_fst_prod).mul
       ((PiLp.continuous_apply (p := 2) (β := fun _ : N => ℝ) i).comp
         continuous_snd).continuousOn).mul
         ((PiLp.continuous_apply (p := 2) (β := fun _ : N => ℝ) j).comp
@@ -392,7 +392,7 @@ private theorem chart_laplacian_continuous
   refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
   refine (inverse_coeff_continuous S hS hcarrier hregular p i j).mul ?_
   refine ((partialDeriv_smoothOn hW (hfirst j) i).continuousOn.comp
-    continuousOn_snd (fun q hq => hq.2)).sub ?_
+    continuousOn_snd Set.mapsTo_snd_prod).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
   exact (connection_coeff_continuous S hS hcarrier hregular p i j k).mul
     ((hfirst k).continuousOn.comp continuousOn_snd (fun q hq => hq.2))
@@ -704,7 +704,7 @@ theorem leastCurvatureOperatorEigenvalueAt_pos_at_terminal
       (metricAlgebraicCurvatureTensorAt (S.base.metric 0) x)) :
     0 < leastCurvatureOperatorEigenvalueAt (S.base.metric T) x
       (metricAlgebraicCurvatureTensorAt (S.base.metric T) x) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [finrank_euclideanSpace, Fintype.card_fin] using hdim)
   obtain ⟨P, _htop, _hcs, _hman, ⟨e⟩⟩ :=

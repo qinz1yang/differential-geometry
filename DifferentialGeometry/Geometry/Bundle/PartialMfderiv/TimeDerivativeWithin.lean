@@ -72,14 +72,14 @@ private theorem ContMDiffOn.time_derivWithin_snd
     simpa only [Function.comp_def] using
       (ContMDiffOn.comp (f := τ) (g := fun p : M × ℝ => f p.1 p.2)
         hf (hτ.contMDiffOn.mono (subset_univ _))
-        (fun q hq => ⟨hq.2, hq.1⟩))
+        (fun q hq => by exact ⟨hq.2, hq.1⟩))
   have hd := ContMDiffOn.time_derivWithin (f := fun q : ℝ × M => f q.2 q.1)
     (m := m) (n := n) (J := J) (U := U) hf' hJ hmn
   simpa only [Function.comp_def] using
     (ContMDiffOn.comp (f := σ)
       (g := fun q : ℝ × M => derivWithin (fun t => f q.2 t) J q.1)
       hd (hσ.contMDiffOn.mono (subset_univ _))
-      (fun p hp => ⟨hp.2, hp.1⟩))
+      (fun p hp => by exact ⟨hp.2, hp.1⟩))
 
 theorem ContMDiffOn.iterated_time_derivWithin
     {f : M → ℝ → F} {U : Set M} {T : ℝ} {N j : ℕ}

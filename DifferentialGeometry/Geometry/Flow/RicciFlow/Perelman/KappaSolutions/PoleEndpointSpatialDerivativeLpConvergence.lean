@@ -212,7 +212,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
       ConcaveOn ℝ (Icc a b)
         (fun r ↦ redLength ((U).term (phi (co.φ k))).S 0 p
           (Phi.map (co.φ k) (beta r)) t - D / 2 * r ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨m, hm⟩ := exists_nat_gt T
   have hsub : Icc (1 - T) (-(δ - 1) / 2) ⊆ Icc (-(m : ℝ)) 0 := by
     intro t ht

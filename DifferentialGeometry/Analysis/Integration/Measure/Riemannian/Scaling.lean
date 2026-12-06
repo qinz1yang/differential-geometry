@@ -91,7 +91,7 @@ theorem riemMeasure_scale
     exact withDensity_smul_measure _ _
   rw [hterm]
   refine Measure.ext fun s hs => ?_
-  rw [Measure.sum_apply _ hs, Measure.smul_apply, Measure.sum_apply _ hs]
+  rw [Measure.sum_apply _ hs, smul_apply, Measure.sum_apply _ hs]
   exact ENNReal.tsum_const_smul a
 
 theorem volume_scaleMetric [T2Space M] [SigmaCompactSpace M]
@@ -113,7 +113,7 @@ theorem volume_scale_apply [T2Space M] [SigmaCompactSpace M]
         riemannianVolumeMeasure (I := I) (M := M) g s := by
   have h := congrArg (fun mu : Measure M => mu s)
     (volume_scaleMetric (I := I) (M := M) c hc g)
-  simpa only [Measure.smul_apply, smul_eq_mul] using h
+  simpa only [smul_apply, smul_eq_mul] using h
 
 end
 

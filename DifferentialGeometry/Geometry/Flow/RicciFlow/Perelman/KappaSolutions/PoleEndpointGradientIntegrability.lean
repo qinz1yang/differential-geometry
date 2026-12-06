@@ -90,7 +90,7 @@ private theorem integrableOn_reflected_chartGradientBilin
   have hw' : ContinuousOn w' T := hw.comp hr'.continuousOn hrT
   have hB : ContinuousOn B C := by
     have hb := (Geometry.Curvature.continuousOn_smul_chartGradientBilin
-      G x (fun z hz => hKt hz.2) hG w' hw').comp hr.continuousOn hrC
+      G x (fun z hz => by exact hKt hz.2) hG w' hw').comp hr.continuousOn hrC
     simpa only [B, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] using hb
   have hC : IsCompact C := hK.prod isCompact_Icc
   obtain ⟨L, hL⟩ := hC.exists_bound_of_continuousOn hB

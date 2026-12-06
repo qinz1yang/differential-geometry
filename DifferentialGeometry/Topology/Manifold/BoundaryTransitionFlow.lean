@@ -173,7 +173,7 @@ theorem exists_nontrivial_halfSpace_transitionFlow :
   have hX : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ × ℝ)).tangent ∞
       (fun z : ℝ × ℝ => (⟨z, X z⟩ : TangentBundle (𝓘(ℝ, ℝ × ℝ)) (ℝ × ℝ))) := by
     intro z
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     refine hv.contMDiff.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with y

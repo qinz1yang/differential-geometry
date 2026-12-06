@@ -26,7 +26,7 @@ lemma ContMDiffAt.add_tangentBundleAlong {γ : ℝ → M}
       (TotalSpace.mk' E (γ s) (W s) : TangentBundle I M)) t) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n (fun s =>
       (TotalSpace.mk' E (γ s) (V s + W s) : TangentBundle I M)) t := by
-  rw [Bundle.contMDiffAt_totalSpace] at hV hW ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hV hW ⊢
   refine ⟨hV.1, ?_⟩
   let e := trivializationAt E (TangentSpace I) (γ t)
   apply (hV.2.add hW.2).congr_of_eventuallyEq

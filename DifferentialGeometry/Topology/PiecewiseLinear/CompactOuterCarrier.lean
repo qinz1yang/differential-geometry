@@ -262,7 +262,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
     constructor
     · intro hxR
       rw [frontier_eq_closure_inter_closure]
-      exact ⟨subset_closure (hCN hxC), closure_mono (fun y hy => hy.2) hxR⟩
+      exact ⟨subset_closure (hCN hxC), closure_mono (fun y hy => by exact hy.2) hxR⟩
     · intro hxF
       rw [hN] at hxF ⊢
       exact frontier_derivedNeighborhood_inter_subcomplex_subset_residual M M L

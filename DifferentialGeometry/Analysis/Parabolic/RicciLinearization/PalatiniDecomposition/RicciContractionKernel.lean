@@ -722,7 +722,7 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
   set e := trivializationAt (Tensor0SModel 2 ℝ E)
     (fun z : M => Tensor0SSpace 2 I z) α with he
   set Bcmm := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2 with hBcmm
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   have hαsource : α ∈ (chartAt H α).source := mem_chart_source H α
   have hαbase : α ∈ e.baseSet := by
@@ -792,7 +792,7 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
         Bcmm.repr (e ⟨p.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (gfam p.2) p.1 (Y p.1)⟩).2 σc)
       ((Set.univ : Set M) ×ˢ S) p₀ :=
-    contMDiffWithinAt_pi_space.mpr (fun σc => hcoordEach σc)
+    contMDiffWithinAt_pi_module_iff.mpr (fun σc => hcoordEach σc)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ => (e ⟨p.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
         (gfam p.2) p.1 (Y p.1)⟩).2)

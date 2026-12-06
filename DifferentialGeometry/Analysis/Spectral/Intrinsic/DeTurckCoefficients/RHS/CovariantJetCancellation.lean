@@ -152,12 +152,12 @@ private theorem jointRS_smul {r q : ℕ} {S : Set ℝ} (c : ℝ)
       ((Set.univ : Set M) ×ˢ S) := by
   let _ := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r q
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (TensorRSModel r q ℝ E)
     (fun z : M => TensorRSSpace r q I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := TensorRSModel r q ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := TensorRSModel r q ℝ E)
     (E := fun z : M => TensorRSSpace r q I z)).mp (hA p₀ hp₀)
   refine ((contMDiffWithinAt_const (I := I.prod 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
     (c := c)).smul hA'.2).congr_of_eventuallyEq ?_ ?_

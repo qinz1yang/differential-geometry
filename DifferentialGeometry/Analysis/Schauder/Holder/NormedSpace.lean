@@ -187,7 +187,7 @@ theorem boundedHolderSpace_holderWith {alpha : NNReal}
         exact le_add_left le_rfl
       _ = (‖f‖₊ : ENNReal) := by
         rw [eHolderGauge_eq_ofReal_norm]
-        simp only [ofReal_norm, enorm_eq_nnnorm]
+        simp only [ofReal_norm, eNorm_eq_nnNorm]
   exact f.2.memHolder.holderWith.mono (ENNReal.coe_le_coe.mp hle)
 
 def boundedHolderSpaceHolderConst {alpha : NNReal}
@@ -218,7 +218,7 @@ private theorem eSupNormOn_sub_at_ne_top {alpha : NNReal}
         add_le_add (norm_boundedHolderSpace_apply_le f x0)
           (norm_boundedHolderSpace_apply_le f x)
       _ = ((2 * ‖f‖₊ : NNReal) : Real) := by
-        simp only [NNReal.coe_mul, NNReal.coe_ofNat, coe_nnnorm]
+        simp only [NNReal.coe_mul, NNReal.coe_ofNat, coe_nnNorm]
         ring
   exact ne_top_of_le_ne_top ENNReal.coe_ne_top hle
 
@@ -697,7 +697,7 @@ private theorem exists_boundedHolderSpace_pointwise_tsum
   let g : X → F := fun x ↦ ∑' n, f n x
   have hfNN : Summable fun n ↦ ‖f n‖₊ := by
     rw [← NNReal.summable_coe]
-    simpa only [coe_nnnorm] using hf
+    simpa only [coe_nnNorm] using hf
   let S : NNReal := ∑' n, ‖f n‖₊
   have hpointNorm : ∀ x, Summable fun n ↦ ‖f n x‖ := by
     intro x
@@ -722,7 +722,7 @@ private theorem exists_boundedHolderSpace_pointwise_tsum
         _ = S := by
           dsimp only [S]
           rw [NNReal.coe_tsum]
-          simp only [coe_nnnorm]
+          simp only [coe_nnNorm]
     simpa only [ENNReal.ofReal_coe_nnreal] using
       ENNReal.ofReal_le_ofReal hx
   have hgauge : eHolderGauge alpha g ≤ ((2 : NNReal) * S : NNReal) := by
@@ -812,7 +812,7 @@ private theorem exists_contDiffHolderSpace_pointwise_tsum
   let g : V → F := fun x ↦ ∑' n, f n x
   have hfNN : Summable fun n ↦ ‖f n‖₊ := by
     rw [← NNReal.summable_coe]
-    simpa only [coe_nnnorm] using hf
+    simpa only [coe_nnNorm] using hf
   let S : NNReal := ∑' n, ‖f n‖₊
   have hcont : ∀ n, ContDiff Real k (contDiffHolderSpaceFun (f n)) := by
     intro n
@@ -850,7 +850,7 @@ private theorem exists_contDiffHolderSpace_pointwise_tsum
     intro n
     apply topSpatialJet_holderWith_restrict
     rw [eContDiffHolderGaugeOn_eq_ofReal_norm]
-    simp only [ofReal_norm, enorm_eq_nnnorm, le_refl]
+    simp only [ofReal_norm, eNorm_eq_nnNorm, le_refl]
   have htopHolderTsum : HolderWith S alpha
       (fun x : (Set.univ : Set V) ↦
         ∑' n, Set.univ.domRestrict
@@ -882,7 +882,7 @@ private theorem exists_contDiffHolderSpace_pointwise_tsum
       _ = S := by
         dsimp only [S]
         rw [NNReal.coe_tsum]
-        simp only [coe_nnnorm]
+        simp only [coe_nnNorm]
   have hgauge : eContDiffHolderGaugeOn k alpha Set.univ g ≤
       (∑ _j ∈ Finset.range (k + 1), (S : ENNReal)) + S :=
     eContDiffHolderGaugeOn_le (fun _ ↦ S) S hspatial htopHolder
@@ -980,7 +980,7 @@ private theorem exists_parabolicC2HolderSpace_pointwise_tsum
   let v : Real → V → F := fun t x ↦ ∑' n, u n t x
   have huNN : Summable fun n ↦ ‖u n‖₊ := by
     rw [← NNReal.summable_coe]
-    simpa only [coe_nnnorm] using hu
+    simpa only [coe_nnNorm] using hu
   let S : NNReal := ∑' n, ‖u n‖₊
   have hvalueSummable : ∀ t x, Summable fun n ↦ u n t x := by
     intro t x
@@ -1075,14 +1075,14 @@ private theorem exists_parabolicC2HolderSpace_pointwise_tsum
     intro n
     apply parabolicSpatialJet_holderWith_restrict
     rw [eParabolicC2HolderGaugeOn_eq_ofReal_norm]
-    simp only [ofReal_norm, enorm_eq_nnnorm, le_refl]
+    simp only [ofReal_norm, eNorm_eq_nnNorm, le_refl]
   have htermTimeHolder : ∀ n, HolderWith ‖u n‖₊ alpha
       (Set.univ.domRestrict (parabolicTimeDerivative
         (parabolicC2HolderSpaceFun (u n)))) := by
     intro n
     apply parabolicTimeDerivative_holderWith_restrict
     rw [eParabolicC2HolderGaugeOn_eq_ofReal_norm]
-    simp only [ofReal_norm, enorm_eq_nnnorm, le_refl]
+    simp only [ofReal_norm, eNorm_eq_nnNorm, le_refl]
   have hspaceHolderTsum : HolderWith S alpha
       (fun p : (Set.univ : Set (ParabolicPoint V)) ↦
         ∑' n, Set.univ.domRestrict (parabolicSpatialJet 2
@@ -1126,7 +1126,7 @@ private theorem exists_parabolicC2HolderSpace_pointwise_tsum
       _ = S := by
         dsimp only [S]
         rw [NNReal.coe_tsum]
-        simp only [coe_nnnorm]
+        simp only [coe_nnNorm]
   have htime : ∀ p ∈ (Set.univ : Set (ParabolicPoint V)),
       ‖parabolicTimeDerivative v p‖ ≤ S := by
     intro p _hp
@@ -1143,7 +1143,7 @@ private theorem exists_parabolicC2HolderSpace_pointwise_tsum
       _ = S := by
         dsimp only [S]
         rw [NNReal.coe_tsum]
-        simp only [coe_nnnorm]
+        simp only [coe_nnNorm]
   have hgauge : eParabolicC2HolderGaugeOn alpha Set.univ v ≤
       (∑ _j ∈ Finset.range 3, (S : ENNReal)) + S + S + S :=
     eParabolicC2HolderGaugeOn_le (fun _ ↦ S) S S S

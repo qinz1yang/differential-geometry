@@ -283,7 +283,7 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
     DifferentialGeometry.Geometry.Measure.annulusArea (B.family.metric t) (c.sweptAnnulus (B.family.metric t) hc hs ht).map ≤
       Real.exp (2 * B.B₀ * (t - s)) *
         ∫ v in s..t, c.sweptDensity B.family.metric (Icc a b) v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A := c.sweptAnnulus (B.family.metric t) hc hs ht
   let U : ℂ → M := fun z => c.lift z.im (s + (t - s) * z.re)
   let f := Geometry.riemannianAreaDensity (B.family.metric t) U
@@ -464,7 +464,7 @@ theorem loopFamilyLeastArea_le_exp_mul_add_integral_sweptDensity
     loopFamilyLeastArea B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
       (loopFamilyLeastArea B.family.metric γ s +
         ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have htt : t ∈ Icc a b := ⟨hs.1.trans ht.1, ht.2⟩
   have hmetric : loopFamilyLeastArea (fun _ => B.family.metric t) γ s ≤
       Real.exp (2 * B.B₀ * (t - s)) * loopFamilyLeastArea B.family.metric γ s := by
@@ -496,7 +496,7 @@ theorem RicciBackground.curveShorteningLeastAreaIntegratedBound
 theorem RicciBackground.curveShorteningLeastAreaSlope
     (B : RicciBackground (I := I) (M := M) D a b) :
     CurveShortening.curveShorteningLeastAreaSlope B := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact curveShorteningLeastAreaSlope_of_integratedBound B B.curveShorteningLeastAreaIntegratedBound
 
 end

@@ -137,7 +137,8 @@ theorem NeckFrontierState.exists_outward_graph_of_neck
   let R : Set M := ⋃ j : {j // j ∈ S.alive ∧ j ≠ i}, range (S.sphere j.val).map
   have hRclosed : IsClosed R := by
     let _ : Finite {j // j ∈ S.alive ∧ j ≠ i} :=
-      Set.Finite.to_subtype ((S.alive.finite_toSet).subset (fun _ h => h.1))
+      Set.Finite.to_subtype ((S.alive.finite_toSet).subset
+        (t := {j | j ∈ S.alive ∧ j ≠ i}) (fun _ h => h.1))
     exact isClosed_iUnion_of_finite (fun j => (S.sphere j.val).closed_range)
   have hfront : _root_.frontier S.region = range (fun q => nk₀.map (q, f q)) ∪ R := by
     rw [S.frontier, hrange]
@@ -313,7 +314,7 @@ theorem NeckFrontierState.exists_step_at_of_neck_central
     NeckFrontierState.exists_outward_graph_of_neck g eps ι S i hi heps hneck
   let Other := {j // j ∈ S.alive ∧ j ≠ i}
   let _ : Finite Other := Set.Finite.to_subtype
-    (S.alive.finite_toSet.subset (fun _ h => h.1))
+    (S.alive.finite_toSet.subset (t := {j | j ∈ S.alive ∧ j ≠ i}) (fun _ h => h.1))
   have hactive : range (fun q => nk.map (q, f q)) = range (S.sphere i).map := by
     ext x
     constructor
@@ -589,7 +590,8 @@ private theorem NeckFrontierState.sphere_subset_closure_component_of_ordinary_ne
   let Other := {j // j ∈ NeckFrontierState.alive S ∧ j ≠ i}
   let R : Set M := ⋃ j : Other, range (RecordedNeckSphere.map g eps (NeckFrontierState.sphere S j.val))
   let _ : Finite Other := Set.Finite.to_subtype
-    ((NeckFrontierState.alive S).finite_toSet.subset (fun _ h => h.1))
+    ((NeckFrontierState.alive S).finite_toSet.subset
+      (t := {j | j ∈ NeckFrontierState.alive S ∧ j ≠ i}) (fun _ h => h.1))
   have hRclosed : IsClosed R :=
     isClosed_iUnion_of_finite (fun j : Other => RecordedNeckSphere.closed_range g eps
       (NeckFrontierState.sphere S j.val))
@@ -1125,7 +1127,7 @@ private theorem NeckFrontierState.exists_fair_compressed_process
     NeckFrontierState.exists_fair_process g eps ι S₀ heps hepsstep allNeck
   exact NeckFrontierState.exists_fair_compressed_process_of_fair_process g eps ι S₀
     process selected hzero hmono hanti hselected hsteps N hne hstable hN
-    (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
+    (fun i hi => (hfair i hi).mono (fun _ hn => by exact hn.2))
 
 private theorem NeckFrontierState.exists_original_end_family_of_fair_process
     [PreconnectedSpace M]
@@ -1378,7 +1380,7 @@ private theorem NeckFrontierState.exists_original_end_family
   obtain ⟨S, hsub, halive, Θ, hends, hdisjoint, hfull, _⟩ :=
     NeckFrontierState.exists_original_end_family_of_fair_process g eps ι S₀ hepsrec hcompact
     process selected hzero hmono hanti hselected hsteps N hne hstable hN
-    (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
+    (fun i hi => (hfair i hi).mono (fun _ hn => by exact hn.2))
   exact ⟨S, hsub, halive, Θ, hends, hdisjoint, hfull⟩
 
 theorem NeckFrontierState.exists_saved_end_family_of_fair_process
@@ -1588,7 +1590,7 @@ private theorem NeckFrontierState.exists_saved_end_family
   obtain ⟨S, hsub, halive, hsphere, hconn, Θ, hends, hdisjoint, hfull, _⟩ :=
     NeckFrontierState.exists_saved_end_family_of_fair_process g eps ι S₀ hepsrec hcompact
     process selected hzero hmono hanti hselected hsteps N hne hstable hN
-    (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
+    (fun i hi => (hfair i hi).mono (fun _ hn => by exact hn.2))
   exact ⟨S, hsub, halive, hsphere, hconn, Θ, hends, hdisjoint, hfull⟩
 
 private theorem NeckFrontierState.exists_end_family

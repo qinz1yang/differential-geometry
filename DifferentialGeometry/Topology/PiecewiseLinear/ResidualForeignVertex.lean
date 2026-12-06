@@ -187,7 +187,7 @@ theorem CutFrame.residual_inter_splitDiskImage_eq_empty
       change (e.1 : Set Ea) ⊆ _
       rw [habe]
       exact union_subset ha hb
-    · exact subset_eq_empty (inter_subset_inter_right _ inter_subset_right) (h7 b hb)
-  · exact subset_eq_empty (inter_subset_inter_right _ inter_subset_left) (h7 a ha)
+    · exact eq_empty_of_subset (inter_subset_inter_right _ inter_subset_right) (h7 b hb)
+  · exact eq_empty_of_subset (inter_subset_inter_right _ inter_subset_left) (h7 a ha)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

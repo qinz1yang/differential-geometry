@@ -87,7 +87,7 @@ theorem null_or_conull_of_flow_invariant (hm : 1 ≤ m)
       apply (hH _).mpr
       apply Eventually.of_forall
       intro q
-      change (frameProjection Γ (DifferentialGeometry.HomogeneousSpaceMeasure.right Γ g q) ∈ U) =
+      change (frameProjection Γ (DifferentialGeometry.HomogeneousSpaceMeasure.right Γ g q) ∈ U) ↔
         (frameProjection Γ q ∈ U)
       rw [frameProjection_right_transverse Γ hg]
   have hfull (g : IsometryGroup m) :

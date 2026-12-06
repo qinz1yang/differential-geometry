@@ -73,7 +73,7 @@ theorem exists_local_ambientSection
   have hl : ContMDiffOn J J.tangent (m : ℕ∞ω)
       (fun a ↦ (⟨a, l a⟩ : TangentBundle J A)) U := by
     intro a ha
-    rw [e.contMDiffWithinAt_section U ha.1.2]
+    rw [e.contMDiffWithinAt_section_iff U ha.1.2]
     have hgr : ContMDiffOn J 𝓘(ℝ, F) (m : ℕ∞ω) (fun b ↦ g (r b)) U :=
       hg.comp (hr.mono (fun _ hb ↦ hb.1.1.1)) (fun _ hb ↦ hb.2)
     apply (hgr a ha).congr

@@ -170,7 +170,7 @@ theorem exists_smoothLocalPartial_memLp_bound
   have hn' : ‖hm.toLp (smoothLocalPartial α i s)‖ ≤ C * ‖R‖ * ‖s‖ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC] at hn
     exact hn.trans (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hUnorm hC)
-  rw [← Lp.enorm_toLp hm, ← ofReal_norm]
+  rw [← Lp.eNorm_toLp hm, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal hn'
 
 def smoothLocalPartialLp

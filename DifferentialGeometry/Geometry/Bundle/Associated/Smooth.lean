@@ -306,7 +306,7 @@ private theorem contMDiffAt_associated_section_eval
   have he : ContMDiffAt IP (I.prod IG) n e p :=
     (hP e (he₀ p.proj)).contMDiffAt (e.open_source.mem_nhds hp)
   have hc : ContMDiffAt I 𝓘(k, W) n (fun x => σ x (e.principalSection x)) p.proj := by
-    exact (contMDiffAt_section p.proj).mp hσ
+    exact (contMDiffAt_section_iff p.proj).mp hσ
   have hb : ContMDiffAt IP I n (fun q : TotalSpace G P => q.proj) p := by
     apply he.fst.congr_of_eventuallyEq
     filter_upwards [e.open_source.mem_nhds hp] with q hq
@@ -340,7 +340,7 @@ private theorem contMDiffAt_associated_section_of_eval
   let := ρ.associated_vector_bundle_of_atlas hρ.continuous A hA e₀ he₀ hx₀
   dsimp only
   intro hσ
-  apply (contMDiffAt_section p.proj).mpr
+  apply (contMDiffAt_section_iff p.proj).mpr
   have he := ((e₀ p.proj).contMDiffOn_principalSection
     (hP (e₀ p.proj) (he₀ p.proj))).contMDiffAt
       ((e₀ p.proj).open_baseSet.mem_nhds (hx₀ p.proj))

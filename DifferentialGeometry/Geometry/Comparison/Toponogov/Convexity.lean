@@ -6,6 +6,7 @@ Authors: Bennett Chow, OpenAI
 module
 
 public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Slope
 
 @[expose] public section
 

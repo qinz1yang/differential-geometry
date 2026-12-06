@@ -95,7 +95,7 @@ private theorem l1loc_limit_transfer : ∀ (N : ℕ) (F : ℕ → Set (Euclidean
           have h1 : (F k).indicator f x = 0 := Set.indicator_apply_eq_zero.mpr fun _ ↦ hfx
           have h2 : G.indicator f x = 0 := Set.indicator_apply_eq_zero.mpr fun _ ↦ hfx
           have h3 : (tsupport f ∩ symmDiff (F k) G).indicator (fun _ ↦ M) x = 0 :=
-            Set.indicator_of_notMem (fun h ↦ hxK h.1) _
+            Set.indicator_of_notMem (fun h ↦ by exact hxK h.1) _
           simp [h1, h2, h3]
       rw [← integral_indicator₀ (hF k), ← integral_indicator₀ hG,
         ← integral_sub (hfi.indicator₀ (hF k)) (hfi.indicator₀ hG)]
@@ -362,7 +362,7 @@ private theorem blowUp_gaussGreen_identity : ∀ (n : ℕ) (U E : Set (Euclidean
     have hT : ⇑e ⁻¹' T = (fun y ↦ y + -x) ⁻¹' ((fun z ↦ r⁻¹ • z) ⁻¹' T) := by
       ext y
       simp [he, blowUp, sub_eq_add_neg]
-    rw [e.map_apply, Measure.smul_apply, hT, measure_preimage_add_right,
+    rw [e.map_apply, smul_apply, hT, measure_preimage_add_right,
       Set.preimage_smul_inv₀ hr.ne', Measure.addHaar_smul, finrank_euclideanSpace_fin,
       abs_of_pos (pow_pos hr _), smul_eq_mul]
   have hres : ((volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))).restrict E).map e =
@@ -1162,7 +1162,7 @@ private theorem mollifier_l1_error : ∀ (N : ℕ) (F : Set (EuclideanSpace ℝ 
     intro h hh
     have hpre : (fun y ↦ y + h) ⁻¹' F' =ᵐ[volume] (fun y ↦ y + h) ⁻¹' F :=
       (measurePreserving_add_right volume h).quasiMeasurePreserving.preimage_ae_eq hae
-    rw [measure_congr (ae_eq_set_inter (EventuallyEq.refl _ _) (ae_eq_set_symmDiff hpre hae))]
+    rw [measure_congr (ae_eq_set_inter EventuallyEqSet.rfl (ae_eq_set_symmDiff hpre hae))]
     exact htr h hh
   have hcongr : ∫⁻ y in Metric.ball (0 : EuclideanSpace ℝ (Fin N)) R,
       ENNReal.ofReal |(∫ z in F, ρ (y - z)) - F.indicator (fun _ ↦ (1 : ℝ)) y| =
@@ -1509,7 +1509,7 @@ private theorem limit_of_local_cauchy : ∀ (N : ℕ) (F : ℕ → Set (Euclidea
           exact_mod_cast hRi.trans (Nat.le_add_right i m)
       _ ≤ ∑' m : ℕ, volume (Metric.ball (0 : EuclideanSpace ℝ (Fin N)) ↑(i + m) ∩
             symmDiff (F (n (i + m))) (F (n (i + m + 1)))) := measure_iUnion_le _
-      _ ≤ ∑' m : ℕ, (2 : ℝ≥0∞)⁻¹ ^ (i + m) := ENNReal.tsum_le_tsum fun m ↦ hstep (i + m)
+      _ ≤ ∑' m : ℕ, (2 : ℝ≥0∞)⁻¹ ^ (i + m) := tsum_le_tsum fun m ↦ hstep (i + m)
       _ = (2 : ℝ≥0∞)⁻¹ ^ i * 2 := by
           simp_rw [pow_add]
           rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
@@ -1566,7 +1566,7 @@ private theorem indicator_compactness : ∀ (N : ℕ) (F : ℕ → Set (Euclidea
     ⟨fun m => ⟨1 / ((m : ℝ) + 1) / 2, 1 / ((m : ℝ) + 1), by positivity,
       half_lt_self (by positivity)⟩, fun _ => rfl⟩
   have hb : ∀ m, 0 < ∫ y, b m y := fun m =>
-    (b m).continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (b m).hasCompactSupport
+    (b m).continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (b m).hasCompactSupport
       (fun _ => (b m).nonneg) ((b m).pos_of_mem_ball (Metric.mem_ball_self (b m).rOut_pos)).ne'
   obtain ⟨ρ, hρ⟩ : ∃ ρ : ℕ → EuclideanSpace ℝ (Fin N) → ℝ, ∀ m y, ρ m y = b m y / ∫ z, b m z :=
     ⟨_, fun _ _ => rfl⟩

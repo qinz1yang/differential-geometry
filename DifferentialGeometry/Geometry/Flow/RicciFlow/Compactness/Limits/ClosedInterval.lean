@@ -40,7 +40,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
         metricDerivNorm q (gSeqExt Φ R bf hsrc htgt k s)
           (gSeqExt Φ R bf hsrc htgt k t) R x ≤ L * |s - t|) :
     IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M) X.D) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 P.M := IsManifold.of_le (n := ∞) (by decide)
   have hcar : X.D.carrier ⊆ Icc a b := hcarrier.subset
@@ -104,7 +104,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
           (gSeqExt Φ R bf hsrc htgt k t) R x ≤ L * |s - t|) :
     IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M)
       (RealTimeInterval.closed a b hab.le)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let D := RealTimeInterval.closed a b hab.le
   let Y : PointedFlowSeq (I := I) := {
     D := D

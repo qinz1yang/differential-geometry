@@ -27,7 +27,7 @@ theorem contact_order_of_analytic_graphs {h₁ h₂ : ℝ → ℝ} {x₀ : ℝ}
   have hne' : ¬ ∀ᶠ x in 𝓝 x₀, (fun x => h₁ x - h₂ x) x = 0 := by
     intro h
     exact hne (h.mono fun x hx => sub_eq_zero.mp hx)
-  obtain ⟨m, a, ha, ha0, hev⟩ := (hd.exists_eventuallyEq_pow_smul_nonzero_iff).mpr hne'
+  obtain ⟨m, a, ha, ha0, hev⟩ := (hd.exists_eventuallyEq_pow_smul_ne_zero_iff).mpr hne'
   refine ⟨m, a, ha, ha0, hev.mono fun x hx => by simpa [smul_eq_mul] using hx, ?_⟩
   have hacont : ContinuousAt a x₀ := ha.continuousAt
   have hanz : ∀ᶠ x in 𝓝 x₀, a x ≠ 0 := hacont.eventually_ne ha0

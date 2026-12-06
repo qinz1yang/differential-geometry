@@ -41,7 +41,7 @@ theorem contMDiff_tangent_section_comp_inclusion {U V : TopologicalSpace.Opens M
     (Y : ContMDiffSection I E ∞ (TangentSpace I : V → Type _)) :
     ContMDiff I I.tangent ∞
       (fun y : U => (⟨y, Y (TopologicalSpace.Opens.inclusion hUV y)⟩ : TangentBundle I U)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hinv : ∀ y : U,
       (mfderiv I I (TopologicalSpace.Opens.inclusion hUV : U → V) y).IsInvertible := by
     intro y
@@ -125,7 +125,7 @@ theorem gluedInner_contMDiff (U V : TopologicalSpace.Opens M)
       gO.contMDiff (contMDiff_tangent_section_comp_inclusion hO Y) (contMDiff_tangent_section_comp_inclusion hO Z)
     intro x
     have hat := htotal x
-    rw [contMDiffAt_totalSpace] at hat
+    rw [contMDiffAt_totalSpace_iff] at hat
     simp only [hOeq]
     simpa using! hat.2
   have hscalar : ContMDiff I 𝓘(ℝ) ∞ (fun x => gluedInner U V gU gV x (Y x) (Z x)) := by
@@ -136,7 +136,7 @@ theorem gluedInner_contMDiff (U V : TopologicalSpace.Opens M)
     · exact contMDiffAt_of_comp_inclusion (I := I) (U := V) (V := U ⊔ V) le_sup_right _ ⟨(x : M), hx⟩
         ((hlocal V le_sup_right gV (gluedInner_right U V gU gV heq)).contMDiffAt)
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with y
   rfl

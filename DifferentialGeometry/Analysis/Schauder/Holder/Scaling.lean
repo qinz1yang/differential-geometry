@@ -1106,7 +1106,7 @@ theorem parabolicTimeCenteredTimeDerivativeRescaleAt_holderWith
   have hscaled := hpull.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [Function.comp_apply, Set.domRestrict_apply, Pi.smul_apply,
@@ -1132,7 +1132,7 @@ theorem parabolicTimeCenteredSpatialDerivativeRescaleAt_holderWith
   have hscaled := hpull.smul (r : Real)
   have hrnorm : ‖(r : Real)‖₊ = r := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg r.coe_nonneg]
+    simp only [coe_nnNorm, Real.norm_of_nonneg r.coe_nonneg]
   rw [hrnorm] at hscaled
   simpa only [Function.comp_apply, Set.domRestrict_apply, Pi.smul_apply,
     parabolicTimeCenteredSpatialDerivativeRescaleAt_apply,
@@ -1158,7 +1158,7 @@ theorem parabolicTimeCenteredSpatialSecondDerivativeRescaleAt_holderWith
   have hscaled := hpull.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [Function.comp_apply, Set.domRestrict_apply, Pi.smul_apply,
@@ -1366,7 +1366,7 @@ theorem parabolicTimeCenteredSourceRescaleAt_holderWith
   have hscaled := hpull.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [parabolicTimeCenteredSourceRescaleAt,
@@ -1407,7 +1407,7 @@ theorem parabolicSourceRescaleAt_holderWith_unitBall
   have hscaled := hadapt.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [parabolicSourceRescaleAt, Function.comp_apply,
@@ -1559,7 +1559,7 @@ theorem eParabolicC2HolderGaugeOn_rescale_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimage r Q).domRestrict
         (parabolicSpatialJet 2 (parabolicRescale r u)) =
@@ -1580,7 +1580,7 @@ theorem eParabolicC2HolderGaugeOn_rescale_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimage r Q).domRestrict
         (parabolicTimeDerivative (parabolicRescale r u)) =
@@ -1654,7 +1654,7 @@ theorem eParabolicC2HolderGaugeOn_rescaleAt_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimageAt r p0 Q).domRestrict
         (parabolicSpatialJet 2 (parabolicRescaleAt r p0 u)) =
@@ -1675,7 +1675,7 @@ theorem eParabolicC2HolderGaugeOn_rescaleAt_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimageAt r p0 Q).domRestrict
         (parabolicTimeDerivative (parabolicRescaleAt r p0 u)) =
@@ -1836,7 +1836,7 @@ theorem lipschitzWith_parabolicLinearMap
     LipschitzWith (max 1 ‖L‖₊) (parabolicLinearMap L) := by
   apply LipschitzWith.of_dist_le_mul
   intro p q
-  simpa only [NNReal.coe_max, NNReal.coe_one, coe_nnnorm] using
+  simpa only [NNReal.coe_max, NNReal.coe_one, coe_nnNorm] using
     dist_parabolicLinearMap_le L p q
 
 def parabolicLinearPreimage {V W : Type*} [NormedAddCommGroup V]
@@ -1908,7 +1908,7 @@ theorem lipschitzWith_compContinuousLinearMapL
   apply LipschitzWith.of_dist_le_mul
   intro B C
   rw [dist_eq_norm, ← map_sub]
-  simpa only [dist_eq_norm, NNReal.coe_prod, coe_nnnorm, mul_comm,
+  simpa only [dist_eq_norm, NNReal.coe_prod, coe_nnNorm, mul_comm,
     ContinuousMultilinearMap.compContinuousLinearMapL_apply] using
     ContinuousMultilinearMap.norm_compContinuousLinearMap_le
       (B - C) (fun _ : Fin j => L)

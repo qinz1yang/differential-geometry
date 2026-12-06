@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
+public import Mathlib.Analysis.ODE.Gronwall
 
 @[expose] public section
 

@@ -218,9 +218,8 @@ theorem wtwokTwoNorm_add_le
       wtwokTwoNorm (I := I) (M := M) g k T₁ +
         wtwokTwoNorm (I := I) (M := M) g k T₂ := by
   unfold wtwokTwoNorm
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
-  intro α
+  rw [← tsum_add]
+  refine tsum_le_tsum fun α => ?_
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_le_sum ?_
   intro Idx _

@@ -48,7 +48,7 @@ theorem memLp_cutoff_mul_diffQuot
     (hη : Continuous η) (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
     MemLp (fun x => η x * diffQuot k h u x) 2 volume := by
-  have hu0 : MemLp (Ω.indicator u) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hu
+  have hu0 : MemLp (Ω.indicator u) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hu
   have h' : MemLp (fun x => η x * diffQuot k h (Ω.indicator u) x) 2 volume :=
     (hη.memLp_of_hasCompactSupport hηc (p := ∞)).fun_mul (memLp_diffQuot k h hu0)
   apply h'.ae_eq
@@ -66,7 +66,7 @@ private theorem memLp_indicator_translate_coeff
     let shift : E → E := fun x => x + h • EuclideanSpace.single k 1
     have hs : Continuous shift := continuous_id.add continuous_const
     exact hc.comp hs.continuousOn (fun x hx => translate_mem_of_support k h hηs hx)
-  exact (memLp_indicator_iff_restrict (isClosed_tsupport η).measurableSet).mpr
+  exact (memLp_indicator_iff_restrict (isClosed_tsupport η).nullMeasurableSet).mpr
     (hcont.memLp_top_of_isCompact hηc (isClosed_tsupport η).measurableSet)
 
 private theorem integral_sum_quadratic_ge

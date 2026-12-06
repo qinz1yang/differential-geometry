@@ -216,7 +216,6 @@ theorem isPolyhedron_inter_preimage_of_isPLHomeomorphInto {n : ℕ} {M : Type*}
     Filter.inter_mem (Filter.inter_mem hDnhds hsource) htarget
   obtain ⟨O, hO, hOsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hgood
   filter_upwards [hO] with z hzO
-  apply propext
   constructor
   · rintro ⟨hzS, hzQ⟩
     have hzgood := hOsub ⟨hzO, hzS⟩

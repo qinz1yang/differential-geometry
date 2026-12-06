@@ -33,7 +33,7 @@ theorem tsupport_subset_of_continuousOn_norm_lt {X F : Type*} [MetricSpace X]
     (hη.continuousAt (isOpen_ball.mem_nhds hxR)).norm
   have hfreq : ∃ᶠ y in 𝓝 x, ‖eta y‖ ≤ s :=
     mem_closure_iff_frequently.mp
-      (closure_mono (fun y hy => (hζ y hy).2.le) hx)
+      (closure_mono (t := {y | ‖eta y‖ ≤ s}) (fun y hy => (hζ y hy).2.le) hx)
   exact ⟨hxR, le_of_tendsto_of_frequently hcont.tendsto hfreq⟩
 
 theorem tsupport_sub_const_subset_closedBall_of_abs_sub_dist_lt {X : Type*} [MetricSpace X]

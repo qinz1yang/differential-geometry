@@ -57,7 +57,7 @@ theorem eLpNorm_cutoff_residual_le
       simp only [r, hηzero, hdηzero, hd2ηzero]
       simp
   have hrnorm : eLpNorm r p μ = eLpNorm r p (μ.restrict Ω) := by
-    rw [← hr, eLpNorm_indicator_eq_eLpNorm_restrict hΩ, hr]
+    rw [← hr, eLpNorm_indicator_eq_eLpNorm_restrict hΩ.nullMeasurableSet, hr]
   let F : E → ℝ := fun x => ‖f x‖
   let U : E → ℝ := fun x => ‖u x‖
   let D : E → ℝ := fun x => ‖du x‖
@@ -111,8 +111,8 @@ theorem eLpNorm_cutoff_residual_le
       add_le_add (eLpNorm_add_le hp) le_rfl
     _ = _ := by
       rw [eLpNorm_const_smul, eLpNorm_const_smul, eLpNorm_const_smul,
-        Real.enorm_eq_ofReal K0.coe_nonneg, Real.enorm_eq_ofReal hC,
-        Real.enorm_eq_ofReal hB]
+        Real.eNorm_eq_ofReal K0.coe_nonneg, Real.eNorm_eq_ofReal hC,
+        Real.eNorm_eq_ofReal hB]
       simp only [F, U, D, C, B]
       rw [eLpNorm_norm f hf, eLpNorm_norm u hu, eLpNorm_norm du hdu]
       norm_cast

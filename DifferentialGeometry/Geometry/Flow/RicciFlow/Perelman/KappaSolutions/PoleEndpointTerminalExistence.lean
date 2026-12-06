@@ -581,7 +581,7 @@ private theorem continuousOn_halfLine_hamilton_jacobi_residual
         (fderiv ℝ (fun y : E => f (z.1, y)) z.2) -
       (1 / 2 : ℝ) * metricScalarAt (co.gInf (1 - z.1)) ((extChartAt I x).symm z.2) +
       f z / (2 * z.1)) (Ioo a c ×ˢ W) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Ω : Set (ℝ × E) := Ioo a c ×ˢ W
   let d : ℝ × E → E →L[ℝ] ℝ :=
     fun z => fderiv ℝ (fun y : E => f (z.1, y)) z.2
@@ -712,7 +712,7 @@ private theorem poleEndpoint_redLength_limit_hamilton_jacobi_of_contMDiffOn
             ((extChartAt I x).symm y)) -
         metricScalarAt (co.gInf (1 - t)) ((extChartAt I x).symm y) +
         ell ((extChartAt I x).symm y, t) / t = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let ν := (volume : Measure ℝ).prod (modelHaar (E := E))
   let Ω : Set (ℝ × E) := Ioo a c ×ˢ W
   let f : ℝ × E → ℝ := fun z => ell ((extChartAt I x).symm z.2, z.1)

@@ -560,7 +560,7 @@ theorem riemannSec_first_bianchi_levi_civita
   have : IsManifold I (minSmoothness ℝ 3) M := by
     rw [minSmoothness_of_isRCLikeNormedField]
     infer_instance
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set cov := leviCivitaConnection (I := I) g with hcov
   have htor : cov.torsion = 0 := leviCivitaConnection_torsion_eq_zero (I := I) g
   unfold riemannSec

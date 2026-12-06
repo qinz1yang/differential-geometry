@@ -118,7 +118,7 @@ theorem contMDiff_blockMap [Fintype κ] {n : WithTop ℕ∞} {R ζ : κ → M �
     ContMDiff I 𝓘(ℝ, BlockSpace V) n (blockMap R ζ η) := by
   have hpi : ContMDiff I 𝓘(ℝ, ∀ i, WithLp 2 (V i × ℝ)) n
       (fun p i => WithLp.toLp 2 ((R i p * ζ i p) • η i p, R i p * ζ i p)) := by
-    refine contMDiff_pi_space.2 fun i => ?_
+    refine contMDiff_pi_module_iff.2 fun i => ?_
     have hmark : ContMDiff I 𝓘(ℝ) n fun p => R i p * ζ i p := by
       have h := (hR i).smul (hζ i)
       exact h

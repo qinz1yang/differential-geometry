@@ -89,7 +89,7 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
     ∀ u v : TangentSpace I x,
       metricRm04StandardAt g x u v v u ≤
         -(c' * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
@@ -166,7 +166,7 @@ theorem metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives
     ∀ u v : TangentSpace I x,
       c' * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) ≤
         metricRm04StandardAt g x u v v u := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)

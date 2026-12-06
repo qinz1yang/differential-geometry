@@ -505,9 +505,9 @@ noncomputable def barycentricPieceOfSingularSimplex
     (σ : Equiv.Perm (Fin (n + 1))) :
     (TopCat.toSSet.obj X) _⦋n⦌ :=
   (X.toSSetObjEquiv _).symm
-    ((X.toSSetObjEquiv _ s).comp ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
+    ((X.toSSetObjEquiv _ s).comp ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
         ((barycentricPermutationSimplexMap σ).comp
-          (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1)))))))
+          (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1)))))))
 
 @[simp]
 theorem toSSetObjEquiv_barycentricPieceOfSingularSimplex
@@ -515,9 +515,9 @@ theorem toSSetObjEquiv_barycentricPieceOfSingularSimplex
     (s : (TopCat.toSSet.obj X) _⦋n⦌)
     (σ : Equiv.Perm (Fin (n + 1))) :
     X.toSSetObjEquiv _ (barycentricPieceOfSingularSimplex X s σ) =
-      (X.toSSetObjEquiv _ s).comp ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
+      (X.toSSetObjEquiv _ s).comp ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
         ((barycentricPermutationSimplexMap σ).comp
-          (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1)))))) :=
+          (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1)))))) :=
   Equiv.apply_symm_apply _ _
 
 theorem barycentricPieceOfSingularSimplex_naturality

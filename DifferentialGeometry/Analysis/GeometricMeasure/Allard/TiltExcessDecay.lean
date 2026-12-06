@@ -230,13 +230,13 @@ private theorem exists_restrict_smul {V : Varifold n U} {M : Set E} {θ : E → 
     { isOpen_domain := hB
       toMeasure := ENNReal.ofReal c • V.toMeasure.restrict (B ×ˢ univ)
       supported := by
-        rw [Measure.smul_apply, Measure.restrict_apply (hBm.compl.prod MeasurableSet.univ)]
+        rw [smul_apply, Measure.restrict_apply (hBm.compl.prod MeasurableSet.univ)]
         have hdisj : (Bᶜ ×ˢ (univ : Set (Grassmannian n E))) ∩ (B ×ˢ univ) = ∅ := by
           ext z
           simp
         rw [hdisj, measure_empty, smul_zero]
       finite_on_compact := fun K hK hKB => by
-        rw [Measure.smul_apply, smul_eq_mul]
+        rw [smul_apply, smul_eq_mul]
         exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ne_top_of_le_ne_top
           (V.finite_on_compact K hK (hKB.trans hBU)) (Measure.restrict_le_self _)) }
   have hweight : W.weight = ENNReal.ofReal c • V.weight.restrict B := by
@@ -273,7 +273,7 @@ private theorem exists_restrict_smul {V : Varifold n U} {M : Set E} {θ : E → 
   refine ⟨W, ⟨hMr.mono inter_subset_left, ⟨inter_subset_right, hMn.inter hBm.nullMeasurableSet,
     fun x hx => mul_pos hc (hpos x hx.1),
     (hθm.mono_measure (Measure.restrict_mono inter_subset_left le_rfl)).const_mul c,
-    fun K hK hKB => ((hint K hK (hKB.trans hBU)).mono_set fun x hx => ⟨hx.1.1, hx.2⟩).const_mul c⟩,
+    fun K hK hKB => ((hint K hK (hKB.trans hBU)).mono_set fun x hx => by exact ⟨hx.1.1, hx.2⟩).const_mul c⟩,
     P, ?_, ?_, ?_⟩, hweight, hsupp, fun H hH => ⟨fun x hx => ?_, fun X => ?_⟩⟩
   · rw [hwd]
     exact (hPm.mono_measure Measure.restrict_le_self).smul_measure _
@@ -653,7 +653,7 @@ theorem regularSet_inter_ball_nonempty_of_allard (hn : 1 ≤ n) {p : ℝ} (hp : 
       ENNReal.ofReal_one] at hlim
     refine hasDimensionalDensityAt_of_tendsto_measure_closedBall_div (hlim.congr' ?_)
     filter_upwards [Ioo_mem_nhdsGT hd] with s hs
-    rw [hWweight, Measure.smul_apply, smul_eq_mul, Measure.restrict_apply measurableSet_closedBall,
+    rw [hWweight, smul_apply, smul_eq_mul, Measure.restrict_apply measurableSet_closedBall,
       inter_eq_left.2 ((closedBall_subset_ball hs.2).trans hdB), mul_div_assoc]
   obtain ⟨hx₀W, ρ, hρ, hC1⟩ :=
     mem_regularSet_of_density_one_of_allard hp hAllard hWV (hWH H hH) hWLp hWθ hx₀ hWdens

@@ -43,7 +43,7 @@ theorem timeL2.integral_mul_bilinear_le_of_forced_timeH1_test_identity
   have hW : MemLp W 2 (timeMeasure T) :=
     (memLp_congr_ae (timeL2.coeFn_steklovAverage s u)).mp (Lp.memLp (u.steklovAverage s))
   have hU : MemLp U 2 volume :=
-    (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   have hQ : MemLp Q 2 (timeMeasure T) :=
     (((hU.comp_measurePreserving (measurePreserving_add_right volume s)).sub hU).const_smul s⁻¹).restrict _
   have hintB (v : ℝ → X) (hv : MemLp v 2 (timeMeasure T)) :

@@ -150,7 +150,7 @@ theorem metricRicciAt_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
     metricRicciAt (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
       metricRicciAt (I := I) (M := M) g x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   ext slots
   simp [metricRicciAt, metricCov, lcConn_scaleMetric]
 
@@ -170,7 +170,7 @@ theorem riemannOp_scaleMetric
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
     riemannOp (leviCivitaConnection (I := I) (scaleMetric c hc g)) x =
       riemannOp (leviCivitaConnection (I := I) g) x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have he : leviCivitaConnection (I := I) (scaleMetric c hc g) = leviCivitaConnection (I := I) g :=
     lcConn_scaleMetric c hc g
   simp only [he]
@@ -180,7 +180,7 @@ theorem ricciTensor_scaleMetric
     (x : M) (v w : TangentSpace I x) :
     ricciTensor (I := I) (scaleMetric (I := I) c hc g) x v w =
       ricciTensor (I := I) g x v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   simp [ricciTensor_apply, ricciEndo, lcConn_scaleMetric]
 
 omit [BoundarylessManifold I M] in
@@ -189,7 +189,7 @@ theorem metricRm04At_scaleMetric_inv_sqrt_smul
     (v : Fin 4 → TangentSpace I x) :
     metricRm04At (scaleMetric c hc g) x (fun i => (Real.sqrt c)⁻¹ • v i) =
       c⁻¹ * metricRm04At g x v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heq : metricRm04At (scaleMetric c hc g) x = c • metricRm04At g x :=
     metricRm_scale c hc g x
   rw [heq, smul_apply]

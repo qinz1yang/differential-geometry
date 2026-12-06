@@ -87,8 +87,8 @@ theorem normalizedGradientRicciSoliton_localPullMetric
     (hcomplete : RiemannianMetricComplete (I := I) (localPullMetric g Phi hPhi)) :
     normalizedGradientRicciSoliton (I := I) (localPullMetric g Phi hPhi)
       (f.comp ⟨Phi, hPhi.contMDiff⟩) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   refine ⟨hcomplete, gradientRicciSoliton_localPullMetric hsol.2.1 hPhi, ?_⟩
   intro x
   change metricScalarAt (localPullMetric g Phi hPhi) x +
@@ -108,8 +108,8 @@ theorem normalizedGradientRicciSoliton_of_surjective_localPullMetric
     (hpull : localPullMetric (I := I) (J := J) g Phi hPhi = h)
     (hpotential : ∀ x : M, Fpot x = f (Phi x)) :
     normalizedGradientRicciSoliton (I := J) g f := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   refine ⟨hcomplete,
     gradientRicciSoliton_of_surjective_localPullMetric hsol.2.1
       hPhi hsurj hpull hpotential, ?_⟩

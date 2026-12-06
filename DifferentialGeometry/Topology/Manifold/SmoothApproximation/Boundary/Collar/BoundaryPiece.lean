@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundar
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 public section
 
@@ -385,7 +387,7 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have hφo : IsOpen (φ.source ∩ φ ⁻¹' ball y₀ s) :=
       (continuousOn_extChartAt p).isOpen_inter_preimage (isOpen_extChartAt_source p) isOpen_ball
     have hVo : IsOpen ({x | rA x < s} ∩ πA ⁻¹' (φ.source ∩ φ ⁻¹' ball y₀ s)) :=
-      (hπA.mono fun x (hx : rA x < s) => (lt_trans hx hsa : rA x < aA)).isOpen_inter_preimage
+      (hπA.mono (t := {x | rA x < s}) fun x (hx : rA x < s) => (lt_trans hx hsa : rA x < aA)).isOpen_inter_preimage
         (isOpen_lt hrA continuous_const) hφo
     have hpV : κ (y₀, 0) ∈ {x | rA x < s} ∩ πA ⁻¹' (φ.source ∩ φ ⁻¹' ball y₀ s) := by
       rw [hκz₀]

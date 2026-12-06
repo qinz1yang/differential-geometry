@@ -165,7 +165,7 @@ private theorem metricRm04StandardAt_eq_connectionFormCurvature [I.Boundaryless]
           (tangentSpaceModelContinuousLinearEquiv (I := I) a Y)
           (tangentSpaceModelContinuousLinearEquiv (I := I) a Z))
         (tangentSpaceModelContinuousLinearEquiv (I := I) a W) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [connectionFormCurvature_chartConnectionBilin]
   have hX : (centeredChartTangentEquiv (I := I) a).symm
       (tangentSpaceModelContinuousLinearEquiv (I := I) a X) = X := by

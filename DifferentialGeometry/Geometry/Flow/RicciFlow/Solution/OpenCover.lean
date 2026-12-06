@@ -25,7 +25,7 @@ theorem isSolutionOn_of_open_cover
     (hg : ∀ i, IsSolutionOn ({ base.metric := fun t => (g t).restrictOpen (U i) } :
       SolutionOn (I := I) (M := U i) D)) :
     IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M) D) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply isSolutionOn_of_reg g (MetricFamilySmoothOn.of_open_cover U hcover
     (fun i => (hg i).smoothMetric))
   · intro t ht x v w

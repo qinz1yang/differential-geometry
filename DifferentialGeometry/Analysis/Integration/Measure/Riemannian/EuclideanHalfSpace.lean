@@ -17,8 +17,8 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Data.Finset.BooleanAlgebra
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import all Mathlib.MeasureTheory.Measure.Sum
@@ -145,7 +145,7 @@ theorem map_riemannianVolumeMeasure_euclideanHalfSpaceMetric :
   rw [Measure.map_congr he, Measure.map_id]
   congr 1
   change Set.range (Subtype.val : Hhs → Ehs) = {x : Ehs | 0 ≤ x 0}
-  exact Subtype.range_coe
+  exact Subtype.range_val_subtype
 
 private theorem coordinate_volume_preserving :
     MeasurePreserving (fun v : EuclideanSpace ℝ (Fin 1) => v 0)

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Chart
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.Separation.Lemmas
+public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.PartitionOfUnityL2
 
 @[expose] public section
@@ -43,7 +43,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -1385,7 +1385,7 @@ private lemma tsum_sq_le_sq_tsum_ennreal
     ∑' i, (f i) ^ 2 ≤ (∑' i, f i) ^ 2 := by
   classical
   set S : ℝ≥0∞ := ∑' i, f i with hS_def
-  have h_le : ∀ i, f i ≤ S := fun i => ENNReal.le_tsum i
+  have h_le : ∀ i, f i ≤ S := fun i => le_tsum f i
   have h_pointwise : ∀ i, (f i) ^ 2 ≤ f i * S := by
     intro i
     have hsq : (f i) ^ 2 = f i * f i := sq (f i)
@@ -1393,7 +1393,7 @@ private lemma tsum_sq_le_sq_tsum_ennreal
     exact mul_le_mul_of_nonneg_left (h_le i) (zero_le)
   calc ∑' i, (f i) ^ 2
       ≤ ∑' i, f i * S :=
-        ENNReal.tsum_le_tsum h_pointwise
+        tsum_le_tsum h_pointwise
     _ = (∑' i, f i) * S := by rw [ENNReal.tsum_mul_right]
     _ = S * S := by rw [← hS_def]
     _ = S ^ 2 := (sq S).symm
@@ -1458,7 +1458,7 @@ private lemma wkpNorm_zero_sq_le_wtwokTwoNorm_sq
                     (chartTargetEuclid (I := I) (M := M) α))
               (fun _ _ => zero_le) (Finset.mem_univ Idx)
     refine h_term.trans ?_
-    exact ENNReal.le_tsum
+    exact le_tsum
       (f := fun α : M =>
         ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
@@ -1596,7 +1596,7 @@ private lemma wkpNorm_one_sq_le_wtwokTwoNorm_sq
                     (chartTargetEuclid (I := I) (M := M) α))
               (fun _ _ => zero_le) (Finset.mem_univ Idx)
     refine h_term.trans ?_
-    exact ENNReal.le_tsum
+    exact le_tsum
       (f := fun α : M =>
         ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
@@ -1656,7 +1656,7 @@ private lemma wkpNorm_two_sq_le_wtwokTwoNorm_sq
                     (chartTargetEuclid (I := I) (M := M) α))
               (fun _ _ => zero_le) (Finset.mem_univ Idx)
     refine h_term.trans ?_
-    exact ENNReal.le_tsum
+    exact le_tsum
       (f := fun α : M =>
         ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),

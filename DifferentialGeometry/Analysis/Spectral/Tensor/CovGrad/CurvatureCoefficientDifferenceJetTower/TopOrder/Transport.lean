@@ -218,6 +218,7 @@ def riemannianMetricCovariantTensor (g₀ : SmoothRiemannianMetric I M) (x : M) 
             Function.update_of_ne, h01, h10, not_false_eq_true, map_add,
             add_apply]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have h01 : (0 : Fin 2) ≠ 1 := by decide
         have h10 : (1 : Fin 2) ≠ 0 := by decide
         intro _ m i c a

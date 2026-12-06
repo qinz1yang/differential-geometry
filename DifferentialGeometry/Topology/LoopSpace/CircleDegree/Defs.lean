@@ -66,6 +66,6 @@ def intLoop (γ : freeLoop X) (n : ℤ) : Path (γ 0) (γ 0) :=
   loopAlong γ (realRay ((n : ℝ))) (loopLift_zero γ) (loopLift_intCast γ n)
 
 def loopDegreeClass (γ : freeLoop X) (n : ℤ) : FundamentalGroup X (γ 0) :=
-  Path.Homotopic.Quotient.mk (intLoop γ n)
+  FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (intLoop γ n))
 
 end DifferentialGeometry.Topology

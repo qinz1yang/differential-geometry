@@ -116,7 +116,7 @@ private lemma kernel_vec (ω : E [⋀^Fin 2]→ₗ[ℝ] ℝ) (B : Module.Basis (
   rw [hv']
   have hv0 : v 0 = 0 ∨ v 0 = 1 ∨ v 0 = 2 := by omega
   rcases hv0 with hv0 | hv0 | hv0 <;> rw [hv0] at hv' <;> rw [hv']
-  all_goals simp only [AlternatingMap.curryLeft_apply_apply, AlternatingMap.zero_apply]
+  all_goals simp only [AlternatingMap.curryLeft_apply_apply, zero_apply]
   · have hargs : Matrix.vecCons
         (ω ![B 1, B 2] • B 0 + ω ![B 2, B 0] • B 1 + ω ![B 0, B 1] • B 2)
         (fun i => B (![![0] 0] i)) =
@@ -181,15 +181,15 @@ theorem finrank_ker_curryLeft_eq_one [FiniteDimensional ℝ E] (hE : Module.finr
     intro c hc i
     fin_cases i
     · have hc' := congrArg (fun α : E [⋀^Fin 1]→ₗ[ℝ] ℝ => α ![v]) hc
-      simp only [Fin.sum_univ_two, AlternatingMap.add_apply, AlternatingMap.smul_apply,
-        AlternatingMap.zero_apply, AlternatingMap.curryLeft_apply_apply] at hc'
+      simp only [Fin.sum_univ_two, add_apply, smul_apply,
+        zero_apply, AlternatingMap.curryLeft_apply_apply] at hc'
       have hvv := diag_two ω v
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, hvv, smul_eq_mul, mul_zero,
         add_zero] at hc'
       exact (mul_eq_zero.mp hc').resolve_right huv
     · have hc' := congrArg (fun α : E [⋀^Fin 1]→ₗ[ℝ] ℝ => α ![u]) hc
-      simp only [Fin.sum_univ_two, AlternatingMap.add_apply, AlternatingMap.smul_apply,
-        AlternatingMap.zero_apply, AlternatingMap.curryLeft_apply_apply] at hc'
+      simp only [Fin.sum_univ_two, add_apply, smul_apply,
+        zero_apply, AlternatingMap.curryLeft_apply_apply] at hc'
       have huu := diag_two ω u
       have hvu := skew_two ω u v
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, huu, hvu, smul_eq_mul, mul_zero,

@@ -261,9 +261,9 @@ theorem contMDiff_smul_bundleField_perp
       (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (γ t) (χ t • V t))) := by
   intro t₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hγ t₀, ?_⟩
-  have hVfib := ((contMDiffAt_totalSpace (f := fun t : ℝ =>
+  have hVfib := ((contMDiffAt_totalSpace_iff (f := fun t : ℝ =>
     (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t)))).1 (hVbundle t₀)).2
   have hsmul := (hχ t₀).smul hVfib
   refine hsmul.congr_of_eventuallyEq ?_
@@ -329,7 +329,7 @@ theorem exists_perp_par_pos
         (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (γ t) ((e i).toFun t))) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set u₀ : E := (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) with hu₀_def
   obtain ⟨seed, hseed_ON, hseed_perp⟩ :=
     exists_perp_pos (I := I) g (γ 0) u₀ hVelocity0
@@ -441,7 +441,7 @@ theorem exists_perp_par_pos
         have htransportAt : ContMDiffWithinAt 𝓘(ℝ, ℝ) I.tangent ∞
             (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
               (γ t) (Vfun i t)) Ω t₀ := hVbundle_Ioo i t₀ ht₀
-        rw [Bundle.contMDiffWithinAt_totalSpace] at htransportAt ⊢
+        rw [Bundle.contMDiffWithinAt_totalSpace_iff] at htransportAt ⊢
         refine ⟨htransportAt.1, ?_⟩
         have hVfib := htransportAt.2
         have hsmul := (hχ_smooth t₀).contMDiffWithinAt.smul hVfib

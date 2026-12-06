@@ -442,17 +442,17 @@ lemma slotExtendIter_two_zero_four_apply (g : SmoothRiemannianMetric I M)
       funext k
       fin_cases k <;> rfl
     rw [hD₁val]
-    first
-      | rfl
-      | (congr 1; first | rfl | (congr 1; funext k; fin_cases k <;> rfl))
+    congr 1
+    congr 1
+    funext k
+    fin_cases k <;> rfl
   rw [hLHS, Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x kappa D,
     Tensor0SSpace.toModel_ofModel,
     Bundle.continuousMultilinearMap.modelProduct_apply]
   congr 1
-  all_goals
-    first
-      | rfl
-      | (congr 1; funext k; fin_cases k <;> rfl)
+  congr 1
+  funext k
+  fin_cases k <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem riemannCurvatureCoefficientField_sub

@@ -249,7 +249,7 @@ theorem metricFlatModelInChart_contDiffWithinAt
       ContMDiffAt I 𝓘(Real, E →L[Real] E →L[Real] Real) ∞
         (fun p : M => (e ⟨p, g.inner p⟩).2) x₀ :=
     by
-      rw [contMDiffAt_totalSpace] at hg
+      rw [contMDiffAt_totalSpace_iff] at hg
       simpa [e] using hg.2
   have hsymm :
       ContMDiffWithinAt 𝓘(Real, E) I ∞ (extChartAt I x₀).symm
@@ -324,7 +324,7 @@ theorem gInvComp_contMDiffAt
       (fun y : M =>
         inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
           (extChartAt I x₀ y)) x₀ := by
-  have : CompleteSpace E := FiniteDimensional.complete Real E
+  have : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let f : E -> Real :=
     inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
   have hf :

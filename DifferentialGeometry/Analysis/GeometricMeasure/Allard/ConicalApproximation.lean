@@ -865,7 +865,7 @@ private theorem conicalMonotonicityIdentity : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) 
       by_cases hsc : s ≤ c
       · rw [indicator_of_mem (show s ∈ Ioc (1 : ℝ) c from ⟨hs.1, hsc⟩), hnorm s x (by linarith [hs.1]),
           ite_eq_left (h1 s hs.1 hsc), mul_one]
-      · rw [indicator_of_notMem (fun h => hsc h.2), hnorm s x (by linarith [hs.1]),
+      · rw [indicator_of_notMem (fun h => by exact hsc h.2), hnorm s x (by linarith [hs.1]),
           ite_eq_right (not_le.2 (h2 s (not_le.1 hsc) hs.2)), mul_zero]
     rw [hcongr, setIntegral_indicator measurableSet_Ioc,
       inter_eq_right.2 (Ioc_subset_Ioc_right hcσ), ← intervalIntegral.integral_of_le hc1,
@@ -1606,7 +1606,7 @@ private theorem weight_singleton_eq_zero_of_isVarifoldOf {n ℓ : ℕ}
     {V : Varifold n U} (hV : V.isVarifoldOf M θ) (hn : 1 ≤ n) (p : Amb n ℓ) :
     V.weight {p} = 0 := by
   have hH0 : (μHE[n] : Measure (Amb n ℓ)) {p} = 0 := by
-    rw [MeasureTheory.Measure.euclideanHausdorffMeasure_def, Measure.smul_apply]
+    rw [MeasureTheory.Measure.euclideanHausdorffMeasure_def, smul_apply]
     have hnull := MeasureTheory.Measure.nullSingletonClass_hausdorff (X := Amb n ℓ)
       (d := (n : ℝ)) (Nat.cast_pos.2 (by omega))
     rw [hnull.measure_singleton p, smul_zero]

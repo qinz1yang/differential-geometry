@@ -37,7 +37,7 @@ lemma lipschitz_of_contDiff_compactSupport
     change ‖fderiv ℝ η z‖ ≤ max C 0
     exact hbnd z
   have hLip : LipschitzWith (NNReal.mk (max C 0) (le_max_right _ _)) η :=
-    lipschitzWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+    lipschitzWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
       (hη_C1.differentiable (by norm_cast)) hbnd_nn
   have hdist : dist (η x) (η y) ≤ max C 0 * dist x y := by
     have := hLip.dist_le_mul x y

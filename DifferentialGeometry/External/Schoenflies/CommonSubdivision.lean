@@ -6,6 +6,8 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.Schoenflies.FiniteTransfer
@@ -1092,7 +1094,7 @@ theorem outerSet_realize {d : S.SubdivData} {R : S.Realization}
       rw [CellStructure.SubdivData.outer, subdivGraph_vertexSet]
       simp only [d.outer_isLink he, and_true, Set.ofPred_eq_eq_singleton,
         Set.image_union, Set.image_singleton, d.realizePos_newVertex]
-      rw [Set.union_comm]
+      rw [Set.union_comm, Set.singleton_union]
       congr 1
       apply Set.image_congr
       intro z hz

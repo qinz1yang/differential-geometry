@@ -48,7 +48,7 @@ theorem arcLength_expMap_smul_le_of_le_riemannianEDist
     arcLength (I := I) g (fun t => expMap (I := I) g p (show TangentSpace I p from t • u)) 0 L ≤
       arcLength (I := I) g η 0 L := by
   let : (y : M) → ENormSMulClass ℝ (TangentSpace I y) := fun y => ⟨fun r v => by
-    rw [hEnorm, hEnorm, Real.enorm_eq_ofReal_abs]
+    rw [hEnorm, hEnorm, Real.eNorm_eq_ofReal_abs]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g y r v, Real.sqrt_mul (sq_nonneg r),
       Real.sqrt_sq_eq_abs, ENNReal.ofReal_mul (abs_nonneg r)]⟩
   have hd := riemannianEDist_le_arcLength_of_enorm_eq (I := I) g hL hη

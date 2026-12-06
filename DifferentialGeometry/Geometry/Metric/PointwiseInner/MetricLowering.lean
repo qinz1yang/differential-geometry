@@ -367,7 +367,7 @@ theorem contMDiff_lifted_section
           (lowerAllUpperIndices (I := I) (M := M) g r s b
             (TensorRSSpace.toModel (S b))))) := by
   intro x₀
-  rw [Bundle.contMDiffAt_section]
+  rw [Bundle.contMDiffAt_section_iff]
   refine ((contMDiffOn_loweredCompose (I := I) (M := M) g r s S x₀).contMDiffAt
     ((trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds
       (mem_baseSet_trivializationAt _ _ _))).congr_of_eventuallyEq ?_

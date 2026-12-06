@@ -57,7 +57,7 @@ theorem exists_isPLHomeomorphOn_extension_boundary_patch
   have hlocal : frontier C ∩ U ⊆ C ∩ frontier M := fun x hx => by
     have hxC' : x ∈ C := hC.isPolyhedron.isClosed.frontier_subset hx.1
     exact ⟨hxC', subset_closure (hCM hxC'), fun hxM => hx.1.2 (interior_maximal
-      (fun y hy => hUC ⟨hy.1, interior_subset hy.2⟩)
+      (fun y hy => by exact hUC ⟨hy.1, interior_subset hy.2⟩)
       (hU.inter isOpen_interior) ⟨hx.2, hxM⟩)⟩
   have hcomp : closure (frontier C \ (C ∩ frontier M)) ⊆ Uᶜ :=
     closure_minimal (fun x hx hxU => hx.2 (hlocal ⟨hx.1, hxU⟩)) hU.isClosed_compl

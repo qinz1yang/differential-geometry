@@ -41,7 +41,7 @@ theorem eLpNorm_le_eLpNorm_of_restrict_le_smul_of_ae_eq_zero_off {X : Type*}
     by_cases hxK : x ∈ K
     · rw [Set.indicator_of_mem hxK]
     · rw [Set.indicator_of_notMem hxK, hx hxK]
-  rw [eLpNorm_congr_ae hf_ind, eLpNorm_indicator_eq_eLpNorm_restrict hK]
+  rw [eLpNorm_congr_ae hf_ind, eLpNorm_indicator_eq_eLpNorm_restrict hK.nullMeasurableSet]
   calc
     eLpNorm f 2 (μ.restrict K) ≤
         eLpNorm f 2 (ENNReal.ofReal c • ν.restrict K) :=

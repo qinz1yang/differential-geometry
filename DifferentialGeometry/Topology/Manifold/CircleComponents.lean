@@ -25,7 +25,7 @@ theorem exists_circle_embedding_connectedComponent
     (hne : ∀ x, V x ≠ 0) (x : M) :
     ∃ γ : AddCircle (1 : ℝ) → M,
       IsSmoothEmbedding 𝓘(ℝ, ℝ) I ∞ γ ∧ range γ = connectedComponent x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : LocallyConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyConnectedSpace
   let : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace H M
   let U : TopologicalSpace.Opens M := ⟨connectedComponent x, isOpen_connectedComponent⟩

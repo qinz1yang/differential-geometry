@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
 @[expose] public section
 
@@ -2119,7 +2120,6 @@ private lemma sp_deriv_three_00 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_01 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2143,7 +2143,6 @@ private lemma sp_deriv_three_01 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 1)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_02 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2167,7 +2166,6 @@ private lemma sp_deriv_three_02 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_03 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2191,7 +2189,6 @@ private lemma sp_deriv_three_03 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_10 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2215,7 +2212,6 @@ private lemma sp_deriv_three_10 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 0)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_11 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2239,7 +2235,6 @@ private lemma sp_deriv_three_11 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_12 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2263,7 +2258,6 @@ private lemma sp_deriv_three_12 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_13 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2287,7 +2281,6 @@ private lemma sp_deriv_three_13 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_20 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2311,7 +2304,6 @@ private lemma sp_deriv_three_20 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 0)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_21 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2335,7 +2327,6 @@ private lemma sp_deriv_three_21 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 1)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_22 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2359,7 +2350,6 @@ private lemma sp_deriv_three_22 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma sp_deriv_three_23 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2383,7 +2373,6 @@ private lemma sp_deriv_three_23 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
     have hcomp := deriv_comp 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
-    try ring
   simpa only [Function.comp_def] using hmain
 
 private lemma fin_succ_two_eq_three : (Fin.succ 2 : Fin 4) = 3 := rfl

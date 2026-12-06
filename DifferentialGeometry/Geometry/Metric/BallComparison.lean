@@ -29,8 +29,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Interval.Set.Basic
@@ -733,7 +733,8 @@ theorem exists_open_distance_ball_diffeomorph_symm {m : ℕ} (hdim : Module.finr
       have hU : IsOpen {x : M | η x < ρ} := isOpen_lt
         ((hlip.continuous.add (continuous_const.dist continuous_id)).congr
           (fun x => sub_add_cancel (η x) (dist p x))) continuous_const
-      exact interior_maximal (fun x (hx : η x < ρ) => show η x ≤ ρ from le_of_lt hx) hU
+      exact interior_maximal (fun x (hx : x ∈ {x : M | η x < ρ}) =>
+        Set.mem_ofPred.mpr (le_of_lt (Set.mem_ofPred.mp hx))) hU
         (show η y < ρ by linarith)
     have hJy : J y = y := hJid y hys hηy
     refine ⟨?_, ?_⟩

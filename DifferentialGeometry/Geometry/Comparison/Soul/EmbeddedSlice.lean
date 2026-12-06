@@ -13,8 +13,8 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Submodule
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.BourbakiWitt
@@ -192,7 +192,7 @@ theorem isLocallyClosed {S : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S) :
     ext y
     exact (himage.apply_mem_iff y.property).symm
   rw [heq]
-  exact A.closed_of_finiteDimensional.preimage c.contMDiffOn_toFun.continuousOn.domRestrict
+  exact A.isClosed_of_finiteDimensional.preimage c.contMDiffOn_toFun.continuousOn.domRestrict
 
 theorem exists_param {S : Set E} {d : ℕ} (hS : IsEmbeddedSlice 𝓘(ℝ, E) d S)
     {x : E} (hx : x ∈ S) :

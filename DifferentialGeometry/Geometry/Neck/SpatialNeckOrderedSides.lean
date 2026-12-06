@@ -136,7 +136,8 @@ private theorem side_data_of_oriented [I.Boundaryless]
   have hepsilon : 0 < epsilon := W.epsilon_pos
   have hr : 0 < r := by dsimp only [r]; positivity
   let ξ : {q : SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} ≃ₜ spatialNeckBuffer epsilon :=
-    Homeomorph.setCongr (by
+    Homeomorph.setCongr (s := {q : SpatialNeckCylinder | -r < q.2 ∧ q.2 < r})
+      (t := (spatialNeckBuffer epsilon : Set SpatialNeckCylinder)) (by
       ext q
       change (-(epsilon⁻¹ + 1) < q.2 ∧ q.2 < epsilon⁻¹ + 1) ↔
         (-epsilon⁻¹ - 1 < q.2 ∧ q.2 < epsilon⁻¹ + 1)

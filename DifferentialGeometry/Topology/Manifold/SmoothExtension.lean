@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import DifferentialGeometry.Topology.ClosedBall.Extension
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

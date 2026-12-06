@@ -161,10 +161,10 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def rect (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def rect (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc a b ×ˢ Icc (0 : ℝ) 1)
 
-private def horizontal (a b t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def horizontal (a b t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc a b ×ˢ {t})
 
 private theorem mem_rect {a b : ℝ} {z : EuclideanSpace ℝ (Fin 2)} :

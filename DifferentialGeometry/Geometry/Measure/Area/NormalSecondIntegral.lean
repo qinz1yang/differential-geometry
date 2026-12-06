@@ -58,7 +58,6 @@ private theorem normalSecondIntegral_integral
     have hnosphere : ∀ᵐ z : ℂ ∂volume, z ∉ Metric.sphere (0 : ℂ) 1 :=
       measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
     filter_upwards [hnosphere] with z hz
-    apply propext
     constructor
     · intro hzclosed
       exact lt_of_le_of_ne hzclosed hz

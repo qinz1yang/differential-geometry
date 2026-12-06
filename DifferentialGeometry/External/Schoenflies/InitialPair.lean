@@ -6,6 +6,8 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
@@ -37,8 +39,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Combinatorics.Graph.Delete
 import all Mathlib.Combinatorics.Graph.Subgraph
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Finite.Range
 import all Mathlib.Data.Set.Image
@@ -1104,8 +1106,6 @@ theorem tgtOuter_meet (hα : |α| < 1) (hβ : |β| < 1) (i j : Fin 6) (hij : i �
       | · rintro p ⟨⟨e1, e2, e3⟩, f1, f2, f3⟩
           first
             | (exfalso; linarith)
-            | exact ⟨Or.inl (Plane.eq_mk (by linarith) (by linarith)),
-                Or.inl (Plane.eq_mk (by linarith) (by linarith))⟩
             | exact ⟨Or.inl (Plane.eq_mk (by linarith) (by linarith)),
                 Or.inr (Plane.eq_mk (by linarith) (by linarith))⟩
             | exact ⟨Or.inr (Plane.eq_mk (by linarith) (by linarith)),

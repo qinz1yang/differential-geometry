@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import Mathlib.MeasureTheory.Measure.Prod
 
 @[expose] public section
 
@@ -52,7 +53,7 @@ theorem cusp_measure_le_torusArea_exp_mul (Hc : HyperbolicCusp) {S : Set (Topolo
     _ ≤ ENNReal.ofReal (Real.exp (-a)) *
           (riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ * volume (Ioo a b)) := by
         gcongr
-        exact Measure.prod_prod_le _ _
+        exact (Measure.prod_prod _ _).le
     _ = riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ *
           ENNReal.ofReal (Real.exp (-a)) * ENNReal.ofReal (b - a) := by
         rw [Real.volume_Ioo]
@@ -112,7 +113,7 @@ theorem volume_cuspMap_image_le {S : Set (Topology.Torus × ℝ)}
   have hKm : MeasurableSet KS := measurableSet_cuspAngleSet hS
   have hΨ : ContMDiffOn 𝓘(ℝ, E₃) (𝓡 3) 1 (T.cuspMap i ∘ cuspAngleParam) U :=
     ((T.cuspEmbedding i).contMDiff.of_le (by exact_mod_cast le_top)).comp_contMDiffOn
-      ((contMDiffOn_cuspAngleParam.mono fun v (hv : 0 < v 2) => hv.le).of_le
+      ((contMDiffOn_cuspAngleParam.mono (t := U) fun v (hv : v ∈ U) => (show 0 < v 2 from hv).le).of_le
         (by exact_mod_cast le_top))
   have hinj : InjOn (T.cuspMap i ∘ cuspAngleParam) KS := by
     intro v hv v' hv' h

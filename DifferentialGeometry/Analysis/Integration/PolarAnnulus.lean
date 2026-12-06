@@ -100,7 +100,7 @@ theorem ae_ae_comp_polarCoord_symm {P : ℂ → Prop} (hP : ∀ᵐ z ∂volume, 
   have heq : Icc r R ×ˢ Ioo (-Real.pi) Real.pi =ᵐ[volume]
       Icc r R ×ˢ Icc (-Real.pi) Real.pi := by
     rw [Measure.volume_eq_prod]
-    exact Measure.set_prod_ae_eq EventuallyEq.rfl Ioo_ae_eq_Icc
+    exact Measure.set_prod_ae_eq EventuallyEqSet.rfl Ioo_ae_eq_Icc
   rw [Measure.restrict_congr_set heq, Measure.volume_eq_prod, ← Measure.prod_restrict] at h
   exact Measure.ae_ae_of_ae_prod h
 
@@ -119,7 +119,7 @@ theorem ae_ae_comp_circleMap_normalized {P : ℂ → Prop} (hP : ∀ᵐ z ∂vol
     {r R : ℝ} (hr : 0 < r) :
     ∀ᵐ ρ ∂volume.restrict (Icc r R), ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
       P (circleMap 0 ρ (2 * Real.pi * t - Real.pi)) := by
-  have hq : Measure.QuasiMeasurePreserving (fun t : ℝ => 2 * Real.pi * t - Real.pi)
+  have hq : MeasureTheory.QuasiMeasurePreserving (fun t : ℝ => 2 * Real.pi * t - Real.pi)
       volume volume := by
     simpa only [Function.comp_def, smul_eq_mul, sub_eq_add_neg] using
       ((measurePreserving_add_right volume (-Real.pi)).quasiMeasurePreserving.comp
@@ -157,7 +157,7 @@ theorem integral_annulus_eq_polar
   rw [integral_radial_set_eq_integral_polar f hs hs0]
   rw [← Icc_prod_Icc]
   apply setIntegral_congr_set
-  exact Measure.set_prod_ae_eq Filter.EventuallyEq.rfl
+  exact Measure.set_prod_ae_eq Filter.EventuallyEqSet.rfl
     (Ioo_ae_eq_Icc (α := ℝ) (μ := volume))
 
 end DifferentialGeometry.Analysis
@@ -412,7 +412,7 @@ private theorem integrableOn_and_integral_norm_sq_deriv_circleMap_radial_le
     (∫ ρ in Icc r R, ∫ t in Icc (0 : ℝ) 1,
       ‖deriv (fun t => u (circleMap 0 ρ (2 * Real.pi * t - Real.pi))) t‖ ^ 2) ≤
       (2 * Real.pi * R) * ∫ z in {z : ℂ | ‖z‖ ∈ Icc r R}, ‖fderiv ℝ u z‖ ^ 2 := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let μ : Measure ℝ := volume.restrict (Icc r R)
   let ν : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
   let q : ℝ × ℝ → ℝ := fun p =>

@@ -47,7 +47,7 @@ theorem kochLammSourceZero_sourceCarlesonBound {T : ℝ} {A₁ A_q : ℝ≥0}
     have hsT : kochLammL1Scale (V := V) R ≠ ∞ := ENNReal.ofReal_ne_top
     have hi := (ENNReal.mul_le_iff_le_inv hs0 hsT).mp hb
     rw [kochLammL1Scale_inv (V := V) hR] at hi
-    rw [eLpNorm_one_eq_lintegral_enorm h.ae.restrict] at hi
+    rw [eLpNorm_one_eq_lintegral_eNorm h.ae.restrict] at hi
     simpa [sourceCarlesonMass, Euclidean.kochLammCylinder, kochLammCylinder, Euclidean.kochLammVolume, kochLammVolume, mul_comm,
       ofReal_norm] using hi
 
@@ -89,7 +89,7 @@ theorem kochLammEarly0_int {T t : ℝ} {A₁ A_q : ℝ≥0}
       _ ≤ ∑' k : ℕ,
           nearHeatC V * (A₁ : ℝ≥0∞) *
             ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
-        exact ENNReal.tsum_le_tsum (shellMass_le ht htT f x hsrc)
+        exact tsum_le_tsum (shellMass_le ht htT f x hsrc)
       _ = earlyHeatC V * (A₁ : ℝ≥0∞) := by
         rw [ENNReal.tsum_mul_left]
         unfold earlyHeatC shellSeries
@@ -109,8 +109,8 @@ theorem kochLammEarly0_int {T t : ℝ} {A₁ A_q : ℝ≥0}
         (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V))) :=
     (hk.aestronglyMeasurable.mono_measure Measure.restrict_le_self).smul
       (h.ae.mono_measure Measure.restrict_le_self)
-  refine ⟨hmeas, hasFiniteIntegral_iff_enorm.2 ?_⟩
-  simpa only [q, enorm_eq_nnnorm] using hfinite
+  refine ⟨hmeas, hasFiniteIntegral_iff_eNorm.2 ?_⟩
+  simpa only [q, eNorm_eq_nnNorm] using hfinite
 
 omit [CompleteSpace F] in
 theorem kochLammLate0_int {T t : ℝ} {A₁ A_q : ℝ≥0}
@@ -192,7 +192,7 @@ theorem kochLammHeat0_norm {T t : ℝ} {A₁ A_q : ℝ≥0}
         ENNReal.ofReal
           (kochLammLateSeries (Module.finrank ℝ V) *
             (kochLammLateTailC V * (A_q : ℝ))) := by
-    simpa only [ofReal_norm, enorm_eq_nnnorm] using
+    simpa only [ofReal_norm, eNorm_eq_nnNorm] using
       ENNReal.ofReal_le_ofReal hlate
   have hearly := KochLammSourceZero.earlyHeat_norm (V := V) ht htT f x h
   unfold kochLammHeat0
@@ -201,8 +201,8 @@ theorem kochLammHeat0_norm {T t : ℝ} {A₁ A_q : ℝ≥0}
         ℝ≥0∞) ≤
         (↑‖heatEarly0 t f x‖₊ : ℝ≥0∞) +
           (↑‖kochLammLatePotential (V := V) (Real.sqrt t) f x‖₊ : ℝ≥0∞) := by
-      simpa only [enorm_eq_nnnorm] using
-        enorm_add_le (heatEarly0 t f x)
+      simpa only [eNorm_eq_nnNorm] using
+        eNorm_add_le (heatEarly0 t f x)
           (kochLammLatePotential (V := V) (Real.sqrt t) f x)
     _ ≤ earlyHeatC V * (A₁ : ℝ≥0∞) +
         ENNReal.ofReal

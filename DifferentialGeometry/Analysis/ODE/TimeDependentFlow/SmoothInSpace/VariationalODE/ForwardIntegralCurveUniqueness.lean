@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
+public import Mathlib.Analysis.ODE.ExistUnique
 
 public section
 

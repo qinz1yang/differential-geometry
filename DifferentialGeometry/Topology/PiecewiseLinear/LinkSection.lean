@@ -106,7 +106,7 @@ theorem IsConeBase.boundaryComplex_space_of_halfSpace_germ
       have hcont : Continuous (fun s : ℝ => p + s • (z - p)) :=
         continuous_const.add (continuous_id.smul continuous_const)
       simpa only [zero_smul, add_zero] using (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
-    have hevent := (htend.eventually hgerm.eventuallyEq_nhds).and
+    have hevent := (htend.eventually (Filter.eventuallyEqSet_iff'.1 hgerm).eventuallyEq_nhds).and
       (Ioo_mem_nhdsGT (zero_lt_one' ℝ))
     obtain ⟨s, hsEq, hs, hs1⟩ := hevent.exists
     have hxC : p + s • (z - p) ∈ (coneComplex hp).space :=
@@ -149,7 +149,6 @@ theorem exists_isPLHomeomorphOn_geometricLink_halfSpace
     restrict_space_affine_ge_of_halfSpace_faces K ℓ.toLinearMap.toAffineMap 0 hside
   have hRgerm : R.space =ᶠ[𝓝 p] H := by
     filter_upwards [hK] with x hx
-    apply propext
     rw [hRspace]
     exact ⟨fun h => h.2, fun h => ⟨hx, h⟩⟩
   have hL : IsPLBall (n + 1) L.space := isPLBall_geometricLink_of_halfSpace hn R hpR
@@ -162,12 +161,11 @@ theorem exists_isPLHomeomorphOn_geometricLink_halfSpace
       (fun s hs => hside s (SimplicialComplex.geometricLink_le K {p} hs))
   have hcone := isConeBase_geometricLink R (p := p)
   have hCgerm : (coneComplex hcone).space =ᶠ[𝓝 p] H := by
-    apply Filter.EventuallyEq.trans (g := R.space) ?_ hRgerm
+    apply Filter.EventuallyEqSet.trans (t := R.space) ?_ hRgerm
     rw [← closedStar_eq_coneComplex_space R hpR]
     obtain ⟨V, hV, hVstar⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp
       (closedStar_mem_nhdsWithin R p)
     filter_upwards [hV] with x hx
-    apply propext
     exact ⟨fun h => closedStar_subset_space R p h, fun h => hVstar ⟨hx, h⟩⟩
   have hboundary := hcone.boundaryComplex_space_of_halfSpace_germ hn hL ℓ hℓ hpℓ hCgerm
   obtain ⟨f, hf⟩ := hL

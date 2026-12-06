@@ -87,7 +87,7 @@ theorem normalizedChart_compact_volume_lower [T2Space M] [CompactSpace M]
       (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => μ S)
         (map_metricChartEuclideanEquiv_density_haar g p)
     rw [Measure.map_apply A.continuous.measurable hS.measurableSet,
-      Measure.smul_apply, smul_eq_mul] at hm
+      smul_apply, smul_eq_mul] at hm
     have hpre : A ⁻¹' S = A.symm '' S := by
       ext y
       constructor

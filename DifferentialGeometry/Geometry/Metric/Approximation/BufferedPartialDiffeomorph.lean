@@ -150,7 +150,7 @@ theorem eventually_exists_partialDiffeomorph_ball
     ∀ᶠ i in atTop, ∃ d : PartialDiffeomorph I I N (X i) m,
       d.source = ball p R ∧ d.target = f i '' ball p R ∧ (d : N → X i) = f i := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : ProperSpace N := by
     let _ : RiemannianBundle (fun x : N => TangentSpace I x) := ⟨G.toRiemannianMetric⟩
     have := hG

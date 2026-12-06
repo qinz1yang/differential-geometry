@@ -99,7 +99,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_rank_one
     (hrank : metricCurvatureOperatorRankAt g x₀ hdim = 1) :
     ∃ cover : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) → M,
       solitonModelCovering roundThreeCylinderShrinkerMetric roundThreeCylinderShrinkerPotential g f cover := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] DifferentialGeometry.Topology.Morse.MorseModel 3 :=
     (toEuclidean (E := E)).trans
       ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hdim)).toContinuousLinearEquiv.trans

@@ -88,7 +88,7 @@ theorem ricciCovectorChartCoord_contMDiffOn
       (trivializationAt E (TangentSpace I) α).baseSet
   intro b hb
   have hpb := happ b hb
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpb
   exact hpb.2
 
 noncomputable def chartRicciDualNormSq

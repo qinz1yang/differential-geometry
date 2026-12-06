@@ -106,8 +106,8 @@ theorem riemannOp_productMetric
     riemannOp (leviCivitaConnection (g.prod h)) x v w z =
       (riemannOp (leviCivitaConnection g) x.1 v.1 w.1 z.1,
         riemannOp (leviCivitaConnection h) x.2 v.2 w.2 z.2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 v.1
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -326,8 +326,8 @@ theorem covStep_prod_fst
     (u : Fin (r + 1) → TangentSpace (I.prod J) (x, y)) :
     covStep (I := I) g r A x (fun i => (u i).1) =
       covStep (I := I.prod J) (g.prod h) r B (x, y) u := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hh := covStep_prod_add (I := I) (J := J) (M := M) (N := N)
     (g := g) (h := h) (A := A)
     (B := (0 : Tensor0SField (𝕜 := ℝ) (E := F) (H := K) (I := J) (M := N)
@@ -364,8 +364,8 @@ theorem metricRm04At_productMetric_apply
     metricRm04At (g.prod h) x v =
       metricRm04At g x.1 (fun k => (v k).1) +
         metricRm04At h x.2 (fun k => (v k).2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hv : v = vec4 (I := I.prod J) (x := x) (v 0) (v 1) (v 2) (v 3) := by
     ext k
     fin_cases k <;> rfl
@@ -557,7 +557,7 @@ private theorem curvCovDeriv_eq_zero_of_metricRm04At_eq_zero
     (hflat : ∀ (y : N) (w : Fin 4 → TangentSpace J y), metricRm04At h y w = 0)
     (k : ℕ) :
     curvCovDeriv (I := J) (M := N) h k = 0 := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   induction k with
   | zero =>
       refine DFunLike.ext _ _ (fun y => ?_)
@@ -679,7 +679,7 @@ theorem riemannOp_productReal_vertical_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M × ℝ)
     (u v : TangentSpace (I.prod 𝓘(ℝ, ℝ)) x) (r : ℝ) :
     riemannOp (leviCivitaConnection (g.prod (euclideanMetric (E := ℝ)))) x u v (0, r) = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hprod := riemannOp_productMetric g (euclideanMetric (E := ℝ)) x u v
     (show TangentSpace (I.prod 𝓘(ℝ, ℝ)) x from (0, r))
   apply hprod.trans

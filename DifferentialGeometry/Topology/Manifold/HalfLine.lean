@@ -131,7 +131,7 @@ theorem contMDiff_halfSpace_constSection (v : EuclideanSpace ℝ (Fin 1)) :
       (fun h : EuclideanHalfSpace 1 =>
         (⟨h, v⟩ : TangentBundle (𝓡∂ 1) (EuclideanHalfSpace 1))) := by
   intro h
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨contMDiffAt_id, ?_⟩
   convert contMDiffAt_const (c := v) using 1
   ext h'

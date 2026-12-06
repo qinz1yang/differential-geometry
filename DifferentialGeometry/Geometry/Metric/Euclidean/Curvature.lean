@@ -30,7 +30,7 @@ lemma euclideanMetric_chartRiemannTensor_eq_zero
 
 theorem euclideanMetric_metricRm04At_eq_zero (x : E) :
     metricRm04At (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   ext v
   have hv : v = vec4 (I := 𝓘(Real, E)) (v 0) (v 1) (v 2) (v 3) := by
     ext i

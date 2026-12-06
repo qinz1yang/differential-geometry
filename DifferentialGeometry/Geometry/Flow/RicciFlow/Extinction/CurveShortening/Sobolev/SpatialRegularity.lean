@@ -1638,7 +1638,7 @@ private theorem ambient_first_order_regular_of_sobolev_representative
     have hstate : ContinuousOn (fun t => P f₀ + S (u.toFun t)) (Icc 0 T) :=
       continuousOn_const.add (S.continuous.comp_continuousOn u.continuousOn_toFun)
     exact (((scalarH1PiToContinuous g₀).continuous.comp_continuousOn hstate).comp
-      continuousOn_snd (fun _ hp => hp.2)).eval
+      continuousOn_snd Set.mapsTo_snd_prod).eval
         ((AddCircle.continuous_mk' 1).comp continuous_fst).continuousOn
   · have hswap : ContinuousOn (fun p : ℝ × ℝ => (p.2, p.1))
         (Icc 0 1 ×ˢ Icc 0 T) := continuousOn_snd.prodMk continuousOn_fst
@@ -1991,7 +1991,7 @@ private theorem ambient_contDiffOn_one_of_parameterDerivative_lift
     have hstate : ContinuousOn (fun t => P f₀ + S (u.toFun t)) (Icc 0 T) :=
       continuousOn_const.add (S.continuous.comp_continuousOn u.continuousOn_toFun)
     exact (((scalarH1PiToContinuous g₀).continuous.comp_continuousOn hstate).comp
-      continuousOn_fst (fun _ hp => hp.1)).eval
+      continuousOn_fst Set.mapsTo_fst_prod).eval
         ((AddCircle.continuous_mk' 1).comp continuous_snd).continuousOn
   have hDx : ContinuousOn (fun p : ℝ × ℝ => deriv (F p.1) p.2)
       (Icc 0 T ×ˢ (univ : Set ℝ)) := by
@@ -2004,7 +2004,7 @@ private theorem ambient_contDiffOn_one_of_parameterDerivative_lift
   have hDxx : ContinuousOn (fun p : ℝ × ℝ => deriv (deriv (F p.1)) p.2)
       (Icc 0 T ×ˢ (univ : Set ℝ)) := by
     apply (L.continuous.comp_continuousOn (hspatial.2.mono
-      (fun p hp => ⟨hp.1, mem_univ _⟩))).congr
+      (fun p hp => by exact ⟨hp.1, mem_univ _⟩))).congr
     intro p hp
     exact congrFun (hFdd p.1 hp.1) p.2
   apply contDiffOn_one_of_parametric_chart_equation hG β (hab := hT) (hV := isOpen_univ)

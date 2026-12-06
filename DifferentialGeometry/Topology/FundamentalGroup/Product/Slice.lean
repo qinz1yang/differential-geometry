@@ -19,12 +19,15 @@ theorem bijective_fundamentalGroup_map_prodMk_const
   have hi := fundamentalGroup_mapOfEq_leftInverse f ContinuousMap.fst (fun _ => rfl) x
   refine ⟨hi.injective, ?_⟩
   intro a
-  refine ⟨Path.Homotopic.projLeft a, ?_⟩
+  refine ⟨FundamentalGroup.fromPath (Path.Homotopic.projLeft a.toPath), ?_⟩
   apply (fundamentalGroupProdEquiv x y).injective
   apply Prod.ext
-  · change Path.Homotopic.projLeft
-      (FundamentalGroup.map f x (Path.Homotopic.projLeft a)) = Path.Homotopic.projLeft a
-    generalize Path.Homotopic.projLeft a = b
+  · apply CategoryTheory.End.ext
+    change Path.Homotopic.projLeft
+        (FundamentalGroup.map f x
+          (FundamentalGroup.fromPath (Path.Homotopic.projLeft a.toPath))).toPath =
+      Path.Homotopic.projLeft a.toPath
+    generalize Path.Homotopic.projLeft a.toPath = b
     induction b using Path.Homotopic.Quotient.ind with
     | mk b => rfl
   · exact Subsingleton.elim _ _

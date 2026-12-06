@@ -13,6 +13,8 @@ public import Mathlib.Data.Set.Basic
 public import DifferentialGeometry.Topology.Connected.Order
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Continuous
 
 public section
 

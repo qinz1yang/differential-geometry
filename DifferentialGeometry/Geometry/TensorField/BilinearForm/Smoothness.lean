@@ -45,8 +45,8 @@ theorem contMDiffOn_bilinear_flip {s : Set M}
   let e := trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
     (fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x
   have he : x ∈ e.baseSet := mem_baseSet_trivializationAt _ _ x
-  apply (Bundle.Trivialization.contMDiffWithinAt_section (e := e) s he).mpr
-  have hc := (Bundle.Trivialization.contMDiffWithinAt_section (e := e) s he).mp (hb x hx)
+  apply (Bundle.Trivialization.contMDiffWithinAt_section_iff (e := e) s he).mpr
+  have hc := (Bundle.Trivialization.contMDiffWithinAt_section_iff (e := e) s he).mp (hb x hx)
   have hflip : ContDiff ℝ ∞
       ((ContinuousLinearMap.flipₗᵢ ℝ E E ℝ) :
         (E →L[ℝ] E →L[ℝ] ℝ) → (E →L[ℝ] E →L[ℝ] ℝ)) := by fun_prop

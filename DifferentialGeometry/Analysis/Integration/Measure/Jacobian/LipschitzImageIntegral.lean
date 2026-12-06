@@ -29,7 +29,6 @@ theorem image_lintegral_le_of_locallyLipschitzOn
   have hT : MeasurableSet T := hS.inter (measurableSet_of_differentiableAt ℝ f)
   have hTS : T =ᵐ[μ] S := by
     filter_upwards [hd] with x hx
-    apply propext
     exact ⟨fun hxT => hxT.1, fun hxS => ⟨hxS, hx (hSU hxS)⟩⟩
   have hnull : μ (S \ T) = 0 := by
     rw [measure_eq_zero_iff_ae_notMem]
@@ -44,7 +43,6 @@ theorem image_lintegral_le_of_locallyLipschitzOn
         rintro x ⟨⟨y, hy, rfl⟩, hxT⟩
         exact ⟨y, ⟨hy, fun hyT => hxT ⟨y, hyT, rfl⟩⟩, rfl⟩) hnullImage
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp he] with x hx
-    apply propext
     exact ⟨fun ⟨y, hy, hxy⟩ => ⟨y, hy.1, hxy⟩,
       fun hxS => not_not.mp (fun hxT => hx ⟨hxS, hxT⟩)⟩
   rw [← setLIntegral_congr himage, ← setLIntegral_congr hTS]

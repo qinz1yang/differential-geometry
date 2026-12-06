@@ -39,7 +39,7 @@ theorem planar_principal_contraction_of_beltrami
       beltramiCoefficient (A 1 1) (A 0 0) (-A 0 1) *
         (L 1 - Complex.I * L Complex.I) := by
     rw [complexAntilinearPart, complexLinearPart, ← mul_div_assoc] at hBel
-    exact (div_left_inj' (by norm_num : (2 : ℂ) ≠ 0)).mp hBel
+    exact (div_left_inj₀ (by norm_num : (2 : ℂ) ≠ 0)).mp hBel
   have hLI : L Complex.I = (((-A 0 1 : ℝ) : ℂ) + Complex.I) / (A 1 1 : ℝ) * L 1 := by
     have hh := (beltrami_eq_iff_metric_columns hb (by rw [hd]; norm_num)
       (L 1) (L Complex.I)).mp hcols
@@ -243,7 +243,7 @@ theorem planarIsothermalFactor_eq_det_of_beltrami
       beltramiCoefficient (A 1 1) (A 0 0) (-A 0 1) *
         (L 1 - Complex.I * L Complex.I) := by
     rw [complexAntilinearPart, complexLinearPart, ← mul_div_assoc] at hBel
-    exact (div_left_inj' (by norm_num : (2 : ℂ) ≠ 0)).mp hBel
+    exact (div_left_inj₀ (by norm_num : (2 : ℂ) ≠ 0)).mp hBel
   have hLI : L Complex.I = (((-A 0 1 : ℝ) : ℂ) + Complex.I) / (A 1 1 : ℝ) * L 1 := by
     have hh := (beltrami_eq_iff_metric_columns hb (by rw [hd]; norm_num)
       (L 1) (L Complex.I)).mp hcols

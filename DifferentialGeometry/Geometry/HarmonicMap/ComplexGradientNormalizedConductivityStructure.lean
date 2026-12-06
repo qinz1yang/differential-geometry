@@ -21,7 +21,7 @@ private theorem complexMulMatrix_inv_transpose (q : ℂ) :
       (Complex.normSq q)⁻¹ • (Analysis.planarComplexMulMatrix q).transpose := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Analysis.planarComplexMulMatrix, Matrix.transpose_apply,
+    simp [Analysis.planarComplexMulMatrix,
       Complex.inv_re, Complex.inv_im, div_eq_mul_inv, mul_comm]
 
 private theorem complexMulMatrix_det (q : ℂ) :

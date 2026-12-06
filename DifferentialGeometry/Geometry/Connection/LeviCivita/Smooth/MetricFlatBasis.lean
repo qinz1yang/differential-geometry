@@ -64,7 +64,7 @@ private theorem localMetricCoeff_contMDiffAt
             TotalSpace Real (Bundle.Trivial M Real))) x := by
     simpa [localMetricCoeff] using
       ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hg hi hj
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 noncomputable def coordCLM {ι : Type*} (b : Module.Basis ι Real E) (i : ι) :
@@ -209,7 +209,7 @@ private theorem localInvMetricCoeff_contMDiffAt_of_isInvertible {ι : Type*} [Fi
     (hInv : (localMetricFlatBasis (I := I) e b g x).IsInvertible) (k l : ι) :
     ContMDiffAt I 𝓘(Real, Real) ∞
       (fun y : M => localInvMetricCoeff (I := I) e b g k l y) x := by
-  have : CompleteSpace E := FiniteDimensional.complete Real E
+  have : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let εl : E →L[Real] Real := coordCLM (E := E) b l
   let εk : E →L[Real] Real := coordCLM (E := E) b k
   have hflat :=

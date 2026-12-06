@@ -141,7 +141,7 @@ private lemma eigenvectorChartComponent_eLpNorm_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     Filter.Tendsto
       (fun n => eLpNorm
         (((tensorL2ChartComponent (I := I) (M := M) g r s
@@ -157,7 +157,7 @@ private lemma eigenvectorChartComponent_eLpNorm_tendsto
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)) 2
         (chartLebesgueMeasure (I := I) (M := M) α))
       atTop (𝓝 0) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact (MeasureTheory.Lp.tendsto_Lp_iff_tendsto_eLpNorm'
     (fun n => tensorL2ChartComponent (I := I) (M := M) g r s
       ((i.fst.val)⁻¹ •
@@ -204,7 +204,7 @@ theorem eigenvectorChartWeakPartial_hasWeakPartialDeriv
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       (eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P₀ k)
@@ -215,7 +215,7 @@ theorem eigenvectorChartWeakPartial_hasWeakPartialDeriv
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set uApprox : ℕ → EuclN → ℝ := fun n =>
     ((tensorL2ChartComponent (I := I) (M := M) g r s
         ((i.fst.val)⁻¹ •

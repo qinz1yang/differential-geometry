@@ -46,6 +46,7 @@ theorem IsPLHomeomorphInto.carriesFundamentalGroupOnto_of_image
   have hmap (a : FundamentalGroup J x) :
       FundamentalGroup.map j (eJ x) (FundamentalGroup.map (eJ : C(J, u '' J)) x a) =
         FundamentalGroup.map (eP : C(P, u '' P)) (i x) (FundamentalGroup.map i x a) := by
+    obtain ⟨a⟩ := a
     refine Quotient.inductionOn a ?_
     intro p
     rfl

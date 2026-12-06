@@ -175,8 +175,9 @@ theorem fundamentalGroup_map_mulEquivOfPath (f : C(X, Y)) {x y : X} (γ : Path x
         (FundamentalGroup.map f x g) := by
   have h : (FundamentalGroupoid.map f).mapIso ((Groupoid.isoEquivHom _ _).symm ⟦γ⟧) =
       (Groupoid.isoEquivHom _ _).symm ⟦γ.map f.continuous⟧ := Iso.ext rfl
-  change (FundamentalGroupoid.map f).map (Iso.conj _ g) =
-    Iso.conj _ ((FundamentalGroupoid.map f).map g)
+  apply CategoryTheory.End.ext
+  change (FundamentalGroupoid.map f).map (Iso.conj _ g).asHom =
+    (Iso.conj _ ((FundamentalGroupoid.map f).mapEnd _ g)).asHom
   rw [Functor.map_conj, h]
   rfl
 
@@ -416,7 +417,7 @@ theorem not_incompressible_of_simplyConnected (A : Smooth G)
   apply h i (1, 1)
   have hs : Subsingleton (Path.Homotopic.Quotient (A.torusInPrime r i (1, 1))
       (A.torusInPrime r i (1, 1))) := inferInstance
-  exact hs.elim _ _
+  exact CategoryTheory.End.ext (hs.elim _ _)
 
 theorem range_torusInPrime (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) :

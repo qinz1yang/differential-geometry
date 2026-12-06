@@ -38,7 +38,7 @@ theorem cutoffGradientPair_apply
         dchi x ((stdOrthonormalBasis Real V) i) •
           du x ((stdOrthonormalBasis Real V) i) := by
   unfold cutoffGradientPair
-  rw [BoundedContinuousFunction.sum_apply]
+  rw [sum_apply]
   apply Finset.sum_congr rfl
   intro i _
   rfl
@@ -92,7 +92,7 @@ theorem cutoffLaplacian_eq
         cutoffValue (coreLap d2chi) u := by
   ext x
   simp only [cutoffLaplacian_apply, cutoffValue_apply,
-    BoundedContinuousFunction.add_apply, BoundedContinuousFunction.nsmul_apply]
+    add_apply, smul_apply]
 
 theorem norm_cutoffGradientPair_le
     (dchi : BoundedContinuousFunction V (V →L[Real] Real))
@@ -249,7 +249,7 @@ theorem nnnorm_cutoffLaplacian_le
       cutoffLaplacianSupConst chi dchi d2chi u du d2u := by
   rw [← NNReal.coe_le_coe]
   simpa only [cutoffLaplacianSupConst, NNReal.coe_add, NNReal.coe_mul,
-    NNReal.coe_ofNat, NNReal.coe_natCast, coe_nnnorm] using
+    NNReal.coe_ofNat, NNReal.coe_natCast, coe_nnNorm] using
       norm_cutoffLaplacian_le chi dchi d2chi u du d2u
 
 def cutoffLaplacianHolderConst

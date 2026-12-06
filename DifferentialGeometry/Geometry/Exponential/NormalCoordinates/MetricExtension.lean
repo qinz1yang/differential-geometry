@@ -92,7 +92,7 @@ theorem riemannianEDistOf_zero_le_norm_of_pullback_extension
     rw [mfderiv_eq_fderiv]
     have hfd : HasFDerivAt γ (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) z) t := by
       convert (hasFDerivAt_id t).smul_const z using 1
-      all_goals rfl
+      rfl
     rw [hfd.fderiv]
     exact one_smul ℝ z
   have hinner (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -282,7 +282,7 @@ theorem exists_geodesic_restriction_of_pullback_extension
       change Manifold.pathELength 𝓘(ℝ, E) (fun _ : ℝ => (x : E)) 0 1 =
         Manifold.riemannianEDist 𝓘(ℝ, E) (x : E) (x : E)
       rw [Manifold.riemannianEDist_self]
-      simp [Manifold.pathELength, mfderiv_const]
+      simp [Manifold.pathELength_eq_lintegral_mfderiv_Icc, mfderiv_const]
     · intro hdim'
       exact False.elim (hdim'.out hdim)
   · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
@@ -764,7 +764,7 @@ theorem intrinsicGeodesic_zero_eq_smul_of_pullback_extension
       have hfd : HasFDerivAt (fun s : ℝ => s • z)
           (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) z) 0 := by
         convert (hasFDerivAt_id (0 : ℝ)).smul_const z using 1
-        all_goals rfl
+        rfl
       rw [hfd.fderiv]
       exact one_smul ℝ z
     exact hleft.trans hright.symm

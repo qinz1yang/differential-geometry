@@ -189,7 +189,7 @@ theorem disjoint_basin_captured {p r : M} {hp : p ∈ crit} {hr : r ∈ crit}
   rw [flow_flow, add_sub_cancel] at h1
   have h2 := hT (max s T) (le_max_right _ _)
   exact Set.disjoint_left.1 (D.disjoint p hp r hr hpr) (D.modelBall_subset_image_ball p hp h1)
-    (D.modelBall_subset_image_ball r hr (image_mono (fun z hz => hz.1) h2))
+    (D.modelBall_subset_image_ball r hr (image_mono (fun z hz => by exact hz.1) h2))
 
 omit [T2Space M] [I.Boundaryless] in
 theorem f_chart_of_mem_leftModelSphere' {r : M} (hr : r ∈ crit) {ε : ℝ}
@@ -238,7 +238,7 @@ theorem leftSphere_terminal (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (
       linarith
     · have h1 := flow_mem_of_posPart_eq_zero (D := D) hr hyrm hy.1 hT0.le
       have h2 : D.flow T (d.χ y) ∈ d.χ '' Metric.ball 0 d.R' :=
-        image_mono (fun w hw => d.mem_ball_of_le (hw.1.trans (hyrm.le.trans (D.hrm r hr).2))) h1
+        image_mono (fun w hw => by exact d.mem_ball_of_le (hw.1.trans (hyrm.le.trans (D.hrm r hr).2))) h1
       have h3 : D.flow T (d.χ y) ∈ (D.chart r' hr').χ '' Metric.ball 0 (D.chart r' hr').R' := by
         rw [← hzT]
         exact ⟨z, (D.chart r' hr').mem_ball_of_le hrR, rfl⟩
@@ -364,7 +364,7 @@ theorem IsClassFun.extend (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h�
     have hO : IsOpen (d.χ '' {y | morseNorm n y < ρ'}) :=
       d.isOpen_image_of_lt ((min_le_right _ _).trans (D.rm_lt_R' r hr).le)
     have hxT : D.flow T x ∈ d.χ '' {y | morseNorm n y < ρ'} :=
-      image_mono (fun z hz => hz.1) (hT T le_rfl)
+      image_mono (fun z hz => by exact hz.1) (hT T le_rfl)
     have hev : ∀ᶠ y in 𝓝 x, D.flow T y ∈ d.χ '' {y | morseNorm n y < ρ'} :=
       ((D.continuous_flow T).tendsto x).eventually (hO.eventually_mem hxT)
     filter_upwards [hev] with y hy

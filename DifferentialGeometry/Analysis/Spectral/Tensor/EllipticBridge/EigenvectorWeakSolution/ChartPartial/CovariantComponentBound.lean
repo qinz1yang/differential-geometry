@@ -480,7 +480,7 @@ private lemma exists_const_eLpNorm_pou_covDerivComponent_le_uniform
         ‖C_proj‖ₑ * eLpNorm (chartPushedRaw (I := I) (M := M) α v) 2 μ :=
     eLpNorm_const_smul C_proj (chartPushedRaw (I := I) (M := M) α v) 2 μ
   have hC_proj_enorm : ‖C_proj‖ₑ = ENNReal.ofReal C_proj := by
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hC_proj_nn]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hC_proj_nn]
   have hv_meas : Measurable v :=
     (covNormSumFun_continuous (I := I) (M := M) g r s S.toCcTensor α).measurable
   have hv_support : tsupport v ⊆ Kα :=

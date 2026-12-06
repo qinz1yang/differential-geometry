@@ -252,7 +252,7 @@ theorem ChartLocalPicardData.contDiffOn_top
     have hfchart_lip : ∀ t ∈ Ico (0 : ℝ) T₀,
         LipschitzOnWith K (fChart t) (closedBall (0 : E) R) := by
       intro t ht
-      apply Convex.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
+      apply Convex.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
         (fun x hx => ((hfchart_t_diff t x).hasFDerivAt).hasFDerivWithinAt)
       · intro x hx
         change ‖fderiv ℝ (fChart t) x‖₊ ≤ K

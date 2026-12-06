@@ -90,7 +90,7 @@ lemma radialSigma_continuous : Continuous radialSigma := by
   refine continuous_if_le continuous_const continuous_id ?_ ?_ ?_
   · exact (continuousOn_const.div continuousOn_id (fun x hx => by
       have hx' : (4:ℝ) / 3 ≤ x := hx
-      positivity)).sub continuousOn_const
+      exact ne_of_gt (lt_of_lt_of_le (by norm_num : (0:ℝ) < 4 / 3) hx'))).sub continuousOn_const
   · exact (continuousOn_id : ContinuousOn (fun x : ℝ => x) {x : ℝ | x ≤ 4 / 3}).const_mul
       (-(3 / 8))
   · intro x hx

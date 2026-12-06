@@ -34,7 +34,7 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas
@@ -95,7 +95,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
     norm_num at h
     rw [hA2] at h
     norm_num at h
-    try rw [hA2c] at h
+    rw [hA2c] at h
     have hR : ‖w - ((-(4 / 27) * A : ℝ) : ℂ)‖ ≤ 4 / 9 := by
       convert (show ‖w - ((A / (9 / 4 - 9) : ℝ) : ℂ)‖ ≤ 4 / 9 by
         push_cast at h ⊢; linarith) using 4
@@ -125,7 +125,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
     norm_num at h
     rw [hA2] at h
     norm_num at h
-    try rw [hA2c] at h
+    rw [hA2c] at h
     have hR : ‖w - (((4 / 35) * A : ℝ) : ℂ)‖ ≤ 2 / 35 := by
       convert (show ‖w - ((A / (9 - 1 / 4) : ℝ) : ℂ)‖ ≤ 2 / 35 by
         push_cast at h ⊢; linarith) using 4

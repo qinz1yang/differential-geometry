@@ -279,7 +279,7 @@ private lemma eLpNorm_restrict_le_ofReal_mul_volume_pow
     rw [Measure.restrict_apply hK_meas]
     exact measure_mono Set.inter_subset_left
   refine mul_le_mul' ?_ ?_
-  · rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hC_nn]
+  · rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hC_nn]
   · exact ENNReal.rpow_le_rpow h_meas_le (by positivity)
 
 private lemma eLpNorm_Eu_dR_Ev_bound

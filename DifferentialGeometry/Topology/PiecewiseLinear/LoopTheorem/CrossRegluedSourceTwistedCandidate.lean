@@ -13,10 +13,10 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def rect (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def rect (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc a b ×ˢ Icc (0 : ℝ) 1)
 
-private def wall (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def wall (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' ({a} ×ˢ Icc (0 : ℝ) 1)
 
 private theorem reflection_invFunOn {z : EuclideanSpace ℝ (Fin 2)}

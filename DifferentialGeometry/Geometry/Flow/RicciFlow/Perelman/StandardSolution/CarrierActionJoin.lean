@@ -34,7 +34,7 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private theorem kinetic_eq_chart_ae
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
@@ -183,7 +183,7 @@ theorem chartKin_tendsto_on_carrier
   have hAcont (n : ℕ) :
       ContinuousOn (fun q : ℝ × E ↦ A n q.1) (Icc (0 : ℝ) L ×ˢ K) :=
     hF.comp
-      ((htau.comp continuousOn_fst (fun _ hq => hq.1)).prodMk
+      ((htau.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk
         ((u n).continuousOn_toFun.comp continuousOn_fst (fun _ hq => hq.1)))
       (by
         rintro ⟨r, x⟩ ⟨hr, hx⟩
@@ -191,7 +191,7 @@ theorem chartKin_tendsto_on_carrier
   have hALimCont :
       ContinuousOn (fun q : ℝ × E ↦ ALim q.1) (Icc (0 : ℝ) L ×ˢ K) :=
     hF.comp
-      ((htau.comp continuousOn_fst (fun _ hq => hq.1)).prodMk
+      ((htau.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk
         (uLim.continuousOn_toFun.comp continuousOn_fst (fun _ hq => hq.1)))
       (by
         rintro ⟨r, x⟩ ⟨hr, hx⟩

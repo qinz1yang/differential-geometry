@@ -186,11 +186,11 @@ theorem coeffBoundedContinuousFunction_diff (A : U → G →L[ℝ] F) {L : ℝ�
         DifferentialGeometry.Analysis.norm_apply_sub_apply_le A hLipx (hK₂ x)
       _ ≤ (L : ℝ) * ‖u₁ - u₂‖ * ‖d₁‖ + K * ‖d₁ - d₂‖ := by
         have hu : ‖u₁ x - u₂ x‖ ≤ ‖u₁ - u₂‖ := by
-          simpa only [BoundedContinuousFunction.sub_apply] using
+          simpa only [sub_apply] using
             (u₁ - u₂).norm_coe_le_norm x
         have hd₁ : ‖d₁ x‖ ≤ ‖d₁‖ := d₁.norm_coe_le_norm x
         have hd : ‖d₁ x - d₂ x‖ ≤ ‖d₁ - d₂‖ := by
-          simpa only [BoundedContinuousFunction.sub_apply] using
+          simpa only [sub_apply] using
             (d₁ - d₂).norm_coe_le_norm x
         gcongr
 

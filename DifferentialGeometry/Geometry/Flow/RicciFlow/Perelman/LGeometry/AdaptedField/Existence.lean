@@ -68,7 +68,7 @@ private theorem movingMetric_chartGram_contDiffOn
       ((modelWithCornersSelf Real Real).prod I) ∞
       (fun p : Real × M => (T - p.1 ^ 2, p.2))
       (Omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
-    (htau.comp contMDiffOn_fst (fun p hp => hp.1)).prodMk contMDiffOn_snd
+    (htau.comp contMDiffOn_fst Set.mapsTo_fst_prod).prodMk contMDiffOn_snd
   exact (DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.chartGramMatrix_contDiffOn
     (I := I) hS.smoothMetric (J := D.regular) (fun _ hs => hs) x₀ i j).comp hmap
     (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
@@ -155,7 +155,7 @@ private theorem movingRicciPair_smooth
       ContDiffAt Real ∞ (chartRepAtBase (I := I) (alpha t) alpha W) t := by
     let e := trivializationAt E (TangentSpace I : M → Type _) (alpha t)
     have hWAt := (hW t ht).contMDiffAt hnhds
-    have hcoord := (Bundle.contMDiffAt_totalSpace.mp hWAt).2
+    have hcoord := (Bundle.contMDiffAt_totalSpace_iff.mp hWAt).2
     have hcoord' : ContDiffAt Real ∞
         (fun s : Real ↦ (e (TotalSpace.mk' E (alpha s) (W s))).2) t :=
       contMDiffAt_iff_contDiffAt.mp hcoord
@@ -344,7 +344,7 @@ private theorem sumField_smooth
   have hcoord (i : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s : Real ↦ (e (TotalSpace.mk' E (alpha s) (F i s))).2) t := by
     have hiAt := (hF i t ht).contMDiffAt hnhds
-    exact contMDiffAt_iff_contDiffAt.mp (Bundle.contMDiffAt_totalSpace.mp hiAt).2
+    exact contMDiffAt_iff_contDiffAt.mp (Bundle.contMDiffAt_totalSpace_iff.mp hiAt).2
   have hzi (i : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ z s i) t :=
     (((contDiffOn_pi.mp hz) i) t ht).contDiffAt hnhds
@@ -352,7 +352,7 @@ private theorem sumField_smooth
       (fun s ↦ ∑ i, z s i • (e (TotalSpace.mk' E (alpha s) (F i s))).2) t :=
     ContDiffAt.sum fun i _ ↦ (hzi i).smul (hcoord i)
   apply ContMDiffAt.contMDiffWithinAt
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨halpha.contMDiffAt, ?_⟩
   apply contMDiffAt_iff_contDiffAt.mpr
   refine hsum.congr_of_eventuallyEq ?_
@@ -438,7 +438,7 @@ theorem exists_lAdaptedField_on_Icc
     change ContDiffOn Real ∞
       (fun p : Unit × Real ↦ ∑ j, aij p.2 i j * z j) (Set.univ ×ˢ Omega')
     exact ContDiffOn.sum fun j _ ↦
-      ((haij i j).comp contDiffOn_snd (fun p hp ↦ hp.2)).mul contDiffOn_const
+      ((haij i j).comp contDiffOn_snd Set.mapsTo_snd_prod).mul contDiffOn_const
   have hbmem : b ∈ Set.Ioo lo hi := hIcc ⟨hab, le_rfl⟩
   let z0 : Unit → (Fin (Module.finrank Real E) → Real) := fun _ i ↦
     q.inner (alpha b) (F i b) V

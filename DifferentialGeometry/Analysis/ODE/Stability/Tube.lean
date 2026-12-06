@@ -351,7 +351,7 @@ theorem integralCurve_tendstoUniformlyOn_of_fderiv_compact
   filter_upwards [hd, hderiv] with i hdi hi
   intro p hp t ht
   have htI : t ∈ Icc a b := Ico_subset_Icc_self ht
-  apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+  apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le
     (fun x _ => hdi t htI x) ?_ (convex_closedBall _ _)
   intro x hx
   rw [← NNReal.coe_le_coe]

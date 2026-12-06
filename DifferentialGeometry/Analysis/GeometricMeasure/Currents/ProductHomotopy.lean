@@ -778,7 +778,7 @@ theorem sum_sq_comp_basis_le : ∀ (P Q : ℕ) (L : EuclideanSpace ℝ (Fin P) �
   rw [← hu, ← hg, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) hle 2
 theorem multilinear_sum_sq_le :
-    ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (β : MultilinearMap ℝ (fun _ : Fin j => EuclideanSpace ℝ (Fin Q)) ℝ),
+    ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (β : MultilinearMap (RingHom.id ℝ) (fun _ : Fin j => EuclideanSpace ℝ (Fin Q)) ℝ),
       ∑ i : Fin j → Fin P, (β (fun k => L (EuclideanSpace.basisFun (Fin P) ℝ (i k)))) ^ 2 ≤
         (‖L‖ ^ 2) ^ j *
           ∑ i : Fin j → Fin Q, (β (fun k => EuclideanSpace.basisFun (Fin Q) ℝ (i k))) ^ 2 := by
@@ -1714,6 +1714,7 @@ private theorem exists_interval_product :
         EuclideanSpace.equiv (Fin (m + 1)) ℝ y 0 ∈ Icc (0 : ℝ) 1 ∧
           (EuclideanSpace.equiv (Fin m) ℝ).symm
             (Fin.tail (EuclideanSpace.equiv (Fin (m + 1)) ℝ y)) ∈ X.support} := by
+      rw [Set.ofPred_and]
       apply IsClosed.inter
       · exact isClosed_Icc.preimage (by fun_prop)
       · exact hsuppX.preimage (by fun_prop)

@@ -138,7 +138,7 @@ theorem capFaces_inter_cross {A L : Geometry.SimplicialComplex ℝ (E × ℝ)} {
       refine convexHull_mono (Set.inter_subset_inter_right _ ?_) hmem
       exact_mod_cast Finset.coe_subset.mpr (Finset.subset_insert ((x₀, 1) : E × ℝ) σ)
 
-def capComplex (A L : Geometry.SimplicialComplex ℝ (E × ℝ)) {x₀ : E}
+noncomputable def capComplex (A L : Geometry.SimplicialComplex ℝ (E × ℝ)) {x₀ : E}
     (h : IsConeBase ((x₀, 1) : E × ℝ) L) (hA : ∀ q ∈ A.space, (q : E × ℝ).2 = 0)
     (hLA : L.faces ⊆ A.faces) : Geometry.SimplicialComplex ℝ (E × ℝ) where
   faces := A.faces ∪ coneFaces ((x₀, 1) : E × ℝ) L

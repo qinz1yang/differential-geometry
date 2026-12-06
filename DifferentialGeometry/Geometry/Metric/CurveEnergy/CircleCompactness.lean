@@ -102,7 +102,7 @@ theorem ae_exists_subseq_circle_energy_bound
       have hz := congrArg (fun m : Measure ℝ => m univ) h
       have hp : 0 < volume (Icc r R) := by simp [Real.volume_Icc, hlt]
       exact hp.ne' (by
-        simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
+        simpa only [μ, Measure.restrict_apply_univ, FunLike.coe_zero, Pi.zero_apply] using hz)
     let : NeZero μ := ⟨hμ⟩
     have hb := MeasureTheory.ae_exists_subseq_bounded_of_integral_bound hsumint
       (fun n => Eventually.of_forall fun ρ => add_nonneg (hdU0 n ρ) (hdQ0 n ρ)) hsumbound
@@ -165,7 +165,7 @@ theorem exists_radius_subseq_circle_energy_and_uniform_convergence
     have hz := congrArg (fun m : Measure ℝ => m univ) h
     have hp : 0 < volume (Icc r R) := by simp [Real.volume_Icc, hrR]
     exact hp.ne' (by
-      simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
+      simpa only [μ, Measure.restrict_apply_univ, FunLike.coe_zero, Pi.zero_apply] using hz)
   let : NeZero μ := ⟨hμ⟩
   have hb := ae_exists_subseq_circle_energy_bound g ι u q
     (fun n => ⟨Ku n, hKu n⟩) (fun n => ⟨Kq n, hKq n⟩) hr hrR.le henergy

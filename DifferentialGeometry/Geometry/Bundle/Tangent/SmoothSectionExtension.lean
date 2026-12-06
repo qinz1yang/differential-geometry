@@ -103,7 +103,7 @@ theorem contMDiff_tangentSection_of_contDiff {X : ℝ → E → E}
       chartedSpaceSelf_prod (H := ℝ) (H' := E)]
     exact hX.contMDiff
   intro q
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
   · exact (contMDiffAt_snd :
       ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun q : ℝ × E => q.2) q)
@@ -138,7 +138,7 @@ theorem contMDiff_assembledLoopFamilySection {ι : Type*} [Fintype ι]
         (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2) : TangentBundle I M)) := by
   classical
   intro q₀
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_snd, ?_⟩
   set x₀ : M := q₀.2 with hx₀
   set e := trivializationAt E (TangentSpace I) x₀ with he

@@ -333,7 +333,7 @@ private theorem PrePolygon.regular_frontier_of_finite_replacement
       exact hpU (Set.mem_iUnion.mpr ⟨i, hKU i hpi⟩)
     have hsame : D' =ᶠ[𝓝 p] D := by
       filter_upwards [hL.mem_nhds hpL] with q hq
-      exact propext (hout q hq)
+      exact (hout q hq)
     have hpD : p ∈ D := (hout p hpL).mp (hD'.frontier_subset hp)
     have hpfront : p ∈ frontier D := by
       rw [isClosed_closure.frontier_eq]
@@ -551,7 +551,7 @@ private theorem region_sides_of_open_local_eq
   intro p hp
   have hsame : D' =ᶠ[𝓝 p] D := by
     filter_upwards [hV.mem_nhds hp] with q hq
-    exact propext (heq q hq)
+    exact (heq q hq)
   refine ⟨heq p hp, Filter.EventuallyEqSet.mem_interior_iff hsame, ?_⟩
   rw [hD'.frontier_eq, hD.frontier_eq]
   change (p ∈ D' ∧ p ∉ interior D') ↔ (p ∈ D ∧ p ∉ interior D)
@@ -1904,7 +1904,7 @@ private theorem mesh_erase_triangle_sides_of_not_mem
     exact or_iff_left hq
   have hs : M.toPlaneComplex.support =ᶠ[𝓝 p] (M.eraseTriangle T.1).toPlaneComplex.support := by
     filter_upwards [hclosed.isOpen_compl.mem_nhds hp] with q hq
-    exact propext (heq q hq)
+    exact (heq q hq)
   refine ⟨heq p hp, Filter.EventuallyEqSet.mem_interior_iff hs, ?_⟩
   rw [M.toPlaneComplex.isCompact_support.isClosed.frontier_eq,
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed.frontier_eq]

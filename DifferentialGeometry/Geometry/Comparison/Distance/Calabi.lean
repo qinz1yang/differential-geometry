@@ -844,7 +844,7 @@ theorem CalabiTail.inner_grad_support_eq_deriv
     dsimp only [Vx, velocityE, velocityAtOne]
     with_unfolding_all
       convert h using 1
-      all_goals rfl
+      rfl
   have hderiv :
       deriv (F ∘ intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector) 1 =
         g.inner x (gradFun (I := I) g F x) Vx := by
@@ -854,7 +854,7 @@ theorem CalabiTail.inner_grad_support_eq_deriv
     dsimp only [Vx, velocityE, velocityAtOne]
     with_unfolding_all
       convert h using 1
-      all_goals rfl
+      rfl
   change g.inner x (gradFun (I := I) g F x)
       (gradientFun (I := I) g rho x) = _
   rw [hgrad_rho, hgrad_br, map_smul, smul_eq_mul,

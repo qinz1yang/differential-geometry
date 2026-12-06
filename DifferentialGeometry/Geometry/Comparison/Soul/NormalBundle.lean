@@ -138,7 +138,7 @@ private theorem pairing_contMDiff [I.Boundaryless] :
     ContMDiff I.tangent 𝓘(ℝ, FN) ∞
       (fun z : TangentBundle I M =>
         normalFramePairing (I := I) g D.functions z.proj z.snd) := by
-  apply contMDiff_pi_space.2
+  apply contMDiff_pi_module_iff.2
   intro j
   have hb : ContMDiff I.tangent I ∞
       (TotalSpace.proj : TangentBundle I M → M) := Bundle.contMDiff_proj _
@@ -151,7 +151,7 @@ private theorem pairing_contMDiff [I.Boundaryless] :
       ((gradFun_contMDiff_total (I := I) g (D.family.contMDiff j)).comp hb)
       contMDiff_id
   intro z
-  exact (Bundle.contMDiffAt_totalSpace.mp (happ z)).2
+  exact (Bundle.contMDiffAt_totalSpace_iff.mp (happ z)).2
 
 def pretrivialization : Pretrivialization FN
     (TotalSpace.proj : TotalSpace FN (normalBundleFiber g S) → S) := by
@@ -222,7 +222,7 @@ theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = ∅)
   have hcols : ContMDiffAt I 𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → FN) ∞
       (fun y j => normalGramInverse (I := I) g D'.functions y
         (normalFramePairing (I := I) g D'.functions y (gradFun (I := I) g (D.functions j) y))) x := by
-    apply contMDiffAt_pi_space.2
+    apply contMDiffAt_pi_module_iff.2
     intro j
     exact D'.family.normalCoordinates_contMDiffAt hx
       (by rw [relBoundary_eq_empty_iff.mp hB]; exact hxS)
@@ -351,19 +351,19 @@ theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
   let e := trivializationAt FN (normalBundleFiber g S) z.proj
   let eM := trivializationAt E (TangentSpace I) (b z)
   have hc : ContMDiffAt IN 𝓘(ℝ, FN) ∞ (fun y => (e y).2) z :=
-    (Bundle.contMDiffAt_totalSpace.mp (contMDiffAt_id (I := IN))).2
+    (Bundle.contMDiffAt_totalSpace_iff.mp (contMDiffAt_id (I := IN))).2
   have hgrad (j : Fin (Module.finrank ℝ E - maxSliceDim I S)) :
       ContMDiffAt IN 𝓘(ℝ, E) ∞
         (fun y => (eM ⟨b y, gradFun (I := I) g (D.functions j) (b y)⟩).2) z :=
-    ((Bundle.contMDiffAt_totalSpace.mp
+    ((Bundle.contMDiffAt_totalSpace_iff.mp
       (gradFun_contMDiff_total (I := I) g (D.family.contMDiff j) (b z))).2).comp z (hb z)
   have hsum : ContMDiffAt IN 𝓘(ℝ, E) ∞
       (fun y => ∑ j, (e y).2 j •
         (eM ⟨b y, gradFun (I := I) g (D.functions j) (b y)⟩).2) z := by
     apply ContMDiffAt.sum
     intro j _
-    exact ((contMDiffAt_pi_space.mp hc) j).smul (hgrad j)
-  apply Bundle.contMDiffAt_totalSpace.mpr
+    exact ((contMDiffAt_pi_module_iff.mp hc) j).smul (hgrad j)
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hb z, hsum.congr_of_eventuallyEq ?_⟩
   have hD : ∀ᶠ y in 𝓝 z, b y ∈ D.domain :=
     (hb z).continuousAt (D.family.isOpen.mem_nhds D.mem_domain)

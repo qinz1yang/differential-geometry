@@ -93,6 +93,9 @@ private theorem changeBasepoint_trans {X : Type*} [TopologicalSpace X] {x y z : 
       (⟦q⟧ : Path.Homotopic.Quotient a b) = Path.Homotopic.Quotient.mk q := fun _ => rfl
   simp only [fundamentalGroupChangeBasepoint_apply, hq, ← Path.Homotopic.Quotient.mk_symm,
     Path.trans_symm]
+  apply CategoryTheory.End.ext
+  dsimp only [FundamentalGroup.fromPath, FundamentalGroup.fromArrow, FundamentalGroup.toPath,
+    FundamentalGroup.toArrow]
   simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.trans_assoc]
 
 theorem torusAut_eq_of_homotopy {f g : C(Torus, Torus)} (F : f.Homotopy g) :

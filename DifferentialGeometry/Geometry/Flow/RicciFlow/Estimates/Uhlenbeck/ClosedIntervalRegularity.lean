@@ -9,7 +9,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Interval.Set.OrdConnected
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
@@ -51,7 +51,7 @@ theorem uhlenbeckEndomorphism_contMDiffOn_closed
         TotalSpace (E →L[ℝ] E)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x)))
       (Icc c b ×ˢ (univ : Set M)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact uhlenbeckEndomorphism_contMDiffOn S (solutionInverseMetricComponents S basisAt)
     basisAt ι (solutionInverseMetricComponents_mul_metric S basisAt)
     (solutionInverseMetricComponents_symm S basisAt) ordConnected_Icc ⟨le_rfl, hcb.le⟩
@@ -77,7 +77,7 @@ theorem exists_uhlenbeckFrame_contMDiffOn_closed [Nonempty Idx]
           TotalSpace (E →L[ℝ] E)
             (fun x => TangentSpace I x →L[ℝ] TangentSpace I x)))
         (Icc c b ×ˢ (univ : Set M)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨ι, hι₀, hcont, hframe, hgram⟩ := exists_uhlenbeckFrame_on_Icc S hS hcb
     (fun t ht => hslab ⟨hac.le.trans ht.1, ht.2⟩)
     (fun t ht => hregular ⟨hac.trans ht.1, ht.2⟩) basisAt

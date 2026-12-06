@@ -168,7 +168,7 @@ theorem normalizedGradientRicciSoliton_prod_real_line_potential_splitting
       (∀ p : M × Real,
         u p = psi p.1 + (1 / 4 : Real) * (p.2 - s0) ^ 2) ∧
       normalizedGradientRicciSoliton (I := I) g psi := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨s0, psi, hsplit, hpsiSol⟩ :=
     gradientRicciSoliton_prod_real_line_potential_splitting
       (I := I) (g := g) (u := u) (sigma := 1) h.2.1 zero_lt_one

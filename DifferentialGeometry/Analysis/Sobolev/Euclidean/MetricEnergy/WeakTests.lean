@@ -57,7 +57,7 @@ private theorem eLpNorm_restrict_eq_of_ae_zero_on_sdiff
     · rw [Set.indicator_of_mem hxS]
     · rw [Set.indicator_of_notMem hxS]
       exact hx ⟨hxΩ, hxS⟩
-  rw [eLpNorm_congr_ae heq, eLpNorm_indicator_eq_eLpNorm_restrict hS,
+  rw [eLpNorm_congr_ae heq, eLpNorm_indicator_eq_eLpNorm_restrict hS.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hSΩ]
 
 private theorem weakGrad_columns_ae_zero_on_sdiff

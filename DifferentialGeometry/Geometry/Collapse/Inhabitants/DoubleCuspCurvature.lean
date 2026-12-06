@@ -297,7 +297,7 @@ theorem exists_doubleCuspMetric_volume_bound :
   let hfin : IsFiniteMeasure μ :=
     Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
   refine ⟨(μ univ).toReal + 1, by positivity, fun a ha => ?_⟩
-  rw [doubleCuspMetric_volume a ha, Measure.smul_apply, smul_eq_mul]
+  rw [doubleCuspMetric_volume a ha, smul_apply, smul_eq_mul]
   change ENNReal.ofReal (a ^ 2) * μ univ ≤ _
   rw [ENNReal.ofReal_mul (sq_nonneg _)]
   apply mul_le_mul_right

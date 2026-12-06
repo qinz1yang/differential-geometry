@@ -19,8 +19,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -56,7 +56,7 @@ theorem contMDiffAt_tangent_symmL_frame {n : WithTop ℕ∞} (x₀ : M) (v : E) 
     ContMDiffAt I (I.prod 𝓘(ℝ, E)) n
       (fun x => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) x
         ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x v)) x₀ := by
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   set e := trivializationAt E (TangentSpace I : M → Type _) x₀
   refine (contMDiffAt_const (c := v)).congr_of_eventuallyEq ?_
   filter_upwards [e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E _ x₀)] with x hx
@@ -81,7 +81,7 @@ theorem contMDiffAt_tangent_clm_section_of_symmL_apply {n : WithTop ℕ∞}
   intro v
   let e₂ := trivializationAt F₂ V₂ x₀
   have he₂ : x₀ ∈ e₂.baseSet := mem_baseSet_trivializationAt F₂ V₂ x₀
-  have hv := (contMDiffAt_section (F := F₂) (E := V₂) x₀).mp (h v)
+  have hv := (contMDiffAt_section_iff (F := F₂) (E := V₂) x₀).mp (h v)
   refine hv.congr_of_eventuallyEq ?_
   filter_upwards [e₂.open_baseSet.mem_nhds he₂] with x hx
   change (e₂.continuousLinearMapAt ℝ x)

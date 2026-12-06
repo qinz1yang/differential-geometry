@@ -34,8 +34,8 @@ import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Order.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
 public import DifferentialGeometry.Topology.Combinatorics.SigmaGet
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 
 @[expose] public section
 

@@ -1411,7 +1411,7 @@ theorem outerFillingCapNormalize_injective :
   apply Prod.ext
   · apply ULift.ext
     have he : x.val.1.down / 3 = y.val.1.down / 3 := congrArg Prod.fst h
-    exact (div_left_inj' (by norm_num : (3 : ℂ) ≠ 0)).mp he
+    exact (div_left_inj₀ (by norm_num : (3 : ℂ) ≠ 0)).mp he
   · exact congrArg (fun z : ℂ × Circle => z.2) h
 
 theorem outerFillingCapModel_injective (q : ℤ) :

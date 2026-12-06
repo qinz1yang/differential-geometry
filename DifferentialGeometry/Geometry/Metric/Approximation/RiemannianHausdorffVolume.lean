@@ -33,7 +33,7 @@ theorem measure_le_mul_of_iUnion_eq_univ {X : Type*} [MeasurableSpace X] (μ ν 
   have hs_eq : ⋃ k, s ∩ disjointed V k = s := by
     rw [← inter_iUnion, iUnion_disjointed, hcov, inter_univ]
   rw [← hs_eq, measure_iUnion hdisj hD, measure_iUnion hdisj hD, ← ENNReal.tsum_mul_left]
-  exact ENNReal.tsum_le_tsum fun k =>
+  exact tsum_le_tsum fun k =>
     hloc k _ (hD k) (inter_subset_right.trans (disjointed_subset V k))
 
 theorem le_of_forall_one_lt_le_ofReal_pow_mul {a b : ℝ≥0∞} (n : ℕ)

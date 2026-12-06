@@ -374,7 +374,7 @@ lemma tensorRSCovariantDerivative_finset_sum_smul_section_apply
         ((fun z : M => f k z • σ k z) + (fun z : M => ∑ i ∈ t, f i z • σ i z)) := by
       funext z
       exact Finset.sum_insert hkt
-    have hAdd := cov_RS.isCovariantDerivativeOn.add
+    have hAdd := cov_RS.isCovariantDerivativeOn.add (hx := Set.mem_univ _)
       (σ := fun z : M => f k z • σ k z)
       (σ' := fun z : M => ∑ i ∈ t, f i z • σ i z) (x := b) hterm hrest
     have hFirst : cov_RS.toFun (fun z : M => f k z • σ k z) b v =
@@ -384,7 +384,7 @@ lemma tensorRSCovariantDerivative_finset_sum_smul_section_apply
       rw [hsmul]
       simpa only [A, ev, add_apply, smul_apply,
         ContinuousLinearMap.smulRight_apply] using
-        (congrArg ev (cov_RS.isCovariantDerivativeOn.leibniz
+        (congrArg ev (cov_RS.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _)
           (σ := σ k) (g := f k) (x := b) hσ_k hf_k))
     calc
       cov_RS.toFun (fun z : M => ∑ i ∈ insert k t, f i z • σ i z) b v =

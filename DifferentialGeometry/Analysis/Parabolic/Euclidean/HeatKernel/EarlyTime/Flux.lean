@@ -543,7 +543,7 @@ theorem fluxShellMass_le {T t : ℝ} {C : ℝ≥0∞}
               Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))) := by
       dsimp [P, q]
       congr 2
-      all_goals ring
+      ring
 
 def heatEarly1Near (t : ℝ) (w : V) (f : ℝ × V → F) (x : V) : F :=
   ∫ z in earlyCylinder t x,
@@ -627,7 +627,7 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
           ∫⁻ z in earlyCylinder t x,
             ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ
               ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ z in earlyCylinder t x,
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
             ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
@@ -740,7 +740,7 @@ theorem heatEarly1_norm {T t : ℝ} {C S : ℝ≥0∞}
           ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
         ∫⁻ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
           ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
-      enorm_integral_le_lintegral_enorm _
+      eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ z in (⋃ k : ℕ, fluxShellCylinder t x k), q z
         ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_mono_set (earlyFluxSlab_sub ht x)
@@ -754,7 +754,7 @@ theorem heatEarly1_norm {T t : ℝ} {C S : ℝ≥0∞}
             ((5 * ((k + 1 : ℕ) : ℝ)) ^ Module.finrank ℝ V *
               ((k + 1 : ℕ) : ℝ) *
                 Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro k
       obtain ⟨s, hcard, hcover⟩ := hcovers k
       exact fluxShellMass_le ht htT w f x k s hcard hcover hsrc

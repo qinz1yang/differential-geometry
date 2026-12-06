@@ -211,7 +211,7 @@ theorem morse_complete_square
     (a x).compl₁₂ morseConsLinear morseConsLinear
   have hBpiv : B (1, 0) (1, 0) ≠ 0 := by
     simpa [B, morseConsLinear, morsePivot, morseFirstBasisVector, morseCons] using hpiv
-  have hBsym : B.IsSymm := by
+  have hBsym : LinearMap.IsSymm B := by
     refine ⟨fun p q => ?_⟩
     simp only [B, LinearMap.compl₁₂_apply]
     exact hsym x (morseCons p.1 p.2) (morseCons q.1 q.2)

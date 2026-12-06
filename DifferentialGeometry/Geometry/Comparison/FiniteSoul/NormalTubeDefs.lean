@@ -145,7 +145,7 @@ theorem contMDiffAt_trivial_section_tube {F : Type*} [NormedAddCommGroup F] [Nor
     (hb : ContMDiffAt J I m b x) (ha : ContMDiffAt J 𝓘(ℝ, V) m a x) :
     ContMDiffAt J (I.prod 𝓘(ℝ, V)) m
       (fun z => (TotalSpace.mk' V (E := Bundle.Trivial M V) (b z) (a z))) x := by
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   exact ⟨hb, ha⟩
 
 theorem contMDiffAt_mk_mfderiv_apply [IsManifold I ∞ M] {F : Type*} [NormedAddCommGroup F]
@@ -173,8 +173,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 def slicePullbackFinite {n k : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner (c.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I c.symm y : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I c.symm y : E →L[ℝ] E)
+  (by exact g.inner (c.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E) (F'' := E)
+    (by exact mfderiv 𝓘(ℝ, E) I c.symm y : E →L[ℝ] E)
+    (by exact mfderiv 𝓘(ℝ, E) I c.symm y : E →L[ℝ] E)
 
 omit [FiniteDimensional ℝ E] in
 theorem slicePullbackFinite_apply {n k : ℕ∞ω}

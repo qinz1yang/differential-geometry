@@ -158,7 +158,7 @@ private theorem contMDiffAt_metric_inner
             (g.inner y (X y) (Y y))) x := by
     exact ContMDiffAt.clm_bundle_apply₂
       (F₁ := E) (F₂ := E) hg hX hY
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in

@@ -4,8 +4,8 @@ public import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
 public import DifferentialGeometry.Topology.Simplex.HomotopyExtension
 import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Convex.ConvexSpace.Defs
 import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 import all Mathlib.Topology.Algebra.Ring.Real

@@ -265,7 +265,7 @@ theorem exists_extension_of_mem_openCell [Finite ι] {σ : ι → SignType} {p y
   · have hyk : l k y = 0 := eq_zero_of_mem_closedCell l (openCell_subset_closedCell l σ hy) hσ
     have hpk : l k p = 0 := eq_zero_of_mem_closedCell l hp hσ
     have hlin : (l k).linear (y - p) = 0 := by
-      rw [← vsub_eq_sub, (l k).linearMap_vsub, hyk, hpk, vsub_eq_sub, sub_zero]
+      rw [← vsub_eq_sub, (l k).linear_apply_vsub, hyk, hpk, vsub_eq_sub, sub_zero]
     have hg : g k t = 0 := by
       simp only [g]
       rw [add_comm, ← vadd_eq_add, (l k).map_vadd, vadd_eq_add, map_smul, hlin, smul_zero,

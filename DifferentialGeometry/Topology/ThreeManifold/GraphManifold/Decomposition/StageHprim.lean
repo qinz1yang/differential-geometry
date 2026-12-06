@@ -32,7 +32,7 @@ theorem exists_edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen �
   let g : Y → W.Carrier := fun y => (y.1 : W.Carrier)
   let f : Y → P.Base := fun y => P.proj y.1
   have hg : Topology.IsInducing g :=
-    Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+    Topology.IsInducing.subtypeVal.comp Topology.IsEmbedding.subtypeVal.isInducing
   have hfc : Continuous f := P.proj.continuous.comp continuous_subtype_val
   have hproper : IsProperMap f := by
     rw [isProperMap_iff_isCompact_preimage]

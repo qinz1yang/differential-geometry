@@ -240,7 +240,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3) :
     ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
       PhiAlmostNonnegative S (Ico a b) Phi := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K, hK, hKbound⟩ :=
     exists_curvatureOperatorLowerBoundAt_metricRm04 (S.base.metric a) hdim
   have hinit : ∀ x : M, curvatureOperatorLowerBoundAt (S.base.metric a) x

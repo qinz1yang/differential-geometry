@@ -401,7 +401,7 @@ theorem wkpNorm_extend_zero
       h_uWj hu_support hu_compact
   rw [eLpNorm_congr_ae h_iter_ae]
   have h_meas_Ω : MeasurableSet Ω := hΩ.measurableSet
-  rw [eLpNorm_indicator_eq_eLpNorm_restrict h_meas_Ω,
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict h_meas_Ω.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hΩV]
 
 section SupportPromotion

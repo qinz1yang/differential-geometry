@@ -34,9 +34,9 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Order.Notation
@@ -93,7 +93,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 
 def tensor02Bilin {x : M} (A : Tensor0SSpace 2 I x) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
@@ -199,6 +199,8 @@ theorem deTurckRHSField_continuousOn
     have hraw := jointChartDeTurckRicciRHS_alongChart_contMDiffOn
       (I := I) g_bg T g hJ α (idx 0) (idx 1)
     have hcomp := hraw.continuousOn.comp hincl.continuousOn
+      (s := {q : {t : Real // t ∈ Set.Icc 0 T} × M |
+        q.2 ∈ chartLeviCivitaGoodSet (I := I) α})
       (fun q hq => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   refine hchart.congr ?_
@@ -231,6 +233,8 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
         (fun q : {t : Real // t ∈ Set.Icc 0 T} × M => ((q.1 : Real), q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hcomp := (hJ α i j).continuousOn.comp hincl.continuousOn
+      (s := {q : {t : Real // t ∈ Set.Icc 0 T} × M |
+        q.2 ∈ (trivializationAt E (TangentSpace I) α).baseSet})
       (fun q hq => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   have hmetric : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
@@ -873,6 +877,8 @@ theorem movingMetricDifferenceEnergy_continuousOn
         (fun q : {t : Real // t ∈ K} × M => ((q.1 : Real), q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hcomp := (h₀ x₀ i j).comp hincl.continuousOn
+      (s := {q : {t : Real // t ∈ K} × M |
+        q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet})
       (fun q hq ↦ ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   have h₁' : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -886,6 +892,8 @@ theorem movingMetricDifferenceEnergy_continuousOn
         (fun q : {t : Real // t ∈ K} × M => ((q.1 : Real), q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hcomp := (h₁ x₀ i j).comp hincl.continuousOn
+      (s := {q : {t : Real // t ∈ K} × M |
+        q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet})
       (fun q hq ↦ ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   have hmetric₀ := metricTensorCont_of_chartGram (I := I) (M := M) g₀ h₀'

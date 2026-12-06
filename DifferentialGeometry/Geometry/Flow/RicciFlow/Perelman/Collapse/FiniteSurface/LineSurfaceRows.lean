@@ -25,7 +25,7 @@ private def trivialProductDiffeomorph {E F : Type*} [NormedAddCommGroup E] [Norm
   right_inv z := rfl
   contMDiff_toFun := by
     intro z
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiffAt_fst, ?_⟩
     simp only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply]
     change ContMDiffAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) ∞ Prod.snd z

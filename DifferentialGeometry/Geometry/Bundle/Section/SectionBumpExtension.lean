@@ -33,7 +33,7 @@ private lemma contMDiffOn_smul_section
       (fun x => (⟨x, f x • s x⟩ : TotalSpace F V)) u := by
   intro x₀ hx₀
   have hs' := hs x₀ hx₀
-  rw [Bundle.contMDiffWithinAt_section] at hs' ⊢
+  rw [Bundle.contMDiffWithinAt_section_iff] at hs' ⊢
   set e := trivializationAt F V x₀
   refine ((hf x₀ hx₀).smul hs').congr_of_eventuallyEq ?_ ?_
   · filter_upwards [mem_nhdsWithin_of_mem_nhds
@@ -85,7 +85,7 @@ theorem contMDiffOn_pullback_section_iff
   constructor
   · intro h b hb
     have hpoint := h b hb
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpoint ⊢
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpoint ⊢
     obtain ⟨-, hfib⟩ := hpoint
     refine ⟨(f.contMDiff b).contMDiffWithinAt, ?_⟩
     refine hfib.congr_of_eventuallyEq (Filter.Eventually.of_forall ?_) ?_
@@ -97,7 +97,7 @@ theorem contMDiffOn_pullback_section_iff
     · rfl
   · intro h b hb
     have hpoint := h b hb
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpoint ⊢
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpoint ⊢
     obtain ⟨-, hfib⟩ := hpoint
     refine ⟨contMDiffWithinAt_id, ?_⟩
     refine hfib.congr_of_eventuallyEq (Filter.Eventually.of_forall ?_) ?_

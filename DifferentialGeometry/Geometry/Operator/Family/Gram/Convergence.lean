@@ -35,7 +35,7 @@ theorem exists_norm_chartGramOp_sub_le
       ‖chartGramOp (I := I) G alpha p - chartGramOp (I := I) G' alpha p‖ ≤
         C * metricDerivNorm (I := I) 0 (G.metric p.1) (G'.metric p.1) R
           ((extChartAt I alpha).symm p.2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hKtgt : K ⊆ (extChartAt I alpha).target := hKchart
   have hKbase : IsCompact ((extChartAt I alpha).symm '' K) :=
     hKc.image_of_continuousOn

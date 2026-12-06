@@ -315,7 +315,7 @@ theorem dist_isLaplacianLEBarrierAt
       (fun y : M => (riemannianEDist I O y).toReal)
       (2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
         ((Module.finrank Real E - 1 : Nat) : Real) * q) x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : T2Space (TangentBundle I M) := inferInstance
   dsimp only
   obtain ⟨φ, hφ, hφx, huφ, _hgrad, hlap⟩ :=

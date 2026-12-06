@@ -115,21 +115,21 @@ theorem fieldLoopHomologyClass_trans {x : X} (p q : Path x x) :
 
 noncomputable def fieldHurewiczOne (x : X) : FundamentalGroup X x →*
     Multiplicative ((fieldSingularChains (k := k) (X := X)).homology 1) where
-  toFun := Quotient.lift (fun p => Multiplicative.ofAdd (fieldLoopHomologyClass (k := k) p))
+  toFun γ := Quotient.lift (s := Path.Homotopic.setoid x x)
+    (fun p => Multiplicative.ofAdd (fieldLoopHomologyClass (k := k) p))
     (fun _ _ h => congrArg Multiplicative.ofAdd (fieldLoopHomologyClass_eq_of_homotopic h))
+    γ.toPath
   map_one' := congrArg Multiplicative.ofAdd (fieldLoopHomologyClass_refl x)
   map_mul' p q := by
-    induction p using Path.Homotopic.Quotient.ind with
-    | mk p =>
-      induction q using Path.Homotopic.Quotient.ind with
-      | mk q =>
-        change Multiplicative.ofAdd (fieldLoopHomologyClass (k := k) (q.trans p)) =
-          Multiplicative.ofAdd (fieldLoopHomologyClass (k := k) p +
-            fieldLoopHomologyClass (k := k) q)
-        rw [fieldLoopHomologyClass_trans, add_comm]
+    obtain ⟨⟨p⟩⟩ := p
+    obtain ⟨⟨q⟩⟩ := q
+    change Multiplicative.ofAdd (fieldLoopHomologyClass (k := k) (q.trans p)) =
+      Multiplicative.ofAdd (fieldLoopHomologyClass (k := k) p +
+        fieldLoopHomologyClass (k := k) q)
+    rw [fieldLoopHomologyClass_trans, add_comm]
 
 theorem fieldHurewiczOne_apply {x : X} (p : Path x x) :
-    (fieldHurewiczOne (k := k) x (Path.Homotopic.Quotient.mk p)).toAdd =
+    (fieldHurewiczOne (k := k) x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))).toAdd =
       fieldLoopHomologyClass (k := k) p := rfl
 
 private noncomputable def fieldOneChainClass :
@@ -226,7 +226,8 @@ theorem fieldHurewiczOne_span_range [PathConnectedSpace X] (x : X) :
     | mem c hc =>
       obtain ⟨σ, rfl⟩ := hc
       rw [fieldSingularChainBasis_apply, hg]
-      exact Submodule.subset_span ⟨Path.Homotopic.Quotient.mk (loops σ), rfl⟩
+      exact Submodule.subset_span
+        ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (loops σ)), rfl⟩
     | zero => simpa only [map_zero] using S.zero_mem
     | add c d _ _ hc hd => simpa only [map_add] using S.add_mem hc hd
     | smul a c _ hc => simpa only [g.map_smul, h.map_smul] using S.smul_mem a hc

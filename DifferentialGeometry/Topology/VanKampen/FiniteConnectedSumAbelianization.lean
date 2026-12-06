@@ -30,7 +30,7 @@ private def piFinSuccMulEquiv {n : ℕ} (β : Fin (n + 1) → Type u) [∀ i, Gr
 
 theorem abelianizationCoprodIFinEquivPi (n : ℕ) :
     ∀ (G : Fin n → Type u) [∀ i, Group (G i)],
-      Nonempty (Abelianization (Monoid.CoprodI G) ≃* (∀ i, Abelianization (G i))) := by
+      Nonempty (Group.Abelianization (Monoid.CoprodI G) ≃* (∀ i, Group.Abelianization (G i))) := by
   induction n with
   | zero =>
     intro G inst
@@ -38,7 +38,7 @@ theorem abelianizationCoprodIFinEquivPi (n : ℕ) :
       (coprodI_subsingleton_iff G).mpr fun i => Fin.elim0 i
     let : Unique (Monoid.CoprodI G) :=
       { default := 1, uniq := fun a => hsub.elim a 1 }
-    let : Unique (∀ i : Fin 0, Abelianization (G i)) :=
+    let : Unique (∀ i : Fin 0, Group.Abelianization (G i)) :=
       { default := fun i => Fin.elim0 i, uniq := fun f => funext fun i => Fin.elim0 i }
     exact ⟨MulEquiv.ofUnique⟩
   | succ n ih =>
@@ -46,8 +46,8 @@ theorem abelianizationCoprodIFinEquivPi (n : ℕ) :
     obtain ⟨e⟩ := @ih (fun i : Fin n => G i.succ) (fun i : Fin n => inst i.succ)
     refine ⟨(MulEquiv.abelianizationCongr (coprodIFinConsEquivCoprod G)).trans
       ((abelianizationCoprodEquivProd (G 0) (Monoid.CoprodI fun i : Fin n => G i.succ)).trans
-        (((MulEquiv.refl (Abelianization (G 0))).prodCongr e).trans
-          (piFinSuccMulEquiv (fun i : Fin (n + 1) => Abelianization (G i)))))⟩
+        (((MulEquiv.refl (Group.Abelianization (G 0))).prodCongr e).trans
+          (piFinSuccMulEquiv (fun i : Fin (n + 1) => Group.Abelianization (G i)))))⟩
 
 private def piFinAppendMulEquiv (m n : ℕ) (β : Fin (m + n) → Type u) [∀ i, Group (β i)] :
     (∀ i : Fin m, β (Fin.castAdd n i)) × (∀ i : Fin n, β (Fin.natAdd m i)) ≃*
@@ -65,12 +65,12 @@ private def piFinAppendMulEquiv (m n : ℕ) (β : Fin (m + n) → Type u) [∀ i
 
 theorem abelianizationCoprodIFinEquivPi_append (m n : ℕ) :
     ∀ (G : Fin (m + n) → Type u) [∀ i, Group (G i)],
-      Nonempty (Abelianization (Monoid.CoprodI G) ≃*
-        ((∀ i : Fin m, Abelianization (G (Fin.castAdd n i))) ×
-          (∀ i : Fin n, Abelianization (G (Fin.natAdd m i))))) :=
+      Nonempty (Group.Abelianization (Monoid.CoprodI G) ≃*
+        ((∀ i : Fin m, Group.Abelianization (G (Fin.castAdd n i))) ×
+          (∀ i : Fin n, Group.Abelianization (G (Fin.natAdd m i))))) :=
   fun G _ =>
     (abelianizationCoprodIFinEquivPi (m + n) G).map fun e =>
-      e.trans (piFinAppendMulEquiv m n fun i => Abelianization (G i)).symm
+      e.trans (piFinAppendMulEquiv m n fun i => Group.Abelianization (G i)).symm
 
 end DifferentialGeometry.Algebra.Group
 
@@ -80,8 +80,8 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_freeProduct
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
     (x : (i : Fin L.length) → (L.get i).Carrier)
     (y : (finiteConnectedSum L).Carrier) :
-    Nonempty (Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier y) ≃*
-      (∀ i : Fin L.length, Abelianization (FundamentalGroup (L.get i).Carrier (x i)))) := by
+    Nonempty (Group.Abelianization (FundamentalGroup (finiteConnectedSum L).Carrier y) ≃*
+      (∀ i : Fin L.length, Group.Abelianization (FundamentalGroup (L.get i).Carrier (x i)))) := by
   obtain ⟨e⟩ := fundamentalGroup_finiteConnectedSum_freeProduct L x y
   exact ⟨e.abelianizationCongr.trans
     (DifferentialGeometry.Algebra.Group.abelianizationCoprodIFinEquivPi L.length

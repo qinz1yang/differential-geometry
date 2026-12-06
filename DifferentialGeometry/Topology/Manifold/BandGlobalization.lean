@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
 public section
 

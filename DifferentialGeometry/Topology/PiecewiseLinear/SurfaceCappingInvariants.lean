@@ -32,7 +32,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_surface_union_disk_of_circle_
       (boundaryComplex 2 Q).space = (boundaryComplex 2 K).space \ r '' stdSimplexBoundary 2 := by
   let _ : DecidableEq E := fun a b => Classical.propDecidable (a = b)
   let G := r '' stdSimplexBoundary 2
-  have hGΔ : G ⊆ Δ := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hGΔ : G ⊆ Δ := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   obtain ⟨W, ρ, hρ, hρ0, hW, hWnear⟩ := hcollar.2 univ isOpen_univ (subset_univ _)
   have hWK : W ⊆ K.space := hW.trans inter_subset_left
   have hGW : G ⊆ W := fun x hx => hρ0 x hx ▸ hρ.bijOn.mapsTo ⟨hx, by norm_num⟩

@@ -62,7 +62,7 @@ theorem sqrt_sub_le_distance_of_geodesic_upper_support
   obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top g hEnorm x y hfin'
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x v
   have hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma := intrinsicGeodesic_contMDiff g hEnorm x v
-  let completeModel : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let completeModel : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ := completeModel
   have hgeodesic (t : ℝ) : IsGeodesicAt (I := I) g gamma t :=
     isGeodesicAt_of_isGeodesicOn g univ_mem

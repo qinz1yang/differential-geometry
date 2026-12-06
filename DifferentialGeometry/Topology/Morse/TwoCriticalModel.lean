@@ -638,13 +638,13 @@ theorem exists_two_critical_model_in_slab {l : ℕ} (hl : l < n) (i₀ : Fin n) 
     refine ContDiff.sum fun j _ => ?_
     by_cases h : j = i₀
     · simp only [h, ite_true]; exact contDiff_const
-    · simp only [h, ite_false]; exact (contDiff_apply ℝ ℝ j).pow 2
+    · simp only [h, ite_false]; exact (contDiff_apply ℝ (fun _ => ℝ) j).pow 2
   have hQc : ContDiff ℝ ∞ (diagQuad i₀ w : (Fin n → ℝ) → ℝ) := by
     change ContDiff ℝ ∞ (fun y : Fin n → ℝ => ∑ j, if j = i₀ then (0 : ℝ) else w j * y j ^ 2)
     refine ContDiff.sum fun j _ => ?_
     by_cases h : j = i₀
     · simp only [h, ite_true]; exact contDiff_const
-    · simp only [h, ite_false]; exact contDiff_const.mul ((contDiff_apply ℝ ℝ j).pow 2)
+    · simp only [h, ite_false]; exact contDiff_const.mul ((contDiff_apply ℝ (fun _ => ℝ) j).pow 2)
   have hoffnn : ∀ y, 0 ≤ offAxisSq i₀ y := by
     intro y; unfold offAxisSq
     exact Finset.sum_nonneg fun j _ => by split_ifs <;> positivity
@@ -664,7 +664,7 @@ theorem exists_two_critical_model_in_slab {l : ℕ} (hl : l < n) (i₀ : Fin n) 
       γ (y i₀) * diagQuad i₀ w y * b (offAxisSq i₀ y) := by
     intro y; rw [hFdef]; rfl
   have hFc : ContDiff ℝ ∞ F := by
-    have happ : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ ℝ i₀
+    have happ : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ (fun _ => ℝ) i₀
     rw [hFdef]
     exact (happ.add ((hsc.comp happ).mul (hac.comp hoffc))).add
       (((hγc.comp happ).mul hQc).mul (hbc.comp hoffc))

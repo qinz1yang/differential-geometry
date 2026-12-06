@@ -210,7 +210,7 @@ private lemma chartTensorWeakHessianRaw_memLp_chartTarget
     · have hy_V : y ∈ V := ⟨hy_Ω, hy_K⟩
       rw [Set.indicator_of_notMem hy_K, h_y_zero hy_V]
   refine MemLp.ae_eq h_H_ae_eq_indicator.symm ?_
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   have h_restrict_eq : ((volume : Measure EuclN).restrict Ω).restrict K =
       (volume : Measure EuclN).restrict K := by
     rw [Measure.restrict_restrict hK_meas]
@@ -720,10 +720,10 @@ private lemma chartPushedRaw_tensorContribSurrogate_le_rep
     have h_le : (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) ≤ 1 :=
       (chartAtlasPOU I M).le_one α _
-    rw [enorm_mul]
+    rw [eNorm_mul]
     have h_abs_le_one : ‖(chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ≤ 1 := by
-      rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg h_nn]
+      rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg h_nn]
       have : ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ≤
             ENNReal.ofReal 1 := ENNReal.ofReal_le_ofReal h_le
@@ -763,7 +763,7 @@ private lemma tensorContribSurrogate_memLp_two
     eLpNorm (chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h) 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) :=
-    eLpNorm_mono_enorm
+    eLpNorm_mono_eNorm
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_measurable
         (I := I) (M := M) α h_c_meas).aestronglyMeasurable
       (chartPushedRaw_tensorContribSurrogate_le_rep

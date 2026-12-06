@@ -19,7 +19,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.VectorBundle.Hom
 import all Mathlib.Order.Notation
@@ -38,6 +38,7 @@ import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.VectorBundle.Constructions
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace.Defs
 
 @[expose] public section
 
@@ -149,7 +150,7 @@ private theorem unitCylinder_vertical_section
     exact ht'
   intro p
   have hp := ht p
-  rw [contMDiffAt_totalSpace] at hp
+  rw [contMDiffAt_totalSpace_iff] at hp
   simpa only [trivializationAt_model_space_apply] using hp.2
 
 private theorem unitCylinder_evaluation_smooth
@@ -187,7 +188,7 @@ private theorem unitCylinder_evaluation_smooth
           (Y p).1 (W p).1) := by
     intro p
     have hp := htotal p
-    rw [contMDiffAt_totalSpace] at hp
+    rw [contMDiffAt_totalSpace_iff] at hp
     exact hp.2
   have heq : (fun p : SpatialNeckCylinder => unitCylinderInner p (Y p) (W p)) =
       (fun p : SpatialNeckCylinder =>
@@ -219,7 +220,7 @@ def unitCylinderMetric :
       (V₂ := fun _ : SpatialNeckCylinder => ℝ)
       (φ := fun p => unitCylinderInner p (Y p))
     intro W p
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine ((unitCylinder_evaluation_smooth Y W) p).congr_of_eventuallyEq ?_
     filter_upwards with q
     rfl

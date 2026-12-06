@@ -782,7 +782,8 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       rcases hor with h | ⟨t, hseg, r, hr, hP, hrI, ht⟩
       · exact ⟨Rearrange.rearranged_eq_of_notMem hρid h, hdnot x h⟩
       · have hev := hgf x (hμzero r hr hP hrI x t hseg
-          (image_mono (fun z (hz : morseNorm n z < (D.chart r hr).r₀) =>
+          (image_mono (s := {z | morseNorm n z < (D.chart r hr).r₀})
+            (t := {z | morseNorm n z < ρr r hr}) (fun z (hz : morseNorm n z < (D.chart r hr).r₀) =>
             show morseNorm n z < ρr r hr from hz.trans (hρr r hr).1) ht))
         exact ⟨hev.self_of_nhds, hevd x hev⟩
     refine ⟨hkey.1, ?_⟩

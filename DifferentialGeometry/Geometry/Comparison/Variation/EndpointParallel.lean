@@ -43,7 +43,7 @@ lemma ContMDiffAt.smul_tangentBundleAlong
       (fun s : ℝ ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (gamma s) (a s • V s) : TangentBundle I M)) t := by
-  rw [Bundle.contMDiffAt_totalSpace] at hV ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hV ⊢
   refine ⟨hV.1, ?_⟩
   let e := trivializationAt E (TangentSpace I) (gamma t)
   apply (ha.smul hV.2).congr_of_eventuallyEq

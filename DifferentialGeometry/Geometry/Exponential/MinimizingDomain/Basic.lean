@@ -135,7 +135,7 @@ theorem extendibleMinimizingDomain_subset_minimizingDomain
     (p : M) :
     extendibleMinimizingDomain (I := I) g p ⊆ minimizingDomain (I := I) g p := by
   intro v hv
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨c, hc, hcraw⟩ := hv
   have hcpos : 0 < c := one_pos.trans hc
   have hcdom : (show TangentSpace I p from c • v) ∈ expDomain (I := I) g p :=

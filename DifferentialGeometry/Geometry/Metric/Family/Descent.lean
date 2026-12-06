@@ -107,7 +107,7 @@ private theorem chartGramMatrix_joint_contMDiffOn_of_surjective_localPullMetric
       (fun q : ℝ × N => chartGramMatrix (I := J) (h q.1) x₀ q.2 i j) (A ×ˢ V) := by
     intro q hq
     have hs := happ q hq
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
     exact hs.2.congr (heq) (heq q hq)
   apply (hscalar p ⟨hp.1, hpV⟩).mono_of_mem_nhdsWithin
   filter_upwards [self_mem_nhdsWithin,
@@ -186,7 +186,7 @@ theorem metricFamilySmoothOn_of_surjective_localPullMetric
       (b := fun p : ℝ × N => p.2) hru (hv i) (hv j)
     intro p hp
     have h := happ p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at h
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
     exact h.2
 
 end DifferentialGeometry.Geometry.Curvature

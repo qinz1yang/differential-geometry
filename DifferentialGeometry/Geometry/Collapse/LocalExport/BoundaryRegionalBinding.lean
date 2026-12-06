@@ -272,8 +272,8 @@ theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
           ENNReal.ofReal Λ * riemannianEDistOf g x y) → Λ < 1 / (1000000 * Δ) →
         ∀ βE : ℝ, 0 < βE → βE < 1 / 100 → ∀ β : ℕ → ℝ, β 2 = β₂ → β 1 < bD βE →
         ∀ p : W.pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary W g p →
-        @scaledSplittingStratum.{0, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
-          (fun x => ρ x) (fun x => hρ x) β 1 p →
+        p ∈ @scaledSplittingStratum.{0, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
+          (fun x => ρ x) (fun x => hρ x) β 1 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
           Nonempty (@KleinerLottApprox (W.pieceInterior ⊤) (WithLp 2 (ℝ × Z))

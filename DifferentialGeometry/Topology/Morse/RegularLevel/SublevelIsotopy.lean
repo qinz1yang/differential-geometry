@@ -891,7 +891,7 @@ private theorem suspensionSection_contMDiff
     have hone : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
         (fun t : ℝ => (⟨t, (1 : TangentSpace 𝓘(ℝ, ℝ) t)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
       intro t₀
-      rw [Bundle.contMDiffAt_section]
+      rw [Bundle.contMDiffAt_section_iff]
       refine (contMDiffAt_const (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
         (n := (↑(⊤ : ℕ∞) : WithTop ℕ∞)) (x := t₀) (c := (1 : ℝ))).congr_of_eventuallyEq ?_
       exact Filter.Eventually.of_forall fun t => by
@@ -932,7 +932,7 @@ private theorem suspensionSection_smul_contMDiff
   have hψ : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun q : M × ℝ => (⟨q.2, (α q : TangentSpace 𝓘(ℝ, ℝ) q.2)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro q₀
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     constructor
     · exact contMDiffAt_snd
     · have heq : ∀ q : M × ℝ, (trivializationAt ℝ (TangentSpace 𝓘(ℝ, ℝ)) q₀.2
@@ -975,7 +975,7 @@ private theorem suspensionSection_smul2_contMDiff
   have hψ : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun q : M × ℝ => (⟨q.2, (β q : TangentSpace 𝓘(ℝ, ℝ) q.2)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro q₀
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     constructor
     · exact contMDiffAt_snd
     · have heq : ∀ q : M × ℝ, (trivializationAt ℝ (TangentSpace 𝓘(ℝ, ℝ)) q₀.2
@@ -1940,7 +1940,7 @@ private lemma exists_scalar_flow_smooth_cutoff
   have hsec : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun s : ℝ => (⟨s, (ρ (x, s) * χt s : TangentSpace 𝓘(ℝ, ℝ) s)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro y
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     constructor
     · exact contMDiffAt_id
     · have hρx : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞)

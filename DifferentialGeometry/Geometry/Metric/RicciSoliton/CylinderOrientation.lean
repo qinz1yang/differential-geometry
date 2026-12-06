@@ -28,8 +28,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Module.Connected
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.Instances.Quotient
@@ -232,7 +232,7 @@ private theorem cylinder_form_ambient_continuous (β : CylinderTopForm) :
       (fun x : Cylinder => (show Ambient [⋀^Fin 3]→L[Real] Real from
         (β x).compContinuousLinearMap (cylinderTangentFraming x).symm.toContinuousLinearMap)) := by
     intro x
-    have hx := (contMDiffAt_totalSpace.mp (h x)).2
+    have hx := (contMDiffAt_totalSpace_iff.mp (h x)).2
     apply hx.congr_of_eventuallyEq
     filter_upwards [] with y
     rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply]

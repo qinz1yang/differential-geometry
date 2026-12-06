@@ -34,7 +34,7 @@ theorem tendstoUniformlyOn_chartDensity_of_metricDerivNorm
       (fun k z => chartDensity (g k) alpha ((extChartAt I alpha).symm z))
       (fun z => chartDensity gInf alpha ((extChartAt I alpha).symm z)) l K := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hb : ∀ i : Fin (Module.finrank Real E), ∃ C : Real,
       ∀ z ∈ K, Real.sqrt (chartGramOnE R alpha i i z) ≤ C := by
     intro i

@@ -114,7 +114,7 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
         rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
           (I := I) g basis (identityInvMetric (Idx := s)) hinv]
         simp [identityInvMetric, diagonalInvMetric]
-  let R : MultilinearMap Real (fun _ : Fin 4 => TangentSpace I x) Real :=
+  let R : MultilinearMap (RingHom.id Real) (fun _ : Fin 4 => TangentSpace I x) Real :=
     (metricRm04At (I := I) (M := M) g x).toMultilinearMap
   have hRform : IsAlgCurvForm (fun a b c d => R ![a, b, c, d]) := by
     have h := mem_algebraicCurvatureTensorSubmodule.mp

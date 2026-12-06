@@ -212,7 +212,6 @@ theorem quadratic_weakGrad_energy_le_on_ball_of_ae_eq_on_annulus
     filter_upwards [(measure_eq_zero_iff_ae_notMem).mp (Measure.addHaar_sphere volume c r)]
       with x hx
     have hne : dist x c ≠ r := by simpa only [mem_sphere] using hx
-    apply propext
     change (dist x c < R ∧ ¬ dist x c < r) ↔ (dist x c < R ∧ ¬ dist x c ≤ r)
     simp only [not_lt, not_le]
     exact and_congr_right fun _ =>
@@ -302,7 +301,6 @@ theorem quadratic_weakGrad_energy_le_on_ball_of_ae_eq_on_complement
     filter_upwards [(measure_eq_zero_iff_ae_notMem).mp (Measure.addHaar_sphere volume c s)]
       with x hx
     have hne : dist x c ≠ s := by simpa only [mem_sphere] using hx
-    apply propext
     change (dist x b < R ∧ ¬ dist x c < s) ↔ (dist x b < R ∧ ¬ dist x c ≤ s)
     simp only [not_lt, not_le]
     exact and_congr_right fun _ =>

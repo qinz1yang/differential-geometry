@@ -267,7 +267,7 @@ theorem span_eq_top_of_cobounded [FiniteDimensional ℝ E] (D : Submodule ℤ E)
     (R : ℝ) (hR : ∀ x : E, ∃ v : D, dist x (v : E) ≤ R) :
     Submodule.span ℝ (D : Set E) = ⊤ := by
   let S := Submodule.span ℝ (D : Set E)
-  let : IsClosed (S : Set E) := S.closed_of_finiteDimensional
+  let : IsClosed (S : Set E) := S.isClosed_of_finiteDimensional
   have hzero : S.mkQ = 0 := linear_eq_zero_of_uniform_bound S.mkQ R (fun x => by
     obtain ⟨v, hv⟩ := hR x
     have hmem : (v : E) ∈ S := Submodule.subset_span v.property

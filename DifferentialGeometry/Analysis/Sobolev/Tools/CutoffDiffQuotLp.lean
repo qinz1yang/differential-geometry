@@ -22,14 +22,14 @@ variable {α E 𝕜 : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
   {μ : Measure α} {p : ℝ≥0∞} {s : Set α}
 
 def zeroExtend (hs : MeasurableSet s) (u : Lp E p (μ.restrict s)) : Lp E p μ :=
-  ((memLp_indicator_iff_restrict hs).mpr (Lp.memLp u)).toLp _
+  ((memLp_indicator_iff_restrict hs.nullMeasurableSet).mpr (Lp.memLp u)).toLp _
 
 theorem coeFn_zeroExtend (hs : MeasurableSet s) (u : Lp E p (μ.restrict s)) :
     zeroExtend hs u =ᵐ[μ] s.indicator u := MemLp.coeFn_toLp _
 
 @[simp] theorem norm_zeroExtend (hs : MeasurableSet s) (u : Lp E p (μ.restrict s)) :
     ‖zeroExtend hs u‖ = ‖u‖ := by
-  rw [zeroExtend, Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict hs]
+  rw [zeroExtend, Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
   rfl
 
 theorem zeroExtend_add (hs : MeasurableSet s) (u v : Lp E p (μ.restrict s)) :

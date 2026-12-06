@@ -31,7 +31,7 @@ theorem SolutionOn.localPullback_curvature_derivative_normSq
         (metricRm04 ((S.localPullback p hp).base.metric t)) k x) =
     normSq0S (S.base.metric t) (p x) (4 + k)
       (iterCov (S.base.metric t) 4 (metricRm04 (S.base.metric t)) k (p x)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact Geometry.Tensor.normSq0S_iterCov_localPullMetric (S.base.metric t) p hp
     (metricRm04 (localPullMetric (S.base.metric t) p hp)) (metricRm04 (S.base.metric t))
     (fun y v => metricRm04StandardAt_localPullMetric (S.base.metric t) p hp
@@ -47,7 +47,7 @@ theorem SolutionOn.localPullback_ricci_derivative_normSq
         ((S.localPullback p hp).base.metric t) k x) =
     normSq0S (S.base.metric t) (p x) (2 + k)
       (ricCovTower (S.base.metric t) (S.base.metric t) k (p x)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact Geometry.Tensor.normSq0S_iterCov_localPullMetric (S.base.metric t) p hp
     (metricRicci (localPullMetric (S.base.metric t) p hp)) (metricRicci (S.base.metric t))
     (fun y v => Geometry.Tensor.metricRicciAt_localPullMetric (S.base.metric t) p hp y v) k x

@@ -28,8 +28,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import all Mathlib.Order.Notation
@@ -291,8 +291,8 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
   by_cases hV : S.G.symm (torusPD q) ∈ S.V
   · have hU : IsOpen ({q : ℂ × Circle | ‖q.1‖ < 3} ∩
         (fun q : ℂ × Circle => S.G.symm (torusPD q)) ⁻¹' S.V) :=
-      (S.continuousOn_symm_torusPD.mono fun q (hq : ‖q.1‖ < 3) =>
-        show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage hO3 S.V_open
+      (S.continuousOn_symm_torusPD.mono (t := {q : ℂ × Circle | ‖q.1‖ < 3})
+        fun q (hq : ‖q.1‖ < 3) => show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage hO3 S.V_open
     refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
       (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>

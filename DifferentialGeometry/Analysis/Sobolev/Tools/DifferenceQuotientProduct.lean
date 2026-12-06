@@ -53,9 +53,9 @@ theorem eLpNorm_spatial_diffQuot_le_eLpNorm_weakPartial_local
       (eLpNorm_eLpNorm (by norm_num) hDQ.aestronglyMeasurable).symm
     _ ≤ eLpNorm (fun t => eLpNorm (fun x => V (t, x))
         2 (volume.restrict Ω')) 2 μ := by
-      apply eLpNorm_mono_enorm_ae
+      apply eLpNorm_mono_eNorm_ae
         (aestronglyMeasurable_eLpNorm_prodMk_left (by norm_num) hDQ.aestronglyMeasurable)
-      simpa only [enorm_eq_self] using hslice
+      simpa only [eNorm_eq_self] using hslice
     _ = _ := eLpNorm_eLpNorm (by norm_num) (Lp.stronglyMeasurable V).aestronglyMeasurable
 
 end DifferentialGeometry.Analysis.Sobolev

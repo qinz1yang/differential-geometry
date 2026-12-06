@@ -19,14 +19,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private def dualToAlternating (k : ℕ) :
     ((⋀[ℝ]^k E) →L[ℝ] ℝ) →L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ := by
-  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   exact (musicalEquiv k).toContinuousLinearMap.comp
     (InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 private theorem dualToAlternating_apply (k : ℕ)
     (a : (⋀[ℝ]^k E) →L[ℝ] ℝ) (v : Fin k → E) :
     dualToAlternating k a v = a (ιMulti ℝ k v) := by
-  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   change musicalEquiv k ((InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm a) v = _
   rw [musicalEquiv_apply, InnerProductSpace.toDual_symm_apply]
 
@@ -101,7 +101,7 @@ theorem contMDiff_musicalEquiv_map (k : ℕ) :
       (fun p : TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) => p)).innerSL_bundle
   intro p
   have hd := hdual p
-  rw [contMDiffAt_totalSpace] at hd ⊢
+  rw [contMDiffAt_totalSpace_iff] at hd ⊢
   refine ⟨hd.1, ?_⟩
   have hL : ContMDiff 𝓘(ℝ, (⋀[ℝ]^k F) →L[ℝ] ℝ) 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ) n
       (exteriorPower.dualToAlternating (E := F) k) :=
@@ -142,7 +142,7 @@ theorem contMDiff_musicalEquiv_symm (k : ℕ) :
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
   let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
-  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.completeSpace ℝ _
   have h := (contMDiff_musicalEquiv (IB := IB) (n := n) F V k).clm_bundle_inverse
     (fun _ => ContinuousLinearMap.isInvertible_equiv)
   simpa using h

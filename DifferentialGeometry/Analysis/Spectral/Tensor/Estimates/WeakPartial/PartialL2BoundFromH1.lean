@@ -73,7 +73,7 @@ private lemma exists_eLpNorm_tensorChartComponentScalar_le_const_mul_h1Norm
     have h_nnnorm_ofReal :
         (‖S.toCcTensor‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S.toCcTensor‖ := by
       rw [show ((‖S.toCcTensor‖₊ : ℝ≥0∞)) = ‖S.toCcTensor‖ₑ from
-        (enorm_eq_nnnorm _).symm, ← ofReal_norm _]
+        (eNorm_eq_nnNorm _).symm, ← ofReal_norm _]
     rw [h_nnnorm_ofReal, h_norm_eq]
   rw [h_eq] at hB
   have h_l2_le_h1 :

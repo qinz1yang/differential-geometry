@@ -153,7 +153,7 @@ theorem gluedFamily_closed_regularity
     intro t ht x v w
     have hgerm : Icc (0 : ℝ) τ =ᶠ[𝓝 t] Ici 0 := by
       filter_upwards [Iio_mem_nhds ht.2] with s hs
-      exact propext
+      exact
         ⟨fun h => h.1, fun h => ⟨h, (show s < τ from hs).le⟩⟩
     exact (hasDerivWithinAt_congr_set hgerm).mp
       (hHclosed t (Ico_subset_Icc_self ht) x v w)
@@ -164,7 +164,7 @@ theorem gluedFamily_closed_regularity
     · rw [heq, gluedFamily_at_endpoint, hzero]
   have hleftGerm : Icc (0 : ℝ) T =ᶠ[𝓝 T] Iic T := by
     filter_upwards [Ioi_mem_nhds hT] with s hs
-    exact propext
+    exact
       ⟨fun h => h.2, fun h => ⟨(show 0 < s from hs).le, h⟩⟩
   have hcross :
       ∀ (x : E) (v w : TangentSpace 𝓘(ℝ, E) x),

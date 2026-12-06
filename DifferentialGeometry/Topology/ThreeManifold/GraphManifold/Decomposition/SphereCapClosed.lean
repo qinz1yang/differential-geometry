@@ -22,11 +22,10 @@ variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 instance sphereCapQuotientConnected [ConnectedSpace C.Carrier] :
     ConnectedSpace B.SphereCapQuotient := by
   let : PreconnectedSpace (ClosedCell 3) := by
-    apply Subtype.preconnectedSpace
     have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) := by
       simpa only [Metric.closedBall, dist_zero_right] using
         (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ))
-    exact hconv.isPreconnected
+    exact Subtype.preconnectedSpace hconv.isPreconnected
   let a : C.Carrier := Classical.choice inferInstance
   let A : Option (Fin B.sphereCount) → Set B.SphereCapQuotient := fun i =>
     match i with

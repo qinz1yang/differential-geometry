@@ -28,6 +28,7 @@ private theorem changeBasepoint_cast {X : Type*} [TopologicalSpace X] {p m z : X
       (fundamentalGroupChangeBasepoint β₀ g)
   generalize fundamentalGroupChangeBasepoint β₀ g = c
   rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
+  obtain ⟨c⟩ := c
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
@@ -104,8 +105,7 @@ theorem exists_closed_geodesic_of_primitive_class (g : SmoothRiemannianMetric to
     have hgen : loopDegreeClass (ContinuousMap.id loopCircle) 1 =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath) := by
       unfold loopDegreeClass
-      change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
-      congr 1
+      congr 2
       ext t
       change ((((1 : ℤ) : ℝ) * (t : ℝ) : ℝ) : loopCircle) = ((t : ℝ) : loopCircle)
       simp

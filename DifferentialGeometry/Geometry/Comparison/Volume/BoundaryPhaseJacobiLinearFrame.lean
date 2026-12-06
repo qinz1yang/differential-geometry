@@ -39,7 +39,7 @@ theorem boundaryPhasePoint_smooth (g : SmoothRiemannianMetric I N)
   let P : Set (E × ℝ) := (W : Set E) ×ˢ univ
   let phase : E × ℝ → TangentBundle I N × ℝ := fun q => (σ q.1, q.2)
   have hphase : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) (I.tangent.prod 𝓘(ℝ)) ∞ phase P :=
-    (hσ.comp contMDiff_fst.contMDiffOn (fun q hq => hq.1)).prodMk
+    (hσ.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
       contMDiff_snd.contMDiffOn
   have hD : D = P ∩ phase ⁻¹' g.geodesicFlowDomain := by
     ext q
@@ -55,7 +55,7 @@ theorem boundaryPhasePoint_smooth (g : SmoothRiemannianMetric I N)
     contMDiff_proj (TangentSpace I : N → Type _)
   have hfoot := hproj.comp_contMDiffOn (g.contMDiffOn_geodesicFlow (r := ⊤) le_top)
   refine ⟨hopen, ?_⟩
-  exact hfoot.comp (hphase.mono (fun q hq => ⟨hq.1, mem_univ q.2⟩)) (fun q hq => hq.2)
+  exact hfoot.comp (hphase.mono (fun q hq => by exact ⟨hq.1, mem_univ q.2⟩)) (fun q hq => hq.2)
 
 theorem boundaryPhasePoint_smoothAt (g : SmoothRiemannianMetric I N)
     (W : Opens E) (σ : E → TangentBundle I N)

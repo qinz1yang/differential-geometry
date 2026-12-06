@@ -54,7 +54,7 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 private noncomputable def fourOf
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 4 2) :

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Involution.QuotientProjecti
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

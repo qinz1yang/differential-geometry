@@ -176,7 +176,7 @@ def solidTorusCollar :
     have hmap : ContMDiff halfCollarModel signedCollarModel ∞
         (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
       contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
-    have h := cliffordSeam.contMDiffOn.comp hmap.contMDiffOn (fun q hq => by
+    have h := cliffordSeam.contMDiffOn.comp hmap.contMDiffOn (fun q (hq : q ∈ halfCollarSource) => by
       have hq' : q.2.val 0 < 1 := hq
       have h0 : 0 ≤ q.2.val 0 := q.2.2
       exact ⟨by linarith, by linarith⟩)

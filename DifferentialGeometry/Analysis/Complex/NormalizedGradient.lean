@@ -110,8 +110,8 @@ private theorem lipschitzOnWith_of_radial_and_punctured_derivative_bounds
     have hxs : x ∈ s := ⟨hx, mem_ball_self hnormx⟩
     have hys : y ∈ s := ⟨hy, by simpa only [mem_ball, dist_eq_norm, norm_sub_rev] using hnear⟩
     have hmean := Convex.norm_image_sub_le_of_norm_fderiv_le
-      (fun z hz => hd z hz.1 (hzero z hz))
-      (fun z hz => hder z hz.1 (hzero z hz))
+      (fun z hz => by exact hd z hz.1 (hzero z hz))
+      (fun z hz => by exact hder z hz.1 (hzero z hz))
       ((convex_ball (0 : ℂ) r).inter (convex_ball x ‖x‖)) hys hxs
     exact hmean.trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))
   · have hfar : ‖x‖ ≤ ‖x - y‖ := le_of_not_gt hnear

@@ -164,7 +164,7 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart
               (modelWithCornersEuclideanHalfSpace n) M) α u)
           (chartTargetEuclid (n := n) (M := M) α) from
     (ENNReal.tsum_mul_left).symm]
-  exact ENNReal.tsum_le_tsum (fun α => (h_per_chart α).2)
+  exact tsum_le_tsum (fun α => (h_per_chart α).2)
 
 theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart_smooth
     [T2Space M] [SigmaCompactSpace M]

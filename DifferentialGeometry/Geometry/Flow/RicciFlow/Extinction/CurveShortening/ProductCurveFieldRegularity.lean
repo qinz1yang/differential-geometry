@@ -61,7 +61,7 @@ theorem field_smoothOn_inner [T2Space M] {J : Set ℝ} (g : ℝ → SmoothRieman
   intro t ht x
   have hb : ContMDiffWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun z : ℝ => c.coverLift z t) univ x :=
-    (Bundle.contMDiffAt_totalSpace.mp (hV t ht x)).1.contMDiffWithinAt
+    (Bundle.contMDiffAt_totalSpace_iff.mp (hV t ht x)).1.contMDiffWithinAt
   have hψ : ContMDiffAt 𝓘(ℝ, ℝ)
       ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E × ℝ →L[ℝ] E × ℝ →L[ℝ] ℝ)) ∞
       (fun z : ℝ => (⟨c.coverLift z t,
@@ -75,7 +75,7 @@ theorem field_smoothOn_inner [T2Space M] {J : Set ℝ} (g : ℝ → SmoothRieman
     (E₁ := fun p : M × ℝ => TangentSpace (I.prod 𝓘(ℝ, ℝ)) p)
     (E₂ := fun p : M × ℝ => TangentSpace (I.prod 𝓘(ℝ, ℝ)) p)
     (E₃ := fun _ : M × ℝ => ℝ) hψ (hV t ht x) (hW t ht x)
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   have hinner : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
       (fun z : ℝ => (coverProductMetric (g t) lambda hlambda).inner
         (c.coverLift z t) (V z t) (W z t)) x := htotal.2
@@ -96,18 +96,18 @@ theorem field_smoothOn_const_smul {J : Set ℝ} (a : ℝ → ℝ → ℝ)
       (fun z : ℝ => (⟨c.coverLift z t, V z t⟩ :
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) x := hV t ht x
   have hb' : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ (fun z : ℝ => c.coverLift z t) x :=
-    (Bundle.contMDiffAt_totalSpace.mp hV').1
+    (Bundle.contMDiffAt_totalSpace_iff.mp hV').1
   have hVrep : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E × ℝ) ∞
       (fun z : ℝ => (e (⟨c.coverLift z t, V z t⟩ :
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))).2) x :=
-    (Bundle.contMDiffAt_totalSpace.mp hV').2
+    (Bundle.contMDiffAt_totalSpace_iff.mp hV').2
   have hsm : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E × ℝ) ∞
       (fun z : ℝ => a z t • (e (⟨c.coverLift z t, V z t⟩ :
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))).2) x :=
     contMDiffAt_iff_contDiffAt.mpr
       ((contMDiffAt_iff_contDiffAt.mp (ha t ht x)).smul
         (contMDiffAt_iff_contDiffAt.mp hVrep))
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨hb', ?_⟩
   refine hsm.congr_of_eventuallyEq ?_
   filter_upwards [hb'.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds hbase)] with z hz

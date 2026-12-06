@@ -51,12 +51,12 @@ private theorem weighted_tangent_ae :
     have hmeas : μ.restrict (blowUp x r '' S) =
         (‖r⁻¹‖₊ ^ (m + 1)) • Measure.map (blowUp x r) (μ.restrict S) := by
       ext T hT
-      rw [Measure.restrict_apply hT, Measure.smul_apply, Measure.map_apply hemb.measurable hT,
+      rw [Measure.restrict_apply hT, smul_apply, Measure.map_apply hemb.measurable hT,
         Measure.restrict_apply (hemb.measurable hT), ← Set.image_preimage_inter, himg]
       rfl
     rw [hmeas, integral_smul_nnreal_measure, hemb.integral_map, NNReal.smul_def, smul_eq_mul]
     congr 1
-    rw [NNReal.coe_pow, coe_nnnorm, Real.norm_eq_abs, abs_inv, abs_of_pos hr, inv_pow]
+    rw [NNReal.coe_pow, coe_nnNorm, Real.norm_eq_abs, abs_inv, abs_of_pos hr, inv_pow]
   have hdensity : ∀ (θ : Eucl P → ℝ) (S : Set (Eucl P)), MeasurableSet S →
       IntegrableOn θ S (μHE[m + 1] : Measure (Eucl P)) →
       ∀ᵐ x ∂(μHE[m + 1] : Measure (Eucl P)), x ∉ S →
@@ -100,7 +100,7 @@ private theorem weighted_tangent_ae :
         ext z; simp only [mem_inter_iff]; tauto
       rw [Measure.toOuterMeasure_apply, hν, withDensity_apply _ (hS.inter measurableSet_closedBall),
         Measure.restrict_restrict (hS.inter measurableSet_closedBall), hSB,
-        ← ofReal_integral_norm_eq_lintegral_enorm (hθ.mono_set inter_subset_left)]
+        ← ofReal_integral_norm_eq_lintegral_eNorm (hθ.mono_set inter_subset_left)]
       simp only [Real.norm_eq_abs]
     rw [hball, ENNReal.toReal_div, ENNReal.toReal_ofReal hI, ENNReal.toReal_mul,
       ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal hρ0.le, Real.rpow_natCast, ← hω]
@@ -846,12 +846,12 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
     have hmeas : μ.restrict (blowUp x r '' S) =
         (‖r⁻¹‖₊ ^ (m + 1)) • Measure.map (blowUp x r) (μ.restrict S) := by
       ext T hT
-      rw [Measure.restrict_apply hT, Measure.smul_apply, Measure.map_apply hemb.measurable hT,
+      rw [Measure.restrict_apply hT, smul_apply, Measure.map_apply hemb.measurable hT,
         Measure.restrict_apply (hemb.measurable hT), ← Set.image_preimage_inter, himg]
       rfl
     rw [hmeas, integral_smul_nnreal_measure, hemb.integral_map, NNReal.smul_def, smul_eq_mul]
     congr 1
-    rw [NNReal.coe_pow, coe_nnnorm, Real.norm_eq_abs, abs_inv, abs_of_pos hr, inv_pow]
+    rw [NNReal.coe_pow, coe_nnNorm, Real.norm_eq_abs, abs_inv, abs_of_pos hr, inv_pow]
   have hdens : ∀ (κ : Measure (Eucl P)) (x : Eucl P),
       dimensionalUpperDensity κ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x < ⊤ →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ r in 𝓝[>] (0 : ℝ),
@@ -903,7 +903,7 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
       refine ⟨?_⟩
       rw [hμq, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
       refine lt_of_le_of_lt (lintegral_mono fun y => ?_) hθV.2
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (le_abs_self _)
     have hac : μ.restrict (M ∩ V) ≪ μq := withDensity_absolutelyContinuous' hθm (by
       filter_upwards [ae_restrict_mem₀ hMV] with y hy
@@ -1221,7 +1221,7 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
           ξ x (ContinuousAlternatingMap.alternatizeUncurryFin (a.smulRight β)) *
             ∫ z in (L : Set (Eucl P)), ϕ z ∂μ := by
         rw [← integral_const_mul]
-        refine setIntegral_congr_fun L.closed_of_finiteDimensional.measurableSet fun z hz => ?_
+        refine setIntegral_congr_fun L.isClosed_of_finiteDimensional.measurableSet fun z hz => ?_
         change ξ x (Ω z) = ξ x (ContinuousAlternatingMap.alternatizeUncurryFin (a.smulRight β)) * ϕ z
         rw [hΩL z hz, map_smul, smul_eq_mul, mul_comm]
       have hLϕ : 0 < ∫ z in (L : Set (Eucl P)), ϕ z ∂μ := by
@@ -1324,7 +1324,7 @@ private theorem rn_positive_real_density : ∀ (X : Type) [MeasurableSpace X] (�
       by_cases hx : 0 < (h x).toReal
       · rw [indicator_of_mem (show x ∈ B ∩ {x | 0 < (h x).toReal} from ⟨hxB, hx⟩),
           ENNReal.ofReal_toReal hxfin.ne]
-      · rw [indicator_of_notMem fun hxM => hx hxM.2]
+      · rw [indicator_of_notMem fun hxM => by exact hx hxM.2]
         exact ((ENNReal.toReal_eq_zero_iff _).mp
           (le_antisymm (not_lt.mp hx) ENNReal.toReal_nonneg)).resolve_right hxfin.ne
     rw [hrep, withDensity_congr_ae hae, withDensity_indicator hM, Measure.restrict_restrict hM,
@@ -1885,7 +1885,7 @@ private theorem mass_measure_rectifiable : ∀ (P m : ℕ) (U : Set (Eucl P)), I
     hBkm fun α => measure_mono_null (image_mono hBkP') (hQ α)
   have hμP' : μ P' = 0 :=
     measure_mono_null (union_sdiff_cancel hBkP').symm.subset
-      (measure_union_null hμBk (hac (ae_le_set.1 hBkae.symm.le)))
+      (measure_union_null hμBk (hac (ae_subset.1 hBkae.superset)))
   have hP'0 : (μHE[m + 1] : Measure (Eucl P)) P' = 0 :=
     (positive_density_cover_null P (m + 1) μ W P' hWo hWfin
       (hP'B₀.trans (hB₀U.trans hUW)) fun x hx => hB₀D x (hP'B₀ hx)).2 hμP'

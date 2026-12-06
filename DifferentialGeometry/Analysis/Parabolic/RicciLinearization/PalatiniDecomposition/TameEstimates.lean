@@ -48,7 +48,7 @@ private lemma real_sq_add_three_le {a b c K0 K1 K2 W : ℝ}
     (a + b + c) ^ 2 ≤ 3 * (K0 + K1 + K2) * W := by
   nlinarith only [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c), h0, h1, h2]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

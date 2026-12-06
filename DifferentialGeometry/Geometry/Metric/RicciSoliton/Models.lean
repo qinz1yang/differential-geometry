@@ -606,7 +606,7 @@ theorem isGaussianGradientRicciSoliton_metricRm04At_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {sigma : Real}
     (hGaussian : isGaussianGradientRicciSoliton (E := E) g f sigma) (x : M) :
     metricRm04At (I := I) g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨hsigma, Ψ, b, hmetric, hpotential⟩ := hGaussian
   ext v
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
@@ -722,7 +722,7 @@ theorem riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq :
       (roundSphereShrinkerRadius 2 ^ 2)
       (sq_pos_of_pos (roundSphereShrinkerRadius_pos (by decide : 2 ≤ 2)))
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
-    finrank_euclideanSpace_fin, Measure.smul_apply, smul_eq_mul,
+    finrank_euclideanSpace_fin, smul_apply, smul_eq_mul,
     riemannianVolumeMeasure_roundMetric_sphere_univ_eq,
     show Real.sqrt (roundSphereShrinkerRadius 2 ^ 2) = Real.sqrt 2 by
       rw [roundSphereShrinkerRadius_two]

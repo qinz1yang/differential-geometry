@@ -22,8 +22,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Algebra.SMul
@@ -100,7 +100,8 @@ theorem cellInsertion_contMDiffAt {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖
     ((isSmoothEmbedding_closedCell_inclusion 2).isImmersion.isImmersionAt
       (cellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
+  exact _root_.Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
+    (continuousAt_id.congr hi.symm)
 
 theorem cellInsertion_injective_mfderiv {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖ < 1) :
     Injective (mfderiv (𝓡 3) (𝓡∂ 3) cellInsertion x) := by

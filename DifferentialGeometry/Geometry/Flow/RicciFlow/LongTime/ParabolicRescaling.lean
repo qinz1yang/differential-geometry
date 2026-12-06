@@ -89,7 +89,7 @@ theorem ball_castRescale_iff {t : Icc (0 : ℝ) H.toHistory.horizon}
 private theorem radius_clock_rescale {a t r c : ℝ} (hc : 0 < c) :
     a / c = t / c - (r / Real.sqrt c) ^ 2 ↔ a = t - r ^ 2 := by
   rw [div_pow, Real.sq_sqrt hc.le, ← sub_div]
-  exact div_left_inj' hc.ne'
+  exact div_left_inj₀ hc.ne'
 
 variable {H} in
 theorem isParabolicallyRmControlledBall_rescale_iff

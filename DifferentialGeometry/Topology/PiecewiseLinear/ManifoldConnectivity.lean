@@ -78,7 +78,8 @@ theorem dualGraph_preconnected_of_common_vertex
     (dualGraph n K).Preconnected := by
   classical
   let T := {s : Finset E // s ∈ K.faces ∧ s.card = n + 1}
-  let _ : Finite T := ((Set.toFinite K.faces).subset (fun _ h => h.1)).to_subtype
+  let _ : Finite T := ((Set.toFinite K.faces).subset
+    (t := {s : Finset E | s ∈ K.faces ∧ s.card = n + 1}) (fun _ h => h.1)).to_subtype
   intro s t
   by_contra hst
   let P : Set E := ⋃ u : {u : T // (dualGraph n K).Reachable s u},

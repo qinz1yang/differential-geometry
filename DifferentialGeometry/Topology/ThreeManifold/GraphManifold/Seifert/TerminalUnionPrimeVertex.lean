@@ -30,6 +30,7 @@ def turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)) (x : X) :
 
 theorem commute_turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)) (x : X)
     (g : FundamentalGroup X x) : g * turnLoop H x = turnLoop H x * g := by
+  obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p =>
     let ℓ : Path x x := H.evalAt x
@@ -37,14 +38,15 @@ theorem commute_turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)
       have h' := Path.Homotopic.map_trans_evalAt H p
       rw [show p.map (ContinuousMap.id X).continuous = p from Path.map_id p] at h'
       exact h'
+    apply End.ext
     change Path.Homotopic.Quotient.mk (ℓ.trans p) = Path.Homotopic.Quotient.mk (p.trans ℓ)
     exact Path.Homotopic.Quotient.eq.mpr h.symm
 
 theorem turnLoop_naturality (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X))
     (f : C(X, Y)) {x y : X} (γ : Path x y) :
     Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk (γ.map f.continuous))
-        (FundamentalGroup.map f y (turnLoop H y)) =
-      Path.Homotopic.Quotient.trans (FundamentalGroup.map f x (turnLoop H x))
+        (FundamentalGroup.map f y (turnLoop H y)).toPath =
+      Path.Homotopic.Quotient.trans (FundamentalGroup.map f x (turnLoop H x)).toPath
         (Path.Homotopic.Quotient.mk (γ.map f.continuous)) := by
   let ℓx : Path x x := H.evalAt x
   let ℓy : Path y y := H.evalAt y
@@ -95,9 +97,10 @@ theorem circleTurnLoop_ne_one (u : Circle) :
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop u))) =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath) := by
     rw [FundamentalGroup.mapOfEq_apply]
+    apply End.ext
     change Path.Homotopic.Quotient.mk
       (((circleTurnLoop u).map (e.symm : C(Circle, UnitAddCircle)).continuous).cast
-        he.symm he.symm) = _
+        he.symm he.symm) = Path.Homotopic.Quotient.mk circleGeneratorPath
     congr 1
     ext θ
     change e.symm (circleTurn θ * u) = ((θ : ℝ) : UnitAddCircle)
@@ -164,6 +167,7 @@ theorem turn_portMap (P : ProductFibredPiece T i k) (j : Fin k) (θ : I) (x : To
 theorem turnLoop_portMap (P : ProductFibredPiece T i k) (j : Fin k) (x : Torus) :
     turnLoop P.turn (P.portMap j x) = FundamentalGroup.map (P.portMap j) x
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop x))) := by
+  apply End.ext
   change Path.Homotopic.Quotient.mk (P.turn.evalAt (P.portMap j x)) =
     Path.Homotopic.Quotient.mk ((torusTurnLoop x).map (P.portMap j).continuous)
   congr 1
@@ -261,6 +265,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 
   let c : FundamentalGroup ↑(G.leftRegion j ∩ G.rightRegion j) x :=
     FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)
   have hcW : FundamentalGroup.map (subsetToAmbient _) x c = B.fibreClass p₀ := by
+    apply End.ext
     change Path.Homotopic.Quotient.mk (γ.map (subsetToAmbient _).continuous) =
       Path.Homotopic.Quotient.mk ((B.product.turn.evalAt p₀).map B.productToCarrier.continuous)
     congr 1
@@ -293,6 +298,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 
     exact fun a => DifferentialGeometry.Topology.Group.commute_of_injective_of_isCyclic (FundamentalGroup.map fL _) (hfLb _).1 _ _
   have hcR : FundamentalGroup.map (interToRight (G.leftRegion j) (G.rightRegion j)) x c =
       FundamentalGroup.map incl p₀ (turnLoop B.product.turn p₀) := by
+    apply End.ext
     change Path.Homotopic.Quotient.mk (γ.map (interToRight _ _).continuous) =
       Path.Homotopic.Quotient.mk ((B.product.turn.evalAt p₀).map incl.continuous)
     congr 1

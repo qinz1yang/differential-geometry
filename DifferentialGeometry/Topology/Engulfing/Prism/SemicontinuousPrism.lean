@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Engulfing.Prism.Prism
 

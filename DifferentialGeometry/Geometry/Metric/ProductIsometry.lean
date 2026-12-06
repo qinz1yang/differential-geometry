@@ -26,7 +26,7 @@ private theorem ricciTensor_prod_real_self_eq_zero_iff
     (x : M × ℝ) (hscalar : metricScalarAt g x.1 ≠ 0)
     (v : TangentSpace (I.prod 𝓘(ℝ, ℝ)) x) :
     ricciTensor (g.prod (euclideanMetric (E := ℝ))) x v v = 0 ↔ v.1 = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [ricciTensor_productMetric]
   have hflat : ricciTensor (euclideanMetric (E := ℝ)) x.2 v.2 v.2 = 0 := by
     rw [ricciTensor_apply]

@@ -138,12 +138,12 @@ theorem eLpNorm_comp_le_of_jacobian_lower_bound {p : ℝ≥0∞}
       ∫⁻ x, ‖f (Phi x)‖ₑ ^ q ∂(volume.restrict Ω) =
         eLpNorm (fun x => f (Phi x)) p (volume.restrict Ω) ^ q := by
     rw [eLpNorm_eq_eLpNorm' hp_zero hptop hcomp, hq_def]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hq_pos
+    exact lintegral_rpow_eNorm_eq_rpow_eLpNorm' hq_pos
   have hRHS :
       ∫⁻ y, ‖f y‖ₑ ^ q ∂(volume.restrict Ω') =
         eLpNorm f p (volume.restrict Ω') ^ q := by
     rw [eLpNorm_eq_eLpNorm' hp_zero hptop hf, hq_def]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hq_pos
+    exact lintegral_rpow_eNorm_eq_rpow_eLpNorm' hq_pos
   rw [hLHS, hRHS] at hint_le'
   set A : ℝ≥0∞ := eLpNorm (fun x => f (Phi x)) p (volume.restrict Ω) with hA_def
   set B : ℝ≥0∞ := eLpNorm f p (volume.restrict Ω') with hB_def
@@ -179,9 +179,10 @@ theorem quasiMeasurePreserving_of_measurable_of_differentiable_leftInverse
     (hPhi : Measurable Phi) (hPsi : Differentiable ℝ Psi)
     (hmaps : Set.MapsTo Phi Ω Ω') (hmapsInv : Set.MapsTo Psi Ω' Ω)
     (hleft : Set.LeftInvOn Psi Phi Ω) (hright : Set.RightInvOn Psi Phi Ω') :
-    Measure.QuasiMeasurePreserving Phi (volume.restrict Ω) (volume.restrict Ω') := by
+    Measurable Phi ∧
+      MeasureTheory.QuasiMeasurePreserving Phi (volume.restrict Ω) (volume.restrict Ω') := by
   classical
-  refine ⟨hPhi, ?_⟩
+  refine ⟨hPhi, hPhi.aemeasurable, ?_⟩
   refine Measure.AbsolutelyContinuous.mk ?_
   intro s hs hs_zero
   rw [Measure.restrict_apply hs] at hs_zero
@@ -212,7 +213,8 @@ theorem quasiMeasurePreserving_of_jacobian_lower_bound {d : ℕ}
     (hmaps : Set.MapsTo Phi Ω Ω')
     (hinj : Set.InjOn Phi Ω) {c : ℝ} (hc : 0 < c)
     (hdet : ∀ x ∈ Ω, c ≤ |(fderiv ℝ Phi x).det|) :
-    Measure.QuasiMeasurePreserving Phi (volume.restrict Ω) (volume.restrict Ω') := by
+    Measurable Phi ∧
+      MeasureTheory.QuasiMeasurePreserving Phi (volume.restrict Ω) (volume.restrict Ω') := by
   classical
   have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
   have himage_subset : Phi '' Ω ⊆ Ω' := by
@@ -272,7 +274,7 @@ theorem quasiMeasurePreserving_of_jacobian_lower_bound {d : ℕ}
       exact le_antisymm hconst (zero_le)
     have hcpos : 0 < ENNReal.ofReal c := ENNReal.ofReal_pos.mpr hc
     exact (mul_eq_zero.mp hzero').resolve_left hcpos.ne'
-  refine ⟨hPhi_meas, ?_⟩
+  refine ⟨hPhi_meas, hPhi_meas.aemeasurable, ?_⟩
   refine Measure.AbsolutelyContinuous.mk ?_
   intro s hs hs_zero
   rw [Measure.map_apply hPhi_meas hs,

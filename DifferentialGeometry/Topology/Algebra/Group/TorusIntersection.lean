@@ -20,7 +20,7 @@ theorem slopeMap_mem_range_iff (v w : Fin 2 → ℤ) (hw : IsCoprime (w 0) (w 1)
     (z : Circle) :
     slopeMap v z ∈ Set.range (slopeMap w) ↔ z ^ (v 0 * w 1 - v 1 * w 0) = 1 := by
   rw [mem_range_slopeMap_iff w hw]
-  simp only [slopeMap, ← zpow_mul, zpow_sub, mul_inv_eq_one]
+  simp only [slopeMap, ← _root_.zpow_mul, _root_.zpow_sub, mul_inv_eq_one]
 
 private def rootsOfUnityEquivZPow (n : ℤ) :
     rootsOfUnity n.natAbs Circle ≃ {z : Circle // z ^ n = 1} :=

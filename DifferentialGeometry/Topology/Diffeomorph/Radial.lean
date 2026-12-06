@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Diffeomorph.Extension
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

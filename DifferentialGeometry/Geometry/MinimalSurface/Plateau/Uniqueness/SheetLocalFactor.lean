@@ -54,7 +54,7 @@ theorem map_nhds_eq_of_local_factor {U V : ℂ → M} {Φ : ℂ → ℂ} {N : Se
   let D : ℂ ≃L[ℝ] ℂ :=
     (LinearEquiv.ofBijective (fderiv ℝ Φ z).toLinearMap hbij).toContinuousLinearEquiv
   have hstrict : HasStrictFDerivAt Φ (D : ℂ →L[ℝ] ℂ) z := by
-    have h := hΦz.hasStrictFDerivAt (by simp)
+    have h := hΦz.hasStrictFDerivAt_fderiv (by simp)
     convert h using 1
     exact ContinuousLinearMap.ext fun v => rfl
   have hmap : Filter.map Φ (𝓝 z) = 𝓝 (Φ z) := hstrict.map_nhds_eq_of_equiv

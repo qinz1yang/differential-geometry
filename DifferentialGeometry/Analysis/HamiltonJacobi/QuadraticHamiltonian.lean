@@ -28,8 +28,8 @@ theorem continuousOn_quadratic_hamiltonian (hU : ∀ z ∈ U, z.1 ≠ 0) (b : κ
       w.1.1 k j * w.2.2.2 (0, b j) * w.2.2.2 (0, b k) -
     (1 / 2 : ℝ) * w.1.2 + w.2.2.1 / (2 * w.2.1.1)
   have hcoeff : ContinuousOn (fun z : Z => ((a z.1, r z.1), z)) (U ×ˢ univ) :=
-    ((haa.comp continuous_fst.continuousOn (fun _ hz => hz.1)).prodMk
-      (hr.comp continuous_fst.continuousOn (fun _ hz => hz.1))).prodMk continuousOn_id
+    ((haa.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).prodMk
+      (hr.comp continuous_fst.continuousOn Set.mapsTo_fst_prod)).prodMk continuousOn_id
   intro z hz
   have ht : 2 * z.1.1 ≠ 0 := mul_ne_zero two_ne_zero (hU z.1 hz.1)
   have hH : ContinuousAt H ((a z.1, r z.1), z) := by
@@ -66,8 +66,8 @@ theorem tendstoLocallyUniformlyOn_quadratic_hamiltonian (hU : ∀ z ∈ U, z.1 �
       w.1.1 k j * w.2.2.2 (0, b j) * w.2.2.2 (0, b k) -
     (1 / 2 : ℝ) * w.1.2 + w.2.2.1 / (2 * w.2.1.1)
   have hcoeff : ContinuousOn (fun z : Z => ((a z.1, r z.1), z)) (U ×ˢ univ) :=
-    ((haa.comp continuous_fst.continuousOn (fun _ hz => hz.1)).prodMk
-      (hr.comp continuous_fst.continuousOn (fun _ hz => hz.1))).prodMk continuousOn_id
+    ((haa.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).prodMk
+      (hr.comp continuous_fst.continuousOn Set.mapsTo_fst_prod)).prodMk continuousOn_id
   have hH (z : Z) (hz : z ∈ U ×ˢ univ) : ContinuousAt H ((a z.1, r z.1), z) := by
     have ht : 2 * z.1.1 ≠ 0 := mul_ne_zero two_ne_zero (hU z.1 hz.1)
     dsimp only [H, Z]

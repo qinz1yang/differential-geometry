@@ -117,10 +117,10 @@ private theorem exists_symm_cInf_of_contDiffOn
   have hF_cd : ∀ n, ContDiffOn Real ∞ (F n) D := by
     intro n
     exact ((hstage_cd n).comp contDiff_snd.contDiffOn
-      (fun z hz ↦ hz.2)).sub contDiff_fst.contDiffOn
+      Set.mapsTo_snd_prod).sub contDiff_fst.contDiffOn
   have hFInf_cd : ContDiffOn Real ∞ FInf D :=
     (hInf_cd.comp contDiff_snd.contDiffOn
-      (fun z hz ↦ hz.2)).sub contDiff_fst.contDiffOn
+      Set.mapsTo_snd_prod).sub contDiff_fst.contDiffOn
   have hPhiInf_cd : ContDiffOn Real ∞ PhiInf W₀ :=
     hInf_symm_cd.mono (fun w hw => (hW₀G (subset_closure hw)).1.1)
   have hgraph : Set.MapsTo (fun w ↦ (w, PhiInf w)) W₀ D := by
@@ -180,9 +180,9 @@ private theorem exists_symm_cInf_of_contDiffOn
     have hcomp := MapCInfConvergenceOnCompacts.comp hDopen isOpen_univ hpair_convergence
       (mapCInfConvergence_const (U := Set.univ) subMap)
       (fun n ↦ (hstage_cd n).comp contDiff_snd.contDiffOn
-          (fun z hz ↦ hz.2) |>.prodMk contDiff_fst.contDiffOn)
+          Set.mapsTo_snd_prod |>.prodMk contDiff_fst.contDiffOn)
       ((hInf_cd.comp contDiff_snd.contDiffOn
-          (fun z hz ↦ hz.2)).prodMk contDiff_fst.contDiffOn)
+          Set.mapsTo_snd_prod).prodMk contDiff_fst.contDiffOn)
       (fun _ ↦ hsub_cd) hsub_cd
       (fun _ _ ↦ Set.mem_univ _) (fun _ _ _ ↦ Set.mem_univ _)
     simpa only [F, FInf, subMap] using hcomp

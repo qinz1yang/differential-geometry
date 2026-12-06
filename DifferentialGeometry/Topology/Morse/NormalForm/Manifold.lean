@@ -145,7 +145,7 @@ theorem fderiv_fderiv_eq_associated_chartHessian (f : E → ℝ) (hf : ContDiff 
     intro x
     rfl
   have hs : IsSymmSndFDerivAt ℝ f 0 := by
-    exact hf.contDiffAt.isSymmSndFDerivAt (by norm_num [minSmoothness])
+    exact hf.contDiffAt.isSymmSndFDerivAt (by simp)
   have hsymm : (fderiv ℝ (fderiv ℝ f) 0 a) b = (fderiv ℝ (fderiv ℝ f) 0 b) a :=
     IsSymmSndFDerivAt.eq hs a b
   have htwoL : 2 * (fderiv ℝ (fderiv ℝ f) 0 a) b =

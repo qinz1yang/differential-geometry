@@ -167,7 +167,7 @@ private theorem sharpRawPullCenter_eLpNorm_toReal_le_mul_sum
     calc eLpNorm F 2 μ
         ≤ eLpNorm (A • ∑ i ∈ t, Z i) 2 μ := h_mono
       _ = ENNReal.ofReal A * eLpNorm (∑ i ∈ t, Z i) 2 μ := by
-          rw [eLpNorm_const_smul, Real.enorm_eq_ofReal hA]
+          rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal hA]
       _ ≤ ENNReal.ofReal A * ∑ i ∈ t, eLpNorm (Z i) 2 μ :=
           mul_le_mul_right (eLpNorm_sum_le (by norm_num)) _
       _ ≤ ENNReal.ofReal A * ∑ i ∈ t, ENNReal.ofReal (L i) :=

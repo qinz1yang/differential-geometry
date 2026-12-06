@@ -3,6 +3,9 @@ module
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 public section
 

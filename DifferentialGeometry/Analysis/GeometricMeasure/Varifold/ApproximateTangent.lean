@@ -432,9 +432,9 @@ private theorem ae_hasWeightedApproximateTangentSpaceAt_range_fderiv
     rcases le_or_gt (r k) 0 with hr | hr
     · rw [ball_eq_empty.2 hr, inter_empty, image_empty, measure_empty]
     obtain ⟨v₀, -, hv₀⟩ := (isCompact_closedBall (c k) (r k)).exists_isMaxOn
-      (nonempty_closedBall.2 hr.le) ((hG k).continuous_fderiv one_ne_zero).nnnorm.continuousOn
+      (nonempty_closedBall.2 hr.le) ((hG k).continuous_fderiv one_ne_zero).nnNorm.continuousOn
     have hLip : LipschitzOnWith ‖fderiv ℝ (G k) v₀‖₊ (G k) (ball (c k) (r k)) :=
-      (convex_ball (c k) (r k)).lipschitzOnWith_of_nnnorm_fderiv_le
+      (convex_ball (c k) (r k)).lipschitzOnWith_of_nnNorm_fderiv_le
         (fun v _ => ((hG k).differentiable one_ne_zero).differentiableAt)
         (fun v hv => hv₀ (ball_subset_closedBall hv))
     refine le_antisymm ?_ zero_le

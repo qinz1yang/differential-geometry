@@ -140,8 +140,8 @@ private theorem edist_le_of_derivative_bound
   rw [IsRiemannianManifold.out (I := 𝓘(ℝ, F))]
   have hpath : Manifold.riemannianEDist 𝓘(ℝ, F) (f x) (f y) ≤
       ∫⁻ t, ‖mfderiv (𝓡∂ 1) 𝓘(ℝ, F) (γ.map hf.continuous) t 1‖ₑ := by
-    rw [Manifold.riemannianEDist]
-    exact biInf_le _ hmap
+    rw [Manifold.riemannianEDist_def]
+    exact (iInf_le _ (γ.map hf.continuous)).trans (iInf_le _ hmap)
   refine hpath.trans ?_
   rw [← lintegral_const_mul' (ENNReal.ofReal C) _ ENNReal.ofReal_ne_top]
   apply lintegral_mono
@@ -223,7 +223,7 @@ private theorem pullbackMetricCross_riemannianEDistOf
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
     riemannianEDistOf (I := I) (Diffeomorph.pullbackMetricCross g Φ) x y =
       riemannianEDistOf (I := J) g (Φ x) (Φ y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [edistOf_iInf (I := I), edistOf_iInf (I := J)]
   apply le_antisymm
   · refine le_iInf fun γ' => le_iInf fun hγ' => ?_

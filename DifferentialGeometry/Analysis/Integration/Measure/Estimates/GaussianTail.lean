@@ -158,7 +158,7 @@ theorem lintegral_gaussian_le_of_ball_growth {X : Type*} [PseudoMetricSpace X]
       lintegral_iUnion_le _ _
     _ ≤ ∑' k : ℕ,
         C * ENNReal.ofReal (gaussianShell d decay (N + k)) :=
-      ENNReal.tsum_le_tsum fun k =>
+      tsum_le_tsum fun k =>
         lintegral_gaussian_unitAnnulus_le μ q d N k C hdecay hball
     _ = C * gaussianTail d decay N := by
       rw [ENNReal.tsum_mul_left]
@@ -215,7 +215,7 @@ theorem lintegral_gaussian_lt_top_of_exponential_ball_growth
         ENNReal.ofReal (Real.exp (-decay * dist q x ^ 2)) ∂μ := lintegral_iUnion_le _ _
     _ ≤ ∑' k : ℕ, C * ENNReal.ofReal (Real.exp growth) *
         ENNReal.ofReal (Real.exp (-decay * (k : ℝ) ^ 2 + growth * k)) :=
-      ENNReal.tsum_le_tsum hterm
+      tsum_le_tsum hterm
     _ = (C * ENNReal.ofReal (Real.exp growth)) *
         ∑' k : ℕ, ENNReal.ofReal (Real.exp (-decay * (k : ℝ) ^ 2 + growth * k)) :=
       ENNReal.tsum_mul_left
@@ -267,7 +267,7 @@ theorem antitone_gaussianTail_decay (d N : ℕ) :
     Antitone (fun decay : ℝ => gaussianTail d decay N) := by
   intro a b hab
   unfold gaussianTail
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro k
   apply ENNReal.ofReal_le_ofReal
   unfold gaussianShell

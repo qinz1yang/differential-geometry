@@ -715,7 +715,7 @@ theorem riemVol_exp_image_le
       rw [hempty] at hmem; exact hmem
     simp only [Function.mem_support, ne_eq, hval, ENNReal.ofReal_zero, not_true_eq_false] at hα
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ himg]
-  refine le_trans (ENNReal.tsum_le_tsum (fun α =>
+  refine le_trans (tsum_le_tsum (fun α =>
     pou_term_exp_le (I := I) g hEnorm x hK.measurableSet himg α)) ?_
   rw [DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset hsupp,
     ← lintegral_tsum (fun α : Tρ => (hsm α.val).aemeasurable)]

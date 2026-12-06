@@ -40,8 +40,9 @@ theorem quasiMeasurePreserving_of_contDiffOn_bijection {E : Type*}
     {phi psi : E → E} (hphi_m : Measurable phi)
     (hpsi : ContDiffOn ℝ 1 psi V) (hmaps : Set.MapsTo phi U V)
     (hleft : Set.LeftInvOn psi phi U) :
-    Measure.QuasiMeasurePreserving phi (volume.restrict U) (volume.restrict V) := by
-  refine ⟨hphi_m, ?_⟩
+    Measurable phi ∧
+      MeasureTheory.QuasiMeasurePreserving phi (volume.restrict U) (volume.restrict V) := by
+  refine ⟨hphi_m, hphi_m.aemeasurable, ?_⟩
   refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
   intro s hs_meas hs_zero
   rw [MeasureTheory.Measure.map_apply hphi_m hs_meas,
@@ -165,7 +166,8 @@ lemma chartTransitionEuclid_preimage_overlap_null
 
 private theorem chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
     [I.Boundaryless] (γ α : M) :
-    MeasureTheory.Measure.QuasiMeasurePreserving
+    Measurable (chartTransitionEuclidRestr (I := I) (M := M) γ α) ∧
+    MeasureTheory.QuasiMeasurePreserving
       (chartTransitionEuclidRestr (I := I) (M := M) γ α)
       ((volume : Measure EuclN).restrict
         (chartOverlapEuclid (I := I) (M := M) γ α))
@@ -207,16 +209,18 @@ private theorem chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
 
 theorem chartTransitionEuclid_quasiMeasurePreserving_restrict
     [I.Boundaryless] (γ α : M) :
-    MeasureTheory.Measure.QuasiMeasurePreserving
+    Measurable (chartTransitionEuclidRestr (I := I) (M := M) γ α) ∧
+    MeasureTheory.QuasiMeasurePreserving
       (chartTransitionEuclidRestr (I := I) (M := M) γ α)
       ((volume : Measure EuclN).restrict
         (chartOverlapEuclid (I := I) (M := M) γ α))
       (volume : Measure EuclN) :=
-  (chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
-    (I := I) (M := M) γ α).mono_right
-    (MeasureTheory.Measure.restrict_le_self
-      (μ := (volume : Measure EuclN))
-      (s := chartOverlapEuclid (I := I) (M := M) α γ)).absolutelyContinuous
+  ⟨(chartTransitionEuclidRestr_quasiMeasurePreserving_restrict (I := I) (M := M) γ α).1,
+    (chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
+      (I := I) (M := M) γ α).2.mono_right
+      (MeasureTheory.Measure.restrict_le_self
+        (μ := (volume : Measure EuclN))
+        (s := chartOverlapEuclid (I := I) (M := M) α γ)).absolutelyContinuous⟩
 
 theorem chartTransitionEuclidRestr_comp_ae_eq_restrict
     [I.Boundaryless] (γ α : M)
@@ -228,7 +232,7 @@ theorem chartTransitionEuclidRestr_comp_ae_eq_restrict
           (chartOverlapEuclid (I := I) (M := M) γ α)]
       fun y => h (chartTransitionEuclidRestr (I := I) (M := M) γ α y) :=
   (chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
-    (I := I) (M := M) γ α).ae_eq_comp hfh
+    (I := I) (M := M) γ α).2.ae_eq_comp hfh
 
 theorem chartTransitionEuclid_comp_ae_eq_restrict
     [I.Boundaryless] (γ α : M)

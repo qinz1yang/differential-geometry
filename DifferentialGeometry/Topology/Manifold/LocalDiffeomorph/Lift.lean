@@ -15,7 +15,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Filter.AtTopBot.Basic
@@ -449,7 +449,7 @@ theorem append_mid_eq
       exact hP.2.2 t ht' |>.2
   have heq := hPleft.eqOn (by norm_num) hU hloc hA'
   convert heq ⟨by norm_num, le_rfl⟩ using 1
-  all_goals norm_num
+  norm_num
 
 theorem cancel_right
     {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace Real E₁]

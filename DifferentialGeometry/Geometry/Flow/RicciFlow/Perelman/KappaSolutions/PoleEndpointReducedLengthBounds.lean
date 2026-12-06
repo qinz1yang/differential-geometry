@@ -51,7 +51,7 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
       (q (phi (co.φ k))) 1 ≤ A) :
     ∃ V : ℝ, 0 ≤ V ∧ ∀ᶠ k in atTop, ∀ y ∈ J,
       redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) 1 ≤ V := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero

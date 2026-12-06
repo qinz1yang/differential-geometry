@@ -11,7 +11,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -46,7 +46,7 @@ theorem ricciSharp_family_contMDiffOn_closed
         TotalSpace (E →L[ℝ] E)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x)))
       (Icc c b ×ˢ (univ : Set M)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hg := solution_metric_tensor_contMDiffOn_closed S hS hac hcb hslab hregular
   have hv := metricGaugeVelocityWithin_contMDiffOn hg (uniqueDiffOn_Icc hcb)
   apply hv.congr

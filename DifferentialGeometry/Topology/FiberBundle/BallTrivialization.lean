@@ -29,7 +29,7 @@ theorem contMDiff_modelTangentSection_of_contDiff {v : F → F} (hv : ContDiff �
     ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F).tangent ∞
       (fun x : F => (⟨x, v x⟩ : TangentBundle 𝓘(ℝ, F) F)) := by
   intro x
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_id, ?_⟩
   refine hv.contMDiff.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with y

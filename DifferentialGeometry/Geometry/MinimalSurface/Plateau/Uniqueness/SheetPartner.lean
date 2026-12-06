@@ -107,7 +107,7 @@ theorem exists_localBiLip_of_contDiffAt {Φ : ℂ → ℂ} {z : ℂ} (hΦ : Cont
     ∃ W ∈ 𝓝 z, ∃ K L : ℝ≥0, LipschitzOnWith K Φ W ∧
       ∀ y ∈ W, ∀ y' ∈ W, edist y y' ≤ (L : ℝ≥0∞) * edist (Φ y) (Φ y') :=
   DifferentialGeometry.Analysis.HasStrictFDerivAt.exists_local_biLipschitz
-    (hΦ.hasStrictFDerivAt (by simp)) hinj
+    (hΦ.hasStrictFDerivAt_fderiv (by simp)) hinj
 
 theorem exists_partner_of_mem_closure [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)

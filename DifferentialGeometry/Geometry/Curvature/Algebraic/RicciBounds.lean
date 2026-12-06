@@ -46,7 +46,7 @@ private theorem vec4_eq_vecFin {V : Type*} (a b c d : V) :
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 
 noncomputable def ricciCovector
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (v w : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (v w : V) :
     V →ₗ[ℝ] Module.Dual ℝ V where
   toFun x :=
     { toFun := fun y => R (RicciBounds.vec4 x v w y)
@@ -71,7 +71,7 @@ noncomputable def ricciCovector
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricciCovector_add_input
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (v w x x' : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (v w x x' : V) :
     ricciCovector R v w (x + x') =
       ricciCovector R v w x + ricciCovector R v w x' := by
   ext y
@@ -81,7 +81,7 @@ private theorem ricciCovector_add_input
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricciCovector_smul_input
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
     ricciCovector R v w (c • x) = c • ricciCovector R v w x := by
   ext y
   change R (RicciBounds.vec4 (c • x) v w y) = c * R (RicciBounds.vec4 x v w y)
@@ -90,7 +90,7 @@ private theorem ricciCovector_smul_input
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricciCovector_add_second
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (v v' w x : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (v v' w x : V) :
     ricciCovector R (v + v') w x =
       ricciCovector R v w x + ricciCovector R v' w x := by
   ext y
@@ -100,7 +100,7 @@ private theorem ricciCovector_add_second
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricciCovector_smul_second
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
     ricciCovector R (c • v) w x = c • ricciCovector R v w x := by
   ext y
   change R (RicciBounds.vec4 x (c • v) w y) = c * R (RicciBounds.vec4 x v w y)
@@ -109,7 +109,7 @@ private theorem ricciCovector_smul_second
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricciCovector_add_third
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (v w w' x : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (v w w' x : V) :
     ricciCovector R v (w + w') x =
       ricciCovector R v w x + ricciCovector R v w' x := by
   ext y
@@ -119,7 +119,7 @@ private theorem ricciCovector_add_third
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricciCovector_smul_third
-    (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
+    (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
     ricciCovector R v (c • w) x = c • ricciCovector R v w x := by
   ext y
   change R (RicciBounds.vec4 x v (c • w) y) = c * R (RicciBounds.vec4 x v w y)
@@ -127,17 +127,17 @@ private theorem ricciCovector_smul_third
   simpa [vec4_update_two, smul_eq_mul] using h
 
 noncomputable def RicciBounds.ricciEndAt
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (v w : V) : V →ₗ[ℝ] V :=
   D.sharp.toLinearMap.comp (ricciCovector R v w)
 
 noncomputable def algebraicRicciForm
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (v w : V) : ℝ :=
   LinearMap.trace ℝ V (RicciBounds.ricciEndAt D R v w)
 
 private theorem ricciEndAt_add_second
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (v v' w : V) :
     RicciBounds.ricciEndAt D R (v + v') w = RicciBounds.ricciEndAt D R v w + RicciBounds.ricciEndAt D R v' w := by
   ext x
@@ -148,7 +148,7 @@ private theorem ricciEndAt_add_second
   exact map_add _ _ _
 
 private theorem ricciEndAt_smul_second
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (c : ℝ) (v w : V) :
     RicciBounds.ricciEndAt D R (c • v) w = c • RicciBounds.ricciEndAt D R v w := by
   ext x
@@ -158,7 +158,7 @@ private theorem ricciEndAt_smul_second
   exact map_smul _ _ _
 
 private theorem algebraicRicciForm_add_second
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (v v' w : V) :
     algebraicRicciForm D R (v + v') w =
       algebraicRicciForm D R v w + algebraicRicciForm D R v' w := by
@@ -166,7 +166,7 @@ private theorem algebraicRicciForm_add_second
   rw [ricciEndAt_add_second, map_add]
 
 private theorem algebraicRicciForm_smul_second
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (c : ℝ) (v w : V) :
     algebraicRicciForm D R (c • v) w = c * algebraicRicciForm D R v w := by
   unfold algebraicRicciForm
@@ -174,7 +174,7 @@ private theorem algebraicRicciForm_smul_second
   rfl
 
 private theorem algebraicRicciForm_add_third
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (v w w' : V) :
     algebraicRicciForm D R v (w + w') =
       algebraicRicciForm D R v w + algebraicRicciForm D R v w' := by
@@ -189,7 +189,7 @@ private theorem algebraicRicciForm_add_third
   rw [h, map_add]
 
 private theorem algebraicRicciForm_smul_third
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (c : ℝ) (v w : V) :
     algebraicRicciForm D R v (c • w) = c * algebraicRicciForm D R v w := by
   unfold algebraicRicciForm
@@ -203,7 +203,7 @@ private theorem algebraicRicciForm_smul_third
   rfl
 
 private noncomputable def ricciScalarCovector
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) :
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) :
     V →ₗ[ℝ] Module.Dual ℝ V where
   toFun x :=
     { toFun := fun y => algebraicRicciForm D R x y
@@ -217,12 +217,12 @@ private noncomputable def ricciScalarCovector
     exact algebraicRicciForm_smul_second D R c x y
 
 private noncomputable def ricciScalarEnd
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) :
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ) :
     V →ₗ[ℝ] V :=
   D.sharp.toLinearMap.comp (ricciScalarCovector D R)
 
 theorem algebraicRicciForm_eq_sum
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℝ V)
     (hON : ∀ i j, D.inner (b i) (b j) = if i = j then 1 else 0)
     (v w : V) :
@@ -255,7 +255,7 @@ theorem algebraicRicciForm_eq_sum
   rw [vec4_eq_vecFin]
 
 private theorem algebraicScalar_eq_sum
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℝ V)
     (hON : ∀ i j, D.inner (b i) (b j) = if i = j then 1 else 0) :
     LinearMap.trace ℝ V (ricciScalarEnd D R) =
@@ -287,7 +287,7 @@ private theorem algebraicScalar_eq_sum
   rfl
 
 private theorem unit_bounds
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (hR : IsAlgCurvForm (fun a b c d => R ![a, b, c, d]))
     (hnonneg : ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → V),
       0 ≤ ∑ i, ∑ j, c i * c j * R ![v i, w i, w j, v j])
@@ -392,7 +392,7 @@ private theorem unit_bounds
     linarith
 
 theorem algebraic_curvature_operator_ricci_bounds
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (hR : IsAlgCurvForm (fun a b c d => R ![a, b, c, d]))
     (hnonneg : ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → V),
       0 ≤ ∑ i, ∑ j, c i * c j * R ![v i, w i, w j, v j])
@@ -449,7 +449,7 @@ theorem algebraic_curvature_operator_ricci_bounds
         _ = (∑ i, algebraicRicciForm D R (b i) (b i)) / 2 * r ^ 2 := by ring
 
 theorem algebraic_curvature_operator_scalar_nonnegative
-    (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (D : MetricFiberData V) (R : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 4 => V) ℝ)
     (hR : IsAlgCurvForm (fun a b c d => R ![a, b, c, d]))
     (hnonneg : ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → V),
       0 ≤ ∑ i, ∑ j, c i * c j * R ![v i, w i, w j, v j])

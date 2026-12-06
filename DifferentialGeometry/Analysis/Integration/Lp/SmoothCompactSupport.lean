@@ -64,10 +64,10 @@ theorem exists_contDiff_hasCompactSupport_dist_lt
       (measure_ne_top μ K) hμK
   have hUKmeas : MeasurableSet (U \ K) := hU.measurableSet.diff hK.measurableSet
   have hKsmall : eLpNorm ((U \ K).indicator f) 2 μ ≤ ENNReal.ofReal η :=
-    hsmall (U \ K) hUKmeas hUKμ.le
+    hsmall (U \ K) hUKmeas.nullMeasurableSet hUKμ.le
   obtain ⟨χ, hχ, hχc, hχts, hχone, hχrange⟩ :=
     exists_contDiff_cutoff_of_isCompact_subset_open hK hU hKU
-  have hKf_mem : MemLp (K.indicator f) 2 μ := (Lp.memLp f).indicator hK.measurableSet
+  have hKf_mem : MemLp (K.indicator f) 2 μ := (Lp.memLp f).indicator hK.measurableSet.nullMeasurableSet
   obtain ⟨g, hgc, hgs, hgdiff⟩ :=
     hKf_mem.exist_eLpNorm_sub_le (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num) hη
   let q : ℝ → X := fun x => χ x • g x
@@ -115,7 +115,7 @@ theorem exists_contDiff_hasCompactSupport_dist_lt
   have hT1_bound : eLpNorm T1 2 μ ≤ ENNReal.ofReal η := by
     refine hT1_le.trans ?_
     rw [hinc]
-    refine (eLpNorm_indicator_le (fun x => g x - K.indicator f x) hUKmeas).trans ?_
+    refine (eLpNorm_indicator_le (fun x => g x - K.indicator f x) hUKmeas.nullMeasurableSet).trans ?_
     exact (eLpNorm_sub_comm g (K.indicator f) 2 μ).le.trans hgdiff
   have hT2_bound : eLpNorm T2 2 μ ≤ ENNReal.ofReal η := by
     exact (eLpNorm_sub_comm (K.indicator f) g 2 μ).symm.le.trans hgdiff

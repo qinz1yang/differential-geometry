@@ -773,7 +773,7 @@ theorem exists_parabolicNondivergenceCoefficientRescaleExtension_schauder_bounds
             add_le_add (le_refl ‖principal i j p‖) hoscillation'
       _ = (‖principal i j p‖₊ +
           Ka i j * rho ^ (alpha : Real) : NNReal) := by
-        simp only [NNReal.coe_add, coe_nnnorm]
+        simp only [NNReal.coe_add, coe_nnNorm]
   · intro i
     simpa only [parabolicDriftCoefficientRescaleExtension] using
       parabolicTimeCenteredBallRetractionExtension_holderWith

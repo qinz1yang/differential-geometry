@@ -101,7 +101,7 @@ private lemma volume_restrict_le_smul_chartPulledWeightedMeasure_on_compact
   have hK_meas : MeasurableSet K := hK_compact.measurableSet
   refine Measure.le_iff.2 ?_
   intro A hA
-  rw [Measure.smul_apply, Measure.restrict_apply hA, Measure.restrict_apply hA]
+  rw [smul_apply, Measure.restrict_apply hA, Measure.restrict_apply hA]
   unfold chartPulledWeightedMeasure
   rw [withDensity_apply _ (hA.inter hK_meas)]
   have hc_ne_zero : c ≠ 0 := ne_of_gt hc_pos

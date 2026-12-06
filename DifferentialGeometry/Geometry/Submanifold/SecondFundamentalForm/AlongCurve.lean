@@ -158,8 +158,8 @@ theorem exists_unit_speed_geodesic_germ_in_range_of_vanishingSecondFundamentalFo
       alpha 0 = iota y ∧
         isUnitSpeedGeodesicGermIn gM (Set.range iota) alpha := by
   classical
-  let _ : CompleteSpace EN := FiniteDimensional.complete ℝ EN
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace EN := FiniteDimensional.completeSpace ℝ EN
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ EN) := ⟨Nat.ne_of_gt hdim⟩
   let _ : IsManifold IN 1 N :=
     IsManifold.of_le (I := IN) (M := N) (n := (∞ : WithTop ℕ∞)) (by decide)

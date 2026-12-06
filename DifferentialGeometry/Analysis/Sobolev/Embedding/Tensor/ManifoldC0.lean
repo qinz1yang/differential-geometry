@@ -177,7 +177,7 @@ theorem hsBlock_le_hsNorm_sq
         ∑ j ∈ Finset.range (2 * k + 1),
           ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E), F α₀ IJ j basisIdx) ≤ S := by
     rw [hS_def]
-    exact ENNReal.le_tsum (f := fun α : M => ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
+    exact le_tsum (f := fun α : M => ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E)),
       ∑ j ∈ Finset.range (2 * k + 1),
         ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E), F α IJ j basisIdx) α₀
@@ -537,7 +537,7 @@ theorem eLpNorm_sq_iteratedFDeriv_le_hsBlock
     filter_upwards with z hz
     have hLHS : ‖(‖iteratedFDeriv ℝ j f z‖)‖ₑ ^ 2 =
         ENNReal.ofReal (‖iteratedFDeriv ℝ j f z‖ ^ 2) := by
-      rw [Real.enorm_eq_ofReal (norm_nonneg _), ← ENNReal.ofReal_pow (norm_nonneg _)]
+      rw [Real.eNorm_eq_ofReal (norm_nonneg _), ← ENNReal.ofReal_pow (norm_nonneg _)]
     rw [hLHS]
     have hρz : c ≤ (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := hρ_lb z hz

@@ -773,7 +773,7 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
     (hκ : ∀ᶠ x in 𝓝 x₀, ι (κ x) = β x ∧ (κ x).proj = σ x) :
     ContMDiffAt I (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) m κ x₀ := by
   obtain ⟨-, h0proj⟩ := hκ.self_of_nhds
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hσ.congr_of_eventuallyEq (hκ.mono fun x hx => hx.2), ?_⟩
   rw [h0proj]
   set e := trivializationAt F V (σ x₀) with he
@@ -1034,7 +1034,7 @@ theorem exists_rate_of_isCompact_outward
     g.inner y (X y) u < -(κ / 2)} ∩ Sᶜ with hUdef
   refine ⟨U, isOpen_interior.inter hSc.isClosed.isOpen_compl, fun x hx => ⟨?_, hKS x hx⟩, κ / 2,
     half_pos hκ, infDist_add_mul_le_flow g hr hnorm hSc.isClosed hSne hφc hφ0 X hder
-      (fun x hx => hx.2) (fun x hx u hu => (interior_subset hx.1 u hu).le)⟩
+      (fun x hx => by exact hx.2) (fun x hx u hu => (interior_subset hx.1 u hu).le)⟩
   rw [mem_interior_iff_mem_nhds]
   exact eventually_forall_inner_lt g (fun x => g.finiteMinimizingDirectionsTo S x) hDbdd
     hDclosed X isOpen_univ hXc.continuousOn (mem_univ x) (fun u hu => by

@@ -21,7 +21,7 @@ theorem bijective_of_ne_zero_of_finrank_eq_one {V : Type*} [AddCommGroup V] [Mod
   have hinj : Function.Injective L := by
     rw [injective_iff_map_eq_zero]
     intro u hu
-    obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp h u
+    obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).mp h u
     have hu' : c • L v = 0 := by rw [← map_smul]; exact hu
     rcases smul_eq_zero.mp hu' with hc | hc
     · rw [hc, zero_smul]

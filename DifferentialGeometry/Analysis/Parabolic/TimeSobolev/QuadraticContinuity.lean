@@ -26,7 +26,7 @@ theorem intervalIntegrable_quadratic_of_continuousOn
     (hA : ContinuousOn A (Icc 0 L)) (u : timeH1 E L) :
     IntervalIntegrable
       (fun r => inner ℝ (A r (u.deriv r)) (u.deriv r)) volume 0 L := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hAmeas : AEStronglyMeasurable A (timeMeasure L) := by
     simpa only [timeMeasure] using hA.aestronglyMeasurable measurableSet_Icc
   obtain ⟨C₀, hC₀⟩ := isCompact_Icc.exists_bound_of_continuousOn hA
@@ -54,7 +54,7 @@ theorem tendsto_intervalIntegral_quadratic_of_tendsto_timeH1
       (𝓝 (∫ r in (0 : ℝ)..L,
         (1 / 2) * inner ℝ (ALim r (uLim.deriv r)) (uLim.deriv r))) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hJc : IsCompact (Icc (0 : ℝ) L) := isCompact_Icc
   have hKprod : IsCompact (Icc (0 : ℝ) L ×ˢ K) := hJc.prod hK
   let Cb : ℕ → ℝ := fun n =>

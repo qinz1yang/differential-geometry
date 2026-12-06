@@ -32,7 +32,7 @@ theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M)
       (Real.sqrt c)⁻¹ ^ (q + 2) *
         Real.sqrt (normSq0S g (ψ x) (2 + q) (iterCov g 2 A q (ψ x))) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross,
     tensor02CovDerivNormWith_scaleMetric g g c c hc hc A q (ψ x)]

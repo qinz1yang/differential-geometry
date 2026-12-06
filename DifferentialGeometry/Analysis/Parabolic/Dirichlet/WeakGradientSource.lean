@@ -362,7 +362,7 @@ private theorem ae_divergence_source_of_weak_derivatives
   filter_upwards [he, ae_all_iff.mpr hW] with p hp hwp
   rw [hp]
   simp only [hwp]
-  try rfl
+  rfl
 
 private theorem weak_gradient_source_integral_arithmetic
     {l s b c m e d r f : ℝ}

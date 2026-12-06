@@ -503,9 +503,12 @@ theorem exists_separation_margins
     · exact (hPCp w).trans (hCpU w)
     · exact hSnU e
   have hFLF : LocallyFinite fun i => {x : U | (x : M₁) ∈ F i} := by
-    convert hCpLF.sumElim ((hCpLF.subset fun w _ hx => hBdCp w hx).sumElim
-      ((hCpLF.subset fun w _ hx => hKCp w hx).sumElim
-        ((hCpLF.subset fun w _ hx => hPCp w hx).sumElim hSnLF))) using 1
+    convert hCpLF.sumElim ((hCpLF.subset (g := fun w => {x : U | (x : M₁) ∈ CpBd w})
+      fun w _ hx => hBdCp w hx).sumElim
+      ((hCpLF.subset (g := fun w => {x : U | (x : M₁) ∈ Kcore w})
+        fun w _ hx => hKCp w hx).sumElim
+        ((hCpLF.subset (g := fun w => {x : U | (x : M₁) ∈ P w})
+          fun w _ hx => hPCp w hx).sumElim hSnLF))) using 1
     funext i
     rcases i with (w | w | w | w | e) <;> rfl
   obtain ⟨r, hr, -, hsep⟩ :=

@@ -176,7 +176,7 @@ theorem _root_.ContinuousLinearMap.range_eq_on_Ioo_of_hasDerivAt_eq_comp
     let _ : FiniteDimensional ℝ S := by
       dsimp [S]
       infer_instance
-    let _ : IsClosed (S : Set G) := Submodule.closed_of_finiteDimensional S
+    let _ : IsClosed (S : Set G) := Submodule.isClosed_of_finiteDimensional S
     let Q : G →L[ℝ] G ⧸ S := S.mkQL
     let Z : ℝ → F →L[ℝ] G ⧸ S := fun τ => Q.comp (W τ)
     let R : ℝ → (F →L[ℝ] G ⧸ S) →L[ℝ] F →L[ℝ] G ⧸ S :=

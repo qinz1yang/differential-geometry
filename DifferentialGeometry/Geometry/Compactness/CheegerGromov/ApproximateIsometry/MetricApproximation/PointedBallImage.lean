@@ -39,7 +39,7 @@ theorem PartialDiffeomorphMetricApproximation.mapsTo_riemannianBallOf
     (hR : Real.sqrt (1 + ε) * r < R) (hbase : Φ P.basepoint = Q.basepoint) :
     Set.MapsTo Φ (riemannianBallOf P.metric P.basepoint r)
       (riemannianBallOf Q.metric Q.basepoint R) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : Bundle.RiemannianBundle (fun x : P.M => TangentSpace I x) := P.riemBundle
   let : Bundle.RiemannianBundle (fun x : Q.M => TangentSpace I x) := Q.riemBundle
   let : (x : P.M) → InnerProductSpace ℝ (TangentSpace I x) := P.riemInner

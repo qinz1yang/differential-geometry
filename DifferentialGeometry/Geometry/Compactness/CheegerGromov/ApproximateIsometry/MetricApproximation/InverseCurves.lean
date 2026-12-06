@@ -128,7 +128,7 @@ theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp_of_mapsT
         ((Φ.symm : N → M) ∘ gamma) (Icc a b) ∧
       MapsTo ((Φ.symm : N → M) ∘ gamma) (Icc a b) (Metric.closedBall O R) ∧
       ∀ s ∈ Icc a b, Φ (Φ.symm (gamma s)) = gamma s := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact D.lipschitzOnWith_symm_comp Φ hgnorm hhnorm Metric.isOpen_ball
     (D.ball_subset_image_closedBall Φ hgnorm hhnorm hcompact hx hmargin) hgamma hmem
 

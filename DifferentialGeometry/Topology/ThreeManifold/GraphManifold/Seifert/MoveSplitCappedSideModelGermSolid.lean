@@ -109,7 +109,7 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation
 
 theorem norm_embedding_le (x : (discPlanarBase.{u} 1).surface.Carrier) :
     ‖(discPlanarBase.{u} 1).embedding x‖ ≤ 3 :=
-  (mem_discSet_iff _).mp x.2
+  (mem_discSet_iff.{u} _).mp x.2
 
 theorem embedding_injective : Injective (discPlanarBase.{u} 1).embedding :=
   (discPlanarBase.{u} 1).isSmoothEmbedding.isEmbedding.injective

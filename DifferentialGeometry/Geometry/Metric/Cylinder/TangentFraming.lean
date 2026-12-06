@@ -149,7 +149,7 @@ theorem cylinderTangentFraming_hom_contMDiff :
               Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) A x))) := by
   apply ContMDiff.clm_bundle_of_map
   intro v
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨contMDiff_proj (TangentSpace ((𝓡 n).prod 𝓘(Real, Real))) v, ?_⟩
   exact cylinderTangentFraming_contMDiff v
 
@@ -164,7 +164,7 @@ def cylinderDifferentialForm {k : Nat} (α : A [⋀^Fin k]→L[Real] Real) :
             (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) A)
               (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) Real)))) := by
     intro x
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     have heq : (fun y : Metric.sphere (0 : A) 1 × Real =>
         (trivializationAt (A [⋀^Fin k]→L[Real] Real)

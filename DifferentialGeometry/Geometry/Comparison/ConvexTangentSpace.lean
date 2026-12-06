@@ -485,7 +485,7 @@ theorem hasTangentConeSpan_of_isPreconnected
   have hKdim : Module.finrank ℝ K = maxSliceDim I C := by
     rw [hKdef, LinearEquiv.finrank_map_eq]
     exact finrank_sliceTangent_maxSliceLocus hEnorm hC hqN
-  have hKclosed : IsClosed (K : Set E) := K.closed_of_finiteDimensional
+  have hKclosed : IsClosed (K : Set E) := K.isClosed_of_finiteDimensional
   have hKmem : ∀ y ∈ maxSliceLocus I C ∩ Q, (Φ.symm y : E) ∈ K := by
     rintro y ⟨hyN, hyQ⟩
     obtain ⟨⟨-, hsrc, hchord⟩, hjoinN⟩ := hPQ (Set.mk_mem_prod hqP hyQ)

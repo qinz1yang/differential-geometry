@@ -11,7 +11,7 @@ import all Mathlib.Algebra.Order.Group.Nat
 import all Mathlib.Algebra.Order.Monoid.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Basic.UnivLE
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Logic.Small.Basic
 import all Mathlib.Tactic.CategoryTheory.Reassoc

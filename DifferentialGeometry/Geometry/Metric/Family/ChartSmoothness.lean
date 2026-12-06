@@ -67,7 +67,7 @@ theorem contMDiffOn_inner_localFrame_of_contMDiffOn_inner
     (w := fun q => e.localFrame b j q.2)
     h' hv hw
   intro z hz
-  exact (contMDiffWithinAt_totalSpace.mp (hsec z hz)).2
+  exact (contMDiffWithinAt_totalSpace_iff.mp (hsec z hz)).2
 
 theorem contMDiffOn_chartGramMatrix_of_contMDiffOn_inner
     (g : ℝ → SmoothRiemannianMetric I M) {V : Set ℝ}

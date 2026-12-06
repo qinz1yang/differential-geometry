@@ -180,7 +180,7 @@ theorem LinearMap.IsSymmetric.ker_le_ker_of_commute_of_inner_apply_self_eq_zero
   rw [LinearMap.mem_ker] at hx ⊢
   have hTx : S (T x) = 0 := by
     have h := LinearMap.congr_fun hcomm.eq x
-    simpa [Module.End.mul_apply, hx] using h
+    simpa [mul_apply_eq_comp, hx] using h
   have hsum : S (x + T x) = 0 := by simp [hx, hTx]
   have h := hzero (x + T x) (LinearMap.mem_ker.mpr hsum)
   simp only [map_add, inner_add_left, inner_add_right] at h
@@ -437,7 +437,8 @@ private theorem frame_energy_add_smul_id {T : E →ₗ[ℝ] E} {k : ℕ}
     {e : Fin k → E} (he : Orthonormal ℝ e) (c : ℝ) :
     ∑ i, ⟪(T + c • (LinearMap.id : E →ₗ[ℝ] E)) (e i), e i⟫_ℝ =
       ∑ i, ⟪T (e i), e i⟫_ℝ + k * c := by
-  simp_rw [add_apply, smul_apply, LinearMap.id_apply, inner_add_left, inner_smul_left]
+  simp_rw [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.id_apply, inner_add_left,
+    inner_smul_left]
   rw [Finset.sum_add_distrib]
   simp [he.norm_eq_one, mul_comm]
 

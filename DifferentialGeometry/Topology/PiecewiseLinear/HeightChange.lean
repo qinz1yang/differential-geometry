@@ -123,7 +123,7 @@ theorem eventually_exists_homeomorph_adjust_height_preserving_submodule
   have hvlip : LipschitzWith ((‖f - ℓ‖₊ * k) * ‖d‖₊) (fun x => φ x • d) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
-    rw [dist_eq_norm, ← sub_smul, norm_smul, NNReal.coe_mul, coe_nnnorm]
+    rw [dist_eq_norm, ← sub_smul, norm_smul, NNReal.coe_mul, coe_nnNorm]
     have hbound := hφlip.dist_le_mul x y
     rw [dist_eq_norm] at hbound
     calc ‖φ x - φ y‖ * ‖d‖ ≤ (((‖f - ℓ‖₊ * k : NNReal) : ℝ) * dist x y) * ‖d‖ :=
@@ -248,7 +248,7 @@ theorem hasPLCrossingAt_of_small_plHomeomorph
     calc ‖ℓ (a x) - ℓ (a y)‖ * ‖d‖ ≤
           ((‖ℓ‖₊ * k : NNReal) * dist x y) * ‖d‖ :=
         mul_le_mul_of_nonneg_right hbound (norm_nonneg _)
-      _ = _ := by simp only [NNReal.coe_mul, coe_nnnorm]; ring
+      _ = _ := by simp only [NNReal.coe_mul, coe_nnNorm]; ring
   have hF := isPLHomeomorphOn_id_add_of_lipschitz hb hblip hk
   let F : E ≃ₜ E :=
     (Homeomorph.Set.univ E).symm.trans (hF.homeomorph.trans (Homeomorph.Set.univ E))

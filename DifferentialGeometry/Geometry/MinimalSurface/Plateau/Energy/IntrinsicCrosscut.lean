@@ -180,7 +180,7 @@ private theorem integral_normalized_arc_speed_sq_le
     intro t ht
     dsimp only [l, k]
     constructor <;> nlinarith [ht.1, ht.2]
-  have hql : Measure.QuasiMeasurePreserving l volume volume := by
+  have hql : MeasureTheory.QuasiMeasurePreserving l volume volume := by
     simpa only [l, smul_eq_mul, Function.comp_def] using
       ((measurePreserving_add_left (volume : Measure ℝ) a).quasiMeasurePreserving.comp
         (Measure.quasiMeasurePreserving_smul volume hk.ne'))

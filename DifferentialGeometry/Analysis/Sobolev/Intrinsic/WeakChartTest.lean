@@ -56,7 +56,7 @@ theorem tsupport_weightedChartTest_subset (g : SmoothRiemannianMetric I M) (α :
     tsupport (weightedChartTest g α i φ hφ hsupp) ⊆ tsupport φ := by
   apply closure_mono
   intro _ hx
-  contrapose! hx
+  contrapose hx
   apply Function.notMem_support.mpr
   rw [weightedChartTest_apply, Function.notMem_support.mp hx, zero_div, zero_smul]
   rfl

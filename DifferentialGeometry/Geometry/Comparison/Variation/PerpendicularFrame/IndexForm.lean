@@ -176,7 +176,7 @@ theorem perpCurv_smooth
       (fun t : ℝ => TotalSpace.mk' ℝ
         (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) t (1 : ℝ)) := by
     intro t
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const (c := (1 : ℝ)))
@@ -581,7 +581,7 @@ theorem perpLift_smooth
           (perpFrameLift (I := I) F y t)) := by
   classical
   intro t₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hγ t₀, ?_⟩
   have hyi : ∀ i, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
       (fun t => y t i) t₀ := by
@@ -594,7 +594,7 @@ theorem perpLift_smooth
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (γ t) (F i t))).2) t₀ := by
     intro i
-    exact ((contMDiffAt_totalSpace (f := fun t : ℝ =>
+    exact ((contMDiffAt_totalSpace_iff (f := fun t : ℝ =>
       TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (γ t) (F i t))).1 (hF i t₀)).2
   have hsum : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞

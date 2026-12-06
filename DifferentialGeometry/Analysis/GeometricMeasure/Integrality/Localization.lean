@@ -215,7 +215,7 @@ theorem weighted_tangent_locality :
         (ENNReal.ofReal ((r ^ n)⁻¹) • (μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) μHE[n] := by
       refine ⟨hemb.measurable, ?_⟩
       ext B hB
-      rw [Measure.map_apply hemb.measurable hB, Measure.smul_apply]
+      rw [Measure.map_apply hemb.measurable hB, smul_apply]
       have hpre : blowUp x r ⁻¹' B = (fun z => x + z) '' ((fun z => r • z) '' B) := by
         ext z
         simp only [mem_preimage, mem_image, blowUp]
@@ -230,7 +230,7 @@ theorem weighted_tangent_locality :
         smul_eq_mul, ← mul_assoc]
       have hc : ENNReal.ofReal ((r ^ n)⁻¹) * ((‖r‖₊ ^ n : ℝ≥0) : ℝ≥0∞) = 1 := by
         rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity), NNReal.coe_pow,
-          coe_nnnorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
+          coe_nnNorm, Real.norm_of_nonneg hr.le, inv_mul_cancel₀ (pow_ne_zero n hr.ne'),
           ENNReal.ofReal_one]
       rw [hc, one_mul]
     rw [hmp.setIntegral_image_emb hemb g S, Measure.restrict_smul, integral_smul_measure,
@@ -292,29 +292,29 @@ theorem weighted_tangent_locality :
             ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) := by
       intro r hr hRr
       rw [hI r hr M θ hM, hI r hr M' θ' hM', ← mul_sub,
-        ← integral_sub (hint r hr hRr M θ hM hθρ) (hint r hr hRr M' θ' hM' hθ'ρ), enorm_mul,
-        Real.enorm_of_nonneg (by positivity), mul_left_comm]
+        ← integral_sub (hint r hr hRr M θ hM hθρ) (hint r hr hRr M' θ' hM' hθ'ρ), eNorm_mul,
+        Real.eNorm_of_nonneg (by positivity), mul_left_comm]
       gcongr
       calc ‖∫ z, f (blowUp x r z) * M.indicator θ z - f (blowUp x r z) * M'.indicator θ' z
               ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))‖ₑ
           ≤ ∫⁻ z, ‖f (blowUp x r z) * M.indicator θ z -
               f (blowUp x r z) * M'.indicator θ' z‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) :=
-            enorm_integral_le_lintegral_enorm _
+            eNorm_integral_le_lintegral_eNorm _
         _ ≤ ∫⁻ z, (closedBall x (R * r)).indicator
               (fun z => ENNReal.ofReal C * ‖M.indicator θ z - M'.indicator θ' z‖ₑ) z
               ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
             refine lintegral_mono fun z => ?_
             by_cases hz : z ∈ closedBall x (R * r)
-            · rw [Set.indicator_of_mem hz, ← mul_sub, enorm_mul, ← ofReal_norm]
+            · rw [Set.indicator_of_mem hz, ← mul_sub, eNorm_mul, ← ofReal_norm]
               gcongr
               exact hC _
-            · rw [hvan r hr z hz, zero_mul, zero_mul, sub_zero, enorm_zero]
+            · rw [hvan r hr z hz, zero_mul, zero_mul, sub_zero, eNorm_zero]
               exact zero_le
         _ = ENNReal.ofReal C * ∫⁻ z in closedBall x (R * r),
               ‖M.indicator θ z - M'.indicator θ' z‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
             rw [lintegral_indicator measurableSet_closedBall,
               lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    rw [tendsto_zero_iff_enorm_tendsto_zero]
+    rw [tendsto_zero_iff_eNorm_tendsto_zero]
     have hupper : Tendsto (fun r : ℝ => ENNReal.ofReal C * (ENNReal.ofReal ((r ^ n)⁻¹) *
         ∫⁻ z in closedBall x (R * r), ‖M.indicator θ z - M'.indicator θ' z‖ₑ
           ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))))) (𝓝[>] 0) (𝓝 0) := by

@@ -31,7 +31,7 @@ theorem exists_compact_diffeomorph_realizing_germ_up_to_derivative
   have h0W : (0 : E) ∈ W := by simp [W, h0U, h0V]
   let g : E → E := fun y ↦ f (A.symm y) - f 0
   have hg : ContDiffOn ℝ ∞ g W :=
-    (hf.comp A.symm.contDiff.contDiffOn (fun _ hy ↦ hy.1)).sub contDiffOn_const
+    (hf.comp A.symm.contDiff.contDiffOn (fun _ hy ↦ by exact hy.1)).sub contDiffOn_const
   have hg0 : g 0 = 0 := by simp [g]
   have hd : HasFDerivAt g (ContinuousLinearMap.id ℝ E) 0 := by
     have hA' : HasFDerivAt f (A : E →L[ℝ] E) (A.symm 0) := by simpa using hA

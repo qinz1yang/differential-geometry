@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 

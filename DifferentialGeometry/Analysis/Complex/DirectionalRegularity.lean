@@ -272,7 +272,6 @@ theorem volume_pos_rational_lineDifferentiableAt_and_lineDeriv_ne_zero
       have hhorizontal : LineDifferentiableAt ℝ h z (1 : ℂ) := by
         simpa only [Rat.cast_one, Rat.cast_zero, Complex.ofReal_one, Complex.ofReal_zero,
           zero_mul, add_zero] using hz 1 0
-      apply propext
       constructor
       · rintro ⟨hre, him, _, hn⟩
         exact ⟨hre, him, hhorizontal, hn⟩

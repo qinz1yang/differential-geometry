@@ -139,9 +139,9 @@ theorem exists_flowBox_of_levelChart (hf : MorseStrip I f a b)
     have h1 : ContMDiffOn 𝓘(ℝ, Fin n → ℝ) (𝓘(ℝ, ℝ).prod I) ∞
         (fun y : Fin n → ℝ => (-(y i₀), ψ₀ (y - y i₀ • e))) (boxSet i₀ ρ L) := by
       refine ContMDiffOn.prodMk ?_ ?_
-      · exact (contDiff_apply ℝ ℝ i₀).neg.contMDiff.contMDiffOn
+      · exact (contDiff_apply ℝ (fun _ => ℝ) i₀).neg.contMDiff.contMDiffOn
       · refine hψ₀.comp ?_ (fun y hy => hface (hbox_face y hy))
-        exact (contDiff_id.sub ((contDiff_apply ℝ ℝ i₀).smul contDiff_const)).contMDiff.contMDiffOn
+        exact (contDiff_id.sub ((contDiff_apply ℝ (fun _ => ℝ) i₀).smul contDiff_const)).contMDiff.contMDiffOn
     exact D.contMDiff_flow_joint.comp_contMDiffOn h1
   obtain ⟨E, hEs, -, hEΨ, -, hEsm, hEsms⟩ :=
     exists_openPartialHomeomorph_of_inverse (I := I) hbox_open hTopen hΨT hΦT hΦΨ hΨΦ hΨsm

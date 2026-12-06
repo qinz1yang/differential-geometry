@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 @[expose] public section
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -467,11 +470,11 @@ private theorem injective_area_formula : ∀ (n N : ℕ) (s : Set (Rn n)) (Φ : 
         · calc
             _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 *
                 ∫⁻ x in B ∩ t i, ENNReal.ofReal (fderiv ℝ Φ x).toLinearMap.normDet :=
-              ENNReal.tsum_le_tsum (fun i ↦ (hpiece i).1)
+              tsum_le_tsum (fun i ↦ (hpiece i).1)
             _ = _ := ENNReal.tsum_mul_left
         · calc
             _ ≤ ∑' i, (q : ℝ≥0∞) ^ 2 * μHE[Module.finrank ℝ E] (Φ '' (B ∩ t i)) :=
-              ENNReal.tsum_le_tsum (fun i ↦ (hpiece i).2)
+              tsum_le_tsum (fun i ↦ (hpiece i).2)
             _ = _ := ENNReal.tsum_mul_left
       have hlimit (a : ℝ≥0∞) :
           Tendsto (fun q : ℝ≥0 ↦ (q : ℝ≥0∞) ^ 2 * a) (𝓝[>] 1) (𝓝 a) := by

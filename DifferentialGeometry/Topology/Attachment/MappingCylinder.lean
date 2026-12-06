@@ -198,12 +198,12 @@ theorem rightRaw_eq_of_rel (i : B → K) (j : B → L)
     | inr b => simp [rightRaw, boundaryInclusion, attachingMap]; norm_num
 
 def leftPiece (i : B → K) (j : B → L) : Set (DoubleMappingCylinder i j) :=
-  fun z => Quot.lift (r := adjunctionRel (boundaryInclusion B) (attachingMap i j))
-    leftRaw (fun _ _ hab => leftRaw_eq_of_rel i j hab) z
+  {z | Quot.lift (r := adjunctionRel (boundaryInclusion B) (attachingMap i j))
+    leftRaw (fun _ _ hab => leftRaw_eq_of_rel i j hab) z}
 
 def rightPiece (i : B → K) (j : B → L) : Set (DoubleMappingCylinder i j) :=
-  fun z => Quot.lift (r := adjunctionRel (boundaryInclusion B) (attachingMap i j))
-    rightRaw (fun _ _ hab => rightRaw_eq_of_rel i j hab) z
+  {z | Quot.lift (r := adjunctionRel (boundaryInclusion B) (attachingMap i j))
+    rightRaw (fun _ _ hab => rightRaw_eq_of_rel i j hab) z}
 
 @[simp]
 theorem adjunctionMk_mem_leftPiece (i : B → K) (j : B → L)

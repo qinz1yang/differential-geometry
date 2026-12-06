@@ -172,11 +172,11 @@ import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -732,7 +732,7 @@ theorem halfSpace_entering [CompleteSpace E] {ℓ : E →L[ℝ] ℝ} {n : E} (hn
       ‖f y - f x - (A : E →L[ℝ] F) (y - x)‖ ≤ ε' * ‖y - x‖ := by
     intro x hx y hy
     refine Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le' (f' := f') (φ := (A : E →L[ℝ] F))
-      (fun z hz => (hf z (hballO hz.2) hz.1).mono
+      (s := S ∩ ball x₀ r') (fun z hz => (hf z (hballO hz.2) hz.1).mono
         (fun w hw => ⟨hw.1, hballO hw.2⟩)) (fun z hz => ?_)
       (hSc.inter (convex_ball x₀ r')) hx hy
     rw [← hA, ← dist_eq_norm]
@@ -1622,7 +1622,9 @@ private theorem puncturePatch_compatible (a b : Bool) :
       ((puncturePatch B β hβ a).trans (puncturePatch B β hβ b).symm)
       ((puncturePatch B β hβ a).trans (puncturePatch B β hβ b).symm).source := by
   cases b
-  · apply ((punctureNative_smooth B β hβ a).mono (fun z hz => hz.1)).congr
+  · apply ((punctureNative_smooth B β hβ a).mono (fun z
+      (hz : z ∈ ((puncturePatch B β hβ a).trans (puncturePatch B β hβ false).symm).source) =>
+        hz.1)).congr
     intro z hz
     exact puncturePatch_apply B β hβ a z hz.1
   · apply ((planarAtlas 2).contMDiffOn_iff_subtype_val _ _).mpr

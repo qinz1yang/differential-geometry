@@ -82,7 +82,7 @@ theorem contMDiffWithinAt_traceNormalizedCurvatureEndomorphism
   let : ∀ x, Module ℝ ((⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x)) := fun x => inferInstance
   have hP := (Bundle.ExteriorPower.contMDiff_endomorphismTensor_hom (I := I) F V 2).of_le hn
   have hPc := (hP (b p)).comp_contMDiffWithinAt p
-    (contMDiffWithinAt_totalSpace.mp hTsmooth).1
+    (contMDiffWithinAt_totalSpace_iff.mp hTsmooth).1
   exact ContMDiffWithinAt.of_clm_bundle_apply_of_injective
     (F := (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F)
     (G := ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)

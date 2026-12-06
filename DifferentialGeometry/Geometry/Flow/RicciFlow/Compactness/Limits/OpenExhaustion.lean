@@ -12,7 +12,7 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
@@ -68,7 +68,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
         ∀ n m t, t ∈ Icc (a n) (b n) → t ∈ Icc (a m) (b m) →
           (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
             (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
   obtain ⟨rho, hrho, hG⟩ :=
@@ -212,7 +212,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
         ∀ n m t, t ∈ Icc a b →
           (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
             (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
   obtain ⟨rho, hrho, hG⟩ :=

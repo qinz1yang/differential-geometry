@@ -42,7 +42,7 @@ theorem lCost_le_riemannianEDistOf_sq_div_add_of_metric_le
     lCost S T p q (r ^ 2) ≤
       (riemannianEDistOf (I := I) g p q).toReal ^ 2 / (2 * r) +
         2 * R * r ^ 3 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : Nonempty M := ⟨p⟩
   let : ConnectedSpace M := ⟨inferInstance⟩
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)

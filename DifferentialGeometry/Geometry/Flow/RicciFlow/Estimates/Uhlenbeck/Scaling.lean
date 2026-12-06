@@ -32,7 +32,8 @@ theorem ricci_ode_parabolic_scaling
   let _ : NormedSpace ℝ (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedSpace x
   have ha : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have hd := (hZ.scomp s ha.hasDerivWithinAt (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
+  have hd := (hZ.scomp s (ha.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
+    (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
   exact hd.congr_deriv (by
     simp only [Perelman.KappaSolutions.ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
 
@@ -90,7 +91,7 @@ theorem exists_uhlenbeck_parabolic_scaling
           (E := fun x => V x →L[ℝ] TangentSpace I x) (κ p.1 p.2).toContinuousLinearMap)
       ({s | parabolicTime τ c s ∈ J} ×ˢ (Set.univ : Set M)) := by
     exact (contMDiffOn_const.smul_bundle hcomp).congr (fun p hp => rfl)
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hκinv : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun p : ℝ × M => TotalSpace.mk' (E →L[ℝ] F) p.2
           (E := fun x => TangentSpace I x →L[ℝ] V x) (κ p.1 p.2).symm.toContinuousLinearMap)
@@ -135,7 +136,8 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_
   have hQ := fun r =>
     traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c r)) x
       (e (parabolicTime τ c r))
-  have h := (hR.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
+  have h := (hR.scomp s (htime.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
+    (fun _ hr => hr)).const_smul c⁻¹
   apply (h.congr_deriv (smul_smul _ _ _)).congr
   · intro r _
     exact hQ r
@@ -290,7 +292,8 @@ private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) 
   intro h
   have htime : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have hd := (h.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
+  have hd := (h.scomp s (htime.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
+    (fun _ hr => hr)).const_smul c⁻¹
   have heq : c⁻¹ • c⁻¹ •
       (metricLap (F := F) (g (parabolicTime τ c s)) (ι (parabolicTime τ c s))
         (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)) hmetric x +

@@ -742,7 +742,7 @@ private theorem tensor02Cov_triple_apply_smooth
         (ϕ := fun x => mvfderiv (I := I) (fun b => T b (Z b) (W b)) x)
         (v := fun x => Y x) h_extDeriv Y.contMDiff
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
   have h_covZ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) x
@@ -815,7 +815,7 @@ lemma tensor02Cov_toFun_contMDiff
       (fun x => (((tensor02Cov cov).toFun T x (Y x)) (Z x)) (W x)) :=
     tensor02Cov_triple_apply_smooth cov hT_inf Y Z W
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change (((tensor02Cov cov).toFun T y (Y y)) (Z y)) (W y) =

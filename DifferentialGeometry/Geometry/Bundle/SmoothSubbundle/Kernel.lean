@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Module.Complemented
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Basic
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ private theorem exists_kernel_frame
       exact Submodule.projectionOnto_apply_left hRQ
         (⟨A₀P p, LinearMap.mem_range_self A₀P.toLinearMap p⟩ : A₀P.range)]
     exact eP.symm_apply_apply p
-  let _ : CompleteSpace P := FiniteDimensional.complete 𝕜 P
+  let _ : CompleteSpace P := FiniteDimensional.completeSpace 𝕜 P
   let D : M → P →L[𝕜] P := fun x => L.comp ((A x).domRestrict P)
   have hD : ContMDiffOn I 𝓘(𝕜, P →L[𝕜] P) n D W := by
     simpa only [D, ContinuousLinearMap.domRestrict] using

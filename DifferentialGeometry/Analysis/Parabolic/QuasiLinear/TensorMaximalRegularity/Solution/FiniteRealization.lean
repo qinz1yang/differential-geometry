@@ -21,7 +21,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Result
@@ -101,7 +101,7 @@ theorem contDiff_and_continuousOn_iteratedDeriv_duhamel_realization
       continuousOn_const.add hw
     have hW : ContinuousOn (fun p : ℝ × ℝ => (f₀ + w p.1, p.2))
         (Icc 0 T ×ˢ univ) :=
-      (htime.comp continuousOn_fst (fun _ h => h.1)).prodMk continuousOn_snd
+      (htime.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk continuousOn_snd
     have h := (AddCircle.continuous_iteratedDeriv_scalarH1PiToContinuous g n).comp_continuousOn hW
     exact h.congr (by
       intro p hp

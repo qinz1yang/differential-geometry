@@ -1256,7 +1256,7 @@ theorem differentiableOn_sardMap (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hε : 
   have hv : posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c η w)) ≠ 0 := by
     apply ModelField.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p)
     have hland2 : D.landing p hq ε c η w ∈ (D.chart p hp).χ '' {y | morseNorm n y ≤ (D.chart p hp).R} :=
-      image_mono (fun y (hy : morseNorm n y < (D.chart p hp).R) => le_of_lt hy) hland
+      image_mono (s := {y | morseNorm n y < (D.chart p hp).R}) (fun _ hy => Set.mem_ofPred.2 (le_of_lt hy)) hland
     rw [← (D.chart p hp).f_eq_nf_symm hland2, f_landing hp hf hε hη hεR hηc hcq hlev hw0']
     linarith
   have hsp : ContMDiffAt 𝓘(ℝ, Fin (D.chart q hq).k → ℝ) 𝓘(ℝ, Fin n → ℝ) ∞
@@ -1679,7 +1679,8 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
       have hmem := flow_mem_of_negPart_eq_zero (D := D') hq hy'rm hu' (t := -t)
         (by linarith only [ht])
       rw [hback] at hmem
-      exact hdisj.notMem_of_mem_left hyb (image_mono (fun z hz =>
+      exact hdisj.notMem_of_mem_left hyb (image_mono
+        (s := {z | morseNorm n z ≤ morseNorm n y' ∧ negPart (D'.chart q hq).hk z = 0}) (fun z hz =>
         (D'.chart q hq).le_subset_ball (hy'R.trans_lt (D'.chart q hq).normalFormRadius_lt_chartBallRadius) hz.1) hmem)
     · obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ := exists_exit_desc (D := D') hf hq hε (y := y')
         (by linarith only [hsqy', hu0', hy'sq, hr'ε, hrmq]) hu'
@@ -1710,7 +1711,8 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
     · exfalso
       have hmem := flow_mem_of_posPart_eq_zero (D := D') hp hyrm hv (t := t) ht.le
       rw [hxt] at hmem
-      exact hdisj.notMem_of_mem_right hy'b (image_mono (fun z hz =>
+      exact hdisj.notMem_of_mem_right hy'b (image_mono
+        (s := {z | morseNorm n z ≤ morseNorm n y ∧ posPart (D'.chart p hp).hk z = 0}) (fun z hz =>
         (D'.chart p hp).le_subset_ball (hyR.trans_lt (D'.chart p hp).normalFormRadius_lt_chartBallRadius) hz.1) hmem)
     · obtain ⟨t₂, ht₂, hft₂, hstay, hprod⟩ := exists_exit_asc (D := D') hf hp hε (y := y)
         (by linarith only [hsqy, hv0, hysq, hr'ε, hrmp]) hv

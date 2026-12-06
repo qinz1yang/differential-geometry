@@ -41,7 +41,7 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
           ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) *
           gaussianTail (Module.finrank ℝ E)
             (η / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) 0) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat

@@ -134,7 +134,7 @@ theorem isCornerAt_of_local_affine_graph
   let a := e.symm (Plane.mk (-1) 0)
   let b := e.symm (Plane.mk 1 d)
   have hmap (x : Plane) : e.linear (x - p) = e x := by
-    have h : e.linear (x - p) = e x - e p := e.toAffineMap.linearMap_vsub x p
+    have h : e.linear (x - p) = e x - e p := e.toAffineMap.linear_apply_vsub x p
     simpa only [hep, sub_zero] using h
   have haneq : a - p ≠ 0 := by
     intro h

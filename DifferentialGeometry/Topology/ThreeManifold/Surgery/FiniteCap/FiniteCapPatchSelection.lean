@@ -34,7 +34,7 @@ theorem finiteCapComponentLabel_neighborhood (b : ι × Bool) (q : LabelQ)
     ⟨b, ⟨0, by simpa using hL.le⟩⟩, Or.inl ⟨⟨0, by simpa using hL.le⟩, rfl⟩⟩
   have hc : Continuous (fun x : N => finiteCapComponentLabel hL hδ f hf hdisj x.val) :=
     (continuous_finiteCapComponentLabel hL hδ f hf hdisj).comp continuous_subtype_val
-  exact PreconnectedSpace.constant (inferInstance : PreconnectedSpace N) hc (x := ⟨q, hq⟩) (y := p)
+  exact hc.isConst_of_preconnectedSpace.eq ⟨q, hq⟩ p
 
 theorem finiteCapNeighborhood_retained_iff (R : Set (ConnectedComponents (cutCore f)))
     (b : ι × Bool) (q : LabelQ)

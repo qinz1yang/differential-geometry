@@ -58,9 +58,7 @@ theorem eventually_forall_riemannianEDist_lt (g : SmoothRiemannianMetric 𝓘(�
       uniformity (freeLoop M) := by
     rw [ContinuousMap.mem_compactConvergence_entourage_iff]
     exact ⟨univ, {p : M × M | edist p.1 p.2 < ε}, isCompact_univ, hV, subset_rfl⟩
-  filter_upwards [UniformSpace.ball_mem_nhds γ₀ hE] with γ hγ θ
-  have h : riemannianEDistOf g (γ₀ θ) (γ θ) < ε := by
-    simpa only [hed] using hγ θ (mem_univ θ)
-  rwa [riemannianEDistOf_comm] at h
+  filter_upwards [SetRel.ball_mem_nhds γ₀ hE] with γ hγ θ
+  simpa only [hed] using hγ θ (mem_univ θ)
 
 end DifferentialGeometry.Geometry

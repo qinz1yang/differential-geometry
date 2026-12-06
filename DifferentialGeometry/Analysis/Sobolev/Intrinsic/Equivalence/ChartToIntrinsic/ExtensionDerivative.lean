@@ -391,7 +391,7 @@ lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
   rw [h_eq]
   let _ := g
   unfold wkpNormChart
-  exact ENNReal.le_tsum (f := fun β : M =>
+  exact le_tsum (f := fun β : M =>
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) 1 q
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed

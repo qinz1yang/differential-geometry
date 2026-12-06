@@ -89,7 +89,7 @@ theorem partitionOfUnity_assembled_section_contMDiff
         (TotalSpace.mk' E q.2 (∑ᶠ i, ρ i q.2 • Y i q.1 q.2) : TangentBundle I M)) := by
   classical
   intro q₀
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_snd, ?_⟩
   set x₀ : M := q₀.2 with hx₀
   set e := trivializationAt E (TangentSpace I) x₀ with he

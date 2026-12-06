@@ -31,8 +31,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
@@ -94,7 +94,7 @@ theorem exists_uniform_closed_metric_covariant_bounds
           ∀ q, 1 ≤ q → q ≤ N → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
             metricCovDerivNorm q (S.base.metric t) R x ≤ C q := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hb : ∀ q : ℕ, q ≤ N → ∃ C : ℝ, 0 ≤ C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         (U : Set M), IsOpen U → ∀ (R : SmoothRiemannianMetric I M)
@@ -113,7 +113,7 @@ theorem exists_uniform_closed_metric_covariant_bounds
             metricCovDerivNorm q (S.base.metric t) R x ≤ C := by
     intro q
     induction q using Nat.strong_induction_on with
-    | h q ih =>
+    | ind q ih =>
       intro hqN
       by_cases hq : q = 0
       · subst q
@@ -183,7 +183,7 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
           ∀ q ≤ N, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
             metricDerivNorm q (S.base.metric s) (S.base.metric t) R x ≤ L * |s - t| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, hCbound⟩ := exists_uniform_closed_metric_covariant_bounds.{u} (I := I)
     N T Λ K hΛ hK A hA
   let cf := fun q => ricTowerCoeffs (Module.finrank ℝ E) q Λ C K
@@ -330,7 +330,7 @@ theorem exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jet
       ∀ q ≤ p, ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x : M,
         metricDerivNorm q (g σ) (g σ') (g (-T)) x ≤ L * |σ - σ'| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let d : ℝ := Module.finrank ℝ E
   let Λ := Real.exp (2 * d ^ 2 * |B 0| * T)
   have hΛ : 1 ≤ Λ := Real.one_le_exp (by positivity)
@@ -471,7 +471,7 @@ theorem exists_metricDerivNorm_terminal_reference_time_lipschitz_of_curvature_je
       ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x : M, ∀ a ≤ p,
         metricDerivNorm a (g σ) (g σ') (g 0) x ≤ L * |σ - σ'| := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨L₁, hL₁, hlip⟩ :=
     exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jets.{u} (I := I)
       p hT hTT B

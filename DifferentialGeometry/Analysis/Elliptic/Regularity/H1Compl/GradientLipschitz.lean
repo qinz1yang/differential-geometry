@@ -620,7 +620,7 @@ theorem smoothChartExtPartial_memLp_chartWeighted_restrict
     exact lt_of_le_of_lt h_int_bd
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top h_vol_K_lt_top)
   change eLpNorm _ 2 _ < ⊤
-  rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+  rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) h_cont.aestronglyMeasurable]
   have h_two : (2 : ℝ≥0∞).toReal = 2 := by norm_num
   rw [h_two]
@@ -637,7 +637,7 @@ theorem smoothChartExtPartial_memLp_chartWeighted_restrict
       · rw [Set.indicator_of_mem hy, mul_one]
         have h1 : ‖smoothChartExtPartial (I := I) (M := M) g α j v y‖ₑ ≤
             ENNReal.ofReal M_partial := by
-          rw [Real.enorm_eq_ofReal_abs]
+          rw [Real.eNorm_eq_ofReal_abs]
           exact ENNReal.ofReal_le_ofReal (hM_partial_bd y)
         calc ‖smoothChartExtPartial (I := I) (M := M) g α j v y‖ₑ ^ (2 : ℝ)
             ≤ (ENNReal.ofReal M_partial) ^ (2 : ℝ) := by
@@ -648,7 +648,7 @@ theorem smoothChartExtPartial_memLp_chartWeighted_restrict
               rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num,
                   ENNReal.rpow_natCast, sq]
       · have h_f_zero : smoothChartExtPartial (I := I) (M := M) g α j v y = 0 := h_zero_off y hy
-        rw [h_f_zero, enorm_zero]
+        rw [h_f_zero, eNorm_zero]
         rw [Set.indicator_of_notMem hy, mul_zero]
         rw [ENNReal.zero_rpow_of_pos (by norm_num)]
     calc ∫⁻ y, ‖smoothChartExtPartial (I := I) (M := M) g α j v y‖ₑ ^ (2 : ℝ)

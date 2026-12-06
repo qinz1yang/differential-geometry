@@ -116,7 +116,8 @@ private def hornLineHomeomorph : NeckCylinder ≃ₜ positiveHornDomain where
 
 private def neckLineHomeomorph (δ : ℝ) (hδ : 0 < δ) : NeckCylinder ≃ₜ neckCentralOpen δ :=
   (bicollarLineHomeomorph δ⁻¹ (inv_pos.mpr hδ)).trans
-    (Homeomorph.setCongr (by ext q; simp only [neckCentralOpen,
+    (Homeomorph.setCongr (s := {p : NeckCylinder | -δ⁻¹ < p.2 ∧ p.2 < δ⁻¹})
+      (t := (neckCentralOpen δ : Set NeckCylinder)) (by ext q; simp only [neckCentralOpen,
       TopologicalSpace.Opens.coe_mk, mem_prod, mem_univ, true_and, mem_Ioo]; rfl))
 
 private theorem neckLineHomeomorph_center (δ : ℝ) (hδ : 0 < δ) (q : Sphere 2) :

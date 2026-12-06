@@ -87,11 +87,11 @@ theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
       hw₂ hw₁
   let N : (A : E →L[ℝ] E).NonlinearRightInverse :=
     { toFun := A.symm
-      nnnorm := κ
+      nnNorm := κ
       bound' := fun z => by
         have h := (A.symm : E →L[ℝ] E).le_opNorm z
         have hk : ‖(A.symm : E →L[ℝ] E)‖ ≤ κ := by
-          rw [hκ_def, NNReal.coe_add, coe_nnnorm, NNReal.coe_one]
+          rw [hκ_def, NNReal.coe_add, coe_nnNorm, NNReal.coe_one]
           linarith
         exact h.trans (mul_le_mul_of_nonneg_right hk (norm_nonneg _))
       right_inv' := fun z => A.apply_symm_apply z }
@@ -104,8 +104,8 @@ theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
       _ = b := by field_simp
   have hsurj := happrox.surjOn_closedBall_of_nonlinearRightInverse N hε0
     (closedBall_subset_closedBall hεb)
-  have hy' : y ∈ closedBall (f w₀) (((N.nnnorm : ℝ)⁻¹ - c₀) * ε) := by
-    have hN : (N.nnnorm : ℝ) = κ := rfl
+  have hy' : y ∈ closedBall (f w₀) (((N.nnNorm : ℝ)⁻¹ - c₀) * ε) := by
+    have hN : (N.nnNorm : ℝ) = κ := rfl
     rw [mem_closedBall, dist_eq_norm, hN, hc₀, hε_def]
     have h : ((κ : ℝ)⁻¹ - 1 / (2 * κ)) * (2 * κ * ‖y - f w₀‖) = ‖y - f w₀‖ := by
       field_simp

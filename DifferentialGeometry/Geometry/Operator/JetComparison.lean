@@ -21,7 +21,7 @@ theorem metricUniformEquivalentOn_of_metricDerivNorm_le_half
     (K : Set M) (g h : SmoothRiemannianMetric I M)
     (hsmall : ∀ x ∈ K, metricDerivNorm 0 h g g x ≤ 1 / 2) :
     MetricUniformEquivalentOn K g h 2 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heq := metricUniformEquivalentOn_of_quadFormDiff
     (K := K) (g := g) (h := h) (δ := 1 / 2)
     (by norm_num) (by norm_num) ?_
@@ -56,7 +56,7 @@ theorem abs_hessFun_sub_le_of_small_metric_derivatives
     |hessFun h F x v w - hessFun g F x v w| ≤
       12 * ε * Real.sqrt (g.inner x (gradFun g F x) (gradFun g F x)) *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heq : MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using (hsmall 0 (by norm_num)).trans hε)

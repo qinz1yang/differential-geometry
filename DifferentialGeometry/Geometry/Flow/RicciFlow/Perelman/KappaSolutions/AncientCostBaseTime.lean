@@ -32,7 +32,7 @@ theorem exists_lCost_base_time_bound_of_ancient
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {R T tau : ℝ}, R ≤ T → T ≤ 0 → 0 < tau →
       ∀ p q : F.M, lCost F.S T p q tau ≤ lCost F.S R p q tau +
         2 * Real.sqrt tau ^ 3 * C * (T - R) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
@@ -63,7 +63,7 @@ theorem exists_lCost_base_time_exp_bound_of_ancient
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {R T tau : ℝ}, R ≤ T → T ≤ 0 → 0 < tau →
       ∀ p q : F.M, lCost F.S R p q tau ≤
         Real.exp (K * (T - R)) * lCost F.S T p q tau := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   obtain ⟨K, hK, hm⟩ := exists_ancientKappa_metric_inner_le_exp F hF
   obtain ⟨C, hC⟩ := hF.globalScalarBound

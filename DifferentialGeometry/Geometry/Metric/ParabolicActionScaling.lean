@@ -42,11 +42,11 @@ private theorem lintegral_affine_time
       ring
   have hF (t : ℝ) : HasFDerivAt F (q⁻¹ • ContinuousLinearMap.id ℝ ℝ) t := by
     convert (((hasFDerivAt_id t).const_smul q⁻¹).const_add b) using 1
-    all_goals first | rfl | (ext x; simp [F, div_eq_mul_inv, mul_comm, smul_eq_mul])
+    ext x; simp [F, div_eq_mul_inv, mul_comm, smul_eq_mul]
   have hinj : Function.Injective F := by
     intro x y hxy
     dsimp only [F] at hxy
-    exact (div_left_inj' hq.ne').mp (add_left_cancel hxy)
+    exact (div_left_inj₀ hq.ne').mp (add_left_cancel hxy)
   have hh := lintegral_image_eq_lintegral_abs_det_fderiv_mul
     (μ := volume) (s := Ioc 0 (q * (s - b))) measurableSet_Ioc (fun t _ => (hF t).hasFDerivWithinAt) hinj.injOn f
   rw [himage] at hh

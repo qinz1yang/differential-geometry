@@ -29,8 +29,8 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.MulAction
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
@@ -240,10 +240,8 @@ theorem exists_compact_diffeomorph_of_center_eq
   obtain ⟨J, hJ, _, hJ0, hJact, K, hK, hKV, hJfix⟩ :=
     Manifold.exists_compact_isotopy_eqOn_ballCharts_of_center_eq c.toBallChart d.toBallChart
       hc (det_fderiv_chartTransition_pos c d (by
-        first
-        | exact hc
-        | rw [hc]
-          exact d.chart.map_source (d.closedBall_subset_source (mem_closedBall_self (by norm_num)))))
+        rw [hc]
+        exact d.chart.map_source (d.closedBall_subset_source (mem_closedBall_self (by norm_num)))))
       hV hcV hdV
   exact ⟨J 1,
     Manifold.preservesOrientation_of_jointlySmooth_isotopy

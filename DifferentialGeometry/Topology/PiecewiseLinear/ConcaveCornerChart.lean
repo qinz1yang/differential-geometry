@@ -12,6 +12,7 @@ public import DifferentialGeometry.Analysis.Complex.BranchedPower
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 
@@ -138,8 +139,8 @@ theorem contMDiffWithinAt_toHalfSpace_comp {Y : Type*} [NormedAddCommGroup Y] [N
     toHalfSpace_val (hs q hq)
   rw [contMDiffWithinAt_iff]
   refine ⟨?_, ?_⟩
-  · refine (Topology.IsInducing.subtypeVal
-      (t := {x : EuclideanSpace ℝ (Fin 3) | 0 ≤ x 0})).continuousWithinAt_iff.mpr ?_
+  · refine (Topology.IsEmbedding.subtypeVal
+      (p := fun x : EuclideanSpace ℝ (Fin 3) => 0 ≤ x 0)).isInducing.continuousWithinAt_iff.mpr ?_
     exact hg.continuousWithinAt.congr heq (heq p hp)
   · simp only [extChartAt_self_eq, extChartAt_model_space_eq_id, PartialEquiv.refl_symm,
       PartialEquiv.refl_coe, Function.comp_id, modelWithCornersSelf_coe, range_id, id_eq,

@@ -20,10 +20,10 @@ import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Algebra.Ring.Nat
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
-import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.SuccPred.Nat
 import all Mathlib.Geometry.Convex.ConvexSpace.Defs
 import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 import all Mathlib.Order.Interval.Set.Basic

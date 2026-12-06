@@ -28,7 +28,7 @@ private theorem sectionalThree_euclidean_norm :
     IsMetricNorm (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
       (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) := by
   intro x v
-  rw [enorm_tangentSpace_vectorSpace, ← ofReal_norm, norm_eq_sqrt_real_inner]
+  rw [eNorm_tangentSpace_vectorSpace, ← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
 theorem sectionalThree_euclidean_sec (x : EuclideanSpace ℝ (Fin 3)) :

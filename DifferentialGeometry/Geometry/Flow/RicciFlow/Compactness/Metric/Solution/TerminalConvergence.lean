@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
@@ -78,7 +78,7 @@ theorem exists_eventually_metric_bounds_on_compact_of_terminal_convergence
       (∀ q ≤ N, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K,
         metricDerivNorm q ((S i).base.metric s) ((S i).base.metric t) R x ≤
           L * |s - t|) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   obtain ⟨K', hK', hKK', _⟩ := exists_compact_between hK isOpen_univ (subset_univ K)
@@ -252,7 +252,7 @@ theorem exists_metric_subsequence_on_closed_interval_of_terminal_convergence
       g b = R ∧ ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
           metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) R < epsilon := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (Module.finBasis ℝ E).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm

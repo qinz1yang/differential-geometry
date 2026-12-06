@@ -25,8 +25,8 @@ import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.BourbakiWitt
@@ -297,7 +297,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 noncomputable def bandParameter (r c s : ℝ) : ℝ := (s - c) / r + c
 
-def narrowBand (r c : ℝ) : Set (ℝ × ℝ) :=
+noncomputable def narrowBand (r c : ℝ) : Set (ℝ × ℝ) :=
   Icc (c - r / 2) (c + r / 2) ×ˢ Icc (0 : ℝ) 1
 
 noncomputable def bandMap (r c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -537,7 +537,7 @@ theorem narrow_source_eq {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
       apply (narrowSheetNeg_mem_cylinder hr).mp
       exact heq.symm ▸ hq
 
-def narrowFace (r : ℝ) : Set (ℝ × ℝ) :=
+noncomputable def narrowFace (r : ℝ) : Set (ℝ × ℝ) :=
   ((Icc 0 (3 / 2 - r / 2) ×ˢ Icc (0 : ℝ) 1) ∪
     (Icc (3 / 2 + r / 2) (7 / 2 - r / 2) ×ˢ Icc (0 : ℝ) 1)) ∪
       (Icc (7 / 2 + r / 2) 5 ×ˢ Icc (0 : ℝ) 1)

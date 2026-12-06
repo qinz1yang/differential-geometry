@@ -29,7 +29,7 @@ import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.Finset.BooleanAlgebra
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.MeasureTheory.Measure.CompleteLattice
 import all Mathlib.Order.MinMax

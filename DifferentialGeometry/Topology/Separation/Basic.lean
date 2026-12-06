@@ -44,7 +44,7 @@ theorem exists_slab_separation {Rt : Set X} (hRt : IsClosed Rt) {A O S : ι → 
     exact huA (mem_iUnion.2 ⟨b, hRO b ⟨huR, hb⟩⟩)
   refine ⟨hUopen, hKclosed, hKint, interior_maximal hUK hUopen, ?_⟩
   intro x hx
-  have hxR : x ∈ Rt := closure_minimal (fun u hu => hu.1) hRt hx
+  have hxR : x ∈ Rt := closure_minimal (fun u hu => by exact hu.1) hRt hx
   by_cases hxU : x ∈ Rt \ ⋃ b, A b
   · exact Or.inl hxU
   · right

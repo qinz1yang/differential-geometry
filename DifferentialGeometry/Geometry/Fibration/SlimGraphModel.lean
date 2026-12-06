@@ -336,7 +336,7 @@ theorem card_slim_listed_le (i : L.slim.finite_centres.toFinset) :
   set S := Finset.univ.filter fun j : L.slim.finite_centres.toFinset =>
     j = i ∨ j.1 ∈ sgpSlimList L.slim i.1
   have hfin : (sgpSlimList L.slim i.1 ∪ {i.1}).Finite :=
-    (L.slim.finite_centres.subset fun j hj => hj.1).union (Set.finite_singleton _)
+    (L.slim.finite_centres.subset fun j hj => by exact hj.1).union (Set.finite_singleton _)
   have hsub : ((S.map (Function.Embedding.subtype _) : Finset X) : Set X) ⊆
       sgpSlimList L.slim i.1 ∪ {i.1} := by
     intro x hx

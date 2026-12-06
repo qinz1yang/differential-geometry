@@ -41,7 +41,7 @@ theorem exists_minimizing_path_in_ball
   · subst x
     refine ⟨fun _t => p, contMDiff_const.contMDiffOn, rfl, rfl, ?_, ?_⟩
     · exact fun _t _ht => mem_ball_self hL
-    · simp [pathELength, mfderiv_const]
+    · simp [pathELength_eq_lintegral_mfderiv_Icc, mfderiv_const]
   obtain ⟨v, hv, hn⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing g hmetric p x
   let γ := intrinsicGeodesic g hmetric p v
   have hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) :=
@@ -110,7 +110,7 @@ theorem norm_map_le_of_mfderiv_ball_bound {V : Type*}
       ‖mfderiv I 𝓘(ℝ, V) f (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)‖ₑ ≤
         (C : ℝ≥0∞) * ‖mfderiv 𝓘(ℝ, ℝ) I γ t 1‖ₑ := by
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-    rw [enorm_tangentSpace_vectorSpace, ← ENNReal.ofReal_coe_nnreal]
+    rw [eNorm_tangentSpace_vectorSpace, ← ENNReal.ofReal_coe_nnreal]
     change ‖mvfderiv I f (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)‖ₑ ≤
       ENNReal.ofReal c * ‖mfderiv 𝓘(ℝ, ℝ) I γ t 1‖ₑ
     exact enorm_apply_le_of_opNorm_le (mvfderiv I f (γ t)) hc

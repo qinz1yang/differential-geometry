@@ -137,7 +137,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_closedBal
   let U (n : ℕ) := (φ n).normed volume ⋆[lsmul ℝ ℝ, volume] (Ω.indicator f)
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   have hUsmooth (n : ℕ) : ContDiff ℝ ∞ (U n) :=
     (φ n).hasCompactSupport_normed.contDiff_convolution_left (lsmul ℝ ℝ)
       (φ n).contDiff_normed hglobal

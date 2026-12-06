@@ -608,7 +608,7 @@ theorem riemannianVolumeMeasure_roundProjectiveMetric_univ_eq :
     rw [Measure.map_apply (f := realProjectivePlaneQuotientMap) hqmeas MeasurableSet.univ,
       Set.preimage_univ]
   have h := congrArg (fun m : Measure RealProjectivePlane => m Set.univ) hmap
-  rw [Measure.smul_apply, smul_eq_mul, hmapuniv,
+  rw [smul_apply, smul_eq_mul, hmapuniv,
     riemannianVolumeMeasure_roundMetric_sphere_univ_eq] at h
   have hnum : ENNReal.ofReal (4 * Real.pi) =
       (2 : ENNReal) * ENNReal.ofReal (2 * Real.pi) := by

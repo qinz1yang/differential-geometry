@@ -205,7 +205,7 @@ private lemma lintegral_density_chartPushedRaw_pow_le
       (I := I) (M := M) α F hy]
   rw [h_rewrite]
   have h_G_meas : Measurable (fun x : M => ‖F x‖ₑ ^ p) :=
-    (hF_meas.enorm).pow_const p
+    (hF_meas.eNorm).pow_const p
   have h_bridge :
       ∫⁻ x, ‖F x‖ₑ ^ p ∂(chartLocalMeasure (I := I) g α) =
       (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) *
@@ -271,7 +271,7 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
   have h_two_ne_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
   have h_two_toReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num
   change eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F) 2 μ_w < ⊤
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_two_ne_zero h_two_ne_top h_raw_meas]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h_two_ne_zero h_two_ne_top h_raw_meas]
   rw [h_two_toReal]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) ?_
   show ∫⁻ y, ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ) ∂μ_w ≠
@@ -328,7 +328,7 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
     have h_eLp_eq : eLpNorm F 2 (riemannianVolumeMeasure (I := I) (M := M) g) ^ (2 : ℝ) =
         ∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_two_ne_zero h_two_ne_top
+      rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h_two_ne_zero h_two_ne_top
         hF_memLp.aestronglyMeasurable]
       rw [h_two_toReal]
       have h2_eq : ((∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ)
@@ -727,7 +727,7 @@ lemma chartPushedRaw_aeEq_of_aeEq
       exact (densityOnEuclid_continuousOn (I := I) g α).aemeasurable
         h_chartTarget_meas
     · refine AEMeasurable.pow_const ?_ _
-      exact (chartPushedRaw_measurable (I := I) (M := M) α hd_meas).enorm.aemeasurable
+      exact (chartPushedRaw_measurable (I := I) (M := M) α hd_meas).eNorm.aemeasurable
   have h_integrand_ae_zero :
       ∀ᵐ y ∂((volume : Measure EuclN).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -753,7 +753,7 @@ lemma chartPushedRaw_aeEq_of_aeEq
         rcases h_rpow with ⟨h1, _⟩ | ⟨_, h2⟩
         · exact h1
         · exact absurd h2 (by norm_num)
-      exact (enorm_eq_zero (a := DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d
+      exact (eNorm_eq_zero (a := DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d
         y)).mp h_enorm_zero
   have h_abs_cts :
       (chartPulledWeightedMeasure (I := I) g α).restrict

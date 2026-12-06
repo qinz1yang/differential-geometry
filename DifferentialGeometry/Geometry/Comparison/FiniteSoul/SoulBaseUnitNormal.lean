@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem contMDiffAt_smul_tube {m : ℕ∞ω} {φ : X → TangentBundle I M} {f : X → ℝ} {x : X}
     (hφ : ContMDiffAt J I.tangent m φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) m f x) :
     ContMDiffAt J I.tangent m (fun y => (⟨(φ y).proj, f y • (φ y).snd⟩ : TangentBundle I M)) x := by
-  rw [contMDiffAt_totalSpace] at hφ ⊢
+  rw [contMDiffAt_totalSpace_iff] at hφ ⊢
   refine ⟨hφ.1, ?_⟩
   set e := trivializationAt E (TangentSpace I : M → Type _) (φ x).proj with he
   have hbase : ∀ᶠ y in 𝓝 x, (φ y).proj ∈ e.baseSet :=
@@ -50,7 +50,7 @@ theorem contMDiffAt_inner_field_tube {n m : ℕ∞ω}
     (g.contMDiff.of_le hmn).contMDiffAt.comp x hb
   have h := ContMDiffAt.clm_bundle_apply₂ (E₁ := TangentSpace I) (E₂ := TangentSpace I)
     (E₃ := Bundle.Trivial M ℝ) (b := b) (ψ := fun y => g.inner (b y)) (v := v) (w := w) hG hv hw
-  exact (contMDiffAt_totalSpace.mp h).2
+  exact (contMDiffAt_totalSpace_iff.mp h).2
 
 end Helpers
 

@@ -29,7 +29,7 @@ theorem exists_contMDiff_curve_energy_eq_riemannianEDistOf_sq_div
     (x y : M) (hfin : riemannianEDistOf g x y ≠ ⊤) (b : ℝ) (hb : 0 < b) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α 0 = x ∧ α b = y ∧
       curveEnergy g α 0 b = (riemannianEDistOf g x y).toReal ^ 2 / b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : T2Space (TangentBundle I M) := inferInstance
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M

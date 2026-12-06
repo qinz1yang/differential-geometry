@@ -182,7 +182,7 @@ theorem contMDiffAt_edgeInput
   have hpi : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, Option Se → ℝ) ∞
       (fun y => fun q : Option Se => Option.elim q (τ y) fun k => L.edgeB.coord k.1.1 y)
           x := by
-    rw [contMDiffAt_pi_space]
+    rw [contMDiffAt_pi_module_iff]
     intro q
     cases q with
     | none => exact hτ

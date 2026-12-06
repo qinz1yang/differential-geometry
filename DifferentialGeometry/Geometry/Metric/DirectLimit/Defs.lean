@@ -316,7 +316,7 @@ noncomputable def limitMetric (g : ∀ k, SmoothRiemannianMetric I (A k))
       (V₂ := fun _ : S.toSeqSystem.Lim => ℝ)
       (φ := fun z => S.stageInner g (S.toSeqSystem.rep z).1 z (Y z))
     intro W z₀
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     have hstage : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun z => S.stageInner g (S.toSeqSystem.rep z).1 z (Y z) (W z)) z₀ := by
       set k₀ := (S.toSeqSystem.rep z₀).1 with hk₀
@@ -383,7 +383,7 @@ noncomputable def limitMetric (g : ∀ k, SmoothRiemannianMetric I (A k))
           (fun z => (g k₀).inner (Function.invFun (S.toSeqSystem.incl k₀) z)
             (mfderiv I I (Function.invFun (S.toSeqSystem.incl k₀)) z (Y z))
             (mfderiv I I (Function.invFun (S.toSeqSystem.incl k₀)) z (W z))) z₀ := by
-        rw [contMDiffAt_totalSpace] at h_total
+        rw [contMDiffAt_totalSpace_iff] at h_total
         simpa using h_total.2
       refine h_scalar.congr_of_eventuallyEq ?_
       filter_upwards [hs_open.mem_nhds hz₀] with z hz

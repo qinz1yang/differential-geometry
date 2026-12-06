@@ -126,7 +126,7 @@ theorem iterated_covDerivAlong_inner (g : SmoothRiemannianMetric I M)
     have hg := (g.contMDiff.contMDiffAt).comp y hc
     have htotal := ContMDiffAt.clm_bundle_apply₂
       (F₁ := E) (F₂ := E) (F₃ := ℝ) (E₃ := Bundle.Trivial M ℝ) hg (hVs i y) (hWs j y)
-    rw [contMDiffAt_totalSpace] at htotal
+    rw [contMDiffAt_totalSpace_iff] at htotal
     have hinner : ContDiffAt ℝ ∞ (fun z => g.inner (c z) (Vj i z) (Wj j z)) y := by
       simpa using htotal.2.contDiffAt
     exact hinner.differentiableAt (by simp)

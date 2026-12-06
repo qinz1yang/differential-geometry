@@ -82,7 +82,7 @@ theorem tendsto_integral_sq_mul_log_sq_of_eLpNorm_bdd [IsFiniteMeasure μ]
           change eLpNorm (D • fun x => ‖f n x‖ ^ a) (ENNReal.ofReal p) μ ≤ _
           exact eLpNorm_const_smul_le
         _ = ENNReal.ofReal D * eLpNorm (f n) (ENNReal.ofReal q) μ ^ a := by
-          rw [Real.enorm_eq_ofReal hD.le, eLpNorm_norm_rpow _ (hf n) ha0, hpa]
+          rw [Real.eNorm_eq_ofReal hD.le, eLpNorm_norm_rpow _ (hf n) ha0, hpa]
         _ ≤ ENNReal.ofReal D * C ^ a := by gcongr; exact hbound n
     apply hdom.trans
     calc

@@ -454,7 +454,7 @@ private theorem dirichlet_weak_limit_identity_basis
     filter_upwards [(Ico_ae_eq_Icc :
       Ico (0 : ℝ) T =ᵐ[volume] Icc (0 : ℝ) T)] with t ht
     intro htIcc
-    exact Eq.mpr ht htIcc
+    exact ht.mpr htIcc
   have hsequenceIdentity : ∀ᶠ m in atTop,
       -(∫ t in Icc (0 : ℝ) T,
           dη t * massForm t (U (φ m) t) v) -

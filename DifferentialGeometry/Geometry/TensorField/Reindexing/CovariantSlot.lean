@@ -292,7 +292,7 @@ theorem covGradBundleEquiv_contMDiff_totalSpace (r s : ℕ) :
           TotalSpace (TensorRSModel r (s + 1) ℝ E)
             (fun y : M => TensorRSSpace r (s + 1) I y))) := by
   intro p₀
-  apply contMDiffAt_totalSpace.mpr
+  apply contMDiffAt_totalSpace_iff.mpr
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y)).contMDiffAt
@@ -302,7 +302,7 @@ theorem covGradBundleEquiv_contMDiff_totalSpace (r s : ℕ) :
         (fun p => (trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
           (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine (((covGradModelEquiv (E := E) r s).toContinuousLinearMap.contMDiff.contMDiffAt).comp
       p₀ h_fiber).congr_of_eventuallyEq ?_
     filter_upwards [
@@ -326,7 +326,7 @@ theorem covGradBundleEquiv_symm_contMDiff_totalSpace (r s : ℕ) :
       (fun y : M => TensorRSSpace r (s + 1) I y)) :=
     tensorRSBundleTopology r (s + 1)
   intro p₀
-  apply contMDiffAt_totalSpace.mpr
+  apply contMDiffAt_totalSpace_iff.mpr
   refine ⟨?_, ?_⟩
   · exact (contMDiff_proj
       (fun y : M => TensorRSSpace r (s + 1) I y)).contMDiffAt
@@ -336,7 +336,7 @@ theorem covGradBundleEquiv_symm_contMDiff_totalSpace (r s : ℕ) :
         (fun p => (trivializationAt (TensorRSModel r (s + 1) ℝ E)
           (fun y : M => TensorRSSpace r (s + 1) I y) p₀.proj p).2)
         p₀ :=
-      (contMDiffAt_totalSpace.mp contMDiffAt_id).2
+      (contMDiffAt_totalSpace_iff.mp contMDiffAt_id).2
     refine (((covGradModelEquiv (E := E) r s).symm.toContinuousLinearMap.contMDiff.contMDiffAt).comp
       p₀ h_fiber).congr_of_eventuallyEq ?_
     filter_upwards [

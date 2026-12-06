@@ -116,7 +116,7 @@ theorem timeQuad_weak_lim
       (fun n ↦ 2 * inner ℝ (Ln n (u n)) u_lim - inner ℝ (Ln n u_lim) u_lim)
       atTop (nhds qlim) := by
     convert (hcross.const_mul 2).sub hfixed using 1
-    all_goals ring_nf
+    ring_nf
   obtain ⟨D, huD⟩ := banach_steinhaus (g := fun n ↦ innerSL ℝ (u n)) fun z ↦ by
     simpa only [innerSL_apply_apply, forall_mem_range] using
       (isBounded_iff_forall_norm_le.1
@@ -240,7 +240,7 @@ theorem timeQuad_weak_uniform
       (fun n ↦ 2 * inner ℝ (Ln n (u n)) u_lim - inner ℝ (Ln n u_lim) u_lim)
       atTop (nhds qlim) := by
     convert (hcross.const_mul 2).sub hfixed using 1
-    all_goals ring_nf
+    ring_nf
   obtain ⟨D, huD⟩ := banach_steinhaus (g := fun n ↦ innerSL ℝ (u n)) fun z ↦ by
     simpa only [innerSL_apply_apply, forall_mem_range] using
       (isBounded_iff_forall_norm_le.1

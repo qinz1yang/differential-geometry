@@ -35,7 +35,7 @@ theorem contMDiff_parameterTangent_inner
     g.contMDiff contMDiff_parameterTangent contMDiff_parameterTangent
   intro x
   have hx := hh x
-  rw [contMDiffAt_totalSpace] at hx
+  rw [contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 noncomputable def metricCoefficient

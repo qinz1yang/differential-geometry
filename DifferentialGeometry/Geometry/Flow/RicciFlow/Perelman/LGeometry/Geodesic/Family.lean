@@ -234,7 +234,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
     (extChartAt I x0).symm (phase p).1
   have hinput : ContDiffOn Real ∞ input (W ×ˢ K) := by
     have hseedW : ContDiffOn Real ∞ seed W := hseed.mono (fun _ h ↦ h.1)
-    exact (hseedW.comp contDiffOn_fst (fun p hp ↦ hp.1)).prodMk contDiffOn_snd
+    exact (hseedW.comp contDiffOn_fst Set.mapsTo_fst_prod).prodMk contDiffOn_snd
   have hinputMap : MapsTo input (W ×ˢ K) (U ×ˢ K) := by
     rintro ⟨A, r⟩ ⟨hA, hr⟩
     exact ⟨hA.2, hr⟩

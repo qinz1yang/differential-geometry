@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrism
 
 @[expose] public section

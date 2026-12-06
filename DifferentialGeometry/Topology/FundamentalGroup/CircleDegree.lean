@@ -41,7 +41,7 @@ private theorem fundamentalGroupToMulOpposite_circleDegreePath (k : ℤ) :
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleDegreePath k))) =
         MulOpposite.op (Multiplicative.ofAdd
           (⟨(k : ℝ), intCast_mem_zmultiples_one (R := ℝ) k⟩ : zmultiples (1 : ℝ))) := by
-  rw [IsAddQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_Iff,
+  rw [IsAddQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_iff,
     monodromy_circleDegreePath]
   simp only [MulOpposite.unop_op, circleFiberZero, circleFiberInteger]
   exact add_zero (k : ℝ)
@@ -82,6 +82,7 @@ private theorem unitAddCircleMultiply_map_generator (k : ℤ) :
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)) =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleDegreePath k)) := by
   rw [FundamentalGroup.mapOfEq_apply]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk
     ((circleGeneratorPath.map (unitAddCircleMultiply k).continuous).cast _ _) =
       Path.Homotopic.Quotient.mk (circleDegreePath k)

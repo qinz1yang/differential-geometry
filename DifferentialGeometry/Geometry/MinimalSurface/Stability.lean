@@ -35,8 +35,8 @@ private theorem contMDiff_tangent_smul :
   intro z
   have hs : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓘(ℝ, E).prod 𝓘(ℝ, E))) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (Prod.snd : ℝ × TangentBundle 𝓘(ℝ, E) M → TangentBundle 𝓘(ℝ, E) M) z := contMDiffAt_snd
-  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace.mp hs
-  apply Bundle.contMDiffAt_totalSpace.mpr
+  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace_iff.mp hs
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hb, (contMDiffAt_fst.smul hv).congr_of_eventuallyEq ?_⟩
   let e := trivializationAt E (TangentSpace 𝓘(ℝ, E)) z.2.proj
   have he : ∀ᶠ y : ℝ × TangentBundle 𝓘(ℝ, E) M in 𝓝 z, y.2.proj ∈ e.baseSet :=

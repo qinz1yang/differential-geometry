@@ -38,7 +38,7 @@ private theorem eq_of_no_pos
     simpa only [f, Nat.min_eq_left hn.le, Nat.min_eq_left hn1] using heq
   have hf : f a = f b := by
     exact Nat.le_induction (m := a)
-      (P := fun n _han ↦ n ≤ b → f a = f n)
+      (motive := fun n _han ↦ n ≤ b → f a = f n)
       (fun _ ↦ rfl)
       (fun n han ih hnb ↦
         (ih (Nat.le_trans (Nat.le_succ n) hnb)).trans

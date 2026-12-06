@@ -117,7 +117,7 @@ theorem affineMap_lipschitzWith_of_linear_bound (A : E →ᵃ[ℝ] F) {L : ℝ�
   apply LipschitzWith.of_dist_le_mul
   intro x y
   have hxy : A.linear (x - y) = A x - A y := by
-    simpa only [vsub_eq_sub] using A.linearMap_vsub x y
+    simpa only [vsub_eq_sub] using A.linear_apply_vsub x y
   rw [dist_eq_norm, dist_eq_norm, ← hxy]
   exact hA (x - y)
 

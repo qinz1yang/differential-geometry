@@ -79,7 +79,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hcarrier : Icc a b ⊆ X.D.carrier :=
     fun _ ht ↦ X.D.regular_subset (hreg ht)
   obtain ⟨L, hL, hlimit⟩ :=

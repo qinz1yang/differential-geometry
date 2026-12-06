@@ -35,9 +35,7 @@ theorem localPull_affine_cylFam {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
         (cylinderAxialAffineInto ε δ u lam hlam W hW) cylinderAxialAffineInto_isLocalDiffeomorph =
       (cyl2 (1 - κ * (1 - v)) (κ * lam ^ 2)).restrictOpen (spatialNeckBuffer ε) := by
   have hline (t p q : ℝ) : DifferentialGeometry.Geometry.Metric.lineMetric.inner t p q = p * q := by
-    first
-    | rfl
-    | exact mul_comm q p
+    exact mul_comm q p
   have hs : sphereScale v = 2 * (1 - v) := ite_eq_left hv
   have hcyl : cyl2 (1 - κ * (1 - v)) (κ * lam ^ 2) =
       (scaleMetric κ hκ (scaleMetric (sphereScale v) (sphereScale_pos v)

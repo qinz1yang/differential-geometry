@@ -611,7 +611,6 @@ theorem exists_fixed_boundary_crosscut_tendsto_uniformly
     apply Measure.restrict_congr_set
     have hnull := measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
     filter_upwards [hnull] with z hz
-    apply propext
     change dist z (0 : ℂ) < 1 ↔ dist z 0 ≤ 1
     exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hz⟩
   have haec : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) 1),

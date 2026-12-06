@@ -45,7 +45,7 @@ private theorem exists_diffeomorph_image_sphere_of_excellent_height
     hall (S e).ncard e he hnd hinj rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro f hf hfnd hfinj hfn
     have hSf : (S f).Finite := (hfinite f hf hfnd).subset (fun _ hx => hx.1)
     by_cases hn0 : n = 0
@@ -76,7 +76,7 @@ private theorem exists_diffeomorph_image_sphere_of_excellent_height
         ∃ D : EuclideanThree ≃ₘ[ℝ] EuclideanThree, D '' sphere 0 1 = range g := by
       intro m
       induction m using Nat.strong_induction_on with
-      | h m ihm =>
+      | ind m ihm =>
         intro g hg hgnd hginj hgn hgm p hp q hq hpc hcq hc
         have hSg : (S g).Finite := (hfinite g hg hgnd).subset (fun _ hx => hx.1)
         obtain ⟨ε, hε, hregular, R, hR, η, Ψ, b, σ, hσ, hη, hb, hbd, hcover, hinter,

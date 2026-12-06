@@ -26,7 +26,7 @@ private theorem surjective_fundamentalGroup_connectedComponent
     Function.Surjective (FundamentalGroup.map
       (⟨Subtype.val, continuous_subtype_val⟩ : C(connectedComponent x, X))
       (⟨x, mem_connectedComponent⟩ : connectedComponent x)) := by
-  intro p
+  rintro ⟨p⟩
   induction p using Path.Homotopic.Quotient.ind with
   | mk γ =>
     have hγ (t) : γ t ∈ connectedComponent x :=
@@ -38,7 +38,8 @@ private theorem surjective_fundamentalGroup_connectedComponent
         continuous_toFun := γ.continuous.subtype_mk hγ
         source' := Subtype.ext γ.source
         target' := Subtype.ext γ.target }
-    refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
+    refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ), ?_⟩
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (δ.map continuous_subtype_val) =
       Path.Homotopic.Quotient.mk γ
     congr 1

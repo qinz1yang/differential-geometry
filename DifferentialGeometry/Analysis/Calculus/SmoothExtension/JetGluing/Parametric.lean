@@ -325,11 +325,11 @@ theorem contDiff_if_le_of_jet_match
   have hL' : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => fL q.1)
       (Set.Iic (0 : ℝ) ×ˢ (Set.univ : Set ℝ)) := by
     simpa only [Function.comp_def] using
-      hL.comp contDiffOn_fst (fun q hq => hq.1)
+      hL.comp contDiffOn_fst Set.mapsTo_fst_prod
   have hR' : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => fR q.1)
       (Set.Ici (0 : ℝ) ×ˢ (Set.univ : Set ℝ)) := by
     simpa only [Function.comp_def] using
-      hR.comp contDiffOn_fst (fun q hq => hq.1)
+      hR.comp contDiffOn_fst Set.mapsTo_fst_prod
   have hjet' : ∀ (i : ℕ), ∀ w ∈ (Set.univ : Set ℝ),
       iteratedDerivWithin i (fun t => (fun q : ℝ × ℝ => fL q.1) (t, w))
           (Set.Iic 0) 0 =

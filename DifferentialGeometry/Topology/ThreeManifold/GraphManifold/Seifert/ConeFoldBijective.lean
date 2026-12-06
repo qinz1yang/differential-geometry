@@ -505,7 +505,8 @@ theorem closure_image_inter_subset (hTU : σ.triangle ⊆ U) (hf : ContDiffOn �
   set s := (‖v + 3 / 2‖ + 1 / 2) / 2 with hs
   set N := {w : ℂ | ‖w‖ < (‖v‖ + 3) / 2 ∧ (σ.θ₂ = 0 → s < ‖w + 3 / 2‖)} with hN
   have hNo : IsOpen N := by
-    refine (isOpen_lt continuous_norm continuous_const).inter ?_
+    refine IsOpen.inter (s := {w : ℂ | ‖w‖ < (‖v‖ + 3) / 2})
+      (t := {w : ℂ | σ.θ₂ = 0 → s < ‖w + 3 / 2‖}) (isOpen_lt continuous_norm continuous_const) ?_
     by_cases h : σ.θ₂ = 0
     · simp only [h, true_implies]
       exact isOpen_lt continuous_const ((continuous_id.add continuous_const).norm)

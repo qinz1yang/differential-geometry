@@ -288,7 +288,7 @@ private theorem mapAffine_image_eq_preimage (a b : Real) (hb : 0 < b) (S : Set R
 @[expose] noncomputable def openWindowRight (b t₀ : Real) (n : Nat) : Real :=
   b - (b - t₀) / ((n : Real) + 2)
 
-@[expose] def openWindow (a b t₀ : Real) (n : Nat) : Set Real :=
+@[expose] noncomputable def openWindow (a b t₀ : Real) (n : Nat) : Set Real :=
   Set.Icc (openWindowLeft a t₀ n) (openWindowRight b t₀ n)
 
 @[expose] def openClosed (a b t₀ : Real) (ht₀ : t₀ ∈ Set.Ioc a b) : RealTimeInterval where

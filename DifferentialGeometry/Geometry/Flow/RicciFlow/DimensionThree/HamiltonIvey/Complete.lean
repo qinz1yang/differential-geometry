@@ -34,8 +34,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import all Mathlib.Order.Interval.Set.Basic
@@ -138,7 +138,7 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
     (-(⨅ v : {v : V O // v ≠ 0}, (A T O).rayleighQuotient v)) *
       (Real.log (T * (-(⨅ v : {v : V O // v ≠ 0}, (A T O).rayleighQuotient v))) - 3) ≤
       S.scalar T O := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : NeZero (Module.finrank ℝ E) := ⟨by rw [hdimE]; decide⟩
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   obtain ⟨K, hK, hRic⟩ := exists_ricci_bound_on_distance_ball_on_compact
@@ -561,7 +561,7 @@ private theorem continuousOn_least_curvature_eigenvalue_on_slab
     ContinuousOn (fun t => leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) O
       ⟨metricRm04At (S.family.metric t) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) O⟩) (Icc 0 T) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hclosed : IsSolutionOn (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) :=
     isSolutionOn_timeRestrict hS hslab hregular
   exact continuousOn_leastCurvatureOperatorEigenvalueAt_time hT
@@ -581,7 +581,7 @@ theorem hamilton_ivey_inequality_of_complete
       ⟨metricRm04At (S.family.metric T) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric T) O⟩
     (-ν) * (Real.log (T * (-ν)) - 3) ≤ S.scalar T O := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let ν : ℝ → ℝ := fun t => 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) O
     ⟨metricRm04At (S.family.metric t) O,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) O⟩

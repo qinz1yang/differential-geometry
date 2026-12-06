@@ -102,10 +102,10 @@ theorem exists_smoothCarrier_metric_with_derivative_orders
             let _ : AddCommGroup (E →L[ℝ] ℝ) := ContinuousLinearMap.addCommGroup
             let _ : AddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.addCommGroup
             let b : E → E →L[ℝ] E →L[ℝ] ℝ := fun y =>
-              (G'.inner (e.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-                (E := E) (F := E) (E' := E) (F' := E)
-                (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
-                (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
+              (by exact G'.inner (e.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+                (E' := E) (F' := E) (E'' := E) (F'' := E)
+                (by exact mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
+                (by exact mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
             ContDiffOn ℝ K b e.target ∧
               ContDiffOn ℝ ((K - 1 : ℕ) : ℕ∞ω)
                 (fun y => MetricKoszul.raisedKoszulOp (E := E)

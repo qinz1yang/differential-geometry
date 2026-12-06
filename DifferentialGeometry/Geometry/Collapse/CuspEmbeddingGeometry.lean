@@ -69,7 +69,7 @@ theorem CuspEmbedding.height_edist_le_metricPathELength
   have hp : γ t ∈ cuspDomain := hmaps ⟨ht.1.le, ht.2.le⟩
   have het : MDifferentiableAt halfCollarModel W.model e.toFun (γ t) :=
     (he.contMDiffAt (hdomain.mem_nhds hp)).mdifferentiableAt one_ne_zero
-  rw [enorm_tangentSpace_vectorSpace, Real.enorm_eq_ofReal_abs,
+  rw [eNorm_tangentSpace_vectorSpace, Real.eNorm_eq_ofReal_abs,
     ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
   apply ENNReal.ofReal_le_ofReal
   rw [mfderiv_comp_apply t (hz.mdifferentiableAt (by simp)) hγt, hdz]

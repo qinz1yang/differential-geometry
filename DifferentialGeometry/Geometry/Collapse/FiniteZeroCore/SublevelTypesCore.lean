@@ -319,9 +319,8 @@ def mobiusBundleLevelHomeomorph :
   have hr : range τ =
       {w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} | DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0} := by
     ext w
-    rw [mem_ofPred_eq, ← DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff,
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.isBoundaryPoint_iff_external]
-    rfl
+    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.isBoundaryPoint_iff_external w).symm.trans
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff w)
   exact (((hcont.isClosedEmbedding hinj).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr hr)).symm).trans
     (Homeomorph.prodCongr (AddCircle.homeomorphCircle one_ne_zero).symm

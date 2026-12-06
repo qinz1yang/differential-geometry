@@ -156,7 +156,7 @@ theorem isSolutionOn_prod
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (T : SolutionOn (I := J) (M := N) D) (hT : IsSolutionOn T) :
     IsSolutionOn (S.prod T) := by
-  let _ : CompleteSpace (E × F) := FiniteDimensional.complete ℝ (E × F)
+  let _ : CompleteSpace (E × F) := FiniteDimensional.completeSpace ℝ (E × F)
   apply isSolutionOn_of_reg
   · exact hS.smoothMetric.prod hT.smoothMetric
   · intro t ht x v w

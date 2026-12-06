@@ -63,7 +63,7 @@ private theorem rescaled_ricci_nonnegative
     {tau : ℝ} (htau : 0 < tau) :
     RicciBoundedBelow (I := I)
       (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro x v
   rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
   apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
@@ -85,7 +85,7 @@ theorem ancient_lintegral_exp_neg_redLength_tail_le
       ENNReal.ofReal (Real.exp (1 + A)) *
         (((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ) *
           ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) * gaussianTail (Module.finrank ℝ E) (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ N := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
     exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Classical in
-def trimmedArcCellUnion (K : Geometry.SimplicialComplex ℝ E) (v : ℕ → E) (k : ℕ) : Set E :=
+noncomputable def trimmedArcCellUnion (K : Geometry.SimplicialComplex ℝ E) (v : ℕ → E) (k : ℕ) : Set E :=
   ⋃ i : Fin k, (derivedNeighborhoodCell K (arcChainFace v (i.val + 1))).space
 
 open Classical in

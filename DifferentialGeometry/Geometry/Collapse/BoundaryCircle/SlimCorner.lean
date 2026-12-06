@@ -186,7 +186,7 @@ theorem mem_M₂_iff_of_mem_interior {C : BoundaryStageChainWithBounds DP Kj Ξ 
   · intro hpi
     refine ⟨interior_subset hp, fun hrel => hpi ?_⟩
     obtain ⟨-, O, hO, hpO, hOsub⟩ := mem_relInterior_iff.mp hrel
-    exact interior_maximal (fun q hq => hOsub ⟨hq.1, interior_subset hq.2⟩)
+    exact interior_maximal (fun q hq => by exact hOsub ⟨hq.1, interior_subset hq.2⟩)
       (hO.inter isOpen_interior) ⟨hpO, hp⟩
 
 theorem slimOnly_localData {Bs : Bases C.toChain}
@@ -379,7 +379,7 @@ theorem mem_M₂_iff_of_mem_interior {Bs : Bases C.toChain} {Kc : CompactSlimCho
   · intro hpi
     refine ⟨interior_subset hp, fun hrel => hpi ?_⟩
     obtain ⟨-, O, hO, hpO, hOsub⟩ := mem_relInterior_iff.mp hrel
-    exact interior_maximal (fun q hq => hOsub ⟨hq.1, interior_subset hq.2⟩)
+    exact interior_maximal (fun q hq => by exact hOsub ⟨hq.1, interior_subset hq.2⟩)
       (hO.inter isOpen_interior) ⟨hpO, hp⟩
 
 end SlimLocalModel

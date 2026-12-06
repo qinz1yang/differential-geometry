@@ -24,7 +24,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.LinearAlgebra.QuadraticForm.Signature
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core

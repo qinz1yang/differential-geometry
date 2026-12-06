@@ -232,7 +232,7 @@ theorem isSolutionOn_of_metric_extension
           have h2 : Set.Iio b ∈ nhds t := Iio_mem_nhds (hα ▸ hαb)
           filter_upwards [h1, h2] with s hs1 hs2
           simp only [Set.mem_Iio] at hs1 hs2
-          exact propext ⟨fun h => ⟨h.1, hs2⟩, fun h => ⟨h.1, hs1⟩⟩
+          exact ⟨fun h => ⟨h.1, hs2⟩, fun h => ⟨h.1, hs1⟩⟩
         refine (differentiableWithinAt_congr_set hgerm).mp ?_
         refine (hS.scalarTime (K := Set.Ico α omega) (t := t) ⟨hα.le, hα ▸ hαω⟩
           subset_rfl x).congr (fun s hs => ?_) ?_
@@ -245,7 +245,7 @@ theorem isSolutionOn_of_metric_extension
       · have hgerm : Set.Ioo α b =ᶠ[nhds t] Set.Ico α b := by
           filter_upwards [Ioi_mem_nhds hα] with s hs1
           simp only [Set.mem_Ioi] at hs1
-          exact propext ⟨fun h => ⟨h.1.le, h.2⟩, fun h => ⟨hs1, h.2⟩⟩
+          exact ⟨fun h => ⟨h.1.le, h.2⟩, fun h => ⟨hs1, h.2⟩⟩
         refine (differentiableWithinAt_congr_set hgerm).mp ?_
         exact scalarTime_interior_of_chartGram (I := I) g_ext α b hsmooth t
           ⟨hα, (hKsub htK).2⟩ x

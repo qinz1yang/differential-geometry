@@ -35,8 +35,8 @@ private theorem slice_smul_contMDiff (gamma : ℝ → M)
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (gamma x) (f x • V x)) := by
   intro x
-  have hv := (contMDiffAt_totalSpace.mp (hV x))
-  rw [contMDiffAt_totalSpace]
+  have hv := (contMDiffAt_totalSpace_iff.mp (hV x))
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hv.1, ?_⟩
   let e := trivializationAt E (TangentSpace I) (gamma x)
   have he : gamma x ∈ e.baseSet :=

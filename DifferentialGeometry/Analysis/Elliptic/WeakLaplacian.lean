@@ -20,7 +20,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Order.Lattice
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.MeasureTheory.Measure.OpenPos
 import all Mathlib.Order.Notation
@@ -408,7 +408,7 @@ theorem laplacian_le
     rw [hχx, mul_one]
     exact ne_of_gt hqx
   have hqχ_pos : 0 < ∫ y, q y * χ y ∂μ :=
-    integral_pos_of_integrable_nonneg_nonzero hqχ_cont hqχ_int hqχ_nonneg hqχ_ne
+    integral_pos_of_integrable_nonneg_ne_zero hqχ_cont hqχ_int hqχ_nonneg hqχ_ne
   have hqχ_eq :
       (∫ y, q y * χ y ∂μ) =
         (∫ y, ΔG (I := I) g ⟨u, hu⟩ y * χ y ∂μ) -

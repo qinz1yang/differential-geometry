@@ -34,7 +34,7 @@ theorem riemannianArea_closedBall_eq_ball (g : SmoothRiemannianMetric I M)
     ext w
     simp
   filter_upwards [hs] with w hw
-  exact propext (by
+  exact (by
     change dist w z ≤ r ↔ dist w z < r
     exact ⟨fun h => lt_of_le_of_ne h hw, le_of_lt⟩)
 

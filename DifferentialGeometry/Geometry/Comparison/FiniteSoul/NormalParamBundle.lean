@@ -39,7 +39,7 @@ theorem contMDiff_trivialHomSection (P : B → F →L[ℝ] F)
 
 theorem contMDiff_trivial_snd :
     ContMDiff (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) 𝓘(ℝ, F) n (fun w : TotalSpace F (Trivial B F) => w.snd) :=
-  fun w₀ => ((contMDiffAt_totalSpace (f := id) (x₀ := w₀) (IB := 𝓘(ℝ, EB)) (n := n)).mp
+  fun w₀ => ((contMDiffAt_totalSpace_iff (f := id) (x₀ := w₀) (IB := 𝓘(ℝ, EB)) (n := n)).mp
     contMDiffAt_id).2
 
 end TrivialHom

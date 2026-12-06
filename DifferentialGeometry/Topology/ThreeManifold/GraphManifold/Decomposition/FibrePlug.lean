@@ -49,7 +49,7 @@ def plugRightMatched :
 
 private theorem plugRightMatched_source : plugRightMatched.{u}.source = halfCollarSource := by
   ext p
-  change (p ∈ univ ∧ (plugMatching p.1, p.2) ∈ ConeFilling.rightCollar.source) ↔ _
+  change (p ∈ univ ∧ (plugMatching p.1, p.2) ∈ ConeFilling.rightCollar.{u}.source) ↔ _
   rw [ConeFilling.rightCollar_source]
   simp only [mem_univ, true_and]
   rfl

@@ -90,7 +90,7 @@ theorem spectrum_subset_closedBall_union_of_norm_sub_starProjection_le
     [FiniteDimensional 𝕜 H] (A : H →L[𝕜] H) (P : Submodule 𝕜 H)
     {ε : ℝ} (hclose : ‖A - P.starProjection‖ ≤ ε) :
     spectrum 𝕜 A ⊆ Metric.closedBall 0 ε ∪ Metric.closedBall 1 ε := by
-  let : CompleteSpace H := FiniteDimensional.complete 𝕜 H
+  let : CompleteSpace H := FiniteDimensional.completeSpace 𝕜 H
   intro μ hμ
   rw [ContinuousLinearMap.spectrum_eq] at hμ
   have h := norm_eigenvalue_or_sub_one_le_of_norm_sub_starProjection_le A P hclose

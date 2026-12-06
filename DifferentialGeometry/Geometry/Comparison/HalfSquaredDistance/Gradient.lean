@@ -108,7 +108,7 @@ theorem halfSqDist_curve_hasDerivAt
       I (CenterOfMass.halfSqDist pt) β 0 hdiffβ hβmd
   rw [hβ0] at hcurve
   convert hcurve using 1
-  all_goals rfl
+  rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -292,7 +292,7 @@ theorem grad_halfSqDist_min
             g.inner q (-v) w :=
         hvalReal.trans (hsym.trans (hvwNeg.trans hneg.symm))
       convert hresult using 1
-      all_goals rfl
+      rfl
     exact gradientFun_eq_of_flat (I := I) g hflat
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -354,7 +354,7 @@ theorem halfSqDist_flat
         g.inner q (-nc) w :=
     hvalReal.trans (hsym.trans (hncNeg.trans hneg.symm))
   convert hresult using 1
-  all_goals rfl
+  rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

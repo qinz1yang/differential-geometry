@@ -3,6 +3,8 @@ Module imports, diagnostic #print commands, and original autoImplicit setting ad
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
 /- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
 cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; unused simp arguments removed; no-op tactics removed; `theorem` for a proposition-valued `def`. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTree
@@ -1117,12 +1119,15 @@ theorem testRawFreeGroupoid_end_subsingleton_at {ι : Type v}
         (RawBassSerreVertex.central 1)) x
   constructor
   intro f g
-  have hroot : p ≫ f ≫ Groupoid.inv p =
-      p ≫ g ≫ Groupoid.inv p := by
-    exact @Subsingleton.elim _ (testRawFreeGroupoid_end_subsingleton G) _ _
+  have hroot : p ≫ f.asHom ≫ Groupoid.inv p =
+      p ≫ g.asHom ≫ Groupoid.inv p := by
+    exact congrArg CategoryTheory.End.asHom
+      (@Subsingleton.elim _ (testRawFreeGroupoid_end_subsingleton G)
+        (End.of (p ≫ f.asHom ≫ Groupoid.inv p))
+        (End.of (p ≫ g.asHom ≫ Groupoid.inv p)))
   have hcancel := congrArg
     (fun z => Groupoid.inv p ≫ z ≫ p) hroot
-  unfold CategoryTheory.End at f g ⊢
+  apply CategoryTheory.End.ext
   simpa [Category.assoc] using hcancel
 
 theorem test_homOfEq_id {C : Type*} [Category C]
@@ -1199,11 +1204,12 @@ theorem testQuotientFreePathHom_eq_one_of_value_one {ι : Type v}
           ((1 : H).1 • rawTreeRepresentative G H
             (rawBassSerreOrbitRoot G H)))) :=
       testRawFreeGroupoid_end_subsingleton_at G _
-    exact @Subsingleton.elim _
+    exact congrArg CategoryTheory.End.asHom (@Subsingleton.elim _
       (testRawFreeGroupoid_end_subsingleton_at G
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
           ((1 : H).1 • rawTreeRepresentative G H
-            (rawBassSerreOrbitRoot G H)))) _ _
+            (rawBassSerreOrbitRoot G H))))
+      (End.of (testFreePathHom r')) (End.of (𝟙 _)))
   have hfun := testRawOrbitFreeGroupoidFunctor_map_path G H
     (a := show Quiver.Symmetrify (RawBassSerreVertex G) from
       (1 : H).1 • rawTreeRepresentative G H (rawBassSerreOrbitRoot G H))
@@ -1502,22 +1508,23 @@ theorem testKuroshFreePartHom_kernel
   obtain ⟨p, hp⟩ :=
     (CategoryTheory.Quotient.full_functor
       (@Quiver.FreeGroupoid.redStep
-        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map_surjective x
+        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map_surjective x.asHom
   have hvalue : quotientRawPathValue G H p = 1 := by
     have hq : quotientPathValue G H
         ((CategoryTheory.Quotient.functor
           (@Quiver.FreeGroupoid.redStep
             (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map p) = 1 := by
-      rw [← kuroshFreePartHom_apply G H]
       rw [hp]
+      rw [← kuroshFreePartHom_apply G H]
       exact hx
     rw [testQuotientRawPathValue_testFreePathHom G H p,
       testOrbitFreePathHom_eq_quotient_map G H p]
     exact hq
   have hpath : testFreePathHom p = 𝟙 _ :=
     testQuotientFreePathHom_eq_one_of_value_one G H (p := p) hvalue
+  apply CategoryTheory.End.ext
   calc
-    x = (CategoryTheory.Quotient.functor
+    x.asHom = (CategoryTheory.Quotient.functor
       (@Quiver.FreeGroupoid.redStep
         (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map p := hp.symm
     _ = 𝟙 _ := by

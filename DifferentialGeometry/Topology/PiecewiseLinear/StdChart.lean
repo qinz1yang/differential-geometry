@@ -62,13 +62,13 @@ noncomputable def stdLift : EuclideanSpace ℝ (Fin (n + 1)) →ᵃ[ℝ] (Fin (n
 
 theorem stdLift_apply_castSucc (y : EuclideanSpace ℝ (Fin (n + 1))) (i : Fin (n + 1)) :
     stdLift n y i.castSucc = WithLp.ofLp y i := by
-  simp only [stdLift, AffineMap.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
+  simp only [stdLift, FunLike.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
     AffineMap.const_apply, stdLiftLinear, LinearMap.coe_mk, AddHom.coe_mk, Fin.snoc_castSucc,
     Pi.zero_apply, add_zero]
 
 theorem stdLift_apply_last (y : EuclideanSpace ℝ (Fin (n + 1))) :
     stdLift n y (Fin.last (n + 1)) = 1 - ∑ i, WithLp.ofLp y i := by
-  simp only [stdLift, AffineMap.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
+  simp only [stdLift, FunLike.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
     AffineMap.const_apply, stdLiftLinear, LinearMap.coe_mk, AddHom.coe_mk, Fin.snoc_last]
   ring
 

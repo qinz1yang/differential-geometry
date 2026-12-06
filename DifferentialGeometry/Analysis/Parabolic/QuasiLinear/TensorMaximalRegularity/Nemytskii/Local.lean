@@ -104,25 +104,25 @@ theorem timeL2_norm_le_four
     rw [eLpNorm_const_smul]
     change ‖A‖ₑ * eLpNorm (fun t => ‖(p : ℝ → Y) t‖) 2 (timeMeasure T) = _
     rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (p : ℝ → Y) (Lp.aestronglyMeasurable p), Real.enorm_eq_ofReal hA]
+      (p : ℝ → Y) (Lp.aestronglyMeasurable p), Real.eNorm_eq_ofReal hA]
   have hscaleQ : eLpNorm (B • Qf) 2 (timeMeasure T) =
       ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul]
     change ‖B‖ₑ * eLpNorm (fun t => ‖(q : ℝ → Z) t‖) 2 (timeMeasure T) = _
     rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (q : ℝ → Z) (Lp.aestronglyMeasurable q), Real.enorm_eq_ofReal hB]
+      (q : ℝ → Z) (Lp.aestronglyMeasurable q), Real.eNorm_eq_ofReal hB]
   have hscaleR : eLpNorm (C • Rf) 2 (timeMeasure T) =
       ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul]
     change ‖C‖ₑ * eLpNorm (fun t => ‖(r : ℝ → W) t‖) 2 (timeMeasure T) = _
     rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (r : ℝ → W) (Lp.aestronglyMeasurable r), Real.enorm_eq_ofReal hC]
+      (r : ℝ → W) (Lp.aestronglyMeasurable r), Real.eNorm_eq_ofReal hC]
   have hscaleS : eLpNorm (D • Sf) 2 (timeMeasure T) =
       ENNReal.ofReal D * eLpNorm (s : ℝ → V) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul]
     change ‖D‖ₑ * eLpNorm (fun t => ‖(s : ℝ → V) t‖) 2 (timeMeasure T) = _
     rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (s : ℝ → V) (Lp.aestronglyMeasurable s), Real.enorm_eq_ofReal hD]
+      (s : ℝ → V) (Lp.aestronglyMeasurable s), Real.eNorm_eq_ofReal hD]
   have hfinal : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
       ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
         ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) +

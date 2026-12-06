@@ -135,7 +135,7 @@ theorem heatEarlyNear_norm {T t : ℝ} {C : ℝ≥0∞}
           ∫⁻ z in earlyCylinder t x,
             ‖heatKernel (t - z.1) (x - z.2) • f z‖ₑ
               ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ z in earlyCylinder t x,
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
             ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by

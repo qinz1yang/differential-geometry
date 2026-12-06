@@ -17,8 +17,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Basic.ENNReal.Operations
 import all Mathlib.Basic.Nontrivial.Defs
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.MeasureTheory.Measure.OpenPos
 import all Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
@@ -327,7 +327,7 @@ theorem segmentBall_vol_lt
           ∂(modelHaar (E := E)).toSphere)
         * ENNReal.ofReal (hyperbolicRadialVolume 0 (Module.finrank ℝ E - 1) R) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   let : Measure.IsAddHaarMeasure (modelHaar (E := E)) :=

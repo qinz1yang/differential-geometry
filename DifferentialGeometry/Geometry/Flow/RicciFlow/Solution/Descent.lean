@@ -41,8 +41,8 @@ theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric_of_eventuallyEq
     (y : N) (v w : TangentSpace J y) :
     HasDerivWithinAt (fun s => (g s).inner y v w)
       (-2 * ricciTensor (g t) y v w) A t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨x, rfl⟩ := hsurj y
   let L := hf.mfderivToContinuousLinearEquiv (by simp) x
   have hL : (L : TangentSpace I x →L[ℝ] TangentSpace J (f x)) = mfderiv I J f x :=

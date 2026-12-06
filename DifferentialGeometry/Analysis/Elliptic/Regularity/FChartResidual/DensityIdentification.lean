@@ -131,7 +131,7 @@ theorem smoothApproxSeq_wkpNormChart_diff_le
     DifferentialGeometry.Analysis.Sobolev.Chart.wkpNormChart_const_smul
       (I := I) (M := M) hp_one (-1 : ℝ) h_u_diff_vm
   have h_neg_one_norm : ‖(-1 : ℝ)‖ₑ = 1 := by
-    simp [enorm]
+    simp [eNorm]
   rw [h_neg_one_norm, one_mul] at h_neg_smul
   have h_u_diff_vm_neg : MemWkpChart (I := I) (M := M) 2 2
       (fun x => (-1 : ℝ) * (u x - vm.toFun x)) := by

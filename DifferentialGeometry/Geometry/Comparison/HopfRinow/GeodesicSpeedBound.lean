@@ -119,7 +119,7 @@ theorem geodesic_speed_constant
           (mfderiv 𝓘(ℝ, ℝ) I γ s 1) =
         (g.inner (γ t)) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
           (mfderiv 𝓘(ℝ, ℝ) I γ t 1) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hγ_mdiff : MDifferentiable 𝓘(ℝ, ℝ) I γ := hγ_C1.mdifferentiable (by norm_num)
   set F : ℝ → ℝ := fun t =>
       (g.inner (γ t)) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
@@ -224,7 +224,7 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
     HasDerivAt (fun r =>
       (g.inner (γ r)) (mfderiv 𝓘(ℝ, ℝ) I γ r 1)
         (mfderiv 𝓘(ℝ, ℝ) I γ r 1)) 0 t := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hγ_mdiff_on : MDifferentiableOn 𝓘(ℝ, ℝ) I γ s :=
     hγ_C1.mdifferentiableOn (by norm_num)
   have hγ_mdiffAt : ∀ r ∈ s, MDifferentiableAt 𝓘(ℝ, ℝ) I γ r :=

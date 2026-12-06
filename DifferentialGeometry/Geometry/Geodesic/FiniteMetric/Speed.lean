@@ -65,10 +65,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def chartInner {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (x₀ : M) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner ((extChartAt I x₀).symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E)
-    (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
+  (by exact g.inner ((extChartAt I x₀).symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E)
+    (F' := E) (E'' := E) (F'' := E)
+    (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
+    (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
 
 omit [FiniteDimensional ℝ E] in
 theorem inner_eq_chartInner {n : ℕ∞ω}

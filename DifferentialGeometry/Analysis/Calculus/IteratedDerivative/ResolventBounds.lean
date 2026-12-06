@@ -81,7 +81,7 @@ theorem norm_iteratedFDeriv_resolvent_le_of_small_derivatives
         δ * resolventDerivativeBound K B n * σ ^ n) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hnm
       cases n with
       | zero =>

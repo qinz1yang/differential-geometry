@@ -318,7 +318,7 @@ lemma norm_intervalIntegral_energyIntegrand_le (hT : 0 < T)
     _ ≤ ∫ s in Set.Ioc (0 : ℝ) T, ‖u.energyIntegrand i s‖ := by
         refine setIntegral_mono_set
           ((u.integrableOn_energyIntegrand i ⟨hT.le, le_rfl⟩).norm)
-          (ae_of_all _ (fun s => norm_nonneg _)) (LE.le.eventuallyLE hsub)
+          (ae_of_all _ (fun s => norm_nonneg _)) (LE.le.eventuallySubset hsub)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem continuousOn_normSq_repr (hT : 0 < T) :

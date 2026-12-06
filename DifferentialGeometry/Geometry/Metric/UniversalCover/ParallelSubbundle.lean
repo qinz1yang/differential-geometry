@@ -42,11 +42,11 @@ private theorem contMDiffAt_lift_tangent_section
       (fun x : UniversalCover M =>
         (TotalSpace.mk' E x (s (proj x)) :
           TotalSpace E (TangentSpace I : UniversalCover M → Type _))) a := by
-  refine (Bundle.contMDiffAt_section
+  refine (Bundle.contMDiffAt_section_iff
     (s := fun x : UniversalCover M =>
       (show TangentSpace I x from s (proj x))) a).2 ?_
   have hsBase := hs
-  rw [Bundle.contMDiffAt_section] at hsBase
+  rw [Bundle.contMDiffAt_section_iff] at hsBase
   have hcomp := hsBase.comp a
     (proj_contMDiff (I := I) (M := M)).contMDiffAt
   apply hcomp.congr_of_eventuallyEq

@@ -24,7 +24,7 @@ private theorem positive_height_closure (U : TopologicalSpace.Opens (Cyl (E := E
     x ∈ closure {y : U | 0 < (y : Cyl (E := E)).2} := by
   have hopen : IsOpenMap (fun y : U => (y : Cyl (E := E)).2) :=
     isOpenMap_snd.comp U.isOpen.isOpenEmbedding_subtypeVal.isOpenMap
-  apply hopen.preimage_closure_subset_closure_preimage
+  apply hopen.preimage_closure_subset_closure_preimage (s := Ioi (0 : ℝ))
   change (x : Cyl (E := E)).2 ∈ closure (Ioi (0 : ℝ))
   rw [closure_Ioi, hx]
   exact (show (0 : ℝ) ≤ 0 from le_rfl)

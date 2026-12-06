@@ -452,7 +452,7 @@ theorem IsCommonWallSystem.exists_wallChart_sides {Q : Geometry.SimplicialComple
       obtain ⟨q₀, hq₀⟩ := hwne
       set d : EuclideanSpace ℝ (Fin 3) := Am qm - Am q₀ with hd
       have hνd : ν.linear d = -1 := by
-        rw [hd, ← vsub_eq_sub, AffineMap.linearMap_vsub, vsub_eq_sub, hνqm, hνv q₀ hq₀]
+        rw [hd, ← vsub_eq_sub, AffineMap.linear_apply_vsub, vsub_eq_sub, hνqm, hνv q₀ hq₀]
         norm_num
       set t : ℝ := ε / (2 * (‖d‖ + 1)) with ht
       have hden : 0 < 2 * (‖d‖ + 1) := by positivity
@@ -499,9 +499,9 @@ theorem IsCommonWallSystem.exists_wallChart_sides {Q : Geometry.SimplicialComple
       (⋃ w' ∈ {w' | w' ∈ wallSystemWalls Q ∧ y ∉ wallSystemCell ρ w'}, wallSystemCell ρ w') ∪
       wallSystemSkeleton Q ρ
   have hBad : IsClosed Bad := by
-    refine ((Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset fun c hc => hc.1.1)
+    refine ((Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset fun c hc => by exact hc.1.1)
       fun c _ => isClosed_wallSystemCell hsys.continuous c).union
-      (Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset fun c hc => hc.1.1)
+      (Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset fun c hc => by exact hc.1.1)
       fun c _ => isClosed_wallSystemCell hsys.continuous c)).union ?_
     exact isClosed_wallSystemSkeleton hsys.finiteFaces hsys.continuous
   let U : Set M := (ec i).source ∩ Badᶜ

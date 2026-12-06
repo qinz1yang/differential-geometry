@@ -38,7 +38,7 @@ theorem contMDiffWithinAt_metricFamilySectionPairing
       (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
         ((G (τ q)).inner (U q) (W q) (Z q))) s x :=
     ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hmetric hW hZ
-  exact (contMDiffWithinAt_totalSpace.mp hpair).2
+  exact (contMDiffWithinAt_totalSpace_iff.mp hpair).2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -62,6 +62,6 @@ theorem contMDiffAt_metricFamilySectionPairing
       (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
         ((G (τ q)).inner (U q) (W q) (Z q))) x :=
     ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hmetric hW hZ
-  exact (contMDiffAt_totalSpace.mp hpair).2
+  exact (contMDiffAt_totalSpace_iff.mp hpair).2
 
 end DifferentialGeometry.Geometry

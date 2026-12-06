@@ -63,9 +63,9 @@ theorem contMDiffWithinAt_hom_section_iff
     let Q := fun x => ((e.continuousLinearMap (RingHom.id 𝕜) q)
       (TotalSpace.mk' (G →L[𝕜] F) x ((S.fiber x).subtypeL.comp (A x)))).2
     have hQ : ContMDiffWithinAt I 𝓘(𝕜, G →L[𝕜] F) n Q U x₀ :=
-      ((e.continuousLinearMap (RingHom.id 𝕜) q).contMDiffWithinAt_section U
+      ((e.continuousLinearMap (RingHom.id 𝕜) q).contMDiffWithinAt_section_iff U
         ⟨hx₀e, hx₀q⟩).mp hA
-    apply ((e.continuousLinearMap (RingHom.id 𝕜) f).contMDiffWithinAt_section U
+    apply ((e.continuousLinearMap (RingHom.id 𝕜) f).contMDiffWithinAt_section_iff U
       ⟨hx₀e, hx₀f⟩).mpr
     have hcomp := ((hB.contMDiffAt (hO'.mem_nhds hx₀O')).contMDiffWithinAt).clm_comp hQ
     have heq (x : M) (hx : x ∈ O') :

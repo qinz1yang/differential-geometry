@@ -401,7 +401,7 @@ private theorem harmonicMapFlowSpectralFrozen_contMDiff
       (b := F) hmetric hpushRaised hpush
     intro p hp
     have hat := happ p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hat
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hat
     exact hat.2
   intro p hp
   have hc : ContMDiffWithinAt
@@ -605,7 +605,7 @@ private theorem harmonicMapFlowFiberExp_mfd
     (q : SmoothRiemannianMetric I M) (x : M) :
     mfderiv 𝓘(ℝ, E) I (harmonicMapFlowFiberExp (I := I) (M := M) q x) 0 =
       ContinuousLinearMap.id ℝ E := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : RiemannianBundle (fun y : M ↦ TangentSpace I y) :=
     ⟨q.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E

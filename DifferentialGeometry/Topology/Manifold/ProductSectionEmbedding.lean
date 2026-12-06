@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Geometry.Manifold.Algebra.Monoid
 
 public section
 

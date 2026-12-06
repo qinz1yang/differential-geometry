@@ -182,7 +182,7 @@ theorem weak_replacement_minimality_comp_add_smul_center
       ((hq i).compAddSmul (-c⁻¹ • b) (inv_ne_zero hcne))
   have hqbK : ∀ᵐ x ∂volume.restrict (Metric.ball b c), qb x ∈ K := by
     have ht := (quasiMeasurePreserving_add_smul_restrict volume (-c⁻¹ • b)
-      (inv_ne_zero hcne) (Metric.ball (0 : V) 1)).ae hqK
+      (inv_ne_zero hcne) (Metric.ball (0 : V) 1)).2.ae hqK
     rwa [hpre] at ht
   have hpreC : (fun x : V => -c⁻¹ • b + c⁻¹ • x) ⁻¹'
       (Metric.ball 0 1 \ Metric.closedBall 0 (R / c)) =
@@ -192,7 +192,7 @@ theorem weak_replacement_minimality_comp_add_smul_center
     rw [div_inv_eq_mul, div_mul_cancel₀ R hcne]
   have hqbw : qb =ᵐ[volume.restrict (Metric.ball b c \ Metric.closedBall b R)] w := by
     have ht := (quasiMeasurePreserving_add_smul_restrict volume (-c⁻¹ • b)
-      (inv_ne_zero hcne) (Metric.ball (0 : V) 1 \ Metric.closedBall 0 (R / c))).ae hqw
+      (inv_ne_zero hcne) (Metric.ball (0 : V) 1 \ Metric.closedBall 0 (R / c))).2.ae hqw
     rw [hpreC] at ht
     filter_upwards [ht] with x hx
     have hcanc : b + c • (-c⁻¹ • b + c⁻¹ • x) = x := by

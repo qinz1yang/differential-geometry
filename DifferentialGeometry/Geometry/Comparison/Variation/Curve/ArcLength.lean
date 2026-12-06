@@ -165,7 +165,7 @@ theorem velocity_mdiff_at
           (f p.1 p.2) (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)) :
             TangentBundle I M)) p₀ := by
   classical
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨hf.of_le (by simp), ?_⟩
   have hF_smooth : ContMDiffAt
       ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓘(ℝ, ℝ))) I (n + 1)

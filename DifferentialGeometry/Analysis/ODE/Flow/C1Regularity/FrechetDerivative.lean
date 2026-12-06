@@ -579,7 +579,7 @@ theorem IsLocalFlow.hasFDerivAt_spatial_of_variationalSolution
       LipschitzOnWith ⟨K_lip, hK_lip_nn⟩ (f τ)
         (closedBall (Φ ⟨x₀, τ⟩) δ_K_strict) := by
     intro τ hτ
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (fun z hz => hf_diff_ball τ hτ z hz) ?_
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (fun z hz => hf_diff_ball τ hτ z hz) ?_
       (convex_closedBall _ _)
     intro z hz
     have h_norm_le : ‖z - Φ ⟨x₀, τ⟩‖ ≤ δ_K_strict := by
@@ -1124,7 +1124,7 @@ theorem IsLocalFlow.hasFDerivAt_spatial_of_contDiffOn
       LipschitzOnWith ⟨K_lip, hK_lip_nn⟩ (f τ)
         (closedBall (Φ ⟨x₀, τ⟩) δ_K_strict) := by
     intro τ hτ
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (fun z hz => hf_diff_ball τ hτ z hz) ?_
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (fun z hz => hf_diff_ball τ hτ z hz) ?_
       (convex_closedBall _ _)
     intro z hz
     have h_norm_le : ‖z - Φ ⟨x₀, τ⟩‖ ≤ δ_K_strict := by
@@ -1649,7 +1649,7 @@ theorem hasFDerivAt_flow_at_initial_of_isLocalFlow
       LipschitzOnWith ⟨K_lip, hK_lip_nn⟩ (f τ)
         (closedBall (Φ ⟨x₀, τ⟩) δ_K_strict) := by
     intro τ hτ
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (fun z _ => hf_diff_pt τ z) ?_
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (fun z _ => hf_diff_pt τ z) ?_
       (convex_closedBall _ _)
     intro z hz
     have h_norm_le : ‖z - Φ ⟨x₀, τ⟩‖ ≤ δ_K_strict := by

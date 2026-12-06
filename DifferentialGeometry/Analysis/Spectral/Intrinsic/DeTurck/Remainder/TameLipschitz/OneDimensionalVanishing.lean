@@ -47,7 +47,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
@@ -70,7 +70,7 @@ lemma dim1_domDomCongr_eq (h1 : Module.finrank ℝ E = 1) {d : ℕ}
     (f : ContinuousMultilinearMap ℝ (fun _ : Fin d => E) ℝ) (ρ : Equiv.Perm (Fin d)) :
     ContinuousMultilinearMap.domDomCongr ρ f = f := by
   ext v
-  exact congrArg (fun g : MultilinearMap ℝ (fun _ : Fin d => E) ℝ => g v)
+  exact congrArg (fun g : MultilinearMap (RingHom.id ℝ) (fun _ : Fin d => E) ℝ => g v)
     (MultilinearMap.domDomCongr_eq_of_finrank_eq_one h1 f.toMultilinearMap ρ)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]

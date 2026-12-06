@@ -105,7 +105,7 @@ theorem eLpNorm_kdi_partial_le_of_uniform_diffQuot
       eLpNorm f 2 (volume.restrict Ω'') ^ (2 : ℝ) =
         ∫⁻ x in Ω'', (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂(volume : Measure E) := by
     intro f hf
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_2_ne_zero h_2_ne_top hf]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h_2_ne_zero h_2_ne_top hf]
     rw [h_2toReal]
     rw [← ENNReal.rpow_mul]
     rw [show (1 : ℝ) / 2 * 2 = 1 from by norm_num, ENNReal.rpow_one]
@@ -125,14 +125,14 @@ theorem eLpNorm_kdi_partial_le_of_uniform_diffQuot
   have h_meas_lint : ∀ j : ℕ, Measurable (fun x : E =>
       (‖DifferentialGeometry.Analysis.Sobolev.diffQuot k
           ((1 : ℝ) / (j + 1)) ψ x‖ₑ : ℝ≥0∞) ^ (2 : ℝ)) := fun j =>
-    ((h_meas_dq j).enorm).pow_const _
+    ((h_meas_dq j).eNorm).pow_const _
   have h_enorm_sq_tendsto : ∀ x,
       Tendsto (fun j : ℕ =>
         (‖DifferentialGeometry.Analysis.Sobolev.diffQuot k
             ((1 : ℝ) / (j + 1)) ψ x‖ₑ : ℝ≥0∞) ^ (2 : ℝ)) atTop
           (𝓝 ((‖gψ x‖ₑ : ℝ≥0∞) ^ (2 : ℝ))) := by
     intro x
-    have h_enorm := (h_tendsto_pt x).enorm
+    have h_enorm := (h_tendsto_pt x).eNorm
     exact (ENNReal.continuous_rpow_const.tendsto _).comp h_enorm
   have h_liminf_bound :
       ∫⁻ x in Ω'',

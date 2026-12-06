@@ -245,7 +245,7 @@ private theorem outerMeasure_density_dichotomy_of_ball_bounds : ∀ (N n : ℕ) 
     calc m R ≤ m (⋃ ζ ∈ u, S ∩ Metric.ball ζ (5 * s ζ)) := measure_mono hRcov
       _ ≤ ∑' ζ : u, m (S ∩ Metric.ball ζ (5 * s ζ)) := measure_biUnion_le m hu_count _
       _ ≤ ∑' ζ : u, ENNReal.ofReal (L * 10 ^ n / c₁) * σ (Metric.ball ζ (s ζ)) :=
-          ENNReal.tsum_le_tsum fun ζ ↦ hpiece ζ ζ.2
+          tsum_le_tsum fun ζ ↦ hpiece ζ ζ.2
       _ = ENNReal.ofReal (L * 10 ^ n / c₁) * ∑' ζ : u, σ (Metric.ball ζ (s ζ)) :=
           ENNReal.tsum_mul_left
       _ = ENNReal.ofReal (L * 10 ^ n / c₁) * σ (⋃ ζ ∈ u, Metric.ball ζ (s ζ)) := by
@@ -436,7 +436,7 @@ private theorem outerMeasure_density_dichotomy_of_ball_bounds : ∀ (N n : ℕ) 
 private theorem measurableSet_axisFree_unit_directions : ∀ (N : ℕ) (H : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (A : Set (EuclideanSpace ℝ (Fin N))), IsCompact A → ∀ (δ : ℝ) (a : EuclideanSpace ℝ (Fin N)), MeasurableSet {θ : EuclideanSpace ℝ (Fin N) | θ ∈ H ∧ ‖θ‖ = 1 ∧ ¬ ∃ b ∈ A, b ≠ a ∧ dist b a < δ ∧ H.starProjection (b - a) - inner ℝ (H.starProjection (b - a)) θ • θ = 0} := by
   intro N H A hA δ a
   let S : Set (EuclideanSpace ℝ (Fin N)) := (H : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.sphere 0 1
-  have hS : IsCompact S := (isCompact_sphere 0 1).inter_left H.closed_of_finiteDimensional
+  have hS : IsCompact S := (isCompact_sphere 0 1).inter_left H.isClosed_of_finiteDimensional
   let g : EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N) := fun p ↦
     H.starProjection (p.2 - a) - inner ℝ (H.starProjection (p.2 - a)) p.1 • p.1
   have hg : Continuous g := by
@@ -564,7 +564,7 @@ private theorem exists_doubleCone_outerMeasure_controls : ∀ (N n : ℕ) (H : S
             simp only [div_eq_mul_inv, ENNReal.tsum_mul_right]
         _ ≤ ∑' i, ⨆ r ∈ Set.Ioo (0 : ℝ) δ,
               μHE[n] (A ∩ Metric.ball a r ∩ Λ (s i)) / ENNReal.ofReal (r ^ n) :=
-            ENNReal.tsum_le_tsum fun i ↦ le_iSup₂_of_le r hr le_rfl
+            tsum_le_tsum fun i ↦ le_iSup₂_of_le r hr le_rfl
   refine ⟨m, ?_, ?_⟩
   · rw [hm]
     refine le_antisymm (iSup₂_le fun r hr ↦ ?_) zero_le
@@ -747,7 +747,7 @@ theorem exists_biInvariant_probMeasure_orthStabilizer : ∀ (N : ℕ) (U : Submo
   let ι : K → EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N) := fun k ↦ ((k : unitary (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N))) : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N))
   have hι : Continuous ι := continuous_subtype_val.comp continuous_subtype_val
   have hιind : Topology.IsInducing ι :=
-    Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+    Topology.IsInducing.subtypeVal.comp Topology.IsEmbedding.subtypeVal.isInducing
   set S : Set (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) :=
     {g | ContinuousLinearMap.adjoint g * g = 1 ∧ ∀ x ∈ U, g x = x}
   have hSclosed : IsClosed S := by
@@ -795,7 +795,7 @@ theorem exists_biInvariant_probMeasure_orthStabilizer : ∀ (N : ℕ) (U : Submo
         measure_univ]
     have hc1 : ρ.haarScalarFactor μ = 1 := by
       have h := congrArg (fun m : Measure K ↦ m univ) hc
-      simp only [Measure.smul_apply, measure_univ, huniv] at h
+      simp only [smul_apply, measure_univ, huniv] at h
       have h' : ((ρ.haarScalarFactor μ : ℝ≥0) : ℝ≥0∞) = 1 := by
         simpa [ENNReal.smul_def] using h.symm
       exact_mod_cast h'
@@ -821,7 +821,7 @@ private theorem orthStabilizer_orbit_measure_eq_zero : ∀ (N n : ℕ) (V : Subm
   intro N n V θ hθP hθK hθinv hpos hfin ζ hζV hζ1 Y hY hYnull
   set S : Set (EuclideanSpace ℝ (Fin N)) := {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1}
   have hSm : MeasurableSet S :=
-    (V.closed_of_finiteDimensional.inter
+    (V.isClosed_of_finiteDimensional.inter
       (isClosed_eq continuous_norm continuous_const)).measurableSet
   have hinner : ∀ g : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N), ContinuousLinearMap.adjoint g * g = 1 →
       ∀ x y : EuclideanSpace ℝ (Fin N), inner ℝ (g x) (g y) = inner ℝ x y := by
@@ -1272,7 +1272,7 @@ private theorem exists_sphereCap_euclideanHausdorffMeasure_bounds : ∀ (n ℓ :
     have hSeq : S = (H : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) ∩ {θ | ‖θ‖ = 1} := rfl
     rw [hSeq]
     refine Metric.isCompact_of_isClosed_isBounded
-      (H.closed_of_finiteDimensional.inter (isClosed_eq continuous_norm continuous_const))
+      (H.isClosed_of_finiteDimensional.inter (isClosed_eq continuous_norm continuous_const))
       ((Metric.isBounded_closedBall (x := (0 : EuclideanSpace ℝ (Fin (n + ℓ)))) (r := 1)).subset ?_)
     rintro θ ⟨-, hθ⟩
     have hθ1 : ‖θ‖ = 1 := hθ
@@ -1319,7 +1319,7 @@ private theorem ae_sphere_slabCone_trichotomy : ∀ (n ℓ : ℕ), 0 < n → ∀
   intro n ℓ hn H hH A hA _ δ hδ a
   let S : Set (EuclideanSpace ℝ (Fin (n + ℓ))) := {θ | θ ∈ H ∧ ‖θ‖ = 1}
   have hSmeas : MeasurableSet S :=
-    (H.closed_of_finiteDimensional.inter
+    (H.isClosed_of_finiteDimensional.inter
       (isClosed_eq continuous_norm continuous_const)).measurableSet
   have hσ : ∀ (ζ : EuclideanSpace ℝ (Fin (n + ℓ))) (ρ : ℝ),
       (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict S (Metric.ball ζ ρ) =
@@ -1718,10 +1718,10 @@ theorem ae_exists_finrank_starProjection {N n : ℕ} (h : n ≤ N) :
   rw [grassmannianMeasure_eq_map h, ae_iff]
   have hcompl : (Measure.map F (haarOrthogonal N)) (F '' O)ᶜ = 0 := by
     rw [Measure.map_apply hFc.measurable hTclosed.isOpen_compl.measurableSet]
-    refine measure_mono_null (fun g hg hgO ↦ hg ⟨g, hgO, rfl⟩) ?_
+    refine measure_mono_null (t := Oᶜ) (fun g hg hgO ↦ hg ⟨g, hgO, rfl⟩) ?_
     rw [hO]
     exact ae_iff.1 (haarOrthogonal_ae_adjoint_mul N)
-  exact measure_mono_null (fun P hP hPT ↦ hP (hsub hPT)) hcompl
+  exact measure_mono_null (t := (F '' O)ᶜ) (fun P hP hPT ↦ hP (hsub hPT)) hcompl
 
 theorem ae_coneTrichotomy_forAlmostAllProjections :
     ∀ (n ℓ : ℕ), 0 < n → 0 < ℓ → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A → μHE[n] A < ∞ →

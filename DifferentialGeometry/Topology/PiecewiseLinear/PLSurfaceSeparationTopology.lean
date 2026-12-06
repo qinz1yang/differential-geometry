@@ -57,7 +57,7 @@ theorem IsCombinatorialManifold.isOrientable_of_finrank_eq_three
     hL.isTwoSided L hdim hconn
   have htwo : DifferentialGeometry.Topology.IsTwoSided
       (((↑) : K.space → E) ⁻¹' L.space) :=
-    htwoAmbient.preimage_of_isInducing Topology.IsInducing.subtypeVal (by
+    htwoAmbient.preimage_of_isInducing Topology.IsEmbedding.subtypeVal.isInducing (by
       rw [Subtype.range_val]
       exact subset_interior_iff_mem_nhdsSet.mp hLint)
   obtain ⟨N, A, B, hNfin, hAfin, hBfin, hN, hA, hB, hNconn, hAconn, hBconn,

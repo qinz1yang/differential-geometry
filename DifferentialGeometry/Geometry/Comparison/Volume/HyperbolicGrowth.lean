@@ -244,7 +244,7 @@ theorem global_gaussian_annuli_tsum_lt_top
             {y : M | riemannianEDist I x y < ENNReal.ofReal (k : ℝ)})) ≤
         ∑' k : ℕ, ENNReal.ofReal C₁ * ENNReal.ofReal
           (Real.exp (-c * (k : ℝ) ^ 2 + C₂ * (k : ℝ))) :=
-      ENNReal.tsum_le_tsum hpoint
+      tsum_le_tsum hpoint
     _ = ENNReal.ofReal C₁ *
         ∑' k : ℕ, ENNReal.ofReal
           (Real.exp (-c * (k : ℝ) ^ 2 + C₂ * (k : ℝ))) :=

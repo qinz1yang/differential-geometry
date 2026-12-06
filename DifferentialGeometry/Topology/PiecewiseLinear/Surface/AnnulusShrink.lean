@@ -93,7 +93,7 @@ theorem exists_openPartialHomeomorph_eqOn_halfAnnulus
     congr 1
     exact Subtype.ext (Γ.symm_apply_apply x)
   have hAc : CompactSpace {x : Plane // 1 / 2 ≤ ‖x‖ ∧ ‖x‖ ≤ 1} := by
-    refine isCompact_iff_compactSpace.mp ?_
+    refine (isCompact_iff_compactSpace (s := {x : Plane | 1 / 2 ≤ ‖x‖ ∧ ‖x‖ ≤ 1})).mp ?_
     exact (isCompact_closedBall (0 : Plane) 1).of_isClosed_subset
       ((isClosed_le continuous_const continuous_norm).inter
         (isClosed_le continuous_norm continuous_const))

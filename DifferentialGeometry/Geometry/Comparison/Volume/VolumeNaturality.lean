@@ -124,7 +124,7 @@ theorem riemannianVolumeMeasure_apply_le_of_inner_le_on
             ∫⁻ x,
               ENNReal.ofReal ((chartAtlasPOU I M x₀ : M → ℝ) x) * F x
                 ∂(chartLocalMeasure (I := I) g x₀) := by
-          refine ENNReal.tsum_le_tsum fun x₀ ↦ ?_
+          refine tsum_le_tsum fun x₀ ↦ ?_
           exact chartLIntegral_indicator_le (I := I) g h x₀ hA hQ hcomp
       _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
           ∑' x₀ : M, ∫⁻ x,

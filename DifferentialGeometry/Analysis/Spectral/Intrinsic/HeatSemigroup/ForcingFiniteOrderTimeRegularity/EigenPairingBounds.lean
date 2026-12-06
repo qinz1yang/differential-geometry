@@ -65,7 +65,7 @@ theorem smoothCcTensor_path_toFun_contDiffWithinAt
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) x ((Sfam s).toSection x))
       (Set.Icc (0 : ℝ) T) :=
     hSfam.comp harg hmaps
-  have h2 := (Bundle.contMDiffWithinAt_totalSpace
+  have h2 := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SBundle.TensorRSModel 0 2 ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)
     (IB := I) (IM := 𝓘(ℝ, ℝ))).mp (h1 t ht) |>.2
@@ -166,7 +166,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder_local {N : WithTop 
     ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
       (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.eval (T p) (fun i => v i p)) s p₀
   | 0, s, p₀, T, hT, v, _hv => by
-    have hT_at := (Bundle.contMDiffWithinAt_totalSpace
+    have hT_at := (Bundle.contMDiffWithinAt_totalSpace_iff
       (F := Tensor0SBundle.Tensor0SModel 0 ℝ E)
       (E := fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y)
       (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))).mp hT |>.2

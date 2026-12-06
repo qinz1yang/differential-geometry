@@ -50,7 +50,7 @@ private lemma lipschitz_of_contDiff_compactSupport
     change ‖fderiv ℝ η z‖ ≤ max C 0
     exact hbnd z
   have hLip : LipschitzWith (NNReal.mk (max C 0) (le_max_right _ _)) η :=
-    lipschitzWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+    lipschitzWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
       (hη_C1.differentiable (by norm_cast)) hbnd_nn
   have hdist : dist (η x) (η y) ≤ max C 0 * dist x y := by
     have := hLip.dist_le_mul x y
@@ -332,7 +332,7 @@ private lemma enorm_convolution_sub_le_lintegral
   have hf_norm_e :
       (‖∫ s, η s • (u (x - s) - u x) ∂μ‖ₑ : ℝ≥0∞) ≤
         ENNReal.ofReal (∫ s, ‖η s • (u (x - s) - u x)‖ ∂μ) := by
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     refine ENNReal.ofReal_le_ofReal ?_
     refine (?_ : |∫ s, η s • (u (x - s) - u x) ∂μ| ≤
       ‖∫ s, η s • (u (x - s) - u x) ∂μ‖).trans hReal_norm_le
@@ -382,7 +382,7 @@ theorem lintegral_rpow_convolution_sub_le_translationAverage
     intro x
     have h1 : Measurable (fun s : E => u (x - s) - u x) :=
       (hu_meas.comp (measurable_id.const_sub x)).sub measurable_const
-    exact h1.enorm.aemeasurable
+    exact h1.eNorm.aemeasurable
   have hPt_to_ν : ∀ x : E,
       ∫⁻ s, ρ s * (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ∂μ =
         ∫⁻ s, (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ∂ν := by
@@ -428,7 +428,7 @@ theorem lintegral_rpow_convolution_sub_le_translationAverage
     have h_diff : Measurable (fun p : E × E => u (p.1 - p.2) - u p.1) :=
       h_u_sub.sub h_u_first
     have h_e : Measurable (fun p : E × E => (‖u (p.1 - p.2) - u p.1‖ₑ : ℝ≥0∞)) :=
-      h_diff.enorm
+      h_diff.eNorm
     have h_e_pow : Measurable
         (fun p : E × E => ((‖u (p.1 - p.2) - u p.1‖ₑ : ℝ≥0∞) ^ pr)) :=
       h_e.pow_const pr
@@ -489,7 +489,7 @@ theorem eLpNorm_convolution_sub_le_of_ae_translation_bound
         p μ =
         (∫⁻ x, (‖(η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u) x - u x‖ₑ : ℝ≥0∞)
             ^ pr ∂μ) ^ (1 / pr) := by
-    rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr hconv_meas]
+    rw [hp_eq, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0_pr hp_top_pr hconv_meas]
     simp [hpr_toReal]
   rw [hLHS_eq]
   have hcore := lintegral_rpow_convolution_sub_le_translationAverage hpr_ge_one
@@ -504,7 +504,7 @@ theorem eLpNorm_convolution_sub_le_of_ae_translation_bound
     have h_eq :
         eLpNorm (fun x => u (x - s) - u x) p μ =
           (∫⁻ x, (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ^ pr ∂μ) ^ (1 / pr) := by
-      rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr
+      rw [hp_eq, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0_pr hp_top_pr
         htranslate_meas]
       simp [hpr_toReal]
     rw [h_eq] at h
@@ -654,7 +654,7 @@ private lemma cauchy_lp_of_uniformly_cauchy_on_compact_support
       by_cases hx : x ∈ K
       · simp [hx]
       · simp [hx, h_diff_support x hx]
-    rw [h_indicator, eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
+    rw [h_indicator, eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
     have hbnd_ae : ∀ᵐ x ∂(μ.restrict K), ‖g j x - g l x‖ ≤ η :=
       Filter.Eventually.of_forall hbnd
     have h_le := eLpNorm_le_of_ae_bound (μ := μ.restrict K) (p := p)
@@ -919,7 +919,7 @@ theorem exists_strictMono_tendsto_eLpNorm_of_uniform_translation
         · rw [Set.indicator_of_notMem hxK, hv_support n x hxK]
       conv_lhs => rw [h_ind_eq]
       exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := μ)
-        (s := K) (p := 1) (f := vFn n) hK_meas
+        (s := K) (p := 1) (f := vFn n) hK_meas.nullMeasurableSet
     have h_eLpp_eq :
         eLpNorm (vFn n) p μ = eLpNorm (vFn n) p (μ.restrict K) := by
       have h_ind_eq : (vFn n) = K.indicator (vFn n) := by
@@ -929,7 +929,7 @@ theorem exists_strictMono_tendsto_eLpNorm_of_uniform_translation
         · rw [Set.indicator_of_notMem hxK, hv_support n x hxK]
       conv_lhs => rw [h_ind_eq]
       exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := μ)
-        (s := K) (p := p) (f := vFn n) hK_meas
+        (s := K) (p := p) (f := vFn n) hK_meas.nullMeasurableSet
     have : IsFiniteMeasure (μ.restrict K) := by
       refine ⟨?_⟩
       rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
@@ -952,12 +952,12 @@ theorem exists_strictMono_tendsto_eLpNorm_of_uniform_translation
       rw [h2, h4]
       exact mul_le_mul' h1 le_rfl
     have h_lp1_int : eLpNorm (vFn n) 1 μ = ∫⁻ t, ‖vFn n t‖ₑ ∂μ :=
-      eLpNorm_one_eq_lintegral_enorm (hv_meas n).aestronglyMeasurable
+      eLpNorm_one_eq_lintegral_eNorm (hv_meas n).aestronglyMeasurable
     rw [h_lp1_int] at h_combine
     have h_int_eq :
         ∫ t, ‖vFn n t‖ ∂(μ : Measure E) =
           (∫⁻ t, ‖vFn n t‖ₑ ∂(μ : Measure E)).toReal := by
-      rw [MeasureTheory.integral_norm_eq_lintegral_enorm (hv_meas n).aestronglyMeasurable]
+      rw [MeasureTheory.integral_norm_eq_lintegral_eNorm (hv_meas n).aestronglyMeasurable]
     rw [h_int_eq]
     refine ENNReal.toReal_mono ?_ h_combine
     refine ENNReal.mul_ne_top ENNReal.ofReal_ne_top ?_

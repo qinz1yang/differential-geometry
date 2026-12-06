@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Basic
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 @[expose] public section
 
@@ -893,7 +894,6 @@ private theorem contDiffOn_intervalCutoff_smul (T : ℝ) (hT : 0 < T) (h : ℝ �
     have hset : Set.Icc (0:ℝ) T ×ˢ V =ᶠ[𝓝 p] Set.Ici (0:ℝ) ×ˢ V := by
       filter_upwards [prod_mem_nhds (Iio_mem_nhds hp1') (hV.mem_nhds hp.2)] with q hq
       have hqT : q.1 < T := hq.1
-      simp only [eq_iff_iff]
       exact ⟨fun hr => ⟨hr.1.1, hr.2⟩, fun hr => ⟨⟨hr.1, le_of_lt hqT⟩, hr.2⟩⟩
     have hhp : ContDiffWithinAt ℝ ∞ h (Set.Ici (0:ℝ) ×ˢ V) p :=
       (contDiffWithinAt_congr_set hset).mp (hh p hmemIcc)
@@ -928,7 +928,6 @@ private theorem prodMatch_intervalCutoff (T : ℝ) (hT : 0 < T) (Φ : ℝ × E �
   have hsetEq : Set.Icc (0:ℝ) T ×ˢ V =ᶠ[𝓝 ((0:ℝ), z)] Set.Ici (0:ℝ) ×ˢ V := by
     filter_upwards [prod_mem_nhds (Iio_mem_nhds hT) (hV.mem_nhds hz)] with q hq
     have hqT : q.1 < T := hq.1
-    simp only [eq_iff_iff]
     exact ⟨fun hr => ⟨hr.1.1, hr.2⟩, fun hr => ⟨⟨hr.1, le_of_lt hqT⟩, hr.2⟩⟩
   rw [hLHS, iteratedFDerivWithin_congr_set hsetEq n]
   have hĥsmooth : ContDiffOn ℝ ∞ (fun p : ℝ × E => intervalCutoff T p.1 • h p)

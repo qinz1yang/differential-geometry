@@ -182,7 +182,7 @@ theorem hasDerivAt_deriv_diskArea_compactSupportFlow_integral [T2Space M]
         ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u)))
         (∫ z in Metric.closedBall (0 : ℂ) 1,
           deriv (deriv (fun t => riemannianAreaDensity g (Φ t ∘ U) z)) t₀) t₀ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let D := RealTimeInterval.univ 0
   have hg : MetricFamilySmoothOn D (fun _ : ℝ => g) :=

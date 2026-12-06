@@ -254,13 +254,13 @@ private theorem exists_ring_inverse_sub_jets_bound
     obtain ⟨CAinv, hCAinv_pos, hCAinv_reg, hCAinv⟩ :=
       exists_uniform_iteratedFDeriv_ringInverse_bound
         (𝕜 := ℝ) (R := R) N M (fun _ : Unit => A) U hU_open
-        (fun _ => (hA.mono (fun x hx => hx.1.1.1)).of_le (by exact_mod_cast le_top))
+        (fun _ => (hA.mono (fun x hx => by exact hx.1.1.1)).of_le (by exact_mod_cast le_top))
         (fun _ x hx => hx.1.1.2) (fun _ x hx => hInvAU x hx)
         (fun n _ _ => ⟨M, fun _ x hx => hDerivAU n ‹_› ‹_› x hx⟩)
     obtain ⟨CBinv, hCBinv_pos, hCBinv_reg, hCBinv⟩ :=
       exists_uniform_iteratedFDeriv_ringInverse_bound
         (𝕜 := ℝ) (R := R) N M (fun _ : Unit => B) U hU_open
-        (fun _ => (hB.mono (fun x hx => hx.2.1.1)).of_le (by exact_mod_cast le_top))
+        (fun _ => (hB.mono (fun x hx => by exact hx.2.1.1)).of_le (by exact_mod_cast le_top))
         (fun _ x hx => hx.2.1.2) (fun _ x hx => hInvBU x hx)
         (fun n _ _ => ⟨M, fun _ x hx => hDerivBU n ‹_› ‹_› x hx⟩)
     let Cinv : ℝ := max CAinv CBinv
@@ -282,7 +282,7 @@ private theorem exists_ring_inverse_sub_jets_bound
       (DifferentialGeometry.Analysis.contDiffOn_ringInverse (𝕜 := ℝ) (R := R) ∞).comp
         (hB.mono (fun x hx => hx.2.1.1)) (fun x hx => hx.2.1.2)
     have hD_cd : ContDiffOn ℝ ∞ (fun y => B y - A y) U :=
-      (hB.mono (fun x hx => hx.2.1.1)).sub (hA.mono (fun x hx => hx.1.1.1))
+      (hB.mono (fun x hx => by exact hx.2.1.1)).sub (hA.mono (fun x hx => hx.1.1.1))
     let S : P → ℝ := fun x => ∑ m ∈ Finset.range (N + 1),
       ‖iteratedFDerivWithin ℝ m (fun y => A y - B y) O x‖
     have hS_nonneg : ∀ x, 0 ≤ S x := by

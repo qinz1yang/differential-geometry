@@ -34,8 +34,8 @@ import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Interval.Set.Basic
@@ -100,7 +100,7 @@ theorem curvDerivNorm_le_on_terminal_ball_of_curvature_bound
         (Real.exp (-((Module.finrank ℝ E : ℝ) ^ 2 * K * T / 2)) * (r / 4) *
           Real.sqrt K) * K / Real.sqrt (T / 4) ^ m := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : BoundarylessManifold I M := inferInstance
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
@@ -226,7 +226,7 @@ theorem shi_curvDerivNorm_terminal_of_terminal_ball
       shiLocalUniformBound (Module.finrank ℝ E) m (K * (b - a))
         (R * Real.sqrt K / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * (b - a)))) *
           K / Real.sqrt (b - a) ^ m := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hdim : Module.finrank ℝ E ≤ 1
   · rw [curvDerivNorm_eq_zero_of_finrank_le_one (S.base.metric b) hdim m p]
     exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le)
@@ -331,7 +331,7 @@ private theorem shi_curvDerivNorm_on_terminal_ball_of_innerProductSpace
             ((R / (4 * L)) * Real.sqrt K /
               (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * tau))) *
             K / Real.sqrt tau ^ m := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   dsimp only
@@ -445,7 +445,7 @@ theorem shi_curvDerivNorm_on_terminal_ball
             ((R / (4 * L)) * Real.sqrt K /
               (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * tau))) *
             K / Real.sqrt tau ^ m := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (Module.finBasis ℝ E).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm

@@ -104,12 +104,12 @@ private theorem curvature_bound_regular (T : ℝ) (hT : 0 < T) (K : ℝ)
     have hh := Real.sqrt_le_sqrt (hb t ht x)
     simp only [u, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero] at hh
     convert hh using 1
-    all_goals rfl
+    rfl
   · intro x
     have hh := (Real.sqrt_le_iff.mp (hinit x)).2
     simp only [u, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero]
     convert hh using 1
-    all_goals rfl
+    rfl
 
 theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
@@ -145,7 +145,7 @@ theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
       have hmap : Continuous (fun r : ℝ => (r, x)) := continuous_id.prodMk continuous_const
       have he := hh.comp hmap.continuousOn (fun r hr => ⟨hr, mem_univ x⟩)
       convert he using 1
-      all_goals rfl
+      rfl
     have hcl : closure (Ico 0 T) = Icc 0 T := closure_Ico hp.ne
     rw [← hcl] at hc
     exact le_on_closure hb hc continuousOn_const (by rw [hcl]; exact ht)

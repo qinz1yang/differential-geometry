@@ -47,7 +47,7 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
           (Function.update (fun b => V b t) a
             (cov.derivAlongWithin γ (V a) Set.univ t))) t := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let x : M := γ t
   let e := trivializationAt E (TangentSpace I) x
   let u : Real → E := chartCurve (I := I) x γ
@@ -86,7 +86,7 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
             (Function.update (fun b => Vm b t) a (deriv (Vm a) t))) t
       := by
         classical
-        let : CompleteSpace E := FiniteDimensional.complete Real E
+        let : CompleteSpace E := FiniteDimensional.completeSpace Real E
         have hAc := (hAm.comp t hu).hasDerivAt
         have h := hAc.hasFDerivAt.continuousMultilinearMap_apply
           (fun a => (hV a).hasDerivAt.hasFDerivAt)

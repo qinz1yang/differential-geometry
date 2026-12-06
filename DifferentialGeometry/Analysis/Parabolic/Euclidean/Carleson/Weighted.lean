@@ -69,7 +69,7 @@ theorem linear_carleson_bound_on (A : ℝ × V → G →L[ℝ] F)
     have hpiece : AEStronglyMeasurable
         (S.piecewise (fun z ↦ A z (d z)) (fun _ ↦ 0))
         (Euclidean.kochLammVolume : Measure (ℝ × V)) :=
-      AEStronglyMeasurable.piecewise hS
+      AEStronglyMeasurable.piecewise hS.nullMeasurableSet
         (hae.mono_measure Measure.restrict_le_self) aestronglyMeasurable_const
     have hfun : (fun z ↦ A' z (d z)) =
         S.piecewise (fun z ↦ A z (d z)) (fun _ ↦ 0) := by
@@ -149,7 +149,7 @@ theorem bilinear_carleson_bound_on (B : ℝ × V → G →L[ℝ] H →L[ℝ] F)
     have hpiece : AEStronglyMeasurable
         (S.piecewise (fun z ↦ B z (d₁ z) (d₂ z)) (fun _ ↦ 0))
         (Euclidean.kochLammVolume : Measure (ℝ × V)) :=
-      AEStronglyMeasurable.piecewise hS
+      AEStronglyMeasurable.piecewise hS.nullMeasurableSet
         (hae.mono_measure Measure.restrict_le_self) aestronglyMeasurable_const
     have hfun : (fun z ↦ B' z (d₁ z) (d₂ z)) =
         S.piecewise (fun z ↦ B z (d₁ z) (d₂ z)) (fun _ ↦ 0) := by

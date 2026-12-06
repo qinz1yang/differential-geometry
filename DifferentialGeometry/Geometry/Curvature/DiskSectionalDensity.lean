@@ -62,7 +62,7 @@ private theorem contDiffOn_curvaturePairing_of_sections
               (W q) (W q)))) s z := by
       refine ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) ?_ hVone hR
       exact g.contMDiff.contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
-    exact (contMDiffWithinAt_totalSpace.mp hscalar).2.contDiffWithinAt
+    exact (contMDiffWithinAt_totalSpace_iff.mp hscalar).2.contDiffWithinAt
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

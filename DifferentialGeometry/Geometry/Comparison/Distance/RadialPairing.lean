@@ -141,7 +141,7 @@ theorem dist_grad_radial
         (Real.sqrt (g.inner p v v))⁻¹ •
           (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let q : M := expMapIntrinsic (I := I) g hEnorm p v
   let ρ : M → Real := fun y => (riemannianEDist I p y).toReal
   change MDifferentiableAt I 𝓘(Real, Real) ρ q ∧
@@ -419,7 +419,7 @@ theorem dist_action_radial
         NormedSpace.fromTangentSpace (φ q)
           (mfderiv I 𝓘(Real, Real) φ q
             (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let q := expMapIntrinsic (I := I) g hEnorm p v
   let ρ : M → Real := fun y => (riemannianEDist I p y).toReal
   have hrad := dist_grad_radial (I := I) g hEnorm hv hv0
@@ -469,7 +469,7 @@ theorem dist_action_scaled
     tangentSectionAction (I := I) (gradG (I := I) g φ) ρ (γ r) =
       (Real.sqrt (g.inner p u u))⁻¹ * deriv (fun s ↦ φ (γ s)) r := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
   let γr := intrinsicGeodesic (I := I) g hEnorm p (r • u)
   let ρ : M → Real := fun y ↦ (riemannianEDist I p y).toReal
@@ -562,7 +562,7 @@ theorem dist_action_param
     let ρ : M → Real := fun y ↦ (riemannianEDist I p y).toReal
     tangentSectionAction (I := I) (gradG (I := I) g φ) ρ (γ r) =
       deriv (fun s ↦ φ (γ s)) r := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have huPos : 0 < g.inner p u u := by rw [hu]; exact zero_lt_one
   simpa only [hu, Real.sqrt_one, inv_one, one_mul] using
     dist_action_scaled (I := I) g hEnorm φ u huPos hr hv

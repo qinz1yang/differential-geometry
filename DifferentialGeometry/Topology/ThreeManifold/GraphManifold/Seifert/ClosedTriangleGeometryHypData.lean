@@ -12,7 +12,7 @@ import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Algebra.Ring.Rat
 import all Mathlib.Algebra.Star.Rat
 import all Mathlib.Data.Rat.Cast.Defs
-import all Mathlib.Data.Rat.Star
+import all Mathlib.Algebra.Order.Star.Rat
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.Linarith.Preprocessing

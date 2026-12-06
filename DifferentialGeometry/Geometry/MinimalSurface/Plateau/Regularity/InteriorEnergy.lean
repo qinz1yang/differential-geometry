@@ -97,7 +97,7 @@ theorem exists_weak_energy_hole_filling_factor_on_interior_balls_of_minimizing_s
       exact mul_le_of_le_one_right hc.le hx'
     exact (norm_add_le b (c • x)).trans_lt (by linarith)
   have hw'K : ∀ᵐ x ∂volume.restrict Ω, w' x ∈ range Φ :=
-    (quasiMeasurePreserving_add_smul_restrict volume b hcne _).ae hwK
+    (quasiMeasurePreserving_add_smul_restrict volume b hcne _).2.ae hwK
   let A := pullbackMetricCoefficients g r
   have henergy (t : ℝ) :
       (∫ x in Metric.ball (0 : V) (t / c), ∑ j : Fin 2, A (w' x)

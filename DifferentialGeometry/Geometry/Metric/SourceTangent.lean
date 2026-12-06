@@ -29,7 +29,7 @@ theorem continuousOn_source_tangentMap {r : V → M} {U : Set V} (hU : IsOpen U)
   have hv : Continuous (fun p : V × V =>
       (TotalSpace.mk' V p.1 p.2 : TangentBundle 𝓘(ℝ, V) V)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, V)).symm.continuous
-  apply (htr.comp hv.continuousOn (fun p hp => hp.1)).congr
+  apply (htr.comp hv.continuousOn Set.mapsTo_fst_prod).congr
   intro p hp
   dsimp only [comp_apply, tangentMapWithin]
   rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]

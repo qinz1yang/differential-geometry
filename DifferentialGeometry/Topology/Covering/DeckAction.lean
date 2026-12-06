@@ -134,7 +134,7 @@ theorem deckAct_eq_self_iff
     rw [Path.Homotopic.Quotient.trans_assoc,
       Path.Homotopic.Quotient.trans_symm,
       Path.Homotopic.Quotient.trans_refl] at hcancel
-    exact inv_eq_one.mp hcancel
+    exact inv_eq_one.mp (congrArg FundamentalGroup.fromPath hcancel)
   · rintro rfl
     exact one_smul _ _
 

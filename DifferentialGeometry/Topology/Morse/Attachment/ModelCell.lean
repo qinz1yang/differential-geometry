@@ -12,6 +12,7 @@ public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 public import DifferentialGeometry.Topology.Handle.ModelHandle
 public import DifferentialGeometry.Analysis.Calculus.RadialStretch
 public import DifferentialGeometry.Analysis.ODE.RadialFlow
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 @[expose] public section
 
@@ -1658,8 +1659,7 @@ private lemma scalar_aux {x b : ℝ} (hx : 0 < x) (hb : b ≠ 0) (hs : Real.sqrt
       field_simp [hb, hs]
     _ = -(b * x)⁻¹ * Real.sqrt x := by
       field_simp [hb, hs, hx.ne']
-      try rw [Real.sq_sqrt hx.le]
-      try ring
+      rw [Real.sq_sqrt hx.le]
 
 theorem hasDerivAt_modelFlow_posPart_apply {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (j : Fin (n - k)) (hz : posPart hk (modelFlow hk t y) ≠ 0) :
@@ -2465,12 +2465,14 @@ theorem contDiff_modelAttachedFunction {n k : ℕ} (hk : k ≤ n) (c ε r δ : �
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hnormPos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
     rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
         fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+    unfold posPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
@@ -2708,6 +2710,7 @@ theorem contDiff_modelAttachedStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
@@ -2768,6 +2771,7 @@ theorem contDiff_modelAttachedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : �
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
@@ -2905,6 +2909,7 @@ theorem contDiff_modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
@@ -2947,6 +2952,7 @@ theorem contDiff_modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ
         fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+    unfold posPart
     fun_prop
   have hnormSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNorm n y ^ 2) := by
     rw [show (fun y : MorseModel n => morseNorm n y ^ 2) =
@@ -3292,6 +3298,7 @@ theorem contDiff_modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ :
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
@@ -3325,12 +3332,14 @@ theorem contDiff_modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ :
             fun y : MorseModel n => ∑ i : Fin (n - k), (posPart hk y i) ^ 2 by
           funext y
           exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+        unfold posPart
         fun_prop
       have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
         rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
             fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
           funext y
           exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+        unfold negPart
         fun_prop
       exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => c)).add
         ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 / 2 : ℝ))).mul
@@ -3853,6 +3862,7 @@ theorem contDiff_modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε 
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hnormSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNorm n y ^ 2) := by
     rw [show (fun y : MorseModel n => morseNorm n y ^ 2) =
@@ -3864,6 +3874,7 @@ theorem contDiff_modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε 
           fun y : MorseModel n => ∑ i : Fin (n - k), (posPart hk y i) ^ 2 by
         funext y
         exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+      unfold posPart
       fun_prop
     exact hnormNeg.add hnormPosSq
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
@@ -3897,6 +3908,7 @@ theorem contDiff_modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε 
           fun y : MorseModel n => ∑ i : Fin (n - k), (posPart hk y i) ^ 2 by
         funext y
         exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+      unfold posPart
       fun_prop
     have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := hnormNeg
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => c)).add
@@ -4787,7 +4799,7 @@ theorem continuous_ballCellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε R : �
       fun y => spineMap hk y.1 := by
     funext y
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     (h.congr fun y => (congrFun hcomp y).symm)
 
 theorem continuous_ballCellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
@@ -4797,7 +4809,7 @@ theorem continuous_ballCellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε 
       fun z : ballLowerUnion hk c ε R => (z : MorseModel n) := by
     funext z
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     ((continuous_subtype_val : Continuous (fun z : ballLowerUnion hk c ε R => (z : MorseModel n))).congr
       fun z => (congrFun hcomp z).symm)
 
@@ -4814,7 +4826,7 @@ theorem continuous_ballCellRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c �
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
 theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ)
@@ -4830,7 +4842,7 @@ theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R :
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
 noncomputable def ballCellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε) :
@@ -4896,7 +4908,9 @@ def ballAttachMap {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε) (hR
 noncomputable def ballCellAdjunctionHomeo {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε)
     (hR : Real.sqrt (2 * ε) ≤ R) :
     CellAdjunctionSpace k (ballAttachMap hk c ε R (le_of_lt hε) hR) ≃ₜ ballLowerUnion hk c ε R := by
-  refine cellAdjunctionHomeomorphUnionImage (n := k) (φ := ballAttachMap hk c ε R (le_of_lt hε) hR)
+  refine cellAdjunctionHomeomorphUnionImage (n := k)
+    (X₀ := {y : MorseModel n | y ∈ sublevel (morseNormalForm hk c) (c - ε) ∧ morseNorm n y ≤ R})
+    (φ := ballAttachMap hk c ε R (le_of_lt hε) hR)
     (c := fun x : ClosedCell k => cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)))
     ?hφ ?hc ?hcont ?hinterior ?hclosed
   · intro b
@@ -6004,6 +6018,7 @@ theorem contDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
           (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMap_negPart]
     rw [hcoord]
+    unfold negPart
     fun_prop
   · have hi' : i.val - k < n - k := by
       omega
@@ -6024,6 +6039,7 @@ theorem contDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
       rw [modelLowerRoundMap_posPart]
       simp
     rw [hcoord]
+    unfold posPart
     fun_prop
 
 theorem contMDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
@@ -6099,6 +6115,7 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
           (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMapGlobal_negPart]
     rw [hcoord]
+    unfold negPart
     fun_prop
   · have hi' : i.val - k < n - k := by
       omega
@@ -6119,6 +6136,7 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
       rw [modelLowerRoundMapGlobal_posPart]
       simp
     rw [hcoord]
+    unfold posPart
     fun_prop
 
 theorem modelLowerRoundMapGlobal_eq_modelLowerRoundMap_of_sublevel {n k : ℕ} (hk : k ≤ n)
@@ -7038,12 +7056,14 @@ theorem contDiff_modelCapRoundedLowerFunctionInner {n k : ℕ} (hk : k ≤ n)
         fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    unfold negPart
     fun_prop
   have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
     rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
         fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
       funext y
       exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+    unfold posPart
     fun_prop
   have hbound : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : MorseModel n => modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2)) :=
@@ -7349,6 +7369,7 @@ theorem contDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ �
           (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMapUnround_negPart]
     rw [hcoord]
+    unfold negPart
     fun_prop
   · have hi' : i.val - k < n - k := by
       omega
@@ -7369,6 +7390,7 @@ theorem contDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ �
       rw [modelLowerRoundMapUnround_posPart]
       simp
     rw [hcoord]
+    unfold posPart
     fun_prop
 
 theorem contMDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)

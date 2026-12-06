@@ -59,7 +59,7 @@ theorem LocallyFinite.exists_isOpen_cover_with_incident_buffers
         obtain ⟨x, ⟨hxW, hxC⟩, -⟩ := hi
         exact False.elim (hxW hxC)
     | some x =>
-        exact (hinc x i (hi.mono (fun _ hy => ⟨hy.1.1, hy.2⟩))).2
+        exact (hinc x i (hi.mono (fun _ hy => by exact ⟨hy.1.1, hy.2⟩))).2
 end
 
 open Set Topology

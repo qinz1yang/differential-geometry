@@ -76,7 +76,7 @@ theorem finite_closedTriangleCentralExtension
   have : Finite (SphericalTriangleGroup (p 1) (p 2) (p 0)) :=
     finite_sphericalTriangleGroup (p 1) (p 2) (p 0) (hp 1) (hp 2) (hp 0) (by linarith)
   have : Finite (G ⧸ Subgroup.zpowers z) := Finite.of_surjective f hsurj
-  let a : G →* Abelianization G := Abelianization.of
+  let a : G →* Group.Abelianization G := Group.Abelianization.of
   have ha : Function.Surjective a := by
     intro g
     induction g using Quotient.inductionOn with
@@ -86,7 +86,7 @@ theorem finite_closedTriangleCentralExtension
   have haf : ∀ i, a (x i) ^ p i * a z ^ q i = 1 := by
     intro i
     simpa only [map_mul, map_pow, map_zpow, map_one] using congrArg a (hfill i)
-  have : Finite (Abelianization G) := finite_commutative_group_of_three_linear_relations (Abelianization G)
+  have : Finite (Group.Abelianization G) := finite_commutative_group_of_three_linear_relations (Group.Abelianization G)
     (fun i => a (x i)) (a z) p q (fun i => Nat.lt_of_lt_of_le (by decide) (hp i))
     (closedTriangleGenerators_map a ha x z hgen)
     hab haf heuler

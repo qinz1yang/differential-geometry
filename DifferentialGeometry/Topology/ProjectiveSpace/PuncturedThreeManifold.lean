@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 

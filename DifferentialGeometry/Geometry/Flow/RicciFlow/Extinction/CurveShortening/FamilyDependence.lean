@@ -1485,7 +1485,7 @@ private theorem exists_fixed_normalizing_flows
       (hgeo p).tangentSmooth.neg.div hspeed
         (fun q hq => ((c p).speed_pos (g p) (hi p) q.1 q.2 hq.2).ne')
     exact (hraw.comp (contDiff_snd.prodMk contDiff_fst).contDiffOn
-      (fun q hq => ⟨hq.2, hq.1⟩)).of_le (by norm_num)
+      (fun q hq => by exact ⟨hq.2, hq.1⟩)).of_le (by norm_num)
   have hid (p : P) (η : ℝ → ℝ → ℝ)
       (hη0 : ∀ x, η x a = x)
       (hηode : ∀ x, IsIntegralCurveOn (η x) (β p) (Icc a b)) :
@@ -1638,7 +1638,7 @@ private theorem continuousOn_iteratedFDerivWithin_comp_swap
     (hJ.prod uniqueDiffOn_univ)
     (fun _ _ => hswap.contDiffOn.of_le (WithTop.coe_le_coe.mpr le_top : (n : ℕ∞ω) ≤ ∞))
     hd ?_ hjet
-    (fun _ hq => ⟨hq.2.2, mem_univ _⟩)
+    (fun _ hq => by exact ⟨hq.2.2, mem_univ _⟩)
   intro k hk
   have hs : ContDiffOn ℝ k (fun z : ℝ × ℝ => (z.2, z.1)) (univ ×ˢ J) :=
     hswap.contDiffOn.of_le (WithTop.coe_le_coe.mpr le_top : (k : ℕ∞ω) ≤ ∞)

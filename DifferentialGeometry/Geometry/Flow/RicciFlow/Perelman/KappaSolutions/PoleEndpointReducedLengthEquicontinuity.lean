@@ -194,7 +194,7 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
       |redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) x) t -
         redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t| ≤
           C * (riemannianEDistOf R x y).toReal := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
@@ -328,7 +328,7 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
     ∃ N : ℕ, Equicontinuous (fun k (z : J ×ˢ Icc a c) ↦
       redLength ((U).term (phi (co.φ (N + k)))).S 0 p
         (Phi.map (co.φ (N + k)) z.val.1) z.val.2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero

@@ -113,7 +113,7 @@ theorem exists_cutoff_energy
       (B := 1)
       (riemTent_lip g a hr) (fun x => by
         rw [← NNReal.coe_le_coe]
-        simpa only [coe_nnnorm, NNReal.coe_one, Real.norm_eq_abs,
+        simpa only [coe_nnNorm, NNReal.coe_one, Real.norm_eq_abs,
           abs_of_nonneg (riemTent_mem_Icc g a hr x).1]
             using (riemTent_mem_Icc g a hr x).2)
       hU (riemTent_tsupport g a hr) hε
@@ -125,7 +125,7 @@ theorem exists_cutoff_energy
     have hind : eLpNorm (A.indicator fun _ : M => (1 : ℝ)) 2 μ = m := by
       rw [eLpNorm_indicator_const (p := (2 : ENNReal))
         hA.measurableSet.nullMeasurableSet (by norm_num) (by norm_num)]
-      simp only [enorm_one, one_mul, ENNReal.toReal_ofNat]
+      simp only [eNorm_one, one_mul, ENNReal.toReal_ofNat]
       norm_num [m]
     have hind_le : eLpNorm (A.indicator fun _ : M => (1 : ℝ)) 2 μ ≤
         eLpNorm u 2 μ := by
@@ -229,7 +229,7 @@ theorem exists_cutoff_energy
           rw [eLpNorm_indicator_const hU.measurableSet.nullMeasurableSet
             (by norm_num) (by norm_num)]
           simp only [ENNReal.toReal_ofNat]
-          rw [Real.enorm_eq_ofReal (div_nonneg (by norm_num) hr.le)]
+          rw [Real.eNorm_eq_ofReal (div_nonneg (by norm_num) hr.le)]
     have hgp_point : ∀ᵐ x ∂μ, gp x ≤ gu x + ge x := by
       filter_upwards [hu_diff, hφ_diff] with x hux hφx
       have hsub := gradFun_sub (I := I) g hux hφx

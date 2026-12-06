@@ -361,7 +361,7 @@ private lemma eLpNorm_iterWeakPartial_comp_le_of_bounds
     simp [Pi.smul_apply, smul_eq_mul]
   rw [h_smul_eq, eLpNorm_const_smul]
   have hConst_norm : (‖Const‖ₑ : ℝ≥0∞) = ENNReal.ofReal Const :=
-    Real.enorm_of_nonneg hConst_nonneg
+    Real.eNorm_of_nonneg hConst_nonneg
   rw [hConst_norm]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   have h_pointwise_eq : (fun x => ∑ n ∈ Finset.range (k + 1),
@@ -589,7 +589,8 @@ private lemma quasiMeasurePreserving_of_bounds
     (hinj : Set.InjOn Φ Ω) (hsurj : Φ '' Ω = Ω')
     {c : ℝ} (hc : 0 < c)
     (hdet : ∀ x ∈ Ω, c ≤ |(fderiv ℝ Φ x).det|) :
-    Measure.QuasiMeasurePreserving Φ (volume.restrict Ω) (volume.restrict Ω') := by
+    Measurable Φ ∧
+      MeasureTheory.QuasiMeasurePreserving Φ (volume.restrict Ω) (volume.restrict Ω') := by
   have hle : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by simp
   exact DifferentialGeometry.Integral.Measure.quasiMeasurePreserving_of_jacobian_lower_bound
     (d := d) hΩ (hΦ.of_le hle).contDiffOn hΦ.continuous.measurable
@@ -617,8 +618,8 @@ theorem wkpNorm_comp_le_of_bounded_derivatives_with_constant
     have hle := hdet x hx
     rw [hzero, abs_zero] at hle
     linarith
-  have hqmp : Measure.QuasiMeasurePreserving Φ (volume.restrict Ω) (volume.restrict Ω') :=
-    quasiMeasurePreserving_of_bounds hΩ hΦ hinj hsurj hc hdet
+  have hqmp : MeasureTheory.QuasiMeasurePreserving Φ (volume.restrict Ω) (volume.restrict Ω') :=
+    (quasiMeasurePreserving_of_bounds hΩ hΦ hinj hsurj hc hdet).2
   set K_const : ℝ := wkpCompositionConstantOfBounds d k p M c with hK_def
   have hK_pos : 0 < K_const := by
     have hp_zero : p ≠ 0 := by

@@ -11,7 +11,7 @@ import all Mathlib.Algebra.Order.Group.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Data.Nat.Basic
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Interval.Set.Basic
@@ -75,7 +75,7 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
           metricCovDerivNorm q (G i t) P.metric x ≤ C) ∧
         (∀ q ≤ p, ∀ s ∈ Icc (-T) 0, ∀ t ∈ Icc (-T) 0, ∀ x ∈ K,
           metricDerivNorm q (G i s) (G i t) P.metric x ≤ L * |s - t|) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro T hT p K hK
   have hP : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPcomplete⟩
   obtain ⟨V, hKV, _hVc, A, hA, hVA⟩ :=

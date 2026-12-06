@@ -141,9 +141,9 @@ theorem exists_annulus_velocity (hf : MorseStrip I f a b) (D : GradientLikeStrip
         (fun z : ℝ × ℝ => (⟨A z.1 z.2, D.V (A z.1 z.2)⟩ : TangentBundle I M)) :=
       D.smooth.comp hAs
     intro z₀
-    have hT0 := Bundle.contMDiffAt_totalSpace.1 (hT z₀)
-    have hV0 := Bundle.contMDiffAt_totalSpace.1 (hVA z₀)
-    rw [Bundle.contMDiffAt_totalSpace]
+    have hT0 := Bundle.contMDiffAt_totalSpace_iff.1 (hT z₀)
+    have hV0 := Bundle.contMDiffAt_totalSpace_iff.1 (hVA z₀)
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     refine ⟨hAs.contMDiffAt, ?_⟩
     have hev : ∀ᶠ z in 𝓝 z₀, A z.1 z.2 ∈
         (trivializationAt (Fin n → ℝ) (TangentSpace I) (A z₀.1 z₀.2)).baseSet :=

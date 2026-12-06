@@ -231,14 +231,14 @@ theorem contDiffAt_Ψ₂ (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
     (cb.2.1.1 _ hscale).contDiffAt (hopen.mem_nhds hscale)
   refine contDiffAt_adjustmentMap_of_tube _ _ _ hψ fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.1 hz
-  exact C.slot_contDiffAt 1 hx hy
+  exact (C.slot_contDiffAt 1 hx hy :)
 
 theorem contDiffAt_Ψ₃ (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
     ContDiffAt ℝ ∞ C.Ψ₃ (C.g₂ p) := by
   have cb := C.cutoff_bindings
   refine contDiffAt_adjustmentMap_of_tube _ _ _ cb.2.2.1.contDiffAt fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.2 hz
-  exact C.slot_contDiffAt 2 hx hy
+  exact (C.slot_contDiffAt 2 hx hy :)
 
 theorem contDiffAt_theta (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     ContDiffAt ℝ ∞ (C.laterTransport st) (C.stageMap st p) := by

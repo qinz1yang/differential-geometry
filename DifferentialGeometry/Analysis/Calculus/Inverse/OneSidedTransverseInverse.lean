@@ -67,7 +67,7 @@ theorem exists_localInverse_of_transverse_immersion
       hasFDerivAt_snd
     convert! (hL.comp (p, 0) hasFDerivAt_fst).add (hsnd.smul_const v) using 1
   exact exists_localInverse_of_hasFDerivAt_equiv
-    ((hι.comp contDiffOn_fst (fun z hz ↦ hz.1)).add (contDiffOn_snd.smul contDiffOn_const))
+    ((hι.comp contDiffOn_fst Set.mapsTo_fst_prod).add (contDiffOn_snd.smul contDiffOn_const))
     (hV.prod isOpen_univ) ⟨hp, mem_univ _⟩ hd
 
 theorem exists_localInverse_of_transverse_family

@@ -183,7 +183,7 @@ theorem modelDeriv_eq_coordDerivRSAt {r s : ℕ}
       modelWithCornersSelf_coe, Function.id_def]
   have hT_model := by
     have h := T.contMDiff x₀
-    rw [contMDiffAt_section] at h
+    rw [contMDiffAt_section_iff] at h
     simpa [tensorRSModelAt] using h
   have hsymm :
       ContMDiffWithinAt 𝓘(𝕜, E) I (∞ : WithTop ℕ∞)

@@ -288,7 +288,7 @@ theorem ContMDiffCovariantDerivative.contMDiffAt_partial
   let z : P → M → F := fun a y => e.continuousLinearMapAt ℝ y (σ a y)
   have hz : ContMDiffAt (IP.prod I) 𝓘(ℝ, F) ((m : ℕ∞ω) + 1)
       (Function.uncurry z) p := by
-    have h := (Bundle.contMDiffAt_totalSpace.mp (hσ.of_le hmn)).2
+    have h := (Bundle.contMDiffAt_totalSpace_iff.mp (hσ.of_le hmn)).2
     apply h.congr_of_eventuallyEq
     filter_upwards [(e.open_baseSet.preimage continuous_snd).mem_nhds he] with q hq
     exact e.continuousLinearMapAt_apply_of_mem ℝ hq (σ q.1 q.2)

@@ -145,9 +145,9 @@ theorem contMDiffOn_pretrivializationCoordChange
   classical
   have hcols : ContMDiffOn I 𝓘(𝕜, ι → ι → 𝕜) n
       (fun x i j => ht.coeff j x (hs.subtypeSection i x)) (W ∩ W') := by
-    apply contMDiffOn_pi_space.mpr
+    apply contMDiffOn_pi_module_iff.mpr
     intro i
-    apply contMDiffOn_pi_space.mpr
+    apply contMDiffOn_pi_module_iff.mpr
     intro j
     exact ht.contMDiffOn_coeff_of_subset (hW.inter hW') inter_subset_right
       (hs.subtypeSection i) ((hs.contMDiffOn_subtypeSection_coe i).mono inter_subset_left) j
@@ -317,7 +317,7 @@ theorem contMDiff_subtypeVal
   have hsum : ContMDiffAt (I.prod 𝓘(𝕜, Fin S.rank → 𝕜)) 𝓘(𝕜, F) n
       (fun p => ∑ i, (e p).2 i • (q (TotalSpace.mk' F p.1 (s i p.1))).2) z := by
     exact ContMDiffAt.sum fun i _ =>
-      (contMDiffAt_pi_space.mp hcoord i).smul ((hframe i).comp z hproj)
+      (contMDiffAt_pi_module_iff.mp hcoord i).smul ((hframe i).comp z hproj)
   apply (q.contMDiffAt_iff (f := fun p : TotalSpace (Fin S.rank → 𝕜) (fun x => S.fiber x) =>
     (⟨p.1, (p.2 : V p.1)⟩ : TotalSpace F V)) (q.mem_source.mpr hzq)).mpr
   refine ⟨hproj, hsum.congr_of_eventuallyEq ?_⟩
@@ -347,7 +347,7 @@ theorem contMDiffOn_section_iff
     let e := S.frameTrivialization hs hW
     have hc : ContMDiffOn I 𝓘(𝕜, Fin S.rank → 𝕜) n
         (fun y i => hs.coeff i y (σ y)) (U ∩ W) := by
-      apply contMDiffOn_pi_space.mpr
+      apply contMDiffOn_pi_module_iff.mpr
       intro i
       exact hs.contMDiffOn_coeff_of_subset (hU.inter hW) inter_subset_right σ
         (hσ.mono inter_subset_left) i

@@ -62,7 +62,7 @@ theorem exists_memW1pWitnesses_comp_contDiff_on_ball_of_bounded_fderiv
     MemLp.of_eval_piLp fun i => (hf i).memLp
   have hC0 : 0 ≤ C := (norm_nonneg (fderiv ℝ T 0)).trans (hC 0)
   let L : ℝ≥0 := NNReal.mk C hC0
-  have hLip : LipschitzWith L T := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith L T := lipschitzWith_of_nnNorm_fderiv_le
     (hT.differentiable one_ne_zero) (fun y => hC y)
   have hTm : MemLp (fun x => T (f x)) 2 (volume.restrict B) := by
     have hsub : MemLp (fun x => T (f x) - T 0) 2 (volume.restrict B) := by
@@ -146,7 +146,7 @@ private theorem norm_gradLp_compSmoothBounded_le
   apply hmono.trans_eq
   change eLpNorm ((L : ℝ) • hu.weakGrad) 2 (volume.restrict Ω) = _
   rw [eLpNorm_const_smul]
-  simp only [Real.enorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg, ENNReal.ofReal_coe_nnreal]
+  simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg, ENNReal.ofReal_coe_nnreal]
 
 omit [NeZero d] in
 private theorem norm_gradLp_add_le
@@ -240,7 +240,7 @@ theorem MemW01p.comp_smooth_of_eq_zero_on_datum
       ((hfnSupport n).trans (hφΩ n))
   let hv : MemW1pWitness 2 v Ω := (hu.add hd).congr (Eventually.of_forall fun x => by ring)
   let hΦv : MemW1pWitness 2 (fun x => Φ (v x)) Ω := hv.compSmoothBounded hΩ Φ hΦ hΦ0 ⟨(L : ℝ), by simpa only [Real.norm_eq_abs] using hL⟩
-  have hLip : LipschitzWith L Φ := lipschitzWith_of_nnnorm_deriv_le
+  have hLip : LipschitzWith L Φ := lipschitzWith_of_nnNorm_deriv_le
     (hΦ.differentiable (by simp)) (fun x => by exact_mod_cast hL x)
   have hfunlim : Tendsto (fun n => eLpNorm (fun x => fn n x - Φ (v x)) 2
       (volume.restrict Ω)) atTop (𝓝 0) := by
@@ -266,7 +266,7 @@ theorem MemW01p.comp_smooth_of_eq_zero_on_datum
       _ = (L : ℝ≥0∞) * eLpNorm (fun x => φ n x - (v x - u x)) 2 (volume.restrict Ω) := by
         change eLpNorm ((L : ℝ) • (fun x => φ n x - (v x - u x))) 2 _ = _
         rw [eLpNorm_const_smul]
-        simp only [Real.enorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg,
+        simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg,
           ENNReal.ofReal_coe_nnreal]
   have hbound (n : ℕ) : ‖gradLpOfWitness (Classical.choose (hfn0 n).2)‖ ≤
       (L : ℝ) * (‖gradLpOfWitness hb‖ + B) := by
@@ -401,7 +401,7 @@ theorem memW01p_comp_sub_of_bounded_fderiv
   have hΩ : IsOpen Ω := Metric.isOpen_ball
   have hC0 : 0 ≤ C := (norm_nonneg (fderiv ℝ T 0)).trans (hC 0)
   let L : ℝ≥0 := NNReal.mk C hC0
-  have hLip : LipschitzWith L T := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith L T := lipschitzWith_of_nnNorm_fderiv_le
     (hT.differentiable one_ne_zero) hC
   choose φ B ht hφlim hφbound using fun i =>
     exists_smooth_h01_approximation_bounded_gradient hΩ (hvu i)
@@ -495,8 +495,8 @@ theorem memW01p_comp_sub_of_bounded_fderiv
     have hn : ‖DeGiorgi.gradLpOfWitness (hs n i)‖ ≤ ‖DeGiorgi.gradLpOfWitness (hu i)‖ + B i := by
       rw [heq]
       exact (norm_add_le _ _).trans (add_le_add_right (hφbound i n) _)
-    rw [← Lp.enorm_toLp (hs n i).weakGrad_memLp]
-    simpa only [enorm_eq_nnnorm, ENNReal.coe_nnreal_eq, coe_nnnorm,
+    rw [← Lp.eNorm_toLp (hs n i).weakGrad_memLp]
+    simpa only [eNorm_eq_nnNorm, ENNReal.coe_nnreal_eq, coe_nnNorm,
       DeGiorgi.gradLpOfWitness] using ENNReal.ofReal_le_ofReal hn
   have htarget (n : ℕ) (k : κ) : eLpNorm (hTs n k).weakGrad 2 (volume.restrict Ω) ≤
       (d : ℝ≥0∞) * ENNReal.ofReal C * S :=

@@ -26,7 +26,7 @@ private theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Ty
           exact continuous_id
         · simp only [dite_eq_right h]
           exact continuous_const }
-  intro p
+  rintro ⟨p⟩
   induction p using Path.Homotopic.Quotient.ind with
   | mk γ =>
       have hγ (t) : γ t ∈ range (Sigma.mk i : X i → Σ j, X j) := by
@@ -37,7 +37,8 @@ private theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Ty
         exact hsub ⟨t, rfl⟩
       have hr₀ : r (⟨i, x₀⟩ : Σ j, X j) = x₀ := by simp [r]
       let δ : Path x₀ x₀ := (γ.map r.continuous).cast hr₀.symm hr₀.symm
-      refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
+      refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ), ?_⟩
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk (δ.map continuous_sigmaMk) =
         Path.Homotopic.Quotient.mk γ
       congr 1

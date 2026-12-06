@@ -47,7 +47,7 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_poleEndpoint_scalar
       (fun k (z : ℝ × P.M) =>
         ((U).term (phi (co.φ k))).S.scalar (-z.1) (Phi.map (co.φ k) z.2))
       (fun z => metricScalarAt (co.gInf (1 - z.1)) z.2) atTop (Icc a c ×ˢ K) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨n, hn⟩ := exists_nat_ge (c - 1)
   have hslab : Icc (-(n : ℝ)) 0 ⊆ (Y).D.carrier := by
     intro s hs

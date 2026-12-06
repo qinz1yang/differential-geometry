@@ -29,7 +29,7 @@ theorem exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
       curvDerivNorm 0 ((S i).base.metric t) x ≤ C) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
       MetricUniformEquivalentOn K R ((S i).base.metric t) B := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   let epsilon : ℝ := 1 / (2 * n + 2)

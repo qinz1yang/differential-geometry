@@ -118,7 +118,7 @@ theorem le_of_laplacian_nonneg_on_superlevel_of_le_frontier
       ((hq_at y hy.1).eventually (isOpen_Ioi.mem_nhds hy.2))
   have hxU : x ∈ U := ⟨hxint, lt_of_not_ge hxC⟩
   have hUsub : closure U ⊆ closure s :=
-    (closure_mono (fun y hy => hy.1)).trans (closure_mono interior_subset)
+    (closure_mono (fun y hy => by exact hy.1)).trans (closure_mono interior_subset)
   have hsU : IsCompact (closure U) :=
     hs.of_isClosed_subset isClosed_closure hUsub
   have hqU : ContinuousOn q (closure U) := hq.mono hUsub

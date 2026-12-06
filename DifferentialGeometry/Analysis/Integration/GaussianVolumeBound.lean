@@ -63,7 +63,7 @@ private theorem radial_lintegral_le_inner_add_annuli
     _ ≤ (∫⁻ x in {x | d x < r}, f x ∂mu) + ∫⁻ x in ⋃ j, A j, f x ∂mu :=
       lintegral_union_le f _ _
     _ ≤ inner * mu {x | d x < r} + ∑' j, annular j * mu (A j) :=
-      add_le_add hfirst ((lintegral_iUnion_le A f).trans (ENNReal.tsum_le_tsum hshell))
+      add_le_add hfirst ((lintegral_iUnion_le A f).trans (tsum_le_tsum hshell))
 
 private theorem exp_neg_le_of_quadratic_coercivity {X : Type*}
     (d ell : X → ℝ) {r theta c B : ℝ} (hr : 0 < r) (htheta : 0 < theta) (hc : 0 < c)
@@ -155,14 +155,14 @@ theorem lintegral_exp_le_of_quadratic_coercivity_and_cubic_volume
           (((j : ℝ) + 2) ^ 3 * Real.exp (-c * ((j : ℝ) + 1) ^ 2 / theta)) := by
       have hvolume : mu {x | r * ((j : ℝ) + 1) ≤ d x ∧ d x < r * ((j : ℝ) + 2)} ≤
           ENNReal.ofReal (W * ((j : ℝ) + 2) ^ 3 * r ^ 3) :=
-        (measure_mono (fun _ hx => hx.2)).trans (houter j)
+        (measure_mono (fun _ hx => by exact hx.2)).trans (houter j)
       have h := mul_le_mul_of_nonneg_left hvolume (bot_le : (0 : ENNReal) ≤ a j)
       dsimp only [a] at h ⊢
       rw [← ENNReal.ofReal_mul (by positivity)] at h
       rw [← ENNReal.ofReal_mul (by positivity)]
       convert h using 1; congr 1
       ring
-    have h := ENNReal.tsum_le_tsum hterm
+    have h := tsum_le_tsum hterm
     rw [ENNReal.tsum_mul_left,
       ← ENNReal.ofReal_tsum_of_nonneg (fun j => by positivity)
         (summable_cubic_gaussian_div hc htheta),

@@ -449,7 +449,7 @@ private theorem mfderiv_arc_injective (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (
     rw [h, map_zero] at h1
     exact absurd h1 (by norm_num : (0 : ℝ) ≠ 1)
   have hrank : Module.finrank ℝ (TangentSpace (𝓡∂ 1) t) = 1 := finrank_euclideanSpace_fin
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (1 : TangentSpace (𝓡∂ 1) t) hne).mp hrank v
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (1 : TangentSpace (𝓡∂ 1) t) hne).mp hrank v
   rw [← hc, map_smul, hL1] at hv
   have hc0 : c = 0 := by
     rcases smul_eq_zero.mp hv with h | h

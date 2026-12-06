@@ -75,8 +75,8 @@ theorem no_reentry_dyadic {X : ℝ → Type v} (T : ℝ) (hT : 0 < T)
     (hstart : x T le_rfl ∉ C1 T) : ∀ t (ht : T ≤ t), x t ht ∉ C1 t := by
   intro t ht
   let R : ℝ → ℝ → Prop := fun r s => T ≤ r ∧ T ≤ s ∧ r ≤ s ∧ s ≤ 2 * r
-  let C0' : Set ℝ := fun s => ∃ hs : T ≤ s, x s hs ∈ C0 s
-  let C1' : Set ℝ := fun s => ∃ hs : T ≤ s, x s hs ∈ C1 s
+  let C0' : Set ℝ := {s | ∃ hs : T ≤ s, x s hs ∈ C0 s}
+  let C1' : Set ℝ := {s | ∃ hs : T ≤ s, x s hs ∈ C1 s}
   have hsub : C1' ⊆ C0' := by
     rintro s ⟨hs, hmem⟩
     exact ⟨hs, hband s hs hmem⟩

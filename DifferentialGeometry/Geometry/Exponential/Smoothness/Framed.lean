@@ -81,7 +81,7 @@ theorem isLocalDiffeomorphOn_framedExpMap
       (framedExpMap (I := I) g p) U := by
     intro z hz
     exact (contMDiffAt_framedExpMap (I := I) g p (hdom z hz)).contMDiffWithinAt
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   apply hsmooth.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by simp)
   intro z hz
   have hDinj := hinj z hz

@@ -309,13 +309,13 @@ theorem conjugacyClassMeets_bot_iff_nullhomotopic {x : X} (γ : freeLoop X) (q :
   constructor
   · intro h
     have hhom : (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0))).Homotopic (Path.refl (γ 0)) :=
-      Path.Homotopic.Quotient.eq.mp h
+      Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom h)
     have := (pathToCircle_nullhomotopic_iff
       (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0)))).mpr hhom
     rwa [hpath] at this
   · intro h
     rw [← hpath] at h
-    exact Path.Homotopic.Quotient.eq.mpr
+    exact CategoryTheory.End.ext <| Path.Homotopic.Quotient.eq.mpr
       ((pathToCircle_nullhomotopic_iff (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0)))).mp h)
 
 theorem nullhomotopic_freeLoop_of_inclusion_nullhomotopic {Y : Type v} [TopologicalSpace Y]

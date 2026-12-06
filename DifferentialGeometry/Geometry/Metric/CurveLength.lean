@@ -72,8 +72,8 @@ theorem abs_sub_le_mul_riemannianCurveELength_of_mfderiv_sq_le
     (hfd.continuousOn_derivWithin (uniqueDiffOn_Icc hlt) le_rfl).intervalIntegrable_of_Icc hlt.le
   have hFTC := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hlt.le hcont hder hint
   have h1 : ENNReal.ofReal |f b - f a| ≤ ∫⁻ y in Ioc a b, ‖derivWithin f (Icc a b) y‖ₑ := by
-    rw [← hFTC, intervalIntegral.integral_of_le hlt.le, ← Real.enorm_eq_ofReal_abs]
-    exact enorm_integral_le_lintegral_enorm _
+    rw [← hFTC, intervalIntegral.integral_of_le hlt.le, ← Real.eNorm_eq_ofReal_abs]
+    exact eNorm_integral_le_lintegral_eNorm _
   refine h1.trans ?_
   have h2 : ∀ᵐ y ∂(volume.restrict (Ioc a b)),
       ‖derivWithin f (Icc a b) y‖ₑ ≤ ENNReal.ofReal L * ENNReal.ofReal (riemannianCurveSpeed g γ y) := by
@@ -94,7 +94,7 @@ theorem abs_sub_le_mul_riemannianCurveELength_of_mfderiv_sq_le
       rw [← sq_le_sq₀ (abs_nonneg _) (mul_nonneg hL (by unfold riemannianCurveSpeed; positivity)),
         sq_abs, mul_pow, riemannianCurveSpeed, Real.sq_sqrt h0, hD]
       exact hsq
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hL]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hL]
     exact ENNReal.ofReal_le_ofReal hle
   calc ∫⁻ y in Ioc a b, ‖derivWithin f (Icc a b) y‖ₑ
       ≤ ∫⁻ y in Ioc a b, ENNReal.ofReal L * ENNReal.ofReal (riemannianCurveSpeed g γ y) :=

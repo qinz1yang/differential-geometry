@@ -344,7 +344,7 @@ theorem isSimplyEmbedded_of_heightIndex_zero_case (I : SchoenfliesInput)
         heightIndex K.space ℓ = n → IsSimplyEmbedded K.space := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro K hKfin hK ℓ hℓ hinj hindex
       let _ : Finite K.faces := hKfin
       by_cases hz : heightIndex K.space ℓ = 0
@@ -1673,14 +1673,15 @@ theorem isSimplyEmbedded_frontier_sublevel_of_heightIndex_eq_zero (I : Schoenfli
       IsSimplyEmbedded (frontier (K.space ∩ ℓ ⁻¹' Iic a)) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro b hn hbelowB haboveB
       obtain ⟨x, hx, hxb⟩ := hbelowB
       obtain ⟨s, hs, hxs⟩ := K.mem_space_iff.mp (hcompact.isClosed.frontier_subset hx)
       obtain ⟨v, hv, hvb⟩ : ∃ v ∈ s, ℓ v < b := by
         by_contra h
         push Not at h
-        have hge : b ≤ ℓ x := convexHull_min h ((convex_Ici b).linear_preimage ℓ.toLinearMap) hxs
+        have hge : b ≤ ℓ x := convexHull_min (t := ℓ.toLinearMap ⁻¹' Ici b) (fun v hv => h v hv)
+          ((convex_Ici b).linear_preimage ℓ.toLinearMap) hxs
         exact hxb.not_ge hge
       have hvK : v ∈ K.vertices := K.down_closed hs (Finset.singleton_subset_iff.mpr hv)
         (Finset.singleton_nonempty v)

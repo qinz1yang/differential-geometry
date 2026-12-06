@@ -65,7 +65,7 @@ theorem exterior_noncompact :
   obtain ⟨r, hr⟩ := hbounded
   let e : EuclideanThree := EuclideanSpace.single 0 (max 2 (r + 1))
   have heNorm : ‖e‖ = max 2 (r + 1) := by
-    simp [e, Real.norm_eq_abs, abs_of_nonneg (le_trans (by positivity) (le_max_left _ _))]
+    simp [e, Real.norm_eq_abs, abs_of_nonneg (le_trans (zero_le_two (α := ℝ)) (le_max_left _ _))]
   have heExterior : e ∈ (closedBall (0 : EuclideanThree) 1)ᶜ := by
     rw [mem_compl_iff, mem_closedBall_zero_iff, not_le, heNorm]
     exact lt_of_lt_of_le (by norm_num) (le_max_left _ _)

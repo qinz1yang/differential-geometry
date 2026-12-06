@@ -191,7 +191,7 @@ theorem riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnega
     ⊤ = ∑' _j : Nat, eps :=
       (ENNReal.tsum_const_eq_top_of_ne_zero heps_pos.ne').symm
     _ ≤ ∑' j : Nat, mu (Metric.ball (q j) (r j)) :=
-      ENNReal.tsum_le_tsum hlower
+      tsum_le_tsum hlower
     _ ≤ mu Set.univ :=
       tsum_measure_le_measure_univ
         (fun j => (Metric.isOpen_ball.measurableSet).nullMeasurableSet)

@@ -52,7 +52,7 @@ theorem isPLPath_of_forall_eq {x y : S} (γ : Path x y) {z : E}
 
 def segmentPath (x y : S) (h : segment ℝ (x : E) y ⊆ S) : Path x y where
   toFun t := ⟨(1 - (t : ℝ)) • (x : E) + (t : ℝ) • (y : E),
-    h ⟨1 - t, t, one_minus_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩⟩
+    h ⟨1 - t, t, one_sub_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩⟩
   continuous_toFun := by fun_prop
   source' := Subtype.ext (by simp)
   target' := Subtype.ext (by simp)
@@ -237,7 +237,7 @@ section Main
 
 theorem forall_mem_of_segmentPath {S : Set E} (x y : S) (h : segment ℝ (x : E) y ⊆ S) (t : I) :
     ((segmentPath x y h t : S) : E) ∈ segment ℝ (x : E) y :=
-  ⟨1 - t, t, one_minus_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩
+  ⟨1 - t, t, one_sub_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩
 
 omit [NormedSpace ℝ E] in
 theorem forall_mem_trans {S : Set E} {x y z : S} (α : Path x y) (β : Path y z) {C : Set E}

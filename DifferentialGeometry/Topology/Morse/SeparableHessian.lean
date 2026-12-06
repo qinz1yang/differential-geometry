@@ -115,7 +115,7 @@ theorem hessian_add_sum_sq {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀
     simp only [Finset.mem_univ, ite_true]
   have hGc : ContDiffAt ℝ 2 G x₀ := by
     have h1 : ContDiff ℝ 2 (fun y : Fin n → ℝ => g (y i₀)) :=
-      (hg.of_le (by simp)).comp (contDiff_apply ℝ ℝ i₀)
+      (hg.of_le (by simp)).comp (contDiff_apply ℝ (fun _ => ℝ) i₀)
     have h2 : ContDiff ℝ 2 (fun y : Fin n → ℝ => ∑ j, (if j = i₀ then 0 else w j * y j ^ 2)) := by
       apply ContDiff.sum
       intro j _
@@ -123,7 +123,7 @@ theorem hessian_add_sum_sq {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀
       · simp only [hj, ite_true]
         exact contDiff_const
       · simp only [hj, ite_false]
-        exact contDiff_const.mul ((contDiff_apply ℝ ℝ j).pow 2)
+        exact contDiff_const.mul ((contDiff_apply ℝ (fun _ => ℝ) j).pow 2)
     exact (h1.add h2).contDiffAt
   have hHess : DifferentialGeometry.Topology.Morse.chartHessianAt G x₀ = QuadraticMap.weightedSumSquares ℝ W := by
     ext v

@@ -33,7 +33,7 @@ theorem surjective_of_unit_pp_tangent {V H E : Type*} [AddCommGroup V] [Module �
   have hsurj : Surjective fun t : ℝ =>
       L.orthogonalProjectionOnto (LinearMap.toSpanSingleton ℝ H (D0 w₀) t) := by
     intro y
-    obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' _ hu).mp hLdim y
+    obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_ne_zero' _ hu).mp hLdim y
     exact ⟨t, by simpa [LinearMap.toSpanSingleton_apply, map_smul] using ht⟩
   have hcomp := surjective_comp_of_rank_comparison (V := ℝ) (H := H) (E := E)
     L (0 : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ) (fun t : ℝ => |t|) (fun _ ht => abs_pos.mpr ht)

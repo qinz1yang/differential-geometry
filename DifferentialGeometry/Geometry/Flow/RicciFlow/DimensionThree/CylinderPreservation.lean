@@ -12,8 +12,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
 import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import all Mathlib.Order.Notation
@@ -61,7 +61,7 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
     ∀ t ∈ Icc a b, ∀ x,
       Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) ≤ 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hnorm := normGradSqFun_height_eq_one_of_initial_cylinder S hS hbuffer hab hslab hreg
     hcomplete hcurv hRic g hinitial
   have hparallel := covariantDerivative_gradFun_height_eq_zero_of_initial_cylinder S hS

@@ -230,12 +230,12 @@ private theorem timeDeriv_joint
         (timeDerivFib (I := I) (M := M) g b c Φ p.1 p.2))
       ((Set.univ : Set M) ×ˢ S) := by
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   let e := trivializationAt (TensorRSModel b c ℝ E)
     (fun x : M => TensorRSSpace b c I x) p₀.1
   have hcoordWithin :=
-    (Bundle.contMDiffWithinAt_totalSpace
+    (Bundle.contMDiffWithinAt_totalSpace_iff
       (F := TensorRSModel b c ℝ E)
       (E := fun x : M => TensorRSSpace b c I x)
       (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))).mp (hjoint p₀ hp₀) |>.2

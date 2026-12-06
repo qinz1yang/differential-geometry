@@ -182,7 +182,7 @@ theorem lRegularizedSpeedSq_contDiffOn_two
         (S.base.metric (T - q.2 ^ 2)).inner (f q.1 q.2)
           (lVelocity (I := I) (f q.1) q.2)
           (lVelocity (I := I) (f q.1) q.2)) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     with_unfolding_all exact htotal.2
   have hcd : ContDiffAt Real 2
       (fun q : Real × Real ↦
@@ -277,7 +277,7 @@ private theorem lRegularizedPair_contDiffOn_two
         (S.base.metric (T - q.2 ^ 2)).inner (f q.1 q.2)
           (lVelocity (I := I) (fun u : Real ↦ f u q.2) q.1)
           (lVelocity (I := I) (f q.1) q.2)) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     with_unfolding_all exact htotal.2
   have hcd : ContDiffAt Real 2
       (fun q : Real × Real ↦

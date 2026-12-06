@@ -14,6 +14,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompac
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.Localization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 @[expose] public section
 
@@ -50,7 +51,7 @@ private theorem chart_preimage_null : ∀ (P n : ℕ) (Φ : EuclideanSpace ℝ (
     rintro w ⟨hw, hwZ⟩
     exact ⟨Φ w, ⟨⟨w, hw, rfl⟩, hwZ⟩, hleft hw⟩
   have himg : (μHE[n] : Measure (EuclideanSpace ℝ (Fin n))) (Ψ '' (Φ '' Ω ∩ Z)) = 0 := by
-    have h1 := (hlip.mono fun _ hy => hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
+    have h1 := (hlip.mono fun _ hy => by exact hy.1).euclideanHausdorffMeasure_image_le (A := Φ '' Ω ∩ Z) n
     have h2 : (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) (Φ '' Ω ∩ Z) = 0 :=
       measure_mono_null (fun _ hy => hy.2) hZ
     rw [h2, mul_zero] at h1
@@ -599,12 +600,12 @@ theorem weightedTangent_inter :
     by_cases hzM : z ∈ M
     · by_cases hzA : z ∈ A
       · rw [indicator_of_mem hzM, indicator_of_mem (mem_inter hzM hzA),
-          indicator_of_notMem fun h => h.2 hzA, sub_self, enorm_zero]
-      · rw [indicator_of_mem hzM, indicator_of_notMem fun h => hzA h.2,
+          indicator_of_notMem fun h => by exact h.2 hzA, sub_self, eNorm_zero]
+      · rw [indicator_of_mem hzM, indicator_of_notMem fun h => by exact hzA h.2,
           indicator_of_mem (mem_sdiff_of_mem hzM hzA), sub_zero,
-          Real.enorm_of_nonneg (hθ z hzM).le]
-    · rw [indicator_of_notMem hzM, indicator_of_notMem fun h => hzM h.1,
-        indicator_of_notMem fun h => hzM h.1, sub_zero, enorm_zero]
+          Real.eNorm_of_nonneg (hθ z hzM).le]
+    · rw [indicator_of_notMem hzM, indicator_of_notMem fun h => by exact hzM h.1,
+        indicator_of_notMem fun h => by exact hzM h.1, sub_zero, eNorm_zero]
   have hF : ∀ s : ℝ, ∫⁻ z in closedBall x s, ‖M.indicator θ z - (M ∩ A).indicator θ z‖ₑ ∂μ =
       ∫⁻ z in (M \ A) ∩ closedBall x s, ENNReal.ofReal (θ z) ∂μ := by
     intro s
@@ -4450,7 +4451,6 @@ private theorem skp_int_on_support : ∀ {N m : ℕ} (Q : CurrentOn (univ : Set 
       rw [← h1]
       congr 1; funext x
       simp only [smul_apply, map_smul, smul_eq_mul]
-      try ring
   have hall : ∀ᵐ x ∂((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))).restrict M), ∀ γ : IncreasingMultiIndex (m + 1) N,
       x ∈ U → θ x * ξ x (wedgeCovectors (m + 1) (fun j => EuclideanSpace.proj (γ j))) = 0 :=
     ae_all_iff.2 hγ

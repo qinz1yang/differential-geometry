@@ -47,7 +47,7 @@ theorem riemannOp_dim1_zero (h1 : Module.finrank ℝ E = 1)
   have : Nontrivial (TangentSpace I x) :=
     Module.nontrivial_of_finrank_pos (by rw [hfr]; exact one_pos)
   obtain ⟨e, he⟩ := exists_ne (0 : TangentSpace I x)
-  have hspan := (finrank_eq_one_iff_of_nonzero' e he).mp hfr
+  have hspan := (finrank_eq_one_iff_of_ne_zero' e he).mp hfr
   obtain ⟨a, ha⟩ := hspan u
   obtain ⟨b, hb⟩ := hspan v
   have hee : riemannOp (leviCivitaConnection (I := I) g) x e e w = 0 := by

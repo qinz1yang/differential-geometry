@@ -319,7 +319,7 @@ private theorem lipschitzOnWith_comp_of_derivative_bounds
     {G L : ℝ≥0} (hDX : ∀ z ∈ s, ‖fderivWithin ℝ X s z‖ ≤ L)
     (hDg : ∀ z ∈ s, ‖fderiv ℝ g (X z)‖ ≤ G) :
     LipschitzOnWith (G * L) (g ∘ X) s := by
-  apply hs.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
+  apply hs.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
     (fun z hz => (hg z hz).hasFDerivAt.comp_hasFDerivWithinAt z (hX z hz).hasFDerivWithinAt)
   intro z hz
   apply NNReal.coe_le_coe.mp

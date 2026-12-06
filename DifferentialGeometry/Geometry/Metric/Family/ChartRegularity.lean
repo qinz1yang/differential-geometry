@@ -426,7 +426,7 @@ private theorem deTurckVF_joint_contMDiffOn
   classical
   intro q₀ hq₀
   set α : M := q₀.2 with hα
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_snd, ?_⟩
   simp only [← hα]
   have hgood_open : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=

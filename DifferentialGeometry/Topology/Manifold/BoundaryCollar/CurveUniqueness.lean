@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
+public import Mathlib.Analysis.ODE.ExistUnique
 
 public section
 

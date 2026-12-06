@@ -1383,7 +1383,7 @@ private lemma hamiltonIveyConvexMatrixRegionSupportEuclidean_diag_eq_supportFunc
     ext i j
     dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
     by_cases h : i = j
-    · simp [h, matrixToEuclidean, Matrix.diagonal]
+    · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
       ring
     · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
   have hν' : (euclideanMatrixSymmetrization_isHermitian (matrixToEuclidean (Matrix.diagonal ν))).eigenvalues₀ = ν := by
@@ -3374,7 +3374,7 @@ private lemma support_formula_eq_kink_or_star
       ext i j
       dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
       by_cases h : i = j
-      · simp [h, matrixToEuclidean, Matrix.diagonal]
+      · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
         ring
       · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
     have hν' : (euclideanMatrixSymmetrization_isHermitian (matrixToEuclidean (Matrix.diagonal ν))).eigenvalues₀ = ν := by

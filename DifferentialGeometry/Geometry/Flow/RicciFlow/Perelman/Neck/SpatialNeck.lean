@@ -266,7 +266,7 @@ private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_l
       Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z)))
     (hscalar : ∀ᶠ k in atTop, q ≤ metricScalarAt (X.obj (subseq k)).metric (Phi.map k z)) :
     Nonempty (N ≃ₘ⟮J, (𝓡 2)⟯ Sphere 2) := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let proj : L.M → N := fun x => (e.symm x).1
   have hproj : Function.Surjective proj := fun y => ⟨e (y, 0), by simp [proj]⟩
   let _ : SigmaCompactSpace N := isSigmaCompact_univ_iff.mp (by

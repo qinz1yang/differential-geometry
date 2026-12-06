@@ -69,7 +69,7 @@ theorem flat_exists_isometryEquiv_shift_segment (hdim : Module.finrank ℝ E = 2
   have hFba : F (b + a) = γ (2 * s) := by rw [← hτF, hb, τ.apply_symm_apply]
   have hlip := edist_expMapIntrinsic_le_of_flat (I := I) g hEnorm hR p 0 (b + a)
   change edist (F 0) (F (b + a)) ≤ _ at hlip
-  rw [hF0, hFba, d3, zero_sub, enorm_neg, ← ofReal_norm,
+  rw [hF0, hFba, d3, zero_sub, eNorm_neg, ← ofReal_norm,
     ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)] at hlip
   have hsum : ‖b + a‖ = ‖b‖ + ‖a‖ := by
     have := norm_add_le b a

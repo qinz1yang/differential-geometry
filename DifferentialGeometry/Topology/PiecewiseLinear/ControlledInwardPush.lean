@@ -160,7 +160,7 @@ theorem isPiecewiseAffineOn_collarOutwardMap {g : E → ℝ}
     simpa only [preimage_univ, inter_univ, Function.comp_def] using hg.comp hfst
   have hneg : IsPiecewiseAffineOn (fun x : E × ℝ => -g x.1) univ := by
     have h := hgfst.affine_comp (AffineMap.const ℝ ℝ (0 : ℝ) - AffineMap.id ℝ ℝ)
-    simpa only [Function.comp_def, AffineMap.coe_sub, AffineMap.coe_const, AffineMap.coe_id,
+    simpa only [Function.comp_def, FunLike.coe_sub, AffineMap.coe_const, AffineMap.coe_id,
       Pi.sub_apply, Function.const_apply, id_eq, zero_sub] using h
   have hzero : IsPiecewiseAffineOn (fun _ : E × ℝ => (0 : ℝ)) univ :=
     isPiecewiseAffineOn_of_affine (AffineMap.const ℝ (E × ℝ) (0 : ℝ)) isOpen_univ

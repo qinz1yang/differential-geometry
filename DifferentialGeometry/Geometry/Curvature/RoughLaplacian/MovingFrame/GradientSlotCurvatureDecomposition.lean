@@ -265,7 +265,7 @@ private lemma curv_inner_left_reduce
           · rw [Function.update_of_ne hjk, Function.update_of_ne hjk]
         rw [F.map_update_smul (m := V φ) (i := k)
           (c := g.inner x (bse c) (R φ k)) (x := bse c), smul_eq_mul,
-          g.symm x (bse c) (R φ k), hupd]
+          g.symm x (bse c) (R φ k), hupd, RingHom.id_apply]
   have hslot (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) :
       Tensor0SSpace.eval
           (riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))

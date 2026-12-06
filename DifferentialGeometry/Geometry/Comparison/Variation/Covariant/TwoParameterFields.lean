@@ -189,7 +189,7 @@ theorem jacobianCurv_smooth
           (modelWithCornersSelf Real Real))
         I ∞ F := by
     intro q
-    exact (Bundle.contMDiffAt_totalSpace.mp hV.contMDiffAt).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hV.contMDiffAt).1
   have hR0 :=
     (riemannOp_section_contMDiff (I := I) (M := M) g).comp hF
   have hR1 :=
@@ -760,7 +760,7 @@ private lemma fieldCoord_contDiffAt
           (modelWithCornersSelf Real Real))
         I.tangent ∞ S q₀ := by
     simpa only [S] using hV.contMDiffAt
-  rw [Bundle.contMDiffAt_totalSpace] at hAt
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hAt
   have hbase := hAt.1
   have hfiber := hAt.2
   have hmem :
@@ -813,7 +813,7 @@ private lemma fieldCoord_contDiffAt_at
         (modelWithCornersSelf Real Real))
       I.tangent n S q₀ := by
     simpa only [S] using hV
-  rw [Bundle.contMDiffAt_totalSpace] at hAt
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hAt
   have hbase := hAt.1
   have hfiber := hAt.2
   have hmem :
@@ -1242,7 +1242,7 @@ theorem cov_snd_mdiff_at
   have hF : ContMDiffAt
       ((modelWithCornersSelf Real Real).prod
         (modelWithCornersSelf Real Real)) I 2 F (s, t) :=
-    (Bundle.contMDiffAt_totalSpace.mp hW).1
+    (Bundle.contMDiffAt_totalSpace_iff.mp hW).1
   set β : M := F (s, t) with hβ
   let Y : Real × Real → E := fun q ↦
     (trivializationAt E (TangentSpace I) β).continuousLinearMapAt
@@ -1355,7 +1355,7 @@ theorem cov_snd_mdiff_at
     have hqF : ContMDiffAt
         ((modelWithCornersSelf Real Real).prod
           (modelWithCornersSelf Real Real)) I 2 F q :=
-      (Bundle.contMDiffAt_totalSpace.mp hqW).1
+      (Bundle.contMDiffAt_totalSpace_iff.mp hqW).1
     have hincl : ContMDiffAt (modelWithCornersSelf Real Real)
         ((modelWithCornersSelf Real Real).prod
           (modelWithCornersSelf Real Real)) 2
@@ -1399,7 +1399,7 @@ theorem cov_snd_mdiff_at
     rw [(trivializationAt E (TangentSpace I) β).continuousLinearMapAt_apply
       (R := Real)]
     rw [(trivializationAt E (TangentSpace I) β).coe_linearMapAt_of_mem hbase]
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   constructor
   · simpa only [F] using hF.of_le (by norm_num)
   · have hfiberCD := hZ.congr_of_eventuallyEq heq
@@ -1532,7 +1532,7 @@ theorem cov_snd_smooth
           (modelWithCornersSelf Real Real))
         I ∞ F := by
     intro q
-    exact (Bundle.contMDiffAt_totalSpace.mp hW.contMDiffAt).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hW.contMDiffAt).1
   rw [contMDiff_infty]
   intro n q₀
   set β : M := F q₀ with hβ
@@ -1722,7 +1722,7 @@ theorem cov_snd_smooth
     rw [(trivializationAt E (TangentSpace I) β).continuousLinearMapAt_apply
       (R := Real)]
     rw [(trivializationAt E (TangentSpace I) β).coe_linearMapAt_of_mem hbase]
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   constructor
   · simpa only [F] using
       (hF.contMDiffAt.of_le
@@ -1837,7 +1837,7 @@ theorem cov_commute_at
   have hF : ContMDiffAt
       ((modelWithCornersSelf Real Real).prod
         (modelWithCornersSelf Real Real)) I 2 F (s, t) :=
-    (Bundle.contMDiffAt_totalSpace.mp hW).1
+    (Bundle.contMDiffAt_totalSpace_iff.mp hW).1
   set β : M := f s t with hβ
   let Y : Real → Real → E := fun u v ↦
     (trivializationAt E (TangentSpace I) β).continuousLinearMapAt
@@ -1935,7 +1935,7 @@ theorem cov_commute_at
     have huF : ContMDiffAt
         ((modelWithCornersSelf Real Real).prod
           (modelWithCornersSelf Real Real)) I 2 F (u, t) :=
-      (Bundle.contMDiffAt_totalSpace.mp huW).1
+      (Bundle.contMDiffAt_totalSpace_iff.mp huW).1
     have hincl : ContMDiffAt (modelWithCornersSelf Real Real)
         ((modelWithCornersSelf Real Real).prod
           (modelWithCornersSelf Real Real)) 2
@@ -1985,7 +1985,7 @@ theorem cov_commute_at
     have hvF : ContMDiffAt
         ((modelWithCornersSelf Real Real).prod
           (modelWithCornersSelf Real Real)) I 2 F (s, v) :=
-      (Bundle.contMDiffAt_totalSpace.mp hvW).1
+      (Bundle.contMDiffAt_totalSpace_iff.mp hvW).1
     have hincl : ContMDiffAt (modelWithCornersSelf Real Real)
         ((modelWithCornersSelf Real Real).prod
           (modelWithCornersSelf Real Real)) 2

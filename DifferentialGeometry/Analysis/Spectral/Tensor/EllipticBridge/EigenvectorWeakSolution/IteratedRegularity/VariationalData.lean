@@ -16,7 +16,7 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.RCLike.Lemmas
 import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Basic.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
@@ -418,7 +418,7 @@ theorem eigenvectorChartIteratedStep_memLp_two_weighted
       g r s i α P₀ m dirs fChartEffectivePrev l) 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
-    rw [eigenvectorChartIteratedStep, memLp_indicator_iff_restrict hK_meas]
+    rw [eigenvectorChartIteratedStep, memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
     have h_double : ((volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)).restrict K =
         (volume : Measure EuclN).restrict K := by

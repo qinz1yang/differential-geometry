@@ -355,7 +355,7 @@ theorem unit_dirs : ‖c.e₁‖ = 1 ∧ ‖c.u₀‖ = 1 ∧
       c.hlev hw0
   have hland2 : c.D.landing p (mem_pair_right p q) c.ε c.c c.ε c.w₀ ∈
       c.dp.χ '' {y | morseNorm n y ≤ c.dp.R} :=
-    image_mono (fun y (hy : morseNorm n y < c.dp.R) => le_of_lt hy) hland
+    image_mono (fun y hy => by exact le_of_lt hy.out) hland
   have hnf : morseNormalForm c.dp.hk (f p) c.y₀ = f p + c.ε := by
     rw [← hfl]
     exact (c.dp.f_eq_nf_symm hland2).symm

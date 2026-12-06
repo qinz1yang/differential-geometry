@@ -23,8 +23,8 @@ import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Analysis.Normed.Group.Uniform
 import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.CancelDenoms.Core
@@ -112,7 +112,7 @@ private theorem exists_pos_mul_norm_sq_le_chart_inner_of_contMDiffOn
       (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) α
     have hbc : ContinuousWithinAt b (J ×ˢ K) p :=
       ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd
-        (fun _ hq => hK hq.2)) p hp
+        (fun _ hq => by exact hK hq.2)) p hp
     have hmc : ContinuousWithinAt (fun q : ℝ × E =>
         TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
           (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)

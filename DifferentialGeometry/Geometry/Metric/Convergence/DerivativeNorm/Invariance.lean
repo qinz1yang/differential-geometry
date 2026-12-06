@@ -168,8 +168,8 @@ theorem metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact
     (a : ℕ) (x : U) :
     metricDerivNorm (I := I) a Gk GInf GRef x =
       metricDerivNorm (I := J) a gk gInf gRef (Phi (x : M)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let V : TopologicalSpace.Opens N :=
     ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
   let D : U ≃ₘ⟮I, J⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
@@ -212,7 +212,7 @@ theorem metricDerivNorm_eq_of_partialDiffeomorph_inner
     (a : ℕ) (x : U) :
     metricDerivNorm (I := I) a Gk GInf GRef x =
       metricDerivNorm (I := J) a gk gInf gRef (Phi (x : M)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : TopologicalSpace.Opens M :=
     ⟨(U : Set M) ∩ (chartAt H (x : M)).source, U.isOpen.inter (chartAt H (x : M)).open_source⟩
   have hVU : V ≤ U := fun _ hy => hy.1

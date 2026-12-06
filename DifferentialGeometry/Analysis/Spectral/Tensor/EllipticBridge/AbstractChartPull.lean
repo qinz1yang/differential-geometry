@@ -23,8 +23,8 @@ import all Mathlib.Basic.ENNReal.Holder
 import all Mathlib.Basic.Finite.Prod
 import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.Fintype.Prod
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
 import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.MeasureTheory.Function.L2Space
 import all Mathlib.Order.Notation

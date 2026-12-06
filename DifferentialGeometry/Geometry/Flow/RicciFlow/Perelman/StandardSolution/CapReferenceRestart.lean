@@ -101,7 +101,7 @@ theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
       a b hab t ht x
     simp only [hdim] at hh
     convert hh using 1
-    all_goals rfl
+    rfl
 end DifferentialGeometry.RicciFlow
 end
 

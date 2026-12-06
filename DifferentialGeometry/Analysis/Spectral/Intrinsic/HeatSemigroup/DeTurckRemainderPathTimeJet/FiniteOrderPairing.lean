@@ -56,12 +56,12 @@ theorem contMDiffWithinAt_tensor0SCurry_prod {N : WithTop ℕ∞} {n : ℕ}
   let : TopologicalSpace (TotalSpace (Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
       (fun y : M => Tensor0SBundle.Tensor0SSpace (n + 1) I y)) :=
     tensor0SBundleTopology (n + 1)
-  rw [Bundle.contMDiffWithinAt_totalSpace
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff
     (F := E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
     (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y)
     (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
-  have hT_at := (Bundle.contMDiffWithinAt_totalSpace
+  have hT_at := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
     (E := fun y : M => Tensor0SBundle.Tensor0SSpace (n + 1) I y)
     (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))).mp hT |>.2
@@ -116,7 +116,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder {N : WithTop ℕ∞
       (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.toModel (T p)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) p.1 (v i p))) s p₀
   | 0, s, p₀, T, hT, v, _hv => by
-    have hT_at := (Bundle.contMDiffWithinAt_totalSpace
+    have hT_at := (Bundle.contMDiffWithinAt_totalSpace_iff
       (F := Tensor0SBundle.Tensor0SModel 0 ℝ E)
       (E := fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y)
       (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))).mp hT |>.2

@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem surfaceFlow_scalar_pos
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) (x : M) : 0 < S.scalar t x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases ht.1.eq_or_lt with h0 | hpos
   · rw [← h0]
     exact hscal x
@@ -47,7 +47,7 @@ theorem surfaceFlow_entropy_le_initial (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) :
     surfaceEntropy (S.family.metric t) ≤ surfaceEntropy (S.family.metric 0) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
   have hpositive : ∀ s ∈ (RealTimeInterval.closedOpen 0 T hT).regular, ∀ x, 0 < S.scalar s x :=
     fun s hs x => surfaceFlow_scalar_pos S hS hscal ⟨hs.1.le, hs.2⟩ x
@@ -101,7 +101,7 @@ theorem surfaceFlow_harnack (hdim : Module.finrank ℝ E = 2)
     (t₁ - o) / (t₂ - o) *
         Real.exp (-((riemannianEDistOf (S.family.metric t₁) x y).toReal ^ 2 / (4 * (t₂ - t₁)))) *
       S.scalar t₁ x ≤ S.scalar t₂ y := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
   have hreg : Icc o t₂ ⊆ (RealTimeInterval.closedOpen 0 T hT).regular :=
     fun s hs => (⟨ho.trans_le hs.1, hs.2.trans_lt h2T⟩ : s ∈ Ioo 0 T)

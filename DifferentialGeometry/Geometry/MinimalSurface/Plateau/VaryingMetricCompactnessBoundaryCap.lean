@@ -334,7 +334,6 @@ theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff (f : ℂ → ℝ) (a b
   apply setIntegral_congr_set
   filter_upwards [hzero] with z hz
   have hne : dist z (-1) ≠ a := hz
-  apply propext
   change ((a ≤ dist z (-1) ∧ dist z (-1) ≤ b) ∧ dist z 0 ≤ 1) ↔
     ((dist z (-1) ≤ b ∧ dist z 0 ≤ 1) ∧ ¬ (dist z (-1) ≤ a ∧ dist z 0 ≤ 1))
   constructor

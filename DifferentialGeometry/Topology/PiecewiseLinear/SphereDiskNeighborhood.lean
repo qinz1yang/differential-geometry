@@ -17,7 +17,7 @@ theorem IsPLHomeomorphOn.exists_interior_point_outside_closed_disk_subset
     (hDΓ : D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1)) :
     ∃ p ∈ Γ \ r '' stdSimplexBoundary 2, p ∉ D := by
   obtain ⟨z, hz⟩ := hr.isPLSphere_image_stdSimplexBoundary.nonempty
-  have hzΓ : z ∈ Γ := hr.image_eq ▸ image_mono (fun _ hx => hx.1) hz
+  have hzΓ : z ∈ Γ := hr.image_eq ▸ image_mono (fun _ hx => by exact hx.1) hz
   have hzD : z ∉ D := by
     intro hx
     have h := hDΓ hx
@@ -51,7 +51,7 @@ theorem IsPLSphere.exists_disk_chart_around_disk
       fun hxBd => disjoint_left.mp hQD (hbdQ hxBd) hx⟩
   obtain ⟨z, hz⟩ := hr.isPLSphere_image_stdSimplexBoundary.nonempty
   have hzD : z ∉ D := fun hzD => (hDΓ hzD).2 hz
-  have hzΓ : z ∈ closure (S \ Q) := hr.image_eq ▸ image_mono (fun _ hx => hx.1) hz
+  have hzΓ : z ∈ closure (S \ Q) := hr.image_eq ▸ image_mono (fun _ hx => by exact hx.1) hz
   have hzcl : z ∈ closure (closure (S \ Q) \ r '' stdSimplexBoundary 2) := by
     rwa [hr.closure_sdiff_image_stdSimplexBoundary]
   obtain ⟨p, hpD, hpΓ⟩ := mem_closure_iff_nhds.mp hzcl _

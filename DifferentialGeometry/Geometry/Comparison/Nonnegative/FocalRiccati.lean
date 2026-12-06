@@ -381,7 +381,7 @@ theorem contMDiffWithinAt_smul_section
       (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (b p) (f p • v p)) s p₀ := by
   classical
-  rw [contMDiffWithinAt_totalSpace] at hv ⊢
+  rw [contMDiffWithinAt_totalSpace_iff] at hv ⊢
   refine ⟨hv.1, ?_⟩
   have hmem₀ : b p₀ ∈ (trivializationAt E (TangentSpace I) (b p₀)).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' (b p₀)
@@ -440,7 +440,7 @@ theorem differentiableAt_chartRepAt_of_contMDiff (γ : ℝ → M)
       (fun t : ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (γ t) (V t))) (t : ℝ) :
     DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
-  have hsplit := Bundle.contMDiffAt_totalSpace.mp (hV t)
+  have hsplit := Bundle.contMDiffAt_totalSpace_iff.mp (hV t)
   have hnbd : ∀ᶠ s in 𝓝 t,
       γ s ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
     hsplit.1.continuousAt.preimage_mem_nhds

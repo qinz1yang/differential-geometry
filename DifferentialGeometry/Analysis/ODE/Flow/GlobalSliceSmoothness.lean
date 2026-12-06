@@ -33,7 +33,7 @@ theorem orbit_unique_on
     ⟨t₀, ht₀, h₀, ht₀⟩
   · rw [hu, inter_comm, ← Subtype.image_preimage_val, inter_comm,
       ← Subtype.image_preimage_val, image_subset_image_iff Subtype.val_injective,
-      preimage_ofPred_eq]
+      preimage_ofPred_eq (p := fun t => f t = g t)]
     intro t ht
     rw [mem_preimage, ← closure_subtype] at ht
     revert ht t
@@ -130,7 +130,7 @@ theorem orbit_unique_Icc
       (isCompact_closedBall (0 : E) R).exists_isMaxOn hballNe hderivCont
     let K : NNReal := ⟨‖fderiv ℝ v xmax‖, norm_nonneg _⟩
     have hvLip : LipschitzOnWith K v (closedBall (0 : E) R) := by
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le
         (fun x _ => hv.differentiable (by simp) x) ?_ (convex_closedBall _ _)
       intro x hx
       rw [← NNReal.coe_le_coe]

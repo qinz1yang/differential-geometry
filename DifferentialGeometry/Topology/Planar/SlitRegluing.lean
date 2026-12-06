@@ -1157,7 +1157,6 @@ theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
       (lipschitz_mul_complex (r : ℂ)).lipschitzOnWith (subset_univ square) hsub hae
     rw [hsq] at hscaled
     filter_upwards [hscaled] with z hz
-    apply propext
     constructor
     · intro h
       rcases mem_iUnion.mp h with ⟨i, hi⟩
@@ -1171,11 +1170,9 @@ theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
       · exact mem_iUnion.mpr ⟨none, hzB, hzSq⟩
   have hsCover : (⋃ p : (Bool × Bool) × Fin 3, sourceCell p.1 p.2) =ᵐ[volume] square := by
     filter_upwards [sourceCell_ae_cover] with z hz
-    apply propext
     simpa only [mem_iUnion, Prod.exists] using hz.symm
   have htCover : (⋃ p : (Bool × Bool) × Fin 3, targetCell p.1 p.2) =ᵐ[volume] square := by
     filter_upwards [targetCell_ae_cover] with z hz
-    apply propext
     simpa only [mem_iUnion, Prod.exists] using hz.symm
   choose K hK using (fun p : (Bool × Bool) × Fin 3 => branch_lipschitz p.1 p.2)
   choose L hL using (fun p : (Bool × Bool) × Fin 3 => branchInv_lipschitz p.1 p.2)

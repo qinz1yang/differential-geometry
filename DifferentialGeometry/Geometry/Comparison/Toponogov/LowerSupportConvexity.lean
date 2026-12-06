@@ -7,6 +7,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import Mathlib.Analysis.Convex.Slope
 
 public section
 

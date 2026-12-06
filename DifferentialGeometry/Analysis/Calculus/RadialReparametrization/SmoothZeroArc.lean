@@ -186,7 +186,7 @@ private theorem bijective_prod_of_regular_kernel_vector
     ext z
     exact LinearMap.congr_fun hzero z
   have hsurj : Function.Surjective A :=
-    surjective_of_nonzero_of_finrank_eq_one (K := ℝ) (A := ℝ)
+    surjective_of_ne_zero_of_finrank_eq_one (K := ℝ) (A := ℝ)
       (f := A.toLinearMap) (by simp) hAlinear
   have hrange : LinearMap.range A.toLinearMap = ⊤ :=
     LinearMap.range_eq_top.mpr hsurj

@@ -48,7 +48,7 @@ private theorem collarChart_isOpenEmbedding (m : Fin (Fintype.card (G.OwnedSide 
   let j : Torus × Ioo (0 : ℝ) 1 → Torus × EuclideanHalfSpace 1 :=
     Prod.map id collarHeightIoo
   have hj : IsOpenEmbedding j := IsOpenEmbedding.id.prodMap (by
-    have hinc : IsOpenEmbedding (Set.inclusion (fun x hx => le_of_lt hx.1 : Ioo (0 : ℝ) 1 ⊆ Ici 0)) :=
+    have hinc : IsOpenEmbedding (Set.inclusion (Ioo_subset_Ico_self.trans Ico_subset_Ici_self : Ioo (0 : ℝ) 1 ⊆ Ici 0)) :=
       IsOpenEmbedding.inclusion _ (isOpen_Ioo.preimage continuous_subtype_val)
     exact halfSpaceOneHomeomorph.symm.isOpenEmbedding.comp hinc)
   have hsrc : ∀ q, j q ∈ (B.collar m).source := fun q => by
