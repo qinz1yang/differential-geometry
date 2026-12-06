@@ -268,7 +268,6 @@ theorem interiorImage_subset_side_of_union (P : OrientedThreeStage.{u})
 
 theorem interiorImage_subset_collar_side (P : OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
     [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
-    [Nonempty (Sphere 2)] [CompactSpace (Sphere 2)] [ConnectedSpace (Sphere 2)]
     [LocallyPathConnectedSpace P.Carrier]
     (b : C.Boundary)
     (h : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel

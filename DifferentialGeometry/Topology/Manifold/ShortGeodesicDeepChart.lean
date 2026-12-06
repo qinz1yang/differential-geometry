@@ -41,7 +41,7 @@ theorem heightFunctional_ne_zero : heightFunctional ≠ 0 := by
   simp [heightFunctional] at this
 
 theorem exists_interior_partialDiffeomorph {N : Type*} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N] [Nonempty CuspHalfSpace]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     {e : CuspHalfSpace → N} (he : IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ e) :
     ∃ d : PartialDiffeomorph halfCollarModel (𝓡 3) CuspHalfSpace N ∞,
       d.source = {q | 0 < q.2.val 0} ∧ d.target = e '' {q | 0 < q.2.val 0} ∧

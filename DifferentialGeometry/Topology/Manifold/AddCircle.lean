@@ -66,7 +66,8 @@ theorem contMDiff_coe :
     (I := 𝓡 1) (J := 𝓘(ℝ, ℝ)) euclideanSpaceFinOneHomeomorphReal
     euclideanSpaceFinOneContinuousLinearEquivReal (fun _ => rfl) (I₀ := 𝓘(ℝ, ℝ))).mpr hsphere
 
-private lemma bijective_mfderiv_circleExp [Fact (Module.finrank ℝ ℂ = 1 + 1)] (t : ℝ) :
+attribute [local instance] finrank_real_complex_fact' in
+private lemma bijective_mfderiv_circleExp (t : ℝ) :
     Function.Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1)
       (fun s : ℝ => (Circle.exp (2 * Real.pi * s) : Metric.sphere (0 : ℂ) 1)) t) := by
   set w : Metric.sphere (0 : ℂ) 1 := Circle.exp (2 * Real.pi * t) with hw

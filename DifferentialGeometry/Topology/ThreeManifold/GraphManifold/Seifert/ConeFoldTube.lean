@@ -387,7 +387,7 @@ theorem tubeModel_screwBase (x : ModelCoordinates) :
   rw [e1, e2] at h
   exact h
 
-theorem tubeOf_discMap_eq [Fact ((0 : ℝ) < 1)] (x : ModelCoordinates) :
+theorem tubeOf_discMap_eq (x : ModelCoordinates) :
     c.tubeOf.{u} (discMap (planeOf x)) (x 2) =
       tubeLift (((scaledScrewTubeDiffeomorph c.pnat c.a 1 (Quotient.mk'' x)).1 : ℂ),
         (scaledScrewTubeDiffeomorph c.pnat c.a 1 (Quotient.mk'' x)).2) := by

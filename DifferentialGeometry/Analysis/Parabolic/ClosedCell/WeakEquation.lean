@@ -52,7 +52,7 @@ variable {n : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin n)
 
 theorem weighted_weak_equation_comp_add_smul
-    (μ : Measure ℝ) [SFinite μ] (J : Set ℝ) (Ω : Set V)
+    (μ : Measure ℝ) (J : Set ℝ) (Ω : Set V)
     (ρ U F : ℝ × V → ℝ) (A : Fin n → Fin n → ℝ × V → ℝ)
     (K : Fin n → ℝ × V → ℝ)
     (hweak : ∀ φ : ℝ × V → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
@@ -152,7 +152,7 @@ variable {n : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin n)
 
 theorem exists_lp_weighted_weak_equation_comp_add_smul
-    (μ : Measure ℝ) [SFinite μ] (J : Set ℝ) (Ω : Set V)
+    (μ : Measure ℝ) (J : Set ℝ) (Ω : Set V)
     (ρ : ℝ × V → ℝ) (A : Fin n → Fin n → ℝ × V → ℝ)
     {p : ℝ≥0∞} (U F : Lp ℝ p (μ.prod (volume.restrict Ω)))
     (K : Fin n → Lp ℝ p (μ.prod (volume.restrict Ω)))
@@ -260,7 +260,7 @@ theorem exists_closedCell_lp_weighted_weak_equation
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
     (α : ClosedCell (m + 1)) (hα : ‖α.val‖ < 1)
-    (μ : Measure ℝ) [SFinite μ] (J : Set ℝ) (Ω : Set W) :
+    (μ : Measure ℝ) (J : Set ℝ) (Ω : Set W) :
     let b : W := (toEuclidean (E := V)) c -
       r • (toEuclidean (E := V)) (EuclideanSpace.basisFun (Fin (m + 1)) ℝ 0)
     let Ψ : W → M := fun z => Φ ((toEuclidean (E := V)).symm z)

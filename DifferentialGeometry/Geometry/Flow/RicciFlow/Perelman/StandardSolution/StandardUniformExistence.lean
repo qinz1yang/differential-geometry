@@ -24,7 +24,7 @@ abbrev StandardInitialExistence.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardInitialExistence.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardInitialExistence.S3 := Metric.sphere (0 : StandardInitialExistence.E4) 1
 
-private theorem cap_ricciNorm_bound [IsManifold (𝓡 3) ∞ StandardInitialExistence.S3]
+private theorem cap_ricciNorm_bound
     (τ : ℝ) (hτ : 0 ≤ τ)
     (S : SolutionOn (I := 𝓡 3) (M := StandardInitialExistence.S3) (RealTimeInterval.closed 0 τ hτ))
     (t : ℝ) (y : StandardInitialExistence.S3) (B : ℝ)

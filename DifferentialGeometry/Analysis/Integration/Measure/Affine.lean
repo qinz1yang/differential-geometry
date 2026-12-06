@@ -40,7 +40,7 @@ theorem map_add_smul_restrict_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set
   rw [← e.restrict_map, hmap, Measure.restrict_smul]
 
 theorem map_prod_add_smul_restrict_addHaar
-    {T : Type*} [MeasurableSpace T] (μ : Measure T) [SFinite μ]
+    {T : Type*} [MeasurableSpace T] (μ : Measure T)
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
     (μ.prod (ν.restrict ((fun x => b + r • x) ⁻¹' Ω))).map
         (fun p => (p.1, b + r • p.2)) =
@@ -55,7 +55,7 @@ theorem map_prod_add_smul_restrict_addHaar
 end Measure
 
 variable {T F : Type*} [MeasurableSpace T] [NormedAddCommGroup F]
-  (μ : Measure T) [SFinite μ] (ν : Measure E) [Measure.IsAddHaarMeasure ν]
+  (μ : Measure T) (ν : Measure E) [Measure.IsAddHaarMeasure ν]
 
 theorem MemLp.comp_prod_add_smul
     {p : ℝ≥0∞} {f : T × E → F} {Ω : Set E}

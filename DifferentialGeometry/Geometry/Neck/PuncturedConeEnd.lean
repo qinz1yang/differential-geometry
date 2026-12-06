@@ -169,7 +169,7 @@ private theorem exists_homeomorph_annular_end
 
 private theorem pathConnectedSpace_of_cylinder_homeomorph
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [ConnectedSpace (Sphere 2)] (W : TopologicalSpace.Opens M)
+    (W : TopologicalSpace.Opens M)
     (D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ W) : PathConnectedSpace W := by
   let _ : ConnectedSpace (Ioi (0 : ℝ)) := isConnected_iff_connectedSpace.mp isConnected_Ioi
   let _ : ConnectedSpace W := D.surjective.connectedSpace D.continuous
@@ -293,7 +293,6 @@ private theorem exists_restricted_completion_endpoint
     (hM : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     (hsec : ∀ (x : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), 0 ≤ metricRm04StandardAt g x v w w v)
     (W : TopologicalSpace.Opens M) (D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ W)
-    [ConnectedSpace (Sphere 2)]
     {a b : ℝ} (hab : a < b) (γ : C(Ico a b, W))
     (hγ : ∀ v w, riemannianEDistOf (g.restrictOpen W) (γ v) (γ w) = edist v w)
     (q : UniformSpace.Completion M)

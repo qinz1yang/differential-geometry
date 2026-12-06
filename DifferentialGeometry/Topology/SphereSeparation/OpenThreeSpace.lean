@@ -86,7 +86,6 @@ theorem topologicalSphereSidesOpenThreeSpace_eq_sphereSidesOfOpenThreeManifold
 
 noncomputable def topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
-    [IsManifold (𝓘(ℝ, EuclideanThree)) ∞ EuclideanThree]
     (e : SphereTwo → N)
     (he : Manifold.IsSmoothEmbedding
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (𝓘(ℝ, EuclideanThree)) ∞ e)
@@ -115,7 +114,6 @@ noncomputable def topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided
 
 theorem topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided_eq_sphereSidesOfOpenThreeManifold
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
-    [IsManifold (𝓘(ℝ, EuclideanThree)) ∞ EuclideanThree]
     (e : SphereTwo → N)
     (he : Manifold.IsSmoothEmbedding
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (𝓘(ℝ, EuclideanThree)) ∞ e)

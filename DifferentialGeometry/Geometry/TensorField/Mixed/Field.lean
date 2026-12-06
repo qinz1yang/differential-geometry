@@ -214,7 +214,6 @@ noncomputable def multilinearBundleMixedBundleEquiv
     {IM : ModelWithCorners ℝ EM HM}
     {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
     {FM : Type*} [NormedAddCommGroup FM] [NormedSpace ℝ FM] [FiniteDimensional ℝ FM]
-    [CompleteSpace ℝ]
     {EM' : M → Type*} [∀ x, NormedAddCommGroup (EM' x)] [∀ x, NormedSpace ℝ (EM' x)]
     [TopologicalSpace (TotalSpace FM EM')]
     [FiberBundle FM EM'] [VectorBundle ℝ FM EM']

@@ -32,7 +32,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M]
-  [T3Space N] [IsRiemannianManifold I M]
+  [T3Space N] [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (j : PartialDiffeomorph I I N M ∞) {DN : Set N}

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
 public section
 
@@ -100,8 +101,7 @@ private theorem euclideanSpace_proj_two_ne_zero :
   have hz := congrArg (fun f : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ => f (EuclideanSpace.single 2 1)) h
   simp [EuclideanSpace.proj] at hz
 
-theorem addHaar_lowerHalfSpace_eq_top [MeasurableSpace (EuclideanSpace ℝ (Fin 3))]
-    [BorelSpace (EuclideanSpace ℝ (Fin 3))]
+theorem addHaar_lowerHalfSpace_eq_top
     (μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3))) [μ.IsAddHaarMeasure] :
     μ {p : EuclideanSpace ℝ (Fin 3) | p 2 ≤ 0} = ⊤ := by
   simpa using
