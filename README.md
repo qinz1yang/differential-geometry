@@ -14,7 +14,7 @@ rev = "v0.1.5"
 ```
 
 Release `v0.1.5` is pinned to Lean and Mathlib `v4.35.0-rc3`.
-The current development branch uses Lean and Mathlib `v4.35.0-rc3`.
+The current development branch uses Lean and Mathlib `v4.36.0`.
 
 Import the full library with
 

@@ -22,3 +22,19 @@ Eight further files come from TauCetiProject/TauCeti commit `680bd1855971` (2026
     `DifferentialGeometry.Analysis.ODE.exists_contDiffAt_integralCurve_family` instead of Tau Ceti's
     `ODE.exists_contDiffAt_localFlow`; Tau Ceti's `Analysis/ODE/InitialCondition` chain is not vendored, so the
     library keeps a single ODE smooth-dependence theory.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `Analysis/Calculus/Sard/EqualDimension.lean`: imports `Mathlib.Analysis.Calculus.FDeriv.Comp` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Geometry/Manifold/IntegralCurve/Basic.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `Geometry/Manifold/MFDeriv/Curve.lean`: follows Mathlib v4.36.0 renamings / API replacements `contMDiffAt_totalSpace` → `contMDiffAt_totalSpace_iff`
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+
+
+**Tau Ceti-derived files outside this directory**: `DifferentialGeometry/Analysis/Calculus/Sard.lean`,
+`DifferentialGeometry/Geometry/Manifold/IntegralCurve/Flow.lean` and `DifferentialGeometry/Topology/Morse/Generic.lean` were adapted to
+Lean 4.36.0 / Mathlib v4.36.0 in the same way (proofs only, statements unchanged); each now carries a change notice below its original
+header.

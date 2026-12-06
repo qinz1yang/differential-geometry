@@ -96,3 +96,12 @@ Upstream source SHA-256: `335a97ee3cf41c2f56581b80176decde8de8bb60491a342d3b7eec
 - Preserve upstream snapshot bytes under `upstream/`, with `.lean.txt` suffixes to prevent raw upstream files from becoming unintended local Lean modules. `SNAPSHOTS.json` relates each original path to its exact snapshot and SHA-256.
 - The non-vendored `Complex.riemann_mapping` and `Complex.exists_biholomorphic_map_to_unit_disk` assembly uses these producer theorems from `Analysis/Complex/RiemannMapping/Onto.lean`.
 - This placement packet is source-only; root's subsequent compilation, linter and axiom receipt remains required for the canonical modules.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `RiemannMapExtremal.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

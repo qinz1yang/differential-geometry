@@ -946,3 +946,40 @@ attribution remain intact.
 - `BallExtension.lean` (packet x-ext-000): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings
 
 **Change**: the remaining compiler warnings and declaration-linter findings of these files removed after native compilation and linting of each file; no conclusion, object, declaration name or module changed. Statement-level changes (removed unused arguments) are recorded as `generalized`/`argdrop` rows of the project's statement gate. Original authors, copyright and license terms are unchanged.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `BallExtension/RoughInput.lean`: follows Mathlib v4.36.0 renamings / API replacements `MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal` → `MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal`; gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `BallExtension/SmoothApproximation.lean`: gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `BallExtensionEstimates.lean`: adjusts proof steps to the changed lemma forms
+- `Crossover/LogGradient.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Algebra.Group.IsApply` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); adjusts proof steps to the changed lemma forms
+- `DeGiorgiIteration/Linfty.lean`: imports `Mathlib.Basic.FunLike.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `DeGiorgiIteration/PreIteration.lean`: passes null-measurable sets where the Mathlib lemma now asks for them
+- `MoserIteration/CutoffPrep/Basics.lean`: follows Mathlib v4.36.0 renamings / API replacements `lipschitzWith_of_nnnorm_deriv_le` → `lipschitzWith_of_nnNorm_deriv_le`; passes null-measurable sets where the Mathlib lemma now asks for them
+- `MoserIteration/CutoffPrep/ExactRegularization.lean`: adjusts proof steps to the changed lemma forms
+- `MoserIteration/CutoffPrep/Profiles.lean`: adjusts proof steps to the changed lemma forms
+- `MoserIteration/CutoffPrep/RegularizedEnergy.lean`: adjusts proof steps to the changed lemma forms
+- `Oscillation/LocalJohnNirenberg.lean`: follows Mathlib v4.36.0 renamings / API replacements `ENNReal.tsum_le_tsum` → `tsum_le_tsum`; writes sets in set-builder notation (`Set` is a structure in Mathlib v4.36.0); gives sets explicitly as named arguments where the new `Set` structure no longer infers them; adjusts proof steps to the changed lemma forms
+- `Poincare.lean`: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); follows Mathlib v4.36.0 renamings / API replacements `hBsub.eventuallyLE` → `hBsub.eventuallySubset`, `hsubset_s.eventuallyLE` → `hsubset_s.eventuallySubset`, `Real.enorm_eq_ofReal_abs` → `Real.eNorm_eq_ofReal_abs`
+- `PositivePart.lean`: follows Mathlib v4.36.0 renamings / API replacements `enorm_le_iff_norm_le` → `eNorm_le_iff_norm_le`; passes null-measurable sets where the Mathlib lemma now asks for them
+- `ScaledBallEstimates.lean`: follows Mathlib v4.36.0 renamings / API replacements `Measure.smul_apply` → `smul_apply`
+- `SobolevChainRule.lean`: follows Mathlib v4.36.0 renamings / API replacements `enorm_mul` → `eNorm_mul`, `enorm_le_iff_norm_le` → `eNorm_le_iff_norm_le`, `enorm_ne_top` → `eNorm_ne_top`, `eLpNorm_one_eq_lintegral_enorm` → `eLpNorm_one_eq_lintegral_eNorm`, `integral_norm_eq_lintegral_enorm` → `integral_norm_eq_lintegral_eNorm`; adjusts proof steps to the changed lemma forms
+- `SobolevPoincare.lean`: follows Mathlib v4.36.0 renamings / API replacements `integral_norm_eq_lintegral_enorm` → `integral_norm_eq_lintegral_eNorm`, `eLpNorm_one_eq_lintegral_enorm` → `eLpNorm_one_eq_lintegral_eNorm`, `Real.enorm_eq_ofReal_abs` → `Real.eNorm_eq_ofReal_abs`
+- `SobolevSpace/Approximation.lean`: gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `SobolevSpace/PositivePartPrelude.lean`: adjusts proof steps to the changed lemma forms
+- `SobolevSpace/PositiveTestDensity.lean`: follows Mathlib v4.36.0 renamings / API replacements `enorm_le_iff_norm_le` → `eNorm_le_iff_norm_le`; passes null-measurable sets where the Mathlib lemma now asks for them; adjusts proof steps to the changed lemma forms
+- `StampacchiaTruncation.lean`: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); adjusts proof steps to the changed lemma forms
+- `Supersolutions/ForwardIteration/Energy.lean`: follows Mathlib v4.36.0 renamings / API replacements `SeminormedAddGroup.toContinuousENorm` → `SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm`
+- `Supersolutions/InverseEnergy.lean`: follows Mathlib v4.36.0 renamings / API replacements `SeminormedAddGroup.toContinuousENorm` → `SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm`
+- `Support/MeasureBounds.lean`: follows Mathlib v4.36.0 renamings / API replacements `Measure.smul_apply` → `smul_apply`
+- `UnitBallApproximationCore/Approximation.lean`: follows Mathlib v4.36.0 renamings / API replacements `Real.enorm_eq_ofReal` → `Real.eNorm_eq_ofReal`, `MeasureTheory.Measure.QuasiMeasurePreserving` → `MeasureTheory.QuasiMeasurePreserving`, `Real.enorm_eq_ofReal_abs` → `Real.eNorm_eq_ofReal_abs`; gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `UnitBallApproximationCore/Profiles.lean`: follows Mathlib v4.36.0 renamings / API replacements `lipschitzWith_of_nnnorm_deriv_le` → `lipschitzWith_of_nnNorm_deriv_le`
+- `WeakFormulation/CoefficientOperator.lean`: imports `Mathlib.Basic.FunLike.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `Supersolutions/ForwardIteration/Energy.lean`, `real_continuousENorm_eq(reviewed: Mathlib v4.36.0 removed the instance SeminormedAddGroup.toContinuousENorm`
+- `Supersolutions/InverseEnergy.lean`, `real_continuousENorm_eq(reviewed: Mathlib v4.36.0 removed the instance SeminormedAddGroup.toContinuousENorm`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

@@ -255,3 +255,67 @@ the vendor predicate and its methods were renamed from `Graph.IsBridge` to
 `Graph.IsCycleBridge`; the cycle proofs, all other graph declarations, and
 their statements are unchanged. The compatibility rename preserves the
 original copyright and author headers and introduces no linter suppression.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `ArcCollars.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `ArcComplement.lean`: writes sets in set-builder notation (`Set` is a structure in Mathlib v4.36.0); adjusts proof steps to the changed lemma forms
+- `ArcComplementPrep.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `BoundaryContinuity.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `CommonSubdivision.lean`: adjusts proof steps to the changed lemma forms
+- `Concatenate.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `FiniteTransfer.lean`: writes sets in set-builder notation (`Set` is a structure in Mathlib v4.36.0); annotates membership binders of subset / maps-to arguments
+- `Graph/Drawing.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `GridAttach.lean`: follows Mathlib v4.36.0 renamings / API replacements `mem_biUnion` → `mem_iUnion₂_of_mem`
+- `InitialPair.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Basic.FunLike.Equiv` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); adjusts proof steps to the changed lemma forms
+- `LimitMap.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Line.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Parity.lean`: follows Mathlib v4.36.0 renamings / API replacements `Set.mem_biUnion` → `Set.mem_iUnion₂_of_mem`
+- `PolygonalCrosscut.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `RefinementStars.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `SimpleArc.lean`: follows Mathlib v4.36.0 renamings / API replacements `mem_biUnion` → `mem_iUnion₂_of_mem`; elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `SkeletonAccess.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `SkeletonLocal.lean`: adjusts proof steps to the changed lemma forms
+- `Strip.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `StripConnected.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `StripConstants.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `ArcCollars.lean`, `trimmed(+noncomputable)`
+- `ArcCollars.lean`, `blockL(+noncomputable)`
+- `ArcCollars.lean`, `blockR(+noncomputable)`
+- `ArcCollars.lean`, `tube(+noncomputable)`
+- `ArcCollars.lean`, `sectorL(+noncomputable)`
+- `ArcCollars.lean`, `sectorR(+noncomputable)`
+- `ArcCollars.lean`, `chainL(+noncomputable)`
+- `ArcCollars.lean`, `chainR(+noncomputable)`
+- `ArcCollars.lean`, `sideL(+noncomputable)`
+- `ArcCollars.lean`, `sideR(+noncomputable)`
+- `ArcCollars.lean`, `nbhd(+noncomputable)`
+- `ArcCollars.lean`, `collar(+noncomputable)`
+- `ArcComplementPrep.lean`, `subarcCell(+noncomputable)`
+- `Concatenate.lean`, `lowerHalf(+noncomputable)`
+- `Concatenate.lean`, `upperHalf(+noncomputable)`
+- `Graph/Drawing.lean`, `face(+noncomputable)`
+- `LimitMap.lean`, `tgtStar(+noncomputable)`
+- `LimitMap.lean`, `srcStar(+noncomputable)`
+- `LimitMap.lean`, `preStar(+noncomputable)`
+- `Line.lean`, `line(+noncomputable)`
+- `PolygonalCrosscut.lean`, `farRegion(+noncomputable)`
+- `SkeletonAccess.lean`, `localSectors(+noncomputable)`
+- `Strip.lean`, `cone(+noncomputable)`
+- `Strip.lean`, `blockL(+noncomputable)`
+- `Strip.lean`, `blockR(+noncomputable)`
+- `Strip.lean`, `sectorL(+noncomputable)`
+- `Strip.lean`, `sectorR(+noncomputable)`
+- `Strip.lean`, `sideL(+noncomputable)`
+- `Strip.lean`, `sideR(+noncomputable)`
+- `Strip.lean`, `nbhd(+noncomputable)`
+- `StripConnected.lean`, `pieceL(+noncomputable)`
+- `StripConnected.lean`, `pieceR(+noncomputable)`
+- `StripConnected.lean`, `tube(+noncomputable)`
+- `StripConstants.lean`, `trimmed(+noncomputable)`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

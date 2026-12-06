@@ -73,3 +73,14 @@ No conclusion, object or declaration name changed; statement-level changes (Fint
 ### 2026-11-07 — integration repairs (batch 2, round 4; compiled natively before integration)
 
 - `MarshallHall/GrushkoRemove.lean`: in `removeReverseFree`, the `[Fintype …]` instance arguments the statement does not use replaced by `[Finite …]` (`Fintype.ofFinite` in the proof); recorded in the project's statement gate. Original authors, copyright and license terms are unchanged.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `MarshallHall/Grushko.lean`: follows Mathlib v4.36.0 renamings / API replacements `Abelianization.of` → `Group.Abelianization.of`
+- `MarshallHall/GrushkoFull.lean`: adjusts proof steps to the changed lemma forms
+- `MarshallHall/GrushkoReductionChain.lean`: adjusts proof steps to the changed lemma forms
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

@@ -59,3 +59,24 @@ copyright and license terms are unchanged.
 - `KuroshCoverStar.lean`: `simp [mul_assoc]` followed by `exact e` replaced by the equivalent `simpa [mul_assoc] using e`
 
 No conclusion, object or declaration name changed; statement-level changes (Fintype → Finite, removed arguments) are recorded as rows of the project's statement gate. Original authors, copyright and license terms are unchanged.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `Kurosh.lean`: writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+- `KuroshCover.lean`: follows Mathlib v4.36.0 renamings / API replacements `CategoryTheory.End.mul_def` → `CategoryTheory.End.mul_asHom`; writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+- `KuroshCoverConnected.lean`: writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+- `KuroshFreePart.lean`: writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+- `KuroshPathInjective.lean`: writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+- `KuroshRawPathValue.lean`: writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+- `KuroshTree.lean`: writes fundamental-group / endomorphism elements with `End.of` / `.asHom` / `.toPath` (`CategoryTheory.End` is a structure); adjusts proof steps to the changed lemma forms
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `Kurosh.lean`, `quotientGraphFunctor_map_pos(reviewed: CategoryTheory.End is a structure in Mathlib v4.36.0: the same element written with End.of / .asHom)`
+- `Kurosh.lean`, `kuroshFreePartHom_apply(reviewed: CategoryTheory.End is a structure in Mathlib v4.36.0: the same element written with End.of / .asHom)`
+- `Kurosh.lean`, `quotientEdgeLoop_tree_pos(reviewed: CategoryTheory.End is a structure in Mathlib v4.36.0: the same element written with End.of / .asHom)`
+- `Kurosh.lean`, `quotientEdgeLoop_tree_neg(reviewed: CategoryTheory.End is a structure in Mathlib v4.36.0: the same element written with End.of / .asHom)`
+- `KuroshTree.lean`, `testFunctor_map_injective_of_eq_id(reviewed: CategoryTheory.End is a structure in Mathlib v4.36.0: the functor is applied to the underlying morphism f.asHom (the same map))`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

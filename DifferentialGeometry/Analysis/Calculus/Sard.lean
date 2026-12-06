@@ -3,6 +3,8 @@ Copyright (c) 2026 Joseph Tooby-Smith. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith, Codex
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged; see DifferentialGeometry/External/TauCeti/MODIFICATIONS.md. -/
 module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
