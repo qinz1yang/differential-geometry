@@ -42,6 +42,7 @@ theorem weightedInvGramEuclid_eq_weightedInvGramOnEuclid
       weightedInvGramOnEuclid (I := I) g α k l :=
   rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_tensorPrincipalForm
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -62,6 +63,7 @@ def tensorPrincipalForm
     SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN) :=
   Classical.choose (exists_tensorPrincipalForm (I := I) (M := M) g α hK hK_target)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_spec
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -73,6 +75,7 @@ theorem tensorPrincipalForm_spec
         (fun _ : EuclN => (0 : ℝ)) :=
   Classical.choose_spec (exists_tensorPrincipalForm (I := I) (M := M) g α hK hK_target)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_a_eq_weightedInvGramEuclid
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -83,6 +86,7 @@ theorem tensorPrincipalForm_a_eq_weightedInvGramEuclid
       weightedInvGramEuclid (I := I) g α i j y := by
   exact (tensorPrincipalForm_spec (I := I) (M := M) g α hK hK_target).1 y hy i j
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_c
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -92,6 +96,7 @@ theorem tensorPrincipalForm_c
       (fun _ : EuclN => (0 : ℝ)) := by
   exact (tensorPrincipalForm_spec (I := I) (M := M) g α hK hK_target).2
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_c_apply
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -101,6 +106,7 @@ theorem tensorPrincipalForm_c_apply
     (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).c y = 0 := by
   rw [tensorPrincipalForm_c (I := I) (M := M) g α hK hK_target]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_eq_scalar_metric_form
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -114,6 +120,7 @@ theorem tensorPrincipalForm_eq_scalar_metric_form
   exact ⟨tensorPrincipalForm (I := I) (M := M) g α hK hK_target, rfl,
     tensorPrincipalForm_spec (I := I) (M := M) g α hK hK_target⟩
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_symm
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -123,6 +130,7 @@ theorem tensorPrincipalForm_symm
       (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).a y j i :=
   (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).symm y i j
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_lam_pos
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -130,6 +138,7 @@ theorem tensorPrincipalForm_lam_pos
     0 < (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).lam :=
   (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).ellipticity_pos
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorPrincipalForm_coercive
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -853,7 +862,7 @@ theorem tensorComponentEuclid_hasCompactSupport
   exact HasCompactSupport.of_support_subset_isCompact hK_compact hsupp
 
 omit [CompleteSpace E] in
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_isSmoothWeakSolution_of_chartIdentity
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)

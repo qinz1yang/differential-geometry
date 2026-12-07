@@ -37,7 +37,6 @@ omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
 structure IsBundleHeatReactionWithDriftOn
     [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
-    [∀ x, CompleteSpace (V x)]
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (D : RealTimeInterval) (G : MetricConnectionFamily (I := I) (M := M) Real)
     (X : Real → (x : M) → TangentSpace I x)
@@ -59,7 +58,6 @@ structure IsBundleHeatReactionWithDriftOn
 omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
 structure IsBundleHeatReactionOn [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
-    [∀ x, CompleteSpace (V x)]
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (D : RealTimeInterval) (G : MetricConnectionFamily (I := I) (M := M) Real)
     (source : Real → (x : M) → V x → V x → Real)
@@ -80,7 +78,6 @@ omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
 structure HasFlatSupportSectionsOn (I : ModelWithCorners Real E H)
     [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
-    [∀ x, CompleteSpace (V x)]
     (timeSet : Set Real)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (N : (x : M) → Set (V x)) (support : Real → (x : M) → V x → Real) : Prop where

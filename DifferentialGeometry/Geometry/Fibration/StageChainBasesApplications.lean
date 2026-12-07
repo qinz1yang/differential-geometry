@@ -128,12 +128,12 @@ namespace StageBases
 
 variable {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
-theorem point (B : StageBases C R) (st : Fin 3) {p : X}
+theorem point (B : StageBases C) (st : Fin 3) {p : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     C.laterTransport st (C.stageMap st p) ∈ C.finalBase st :=
   B.later.projection_eq_laterTransport st p ▸ B.later.mapsTo_base st hp
 
-theorem circle_open_piece (B : StageBases C R)
+theorem circle_open_piece (B : StageBases C)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
     IsOpen (ball (0 : ℝ²) (11 / 2 * 1) ∩ (C.laterTransport 0 ∘ B.circle.chart j) ⁻¹' O) ∧
@@ -152,7 +152,7 @@ theorem circle_open_piece (B : StageBases C R)
     · rintro ⟨b, ⟨hb, hbR⟩, rfl⟩
       exact ⟨(hmem b hb).1, hbR⟩
 
-theorem edge_open_piece (B : StageBases C R) (j : P.edge.finite_centres.toFinset)
+theorem edge_open_piece (B : StageBases C) (j : P.edge.finite_centres.toFinset)
     (O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
     IsOpen (ball (0 : ℝ) (11 / 2 * Δ) ∩ (C.laterTransport 1 ∘ B.edge.chart j) ⁻¹' O) ∧
       C.finalBase 1 ∩ markedCondition
@@ -163,7 +163,7 @@ theorem edge_open_piece (B : StageBases C R) (j : P.edge.finite_centres.toFinset
   open_piece_of_chart _ _ (ρ j.1) Δ _ _ O hO (B.edge.spec.base_chart j).1.continuousOn
     (fun b hb => ((B.edge.spec.base_chart j).2.1 b hb).1) (B.edge.spec.base_chart j).2.2
 
-theorem slim_open_piece (B : StageBases C R) (j : P.slim.finite_centres.toFinset)
+theorem slim_open_piece (B : StageBases C) (j : P.slim.finite_centres.toFinset)
     (O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
     IsOpen (ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∩ (C.laterTransport 2 ∘ B.slim.chart j) ⁻¹' O) ∧
       C.finalBase 2 ∩ markedCondition
@@ -175,7 +175,7 @@ theorem slim_open_piece (B : StageBases C R) (j : P.slim.finite_centres.toFinset
     (B.slim.spec.base_chart j).1.continuousOn
     (fun b hb => ((B.slim.spec.base_chart j).2.1 b hb).1) (B.slim.spec.base_chart j).2.2
 
-theorem fibre_eq (B : StageBases C R) {st : Fin 3}
+theorem fibre_eq (B : StageBases C) {st : Fin 3}
     {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw₀ : w₀ ∈ C.markedBase st) {p : X} (hp : p ∈ C.carrier st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀ ↔
@@ -202,7 +202,7 @@ attribute [local instance] dihedralTinyMetricSpace
 theorem exists_dihedralTiny_stage_bases (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : StageChainWithPlanes (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
-      Nonempty (StageBases C.toChain C.rough) ∧
+      Nonempty (StageBases C.toChain) ∧
       ∀ st, MapsTo (fun p => (gafStageQ (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
           (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero st).starProjection (C.toChain.E p))
         (gafStageDomain5 (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartAtlas st)

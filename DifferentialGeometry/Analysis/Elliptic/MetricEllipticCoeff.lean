@@ -115,6 +115,7 @@ private lemma inv_smul_weighted
   simp only [invOf_eq_inv] at hscalar
   rw [hscalar, weightedMatrix_inv (I := I) g alpha hy]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_normalizedEllipticCoeff_eq_smul_weightedInvGramOnEuclid
     (g : SmoothRiemannianMetric I M) (alpha : M)
     {c : EuclN} {r : ℝ} (hr : 0 < r)

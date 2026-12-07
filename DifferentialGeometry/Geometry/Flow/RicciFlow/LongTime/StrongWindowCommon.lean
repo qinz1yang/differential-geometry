@@ -148,7 +148,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
 def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
-    [IsManifold J ∞ Z] [T2Space Z] [SigmaCompactSpace Z]
+    [IsManifold J ∞ Z] [T2Space Z]
     {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
     {g₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (C : Geometry.Metric.Comparison.MetricComparisonOn k g₁ F V times order eps)

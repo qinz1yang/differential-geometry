@@ -226,7 +226,7 @@ private lemma nirenberg_memLp_diffQuot
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem integral_sq_nirenbergTestFunction_le
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)

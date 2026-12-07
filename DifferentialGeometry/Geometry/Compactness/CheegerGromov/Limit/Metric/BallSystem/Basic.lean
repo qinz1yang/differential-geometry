@@ -108,7 +108,7 @@ theorem tail_core_compact (b : ∀ j, M j) (j₀ n : ℕ)
   exact isCompact_closedBall _ _
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem limit_core_closed (b : ∀ j, M j) (j₀ n : ℕ)
     [ProperSpace (M (j₀ + n))]
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
@@ -118,7 +118,7 @@ theorem limit_core_closed (b : ∀ j, M j) (j₀ n : ℕ)
     (S.toSeqSystem.continuous_incl n)).isClosed
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem incl_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
     (S : SmoothSeqSystem I (fun m => tailBallOpen b j₀ m))
@@ -143,7 +143,7 @@ theorem incl_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
       (Set.mem_image_of_mem _ hxW)) hWsub
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem center_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
     (S : SmoothSeqSystem I (fun m => tailBallOpen b j₀ m)) :
@@ -153,7 +153,7 @@ theorem center_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
   positivity
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem frontier_core_radius (b : ∀ j, M j) (j₀ n : ℕ)
     [ProperSpace (M (j₀ + n))]
     [∀ m, Nonempty (tailBallOpen b j₀ m)]

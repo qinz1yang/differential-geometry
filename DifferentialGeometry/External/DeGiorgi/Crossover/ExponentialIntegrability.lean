@@ -1,6 +1,8 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-20: made the small-ball average triangle estimate explicit
 -- Modified 2026-08-23: migrated Mathlib APIs and made coercion and rescaling bridges explicit
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.Crossover.LogGradient
@@ -206,6 +208,7 @@ theorem closedBall_twoMul_subset_unitBall_of_mem_halfBall
     _ < 2 / 5 + 1 / 2 := by linarith
     _ < 1 := by norm_num
 
+omit [NeZero d] in
 theorem add_const_isSupersolution_unitBall
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ}

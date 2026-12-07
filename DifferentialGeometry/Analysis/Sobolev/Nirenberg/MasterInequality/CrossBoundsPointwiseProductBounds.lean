@@ -181,6 +181,7 @@ lemma two_abs_mul_le_eps_sq_add (a b ε : ℝ) (hε : 0 < ε) :
     _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
     _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
 
+omit [NeZero d] in
 theorem translated_coeff_cutoff_gradient_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}
@@ -364,6 +365,7 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
       rw [h_indicator]; ring
     linarith
 
+omit [NeZero d] in
 theorem diffQuot_coeff_cutoff_squared_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}
@@ -500,6 +502,7 @@ theorem diffQuot_coeff_cutoff_squared_pointwise_bound
         ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 = 0 := by ring
     linarith
 
+omit [NeZero d] in
 theorem diffQuot_coeff_cutoff_gradient_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}

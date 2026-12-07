@@ -473,7 +473,7 @@ variable [T2Space M] [SigmaCompactSpace M]
 
 structure SameManifoldFlowSeq (I : ModelWithCorners Real E H) (M : Type u)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [T2Space M] [SigmaCompactSpace M] where
+    [T2Space M] where
   horizon : Nat → Real
   horizon_pos : ∀ n : Nat, 0 < horizon n
   basepoint : Nat → M
@@ -509,6 +509,7 @@ noncomputable def metricFamily (Y : SameManifoldFlowSeq I M) :
     Nat → Real → SmoothRiemannianMetric I M :=
   fun n t => (Y.solution n).family.metric t
 
+omit [SigmaCompactSpace M] in
 @[simp] theorem metricFamily_apply (Y : SameManifoldFlowSeq I M) (n : Nat) (t : Real) :
     Y.metricFamily n t = (Y.solution n).family.metric t := rfl
 
@@ -516,6 +517,7 @@ noncomputable def windowMetricFamily (Y : SameManifoldFlowSeq I M) (N : Nat) :
     Nat → Real → SmoothRiemannianMetric I M :=
   fun k t => Y.metricFamily (k + N) t
 
+omit [SigmaCompactSpace M] in
 @[simp] theorem windowMetricFamily_apply (Y : SameManifoldFlowSeq I M) (N k : Nat) (t : Real) :
     Y.windowMetricFamily N k t = Y.metricFamily (k + N) t := rfl
 

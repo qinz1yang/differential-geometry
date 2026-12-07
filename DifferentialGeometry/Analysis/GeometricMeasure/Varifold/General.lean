@@ -58,6 +58,7 @@ instance toMeasure.instSigmaFinite (V : Varifold n U) : SigmaFinite V.toMeasure 
   exact (MeasurableEmbedding.subtype_coe
     (hU.measurableSet.prod MeasurableSet.univ)).comap_map _
 
+omit [BorelSpace E] in
 theorem ae_mem_domain (V : Varifold n U) :
     ∀ᵐ z ∂V.toMeasure, z ∈ U ×ˢ (univ : Set (Grassmannian n E)) := by
   rw [ae_iff]
@@ -66,6 +67,7 @@ theorem ae_mem_domain (V : Varifold n U) :
   rw [hcomp]
   exact V.supported
 
+omit [BorelSpace E] in
 theorem massOn_eq (V : Varifold n U) {A : Set E} (hA : MeasurableSet A) :
     V.massOn A = V.toMeasure (A ×ˢ (Set.univ : Set (Grassmannian n E))) :=
   V.weight_apply hA
@@ -269,6 +271,7 @@ omit [MeasurableSpace E] [BorelSpace E] in
     tangentialJacobian (fun y : E ↦ y) (x, S) = 1 := by
   simp [tangentialJacobian]
 
+omit [BorelSpace E] in
 theorem pushforwardMeasure_apply (V : Varifold n U) (f : E → E)
     (hF : Measurable (imageMap (n := n) f))
     {A : Set (E × Grassmannian n E)} (hA : MeasurableSet A) :
@@ -278,6 +281,7 @@ theorem pushforwardMeasure_apply (V : Varifold n U) (f : E → E)
   rw [pushforwardMeasure, Measure.map_apply hF hA,
     withDensity_apply _ (hA.preimage hF)]
 
+omit [BorelSpace E] in
 theorem pushforwardMeasure_univ (V : Varifold n U) (f : E → E)
     (hF : Measurable (imageMap (n := n) f)) :
     V.pushforwardMeasure f univ =
@@ -285,6 +289,7 @@ theorem pushforwardMeasure_univ (V : Varifold n U) (f : E → E)
   rw [V.pushforwardMeasure_apply f hF MeasurableSet.univ, preimage_univ,
     setLIntegral_univ]
 
+omit [BorelSpace E] in
 @[simp] theorem pushforwardMeasure_id (V : Varifold n U) :
     V.pushforwardMeasure (fun y : E ↦ y) = V.toMeasure := by
   rw [pushforwardMeasure]
@@ -380,6 +385,7 @@ theorem pushforwardMeasure_apply_of_contDiffOn (V : Varifold n U)
     (hF.mono_ac (withDensity_absolutelyContinuous _ _)) hA]
   exact withDensity_apply₀ _ (hF.nullMeasurable hA)
 
+omit [BorelSpace E] in
 theorem exists_compact_preimage_on_support (V : Varifold n U)
     {f : E → E} (hfW : MapsTo f U W)
     (hproper : IsProperMap

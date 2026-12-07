@@ -27,7 +27,7 @@ abbrev ClosedStageBases {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Type :=
-  StageBases S.chain.toChain S.chain.rough
+  StageBases S.chain.toChain
 
 namespace ClosedChainOrientedRowsSource
 

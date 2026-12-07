@@ -55,7 +55,7 @@ private theorem integrableOn_tilt_weight {n : ℕ} {E : Type*} [NormedAddCommGro
     (integrableOn_hilbertSchmidtInner_tilt V hK hKU T.toSubmodule)
 
 private noncomputable def tiltReal {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     {U : Set E} (V : Varifold n U) (P : E → Grassmannian n E) (ξ : E) (s : ℝ)
     (T : Grassmannian n E) : ℝ :=
   (s ^ n)⁻¹ * ∫ x in closedBall ξ s,

@@ -143,7 +143,7 @@ private lemma chosenWeakPartialOrZero_base_weak_partial_ae_eq_chosenSecond
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_aeEq l₂
   exact h_congr
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 lemma base_f_chart_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}

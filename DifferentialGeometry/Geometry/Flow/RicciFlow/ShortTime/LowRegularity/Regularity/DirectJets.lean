@@ -506,7 +506,7 @@ theorem exists_forcing_spectral_jet_mass_control_for_adapted_solution
     (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ fc : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ,
       JetSpectralMassControl (I := I) (M := M) g fc T ∧
       ∀ i, (fun t => (fLo t).coeff i) =ᵐ[timeMeasure T] fc i := by
@@ -1167,7 +1167,7 @@ theorem exists_second_order_solution_with_all_order_spectral_jet_control
     (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M)
         (g := g) (r := 0) (s := 2) (2 : ℝ) T)
       (fHi : timeL2 (TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)) T)

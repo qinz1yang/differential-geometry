@@ -117,7 +117,7 @@ theorem quadratic_comparison_of_error_norm
   have hh := abs_le.mp (habs.trans (mul_le_mul_of_nonneg_right hn hnonneg))
   constructor <;> nlinarith [hh.1, hh.2]
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.hasDerivWithinAt_jet
     {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
@@ -223,6 +223,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
   {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
 
+omit [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.jet_succ_eq_derivWithin
     (c : MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
     (hs : s ∈ times) (hx : x ∈ U) (hunique : UniqueDiffWithinAt ℝ times s)

@@ -23,7 +23,7 @@ attribute [local instance] dihedralTinyMetricSpace
 theorem submersion_manifold_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : StageChainWithPlanes (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
-      Nonempty (StageBases C.toChain C.rough) ∧
+      Nonempty (StageBases C.toChain) ∧
       (∀ st, gafStageDomain5 (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartAtlas
         st = ∅) ∧
       ∀ st, C.toChain.finalBase st = ∅ := by

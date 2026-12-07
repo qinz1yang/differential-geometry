@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 structure NeckRecenteringFields {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (k : ℕ) (δ : ℝ) (c : ℝ)
     (N : NormalizedNeck g δ k) (side : Bool) where
   buffer : ∀ x : neckBuffer (c * δ),

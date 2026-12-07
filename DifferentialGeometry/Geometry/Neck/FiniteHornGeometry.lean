@@ -77,7 +77,7 @@ structure _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricCompariso
     [FiniteDimensional ℝ E'] [CompleteSpace E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
+    [T2Space N]
     (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
     (F : N → M) (U : Set N) (times : Set ℝ) (order : ℕ) (eps : ℝ) where
   pullback : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
@@ -221,6 +221,7 @@ variable {M N : Type u}
   {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {J : Set ℝ}
   {order : ℕ} {eps : ℝ}
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.jet_zero_eq
     (C : MetricComparisonOn h g F K J order eps) (s : ℝ) :
     C.jet 0 s = C.pullback s - metricTensorField (h s) := by

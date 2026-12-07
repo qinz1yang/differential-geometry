@@ -460,8 +460,7 @@ private lemma dirsOf_self {n : ℕ}
 private structure LevelBundle
     (g : SmoothRiemannianMetric I M) (α : M)
     {n : ℕ} (dirs : Fin n → Fin (Module.finrank ℝ E))
-    {u_h : H1Compl (I := I) (M := M) g}
-    (_hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (u_h : H1Compl (I := I) (M := M) g)
     (m j : ℕ) where
   data : IteratedDiffChartBilinearData (I := I) (M := M) g α u_h j
   directions_eq : data.directions = dirsOf dirs j
@@ -493,7 +492,7 @@ private def buildLevelZero
             ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h⟩ :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) :
-    LevelBundle (I := I) (M := M) g α dirs hu_h m 0 :=
+    LevelBundle (I := I) (M := M) g α dirs u_h m 0 :=
   { data := IteratedDiffChartBilinearData.ofBase (I := I) (M := M) g α hu_h
     directions_eq := by
       change (Fin.elim0 : Fin 0 → Fin (Module.finrank ℝ E)) = dirsOf dirs 0
@@ -527,10 +526,9 @@ private def buildLevelZero
 private def buildLevelStep
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    {hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2}
     {m j : ℕ} (hj_succ_le : j + 1 ≤ m)
     {n : ℕ} (dirs : Fin n → Fin (Module.finrank ℝ E))
-    (B_j : LevelBundle (I := I) (M := M) g α dirs hu_h m j)
+    (B_j : LevelBundle (I := I) (M := M) g α dirs u_h m j)
     (h_chart_H_m_plus_1_u :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (m + 1) 2
@@ -538,7 +536,7 @@ private def buildLevelStep
           ((H1ComplToLp (I := I) (M := M) g u_h :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
         (Chart.chartTargetEuclid (I := I) (M := M) α)) :
-    LevelBundle (I := I) (M := M) g α dirs hu_h m (j + 1) := by
+    LevelBundle (I := I) (M := M) g α dirs u_h m (j + 1) := by
   classical
   have h_chart_H_j_plus_1 :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -651,7 +649,7 @@ private def buildLevel
               (I := I) (M := M) g 1 hu_h⟩ :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
     (j : ℕ) (hj : j ≤ m) :
-    LevelBundle (I := I) (M := M) g α dirs hu_h m j := by
+    LevelBundle (I := I) (M := M) g α dirs u_h m j := by
   induction j with
   | zero =>
       exact buildLevelZero (I := I) (M := M) g α hu_h m dirs
@@ -661,7 +659,7 @@ private def buildLevel
       have hj_succ_le : j + 1 ≤ m := hj
       let B_j := ih hj_le
       exact buildLevelStep (I := I) (M := M) g α
-        (hu_h := hu_h) (m := m) (j := j) hj_succ_le dirs B_j (h_chart_H_m_plus_1_u α)
+        (m := m) (j := j) hj_succ_le dirs B_j (h_chart_H_m_plus_1_u α)
 
 private theorem chosenMthMixed_memWkp_two_two
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -686,7 +684,7 @@ private theorem chosenMthMixed_memWkp_two_two
       (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs)
       (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  let B_m : LevelBundle (I := I) (M := M) g α dirs hu_h m m :=
+  let B_m : LevelBundle (I := I) (M := M) g α dirs u_h m m :=
     buildLevel (I := I) (M := M) g α hu_h m dirs
       h_chart_H_m_plus_1_u h_chart_H_m_RHS m (le_refl _)
   have h_directions : B_m.data.directions = dirs := by

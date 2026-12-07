@@ -435,11 +435,13 @@ noncomputable def iteratedPerturbedSource
         (perturbedSource (d := d) B u f (idx 0))
         (fun i : Fin m => idx i.succ)
 
+omit [NeZero d] in
 @[simp] theorem iteratedPerturbedSource_zero
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     (u f : EE → ℝ) (idx : Fin 0 → Fin d) :
     iteratedPerturbedSource (d := d) B 0 u f idx = f := rfl
 
+omit [NeZero d] in
 theorem iteratedPerturbedSource_succ
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     (m : ℕ) (u f : EE → ℝ) (idx : Fin (m + 1) → Fin d) :
@@ -449,6 +451,7 @@ theorem iteratedPerturbedSource_succ
         (perturbedSource (d := d) B u f (idx 0))
         (fun i : Fin m => idx i.succ) := rfl
 
+omit [NeZero d] in
 theorem contDiff_perturbedSource
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     {u f : EE → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -478,6 +481,7 @@ theorem contDiff_perturbedSource
     contDiff_partial_eta (d := d) hu i
   exact contDiff_partial_eta (d := d) (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
 
+omit [NeZero d] in
 theorem iterated_partial_isSmoothWeakSolution
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     (m : ℕ) :
@@ -511,6 +515,7 @@ section TensorMixed
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_iterated_partial_isSmoothWeakSolution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)

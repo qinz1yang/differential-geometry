@@ -431,7 +431,7 @@ noncomputable def chosenFChartDeriv
     (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 lemma chosenFChartDeriv_isWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -454,7 +454,7 @@ lemma chosenFChartDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p direction
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private lemma chosenFChartDeriv_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -474,7 +474,7 @@ private lemma chosenFChartDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p direction
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 lemma chosenFChartDeriv_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -824,6 +824,7 @@ private lemma chartPushedRawLpFromLp_smoothMulLpRhoPreimage_coeFn_aeEq
         (I := I) (M := M) g 1 hu_h⟩ :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) hy_in).symm
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma base_f_chart_ae_eq_piecePreimage_add_residual_chartPulled
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -899,6 +900,7 @@ lemma volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure
     densityOnEuclid_pos (I := I) g α hy_chart
   exact (ENNReal.ofReal_pos.mpr h_pos).ne'
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma base_f_chart_ae_eq_piecePreimage_add_residual_chartPulled_on_vol
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}

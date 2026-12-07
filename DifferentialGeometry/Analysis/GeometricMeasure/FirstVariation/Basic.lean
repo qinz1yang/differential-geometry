@@ -154,6 +154,7 @@ theorem firstVariation_add (V : Varifold n U)
   exact tangentialDivergence_add z.2 hX.differentiable_one.differentiableAt
     hY.differentiable_one.differentiableAt
 
+omit [BorelSpace E] in
 theorem firstVariation_const_smul (V : Varifold n U) (c : ℝ)
     {X : E → E} (hX : ContDiff ℝ 1 X) :
     V.firstVariation (c • X) = c * V.firstVariation X := by
@@ -208,6 +209,7 @@ def hasMeanCurvature (V : Varifold n U) (H : E → E) : Prop :=
     ∀ X : TestVectorField (E := E) U,
       V.firstVariation X = -∫ x, inner ℝ (X x) (H x) ∂V.weight
 
+omit [BorelSpace E] in
 theorem isStationary_iff (V : Varifold n U) : V.isStationary ↔
     ∀ X : E → E,
       ContDiff ℝ 1 X → HasCompactSupport X → tsupport X ⊆ U →
@@ -218,6 +220,7 @@ theorem isStationary_iff (V : Varifold n U) : V.isStationary ↔
   · intro h X
     exact h X X.contDiff X.compactSupport X.support_subset
 
+omit [BorelSpace E] in
 theorem isStationary.firstVariationNormOn_eq_zero {V : Varifold n U}
     (hV : V.isStationary) (W : Set E) :
     V.firstVariationNormOn W = 0 := by
@@ -231,6 +234,7 @@ theorem isStationary.firstVariationNormOn_eq_zero {V : Varifold n U}
     · rw [ite_eq_right hX]
   · exact bot_le
 
+omit [BorelSpace E] in
 theorem isStationary.hasLocallyBoundedFirstVariation {V : Varifold n U}
     (hV : V.isStationary) : V.hasLocallyBoundedFirstVariation := by
   intro W _ _
@@ -242,6 +246,7 @@ omit [MeasurableSpace E] [BorelSpace E] in
     tangentialDivergence (fun _ : E ↦ 0) x S = 0 := by
   simp [tangentialDivergence]
 
+omit [BorelSpace E] in
 @[simp] theorem firstVariation_zero (V : Varifold n U) :
     V.firstVariation (fun _ : E ↦ 0) = 0 := by
   simp [firstVariation]

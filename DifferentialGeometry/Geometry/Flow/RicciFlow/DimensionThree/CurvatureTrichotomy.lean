@@ -203,7 +203,7 @@ structure CurvatureTimeSliceDerivedData
     {H : Type} [TopologicalSpace H]
     {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M] [Nonempty M]
+    [IsManifold I ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric I M) where
   dimension : Module.finrank Real E = 3
   nonnegative : ∀ x,
@@ -238,7 +238,7 @@ structure CurvatureFlowDerivedData
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
+    [SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D) where
   complete : ∀ t ∈ D.carrier,

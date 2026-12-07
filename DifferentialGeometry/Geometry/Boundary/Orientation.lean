@@ -16,7 +16,6 @@ namespace WithBoundary
 
 class HasOrientableBoundary
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I]
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] : Prop
@@ -35,6 +34,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
+omit [FiniteDimensional ℝ E] in
 theorem inwardCoord_chart_consistent
     [HasOrientableBoundary (E := E) (H := H) (I := I) M]
     (α₀ α₁ : BoundaryManifold I M) (y : BoundaryManifold I M)

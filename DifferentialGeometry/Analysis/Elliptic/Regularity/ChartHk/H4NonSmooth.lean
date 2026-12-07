@@ -41,7 +41,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_local_weak_partial_deriv_of_diff_data_and_uniform_bound
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α)
     (D_deriv : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -136,7 +136,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weak_second_partial_of_iterated_diff_data_explicit
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D₀ : ChartBilinearH1ComplData (I := I) (M := M) g α)
     (D₀_l : DiffChartBilinearH1ComplData (I := I) (M := M) g α)

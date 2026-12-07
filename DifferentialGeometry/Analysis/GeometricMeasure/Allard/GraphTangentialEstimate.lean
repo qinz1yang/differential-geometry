@@ -729,6 +729,7 @@ private theorem ae_fst_mem_supportInDomain (V : Varifold n U) :
 theorem weight_compl_supportInDomain (V : Varifold n U) : V.weight V.supportInDomainᶜ = 0 :=
   ae_iff.mp (ae_mem_supportInDomain V)
 
+omit [BorelSpace E] in
 theorem setIntegral_weight_eq (V : Varifold n U) {A : Set E} (hA : MeasurableSet A)
     {f : E → ℝ} (hf : AEStronglyMeasurable f (V.weight.restrict A)) :
     ∫ x in A, f x ∂V.weight =

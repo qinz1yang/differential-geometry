@@ -113,10 +113,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 structure IntrinsicBallChartData
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hd : InjectivityRadiusDecay (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M) where
+    (hcomplete : SeqMetricComplete (I := I) X) where
   ratio : Real
   ratio_pos : 0 < ratio
   ratio_mu0_le : ratio * hd.mu 0 ≤ 1 / 2
@@ -146,7 +143,6 @@ structure IntrinsicBallChartData
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    letI : ConnectedSpace (X.obj k).M := hconn k
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -182,7 +178,6 @@ structure IntrinsicBallChartData
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    letI : ConnectedSpace (X.obj k).M := hconn k
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -203,10 +198,7 @@ noncomputable def IntrinsicBallChartData.normalChart
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
-    (d : IntrinsicBallChartData (I := I) X hd hcomplete hconn)
+    (d : IntrinsicBallChartData (I := I) X hd hcomplete)
     (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -233,7 +225,6 @@ noncomputable def IntrinsicBallChartData.normalChart
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    letI : ConnectedSpace (X.obj k).M := hconn k
     NormalBallChart (I := I) x := by
   letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
   letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -260,7 +251,6 @@ noncomputable def IntrinsicBallChartData.normalChart
     (X.obj k).emetricSpace (I := I)
   letI : CompleteSpace (X.obj k).M :=
     MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  letI : ConnectedSpace (X.obj k).M := hconn k
   let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
       ‖w‖ₑ =
         ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -280,10 +270,7 @@ omit [CompleteSpace E] in
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
-    (d : IntrinsicBallChartData (I := I) X hd hcomplete hconn)
+    (d : IntrinsicBallChartData (I := I) X hd hcomplete)
     (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -310,7 +297,6 @@ omit [CompleteSpace E] in
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    letI : ConnectedSpace (X.obj k).M := hconn k
     (d.normalChart k x).radius =
       d.ratio * hd.mu (hd.dist k x (X.obj k).basepoint) := by
   rfl

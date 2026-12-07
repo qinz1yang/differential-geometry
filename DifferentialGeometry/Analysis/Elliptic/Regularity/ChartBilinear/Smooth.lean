@@ -260,6 +260,7 @@ private lemma fderiv_chartPullback_eq_partialDeriv_scalarOnE
   rw [h_iso_apply]
   rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem densityOnEuclid_inner_grad_eq_principalIntegrand
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -360,6 +361,7 @@ private theorem densityOnEuclid_inner_grad_eq_principalIntegrand
   intro j _
   rw [h_weight_eq i j, h_partial_f i, h_partial_psi j, hB_match i j]
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem bilinear_identity_of_support_in_chartTarget
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -777,7 +779,7 @@ private lemma negDensityLaplacianPullback_support_subset
   · rw [negDensityLaplacianPullback_apply_of_notMem (I := I) g hf α hy_in] at hy
     exact (hy rfl).elim
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma principalIntegrand_cutoff_eq
     (B : SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN))
     {f : EuclN → ℝ} {ψ ρ : EuclN → ℝ}
@@ -822,6 +824,7 @@ private lemma principalIntegrand_cutoff_eq
         (fderiv ℝ (fun z : EuclN => ρ z * ψ z) y) (EuclideanSpace.single j 1)
     rw [zero_apply]; ring
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem bilinear_identity_of_smooth
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -942,6 +945,7 @@ private theorem bilinear_identity_of_smooth
       rw [hρ_y]; ring
   rw [h_LHS_invariant, h_step3, h_RHS_invariant]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_pulled_smooth_weak_solution
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)

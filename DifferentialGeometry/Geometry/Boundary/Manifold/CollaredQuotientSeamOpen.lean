@@ -30,11 +30,13 @@ def seamChartOpen [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι) :
   toFun p := G.seamChart i (p.1, ⟨(p.2 : ℝ), le_of_lt p.2.2.1, le_of_lt p.2.2.2⟩)
   continuous_toFun := (G.seamChart i).continuous.comp (by fun_prop)
 
+omit [Finite ι] in
 theorem seamChartOpen_apply [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))) :
     G.seamChartOpen i p
       = G.seamChart i (p.1, ⟨(p.2 : ℝ), le_of_lt p.2.2.1, le_of_lt p.2.2.2⟩) := rfl
 
+omit [Finite ι] in
 theorem seamChartOpen_apply_of_nonneg [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))) (hp : 0 ≤ (p.2 : ℝ)) :
     G.seamChartOpen i p = Quotient.mk'' (G.collarRight i (G.attaching i p.1,
@@ -42,6 +44,7 @@ theorem seamChartOpen_apply_of_nonneg [IsManifold I 1 X] (G : CollaredGluing I X
   rw [seamChartOpen_apply]
   exact G.seamChart_apply_of_nonneg i _ hp
 
+omit [Finite ι] in
 theorem seamChartOpen_apply_of_nonpos [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))) (hp : (p.2 : ℝ) ≤ 0) :
     G.seamChartOpen i p = Quotient.mk'' (G.collarLeft i (p.1,
@@ -49,6 +52,7 @@ theorem seamChartOpen_apply_of_nonpos [IsManifold I 1 X] (G : CollaredGluing I X
   rw [seamChartOpen_apply]
   exact G.seamChart_apply_of_nonpos i _ hp
 
+omit [Finite ι] in
 theorem seamChartOpen_zero (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : ι)
     (z : ↥(G.left i).carrier) :
     G.seamChartOpen i (z, ⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩)
@@ -67,6 +71,7 @@ def seamRightParam (G : CollaredGluing I X ι) (i : ι) :
   fun q => ((G.attaching i).symm q.1, ⟨(q.2 : ℝ), by linarith [q.2.2.1, G.ε_pos i],
     by linarith [q.2.2.2]⟩)
 
+omit [Finite ι] in
 theorem continuous_seamLeftParam (G : CollaredGluing I X ι) (i : ι) :
     Continuous (G.seamLeftParam i) := by
   change Continuous (fun q : ↥(G.left i).carrier × ↥(Ico (0 : ℝ) (G.ε i)) =>
@@ -75,6 +80,7 @@ theorem continuous_seamLeftParam (G : CollaredGluing I X ι) (i : ι) :
         ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))))
   fun_prop
 
+omit [Finite ι] in
 theorem continuous_seamRightParam (G : CollaredGluing I X ι) (i : ι) :
     Continuous (G.seamRightParam i) := by
   change Continuous (fun q : ↥(G.right i).carrier × ↥(Ico (0 : ℝ) (G.ε i)) =>
@@ -83,6 +89,7 @@ theorem continuous_seamRightParam (G : CollaredGluing I X ι) (i : ι) :
         ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))))
   fun_prop
 
+omit [Finite ι] in
 theorem seamLeftParam_zero (G : CollaredGluing I X ι) (i : ι) (z : ↥(G.left i).carrier) :
     G.seamLeftParam i (z, ⟨0, le_rfl, G.ε_pos i⟩)
       = (z, ⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩) := by
@@ -90,11 +97,13 @@ theorem seamLeftParam_zero (G : CollaredGluing I X ι) (i : ι) (z : ↥(G.left 
   change -(0 : ℝ) = 0
   simp
 
+omit [Finite ι] in
 theorem seamRightParam_zero (G : CollaredGluing I X ι) (i : ι) (w : ↥(G.right i).carrier) :
     G.seamRightParam i (w, ⟨0, le_rfl, G.ε_pos i⟩)
       = ((G.attaching i).symm w, ⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩) := by
   refine Prod.ext rfl (Subtype.ext rfl)
 
+omit [Finite ι] in
 theorem seamRightParam_attaching (G : CollaredGluing I X ι) (i : ι)
     (z : ↥(G.left i).carrier) (s : ↥(Ico (0 : ℝ) (G.ε i))) :
     G.seamRightParam i (G.attaching i z, s)
@@ -103,18 +112,21 @@ theorem seamRightParam_attaching (G : CollaredGluing I X ι) (i : ι)
   change (G.attaching i).symm (G.attaching i z) = z
   simp
 
+omit [Finite ι] in
 theorem collarLeftOpen_zero (G : CollaredGluing I X ι) (i : ι) (z : ↥(G.left i).carrier) :
     G.collarLeftOpen i (z, ⟨0, le_rfl, G.ε_pos i⟩) = (z : X) := by
   have h : G.collarLeftOpen i (z, ⟨0, le_rfl, G.ε_pos i⟩)
       = G.collarLeft i (z, ⟨0, le_rfl, (G.ε_pos i).le⟩) := rfl
   rw [h, G.collarLeft_zero]
 
+omit [Finite ι] in
 theorem collarRightOpen_zero (G : CollaredGluing I X ι) (i : ι) (w : ↥(G.right i).carrier) :
     G.collarRightOpen i (w, ⟨0, le_rfl, G.ε_pos i⟩) = (w : X) := by
   have h : G.collarRightOpen i (w, ⟨0, le_rfl, G.ε_pos i⟩)
       = G.collarRight i (w, ⟨0, le_rfl, (G.ε_pos i).le⟩) := rfl
   rw [h, G.collarRight_zero]
 
+omit [Finite ι] in
 theorem seamChartOpen_seamLeftParam (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : ι)
     (q : ↥(G.left i).carrier × ↥(Ico (0 : ℝ) (G.ε i))) :
     G.seamChartOpen i (G.seamLeftParam i q) = Quotient.mk'' (G.collarLeftOpen i q) := by
@@ -129,6 +141,7 @@ theorem seamChartOpen_seamLeftParam (G : CollaredGluing I X ι) [IsManifold I 1 
   change -(-(q.2 : ℝ)) = (q.2 : ℝ)
   exact neg_neg _
 
+omit [Finite ι] in
 theorem seamChartOpen_seamRightParam (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : ι)
     (q : ↥(G.right i).carrier × ↥(Ico (0 : ℝ) (G.ε i))) :
     G.seamChartOpen i (G.seamRightParam i q) = Quotient.mk'' (G.collarRightOpen i q) := by
@@ -143,6 +156,7 @@ theorem seamChartOpen_seamRightParam (G : CollaredGluing I X ι) [IsManifold I 1
   change (G.attaching i) ((G.attaching i).symm q.1) = q.1
   simp only [Homeomorph.apply_symm_apply]
 
+omit [Finite ι] in
 theorem range_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : ι) :
     range (G.seamChartOpen i) = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ''
         (range (G.collarLeftOpen i) ∪ range (G.collarRightOpen i)) := by
@@ -161,12 +175,14 @@ theorem range_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : 
     · obtain ⟨q, rfl⟩ := hx
       exact ⟨G.seamRightParam i q, G.seamChartOpen_seamRightParam i q⟩
 
+omit [Finite ι] in
 theorem eq_of_rel_of_not_isBoundaryPoint (G : CollaredGluing I X ι) [IsManifold I 1 X]
     {x y : X} (hy : ¬ I.IsBoundaryPoint y) (h : (G.toBoundaryGluing).rel x y) : x = y := by
   rcases h with rfl | ⟨i, hx, hy'⟩
   · rfl
   · exact (hy (hy' ▸ G.block_subset_boundary i ((G.toBoundaryGluing).flip_mem_block hx))).elim
 
+omit [Finite ι] in
 theorem isOpenEmbedding_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) : IsOpenEmbedding (G.seamChartOpen i) := by
   refine IsOpenEmbedding.of_continuous_injective_isOpenMap (G.seamChartOpen i).continuous ?_ ?_

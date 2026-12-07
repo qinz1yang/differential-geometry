@@ -20,6 +20,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 private theorem principal_integrand_pointwise_decomposition
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -101,6 +102,7 @@ private lemma continuous_translate_of_continuous
     continuous_id.add continuous_const
   exact hv.comp h_translate_map
 
+omit [NeZero d] in
 theorem nirenberg_principal_decomposition
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -478,6 +480,7 @@ theorem nirenberg_principal_decomposition
     intro j _
     exact h_pair_int i j
 
+omit [NeZero d] in
 theorem principal_term_ge_lambda_norm_sq
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -558,6 +561,7 @@ theorem principal_term_ge_lambda_norm_sq
     exact B.coercive (x + h • EuclideanSpace.single k 1) hx_translate ξ
   · exact hint
 
+omit [NeZero d] in
 theorem nirenberg_master_inequality
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u f : E → ℝ}

@@ -46,6 +46,7 @@ private theorem mfderiv_subtype_val_tangentOpenEquiv
   rw [tangentSpaceModelContinuousLinearEquiv_symm_apply]
   exact tangentSpaceModelContinuousLinearEquiv_apply (I := 𝓡 n) (x : Q) v
 
+omit [NeZero n] in
 theorem roundSphereQuotient_metric_eq_of_projection_inner
     (D : RoundSphereQuotient A n) (g : SmoothRiemannianMetric (𝓡 n) D.Q)
     (hproj : ∀ x (v w : TangentSpace (𝓡 n) x),

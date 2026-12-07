@@ -218,7 +218,7 @@ structure LaterStageBases
 
 structure StageBases {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-    (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (R : RoughStratumCharts C) : Type where
+    (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Type where
   circle : CircleBases C
   edge : EdgeBases C
   slim : SlimBases C

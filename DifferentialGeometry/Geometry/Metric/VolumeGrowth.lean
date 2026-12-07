@@ -19,9 +19,9 @@ namespace DifferentialGeometry.Geometry.Metric
 
 structure ExponentialCylindricalEnd
     {E : Type uE} {H : Type uH} {M : Type uM}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) : Type (max (uE + 1) (uH + 1) (uM + 1) (uF + 1) (uG + 1) (uC + 1)) where
   F : Type uF
   [normedF : NormedAddCommGroup F]

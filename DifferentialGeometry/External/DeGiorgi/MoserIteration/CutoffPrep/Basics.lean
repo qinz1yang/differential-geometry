@@ -75,6 +75,7 @@ theorem moser_fderiv_norm_zero_outside_tsupport
       (Ω := tsupport f) (hf := hf) (hsub := subset_rfl) hx i
   rw [← moser_norm_fderivVec_eq_norm_fderiv (η := f) (x := x), hvec_zero, norm_zero]
 
+omit [NeZero d] in
 theorem moser_aestronglyMeasurable_matMulE
     {Ω : Set E}
     (A : EllipticCoeff d Ω)

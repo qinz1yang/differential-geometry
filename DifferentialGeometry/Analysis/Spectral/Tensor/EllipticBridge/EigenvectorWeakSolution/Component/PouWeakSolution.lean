@@ -143,6 +143,7 @@ theorem tensorChartComponent_eq_tensorComponentEuclid_pouSmul
     tensorChartComponentRaw_pouSmul_eq_tensorChartComponentPou
       (I := I) (M := M) g r s α S P₀.1 P₀.2]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponent_isSmoothWeakSolution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S F : SmoothCcTensor g r s) (α : M)

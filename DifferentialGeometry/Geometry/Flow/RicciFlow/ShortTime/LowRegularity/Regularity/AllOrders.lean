@@ -825,7 +825,7 @@ theorem exists_spatial_weighted_energy_bound_all_orders
         (show ((1 : ℕ) : ℝ) ≤ (2 : ℝ) by norm_num) (fHi t) = fLo t)
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρlo) (P := P)
-      g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap)
+      g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap)
     (σ : ℝ) :
     ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
@@ -921,7 +921,7 @@ theorem exists_forcing_spectral_jet_mass_control (hDim : Module.finrank ℝ E = 
         (show ((1 : ℕ) : ℝ) ≤ (2 : ℝ) by norm_num) (fHi t) = fLo t)
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρlo) (P := P)
-      g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ R₀ : ℝ, 0 < R₀ ∧
       (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ S : SmoothCcTensor g 0 2,
         SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) S =
@@ -1068,7 +1068,7 @@ theorem exists_second_order_solution_with_all_order_spectral_jet_control_of_comp
         (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t))
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρlo) (P := P)
-      g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := 0) (s := 2) (2 : ℝ) T)
       (fHi : timeL2 (TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)) T)
       (fc : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ) (R₀ : ℝ),
@@ -1310,7 +1310,7 @@ theorem exists_jointly_smooth_metric_solution_of_compatible_second_order_solutio
         (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t))
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρlo) (P := P)
-      g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap)
+      g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap)
     (hRcapC : Rcap ≤
       1 / (2 * (hs2_opBound_at_two (I := I) (M := M) hDim g).choose)) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M)

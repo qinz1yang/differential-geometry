@@ -69,7 +69,7 @@ theorem exists_scalar_elliptic_coefficient_bounds_on_compact
     exact (h₃ (k, j) x hx).trans (by linarith)
 
 theorem exists_smooth_elliptic_coefficient_drift_bounds_on_compact
-    {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (B : Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm d Ω)
     {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) :
     (∀ j : Fin d, ContDiff ℝ ∞ (fun x => ∑ i,

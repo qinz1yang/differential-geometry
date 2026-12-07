@@ -228,6 +228,7 @@ private theorem iteratedWeakSobolevNorm_succ_le
               norm_num
       exact h_main
 
+omit [NeZero d] in
 theorem tsupport_iteratedPerturbedSource_subset
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE)) (m : ℕ) :
     ∀ {u f : EE → ℝ} {S : Set EE}, IsClosed S →
@@ -250,6 +251,7 @@ theorem tsupport_iteratedPerturbedSource_subset
         Elliptic.Regularity.Iterated.tsupport_perturbedSource_subset (d := d) B hS_closed hu_S hf_S (idx 0)
       exact ih hS_closed h_du_S h_ps_S (fun i : Fin m => idx i.succ)
 
+omit [NeZero d] in
 theorem contDiff_iteratedPerturbedSource
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE)) (m : ℕ) :
     ∀ {u f : EE → ℝ}, ContDiff ℝ (⊤ : ℕ∞) u → ContDiff ℝ (⊤ : ℕ∞) f →

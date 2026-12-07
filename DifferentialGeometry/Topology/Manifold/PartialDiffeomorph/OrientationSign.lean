@@ -98,6 +98,7 @@ theorem tangentOrientationEquiv_eq_or_eq_neg_of_isPreconnected
       exact (tangentOrientationEquiv_eq_iff_of_isPreconnected Φ oM (negSmoothOrientation J oN)
         hs hsource hp hx).mp hneg
 
+omit [FiniteDimensional ℝ E] in
 private theorem orientation_cast_apply_eq_reindex_local {a b : ℕ} (h : a = b)
     (O : ManifoldOrientation I M a) (x : M) :
     (cast (congrArg (fun k => ManifoldOrientation I M k) h) O).orientation x =

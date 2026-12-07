@@ -58,6 +58,8 @@ theorem rampWindowLocalDependence_zero
   rampWindowLocalDependence_of_forall_not_isRampOn (I := I) (Q := Q) (D := D) (a := a) (b := b)
     B e 0 fun c hc => ProductCurve.not_isRampOn_zero c B.family.metric hc.2
 
+omit [SigmaCompactSpace Q] in
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampFamilyWindowExtension_of_existence_and_localDependence
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ)
@@ -143,6 +145,7 @@ theorem rampFamilyWindowExtension_of_existence_and_localDependence
       exact (key _ hlt hle).2.2 p.1 z
   exact ⟨homega, hseed, hext⟩
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampFamilyWindowExtension_of_uniformExtension_and_localDependence
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ)
@@ -155,6 +158,7 @@ theorem rampFamilyWindowExtension_of_uniformExtension_and_localDependence
     (RampExistenceInput.of_uniformExtension_and_localUniqueness (I := I) (M := Q) (D := D)
       (a := a) (b := b) B lambda H U) Dloc homega
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampFamilyInput_of_uniformExtension_and_localDependence
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ)
@@ -169,6 +173,7 @@ theorem rampFamilyInput_of_uniformExtension_and_localDependence
     (rampFamilyWindowExtension_of_uniformExtension_and_localDependence B e lambda omega H U Dloc
       homega)
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_preparedFamilyFlowData_of_uniformExtension_localUniqueness_localDependence
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (L₀ Theta₀ omega : ℝ)

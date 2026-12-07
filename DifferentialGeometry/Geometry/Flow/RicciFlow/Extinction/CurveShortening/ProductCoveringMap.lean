@@ -43,7 +43,7 @@ theorem coverLift_space_mdifferentiableAt {J : Set ℝ} (hc : c.SmoothOn (I := I
     exact (contMDiffWithinAt_univ.mp hcomp).mdifferentiableAt (by simp)
   exact h1.prodMk h2
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem map_X_eq (A : QuotientProductAtlas I M) {J : Set ℝ} (hc : c.SmoothOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
     letI := A.charts
@@ -121,7 +121,7 @@ theorem map_unitTangent_eq [T2Space M] (A : QuotientProductAtlas I M) [I.Boundar
     (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) (productCoverProjection (M := M))
       (c.coverLift x t)) ((c.speed g lambda x t)⁻¹) (c.X (I := I) x t)).symm
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem map_X_eq_zero_iff (A : QuotientProductAtlas I M)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
     letI := A.charts
@@ -150,7 +150,7 @@ theorem map_X_eq_zero_iff (A : QuotientProductAtlas I M)
     rw [c.map_X_eq A hc x t ht]
     exact h''
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem map_immersedOn_iff (A : QuotientProductAtlas I M)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) :
     letI := A.charts
@@ -166,7 +166,7 @@ theorem map_immersedOn_iff (A : QuotientProductAtlas I M)
     by_contra hx
     exact h x t ht ((c.map_X_eq_zero_iff A hc x t ht).mp hx)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem smoothOn_map (A : QuotientProductAtlas I M) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) :
     letI := A.charts
@@ -227,7 +227,7 @@ theorem cover_time_derivative {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (x t : 
     hpair]
   exact Prod.ext rfl hy
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem map_velocity_eq (A : QuotientProductAtlas I M)
     (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J)
     (huniq : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t) :
@@ -263,7 +263,7 @@ def CoverSmoothLift (A : QuotientProductAtlas I M)
   letI := A.smoothManifold
   c.map.SmoothOn (I := I.prod 𝓘(ℝ, ℝ)) J → c.SmoothOn (I := I) J
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem CoverSmoothLift_empty (A : QuotientProductAtlas I M)
     (c : ProductCurve M) : CoverSmoothLift A c ∅ := by
   let := A.charts

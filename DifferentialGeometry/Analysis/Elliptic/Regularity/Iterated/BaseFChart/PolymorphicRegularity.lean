@@ -953,6 +953,7 @@ private lemma chartPushedRawLpFromLp_smoothMulLpRhoLaplacianPreimage_coeFn_aeEq
     ((laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h_lapdom⟩ :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) hy_in).symm
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma base_f_chart_ae_eq_piecePreimage_add_residual_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -1052,6 +1053,7 @@ private lemma base_f_chart_ae_eq_piecePreimage_add_residual_weighted
   rw [hy_add, hy_piece1]
   rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma base_f_chart_ae_eq_piecePreimage_add_residual
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}

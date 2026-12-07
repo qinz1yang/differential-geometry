@@ -166,7 +166,6 @@ def HasPositiveRicciLowerBound
     (∀ x v, ricMin x * (G 0).inner x v v <= Ric 0 x v v)
 
 structure MetricRicciData
-    [SigmaCompactSpace M] [T2Space M]
     (G : Real -> SmoothRiemannianMetric I M)
     (Ric : TwoTensorFamily (I := I) (M := M)) where
   K : ConnectionCurvatureSections
@@ -176,14 +175,12 @@ structure MetricRicciData
     ∀ x v w, Ric 0 x v w = K.ricci x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w)
 
 def MetricRicciPos
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric) : Prop :=
   ∀ x v, v ≠ 0 -> 0 < D.K.ricci x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)
 
 def MetricRicciMin
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric)
@@ -237,7 +234,6 @@ theorem vec_mk {g : SmoothRiemannianMetric I M} {x : M}
 end UnitTangent
 
 def UnitRicciLower
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric) (c : Real) : Prop :=
@@ -246,7 +242,6 @@ def UnitRicciLower
       c <= D.K.ricci x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)
 
 def unitRicEval
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric)
@@ -257,7 +252,6 @@ def unitRicEval
       (UnitTangent.vec (I := I) (M := M) p))
 
 theorem metricMin_unit
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {c : Real}
@@ -355,7 +349,6 @@ theorem metricMin_unit
   rwa [hcancel, hleft] at hmul
 
 theorem unitLower_of_compact_continuous
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric)
@@ -397,7 +390,6 @@ theorem unitTan_compact
   exact metricUnit_compact (I := I) (M := M) g
 
 theorem unitRic_cont
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric) :
@@ -411,7 +403,7 @@ theorem unitRic_cont
   fin_cases i <;> simp [DifferentialGeometry.Geometry.Curvature.vec2]
 
 theorem unitLower_pos
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric)
@@ -422,7 +414,7 @@ theorem unitLower_pos
     (unitRic_cont (I := I) (M := M) D)
 
 theorem metricMin_pos
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric)
@@ -433,7 +425,6 @@ theorem metricMin_pos
   exact ⟨fun _ : M => c, metricMin_unit (I := I) (M := M) D hc⟩
 
 theorem ricciPos_metric
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     (D : MetricRicciData (I := I) (M := M) G Ric)
@@ -444,7 +435,6 @@ theorem ricciPos_metric
   exact hpos x v hv
 
 theorem ricMin_of_metric
-    [SigmaCompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {ricMin : M -> Real}
@@ -631,7 +621,7 @@ theorem pinchInitial_ricMin
       (scalar := scalar) (ricMin := ricMin) hmin hscalar)
 
 theorem pinchInitialLt_metric
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -645,7 +635,7 @@ theorem pinchInitialLt_metric
     (ricMin_of_metric (I := I) (M := M) D hmin) hscalar
 
 theorem pinchInitial_metric
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -659,7 +649,7 @@ theorem pinchInitial_metric
       (scalar := scalar) (ricMin := ricMin) D hmin hscalar)
 
 theorem pinchInitialLt_pos
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -672,7 +662,7 @@ theorem pinchInitialLt_pos
     (scalar := scalar) (ricMin := ricMin) D hmin hscalar
 
 theorem pinchInitial_pos
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -686,7 +676,7 @@ theorem pinchInitial_pos
 
 noncomputable def initialMetricRicciDataOfSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) :
     MetricRicciData (I := I) (M := M)
       (fun t : Real => S.base.metric t)
@@ -699,7 +689,7 @@ noncomputable def initialMetricRicciDataOfSolution
 
 theorem initialMetricRicciDataOfSolution_positive
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hpos : RicciPosInitial (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) S.ricci)) :

@@ -26,10 +26,12 @@ namespace CollaredGluing
 
 variable {G : CollaredGluing I X ι}
 
+omit [Finite ι] in
 theorem iUnion_block_subset_boundary [IsManifold I 1 X] :
     (⋃ i, (G.toBoundaryGluing).block i) ⊆ I.boundary X :=
   Set.iUnion_subset fun i => G.block_subset_boundary i
 
+omit [Finite ι] in
 theorem interior_subset_compl_iUnion_block [IsManifold I 1 X] :
     I.interior X ⊆ (⋃ i, (G.toBoundaryGluing).block i)ᶜ := by
   intro x hx
@@ -40,6 +42,7 @@ theorem interior_subset_compl_iUnion_block [IsManifold I 1 X] :
 theorem isInteriorPoint_of_mem_interior {x : X} (hx : x ∈ I.interior X) : I.IsInteriorPoint x := by
   rwa [ModelWithCorners.interior] at hx
 
+omit [Finite ι] in
 theorem isOpenEmbedding_quotientMk_interior [IsManifold I 1 X] :
     IsOpenEmbedding (fun x : ↥(I.interior X) =>
       Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X)) := by
@@ -66,11 +69,13 @@ noncomputable def interiorPiece (G : CollaredGluing I X ι) [IsManifold I 1 X]
   exact (G.isOpenEmbedding_quotientMk_interior).toOpenPartialHomeomorph
     (fun x : ↥(I.interior X) => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X))
 
+omit [Finite ι] in
 theorem interiorPiece_source [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X)) :
     (G.interiorPiece hne).source = univ := by
   rw [interiorPiece]
   exact IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
 
+omit [Finite ι] in
 theorem interiorPiece_target [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X)) :
     (G.interiorPiece hne).target
       = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' I.interior X := by
@@ -79,12 +84,14 @@ theorem interiorPiece_target [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X
       = (fun y : X => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) y) ∘ Subtype.val from rfl,
     Set.range_comp, Subtype.range_coe]
 
+omit [Finite ι] in
 theorem interiorPiece_apply [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X))
     (x : ↥(I.interior X)) :
     G.interiorPiece hne x = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X) := by
   rw [interiorPiece]
   exact congrFun (IsOpenEmbedding.toOpenPartialHomeomorph_apply _ _) x
 
+omit [Finite ι] in
 theorem interiorPiece_target_subset_ungluedLocus [IsManifold I 1 X]
     (hne : Nonempty ↥(I.interior X)) :
     (G.interiorPiece hne).target ⊆ G.ungluedLocus := by

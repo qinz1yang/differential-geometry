@@ -77,6 +77,7 @@ noncomputable def diffChartForcing
     (fun y => diffChartForcingNumerator (I := I) (M := M) g α l hu_h y /
       densityOnEuclid (I := I) g α y)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem diffChartForcing_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
@@ -87,6 +88,7 @@ theorem diffChartForcing_apply
         (fun z => diffChartForcingNumerator (I := I) (M := M) g α l hu_h z /
           densityOnEuclid (I := I) g α z) y := rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem density_mul_diffChartForcing_eq_indicator_numerator
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
@@ -250,6 +252,7 @@ lemma memLp_chartPulledWeighted_of_memLp_volume
   exact hw.of_measure_le_smul (c := ENNReal.ofReal c)
     ENNReal.ofReal_ne_top h_le
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma density_mul_chosenFChartDeriv_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
@@ -296,6 +299,7 @@ private lemma density_mul_chosenFChartDeriv_memLp_vol_K
     rw [this]
     exact MemLp.zero
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma densityDerivOnEuclid_mul_u_chart_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
@@ -322,6 +326,7 @@ private lemma densityDerivOnEuclid_mul_u_chart_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (densityDerivOnEuclid_continuousOn (I := I) g α l) h_u_chart_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma densityDerivOnEuclid_mul_f_chart_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
@@ -373,6 +378,7 @@ lemma weightedInvGramDerivOnEuclid_partial_continuousOn
   have h := h_eval.contDiffOn.comp h_fderiv_diff (mapsTo_univ _ _)
   exact h.continuousOn
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma weightedInvGramDerivOnEuclid_fderiv_mul_weak_partial_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))

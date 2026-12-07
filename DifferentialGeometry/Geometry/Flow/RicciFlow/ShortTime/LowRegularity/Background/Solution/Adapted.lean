@@ -32,13 +32,13 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 def IsAdaptedBackgroundLowRegularitySolution (g₀ g_bg : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters) {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    (K : LowRegularityBoundParameters) {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ) : Prop :=
-  IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap ∧
+  IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap ∧
     HasGalerkinEnergyThreeBoundBackground (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap ∧
     ∃ A B : ℝ, HasEnergyLadderAbsorptionConstantsBackground (I := I) (M := M) g₀ g_bg A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
@@ -56,20 +56,20 @@ variable {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularityBoundParamet
     (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
 
 theorem toIsBackgroundLowRegularitySolution
-    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
+    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K
-      (And.left h).bounds hT hT1 u gforce :=
+      (And.left h).bounds hT u gforce :=
   (And.left h).solve
 
 theorem toHasGalerkinEnergyThreeBoundBackground
-    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
+    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     HasGalerkinEnergyThreeBoundBackground (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap :=
   h.2.1
 
 theorem exists_absorption_constants_and_margin
-    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
+    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ A B : ℝ, HasEnergyLadderAbsorptionConstantsBackground (I := I) (M := M) g₀ g_bg A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
@@ -79,7 +79,7 @@ theorem exists_absorption_constants_and_margin
   h.2.2
 
 theorem absorb
-    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
+    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ ε : ℝ, 0 < ε ∧
       Ctop₂ * (Kcap * (K.threshold / (1 - K.threshold) ^ 2)) +
@@ -96,19 +96,19 @@ end IsAdaptedBackgroundLowRegularitySolution
 
 theorem adaptedBackground_of_given
     {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularityBoundParameters}
-    {T Rcap : ℝ} {hT : 0 < T} {hT1 : T ≤ 1}
+    {T Rcap : ℝ} {hT : 0 < T}
     {u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T}
     {gforce : timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
-    (hsolve : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1
+    (hsolve : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap)
     {A B : ℝ} (hgate : HasEnergyLadderAbsorptionConstantsBackground (I := I) (M := M) g₀ g_bg A B)
     (hbudget : ∃ ε : ℝ, 0 < ε ∧
       A * (K.threshold / (1 - K.threshold) ^ 2) +
         B * lowRegularityStateRadius K.top K.slope K.outer K.realize + ε < 1) :
     ∃ Ctop₂ Kr2 Kr1 Kcap : ℝ,
-      IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
+      IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
         u gforce Rcap Ctop₂ Kr2 Kr1 Kcap := by
   obtain ⟨Ctop₂, Kr2, Kr1, Kcap, hrung, hA, hB⟩ := hgate.2.2.1
   exact ⟨Ctop₂, Kr2, Kr1, Kcap, hsolve, hrung,

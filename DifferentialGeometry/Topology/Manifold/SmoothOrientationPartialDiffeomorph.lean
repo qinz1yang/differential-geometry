@@ -20,7 +20,7 @@ def standardOrientation {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
     (NormedSpace.fromTangentSpace x).symm.toLinearEquiv).orientation
 
 def reindexManifoldOrientationBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {H M' : Type*} [TopologicalSpace H]
+    {H M' : Type*} [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [TopologicalSpace M'] [ChartedSpace H M']
     [IsManifold I ∞ M'] {n m : ℕ} (e : Fin n ≃ Fin m)
     (o : _root_.DifferentialGeometry.ManifoldOrientation I M' n) :

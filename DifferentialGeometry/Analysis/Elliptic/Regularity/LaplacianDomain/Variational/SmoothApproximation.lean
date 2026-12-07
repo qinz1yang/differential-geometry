@@ -100,6 +100,7 @@ private lemma chartPullback_pouScalar_eq_chartPushed
   rw [chartPullback_apply_of_mem (I := I) α _ hy]
   rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem smooth_principal_identity
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -447,6 +448,7 @@ private lemma integrable_density_pull_mul_test
   · rw [MeasureTheory.integrable_indicator_iff h_chartTarget_meas]
     rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem smooth_variational_identity
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -647,6 +649,7 @@ private lemma tendsto_inner_integral
   have h_comp := h_pair_tendsto.comp h_input_tendsto
   exact h_comp.congr' (Filter.Eventually.of_forall fun _ ↦ rfl)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomain_variational_identity_smooth_case
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)

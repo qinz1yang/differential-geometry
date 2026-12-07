@@ -227,7 +227,7 @@ def SpatialNeck.transport' {gm : SmoothRiemannianMetric Topology.Manifold.ThreeS
       (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)).mono
       (subset_refl _) le_rfl (by linarith)
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace P] in
 theorem SpatialNeck.exists_transport_of_local_comparisons
     {gm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}

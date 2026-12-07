@@ -97,7 +97,7 @@ theorem exists_cutoff_eq_one_on_cthickening_tsupport
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoff_mul_fChart_memLp_two
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -386,8 +386,9 @@ private theorem diffQuot_eq_on_tsupport_of_eq_on_cthickening {d : ℕ}
   rw [hfg _ (shift_mem_cthickening_tsupport η k h x hx),
     hfg x (Metric.self_subset_cthickening _ hx)]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_diffQuot_weakPartial_energy_le
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     (B : SmoothEllipticBilinearForm

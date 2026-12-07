@@ -70,7 +70,7 @@ def HasUniformPullbackMetricBounds
 
 structure ConvergentMetricChain
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H (M j)]
-    [∀ j, IsManifold I ∞ (M j)] [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)]
+    [∀ j, IsManifold I ∞ (M j)] [∀ j, T2Space (M j)]
     (b : ∀ j, M j)
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j)) where
@@ -93,11 +93,6 @@ structure ConvergentMetricChain
     (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n))
   derivativesConverge : ∀ ε : ℝ, 0 < ε → ∀ p : ℕ, ∃ n₀ : ℕ,
     ∀ n : ℕ, n₀ ≤ n →
-      letI : SigmaCompactSpace
-          (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n)) :=
-        isSigmaCompact_iff_sigmaCompactSpace.mp
-          (Geometry.isSigmaCompact_of_isOpen I
-            (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n)).isOpen)
       ∀ l q : ℕ, q ≤ p →
         ∀ x : ballOpen b (fun s => (2 : ℝ) ^ s) (start + n),
           metricDerivNorm (I := I) q
@@ -199,7 +194,7 @@ private theorem tailBall_mem
 
 def HasUniformMetricChainBounds
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H (M j)]
-    [∀ j, IsManifold I ∞ (M j)] [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)]
+    [∀ j, IsManifold I ∞ (M j)] [∀ j, T2Space (M j)]
     (b : ∀ j, M j)
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j))

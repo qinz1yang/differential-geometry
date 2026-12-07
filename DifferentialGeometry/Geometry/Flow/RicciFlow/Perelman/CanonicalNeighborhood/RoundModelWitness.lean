@@ -37,6 +37,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
+omit [SigmaCompactSpace M] in
 theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     [CompactSpace M] [ConnectedSpace M]
     (hcurv : ∀ (z : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),

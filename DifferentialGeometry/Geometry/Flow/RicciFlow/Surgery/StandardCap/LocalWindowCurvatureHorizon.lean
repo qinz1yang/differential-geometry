@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowMetricGeometry
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 public section
 

@@ -39,6 +39,7 @@ noncomputable instance instContinuousConstSMulDeckGroup (D : RoundSphereQuotient
     ContinuousConstSMul D.Γ (sphere (0 : E) 1) where
   continuous_const_smul γ := (sphereDiffeo (n := n) (D.ρ γ)).contMDiff.continuous
 
+omit [NeZero n] in
 theorem proj_eq_iff_mem_orbit (D : RoundSphereQuotient E n)
     {e₁ e₂ : sphere (0 : E) 1} :
     D.proj e₁ = D.proj e₂ ↔ e₁ ∈ MulAction.orbit D.Γ e₂ := by
@@ -52,6 +53,7 @@ theorem proj_eq_iff_mem_orbit (D : RoundSphereQuotient E n)
     rw [← hγ]
     exact D.proj_smul γ e₂
 
+omit [NeZero n] in
 theorem exists_nhds_smul_disjoint (D : RoundSphereQuotient E n)
     (e : sphere (0 : E) 1) :
     ∃ U ∈ 𝓝 e, ∀ γ : D.Γ, ((γ • ·) '' U ∩ U).Nonempty → γ = 1 := by
@@ -90,6 +92,7 @@ theorem exists_nhds_smul_disjoint (D : RoundSphereQuotient E n)
   have hzW : z ∈ W γ := Set.mem_iInter.mp hzU γ
   exact (Set.disjoint_left.mp (hWdisj γ hne)) ⟨y, hyW, hyz⟩ hzW
 
+omit [NeZero n] in
 theorem isOpen_of_isOpen_preimage_proj (D : RoundSphereQuotient E n) {s : Set D.Q}
     (hs : IsOpen (D.proj ⁻¹' s)) : IsOpen s := by
   rw [isOpen_iff_mem_nhds]
@@ -110,16 +113,19 @@ theorem isOpen_of_isOpen_preimage_proj (D : RoundSphereQuotient E n) {s : Set D.
   rw [S.toSphere_proj r] at hr
   exact hr
 
+omit [NeZero n] in
 theorem isQuotientMap_proj (D : RoundSphereQuotient E n) : Topology.IsQuotientMap D.proj :=
   ⟨Topology.isCoinducing_iff.mpr fun s =>
     ⟨fun hs => D.isOpen_of_isOpen_preimage_proj (s := s) hs, fun hs =>
       hs.preimage D.proj_smooth.continuous⟩, D.proj_surjective⟩
 
+omit [NeZero n] in
 theorem isQuotientCoveringMap_proj (D : RoundSphereQuotient E n) :
     IsQuotientCoveringMap D.proj D.Γ :=
   IsQuotientCoveringMap.mk D.isQuotientMap_proj (instContinuousConstSMulDeckGroup D)
     (fun {_ _} => D.proj_eq_iff_mem_orbit) D.exists_nhds_smul_disjoint
 
+omit [NeZero n] in
 theorem isCoveringMap_proj (D : RoundSphereQuotient E n) : IsCoveringMap D.proj :=
   D.isQuotientCoveringMap_proj.isCoveringMap
 
@@ -151,6 +157,7 @@ noncomputable def fundamentalGroupEquivDeckGroup (D : RoundSphereQuotient E n) (
     ⟨(D.sectionAt x₀).toSphere ⟨x₀, (D.sectionAt x₀).mem_baseNeighborhood⟩,
       (D.sectionAt x₀).toSphere_proj _⟩).trans (MulEquiv.inv' D.Γ).symm).symm
 
+omit [NeZero n] in
 theorem subsingleton_deckGroup_iff_subsingleton_fundamentalGroup
     (D : RoundSphereQuotient E n) (x₀ : D.Q) (hn : 1 < n) :
     Subsingleton D.Γ ↔ Subsingleton (FundamentalGroup D.Q x₀) := by

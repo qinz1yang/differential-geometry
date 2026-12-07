@@ -32,7 +32,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 structure TensorChartBilinearH1ComplData
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (_P₀ : TensorCompIdx (E := E) r s) where
   toChartData : ChartBilinearH1ComplData (I := I) (M := M) g α
@@ -59,25 +58,25 @@ def weakPartial {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     Fin (Module.finrank ℝ E) → EuclN → ℝ :=
   D.toChartData.weakPartial
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 @[simp] lemma u_chart_eq {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀) :
     D.uChart = D.toChartData.uChart := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 @[simp] lemma f_chart_eq {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀) :
     D.fChart = D.toChartData.fChart := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 @[simp] lemma weak_partial_eq {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀) :
     D.weakPartial = D.toChartData.weakPartial := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 lemma u_chart_memLp_weighted {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀) :
@@ -86,7 +85,7 @@ lemma u_chart_memLp_weighted {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : 
         (chartTargetEuclid (I := I) (M := M) α)) :=
   D.toChartData.u_chart_memLp_weighted
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 lemma f_chart_memLp_weighted {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀) :
@@ -95,7 +94,7 @@ lemma f_chart_memLp_weighted {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : 
         (chartTargetEuclid (I := I) (M := M) α)) :=
   D.toChartData.f_chart_memLp_weighted
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 lemma weak_partial_locally_memLp {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {α : M} {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
@@ -104,7 +103,7 @@ lemma weak_partial_locally_memLp {g : SmoothRiemannianMetric I M} {r s : ℕ}
     MemLp (D.weakPartial i) 2 ((volume : Measure EuclN).restrict K) :=
   D.toChartData.weak_partial_locally_memLp i K hK hK_in
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 lemma weak_partial_isWeakPartial {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {α : M} {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
@@ -114,7 +113,7 @@ lemma weak_partial_isWeakPartial {g : SmoothRiemannianMetric I M} {r s : ℕ}
       (chartTargetEuclid (I := I) (M := M) α) :=
   D.toChartData.weak_partial_isWeakPartial i
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 lemma memLp_volume_restrict_u_chart {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {α : M} {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
@@ -124,7 +123,7 @@ lemma memLp_volume_restrict_u_chart {g : SmoothRiemannianMetric I M} {r s : ℕ}
   memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     D.u_chart_memLp_weighted hK_compact hK_meas hK_in
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 lemma memLp_volume_restrict_f_chart {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {α : M} {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
@@ -138,7 +137,6 @@ end TensorChartBilinearH1ComplData
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_chart_bilinear_identity_h1Compl
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)

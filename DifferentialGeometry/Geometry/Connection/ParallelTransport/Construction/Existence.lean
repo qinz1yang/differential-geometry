@@ -249,7 +249,7 @@ theorem parallel_global_extension [I.Boundaryless]
   exact IsParallelChart.unique_of_initial hY_par hV'_par hK_Ioo ht₀
     (hY_initial.trans hV'_initial.symm)
 
-structure ParallelTransportSegment [I.Boundaryless]
+structure ParallelTransportSegment
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (a b t₀ : ℝ) : Prop where
   interval_nonempty : a ≤ b
   initial_mem : t₀ ∈ Set.Ioo a b

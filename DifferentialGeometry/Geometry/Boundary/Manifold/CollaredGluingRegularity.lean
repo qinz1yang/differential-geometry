@@ -66,28 +66,34 @@ def IsSmoothGluing (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   G.CollarOpenEmbedding ∧ G.AttachingSmooth
 
+omit [Finite ι] in
 theorem collarLeftOpen_apply (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × Ico (0 : ℝ) (G.ε i)) :
     G.collarLeftOpen i p = G.collarLeft i (p.1, icoToIcc p.2) := rfl
 
+omit [Finite ι] in
 theorem collarRightOpen_apply (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.right i).carrier × Ico (0 : ℝ) (G.ε i)) :
     G.collarRightOpen i p = G.collarRight i (p.1, icoToIcc p.2) := rfl
 
+omit [Finite ι] in
 theorem isOpen_range_collarLeftOpen (G : CollaredGluing I X ι)
     (h : G.CollarOpenEmbedding) (i : ι) : IsOpen (range (G.collarLeftOpen i)) :=
   (h.1 i).isOpen_range
 
+omit [Finite ι] in
 theorem isOpen_range_collarRightOpen (G : CollaredGluing I X ι)
     (h : G.CollarOpenEmbedding) (i : ι) : IsOpen (range (G.collarRightOpen i)) :=
   (h.2 i).isOpen_range
 
+omit [Finite ι] in
 theorem attachingExtend_apply_of_mem (G : CollaredGluing I X ι) {i : ι}
     {y : BoundaryManifold I X} (h : (y : X) ∈ (G.left i).carrier) :
     (G.attachingExtend i y : X) = ((G.attaching i) ⟨(y : X), h⟩ : X) := by
   rw [attachingExtend]
   simp only [dite_eq_left h]
 
+omit [Finite ι] in
 theorem attachingExtend_apply_of_notMem (G : CollaredGluing I X ι) {i : ι}
     {y : BoundaryManifold I X} (h : (y : X) ∉ (G.left i).carrier) :
     (G.attachingExtend i y : X) = (y : X) := by

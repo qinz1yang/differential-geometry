@@ -66,7 +66,7 @@ theorem exists_orientation_map_comp
   · rw [Orientation.map_trans, ho₁, ho₂]
 
 theorem exists_orientation_map_of_preservesOrientation
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N]
+    [IsManifold I ∞ M] [IsManifold J ∞ N]
     (e : M ≃ₘ⟮I, J⟯ N) {oM : ManifoldOrientation I M 3} {oN : ManifoldOrientation J N 3}
     (he : e.preservesOrientation oM oN) (x : M) :
     ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace J (e x),

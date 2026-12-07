@@ -339,6 +339,7 @@ theorem scaledRadialCutoffDeriv_support (ξ x : E) {ε ρ : ℝ}
     exact hne (by simp [scaledRadialCutoffDeriv,
       deriv_eq_zero_of_cutoff (monotonicityCutoff_cutoff hε) ht])
 
+omit [BorelSpace E] in
 theorem isStationary.integral_tangentialDivergence_eq_zero {V : Varifold n U}
     (hV : V.isStationary) {X : E → E}
     (hX : ContDiff ℝ 1 X) (hcompact : HasCompactSupport X)
@@ -347,6 +348,7 @@ theorem isStationary.integral_tangentialDivergence_eq_zero {V : Varifold n U}
   have h := (V.isStationary_iff).mp hV X hX hcompact hsupport
   simpa only [firstVariation] using h
 
+omit [BorelSpace E] in
 theorem integral_squaredRadial_tangential_eq_zero {V : Varifold n U}
     (hV : V.isStationary) (ξ : E)
     {η η' : ℝ → ℝ} (hη : ContDiff ℝ 1 η)
@@ -365,6 +367,7 @@ theorem integral_squaredRadial_tangential_eq_zero {V : Varifold n U}
   exact isStationary.integral_tangentialDivergence_eq_zero hV
     (contDiff_squaredRadialVectorField ξ hη) hcompact hsupport
 
+omit [BorelSpace E] in
 theorem integral_squaredRadial_eq_zero_of_cutoff {V : Varifold n U}
     (hV : V.isStationary) (ξ : E)
     {R : ℝ} (hR : 0 ≤ R) (hball : closedBall ξ R ⊆ U)
@@ -385,6 +388,7 @@ def hasGeneralizedMeanCurvatureIn (V : Varifold n U) (W : Set E) (H : E → E) :
     ∀ X : TestVectorField (E := E) W,
       V.firstVariation X = -V.meanCurvaturePairing X H
 
+omit [BorelSpace E] in
 theorem hasGeneralizedMeanCurvature_zero_iff (V : Varifold n U) :
     V.hasGeneralizedMeanCurvatureIn U 0 ↔ V.isStationary := by
   constructor

@@ -201,10 +201,12 @@ def sum (oM : ManifoldOrientation I M n) (oN : ManifoldOrientation I M' n) :
             tangentChartEquiv_sum_inr p₀' x₀' hx hx']
           exact hlc w hw
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem sum_orientation_inl (oM : ManifoldOrientation I M n)
     (oN : ManifoldOrientation I M' n) (x : M) :
     (sum oM oN).orientation (Sum.inl x) = oM.orientation x := rfl
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem sum_orientation_inr (oM : ManifoldOrientation I M n)
     (oN : ManifoldOrientation I M' n) (y : M') :
     (sum oM oN).orientation (Sum.inr y) = oN.orientation y := rfl

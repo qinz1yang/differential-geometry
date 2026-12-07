@@ -65,6 +65,7 @@ def map
     · intro i
       exact (he.comp_contMDiffOn (hs.contMDiffOn i)).congr fun y hy => rfl
 
+omit [ContMDiffVectorBundle n F₁ V₁ I] [ContMDiffVectorBundle n F₂ V₂ I] [VectorBundle 𝕜 F₁ V₁] [VectorBundle 𝕜 F₂ V₂] in
 @[simp]
 theorem map_fiber
     (S : ContMDiffVectorSubbundle (I := I) (F := F₁) (V := V₁) (n := n))
@@ -76,6 +77,7 @@ theorem map_fiber
     (map S e he).fiber x = Submodule.map (e x).toLinearMap (S.fiber x) :=
   rfl
 
+omit [ContMDiffVectorBundle n F₁ V₁ I] [ContMDiffVectorBundle n F₂ V₂ I] [VectorBundle 𝕜 F₁ V₁] [VectorBundle 𝕜 F₂ V₂] in
 @[simp]
 theorem map_rank
     (S : ContMDiffVectorSubbundle (I := I) (F := F₁) (V := V₁) (n := n))

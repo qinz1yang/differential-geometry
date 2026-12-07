@@ -174,7 +174,7 @@ theorem nonempty_terminalSurfaceProduct_transContinuousLinearEquiv_iff
   ⟨fun ⟨P⟩ => ⟨P.ofTransContinuousLinearEquiv e⟩,
     fun ⟨P⟩ => ⟨P.transContinuousLinearEquiv e⟩⟩
 
-omit [CompleteSpace E] [FiniteDimensional ℝ E] in
+omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace N] [ConnectedSpace N] in
 theorem nonempty_terminalSurfaceProduct_of_morseModel_hasCurvatureSurfaceProductSplitting
     (e : E ≃L[ℝ] MorseModel 3) (g : SmoothRiemannianMetric I N)
     (hS : DifferentialGeometry.Geometry.Curvature.DimensionThree.HasCurvatureSurfaceProductSplitting
@@ -188,7 +188,7 @@ theorem nonempty_terminalSurfaceProduct_of_morseModel_hasCurvatureSurfaceProduct
 theorem nonempty_terminalSurfaceProduct_euclideanSpace_of_morseModelSurfaceProductSplitting
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [I.Boundaryless]
     {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
+    [T2Space N]
     [LocallyPathConnectedSpace N] [SemilocallySimplyConnectedSpace N] [Nonempty N]
     (g : SmoothRiemannianMetric I N)
     (hS : DifferentialGeometry.Geometry.Curvature.DimensionThree.HasCurvatureSurfaceProductSplitting

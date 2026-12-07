@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 structure SmoothMetricLimit
-    (g_fam : ℝ → SmoothRiemannianMetric I M) (α omega : ℝ) (hαomega : α < omega) where
+    (g_fam : ℝ → SmoothRiemannianMetric I M) (α omega : ℝ) where
   limitMetric : SmoothRiemannianMetric I M
   tendsto_left :
     ∀ (x₀ x : M) (i j : Fin (Module.finrank ℝ E)),
@@ -321,7 +321,7 @@ theorem ricci_flow_extends_construction
         ((-2 : ℝ) *
           DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_fam t) x v w)
         (Set.Ici α) t)
-    (limit : SmoothMetricLimit (I := I) g_fam α omega hαomega)
+    (limit : SmoothMetricLimit (I := I) g_fam α omega)
     (glue : ∀ (r : ℝ → SmoothRiemannianMetric I M) (T : ℝ),
       r 0 = limit.limitMetric → 0 < T →
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),

@@ -100,7 +100,7 @@ theorem rfs_plateau_upper_comparison_of_diskCompetitorMinimizer_and_firstVariati
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (V : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
+    (V : TransportedAreaFirstVariation W t₀ u Phi hid) :
     let Vv := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *

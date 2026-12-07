@@ -90,7 +90,7 @@ private def verticalOrbit (q : M × DifferentialGeometry.RicciFlow.Surgery.Topol
     (s : ℝ) : M × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle :=
   (q.1, q.2 + (s : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem coverVerticalUnit_eq_orbit_derivative (A : QuotientProductAtlas I M)
     (lambda : ℝ) (p : M × ℝ) :
     letI := A.charts
@@ -200,6 +200,7 @@ theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)
 section QuotientVertical
 variable (A : QuotientProductAtlas I M)
 
+omit [IsManifold I ∞ M] in
 theorem coverVerticalUnit_lift_independent (lambda : ℝ)
     (p p' : M × ℝ) (hpp' : productCoverProjection p = productCoverProjection p') :
     letI := A.charts
@@ -220,6 +221,7 @@ theorem coverVerticalUnit_lift_independent (lambda : ℝ)
       (0, (lambda⁻¹ : ℝ))
   rw [coverVerticalUnit_eq_orbit_derivative, coverVerticalUnit_eq_orbit_derivative, hpp']
 
+omit [IsManifold I ∞ M] in
 theorem exists_quotientVerticalUnit (lambda : ℝ) :
     letI := A.charts
     letI := A.smoothManifold
@@ -243,6 +245,7 @@ def quotientVerticalUnit (lambda : ℝ) :
     ∀ q : M × Surgery.Topology.Circle, TangentSpace (I.prod 𝓘(ℝ, ℝ)) q :=
   (exists_quotientVerticalUnit A lambda).choose
 
+omit [IsManifold I ∞ M] in
 theorem quotientVerticalUnit_cover (lambda : ℝ) (p : M × ℝ) :
     letI := A.charts
     letI := A.smoothManifold

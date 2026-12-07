@@ -100,6 +100,7 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Top
   {d : ℕ → ℝ}
 
 
+omit [SigmaCompactSpace W] in
 theorem tendsto_source_distance_zero_of_rescaled_distance_zero
     (H : FiniteHorn g) (ray : EndRay H.endpoint) {R : ℝ} (hR : 0 < R)
     (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))

@@ -1475,6 +1475,7 @@ theorem isVarifoldOf.exists_aemeasurable_toMeasure_eq_map {V : Varifold n U} {M 
   obtain ⟨-, -, P, hPm, hPt, hVM⟩ := hV
   exact ⟨P, by rw [hw]; exact hPm, hPt, by rw [hw]; exact hVM⟩
 
+omit [BorelSpace E] in
 private theorem exists_measurableEmbedding_graph {V : Varifold n U} {P : E → Grassmannian n E}
     (hP : AEMeasurable P V.weight) (hVP : V.toMeasure = V.weight.map (fun x ↦ (x, P x))) :
     ∃ Q : E → Grassmannian n E, P =ᵐ[V.weight] Q ∧
@@ -1494,6 +1495,7 @@ private theorem exists_measurableEmbedding_graph {V : Varifold n U} {P : E → G
   · rw [hVP]
     exact Measure.map_congr (hP.ae_eq_mk.mono fun x hx ↦ by simp only [hx])
 
+omit [BorelSpace E] in
 theorem setIntegral_toMeasure_eq_of_eq_map {V : Varifold n U} {P : E → Grassmannian n E}
     (hP : AEMeasurable P V.weight) (hVP : V.toMeasure = V.weight.map (fun x ↦ (x, P x)))
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (g : E × Grassmannian n E → F)
@@ -1507,6 +1509,7 @@ theorem setIntegral_toMeasure_eq_of_eq_map {V : Varifold n U} {P : E → Grassma
   rw [hmap, hφ.setIntegral_map, hpre]
   exact setIntegral_congr_ae hA (hPQ.mono fun x hx _ ↦ by simp only [hx])
 
+omit [BorelSpace E] in
 theorem integral_toMeasure_eq_of_eq_map {V : Varifold n U} {P : E → Grassmannian n E}
     (hP : AEMeasurable P V.weight) (hVP : V.toMeasure = V.weight.map (fun x ↦ (x, P x)))
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (g : E × Grassmannian n E → F) :
@@ -1514,6 +1517,7 @@ theorem integral_toMeasure_eq_of_eq_map {V : Varifold n U} {P : E → Grassmanni
   have h := setIntegral_toMeasure_eq_of_eq_map hP hVP g MeasurableSet.univ
   rwa [univ_prod_univ, Measure.restrict_univ, Measure.restrict_univ] at h
 
+omit [BorelSpace E] in
 theorem integrableOn_toMeasure_iff_of_eq_map {V : Varifold n U} {P : E → Grassmannian n E}
     (hP : AEMeasurable P V.weight) (hVP : V.toMeasure = V.weight.map (fun x ↦ (x, P x)))
     {F : Type*} [NormedAddCommGroup F] (g : E × Grassmannian n E → F) (A : Set E) :
@@ -1527,6 +1531,7 @@ theorem integrableOn_toMeasure_iff_of_eq_map {V : Varifold n U} {P : E → Grass
   exact integrableOn_congr_fun_ae (ae_restrict_of_ae (hPQ.mono fun x hx ↦ by
     simp only [Function.comp_apply, hx]))
 
+omit [BorelSpace E] in
 theorem setLIntegral_toMeasure_eq_of_eq_map {V : Varifold n U} {P : E → Grassmannian n E}
     (hP : AEMeasurable P V.weight) (hVP : V.toMeasure = V.weight.map (fun x ↦ (x, P x)))
     (g : E × Grassmannian n E → ℝ≥0∞) (A : Set E) :

@@ -40,7 +40,7 @@ def isRelCompactOpenIn (W U : Set E) : Prop :=
 
 @[ext]
 structure Varifold (n : ℕ) {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (U : Set E) where
+    [FiniteDimensional ℝ E] [MeasurableSpace E] (U : Set E) where
   isOpen_domain : IsOpen U
   toMeasure : Measure (E × Grassmannian n E)
   supported : toMeasure (Uᶜ ×ˢ (Set.univ : Set (Grassmannian n E))) = 0
@@ -116,6 +116,7 @@ def weight (V : Varifold n U) : Measure E :=
 def massOn (V : Varifold n U) (A : Set E) : ℝ≥0∞ :=
   V.weight A
 
+omit [BorelSpace E] in
 theorem weight_apply (V : Varifold n U) {A : Set E} (hA : MeasurableSet A) :
     V.weight A = V.toMeasure (A ×ˢ (Set.univ : Set (Grassmannian n E))) := by
   rw [weight, MeasureTheory.Measure.map_apply measurable_fst hA]

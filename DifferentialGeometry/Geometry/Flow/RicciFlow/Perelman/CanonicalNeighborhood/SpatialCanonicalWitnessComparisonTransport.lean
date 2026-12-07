@@ -39,6 +39,7 @@ private theorem two_le_ceil_inv_two_mul {alpha : ℝ} (ha : 0 < alpha)
   have h2 : 1 < ⌈(2 * alpha)⁻¹⌉₊ := Nat.lt_ceil.mpr (by exact_mod_cast h1)
   omega
 
+omit [SigmaCompactSpace P] in
 theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : ℝ} {p : P}
     (nk : SpatialNeck g (neckModelTolerance alpha) p) (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (U : TopologicalSpace.Opens P)
@@ -108,6 +109,7 @@ theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : �
   exact nk.exists_transport_of_local_comparisons hc F hcmp ha hsmall ht.le le_rfl le_rfl rfl
     hout hUF
 
+omit [SigmaCompactSpace P] in
 theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     {alpha eps rho R margin : ℝ} {x : P} {W : Set P} (L : SpatialLocalCap g eps x W)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
@@ -159,6 +161,7 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   rw [L.pushforward_tube F (hWU.trans hUF) hWc chain]
   exact hd
 
+omit [SigmaCompactSpace P] in
 theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
     {alpha eps C rho R margin : ℝ} {x : P} {W : Set P}
     (A : SpatialCanonicalAlternative g eps C x W)

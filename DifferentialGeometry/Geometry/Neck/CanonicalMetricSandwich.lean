@@ -60,7 +60,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.map_strict_ball_
   exact ⟨margin, hm, by nlinarith, hcapture, hmap⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.map_strict_ball_sandwich
-    [SigmaCompactSpace N]
     {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {V : Set N} {times : Set ℝ}
     {order : ℕ} {eps s : ℝ} (cmp : Geometry.Metric.Comparison.MetricComparisonOn h g F V times order eps)

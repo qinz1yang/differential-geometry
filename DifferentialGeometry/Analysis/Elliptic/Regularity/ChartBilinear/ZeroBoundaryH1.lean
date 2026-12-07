@@ -216,7 +216,7 @@ private lemma tendsto_setIntegral_mul_of_eLpNorm_tendsto_zero_l2
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma uChart_memLp_volume_restrict_compact
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K : Set EuclN} (hK_compact : IsCompact K)
@@ -228,7 +228,7 @@ private lemma uChart_memLp_volume_restrict_compact
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma fChart_memLp_volume_restrict_compact
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K : Set EuclN} (hK_compact : IsCompact K)
@@ -240,7 +240,7 @@ private lemma fChart_memLp_volume_restrict_compact
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN}
@@ -354,7 +354,7 @@ private lemma chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_bilinear_identity_of_weak_partial
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)

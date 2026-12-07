@@ -210,6 +210,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     negDensityLaplacianPullback (I := I) g hf α y = 0 :=
   Set.indicator_of_notMem hy _
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_pulled_smooth_weak_solution_of_chartIdentity
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

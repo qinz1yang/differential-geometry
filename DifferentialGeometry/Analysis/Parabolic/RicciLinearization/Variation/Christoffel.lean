@@ -34,7 +34,7 @@ instance : Add (ChartMetricPerturbation E) :=
         simp only [ChartMetricPerturbation.symmetric h₁ i j y, ChartMetricPerturbation.symmetric h₂ i j y]
       contDiff := fun i j => (h₁.contDiff i j).add (h₂.contDiff i j) }⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 @[simp] protected lemma add_apply (h₁ h₂ : ChartMetricPerturbation E)
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
     (h₁ + h₂) i j y = h₁ i j y + h₂ i j y := rfl
@@ -46,7 +46,7 @@ instance : SMul ℝ (ChartMetricPerturbation E) :=
         simp only [ChartMetricPerturbation.symmetric h i j y]
       contDiff := fun i j => (h.contDiff i j).const_smul c }⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 @[simp] protected lemma smul_apply (c : ℝ) (h : ChartMetricPerturbation E)
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
     (c • h) i j y = c • h i j y := rfl

@@ -131,6 +131,7 @@ variable {ι : Type v} [Finite ι]
 
 namespace CollaredGluing
 
+omit [Finite ι] in
 theorem rel_collarRight_attaching [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (z : ↥(G.left i).carrier) :
     (G.toBoundaryGluing).rel

@@ -202,7 +202,7 @@ theorem exists_isVariationalFlowProjection_one_of_contDiffOn_two
     (hf_C2 : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E))) :
     ∃ (T : ℝ) (ρ : ℝ≥0) (_hT : 0 < T) (_hρ : 0 < (ρ : ℝ))
       (Y : E × ℝ → (E →L[ℝ] E)),
-      IsVariationalFlowProjection hΦ T ρ Y 1 := by
+      IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y 1 := by
   classical
   obtain ⟨R_aug, ε_aug, hR_aug_pos, hε_aug_pos, aΦ, T_final, ρ_finalN,
       hT_final_pos, hρ_final_pos, haΦ, h_Y_smooth⟩ :=

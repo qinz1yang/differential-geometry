@@ -41,7 +41,7 @@ def tangentChartEquiv (p x : M)
     TangentSpace I x ≃ₗ[ℝ] E :=
   (trivializationAt E (TangentSpace I) p).linearEquivAt ℝ x hx
 
-structure ManifoldOrientation (n : ℕ) [FiniteDimensional ℝ E] where
+structure ManifoldOrientation (n : ℕ) where
   dimension_eq : Module.finrank ℝ E = n
   orientation : (x : M) → Orientation ℝ (TangentSpace I x) (Fin n)
   locally_constant : ∀ p x : M,
@@ -56,6 +56,7 @@ namespace ManifoldOrientation
 
 variable {I M} {n : ℕ} [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 @[ext]
 theorem ext {o₁ o₂ : ManifoldOrientation I M n}
     (h : ∀ x, o₁.orientation x = o₂.orientation x) : o₁ = o₂ := by
@@ -77,10 +78,12 @@ def opposite (o : ManifoldOrientation I M n) : ManifoldOrientation I M n where
     refine ⟨U, hUopen, hxU, hU, fun y hy ↦ ?_⟩
     simpa only [Orientation.map_neg] using congrArg Neg.neg (h y hy)
 
+omit [FiniteDimensional ℝ E] in
 @[simp]
 theorem opposite_orientation (o : ManifoldOrientation I M n) (x : M) :
     o.opposite.orientation x = -o.orientation x := rfl
 
+omit [FiniteDimensional ℝ E] in
 @[simp]
 theorem opposite_opposite (o : ManifoldOrientation I M n) :
     o.opposite.opposite = o := by
@@ -88,6 +91,7 @@ theorem opposite_opposite (o : ManifoldOrientation I M n) :
   intro x
   exact neg_neg (o.orientation x)
 
+omit [FiniteDimensional ℝ E] in
 theorem eq_of_eq_at [PreconnectedSpace M] {n : ℕ}
     (o₁ o₂ : ManifoldOrientation I M n) (x₀ : M)
     (h₀ : o₁.orientation x₀ = o₂.orientation x₀) : o₁ = o₂ := by
@@ -208,6 +212,7 @@ def restrictOpen (o : ManifoldOrientation I M n) (U : TopologicalSpace.Opens M) 
       tangentChartEquiv_restrictOpen U p x hx hxM]
     exact hV y.1 hy
 
+omit [FiniteDimensional ℝ E] in
 @[simp]
 theorem restrictOpen_orientation (o : ManifoldOrientation I M n) (U : TopologicalSpace.Opens M)
     (x : U) : (o.restrictOpen U).orientation x = o.orientation x.1 := rfl
@@ -271,12 +276,14 @@ private theorem mfderivLinearEquiv_trans (f : M ≃ₘ⟮I, J⟯ N)
   exact mfderiv_comp_apply x (g.mdifferentiable (by simp) (f x))
     (f.mdifferentiable (by simp) x) v
 
+omit [FiniteDimensional ℝ E] in
 theorem preservesOrientation_refl (o : ManifoldOrientation I M n) :
     (Diffeomorph.refl I M ∞).preservesOrientation o o := by
   intro x
   erw [mfderivLinearEquiv_refl, Orientation.map_refl]
   rfl
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
 theorem preservesOrientation_trans {f : M ≃ₘ⟮I, J⟯ N} {g : N ≃ₘ⟮J, K⟯ P}
     {oM : ManifoldOrientation I M n} {oN : ManifoldOrientation J N n}
     {oP : ManifoldOrientation K P n}
@@ -286,6 +293,7 @@ theorem preservesOrientation_trans {f : M ≃ₘ⟮I, J⟯ N} {g : N ≃ₘ⟮J,
   erw [mfderivLinearEquiv_trans, orientation_map_trans, hf x, hg (f x)]
   rfl
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem preservesOrientation_symm {f : M ≃ₘ⟮I, J⟯ N}
     {oM : ManifoldOrientation I M n} {oN : ManifoldOrientation J N n}
     (hf : f.preservesOrientation oM oN) : f.symm.preservesOrientation oN oM := by
@@ -301,6 +309,7 @@ theorem preservesOrientation_symm {f : M ≃ₘ⟮I, J⟯ N}
   congr 1
   exact f.apply_symm_apply y
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem preservesOrientation_opposite {f : M ≃ₘ⟮I, J⟯ N}
     {oM : ManifoldOrientation I M n} {oN : ManifoldOrientation J N n}
     (hf : f.preservesOrientation oM oN) :
@@ -416,7 +425,7 @@ theorem exists_manifoldOrientation_of_compatibleOrientation
     rw [hmapy, hmapx]
 
 theorem isCompatibleOrientation_of_manifoldOrientation
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ}
     (o : ManifoldOrientation I M n) :

@@ -198,6 +198,7 @@ theorem rfs_flat_polygon_bounds_of_frontier (g : SmoothRiemannianMetric I Q)
     refine ⟨?_, ?_, hramp_len lambda hlambda hlambda_one, hramp_curv lambda hlambda hlambda_one⟩
     · exact initialRamp_smoothOn (I := I) hcd
     · exact initialRamp_isRampOn (I := I) g hlambda (flatPolygonLoop g P N γ hcd)
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem prepared_family_flow_of_extinction_frontiers (B : RicciBackground (I := I) (M := Q) D a b)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
@@ -255,6 +256,7 @@ theorem preparedFamilyInitialBoundsFront_of_length_curvatureFront
     (h lambda hlambda hlambda_one prepared hsmooth p).1,
     (h lambda hlambda hlambda_one prepared hsmooth p).2⟩
 
+omit [SigmaCompactSpace Q] [hBoundary : I.Boundaryless] in
 theorem ramp_family_deformation_of_extinction_frontiers (B : RicciBackground (I := I) (M := Q) D a b)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2))

@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
@@ -95,6 +97,7 @@ theorem exists_forward_iteration_depth
             rw [pow_succ]
             field_simp [hχ_ne]
 
+omit [NeZero d] in
 theorem supersolution_integrableOn_ball_one_rpow
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ} {p : ℝ}

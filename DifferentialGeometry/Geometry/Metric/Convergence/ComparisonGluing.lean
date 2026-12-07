@@ -22,6 +22,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [T2Space N] [SigmaCompactSpace N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.jet_eq_on_overlap
     {h₁ h₂ : ℝ → SmoothRiemannianMetric J N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
@@ -48,6 +49,7 @@ theorem MetricComparisonOn.jet_eq_on_overlap
     filter_upwards [Ioo_mem_nhds ht.1 ht.2] with r hr
     exact ih r hr y hy v
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.glue
     {h₁ h₂ : ℝ → SmoothRiemannianMetric J N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
@@ -109,6 +111,7 @@ theorem MetricComparisonOn.glue
     · exact C₁.close p q hpq t ⟨ht.1, htc.trans hcs.le⟩ y hy
     · exact C₂.close p q hpq t ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩ y hy
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.congr_reference
     {h h' : ℝ → SmoothRiemannianMetric J N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M}

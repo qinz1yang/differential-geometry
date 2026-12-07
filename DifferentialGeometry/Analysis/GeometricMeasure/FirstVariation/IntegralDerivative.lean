@@ -24,6 +24,7 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {U : Set E}
 
 
+omit [BorelSpace E] in
 theorem setIntegral_tangentialDivergence_eq_firstVariation
     (V : Varifold n U) (X : E → E)
     (K : Set (E)) (hsupport : tsupport X ⊆ K) :
@@ -169,6 +170,7 @@ theorem imageMap_preimage_cylinder_id_add_smul
     exact hx (heq.symm ▸ hz)
 
 
+omit [BorelSpace E] in
 theorem pushforwardMeasure_cylinder_toReal_eq_integral
     (V : Varifold n U) (X : E → E)
     (K : Set (E)) (hK : MeasurableSet K) (hsupport : tsupport X ⊆ K)

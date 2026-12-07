@@ -176,12 +176,12 @@ theorem exists_low_regularity_solution_of_uniform_bounds
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ),
         ∀ {T : ℝ} (hT : 0 < T)
           (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize)
-          (hT1 : T ≤ 1),
+          (_ : T ≤ 1),
           ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
             (gforce : timeL2
               (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
             IsBackgroundLowRegularitySolution (I := I) (M := M) g gBase K
-              (hK.bounds g hEq hjet) hT hT1 u gforce := by
+              (hK.bounds g hEq hjet) hT u gforce := by
   refine ⟨lowRegularityTimeHorizon_pos K.top_nonneg K.base_nonneg K.slope_nonneg
     K.zero_nonneg K.outer_pos K.realize_pos, ?_⟩
   intro g hEq hjet T hT hTτ hT1
@@ -198,14 +198,14 @@ theorem exists_low_regularity_solution_of_uniform_caps
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ),
         ∀ {T : ℝ} (hT : 0 < T)
           (_ : T ≤ lowRegularityTimeHorizon U.top U.base U.slope U.zeroBd U.outer U.realize)
-          (hT1 : T ≤ 1),
+          (_ : T ≤ 1),
           ∃ (K : LowRegularityBoundParameters)
             (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gBase K)
             (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
             (gforce : timeL2
               (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
             IsLowRegularityBoundCap K U ∧
-              IsBackgroundLowRegularitySolution (I := I) (M := M) g gBase K hK hT hT1 u gforce := by
+              IsBackgroundLowRegularitySolution (I := I) (M := M) g gBase K hK hT u gforce := by
   refine ⟨lowRegularityTimeHorizon_pos U.top_nonneg U.base_nonneg U.slope_nonneg
     U.zero_nonneg U.outer_pos U.realize_pos, ?_⟩
   intro g hEq hjet T hT hTτ hT1
@@ -225,14 +225,14 @@ theorem exists_uniform_low_regularity_solution
             MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ),
           ∀ {T : ℝ} (hT : 0 < T)
             (_ : T ≤ lowRegularityTimeHorizon U.top U.base U.slope U.zeroBd U.outer U.realize)
-            (hT1 : T ≤ 1),
+            (_ : T ≤ 1),
             ∃ (K : LowRegularityBoundParameters)
               (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gBase K)
               (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
               (gforce : timeL2
                 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
               IsLowRegularityBoundCap K U ∧
-                IsBackgroundLowRegularitySolution (I := I) (M := M) g gBase K hK hT hT1 u gforce := by
+                IsBackgroundLowRegularitySolution (I := I) (M := M) g gBase K hK hT u gforce := by
   obtain ⟨U, hU⟩ := exists_uniform_low_regularity_horizon_parameters (I := I) (M := M) hDim gBase hΛ
   obtain ⟨hpos, hsolve⟩ := exists_low_regularity_solution_of_uniform_caps (I := I) (M := M) gBase U hU
   exact ⟨U, hpos, hsolve⟩

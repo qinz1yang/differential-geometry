@@ -34,6 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.metricDerivNorm_of_local_metric
     {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ}

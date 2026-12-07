@@ -35,7 +35,7 @@ theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P
   exact ⟨hwhole ▸ CanonicalAlternative.positive hwhole d hsec⟩
 
 theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
     {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
@@ -129,7 +129,7 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
         _ ≤ 2 * R.metric.inner z v v := mul_le_mul_of_nonneg_right h2 hnn
 
 theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
     {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}

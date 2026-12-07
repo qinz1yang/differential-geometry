@@ -23,6 +23,7 @@ open DeGiorgi
 variable {d : ℕ} [NeZero d]
 local notation "E" => AmbientSpace d
 
+omit [NeZero d] in
 private theorem bilinForm_sub_coeff_bound
     {Ω : Set E} (A B : EllipticCoeff d Ω) {u v : E → ℝ}
     (hu : MemW1pWitness 2 u Ω) (hv : MemW1pWitness 2 v Ω)
@@ -371,6 +372,7 @@ open DeGiorgi Laplacian.MetricExtension Sobolev.NirenbergEuclidean Parabolic.Euc
 variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 private theorem exists_constant_smooth_elliptic_form
     (K : Matrix (Fin d) (Fin d) ℝ) (hK : K.PosDef) :
     ∃ S : SmoothEllipticBilinearForm d (univ : Set E), S.a = fun _ => K := by

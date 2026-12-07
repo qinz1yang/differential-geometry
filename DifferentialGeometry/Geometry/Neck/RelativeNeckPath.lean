@@ -472,7 +472,7 @@ variable {N M : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 private def mapIsometryLocal {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
-    [IsManifold J ∞ Z] [T2Space Z] [SigmaCompactSpace Z]
+    [IsManifold J ∞ Z] [T2Space Z]
     {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
     {g₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (C : MetricComparisonOn k g₁ F V times order eps)

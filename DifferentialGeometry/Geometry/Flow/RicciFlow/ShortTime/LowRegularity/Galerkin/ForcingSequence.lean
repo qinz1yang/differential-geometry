@@ -41,7 +41,7 @@ theorem exists_galerkin_projected_forcing_sequence (g₀ : SmoothRiemannianMetri
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (hlo : IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap) :
+      g₀ hT fLo Rcap) :
     ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       Tendsto fseq atTop (𝓝 fLo) ∧
       ∀ N : ℕ,
@@ -240,7 +240,7 @@ theorem galerkin_projected_forcing_sequence_tendsto (g₀ : SmoothRiemannianMetr
     hcore, hB0, hcont, htame, hzero, hTτ, hball, hforce⟩ := hlo
   have hat : IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo (lowRegularityStateRadius Ctop B1 ρ P) :=
+      g₀ hT fLo (lowRegularityStateRadius Ctop B1 ρ P) :=
     ⟨hδ, hCtop, hB1, hρ, hP, hreal, hδ0, hδ3, hcore, hB0, hcont, htame,
       hzero, hTτ, hball, hforce, le_rfl⟩
   obtain ⟨fseq, hconv, hpack⟩ :=
@@ -254,7 +254,7 @@ theorem exists_galerkin_projected_forcing_sequence_with_mode_convergence (g₀ :
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (hlo : IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap) :
+      g₀ hT fLo Rcap) :
     ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       Tendsto fseq atTop (𝓝 fLo) ∧
       (∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,

@@ -83,7 +83,7 @@ theorem rfs_plateau_upper_comparison_of_plateau_disk_density_and_first_variation
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hdensity : PlateauDiskDensity (I := I) (Q := Q) (W.family.metric t₀)
       (gamma t₀).toContinuousLoop)
-    (V : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
+    (V : TransportedAreaFirstVariation W t₀ u Phi hid) :
     let Vv := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
@@ -124,7 +124,7 @@ theorem transported_area_first_variation_of_isOpen_isotopy
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ T))
     (hid : ∀ q, Phi t₀ q = q) :
-    TransportedAreaFirstVariation W t₀ ⟨ht₀.1.le, ht₀.2⟩ u Phi hid := by
+    TransportedAreaFirstVariation W t₀ u Phi hid := by
   classical
   let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
     DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)

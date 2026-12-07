@@ -195,6 +195,7 @@ def manifoldOrientationUnion (hdim : Module.finrank ℝ E = k)
       exact hconst y₀ hy₀
     · exact absurd hx (not_mem_sigmaTrivializationAt_baseSet_of_ne (Ne.symm hii) p₀ x₀)
 
+omit [FiniteDimensional ℝ E] in
 theorem manifoldOrientationUnion_orientation (hdim : Module.finrank ℝ E = k)
     (o : ∀ i, ManifoldOrientation I (M i) k) (i : ι) (y : M i) :
     (manifoldOrientationUnion hdim o).orientation (⟨i, y⟩ : Σ j, M j) = (o i).orientation y :=

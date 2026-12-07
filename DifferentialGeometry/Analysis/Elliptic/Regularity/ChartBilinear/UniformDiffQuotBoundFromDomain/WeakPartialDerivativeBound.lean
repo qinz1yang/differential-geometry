@@ -86,6 +86,7 @@ private lemma extendedDensity_contDiff
   exact contDiff_of_contDiffOn_union_of_isOpen hf_on_s hf_on_t hcov hs_open ht_open
 
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem exists_smooth_metric_extension_with_density
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -119,7 +120,7 @@ private theorem exists_smooth_metric_extension_with_density
     exact hBc y hy
 
 theorem uniform_diffQuot_weakPartial_bound_quantitative
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_support : HasCompactSupport η)
@@ -1135,7 +1136,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
   exact h_g_g_bd
 
 theorem uniform_diffQuot_weakPartial_bound
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)

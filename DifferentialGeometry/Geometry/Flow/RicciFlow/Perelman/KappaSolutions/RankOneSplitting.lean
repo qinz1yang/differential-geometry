@@ -39,7 +39,7 @@ structure CompleteBoundedCurvatureShortTimeExistenceOnAncient (T : ℝ) : Prop w
 structure CompleteBoundedCurvatureUniquenessOnAncient {H : Type} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
     {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] (T : ℝ) : Prop where
+    [SigmaCompactSpace M] (T : ℝ) : Prop where
   unique : ∀ u v, (huv : u < v) → v < T →
     ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
       (D := RealTimeInterval.closed u v huv.le),

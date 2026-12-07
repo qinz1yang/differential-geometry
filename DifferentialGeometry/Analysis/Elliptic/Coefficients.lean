@@ -20,7 +20,7 @@ open scoped InnerProductSpace
 namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
 
 def ellipticCoeffOfPointwiseBounds
-    {d : ℕ} [NeZero d]
+    {d : ℕ}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : MeasurableSet Ω)
     (a : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ)
     (lam Λ : ℝ) (hlam : 0 < lam) (hΛ : lam ≤ Λ)
@@ -87,7 +87,7 @@ theorem exists_uniform_matrix_and_inverse_quadratic_lower_bound
     exact hc₂bound x hx v
 
 theorem ellipticCoeff_of_continuous_posDef_on_compact
-    {d : ℕ} [NeZero d] {Ω K : Set (EuclideanSpace ℝ (Fin d))}
+    {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) (hΩK : Ω ⊆ K) (hKc : IsCompact K)
     (A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ)
     (hAmeas : ∀ i j, Measurable (fun x => A x i j))

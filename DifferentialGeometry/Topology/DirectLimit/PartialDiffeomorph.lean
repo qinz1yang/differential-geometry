@@ -32,6 +32,7 @@ def ofPartialDiffeomorphs : SmoothSeqSystem I (fun n => U n) :=
     (fun n => PartialDiffeomorph.opensMap_contMDiff (Φ n) (hU n) (hmap n))
     (fun n => PartialDiffeomorph.opensMap_invFun_contMDiffOn (Φ n) (hU n) (hmap n))
 
+omit [∀ (n : ℕ), IsManifold I ∞ ↥(U n)] in
 theorem ofPartialDiffeomorphs_map_apply (n k : ℕ) (x : U n) :
     (((ofPartialDiffeomorphs U Φ hU hmap).toSeqSystem.map
       (Nat.le_add_right n k) x : U (n + k)) : M (n + k)) =
@@ -50,6 +51,7 @@ theorem ofPartialDiffeomorphs_map_apply (n k : ℕ) (x : U n) :
       simp only [S, ofPartialDiffeomorphs, ofSucc_map_succ]
       exact congrArg (Φ (n + k) : M (n + k) → M (n + k + 1)) ih
 
+omit [∀ (n : ℕ), IsManifold I ∞ ↥(U n)] in
 theorem ofPartialDiffeomorphs_invIncl_incl (n k : ℕ) (x : U n) :
     ((Function.invFun ((ofPartialDiffeomorphs U Φ hU hmap).toSeqSystem.incl (n + k))
       ((ofPartialDiffeomorphs U Φ hU hmap).toSeqSystem.incl n x) :

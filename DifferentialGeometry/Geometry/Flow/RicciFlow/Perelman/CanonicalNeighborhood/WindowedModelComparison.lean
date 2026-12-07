@@ -105,7 +105,7 @@ def MetricComparisonOn.toModelComparison {eps : ℝ}
     cm_close := C.close
     source_capture := hcap }
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem MetricComparisonOn.toModelComparison_pullback {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
@@ -119,7 +119,7 @@ theorem MetricComparisonOn.toModelComparison_pullback {eps : ℝ}
     (MetricComparisonOn.toModelComparison C hext hball hbase hcap).pullback = C.pullback :=
   rfl
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem MetricComparisonOn.toModelComparison_jet {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}

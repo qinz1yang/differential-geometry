@@ -172,6 +172,7 @@ def stationaryDensityRatio (V : Varifold n U) (ξ : E) (R : ℝ) : ℝ≥0∞ :=
   sInf (V.normalizedBallMassFun ξ ''
     {ρ : Set.Ioi (0 : ℝ) | (ρ : ℝ) < R})
 
+omit [BorelSpace E] in
 theorem stationaryDensityRatio_le (V : Varifold n U) {ξ : E} {R ρ : ℝ}
     (hρ : ρ ∈ Ioo 0 R) :
     V.stationaryDensityRatio ξ R ≤ V.normalizedBallMass ξ ρ := by

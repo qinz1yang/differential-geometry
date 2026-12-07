@@ -677,7 +677,7 @@ theorem pinchSec_tensorWeakMaximumPrincipleSectionCompactness
 
 structure RicciWeakMaximumPrincipleAssumptions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (T : Real) : Type _ where
   X : TimeDependentVectorField (I := I) (M := M)
   N : TwoTensorReaction (I := I) (M := M)
@@ -701,7 +701,7 @@ namespace RicciWeakMaximumPrincipleAssumptions
 
 theorem toTensorAssumptions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D} {T : Real}
     (data : RicciWeakMaximumPrincipleAssumptions (I := I) (M := M) S T) (hT : 0 <= T) :
     TensorWeakMaximumPrincipleAssumptions (I := I) (M := M)
@@ -782,7 +782,7 @@ end RicciPinchingWeakMaximumPrincipleAssumptions
 
 structure RicciPinchingFlowWeakMaximumPrincipleAssumptions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (T delta : Real) : Type _ where
   X : TimeDependentVectorField (I := I) (M := M)
   N : TwoTensorReaction (I := I) (M := M)
@@ -808,7 +808,7 @@ namespace RicciPinchingFlowWeakMaximumPrincipleAssumptions
 
 def ofBarrier
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
     {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
@@ -838,7 +838,7 @@ def ofBarrier
 
 def ofSymmNull
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
     {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
@@ -867,7 +867,7 @@ def ofSymmNull
 
 def ofShiftN
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
     {T delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
@@ -896,7 +896,7 @@ def ofShiftN
 
 def ofShiftNReact
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     {T delta : Real}
@@ -923,7 +923,7 @@ def ofShiftNReact
 
 def ofShiftNDirect
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     {T delta : Real}
@@ -958,7 +958,7 @@ def ofShiftNClosed
 
 def toRicciPinchingWeakMaximumPrincipleAssumptions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     {S : SolutionOn (I := I) (M := M) D} {T delta : Real}
     (data : RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta) :
     RicciPinchingWeakMaximumPrincipleAssumptions (I := I) (M := M)
@@ -987,7 +987,7 @@ theorem ricci_nonnegative_of_weak_maximum_principle_assumptions
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M]
+    [CompleteSpace E]
     (S : SolutionOn (I := I) (M := M) D)
     {T : Real}
     (hT : 0 <= T)
@@ -1080,7 +1080,7 @@ theorem preserve
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M]
+    [CompleteSpace E]
     {S : SolutionOn (I := I) (M := M) D}
     {T delta : Real}
     (data : RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta)
@@ -1321,7 +1321,7 @@ theorem strict_pinch_metric
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -1347,7 +1347,7 @@ theorem strict_pinch_metric_lt
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -1373,7 +1373,7 @@ theorem strict_pinch_pos
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}
@@ -1398,7 +1398,7 @@ theorem strict_pinch_pos_lt
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     {G : Real -> SmoothRiemannianMetric I M}
     {Ric : TwoTensorFamily (I := I) (M := M)}
     {scalar : Real -> M -> Real}

@@ -1188,6 +1188,7 @@ private theorem nirenbergTestFunction_sq_integral_le
     rw [integral_const_mul]
   rw [h_t2_eq]
 
+omit [NeZero d] in
 theorem c_term_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)

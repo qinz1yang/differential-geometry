@@ -455,7 +455,7 @@ theorem levelSetChart_invFun_mem {m : ℕ} (g : MorseModel (m + 1) → ℝ)
 
 noncomputable def levelSetChartData.mk {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
-    LevelSetChartData g a x hg hreg := by
+    LevelSetChartData g a x := by
   classical
   let i : Fin (m + 1) := Classical.choose (exists_coord_of_fderiv_ne_zero g x.1 hreg)
   have hi : (fderiv ℝ g x.1) (fun j : Fin (m + 1) => if j = i then (1 : ℝ) else 0) ≠ 0 :=

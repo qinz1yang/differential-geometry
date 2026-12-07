@@ -64,7 +64,7 @@ abbrev factorSeq (S : SmoothSeqSystem I A) (O₀ : A 0)
   obj := factorPointed S O₀ g
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [∀ (k : ℕ), SigmaCompactSpace (A k)]
-    [∀ (k : ℕ), T2Space (A k)] in
+    [∀ k, T2Space (A k)] [∀ k, IsManifold I ∞ (A k)] in
 theorem range_exhausts (S : SmoothSeqSystem I A) :
     ExhaustsByOpen (fun k => Set.range (S.toSeqSystem.incl k)) where
   isOpen k := (S.toSeqSystem.incl_isOpenEmb k).isOpen_range

@@ -144,7 +144,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
-theorem ker_circle (B : StageBases C R)
+theorem ker_circle (B : StageBases C)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ gafStagePlateau P.toLocalChartAtlas 0)
     (hpj : C.stageMap 0 p ∈ C.circlePatch j) :
@@ -163,7 +163,7 @@ theorem ker_circle (B : StageBases C R)
     (B.circle.spec.patch j).2.2.1 (B.circle.spec.patch j).1.mapsTo hpj
     (C.eventually_mem_zeroSet 0 hp)
 
-theorem ker_edge (B : StageBases C R) (j : P.edge.finite_centres.toFinset) {p : X}
+theorem ker_edge (B : StageBases C) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ gafStagePlateau P.toLocalChartAtlas 1)
     (hpj : C.stageMap 1 p ∈ C.edgePatch j) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
@@ -182,7 +182,7 @@ theorem ker_edge (B : StageBases C R) (j : P.edge.finite_centres.toFinset) {p : 
     (B.edge.spec.patch j).2.2.1 (B.edge.spec.patch j).1.mapsTo hpj
     (C.eventually_mem_zeroSet 1 hp)
 
-theorem ker_slim (B : StageBases C R) (j : P.slim.finite_centres.toFinset) {p : X}
+theorem ker_slim (B : StageBases C) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ gafStagePlateau P.toLocalChartAtlas 2)
     (hpj : C.stageMap 2 p ∈ C.slimPatch j) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
@@ -201,7 +201,7 @@ theorem ker_slim (B : StageBases C R) (j : P.slim.finite_centres.toFinset) {p : 
     (B.slim.spec.patch j).2.2.1 (B.slim.spec.patch j).1.mapsTo hpj
     (C.eventually_mem_zeroSet 2 hp)
 
-theorem ker_eq (B : StageBases C R) (st : Fin 3) {p : X}
+theorem ker_eq (B : StageBases C) (st : Fin 3) {p : X}
     (hp : p ∈ C.carrier st) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
@@ -216,7 +216,7 @@ theorem ker_eq (B : StageBases C R) (st : Fin 3) {p : X}
   · have hm : C.stageMap 2 p ∈ ⋃ j, C.slimPatch j := hp.2
     exact (mem_iUnion.mp hm).elim fun j hj => B.ker_slim j hp.1 hj
 
-theorem projection_mfderiv_eq_zero_iff (B : StageBases C R) {st : Fin 3} {p : X}
+theorem projection_mfderiv_eq_zero_iff (B : StageBases C) {st : Fin 3} {p : X}
     (hp : p ∈ C.carrier st) {v : TangentSpace 𝓘(ℝ, E3) p} :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p v = 0 ↔
@@ -225,7 +225,7 @@ theorem projection_mfderiv_eq_zero_iff (B : StageBases C R) {st : Fin 3} {p : X}
   have h := congrArg (fun K => v ∈ K) (B.ker_eq st hp)
   simpa only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe, eq_iff_iff] using h
 
-theorem ker_eq_domain5 (B : StageBases C R) (st : Fin 3) {p : X}
+theorem ker_eq_domain5 (B : StageBases C) (st : Fin 3) {p : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (fun q =>

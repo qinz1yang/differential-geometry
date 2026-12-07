@@ -133,7 +133,7 @@ theorem MetricComparisonOn.exists_trans_on_open
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [T2Space N] [SigmaCompactSpace N]
     {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
-    [T2Space P] [SigmaCompactSpace P]
+    [T2Space P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
@@ -174,7 +174,7 @@ theorem MetricComparisonOn.exists_trans_on_compact
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [T2Space N] [SigmaCompactSpace N]
     {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
-    [T2Space P] [SigmaCompactSpace P]
+    [T2Space P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}

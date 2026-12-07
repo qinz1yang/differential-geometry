@@ -180,7 +180,7 @@ def levelSetLastDerivSet {m : ℕ} (g : MorseModel (m + 1) → ℝ)
   {w | (fderiv ℝ (fun v => g (levelSetReindex e v)) w) levelSetLastBasis ≠ 0}
 
 structure LevelSetChartData {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
-    (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) where
+    (x : LevelSetSpace g a) where
   i : Fin (m + 1)
   hi : (fderiv ℝ g x.1) (fun j : Fin (m + 1) => if j = i then (1 : ℝ) else 0) ≠ 0
   e : Fin (m + 1) ≃ Fin (m + 1)

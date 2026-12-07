@@ -91,6 +91,8 @@ theorem rampUniformBoundsInput_of_extinction_frontiers
   ⟨rfs_rampProductBounds_of_length_evolution B hev hcurv,
     rampAreaBounds_of_projection_frontiers B hslope hcurv Ainit hAinit⟩
 
+omit [SigmaCompactSpace Q] in
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)

@@ -23,8 +23,8 @@ structure GlobalSurfaceProductSplitting
       (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
     [I.Boundaryless]
     {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
+    [IsManifold I ∞ M]
+    [LocallyPathConnectedSpace M]
     [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
     [Inhabited M]
     (g : SmoothRiemannianMetric I M) where
@@ -88,8 +88,8 @@ def HasGlobalSurfaceProductSplitting
       (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
     [I.Boundaryless]
     {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
+    [IsManifold I ∞ M]
+    [Nonempty M]
     (g : SmoothRiemannianMetric I M) : Prop :=
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace

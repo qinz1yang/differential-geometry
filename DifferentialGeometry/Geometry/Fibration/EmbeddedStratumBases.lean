@@ -79,7 +79,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
-theorem exists_plateau_preimage (B : StageBases C R) (st : Fin 3)
+theorem exists_plateau_preimage (B : StageBases C) (st : Fin 3)
     {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.markedBase st) :
     ∃ p, p ∈ gafStagePlateau P.toLocalChartAtlas st ∧ C.stageMap st p = w := by
@@ -94,7 +94,7 @@ theorem exists_plateau_preimage (B : StageBases C R) (st : Fin 3)
     exact (mem_iUnion.mp hm).elim fun j hj =>
       (B.slim.spec.exhaust j w hj).elim fun p hp => ⟨p, ⟨j, hp.1⟩, hp.2⟩
 
-theorem finalBase_subset_stageQ (B : StageBases C R) (st : Fin 3) :
+theorem finalBase_subset_stageQ (B : StageBases C) (st : Fin 3) :
     C.finalBase st ⊆ (gafStageQ P.toLocalChartFamily P.zero st : Set
       (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := by
   rintro _ ⟨w, hw, rfl⟩
@@ -102,7 +102,7 @@ theorem finalBase_subset_stageQ (B : StageBases C R) (st : Fin 3) :
   rw [← C.factor st p]
   exact Submodule.starProjection_apply_mem _ _
 
-theorem circlePatch_smoothCoveringBall (B : StageBases C R)
+theorem circlePatch_smoothCoveringBall (B : StageBases C)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) '' C.circlePatch j =
         ball (0 : ℝ²) (11 / 2 * 1) ∧
@@ -116,7 +116,7 @@ theorem circlePatch_smoothCoveringBall (B : StageBases C R)
   DifferentialGeometry.Topology.Manifold.smoothPatch_of_bijOn_ball _ _ _ _ _ (B.circle.spec.patch j).1 (B.circle.spec.patch j).2.1
     (B.circle.spec.patch j).2.2.1 (B.circle.spec.proper j)
 
-theorem edgePatch_smoothCoveringBall (B : StageBases C R) (j : P.edge.finite_centres.toFinset) :
+theorem edgePatch_smoothCoveringBall (B : StageBases C) (j : P.edge.finite_centres.toFinset) :
     (((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ''
         C.edgePatch j = ball (0 : ℝ) (11 / 2 * Δ) ∧
       (∀ K ⊆ ball (0 : ℝ) (11 / 2 * Δ), IsCompact K → IsCompact (C.edgePatch j ∩
@@ -130,7 +130,7 @@ theorem edgePatch_smoothCoveringBall (B : StageBases C R) (j : P.edge.finite_cen
   DifferentialGeometry.Topology.Manifold.smoothPatch_of_bijOn_ball _ _ _ _ _ (B.edge.spec.patch j).1 (B.edge.spec.patch j).2.1
     (B.edge.spec.patch j).2.2.1 (B.edge.spec.proper j)
 
-theorem slimPatch_smoothCoveringBall (B : StageBases C R) (j : P.slim.finite_centres.toFinset) :
+theorem slimPatch_smoothCoveringBall (B : StageBases C) (j : P.slim.finite_centres.toFinset) :
     (((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) ''
         C.slimPatch j = ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
       (∀ K ⊆ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)), IsCompact K → IsCompact (C.slimPatch j ∩
@@ -144,7 +144,7 @@ theorem slimPatch_smoothCoveringBall (B : StageBases C R) (j : P.slim.finite_cen
   DifferentialGeometry.Topology.Manifold.smoothPatch_of_bijOn_ball _ _ _ _ _ (B.slim.spec.patch j).1 (B.slim.spec.patch j).2.1
     (B.slim.spec.patch j).2.2.1 (B.slim.spec.proper j)
 
-theorem stageQ_eq_iff_stageMap_eq (B : StageBases C R) {st : Fin 3} {p p' : X}
+theorem stageQ_eq_iff_stageMap_eq (B : StageBases C) {st : Fin 3} {p p' : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st)
     (hp' : p' ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
@@ -154,7 +154,7 @@ theorem stageQ_eq_iff_stageMap_eq (B : StageBases C R) {st : Fin 3} {p p' : X}
   exact ⟨fun h => B.later.later_injOn st (C.stageMap_mem_markedBase st hp)
     (C.stageMap_mem_markedBase st hp') h, fun h => by rw [h]⟩
 
-theorem bases_embedded (B : StageBases C R) :
+theorem bases_embedded (B : StageBases C) :
     (∀ st, C.finalBase st ⊆ (gafStageQ P.toLocalChartFamily P.zero st : Set
       (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) ∧
     (∀ st, C.finalBase st = C.laterTransport st '' C.markedBase st) ∧
@@ -193,14 +193,14 @@ theorem bases_embedded (B : StageBases C R) :
   · exact B.edge.spec.cover
   · exact B.slim.spec.cover
 
-theorem bases_manifolds (B : StageBases C R) :
+theorem bases_manifolds (B : StageBases C) :
     type_of% B.toSmoothStageBasis.circle_isManifold ∧
       type_of% B.toSmoothStageBasis.edge_isManifold ∧
       type_of% B.toSmoothStageBasis.slim_isManifold :=
   ⟨B.toSmoothStageBasis.circle_isManifold, B.toSmoothStageBasis.edge_isManifold,
     B.toSmoothStageBasis.slim_isManifold⟩
 
-theorem submersions (B : StageBases C R) :
+theorem submersions (B : StageBases C) :
     (∀ st, IsOpen (gafStageDomain5 P.toLocalChartAtlas st)) ∧
     gafStageDomain5 P.toLocalChartAtlas 0 =
       {p | ∃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -220,7 +220,7 @@ theorem submersions (B : StageBases C R) :
     B.later.mapsTo_base, B.circle.spec.submersion, B.edge.spec.submersion,
     B.slim.spec.submersion⟩
 
-theorem stagePatchCoverings (B : StageBases C R) :
+theorem stagePatchCoverings (B : StageBases C) :
     (∀ j : P.toLocalChartFamily.circle.finite_centres.toFinset, type_of% (B.circlePatch_smoothCoveringBall j)) ∧
     (∀ j : P.edge.finite_centres.toFinset, type_of% (B.edgePatch_smoothCoveringBall j)) ∧
     (∀ j : P.slim.finite_centres.toFinset, type_of% (B.slimPatch_smoothCoveringBall j)) ∧
@@ -237,7 +237,7 @@ theorem stagePatchCoverings (B : StageBases C R) :
     fun st _ hw => B.exists_plateau_preimage st hw,
     fun _ _ _ hp hp' => B.stageQ_eq_iff_stageMap_eq hp hp', B.later.later_injOn⟩
 
-theorem embedded_bases_row (B : StageBases C R) {cadj : ℝ} (hc : c 2 < cadj) :
+theorem embedded_bases_row (B : StageBases C) {cadj : ℝ} (hc : c 2 < cadj) :
     type_of% (C.map_close_to_original hc) ∧ type_of% B.bases_embedded ∧
       type_of% B.bases_manifolds ∧ type_of% B.submersions ∧
       type_of% B.stagePatchCoverings ∧

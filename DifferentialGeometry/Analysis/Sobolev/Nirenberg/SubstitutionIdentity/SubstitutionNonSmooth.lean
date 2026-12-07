@@ -21,6 +21,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 private lemma ellipticity_sum
     {Ω : Set EuclN} (B : SmoothEllipticBilinearForm d Ω)
     (y : EuclN) (hy : y ∈ Ω) (V : Fin d → ℝ) :
@@ -60,6 +61,7 @@ private lemma ellipticity_sum
   rw [← hξ_norm_sq]
   exact hcoer
 
+omit [NeZero d] in
 theorem principal_term_ge_lambda_norm_sq_nonsmooth
     {Ω : Set EuclN} (B : SmoothEllipticBilinearForm d Ω)
     {g : Fin d → EuclN → ℝ}

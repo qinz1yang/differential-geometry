@@ -65,12 +65,14 @@ noncomputable def interiorPieceHomeomorph (G : CollaredGluing I X ι) [IsManifol
   (Homeomorph.Set.univ ↥(I.interior X)).symm.trans
     (G.interiorPiece hne).toHomeomorphSourceTarget
 
+omit [Finite ι] in
 @[simp]
 theorem interiorPieceHomeomorph_apply (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) (x : ↥(I.interior X)) :
     G.interiorPieceHomeomorph hne x =
       ⟨G.interiorPiece hne x, (G.interiorPiece hne).map_source (Set.mem_univ x)⟩ := rfl
 
+omit [Finite ι] in
 theorem isOpen_interiorPiece_target (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) :
     IsOpen (G.interiorPiece hne).target := by
@@ -85,6 +87,7 @@ noncomputable def interiorPieceChartedSpace (G : CollaredGluing I X ι) [IsManif
     ↥(G.interiorPiece hne).target _ _ (intrinsicInteriorChartedSpace I X) _
     (G.interiorPieceHomeomorph hne).symm
 
+omit [Finite ι] in
 theorem interiorPiece_isManifold (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) :
     @IsManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ∞ ↥(G.interiorPiece hne).target _

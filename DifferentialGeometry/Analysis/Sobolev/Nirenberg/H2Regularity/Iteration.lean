@@ -141,6 +141,7 @@ private lemma fderiv_triple_mul_apply
   fderiv_triple_mul_apply_diff (ha.differentiable (by simp) x)
     (hb.differentiable (by simp) x) (hc.differentiable (by simp) x) l
 
+omit [NeZero d] in
 private lemma contDiff_principal_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -157,6 +158,7 @@ private lemma contDiff_principal_summand
     Euclidean.contDiff_partial_eta hψ j
   exact (h_a.mul h_du).mul h_dψ
 
+omit [NeZero d] in
 private lemma hasCompactSupport_principal_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ}
@@ -169,6 +171,7 @@ private lemma hasCompactSupport_principal_summand
     hψ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   exact h_dψ_support.mul_left
 
+omit [NeZero d] in
 private lemma tsupport_principal_summand_subset_tsupport_ψ
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ} (i j : Fin d) :
@@ -186,6 +189,7 @@ private lemma tsupport_principal_summand_subset_tsupport_ψ
   apply hx
   rw [h0]; ring
 
+omit [NeZero d] in
 private lemma principal_summand_partial_decomp
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -215,6 +219,7 @@ private lemma principal_summand_partial_decomp
     Euclidean.contDiff_partial_eta hψ j
   exact fderiv_triple_mul_apply h_a h_du h_dψ x l
 
+omit [NeZero d] in
 private lemma principal_summand_integral_zero
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -415,6 +420,7 @@ private lemma principal_summand_integral_zero
   rw [integral_add h_int_T1 h_int_T2] at hzero
   exact hzero
 
+omit [NeZero d] in
 private lemma zeroth_summand_integral_zero
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -524,6 +530,7 @@ def perturbedSource
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
       (EuclideanSpace.single j 1)
 
+omit [NeZero d] in
 private lemma contDiff_perturbedSource
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u f : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -552,6 +559,7 @@ private lemma contDiff_perturbedSource
     Euclidean.contDiff_partial_eta hu i
   exact Euclidean.contDiff_partial_eta (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
 
+omit [NeZero d] in
 private lemma ibp_principal_correction
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -625,6 +633,7 @@ private lemma mixed_partial_symm
   simp only [ContinuousLinearMap.apply_apply]
   exact h_symm
 
+omit [NeZero d] in
 private theorem bilin_partial_eq_integral_perturbed
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u f : E → ℝ} (h_weak : B.IsSmoothWeakSolution u f)
@@ -736,6 +745,7 @@ private theorem bilin_partial_eq_integral_perturbed
       linarith only [h_orig, h_zero]
     _ = ∫ x in Ω, perturbedSource B u f l x * ψ x := h_pert.symm
 
+omit [NeZero d] in
 theorem partial_smooth_weak_solution
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u f : E → ℝ} (h_weak : B.IsSmoothWeakSolution u f)

@@ -63,7 +63,7 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensityAreaUpperApproximation
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (hvar : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
+    (hvar : TransportedAreaFirstVariation W t₀ u Phi hid) :
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
@@ -112,7 +112,7 @@ theorem rfs_plateau_upper_comparison_of_plateauDiskDensity_and_transportedAreaFi
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (hvar : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
+    (hvar : TransportedAreaFirstVariation W t₀ u Phi hid) :
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
@@ -154,7 +154,7 @@ theorem rfs_plateau_upper_comparison_of_plateauSmoothLoopDiskDensity_and_firstVa
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (hvar : TransportedAreaFirstVariation W t₀ ht₀ u Phi hid) :
+    (hvar : TransportedAreaFirstVariation W t₀ u Phi hid) :
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *

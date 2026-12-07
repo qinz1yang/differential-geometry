@@ -33,7 +33,7 @@ structure IsSubbundleFrameOn
     (fun x => TotalSpace.mk' F x (s i x)) U
 
 structure ContMDiffVectorSubbundle
-    [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V I] where
+    where
   fiber : ∀ x, Submodule 𝕜 (V x)
   rank : ℕ
   exists_isSubbundleFrameOn (x : M) :

@@ -160,7 +160,6 @@ lemma densityDerivOnEuclid_bounded_on_compact
   exact h_max hy
 
 structure DiffChartBilinearH1ComplData
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) where
   base : ChartBilinearH1ComplData (I := I) (M := M) g α
   direction : Fin (Module.finrank ℝ E)
@@ -225,20 +224,17 @@ structure DiffChartBilinearH1ComplData
         ∂(volume : Measure EuclN))
 
 abbrev base
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α) :
     ChartBilinearH1ComplData (I := I) (M := M) g α := D.base
 
 abbrev direction
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α) :
     Fin (Module.finrank ℝ E) := D.direction
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem base_chart_bilinear_identity
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)

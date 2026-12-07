@@ -142,7 +142,7 @@ theorem laterBases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   rf st _ hw₀ := C.restricted_fiber_eq_stage_fiber R st hw₀
 
 def bases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) : StageBases C R where
+    (R : RoughStratumCharts C) : StageBases C where
   circle := C.circleBases R
   edge := C.edgeBases R
   slim := C.slimBases R
@@ -155,7 +155,7 @@ namespace StageChainWithPlanes
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def bases (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : StageBases Ĉ.toChain Ĉ.rough :=
+def bases (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : StageBases Ĉ.toChain :=
   Ĉ.toChain.bases Ĉ.rough
 
 end StageChainWithPlanes

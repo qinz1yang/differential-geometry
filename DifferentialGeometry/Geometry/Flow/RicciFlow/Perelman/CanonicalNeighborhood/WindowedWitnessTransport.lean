@@ -37,7 +37,7 @@ variable {N M : Type u}
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.openPullback_metricDerivNorm
     {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
@@ -62,7 +62,7 @@ variable {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N
   {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {K : Set N} {J : Set ℝ}
   {order : ℕ} {eps : ℝ}
 
-omit [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel N)] in
+omit [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel N)] [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricUniformEquivalentOn
     (C : Geometry.Metric.Comparison.MetricComparisonOn h g F K J order eps)
     (heps : 0 ≤ eps) (heps1 : eps < 1) {s : ℝ} (hs : s ∈ J) :

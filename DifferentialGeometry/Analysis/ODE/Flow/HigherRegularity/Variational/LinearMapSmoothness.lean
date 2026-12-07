@@ -28,7 +28,7 @@ theorem exists_isVariationalFlowProjection_zero_of_contDiffOn_one
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E))) :
     ∃ (T : ℝ) (ρ : ℝ≥0) (_hT : 0 < T) (_hρ : 0 < (ρ : ℝ))
       (Y : E × ℝ → (E →L[ℝ] E)),
-      IsVariationalFlowProjection hΦ T ρ Y (0 : ℕ∞) := by
+      IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y (0 : ℕ∞) := by
   classical
   set CE : ((E →L[ℝ] E) × (ℝ →L[ℝ] E)) ≃L[ℝ] ((E × ℝ) →L[ℝ] E) :=
     ContinuousLinearMap.coprodEquivL (𝕜 := ℝ) (E := E) (F := ℝ) (G := E) ℝ
@@ -273,10 +273,10 @@ theorem exists_isVariationalFlowProjection_succ_C_step
     {T_ih : ℝ} {ρ_ih : ℝ≥0}
     {Y_ih : (E × (E →L[ℝ] E)) × ℝ → ((E × (E →L[ℝ] E)) →L[ℝ] (E × (E →L[ℝ] E)))}
     (_hT_ih_pos : 0 < T_ih) (_hρ_ih_pos : 0 < (ρ_ih : ℝ))
-    (hY_ih : IsVariationalFlowProjection haΦ T_ih ρ_ih Y_ih (n : ℕ∞)) :
+    (hY_ih : IsVariationalFlowProjection (augmentedVectorField f) t₀ (x₀, ContinuousLinearMap.id ℝ E) aΦ T_ih ρ_ih Y_ih (n : ℕ∞)) :
     ∃ (T : ℝ) (ρ : ℝ≥0) (_hT : 0 < T) (_hρ : 0 < (ρ : ℝ))
       (Y : E × ℝ → (E →L[ℝ] E)),
-      IsVariationalFlowProjection hΦ T ρ Y ((n : ℕ∞) + 1) := by
+      IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y ((n : ℕ∞) + 1) := by
   classical
   set p₀ : E × (E →L[ℝ] E) := (x₀, ContinuousLinearMap.id ℝ E) with hp₀_def
   have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
@@ -437,7 +437,7 @@ theorem exists_isVariationalFlowProjection_succ_C_step
     · intro s hs
       rcases hs with ⟨h1, h2⟩
       refine ⟨?_, ?_⟩ <;> linarith
-  have hY_ih_shrunk : IsVariationalFlowProjection haΦ T_a R_aN Y_ih (n : ℕ∞) := by
+  have hY_ih_shrunk : IsVariationalFlowProjection (augmentedVectorField f) t₀ (x₀, ContinuousLinearMap.id ℝ E) aΦ T_a R_aN Y_ih (n : ℕ∞) := by
     refine
     { contDiffOn := hY_ih.contDiffOn.mono h_shrink_sub,
       fderiv_eq := fun q hq => hY_ih.fderiv_eq q (h_shrink_sub hq) }
@@ -445,7 +445,7 @@ theorem exists_isVariationalFlowProjection_succ_C_step
   have hk_minus_one : ((n + 1 - 1 : ℕ) : ℕ∞) = (n : ℕ∞) := by
     have : n + 1 - 1 = n := by omega
     rw [this]
-  have hY_ih_at_top : IsVariationalFlowProjection haΦ T_a R_aN Y_ih
+  have hY_ih_at_top : IsVariationalFlowProjection (augmentedVectorField f) t₀ (x₀, ContinuousLinearMap.id ℝ E) aΦ T_a R_aN Y_ih
       ((n + 1 - 1 : ℕ) : ℕ∞) := by rw [hk_minus_one]; exact hY_ih_shrunk
   have h_aug_Cn_plus_1 : ContDiffOn ℝ ((n + 1 : ℕ) : ℕ∞) aΦ
       ((ball p₀ (R_aN : ℝ)) ×ˢ Ioo (t₀ - T_a) (t₀ + T_a)) := by
@@ -541,7 +541,7 @@ theorem exists_isVariationalFlowProjection_of_C
       (Set.univ : Set (ℝ × E))) :
     ∃ (T : ℝ) (ρ : ℝ≥0) (_hT : 0 < T) (_hρ : 0 < (ρ : ℝ))
       (Y : E × ℝ → (E →L[ℝ] E)),
-      IsVariationalFlowProjection hΦ T ρ Y (k : ℕ∞) := by
+      IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y (k : ℕ∞) := by
   classical
   suffices haux : ∀ (k : ℕ) (E : Type _) [NormedAddCommGroup E] [NormedSpace ℝ E]
       [CompleteSpace E] [FiniteDimensional ℝ E]
@@ -554,7 +554,7 @@ theorem exists_isVariationalFlowProjection_of_C
         (Set.univ : Set (ℝ × E))),
       ∃ (T : ℝ) (ρ : ℝ≥0) (_hT : 0 < T) (_hρ : 0 < (ρ : ℝ))
         (Y : E × ℝ → (E →L[ℝ] E)),
-        IsVariationalFlowProjection hΦ T ρ Y (k : ℕ∞) by
+        IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y (k : ℕ∞) by
     exact haux k E hΦ ht₀_Ioo hr_pos hf_C
   clear hΦ ht₀_Ioo hr_pos hf_C
   intro k

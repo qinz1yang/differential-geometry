@@ -585,12 +585,12 @@ structure ContMDiffVectorBundleEquiv
     (F₁ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
     (E₁ : B₁ → Type*) [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
     [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
-    [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
+    [FiberBundle F₁ E₁]
     {B₂ : Type*} [TopologicalSpace B₂] [ChartedSpace HB B₂]
     (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
     (E₂ : B₂ → Type*) [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
     [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
-    [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] where
+    [FiberBundle F₂ E₂] where
   baseMap : B₁ → B₂
   toDiffeomorph : Diffeomorph (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂))
     (TotalSpace F₁ E₁) (TotalSpace F₂ E₂) n
@@ -633,6 +633,7 @@ def mk'
   fiberLinearEquiv := φ
   fiber_compat := hcompat
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 @[ext]
 theorem ext (A B : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂ E₂)
     (h : A.toDiffeomorph = B.toDiffeomorph) : A = B := by
@@ -649,10 +650,12 @@ theorem ext (A B : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂ E₂)
   have h₁ := hA x v; rw [hB] at h₁
   exact TotalSpace.mk_inj.mp h₁.symm
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 theorem baseMap_eq (e : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂ E₂) (x : B₁) :
     e.baseMap x = (e.toDiffeomorph ⟨x, 0⟩).proj := by
   simp [e.fiber_compat, map_zero]
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 theorem baseMapBijective (e : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂ E₂) :
     Function.Bijective e.baseMap := by
   constructor
@@ -676,11 +679,13 @@ def toVectorBundleEquiv (e : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂
   fiberLinearEquiv := e.fiberLinearEquiv
   fiber_compat x v := e.fiber_compat x v
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 @[simp]
 theorem proj_eq (e : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂ E₂)
     (p : TotalSpace F₁ E₁) : (e.toDiffeomorph p).proj = e.baseMap p.proj := by
   obtain ⟨x, v⟩ := p; simp [e.fiber_compat]
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 @[simp]
 theorem toDiffeomorph_apply (e : ContMDiffVectorBundleEquiv 𝕜 IB n F₁ E₁ F₂ E₂)
     (x : B₁) (v : E₁ x) :
@@ -728,12 +733,12 @@ structure ContMDiffVectorBundleHom
     (F₁ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
     (E₁ : B₁ → Type*) [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
     [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
-    [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
+    [FiberBundle F₁ E₁]
     {B₂ : Type*} [TopologicalSpace B₂] [ChartedSpace HB B₂]
     (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
     (E₂ : B₂ → Type*) [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
     [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
-    [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] where
+    [FiberBundle F₂ E₂] where
   baseMap : B₁ → B₂
   toFun : TotalSpace F₁ E₁ → TotalSpace F₂ E₂
   contMDiff_toFun : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n toFun
@@ -777,6 +782,7 @@ def mk'
   fiberLinearMap := φ
   fiber_compat := hcompat
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 @[ext]
 theorem ext (A B : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂)
     (h : A.toFun = B.toFun) : A = B := by
@@ -793,10 +799,12 @@ theorem ext (A B : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂)
   have h₁ := hA x v; rw [hB] at h₁
   exact TotalSpace.mk_inj.mp h₁.symm
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 theorem baseMap_eq (f : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂) (x : B₁) :
     f.baseMap x = (f.toFun ⟨x, 0⟩).proj := by
   simp [f.fiber_compat, map_zero]
 
+omit [VectorBundle 𝕜 F₂ E₂] in
 theorem baseMapContMDiff (f : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂) :
     ContMDiff IB IB n f.baseMap := by
   have h : f.baseMap = TotalSpace.proj ∘ f.toFun ∘ zeroSection F₁ E₁ := by
@@ -816,12 +824,14 @@ def toVectorBundleHom (f : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E�
   fiberLinearMap := f.fiberLinearMap
   fiber_compat x v := f.fiber_compat x v
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 @[simp]
 theorem proj_eq (f : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂)
     (p : TotalSpace F₁ E₁) :
     (f.toFun p).proj = f.baseMap p.proj := by
   obtain ⟨x, v⟩ := p; simp [f.fiber_compat]
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 @[simp]
 theorem toFun_apply (f : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂)
     (x : B₁) (v : E₁ x) :
@@ -1063,7 +1073,7 @@ def ContMDiffVectorBundleHom.ofFiberwiseLinearMap
     {B₂ : Type*} [TopologicalSpace B₂] [ChartedSpace HB B₂]
     {E₂ : B₂ → Type*} [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
     [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
-    [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
+    [FiberBundle F₂ E₂]
     (f : B → B₂)
     (φ : ∀ x : B, E₁ x →ₗ[𝕜] E₂ (f x))
     (h_smooth : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n

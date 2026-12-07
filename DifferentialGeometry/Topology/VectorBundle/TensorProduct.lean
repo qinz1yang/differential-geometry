@@ -73,13 +73,13 @@ class TensorBundleCore
     (𝕜 : Type u𝕜) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     (B : Type uB) [TopologicalSpace B]
     (F₁ : Type uF₁) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [FiniteDimensional 𝕜 F₁]
-    (F₂ : Type uF₂) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] [FiniteDimensional 𝕜 F₂]
+    (F₂ : Type uF₂) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
     (E₁ : B → Type uE₁) [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
       [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
-      [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
+      [FiberBundle F₁ E₁]
     (E₂ : B → Type uE₂) [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
       [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
-      [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
+      [FiberBundle F₂ E₂]
     extends TensorFiberTopologies 𝕜 B F₁ F₂ E₁ E₂ where
   totalSpaceTop :
     TopologicalSpace (TotalSpace (F₁ ⊗[𝕜] F₂) (fun x ↦ E₁ x ⊗[𝕜] E₂ x))

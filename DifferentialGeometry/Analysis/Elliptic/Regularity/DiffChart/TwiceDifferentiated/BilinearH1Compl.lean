@@ -165,7 +165,6 @@ lemma densitySecondDerivOnEuclid_bounded_on_compact
   exact h_max hy
 
 structure DiffTwiceChartBilinearH1ComplData
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) where
   base1 : DiffChartBilinearH1ComplData (I := I) (M := M) g α
   direction2 : Fin (Module.finrank ℝ E)
@@ -283,7 +282,6 @@ structure DiffTwiceChartBilinearH1ComplData
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem differentiated_chart_bilinear_identity_of_twice_differentiated
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -321,7 +319,6 @@ theorem differentiated_chart_bilinear_identity_of_twice_differentiated
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem base_chart_bilinear_identity_of_twice_differentiated
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -344,7 +341,6 @@ theorem base_chart_bilinear_identity_of_twice_differentiated
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem u_chart_second_deriv_isMixedWeakPartial
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) D.direction2
@@ -358,7 +354,6 @@ theorem u_chart_second_deriv_isMixedWeakPartial
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weak_partial_second_deriv_isMixedWeakPartial
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
     (i : Fin (Module.finrank ℝ E)) :
@@ -397,7 +392,7 @@ noncomputable def chosenSecondPartialWeakPartialDeriv
     (d := Module.finrank ℝ E) 2 l₂ (D₁.weakPartialDeriv i)
     (chartTargetEuclid (I := I) (M := M) α)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chosenSecondPartialUChartDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
@@ -412,7 +407,7 @@ lemma chosenSecondPartialUChartDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chosenSecondPartialFChartDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
@@ -427,7 +422,7 @@ lemma chosenSecondPartialFChartDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
@@ -443,7 +438,7 @@ lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chosenSecondPartialUChartDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
@@ -457,7 +452,7 @@ lemma chosenSecondPartialUChartDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chosenSecondPartialFChartDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
@@ -471,7 +466,7 @@ lemma chosenSecondPartialFChartDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chosenSecondPartialWeakPartialDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}

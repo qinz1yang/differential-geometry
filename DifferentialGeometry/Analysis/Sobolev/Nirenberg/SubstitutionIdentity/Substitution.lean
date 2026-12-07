@@ -155,6 +155,7 @@ theorem nirenbergTestFunction_contDiff_hasCompactSupport_tsupport_subset
   · exact hasCompactSupport_nirenbergTestFunction (d := d) hη_support k h
   · exact (tsupport_nirenbergTestFunction_subset (d := d) η u k h).trans hh_support
 
+omit [NeZero d] in
 theorem integral_a_partial_u_partial_diffQuot_eq
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -240,6 +241,7 @@ theorem integral_a_partial_u_partial_diffQuot_eq
     linarith
   rw [hLHS_eq]
 
+omit [NeZero d] in
 theorem integral_principalIntegrand_eq_sum_integral
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u v : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hv : ContDiff ℝ (⊤ : ℕ∞) v)
@@ -319,6 +321,7 @@ theorem integral_principalIntegrand_eq_sum_integral
             ((fderiv ℝ v z) (EuclideanSpace.single j 1))) y from rfl]
   rw [integral_finsetSum _ (fun j _ => h_pair_int i j)]
 
+omit [NeZero d] in
 theorem nirenberg_substitution_identity
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u f : E → ℝ}

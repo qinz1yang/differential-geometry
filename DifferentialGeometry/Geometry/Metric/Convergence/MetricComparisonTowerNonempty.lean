@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace P] in
 theorem MetricTransportedErrorTower.nonempty_of_partial_pullback
     {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : P → M} {V : Set P} {times : Set ℝ} {order' : ℕ} {eps : ℝ}

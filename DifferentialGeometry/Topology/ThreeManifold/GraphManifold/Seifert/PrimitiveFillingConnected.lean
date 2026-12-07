@@ -180,8 +180,6 @@ theorem connectedSpace : ConnectedSpace W.Carrier := by
       have he : T.cutMap (T.pairing.leftParam j t).val =
           T.cutMap (T.pairing.rightParam j (T.pairing.matching j t)).val := by
         apply congrArg T.reconstruction
-        change T.pairing.quotientMap (T.pairing.leftParam j t) =
-          T.pairing.quotientMap (T.pairing.rightParam j (T.pairing.matching j t))
         rw [← T.pairing.matching_eq]
         exact Quotient.sound
           (T.pairing.gluing.rel_of_mem_left (T.pairing.leftParam j t).property)

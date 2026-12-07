@@ -114,8 +114,7 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 local notation "dimE" => Module.finrank ℝ E
 
-private structure ChartCutoff (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+private structure ChartCutoff (α : M) (K : Set EuclN)
     where
   toFun : EuclN → ℝ
   smooth : ContDiff ℝ ∞ toFun
@@ -126,7 +125,7 @@ private structure ChartCutoff (α : M) {K : Set EuclN}
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma exists_chartCutoff (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    Nonempty (ChartCutoff (I := I) (M := M) α hK hK_target) := by
+    Nonempty (ChartCutoff (I := I) (M := M) α K) := by
   classical
   have hcTE_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -152,8 +151,7 @@ private lemma exists_chartCutoff (α : M) {K : Set EuclN}
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma cutoff_mul_coeff_contDiff (α : M) {K : Set EuclN}
-    {hK : IsCompact K} {hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α}
-    (ζ : ChartCutoff (I := I) (M := M) α hK hK_target)
+    (ζ : ChartCutoff (I := I) (M := M) α K)
     {c : EuclN → ℝ}
     (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α)) :
     ContDiff ℝ ∞ (fun y => ζ.toFun y * c y) := by

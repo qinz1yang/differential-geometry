@@ -91,7 +91,7 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ T))
     (hid : ∀ q, Phi t₀ q = q) :
-    TransportedAreaFirstVariation W t₀ ht₀ u Phi hid := by
+    TransportedAreaFirstVariation W t₀ u Phi hid := by
   classical
   let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
     DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)
@@ -192,7 +192,7 @@ theorem exists_transportedAreaFirstVariation_of_loopFamilyVelocityExtension
         (univ ×ˢ (Ioo a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
       (∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z : Surgery.Topology.Circle,
         Φ t (γ t₀ z) = γ t z) ∧
-      TransportedAreaFirstVariation W t₀ ⟨ht₀.1.le, ht₀.2⟩ u Φ hid := by
+      TransportedAreaFirstVariation W t₀ u Φ hid := by
   obtain ⟨X, hX, hvelIci, hvelIic⟩ := hvel
   obtain ⟨ε, hε, Φ, hΦ, hid, htraj⟩ :=
     Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := Q)

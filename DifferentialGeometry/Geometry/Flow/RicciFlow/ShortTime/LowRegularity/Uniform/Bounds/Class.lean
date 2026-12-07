@@ -295,7 +295,7 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
   simpa only [Nat.cast_one] using hsol hT hTT₀
 
 structure IsLowRegularitySolutionAt (g₀ : SmoothRiemannianMetric I M)
-    {δ Ctop B0 B1 D ρ P T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {δ Ctop B0 B1 D ρ P T : ℝ} (hT : 0 < T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap : ℝ) : Prop where
   threshold_lt_one : δ < 1
@@ -488,7 +488,6 @@ theorem isLowRegularitySolutionAt_of_remainder_bounds (g₀ : SmoothRiemannianMe
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
           (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤ D)
     {T : ℝ} (hT : 0 < T) (hTτ : T ≤ lowRegularityTimeHorizon Ctop B0 B1 D ρ P)
-    (hT1 : T ≤ 1)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (hball : ‖fLo‖ ≤ lowRegularityStateRadius Ctop B1 ρ P / 4)
     (hforce : fLo =ᵐ[timeMeasure T]
@@ -500,15 +499,15 @@ theorem isLowRegularitySolutionAt_of_remainder_bounds (g₀ : SmoothRiemannianMe
             fLo) t)))
     {Rcap : ℝ} (hcap : lowRegularityStateRadius Ctop B1 ρ P ≤ Rcap) :
     IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
-      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT hT1 fLo Rcap :=
+      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap :=
   ⟨hδ, hCtop, hB1, hρ, hP, hreal, hδ0, hδ3, hcore, hB0, hcont, htame,
     hzero, hTτ, hball, hforce, hcap⟩
 
 theorem IsLowRegularitySolutionAt.toIsLowRegularitySolution {g₀ : SmoothRiemannianMetric I M}
-    {δ Ctop B0 B1 D ρ P T Rcap : ℝ} {hT : 0 < T} {hT1 : T ≤ 1}
+    {δ Ctop B0 B1 D ρ P T Rcap : ℝ} {hT : 0 < T}
     {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
-      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT hT1 fLo Rcap) :
+      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap) :
     IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
   isLowRegularitySolution_of_remainder_bounds (I := I) (M := M) g₀ h.threshold_lt_one h.top_nonneg h.base_nonneg h.slope_nonneg h.outer_pos h.realize_pos
     h.metric_realization h.threshold_nonneg h.threshold_le_third h.smoothCore_continuous h.remainder_continuous h.remainder_lipschitz h.remainder_zero_bound hT h.time_le_horizon fLo
@@ -699,7 +698,7 @@ structure HasLowRegularityBoundsAt (g₀ g_bg : SmoothRiemannianMetric I M)
 
 structure IsBackgroundLowRegularitySolution (g₀ g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters) (hK : HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T) : Prop where
@@ -732,11 +731,11 @@ theorem exists_background_lowRegularity_solution (g₀ g_bg : SmoothRiemannianMe
     (K : LowRegularityBoundParameters) (hK : HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K) :
     ∀ {T : ℝ} (hT : 0 < T)
       (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize)
-      (hT1 : T ≤ 1),
+      (_ : T ≤ 1),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
         (gforce : timeL2
           (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
-        IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hK hT hT1 u gforce := by
+        IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hK hT u gforce := by
   intro T hT hTτ hT1
   obtain ⟨u, gforce, hmap, hmem, hforce, htrace, hpde, hbound⟩ :=
     exists_lowRegularity_solution_of_remainder_bounds (I := I) (M := M) g₀ g_bg K.threshold_lt

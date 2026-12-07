@@ -121,6 +121,7 @@ noncomputable def effectiveSourceChartSecondOrder
     (fun y => effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y /
       densityOnEuclid (I := I) g α y)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem effectiveSourceChartSecondOrder_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -131,6 +132,7 @@ theorem effectiveSourceChartSecondOrder_apply
         (fun z => effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h z /
           densityOnEuclid (I := I) g α z) y := rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem density_mul_fChartEffectiveTwice_eq_indicator_numerator
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -288,6 +290,7 @@ private lemma termA2_pair_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (weightedInvGramDerivOnEuclid_continuousOn (I := I) g α i j l₂) h_third_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termA3_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -312,6 +315,7 @@ private lemma termA3_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (densityDerivOnEuclid_continuousOn (I := I) g α l₂) h_wp_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termB1_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -349,6 +353,7 @@ private lemma termB1_memLp_vol_K
     rw [this]
     exact MemLp.zero
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termB2_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -384,6 +389,7 @@ private lemma termB2_memLp_vol_K
     rw [this]
     exact MemLp.zero
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termC1_pair_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -477,6 +483,7 @@ private lemma termC4_pair_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (weightedInvGramDerivOnEuclid_continuousOn (I := I) g α i j l₁) h_third_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termD1_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -504,6 +511,7 @@ private lemma termD1_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (densitySecondDerivOnEuclid_continuousOn (I := I) g α l₁ l₂) h_uc_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termD2_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -529,6 +537,7 @@ private lemma termD2_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (densityDerivOnEuclid_continuousOn (I := I) g α l₁) h_wp_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termE1_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
@@ -556,6 +565,7 @@ private lemma termE1_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (densitySecondDerivOnEuclid_continuousOn (I := I) g α l₁ l₂) h_fc_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma termE2_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))

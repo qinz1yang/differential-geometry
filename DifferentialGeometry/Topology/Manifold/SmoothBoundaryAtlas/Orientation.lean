@@ -30,6 +30,7 @@ theorem inclusionDifferentialEquiv_apply (x : K) (v : EuclideanSpace ℝ (Fin n)
     let _ := C.toChartedSpace
     C.inclusionDifferentialEquiv x v = mfderiv (𝓡∂ n) I (Subtype.val : K → M) x v := rfl
 
+omit [FiniteDimensional ℝ E] in
 private theorem orientation_cast_apply {a b : ℕ} (h : a = b)
     (O : ManifoldOrientation I M a) (x : M) :
     (cast (congrArg (fun k => ManifoldOrientation I M k) h) O).orientation x =

@@ -18,6 +18,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 private theorem diffQuot_coeff_cutoff_gradient_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ) (g : Fin d → E → ℝ)
@@ -181,6 +182,7 @@ private theorem diffQuot_coeff_cutoff_gradient_pointwise_bound_nonsmooth
       linarith [hfirst]
     exact (hLHS_eq.trans_le hmain).trans hRHS_le
 
+omit [NeZero d] in
 private lemma diffQuot_a_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (i j k : Fin d) {h : ℝ} (hh : h ≠ 0) :
@@ -189,6 +191,7 @@ private lemma diffQuot_a_continuous
         (fun y : E => B.a y i j) x) :=
   continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
 
+omit [NeZero d] in
 private lemma integrable_cross_3_summand_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))

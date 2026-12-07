@@ -296,7 +296,7 @@ omit [Module.Finite ℝ E] in
 theorem pinchQuotient_parabolic_nonpos
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
@@ -760,7 +760,7 @@ omit [Module.Finite ℝ E] in
 theorem pinchQuot_slab_bound
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
@@ -987,7 +987,7 @@ omit [Module.Finite ℝ E] in
 theorem exists_pinching_estimate_of_smooth_solution
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)
@@ -1073,7 +1073,7 @@ omit [Module.Finite ℝ E] in
 theorem exists_global_pinching_estimate_fields_of_smooth_solution
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [CompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)

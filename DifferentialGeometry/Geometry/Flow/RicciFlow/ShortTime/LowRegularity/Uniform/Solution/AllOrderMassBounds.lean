@@ -42,7 +42,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_all_order_weighted
     {Λ : ℝ} (hΛ : 1 ≤ Λ) :
     ∃ K : LowRegularityBoundParameters,
       HasUniformLowRegularityBounds (I := I) (M := M) gBase Λ K ∧
-        ∃ (T : ℝ) (hT : 0 < T) (hT1 : T ≤ 1),
+        ∃ (T : ℝ) (hT : 0 < T) (_ : T ≤ 1),
           ∀ (g : SmoothRiemannianMetric I M),
             MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
             (∀ a : ℕ, a ≤ 3 →
@@ -51,7 +51,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_all_order_weighted
                 ((1 : ℕ) : ℝ) T)
               (gforce : timeL2
                 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
-              IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT hT1
+              IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT
                   u gforce (lowRegularityStateRadius K.top K.slope K.outer K.realize) ∧
                 ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
                   Summable (fun i =>

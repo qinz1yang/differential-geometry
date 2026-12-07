@@ -1,6 +1,8 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-23: migrated elaboration-sensitive rescaling proofs to Mathlib 4.33
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration
@@ -362,6 +364,7 @@ private theorem quarterBallInf_le_ae
   exact ae_essInf_le (μ := volume.restrict (Metric.ball c (1 / 8 : ℝ))) (f := u)
     ⟨0, by simpa using hu_nonneg_ae⟩
 
+omit [NeZero d] in
 private theorem aemeasurable_on_ball_of_isSolution
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ} (hsol : IsSolution A.1 u)

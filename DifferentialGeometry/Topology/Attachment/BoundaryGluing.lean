@@ -155,7 +155,7 @@ theorem t2Space_quotient_of_isClosed_rel {X : Type*} [TopologicalSpace X] [T2Spa
   have hz'z : r z' z := (Quotient.eq' (s₁ := r)).mp hzq
   exact hdjW hz₁ (fun y hy => hz₂ y (r.trans hz'z hy))
 
-structure BoundaryGluing (X : Type u) [TopologicalSpace X] (ι : Type v) [Finite ι] where
+structure BoundaryGluing (X : Type u) [TopologicalSpace X] (ι : Type v) where
   left : ι → Set X
   right : ι → Set X
   attaching : ∀ i, (left i) ≃ₜ (right i)
@@ -171,6 +171,7 @@ variable [TopologicalSpace X] [TopologicalSpace X']
 
 def block (G : BoundaryGluing X ι) (i : ι) : Set X := G.left i ∪ G.right i
 
+omit [Finite ι] in
 theorem isClosed_block (G : BoundaryGluing X ι) (i : ι) : IsClosed (G.block i) :=
   (G.isClosed_left i).union (G.isClosed_right i)
 
@@ -179,18 +180,22 @@ protected def flip (G : BoundaryGluing X ι) (i : ι) : X → X := fun x =>
   if hx : x ∈ G.left i then G.attaching i ⟨x, hx⟩
   else if hx : x ∈ G.right i then (G.attaching i).symm ⟨x, hx⟩ else x
 
+omit [Finite ι] in
 theorem flip_of_mem_left (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.left i) :
     G.flip i x = G.attaching i ⟨x, hx⟩ := by
   rw [BoundaryGluing.flip, dite_eq_left hx]
 
+omit [Finite ι] in
 theorem flip_of_mem_right (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.right i) :
     G.flip i x = (G.attaching i).symm ⟨x, hx⟩ := by
   rw [BoundaryGluing.flip, dite_eq_right (fun h => (G.disjoint_left_right i).le_bot ⟨h, hx⟩), dite_eq_left hx]
 
+omit [Finite ι] in
 theorem flip_of_notMem (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∉ G.block i) :
     G.flip i x = x := by
   rw [BoundaryGluing.flip, dite_eq_right (fun h => hx (Or.inl h)), dite_eq_right (fun h => hx (Or.inr h))]
 
+omit [Finite ι] in
 theorem flip_mem_block (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.block i) :
     G.flip i x ∈ G.block i := by
   rcases hx with hx | hx
@@ -199,6 +204,7 @@ theorem flip_mem_block (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.
   · rw [G.flip_of_mem_right hx]
     exact Or.inl ((G.attaching i).symm ⟨x, hx⟩).2
 
+omit [Finite ι] in
 theorem flip_attaching (G : BoundaryGluing X ι) (i : ι) (z : G.left i) :
     G.flip i ((G.attaching i z : X)) = (z : X) := by
   rw [G.flip_of_mem_right (G.attaching i z).2]
@@ -206,6 +212,7 @@ theorem flip_attaching (G : BoundaryGluing X ι) (i : ι) (z : G.left i) :
     Subtype.ext rfl
   exact congrArg Subtype.val (by rw [h, Homeomorph.symm_apply_apply])
 
+omit [Finite ι] in
 theorem flip_symm_attaching (G : BoundaryGluing X ι) (i : ι) (w : G.right i) :
     G.flip i (((G.attaching i).symm w : X)) = (w : X) := by
   rw [G.flip_of_mem_left ((G.attaching i).symm w).2]
@@ -213,6 +220,7 @@ theorem flip_symm_attaching (G : BoundaryGluing X ι) (i : ι) (w : G.right i) :
       = (G.attaching i).symm w := Subtype.ext rfl
   exact congrArg Subtype.val (by rw [h, Homeomorph.apply_symm_apply])
 
+omit [Finite ι] in
 theorem flip_involutive (G : BoundaryGluing X ι) (i : ι) : Function.Involutive (G.flip i) := by
   intro x
   rcases em (x ∈ G.left i) with hx | hx
@@ -244,20 +252,24 @@ private theorem isEquivalence_of_blocks {Y : Type*} {κ : Type*} {block : κ →
       subst hij
       exact Or.inl (by rw [hz, hy, hflip i x])
 
+omit [Finite ι] in
 theorem isEquivalence_rel (G : BoundaryGluing X ι) : Equivalence G.rel :=
   isEquivalence_of_blocks (block := G.block) (fun _ _ hij => G.disjoint_blocks _ _ hij)
     (fun i => G.flip_involutive i) (fun _ _ hx => G.flip_mem_block hx)
 
 def setoid (G : BoundaryGluing X ι) : Setoid X := ⟨G.rel, G.isEquivalence_rel⟩
 
+omit [Finite ι] in
 theorem rel_of_mem_left (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.left i) :
     G.rel x (G.attaching i ⟨x, hx⟩) :=
   Or.inr ⟨i, Or.inl hx, (G.flip_of_mem_left hx).symm⟩
 
+omit [Finite ι] in
 theorem rel_of_mem_right (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.right i) :
     G.rel x ((G.attaching i).symm ⟨x, hx⟩) :=
   Or.inr ⟨i, Or.inr hx, (G.flip_of_mem_right hx).symm⟩
 
+omit [Finite ι] in
 theorem rel_of_attaching (G : BoundaryGluing X ι) (i : ι) (z : G.left i) :
     G.rel ((G.attaching i z : X)) (z : X) :=
   Or.inr ⟨i, Or.inr (G.attaching i z).2, (G.flip_attaching i z).symm⟩
@@ -308,12 +320,14 @@ instance instT2SpaceQuotient (G : BoundaryGluing X ι) [T2Space X] [CompactSpace
     T2Space (Quotient G.setoid) :=
   t2Space_quotient_of_isClosed_rel G.isClosed_setOf_rel
 
+omit [Finite ι] in
 theorem eq_of_rel_of_notMem (G : BoundaryGluing X ι) {x y : X}
     (hx : ∀ i, x ∉ G.block i) (h : G.rel x y) : x = y := by
   rcases h with rfl | ⟨i, hx', -⟩
   · rfl
   · exact absurd hx' (hx i)
 
+omit [Finite ι] in
 theorem injOn_quotientMk (G : BoundaryGluing X ι) :
     InjOn (Quotient.mk'' : X → Quotient G.setoid) {x : X | ∀ i, x ∉ G.block i} := by
   intro x hx y hy hxy
@@ -333,27 +347,33 @@ def restrict (G : BoundaryGluing X ι) (s : Set ι) : BoundaryGluing X s where
   disjoint_left_right i := G.disjoint_left_right i.1
   disjoint_blocks i j hij := G.disjoint_blocks i.1 j.1 fun h => hij (Subtype.ext h)
 
+omit [Finite ι] in
 theorem block_restrict (G : BoundaryGluing X ι) (s : Set ι) (i : s) :
     (G.restrict s).block i = G.block i.1 := rfl
 
+omit [Finite ι] in
 theorem flip_restrict (G : BoundaryGluing X ι) (s : Set ι) (i : s) :
     (G.restrict s).flip i = G.flip i.1 := rfl
 
+omit [Finite ι] in
 theorem rel_restrict_iff (G : BoundaryGluing X ι) (s : Set ι) (x y : X) :
     (G.restrict s).rel x y ↔
       x = y ∨ ∃ i : s, x ∈ G.block i.1 ∧ y = G.flip i.1 x :=
   Iff.rfl
 
+omit [Finite ι] in
 theorem rel_restrict_imp (G : BoundaryGluing X ι) (s : Set ι) {x y : X}
     (h : (G.restrict s).rel x y) : G.rel x y := by
   rcases h with h | ⟨i, hx, hy⟩
   · exact Or.inl h
   · exact Or.inr ⟨i.1, hx, hy⟩
 
+omit [Finite ι] in
 theorem setoid_restrict_le (G : BoundaryGluing X ι) (s : Set ι) :
     (G.restrict s).setoid ≤ G.setoid :=
   fun _ _ h => G.rel_restrict_imp s h
 
+omit [Finite ι] in
 theorem rel_restrict_univ_iff (G : BoundaryGluing X ι) (x y : X) :
     (G.restrict univ).rel x y ↔ G.rel x y := by
   refine ⟨G.rel_restrict_imp univ, fun h => ?_⟩
@@ -361,10 +381,12 @@ theorem rel_restrict_univ_iff (G : BoundaryGluing X ι) (x y : X) :
   · exact Or.inl h
   · exact Or.inr ⟨⟨i, trivial⟩, hx, hy⟩
 
+omit [Finite ι] in
 theorem setoid_restrict_univ (G : BoundaryGluing X ι) :
     (G.restrict univ).setoid = G.setoid :=
   Setoid.ext (G.rel_restrict_univ_iff · ·)
 
+omit [Finite ι] in
 theorem setoid_restrict_empty (G : BoundaryGluing X ι) :
     (G.restrict (∅ : Set ι)).setoid = ⊥ := by
   refine Setoid.ext fun x y => ?_

@@ -28,6 +28,7 @@ variable {n : ℕ} {U : Set E}
 def stationaryOn (V : Varifold n U) (W : Set (E)) : Prop :=
   ∀ X : TestVectorField (E := E) U, tsupport X.toFun ⊆ W → V.firstVariation X = 0
 
+omit [BorelSpace E] in
 theorem isStationary.stationaryOn {V : Varifold n U} (hV : V.isStationary)
     (W : Set (E)) : V.stationaryOn W := fun X _ ↦ hV X
 

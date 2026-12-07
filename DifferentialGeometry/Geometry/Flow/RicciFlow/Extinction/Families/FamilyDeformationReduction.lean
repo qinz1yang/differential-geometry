@@ -101,6 +101,8 @@ private theorem continuousAt_of_eq_subtype_val {X α : Type*} [tX : TopologicalS
   rw [hFs z hz.2]
   exact hZsub (a := ⟨z, hz.2⟩) hz.1
 
+omit [SigmaCompactSpace Q] in
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampFamilyInput_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ)
@@ -209,6 +211,7 @@ theorem rampFamilyInput_of_windowExtension
           (K.exists_solution c hs hr).choose_spec.2.2.1⟩
     ⟩
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_family_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda omega : ℝ)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
@@ -229,6 +232,7 @@ theorem rfs_csf_ramp_family_of_windowExtension
     (rampFamilyInput_of_windowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b)
       B e lambda omega K H)
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_rampFamilyFlowSolutions_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
@@ -244,6 +248,7 @@ theorem rfs_rampFamilyFlowSolutions_of_windowExtension
     hinit K (rampFamilyInput_of_windowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b)
       B e lambda omega K H)
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_preparedFamilyFlowData_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (L₀ Theta₀ omega : ℝ)
@@ -281,6 +286,7 @@ theorem rfs_preparedFamilyFlowData_of_windowExtension
         (hwindow lambda hlambda hlambda_one prepared hsmooth))
     hprojected
 
+omit [SigmaCompactSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_family_deformation_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b)
     {d : ℕ}

@@ -147,13 +147,13 @@ theorem galerkin_action_all_order_tame_bound_background (g₀ g_bg : SmoothRiema
 theorem exists_uniform_galerkin_energy_bound_all_orders_above_five_background
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters)
-    {T κ ε : ℝ} {hT : 0 < T} {hT1 : T ≤ 1}
+    {T κ ε : ℝ} {hT : 0 < T}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap : ℝ)
-    (hsol : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1
+    (hsol : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap)
     {fseq : ℕ → timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}

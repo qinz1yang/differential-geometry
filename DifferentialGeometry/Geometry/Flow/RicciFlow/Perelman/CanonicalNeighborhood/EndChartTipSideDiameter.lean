@@ -27,8 +27,8 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.EndChartTipSideDiameterBound (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∃ L : ℝ, 0 < L ∧ ∀ᶠ i in Filter.atTop,
-    ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
-      (E : EndChart g H (ray.point (d i)) hx), ∀ x y : W,
+    ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
+      (E : EndChart g H (ray.point (d i))), ∀ x y : W,
       E.cross.tube.height x ≤ 1 / 2 → E.cross.tube.height y ≤ 1 / 2 →
         dist x y ≤ L / Real.sqrt (metricScalarAt g (ray.point (d i)))
 

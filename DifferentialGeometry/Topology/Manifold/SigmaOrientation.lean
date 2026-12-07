@@ -81,6 +81,7 @@ theorem mfderiv_sigmaMk (i : ι) (q : M i) :
 
 variable [FiniteDimensional ℝ E] [∀ i, IsManifold I ∞ (M i)] {n : ℕ}
 
+omit [FiniteDimensional ℝ E] in
 theorem sigmaMk_preserves_orientation (hdim : Module.finrank ℝ E = n)
     (o : ∀ i, ManifoldOrientation I (M i) n) (i : ι) (q : M i) :
     Orientation.map (Fin n) ((isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) i q).mfderivToContinuousLinearEquiv

@@ -94,6 +94,7 @@ theorem orientation_propagate {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     DifferentialGeometry.ManifoldOrientation.restrictOpen_orientation] at h
   exact h
 
+omit [FiniteDimensional ℝ E] in
 theorem orientation_of_eventuallyEq_id {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     (O : ManifoldOrientation I N n) {y0 : N} (hy0 : y0 ∈ G.source)
     (h : G =ᶠ[nhds y0] id) :

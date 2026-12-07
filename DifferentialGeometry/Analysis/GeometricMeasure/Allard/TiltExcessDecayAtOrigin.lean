@@ -1723,7 +1723,7 @@ private theorem weight_density : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ 
     · simp [indicator_of_notMem hy]
 
 private theorem ae_toMeasure_of_ae_weight {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {U : Set E}
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] {U : Set E}
     {V : Varifold n U} {P : E → Grassmannian n E} (hPm : AEMeasurable P V.weight)
     (hVP : V.toMeasure = V.weight.map (fun x => (x, P x))) {p : E × Grassmannian n E → Prop}
     (h : ∀ᵐ x ∂V.weight, p (x, P x)) : ∀ᵐ z ∂V.toMeasure, p z := by
@@ -1746,7 +1746,7 @@ private theorem ae_toMeasure_of_ae_weight {n : ℕ} {E : Type*} [NormedAddCommGr
   rwa [← hxe]
 
 private theorem lintegral_tilt_eq {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {U : Set E}
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] {U : Set E}
     (V : Varifold n U) (z : E) {s : ℝ} (hs : 0 < s) (T : Grassmannian n E) :
     ∫⁻ w in closedBall z s ×ˢ (univ : Set (Grassmannian n E)),
         ENNReal.ofReal ((w.2.starProjection - T.starProjection).hilbertSchmidtInner
@@ -1797,7 +1797,7 @@ private theorem weight_mul_hilbertSchmidt_sub_le_tiltExcess {n : ℕ} {E : Type*
     _ = 2 * ENNReal.ofReal s ^ n * (V.tiltExcess z s P + V.tiltExcess z s Q) := by ring
 
 private theorem tiltExcess_le_of_subset {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {U : Set E}
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] {U : Set E}
     (V : Varifold n U) {z w : E} {s t : ℝ} (S : Grassmannian n E) (hs : 0 < s) (hst : s ≤ t)
     (hsub : closedBall z s ⊆ closedBall w t) :
     V.tiltExcess z s S ≤ ENNReal.ofReal ((t / s) ^ n) * V.tiltExcess w t S := by

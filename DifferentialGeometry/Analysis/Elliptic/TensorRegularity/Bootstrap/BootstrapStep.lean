@@ -46,7 +46,7 @@ section ChartPerturbedSource
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-omit [T2Space M] in
+omit [T2Space M] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_perturbedSource_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
@@ -119,6 +119,7 @@ theorem tensorComponent_perturbedSource_contDiff
   exact (ContinuousLinearMap.apply ℝ ℝ
     (EuclideanSpace.single j (1 : ℝ))).contDiff.comp h_fderiv_prod
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_partial_isSmoothWeakSolution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
@@ -701,6 +702,7 @@ theorem tsupport_finsetSum_subset_of_forall
     have hax : x ∉ tsupport (F a) := fun h => hxB (hF a ha h)
     exact image_eq_zero_of_notMem_tsupport hax))
 
+omit [NeZero d] in
 theorem tsupport_perturbedSource_subset
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     {u f : EE → ℝ} {S : Set EE} (hS_closed : IsClosed S)

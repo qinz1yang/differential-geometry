@@ -210,6 +210,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [I.Boundaryless] in
 private theorem exists_trunc_tower
     {D : RealTimeInterval}
     (G : MetricConnectionFamily (I := I) (M := M) Real)

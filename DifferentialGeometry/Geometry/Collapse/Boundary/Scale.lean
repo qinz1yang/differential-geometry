@@ -26,7 +26,7 @@ attribute [local instance] interiorCharted interiorManifold
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier}
 
-structure BoundaryScale (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+structure BoundaryScale (W : CompactCarrier.{0})
     (g : SmoothRiemannianMetric W.model W.Carrier) (w Λ : ℝ) where
   rho : W.Carrier → ℝ
   rho_pos : ∀ p, 0 < rho p

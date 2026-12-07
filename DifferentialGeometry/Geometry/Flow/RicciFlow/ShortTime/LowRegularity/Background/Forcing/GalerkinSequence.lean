@@ -42,7 +42,7 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
     (hT : 0 < T) (hT1 : T ≤ 1)
     (solution : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 solution fLo Rcap) :
+    (hlo : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT solution fLo Rcap) :
     ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       Tendsto fseq atTop (𝓝 fLo) ∧
       ∀ N : ℕ,
@@ -291,7 +291,7 @@ theorem exists_galerkin_projected_forcing_sequence_with_mode_convergence_backgro
     (hT : 0 < T) (hT1 : T ≤ 1)
     (solution : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 solution fLo Rcap) :
+    (hlo : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT solution fLo Rcap) :
     ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       Tendsto fseq atTop (𝓝 fLo) ∧
       (∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,

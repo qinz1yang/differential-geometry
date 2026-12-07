@@ -230,12 +230,12 @@ end Collar
 section Orient
 
 private theorem preservesOrientation_of_oriented {E H E' H' F G : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [FiniteDimensional ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+    [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
     {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace G]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {J : ModelWithCorners ℝ F G} {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y]
     [IsManifold J ∞ Y] (f : M ≃ₘ⟮I, I'⟯ N) (FM : M → Y) (FN : N → Y)
     (hFN : ∀ y, MDifferentiableAt I' J FN y) (hcomp : ∀ x, FN (f x) = FM x)

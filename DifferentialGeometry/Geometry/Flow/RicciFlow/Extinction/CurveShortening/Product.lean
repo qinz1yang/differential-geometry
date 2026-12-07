@@ -250,7 +250,7 @@ private theorem metricFiberCompatible_of_coverShift_invariant [T2Space M]
     (coverProductMetric g lambda hlambda) f hf Φ hcomp hmetric y
 
 structure QuotientProductAtlas (I : ModelWithCorners ℝ E H) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] where
+    [TopologicalSpace M] [ChartedSpace H M] where
   charts : ChartedSpace (ModelProd H ℝ) (M × Surgery.Topology.Circle)
   smoothManifold : letI := charts
     IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ (M × Surgery.Topology.Circle)

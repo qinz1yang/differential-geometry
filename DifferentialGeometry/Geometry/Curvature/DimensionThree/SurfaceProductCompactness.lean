@@ -111,6 +111,7 @@ variable {H : Type} [TopologicalSpace H]
 variable (g : SmoothRiemannianMetric I M)
   (P : GlobalSurfaceProductSplitting (I := I) (M := M) g)
 
+omit [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem metricScalarAt_eq_base (y : P.N) (t : ℝ) :
     let _ : TopologicalSpace P.N := P.topologyN
     let _ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) P.N := P.chartedN
@@ -135,6 +136,7 @@ theorem metricScalarAt_eq_base (y : P.N) (t : ℝ) :
   rw [hprod] at heqscalar
   exact (heqscalar.symm.trans hpull).trans (metricScalarAt_lifted g (P.F (y, t)))
 
+omit [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem compactSpace_of_compact_of_base_scalar_pos [CompactSpace M]
     (hscalar : ∀ x, 0 < metricScalarAt g x) :
     let _ : TopologicalSpace P.N := P.topologyN
@@ -149,6 +151,7 @@ theorem compactSpace_of_compact_of_base_scalar_pos [CompactSpace M]
     g P.metricN P.completeN P.F (by simpa only [flatModelMetric] using P.pullbackMetric_eq_prod g)
     hscalar
 
+omit [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem compactSpace_of_compact_of_nonnegative_of_rank_one [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (P : GlobalSurfaceProductSplitting (I := I) (M := M) g)

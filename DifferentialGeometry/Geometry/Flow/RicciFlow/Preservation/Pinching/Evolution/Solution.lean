@@ -259,7 +259,7 @@ omit [Module.Finite ℝ E] in
 theorem ricci_norm_heat_equation_and_laplacian_identity_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (_hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     RicciNormHeatEquationOn
@@ -284,7 +284,7 @@ omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_laplacian_eq
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
@@ -300,7 +300,7 @@ omit [Module.Finite ℝ E] in
 theorem exists_trace_free_ricci_reaction_relation_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (_hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (_hdim : ∀ (_t : Real) (x : M),
@@ -328,7 +328,7 @@ omit [Module.Finite ℝ E] in
 theorem exists_trace_free_ricci_norm_sq_heat_equation
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (_hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (_hdim : ∀ (_t : Real) (x : M),
@@ -356,7 +356,7 @@ omit [Module.Finite ℝ E] in
 private theorem exists_trace_free_ricci_heat_data_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (hdim : ∀ (_t : Real) (x : M),
@@ -404,7 +404,7 @@ omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (hdim : ∀ (_t : Real) (x : M),
@@ -441,7 +441,7 @@ omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
@@ -690,7 +690,7 @@ omit [Module.Finite ℝ E] in
 theorem pinch_quotient_evolution_of_solution_components
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (S : SolutionOn (I := I) (M := M) D)

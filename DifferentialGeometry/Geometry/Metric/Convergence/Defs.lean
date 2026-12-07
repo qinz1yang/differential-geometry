@@ -105,7 +105,7 @@ structure MetricCInfConvergence
     (I : ModelWithCorners Real E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M]
     [T2Space M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] where
+    where
   gSeq : Nat -> SmoothRiemannianMetric I M
   gInf : SmoothRiemannianMetric I M
   gRef : SmoothRiemannianMetric I M

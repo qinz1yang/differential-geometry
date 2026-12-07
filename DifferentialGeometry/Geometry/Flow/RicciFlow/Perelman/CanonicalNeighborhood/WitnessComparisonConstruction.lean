@@ -65,6 +65,7 @@ def metricComparisonOnOfGenuineTimeTowers
     rw [hB₀]
   close := hbound
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.exists_source_capture_reserve
     (h : ℝ → SmoothRiemannianMetric I N) (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (F : PartialDiffeomorph I Topology.Manifold.ThreeSpaceModel N M ∞) (p : N)

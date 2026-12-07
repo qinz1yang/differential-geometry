@@ -39,7 +39,7 @@ theorem rfs_plateau_upper_comparison_of_frontiers
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (V : TransportedAreaFirstVariation W t₀ ht₀ F.disk Phi hid) :
+    (V : TransportedAreaFirstVariation W t₀ F.disk Phi hid) :
     let Vv := F.disk.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := F.disk.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
@@ -77,7 +77,7 @@ theorem plateau_upper_slope_bound_of_frontiers
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
-    (V : TransportedAreaFirstVariation W t₀ ht₀ F.disk Phi hid) {upper : ℝ}
+    (V : TransportedAreaFirstVariation W t₀ F.disk Phi hid) {upper : ℝ}
     (hupper : (1 / 2 : ℝ) *
         (∫ z in Metric.closedBall (0 : ℂ) 1,
           DifferentialGeometry.Geometry.Measure.diskExtension (F.disk.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
@@ -198,7 +198,7 @@ theorem SmoothDisk.const_isConformal (g : SmoothRiemannianMetric I Q) (q : Q) :
 theorem transportedAreaFirstVariation_refl
     (W : SmoothMetricWindow (I := I) (M := Q) D a b) (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
     (u : SmoothDisk (I := I) (Q := Q)) (hconf : u.IsConformal (W.family.metric t₀)) :
-    TransportedAreaFirstVariation W t₀ ht₀ u (fun _ => Diffeomorph.refl I Q ∞)
+    TransportedAreaFirstVariation W t₀ u (fun _ => Diffeomorph.refl I Q ∞)
       (fun _ => rfl) := by
   classical
   let c : Topology.StandardModelCopy I Q E :=

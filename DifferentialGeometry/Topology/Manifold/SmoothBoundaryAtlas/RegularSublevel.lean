@@ -174,6 +174,7 @@ variable {E H M F K N : Type*}
   [TopologicalSpace K] (J : ModelWithCorners ℝ F K)
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
 
+omit [FiniteDimensional ℝ E] in
 theorem orientation_cast_apply_eq_reindex {a b : ℕ} (h : a = b)
     (O : ManifoldOrientation I M a) (x : M) :
     (cast (congrArg (fun k => ManifoldOrientation I M k) h) O).orientation x =

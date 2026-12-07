@@ -237,6 +237,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
+omit [SigmaCompactSpace M] in
 private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_identity_metricComparisonOn_of_timeJets
     (h g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (U : Set M) {c b : ℝ} (hcb : c < b)
     (order : ℕ) (eps : ℝ) (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2)

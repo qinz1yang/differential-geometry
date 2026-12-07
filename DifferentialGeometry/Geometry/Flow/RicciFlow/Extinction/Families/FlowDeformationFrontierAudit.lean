@@ -105,6 +105,7 @@ theorem preparedFamilyFlowConclusion_of_input
       (h.1 lambda hlambda hlambda_one prepared hsmooth)
       (h.2 lambda hlambda hlambda_one prepared hsmooth)
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampFamilyFlowSolutionsFrontier_of_ramp_fronts
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
@@ -140,6 +141,7 @@ theorem preparedFamilyFlowInput_iff_conclusion_and_projected
       hc lambda hlambda hlambda_one prepared hsmooth
     exact ⟨solutions, hcont, hdata⟩
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_prepared_family_flow_of_projected_frontier
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
@@ -189,6 +191,7 @@ def PreparedFamilyInitialBoundsFront (B : RicciBackground (I := I) (M := Q) D a 
         (initialRamp (prepared p).1).totalCurvature (fun _ => B.family.metric a) lambda 0 ≤
           Theta₀
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem preparedFamilyFlowData_of_ramp_frontiers
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (L₀ Theta₀ : ℝ)
@@ -209,6 +212,7 @@ theorem preparedFamilyFlowData_of_ramp_frontiers
   rfs_preparedFamilyFlowData_of_frontier B e L₀ Theta₀ hbounds
     (rampFamilyFlowSolutionsFrontier_of_ramp_fronts B e hcontinuous hexists hfamily) hprojected
 
+omit [SigmaCompactSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_family_deformation_of_projected_frontier
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)

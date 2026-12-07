@@ -402,7 +402,7 @@ def chartPartialDiffeomorph
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas he)
 
 def reindexManifoldOrientation {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {H M' : Type*} [TopologicalSpace H]
+    {H M' : Type*} [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [TopologicalSpace M'] [ChartedSpace H M']
     [IsManifold I ∞ M'] {n m : ℕ} (e : Fin n ≃ Fin m)
     (o : DifferentialGeometry.ManifoldOrientation I M' n) :

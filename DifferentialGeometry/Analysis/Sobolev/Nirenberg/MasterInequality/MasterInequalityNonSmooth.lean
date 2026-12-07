@@ -166,6 +166,7 @@ private lemma aestronglyMeasurable_v_test
   exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.aestronglyMeasurable_nirenbergTestFunction
     hη.continuous hu_l2.aestronglyMeasurable k h
 
+omit [NeZero d] in
 theorem c_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}
@@ -508,6 +509,7 @@ theorem c_term_bound_nonsmooth_quantitative
     linarith
   linarith
 
+omit [NeZero d] in
 theorem c_term_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}
@@ -580,6 +582,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 private theorem cross_2_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (g : Fin d → E → ℝ)
@@ -693,6 +696,7 @@ private theorem cross_2_pointwise_bound_nonsmooth
     linarith [hfirst]
   exact (hLHS_eq.trans_le hmain).trans hRHS_le
 
+omit [NeZero d] in
 private lemma exists_bound_cross_2_coefficient
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
@@ -718,6 +722,7 @@ private lemma exists_bound_cross_2_coefficient
     hη_sq_support.mul_left
   exact exists_bound_of_continuous_compactSupport h_prod_cont h_prod_support
 
+omit [NeZero d] in
 private lemma integrable_cross_2_summand_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {g : Fin d → E → ℝ}

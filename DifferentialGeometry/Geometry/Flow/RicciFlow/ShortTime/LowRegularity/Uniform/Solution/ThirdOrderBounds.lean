@@ -43,7 +43,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_th
     {Λ : ℝ} (hΛ : 1 ≤ Λ) :
     ∃ K : LowRegularityBoundParameters,
       HasUniformLowRegularityBounds (I := I) (M := M) gBase Λ K ∧
-        ∃ (T : ℝ) (hT : 0 < T) (hT1 : T ≤ 1),
+        ∃ (T : ℝ) (hT : 0 < T) (_ : T ≤ 1),
           ∀ (g : SmoothRiemannianMetric I M),
             MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
             (∀ a : ℕ, a ≤ 3 →
@@ -56,7 +56,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_th
                 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
               (Φ : ℝ),
               IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K
-                  hT hT1
+                  hT
                   u gforce (lowRegularityStateRadius K.top K.slope K.outer K.realize) ∧
                 (∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
                   ∀ t ∈ Set.Icc (0 : ℝ) T,
@@ -87,7 +87,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_th
   have hK := hKuniform.bounds g hEq hjet
   obtain ⟨u, gforce, hsolve⟩ :=
     exists_background_lowRegularity_solution (I := I) (M := M) g gBase K hK hT le_rfl hT1
-  let hsolveAt : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT hT1
+  let hsolveAt : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT
       u gforce (lowRegularityStateRadius K.top K.slope K.outer K.realize) := {
     bounds := hK
     solve := hsolve

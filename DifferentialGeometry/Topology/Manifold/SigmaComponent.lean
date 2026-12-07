@@ -107,6 +107,7 @@ def sigmaComponentDiffeomorph (i : ι) (x : M i) :
 
 variable [FiniteDimensional ℝ E] {n : ℕ}
 
+omit [FiniteDimensional ℝ E] in
 theorem sigmaComponentDiffeomorph_preservesOrientation
     (hdim : Module.finrank ℝ E = n) (o : ∀ i, ManifoldOrientation I (M i) n)
     (i : ι) (x : M i) :

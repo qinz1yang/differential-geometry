@@ -79,7 +79,7 @@ theorem secLower_constant_real {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2)
   have hC2inv : 0 < C2⁻¹ := inv_pos.mpr hC2p
   nlinarith
 
-omit [SigmaCompactSpace N] in
+omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem secLower_image_of_comparison {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
     {g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞} {A : Set P}
     {order : ℕ} {δ C2 C2' Rlow Q Q' : ℝ}

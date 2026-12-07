@@ -212,8 +212,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.tailIndex_spec (g :
           {0} (⌈H.neckPrecision⁻¹⌉₊) H.neckPrecision) :=
   Classical.choose_spec H.cylindrical_tail
 
-structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.EndChart (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W)
-    (hx : x ∈ H.subend (tailIndex g H)) where
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.EndChart (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W) where
   cyl : Geometry.Neck.CylinderReference
   F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞
   p : Sphere 2
@@ -228,8 +227,8 @@ structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.EndChart (g : Smo
 
 omit [SigmaCompactSpace W] in
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W)
-    (hx : x ∈ H.subend (tailIndex g H)) : EndChart g H x hx :=
-  Classical.choice (show Nonempty (EndChart g H x hx) from by
+    (hx : x ∈ H.subend (tailIndex g H)) : EndChart g H x :=
+  Classical.choice (show Nonempty (EndChart g H x) from by
     obtain ⟨cyl, F, p, hcenter, hG, hsource, hQ, hcmp⟩ := tailIndex_spec g H x hx
     obtain ⟨G⟩ := hG
     obtain ⟨cmp⟩ := hcmp
@@ -316,7 +315,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_section_di
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.EndChart.section_diameter_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g}
-    {x : W} {hx : x ∈ H.subend (tailIndex g H)} (E : EndChart g H x hx) :
+    {x : W} (E : EndChart g H x) :
     ∀ y ∈ E.cross.tube.sectionSet (1 / 2),
       dist x y ≤ transverseShortcutConstant W / Real.sqrt (metricScalarAt g x) := by
   intro y hy
@@ -763,8 +762,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop) :
     ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
-      ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (ray.point (d i)) hx), ∀ x : W,
+      ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
+        (E : EndChart g H (ray.point (d i))), ∀ x : W,
         dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i →
           E.cross.tube.height x < 1 / 2 := by
   classical
@@ -777,8 +776,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_
   filter_upwards [hlarge.eventually_ge_atTop
       (max 1 ((2 * transverseShortcutConstant W / e) ^ 2 + 1)),
     hlim.eventually (eventually_lt_nhds hdeepRadius)] with i hbig hdi
-  intro hx E x hxlt
   set x₀ : W := ray.point (d i) with hx₀
+  intro hx E x hxlt
   have hdpos : 0 < d i := (hd i).1
   have hxend : dist (x₀ : UniformSpace.Completion W) H.endpoint = d i := ray.radial (d i) (hd i)
   have hsmul : 1 ≤ metricScalarAt g x₀ * d i ^ 2 := le_trans (le_max_left _ _) hbig
@@ -792,7 +791,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_
     linarith
   have hdiam : transverseShortcutConstant W / Real.sqrt (metricScalarAt g x₀) <
       d i * (e / 2) := div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hspos hdpos hspread
-  have hsec := EndChart.section_diameter_le (g := g) (H := H) (x := x₀) (hx := hx) E
+  have hsec := EndChart.section_diameter_le (g := g) (H := H) (x := x₀) E
   have hfar : ∀ y ∈ E.cross.tube.sectionSet (1 / 2),
       (1 - e) * d i < dist (y : UniformSpace.Completion W) H.endpoint := by
     intro y hy
@@ -834,8 +833,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_
 def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.HornRadialExitPosition (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
-    ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
-      (E : EndChart g H (ray.point (d i)) hx), ∀ x : W,
+    ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
+      (E : EndChart g H (ray.point (d i))), ∀ x : W,
       (1 + e) * d i < dist (x : UniformSpace.Completion W) H.endpoint →
         (1 / 2 : ℝ) < E.cross.tube.height x
 
@@ -941,8 +940,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_endChart
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W))
       l (nhds H.endpoint)) (j : ℕ) :
     ∀ᶠ i in l,
-      ∀ (hx : w i ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (w i) hx),
+      ∀ (_ : w i ∈ H.subend (tailIndex g H))
+        (E : EndChart g H (w i)),
         {x : W | E.cross.tube.height x ≤ 1 / 2} ⊆ H.subend j := by
   obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H j
   obtain ⟨k, hk⟩ := H.curvature_diverges
@@ -983,8 +982,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_endChart
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W))
       l (nhds H.endpoint)) {R : ℝ} (hR : 0 < R) :
     ∀ᶠ i in l,
-      ∀ (hx : w i ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (w i) hx), ∀ x : W,
+      ∀ (_ : w i ∈ H.subend (tailIndex g H))
+        (E : EndChart g H (w i)), ∀ x : W,
         E.cross.tube.height x ≤ 1 / 2 →
           dist (x : UniformSpace.Completion W) H.endpoint < R := by
   obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hR

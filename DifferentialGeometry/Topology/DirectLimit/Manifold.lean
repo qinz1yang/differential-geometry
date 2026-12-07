@@ -152,7 +152,7 @@ structure SmoothSeqSystem
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     (A : ℕ → Type u) [∀ k, TopologicalSpace (A k)] [∀ k, ChartedSpace H (A k)]
-    [∀ k, IsManifold I ∞ (A k)] [∀ k, Nonempty (A k)]
+    [∀ k, Nonempty (A k)]
     extends SeqSystem A where
   contMDiff_map : ∀ {k ℓ : ℕ} (h : k ≤ ℓ), ContMDiff I I ∞ (toSeqSystem.map h)
   contMDiffOn_invFun_map : ∀ {k ℓ : ℕ} (h : k ≤ ℓ),
@@ -268,6 +268,7 @@ def ofSucc (f : ∀ k, A k → A (k + 1))
   contMDiff_map h := succMap_contMDiff f hf h
   contMDiffOn_invFun_map h := succMap_inv_mdiff f hemb hfInv h
 
+omit [∀ (k : ℕ), IsManifold I ∞ (A k)] in
 @[simp] theorem ofSucc_map_succ (f : ∀ k, A k → A (k + 1))
     (hemb : ∀ k, IsOpenEmbedding (f k))
     (hf : ∀ k, ContMDiff I I ∞ (f k))
@@ -280,6 +281,7 @@ def ofSucc (f : ∀ k, A k → A (k + 1))
   rw [show Nat.le_succ k = Nat.le.step (Nat.le_refl k) by rfl,
     Nat.leRecOn_succ (Nat.le_refl k) x, Nat.leRecOn_self]
 
+omit [∀ (k : ℕ), IsManifold I ∞ (A k)] in
 theorem transitionHomeo_contMDiffOn (k ℓ : ℕ) :
     ContMDiffOn I I ∞ (S.toSeqSystem.transitionHomeo k ℓ)
       (S.toSeqSystem.transitionHomeo k ℓ).source := by
@@ -422,6 +424,7 @@ noncomputable def inclPartialDiffeo (k : ℕ) :
 @[simp] theorem inclPartialDiffeo_apply (k : ℕ) (z : S.toSeqSystem.Lim) :
     S.inclPartialDiffeo k z = Function.invFun (S.toSeqSystem.incl k) z := rfl
 
+omit [∀ (k : ℕ), IsManifold I ∞ (A k)] in
 theorem invIncl_incl_le {j k : ℕ} (hjk : j ≤ k) (a : A j) :
     Function.invFun (S.toSeqSystem.incl k) (S.toSeqSystem.incl j a)
       = S.toSeqSystem.map hjk a := by

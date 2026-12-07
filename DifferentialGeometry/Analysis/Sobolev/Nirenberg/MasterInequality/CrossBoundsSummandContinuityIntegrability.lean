@@ -29,6 +29,7 @@ lemma continuous_diffQuot_smooth
     Continuous (diffQuot k h v) :=
   (contDiff_diffQuot_of_contDiff (d := d) hv k hh).continuous
 
+omit [NeZero d] in
 private lemma cross_1_summand_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -65,6 +66,7 @@ private lemma cross_1_summand_continuous
   refine (((((continuous_const.mul h_translate_a).mul hη.continuous).mul
     h_partial_η).mul h_diffQuot_partial_u).mul h_diffQuot_u)
 
+omit [NeZero d] in
 private lemma cross_1_summand_compactSupport
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ)
@@ -137,6 +139,7 @@ lemma integrable_eta_sq_diffQuot_sum
     h_eta_sq_support.mul_right
   exact h_prod_cont.integrable_of_hasCompactSupport h_prod_support
 
+omit [NeZero d] in
 lemma integrable_cross_1_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -226,6 +229,7 @@ lemma integrable_const_indicator_diffQuot_sq
     h_inner_cont.continuousOn).integrable_indicator
     h_tsupp_meas
 
+omit [NeZero d] in
 private lemma cross_2_summand_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -249,6 +253,7 @@ private lemma cross_2_summand_continuous
     continuous_diffQuot_partial_u (d := d) hu j k hh
   exact (((h_dq_a.mul h_eta_sq_cont).mul h_partial_u).mul h_dq_partial_u)
 
+omit [NeZero d] in
 private lemma cross_2_summand_compactSupport
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ) {η : E → ℝ} (hη_support : HasCompactSupport η)
@@ -271,6 +276,7 @@ private lemma cross_2_summand_compactSupport
     h1.mul_right
   exact h2.mul_right
 
+omit [NeZero d] in
 lemma integrable_cross_2_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -324,6 +330,7 @@ lemma integrable_const_eta_sq_indicator_partial_sq
     h_step1.mul_right
   exact h_cont.integrable_of_hasCompactSupport h_step2
 
+omit [NeZero d] in
 private lemma cross_3_summand_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -349,6 +356,7 @@ private lemma cross_3_summand_continuous
   exact (((((continuous_const.mul h_dq_a).mul hη.continuous).mul h_partial_η).mul
     h_partial_u).mul h_dq_u)
 
+omit [NeZero d] in
 private lemma cross_3_summand_compactSupport
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ) {η : E → ℝ} (hη_support : HasCompactSupport η)
@@ -372,6 +380,7 @@ private lemma cross_3_summand_compactSupport
     h2.mul_right
   exact h3.mul_right
 
+omit [NeZero d] in
 lemma integrable_cross_3_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)

@@ -324,7 +324,7 @@ private theorem chartTarget_integral_byParts
     (EuclideanSpace.single l 1)
   simpa only [euclidPartial_def] using h
 
-omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
+omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 lemma density_scalarPrincipal_eq_principalIntegrand
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -360,7 +360,7 @@ lemma density_scalarPrincipal_eq_principalIntegrand
     rw [euclidPartial_def] at this
     rw [this]; ring
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_chartBilinIdentity
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
@@ -983,7 +983,7 @@ theorem tensorComponent_chartBilinIdentity
   rw [hbilin_eq, hWeakRHS_volume]
   linarith [hweak_v]
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponentWeakRHS_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
@@ -1073,7 +1073,7 @@ theorem tensorComponentWeakRHS_tsupport_subset
   · exact hy (tensorComponentWeakRHS_apply_of_notMem (I := I) (M := M)
       g r s T F α P₀ hyT)
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponentWeakRHS_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
@@ -1094,7 +1094,7 @@ theorem tensorComponentWeakRHS_hasCompactSupport
       ((tensorComponentWeakRHS_tsupport_subset (I := I) (M := M) g r s T F α hK
         hK_target P₀ hT_support hF_support hT_K hweak).trans hT_K))
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_isSmoothWeakSolution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)

@@ -24,6 +24,7 @@ variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡
 
 namespace SolidModel
 
+omit [IsManifold (𝓡 3) ∞ X] in
 theorem mfderiv_comp_bijective (S : SolidModel.{u, v} A) {ι : X → W.Carrier}
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (q : S.Piece) : Bijective (mfderiv (𝓡∂ 3) W.model (ι ∘ S.param) q) := by
@@ -39,12 +40,14 @@ def toPieceVia (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
   PieceEmbedding.ofComp S.Piece (ι ∘ S.param) (hι.comp S.embedding.contMDiff)
     (S.mfderiv_comp_bijective hι hιb) (hιi.comp S.embedding.isEmbedding.injective) Ψ
 
+omit [IsManifold (𝓡 3) ∞ X] in
 theorem toPieceVia_map (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (q : S.Piece) :
     (S.toPieceVia ι hι hιb hιi Ψ).map q = Ψ (ι (S.param q)) :=
   rfl
 
+omit [IsManifold (𝓡 3) ∞ X] in
 theorem range_toPieceVia (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :

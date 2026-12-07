@@ -30,8 +30,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_tipSide_pa
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     (c : ℝ) (hc : 1 / 40 < c) (hc1 : c < 1) :
-    ∀ᶠ i in Filter.atTop, ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
-      (E : EndChart g H (ray.point (d i)) hx),
+    ∀ᶠ i in Filter.atTop, ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
+      (E : EndChart g H (ray.point (d i))),
       E.cross.tube.height (ray.point ((1 - c) * d i)) ≤ 1 / 2 ∧
         E.cross.tube.height (ray.point (d i)) = 1 / 2 ∧
         c * d i ≤ dist (ray.point ((1 - c) * d i)) (ray.point (d i)) := by

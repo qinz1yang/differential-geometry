@@ -486,7 +486,7 @@ theorem exists_compatible_second_order_solution_with_contraction
                     (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t)) ∧
                 IsLowRegularitySolutionAt (I := I) (M := M) (δ := thr) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
-                  g hT hT1 fLo Rcap := by
+                  g hT fLo Rcap := by
   classical
   have hδ0 : 0 ≤ thr := hthr.le
   have hδ_le : thr ≤ 1 / 3 := hthr3
@@ -631,7 +631,7 @@ theorem exists_compatible_second_order_solution_with_contraction
     hfae, ?_⟩
   exact isLowRegularitySolutionAt_of_remainder_bounds (I := I) (M := M) g hδ hCtop hB0 hB1 hρout hPpos
     hrealP hδ0 hδ_le hcoreN hcont htame hzero hT
-    (hTT₀.trans (min_le_left _ _)) hT1 gforce hgf hforce (hRP.trans hPcap)
+    (hTT₀.trans (min_le_left _ _)) gforce hgf hforce (hRP.trans hPcap)
 
 theorem exists_compatible_second_order_solution_at_threshold
     (hDim : Module.finrank ℝ E = 3)
@@ -656,7 +656,7 @@ theorem exists_compatible_second_order_solution_at_threshold
                     (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t)) ∧
                 IsLowRegularitySolutionAt (I := I) (M := M) (δ := thr) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
-                  g hT hT1 fLo Rcap := by
+                  g hT fLo Rcap := by
   obtain ⟨ρ, hρ, hreal', B2, hB2, -, hsolve⟩ :=
     exists_compatible_second_order_solution_with_contraction (I := I) (M := M) hDim g hRcap hthr hthr3
   exact ⟨ρ, hρ, hreal', B2, hB2, hsolve⟩

@@ -51,6 +51,7 @@ def rescaledMeasure (V : Varifold n U) (x : E) (t : ℝ) :
     Measure (E × Grassmannian n E) :=
   ENNReal.ofReal (t⁻¹ ^ n) • V.toMeasure.map (rescalePointMap (n := n) x t)
 
+omit [BorelSpace E] in
 theorem rescaledMeasure_absolutelyContinuous (V : Varifold n U) (x : E) {t : ℝ} :
     V.rescaledMeasure x t ≪ V.toMeasure.map (rescalePointMap (n := n) x t) := by
   rw [rescaledMeasure]

@@ -104,7 +104,7 @@ private theorem closedBall_center_mem (g : SmoothRiemannianMetric ThreeSpaceMode
   rw [riemannianEDistOf_self]
   exact zero_le
 
-omit [SigmaCompactSpace N] in
+omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 private theorem edist_transfer_of_comparison_two_radius
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
@@ -139,7 +139,7 @@ private theorem one_le_margin_factor {m δ : ℝ} (hm : 0 < m) (hm1 : m ≤ 1 / 
   have h4 : m / 100000 * (1 + m) ≤ m := by nlinarith
   nlinarith
 
-omit [SigmaCompactSpace N] in
+omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 private theorem ball_subset_image_of_comparison
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
@@ -187,7 +187,7 @@ private theorem ball_subset_image_of_comparison
   refine lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
   nlinarith
 
-omit [SigmaCompactSpace N] in
+omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 private theorem image_subset_ball_of_comparison
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
@@ -252,7 +252,7 @@ private theorem depth_margin_real {m δ θ q q' : ℝ} (hm : 0 < m) (hm1 : m ≤
   rw [div_le_iff₀ hsq', mul_div_assoc', div_mul_eq_mul_div, le_div_iff₀ hsq]
   linarith
 
-omit [SigmaCompactSpace N] in
+omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 private theorem depth_image_of_comparison
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}

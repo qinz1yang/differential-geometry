@@ -38,7 +38,7 @@ private local instance scalarTransferC1 {M : Type*} [TopologicalSpace M] [Charte
 private theorem metricComparisonOn_jet_zero_eq {M N : Type*}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
+    [T2Space N]
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {K : Set N} {J : Set ℝ} {order : ℕ} {eps : ℝ}

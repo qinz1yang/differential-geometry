@@ -32,11 +32,11 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 def IsAdaptedLowRegularitySolution (g₀ : SmoothRiemannianMetric I M)
-    {δ Ctop B0 B1 D ρ P T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {δ Ctop B0 B1 D ρ P T : ℝ} (hT : 0 < T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ) : Prop :=
   IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
-      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT hT1 fLo Rcap ∧
+      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap ∧
     HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap ∧
     ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
@@ -46,32 +46,32 @@ def IsAdaptedLowRegularitySolution (g₀ : SmoothRiemannianMetric I M)
 
 theorem IsAdaptedLowRegularitySolution.toIsLowRegularitySolutionAt {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
-    {hT : 0 < T} {hT1 : T ≤ 1}
+    {hT : 0 < T}
     {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
-      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT hT1 fLo Rcap :=
+      (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap :=
   h.1
 
 theorem IsAdaptedLowRegularitySolution.toIsLowRegularitySolution {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
-    {hT : 0 < T} {hT1 : T ≤ 1}
+    {hT : 0 < T}
     {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
   h.toIsLowRegularitySolutionAt.toIsLowRegularitySolution
 
 theorem IsAdaptedLowRegularitySolution.absorb {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
-    {hT : 0 < T} {hT1 : T ≤ 1}
+    {hT : 0 < T}
     {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ ε : ℝ, 0 < ε ∧
       Ctop₂ * (Kcap * (δ / (1 - δ) ^ 2)) +
           Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
@@ -178,7 +178,7 @@ theorem exists_adapted_lowRegularity_solution_parameters_with_contraction_thresh
                     (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t)) ∧
                 IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
-                  g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap := by
+                  g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap := by
   obtain ⟨A, B, hgate⟩ := exists_energy_ladder_absorption_constants (I := I) (M := M) hDim g
   obtain ⟨Ctop₂, Kr2, Kr1, Kcap, hord, hA, hB⟩ := hgate.2.2.1
   obtain ⟨δ, Rabs, ε, hδ, hδ3, hRabs, hε, hbudget⟩ :=
@@ -225,7 +225,7 @@ theorem exists_adapted_lowRegularity_solution_parameters
                     (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t)) ∧
                 IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
-                  g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap := by
+                  g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap := by
   obtain ⟨Ctop₂, Kr2, Kr1, Kcap, δ, Rcap, ρ, hδ, hδ3, hRcap, hRcapMax,
       hρ, hreal', B2, hB2, -, hsolve⟩ :=
     exists_adapted_lowRegularity_solution_parameters_with_contraction_threshold (I := I) (M := M) hDim g hRmax

@@ -50,6 +50,7 @@ def collarRightExtend (G : CollaredGluing I X ι) (i : ι)
       (G.collarRight i (⟨(p.1 : X), h⟩, p.2) : X)
     else (p.1 : X)
 
+omit [Finite ι] in
 theorem collarLeftExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∈ (G.left i).carrier) :
@@ -57,6 +58,7 @@ theorem collarLeftExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
   rw [collarLeftExtend]
   simp only [dite_eq_left h]
 
+omit [Finite ι] in
 theorem collarLeftExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∉ (G.left i).carrier) :
@@ -64,6 +66,7 @@ theorem collarLeftExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
   rw [collarLeftExtend]
   simp only [dite_eq_right h]
 
+omit [Finite ι] in
 theorem collarRightExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∈ (G.right i).carrier) :
@@ -71,6 +74,7 @@ theorem collarRightExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
   rw [collarRightExtend]
   simp only [dite_eq_left h]
 
+omit [Finite ι] in
 theorem collarRightExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∉ (G.right i).carrier) :
@@ -78,11 +82,13 @@ theorem collarRightExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
   rw [collarRightExtend]
   simp only [dite_eq_right h]
 
+omit [Finite ι] in
 theorem collarLeftExtend_apply_zero (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} (h : (y : X) ∈ (G.left i).carrier) :
     G.collarLeftExtend i (y, ⟨0, le_rfl, (G.ε_pos i).le⟩) = (y : X) := by
   rw [collarLeftExtend_apply_of_mem G i h, G.collarLeft_zero]
 
+omit [Finite ι] in
 theorem collarRightExtend_apply_zero (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} (h : (y : X) ∈ (G.right i).carrier) :
     G.collarRightExtend i (y, ⟨0, le_rfl, (G.ε_pos i).le⟩) = (y : X) := by
@@ -94,12 +100,14 @@ def CollarSmooth (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarLeftExtend i) ∧
       ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarRightExtend i)
 
+omit [Finite ι] in
 theorem CollarSmooth.collarLeft {G : CollaredGluing I X ι} [hI : HasSmoothBoundary E H I]
     [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarLeftExtend i) :=
   (h i).1
 
+omit [Finite ι] in
 theorem CollarSmooth.collarRight {G : CollaredGluing I X ι} [hI : HasSmoothBoundary E H I]
     [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
@@ -114,6 +122,7 @@ def collarRightClamp (G : CollaredGluing I X ι) (i : ι) :
     BoundaryManifold I X × ℝ → X :=
   fun p => G.collarRightExtend i (p.1, Set.projIcc (0 : ℝ) (G.ε i) (G.ε_pos i).le p.2)
 
+omit [Finite ι] in
 private theorem contMDiffOn_projIcc_prod_snd (G : CollaredGluing I X ι) (i : ι)
     [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] [hε : Fact (0 < G.ε i)] :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) (hI.boundaryI.prod (𝓡∂ 1)) ∞
@@ -132,6 +141,7 @@ private theorem contMDiffOn_projIcc_prod_snd (G : CollaredGluing I X ι) (i : ι
       ((contMDiff_snd (I := hI.boundaryI) (J := 𝓘(ℝ)) (n := ∞) p).contMDiffWithinAt)
       (fun q hq => by rw [Set.mem_prod] at hq; exact hq.2)
 
+omit [Finite ι] in
 theorem CollarSmooth.contMDiffOn_collarLeftClamp {G : CollaredGluing I X ι}
     [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ (G.collarLeftClamp i)
@@ -142,6 +152,7 @@ theorem CollarSmooth.contMDiffOn_collarLeftClamp {G : CollaredGluing I X ι}
   exact hc.contMDiffWithinAt.comp p
     (G.contMDiffOn_projIcc_prod_snd i p hp) (fun _ _ => mem_univ _)
 
+omit [Finite ι] in
 theorem CollarSmooth.contMDiffOn_collarRightClamp {G : CollaredGluing I X ι}
     [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ (G.collarRightClamp i)

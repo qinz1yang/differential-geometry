@@ -99,12 +99,12 @@ attribute [-simp] BackgroundSmoothRicciDeTurckSolution.mk.sizeOf_spec
 theorem exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds
     (g g_bg : SmoothRiemannianMetric I M) (K : LowRegularityBoundParameters)
     (hK : HasLowRegularityBoundsAt (I := I) (M := M) g g_bg K)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {T : ℝ} (hT : 0 < T)
     (uLo : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hsol : IsBackgroundLowRegularitySolution (I := I) (M := M)
-      g g_bg K hK hT hT1 uLo gforce)
+      g g_bg K hK hT uLo gforce)
     (hmass : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
           (perModeConvolution (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
@@ -216,11 +216,11 @@ theorem exists_cross_scale_field_of_background_lowRegularity_solution
     (g g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters)
     (hK : HasLowRegularityBoundsAt (I := I) (M := M) g g_bg K)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
-    (hsol : IsBackgroundLowRegularitySolution (I := I) (M := M) g g_bg K hK hT hT1 u gforce) :
+    (hsol : IsBackgroundLowRegularitySolution (I := I) (M := M) g g_bg K hK hT u gforce) :
     ∃ v : CrossScaleField (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) T,
       v.lowRegularity = u ∧
         v.highRegularity = maximalRegularityDuhamelSolutionField (I := I) (M := M)
@@ -262,12 +262,12 @@ theorem exists_background_smooth_ricciDeTurck_solution_of_adapted_solution
     (uLo : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g g_bg K hT hT1
+    (hlo : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g g_bg K hT
       uLo gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     Nonempty (BackgroundSmoothRicciDeTurckSolution (I := I) (M := M) g g_bg K T) := by
   have hsolve := And.left hlo
   exact exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds (I := I) (M := M) g g_bg K hsolve.bounds
-    hT hT1 uLo gforce hsolve.solve
+    hT uLo gforce hsolve.solve
       (per_mode_limit_weighted_energy_bound_all_orders_background (I := I) (M := M)
         g g_bg K hT hT1 uLo gforce hlo)
 
@@ -288,7 +288,7 @@ theorem exists_uniform_jointly_smooth_ricciDeTurck_metric_solution (hDim : Modul
   intro g hEq hjet
   obtain ⟨u, gforce, hsolveAt, hmass⟩ := hsolve g hEq hjet
   obtain ⟨P⟩ := exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds (I := I) (M := M) g gBase K
-    hsolveAt.bounds hT hT1 u gforce hsolveAt.solve hmass
+    hsolveAt.bounds hT u gforce hsolveAt.solve hmass
   exact exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution (I := I) (M := M) g gBase K
     hsolveAt.bounds hT P
 

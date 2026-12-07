@@ -83,6 +83,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {X : Type*} [TopologicalSpace X] [ChartedSpace G X] [IsManifold J ∞ X]
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [FiniteDimensional ℝ F] in
 theorem preservesOrientation_of_comp (f : M ≃ₘ⟮I, I'⟯ N) (FM : M → X) (FN : N → X)
     (hFN : ∀ y, MDifferentiableAt I' J FN y) (hcomp : ∀ x, FN (f x) = FM x)
     (oM : ManifoldOrientation I M 3) (oN : ManifoldOrientation I' N 3)

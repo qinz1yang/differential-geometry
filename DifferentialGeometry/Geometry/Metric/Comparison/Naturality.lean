@@ -36,14 +36,13 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 structure MetricComparison
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
+    [T2Space N]
     (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric I M)
     (F : N → M) (U : Set N) (times : Set ℝ) (order : ℕ) (eps : ℝ) where
   pullback : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2

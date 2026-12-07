@@ -296,7 +296,7 @@ theorem stageInner_congr (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.Met
   (S.stageInner_mono g hg (le_max_left k ℓ) hzk).trans
     (S.stageInner_mono g hg (le_max_right k ℓ) hzℓ).symm
 
-omit [FiniteDimensional ℝ E] [∀ (k : ℕ), SigmaCompactSpace (A k)] [∀ (k : ℕ), T2Space (A k)] in
+omit [FiniteDimensional ℝ E] [∀ k, SigmaCompactSpace (A k)] [∀ k, T2Space (A k)] [∀ k, IsManifold I ∞ (A k)] in
 theorem mem_range_rep (z : S.toSeqSystem.Lim) :
     z ∈ Set.range (S.toSeqSystem.incl (S.toSeqSystem.rep z).1) :=
   ⟨(S.toSeqSystem.rep z).2, S.toSeqSystem.incl_rep z⟩

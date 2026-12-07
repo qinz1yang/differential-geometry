@@ -1334,6 +1334,7 @@ private lemma rhs_smooth_tendsto_chartPulledIntegralCLM_fHLeibniz
   rw [← h_target_eq]
   exact h_sum_lim
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomain_variational_identity
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)

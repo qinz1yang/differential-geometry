@@ -32,7 +32,7 @@ variable [IsManifold I 1 M]
 
 structure TraceFreeRicciNormSqLaplacianRegularity
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) : Prop where
   ricci_space :
     ∀ t : Real, t ∈ D.carrier -> ∀ y : M,
@@ -71,7 +71,7 @@ structure TraceFreeRicciNormSqLaplacianRegularity
 
 theorem trace_free_ricci_norm_sq_laplacian_regularity
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     TraceFreeRicciNormSqLaplacianRegularity (I := I) S := by
@@ -87,7 +87,7 @@ theorem trace_free_ricci_norm_sq_laplacian_regularity
 
 theorem trace_free_ricci_norm_sq_laplacian_identity
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     ∀ t, t ∈ D.carrier -> ∀ x,
@@ -125,7 +125,7 @@ theorem trace_free_ricci_norm_sq_laplacian_identity
 
 private structure RicciHeatData
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) where
   roughLapInner : Real -> M -> Real
   timeDeriv :
@@ -137,7 +137,7 @@ private structure RicciHeatData
 
 private theorem ricciHeat_of_data
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (h : RicciHeatData (I := I) S) :
     RicciNormHeatEquationOn
@@ -227,7 +227,7 @@ private theorem coordPair4_eq
 
 private def ricciDataOfFrame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     {Idx : Type*} [Fintype Idx]
     (S : SolutionOn (I := I) (M := M) D)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
@@ -322,7 +322,7 @@ theorem coordReact
 
 private def ricciDataAtCoord
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (nabla2Ric : forall _x0, Real -> M ->
       DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
@@ -434,7 +434,7 @@ private def ricciDataAtCoord
 
 private def ricciHeatDataSmooth
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     RicciHeatData (I := I) S := by
@@ -448,7 +448,7 @@ private def ricciHeatDataSmooth
 
 theorem ricciHeatSmooth
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (_hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     RicciNormHeatEquationOn

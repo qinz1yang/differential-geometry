@@ -334,6 +334,7 @@ theorem mapSection_apply :
     Φ.toFun ⟨x, σ x⟩ = ⟨x, (Φ.mapSection hΦ σ) x⟩
   | ⟨_, _, _, _, compat⟩, rfl, σ, x => compat x (σ x)
 
+omit [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] in
 theorem tensorialAt
     (Φ : ContMDiffVectorBundleHom 𝕜 I n F₁ E₁ F₂ E₂) (x : M) :
     TensorialAt I F₁ (fun σ => Φ.fiberLinearMap x (σ x)) x :=

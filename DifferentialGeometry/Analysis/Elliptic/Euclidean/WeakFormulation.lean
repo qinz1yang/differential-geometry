@@ -18,6 +18,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 theorem EllipticCoeff.memLp_matMulE
     {Omega : Set E} (A : EllipticCoeff d Omega)
     {p : ℝ≥0∞} {F : E → E} (hF : MemLp F p (volume.restrict Omega)) :

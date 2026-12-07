@@ -86,7 +86,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
-theorem fibre_whole (B : StageBases C R) (st : Fin 3)
+theorem fibre_whole (B : StageBases C) (st : Fin 3)
     {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw₀ : w₀ ∈ C.markedBase st) :
     {p | C.stageMap st p ∈ C.markedBase st ∧
@@ -156,7 +156,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
-def toSmoothStageBasis (B : StageBases C R) : SmoothStageBasis C where
+def toSmoothStageBasis (B : StageBases C) : SmoothStageBasis C where
   circleChart := B.circle.chart
   edgeChart := B.edge.chart
   slimChart := B.slim.chart

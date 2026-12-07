@@ -89,6 +89,7 @@ noncomputable def smoothGradSubmodule
     rcases hG with ⟨u, hu, rfl⟩
     exact ⟨fun x => c * u x, hu.smul c, smoothGradToLp_smul hΩ c hu⟩
 
+omit [NeZero d] in
 private theorem matMulE_norm_le_of_mixed_bound
     {Ω : Set E} (A : EllipticCoeff d Ω) {x : E}
     (hx : ∀ ξ ζ : E, |⟪ζ, matMulE (A.a x) ξ⟫_ℝ| ≤ A.Λ * ‖ζ‖ * ‖ξ‖)
@@ -104,6 +105,7 @@ private theorem matMulE_norm_le_of_mixed_bound
         pow_two, mul_assoc, mul_left_comm, mul_comm] using hx ξ η
     nlinarith [hsq, hη_pos, A.Λ_nonneg, norm_nonneg ξ]
 
+omit [NeZero d] in
 theorem ae_matMulE_norm_le
     {Ω : Set E} (A : EllipticCoeff d Ω) :
     ∀ᵐ x ∂(volume.restrict Ω), ∀ ξ : E,
@@ -111,6 +113,7 @@ theorem ae_matMulE_norm_le
   filter_upwards [A.mixed_bound] with x hx
   exact matMulE_norm_le_of_mixed_bound A hx
 
+omit [NeZero d] in
 private theorem coeffAction_component_memLp
     {Ω : Set E} (A : EllipticCoeff d Ω)
     {g : E → E} (hg : MemLp g 2 (volume.restrict Ω)) (i : Fin d) :
@@ -152,6 +155,7 @@ private theorem coeffAction_component_memLp
       _ ≤ A.Λ * ‖‖g x‖‖ := by
             simpa using hx (g x)
 
+omit [NeZero d] in
 theorem coeffAction_memLp
     {Ω : Set E} (A : EllipticCoeff d Ω)
     {g : E → E} (hg : MemLp g 2 (volume.restrict Ω)) :
@@ -170,6 +174,7 @@ noncomputable def coeffApplyLp
     coeffAction_memLp A hg
   exact hAg.toLp (fun x => matMulE (A.a x) (g x))
 
+omit [NeZero d] in
 theorem coeffApplyLp_ae_eq
     {Ω : Set E} (A : EllipticCoeff d Ω)
     (g : MeasureTheory.Lp E 2 (volume.restrict Ω)) :
@@ -218,6 +223,7 @@ noncomputable def coeffMulLpL
       rw [hx_toLp]
     _ ≤ A.Λ * ‖g x‖ := hx_bound (g x)
 
+omit [NeZero d] in
 theorem norm_coeffMulLpL_le
     {Ω : Set E} (A : EllipticCoeff d Ω)
     (g : MeasureTheory.Lp E 2 (volume.restrict Ω)) :
@@ -258,6 +264,7 @@ noncomputable def coeffBilinSubmodule
     _ = A.Λ * ‖g‖ * ‖h‖ := by
           simp [mul_assoc]
 
+omit [NeZero d] in
 theorem coeffBilinSubmodule_coercive
     {Ω : Set E} (A : EllipticCoeff d Ω)
     (H : Submodule ℝ (MeasureTheory.Lp E 2 (volume.restrict Ω))) :
@@ -415,6 +422,7 @@ theorem tendsto_eLpNorm_vector_of_componentwise
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum (fun _ => bot_le)
     hupper
 
+omit [NeZero d] in
 theorem coeffMulLpL_inner_gradLpOfWitness_eq_bilinFormOfCoeff
     {Ω : Set E} (A : EllipticCoeff d Ω)
     {u v : E → ℝ}

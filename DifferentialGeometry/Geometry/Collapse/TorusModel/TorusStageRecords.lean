@@ -134,7 +134,7 @@ theorem circle_centre_records (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg
     markerLocalitySourceCutoff edgeTransition (fun i => ρ i.1)
         (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
         (cgpGlobalMap P.toLocalChartFamily P.zero j) = 1 ∧
-    Nonempty (StageBases C.toChain C.rough) ∧
+    Nonempty (StageBases C.toChain) ∧
     ∀ w ∈ C.toChain.circlePatch ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩,
       gafCircleMarker P.toLocalChartAtlas ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ w = ρ j := by
   let i : P.toLocalChartFamily.circle.finite_centres.toFinset :=

@@ -46,6 +46,7 @@ namespace ContMDiffVectorSubbundle
 
 variable [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V I]
 
+omit [ContMDiffVectorBundle n F V I] [VectorBundle 𝕜 F V] in
 theorem finrank_fiber (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n))
     (x : M) : Module.finrank 𝕜 (S.fiber x) = S.rank := by
   obtain ⟨U, s, hU, hx, hs⟩ := S.exists_isSubbundleFrameOn x

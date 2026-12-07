@@ -32,63 +32,63 @@ namespace SectionAlongCurve
 
 variable {γ : ℝ → M}
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma zero_toFun (t : ℝ) : (zero : SectionAlongCurve I M γ).toFun t = 0 := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma add_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
     (add X Y).toFun t = X.toFun t + Y.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma neg_toFun (X : SectionAlongCurve I M γ) (t : ℝ) :
     (neg X).toFun t = - X.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma sub_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
     (sub X Y).toFun t = X.toFun t - Y.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma smul_toFun (a : ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
     (smul a X).toFun t = a • X.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma smulFun_toFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
     (smulFun f X).toFun t = f t • X.toFun t := rfl
 
 instance : CoeFun (SectionAlongCurve I M γ) (fun _ => ℝ → E) := ⟨toFun⟩
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma coe_zero : ((zero : SectionAlongCurve I M γ) : ℝ → E) = fun _ => 0 := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma coe_add (X Y : SectionAlongCurve I M γ) :
     ((add X Y : SectionAlongCurve I M γ) : ℝ → E) = fun t => X.toFun t + Y.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma coe_smul (a : ℝ) (X : SectionAlongCurve I M γ) :
     ((smul a X : SectionAlongCurve I M γ) : ℝ → E) = fun t => a • X.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma contMDiffOnInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) :
     ContMDiffOnInChart (I := I) (M := M) n X s = ContDiffOn ℝ n X.toFun s := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma contMDiffAtInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (t : ℝ) :
     ContMDiffAtInChart (I := I) (M := M) n X t = ContDiffAt ℝ n X.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma zero_contMDiffOnInChart (n : WithTop ℕ∞) (s : Set ℝ) :
     ContMDiffOnInChart (I := I) (M := M) (γ := γ) n zero s := by
   unfold ContMDiffOnInChart
   exact contDiffOn_const
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma zero_contMDiffAtInChart (n : WithTop ℕ∞) (t : ℝ) :
     ContMDiffAtInChart (I := I) (M := M) (γ := γ) n zero t := by
   unfold ContMDiffAtInChart
   exact contDiffAt_const
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma add_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
     (hX : ContMDiffOnInChart (I := I) (M := M) n X s)
     (hY : ContMDiffOnInChart (I := I) (M := M) n Y s) :
@@ -96,7 +96,7 @@ lemma add_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M �
   unfold ContMDiffOnInChart at *
   exact hX.add hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma add_contMDiffAtInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {t : ℝ}
     (hX : ContMDiffAtInChart (I := I) (M := M) n X t)
     (hY : ContMDiffAtInChart (I := I) (M := M) n Y t) :
@@ -104,14 +104,14 @@ lemma add_contMDiffAtInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M �
   unfold ContMDiffAtInChart at *
   exact hX.add hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma neg_contMDiffOnInChart {n : WithTop ℕ∞} {X : SectionAlongCurve I M γ} {s : Set ℝ}
     (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
     ContMDiffOnInChart (I := I) (M := M) n (neg X) s := by
   unfold ContMDiffOnInChart at *
   exact hX.neg
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma sub_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
     (hX : ContMDiffOnInChart (I := I) (M := M) n X s)
     (hY : ContMDiffOnInChart (I := I) (M := M) n Y s) :
@@ -119,14 +119,14 @@ lemma sub_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M �
   unfold ContMDiffOnInChart at *
   exact hX.sub hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma smul_contMDiffOnInChart {n : WithTop ℕ∞} {a : ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
     (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
     ContMDiffOnInChart (I := I) (M := M) n (smul a X) s := by
   unfold ContMDiffOnInChart at *
   exact hX.const_smul a
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma smulFun_contMDiffOnInChart {n : WithTop ℕ∞} {f : ℝ → ℝ}
     {X : SectionAlongCurve I M γ} {s : Set ℝ}
     (hf : ContDiffOn ℝ n f s)
@@ -135,7 +135,7 @@ lemma smulFun_contMDiffOnInChart {n : WithTop ℕ∞} {f : ℝ → ℝ}
   unfold ContMDiffOnInChart at *
   exact hf.smul hX
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma add_differentiableOnAlong {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
     (hX : DifferentiableOnAlong (I := I) (M := M) X s)
     (hY : DifferentiableOnAlong (I := I) (M := M) Y s) :
@@ -143,14 +143,14 @@ lemma add_differentiableOnAlong {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
   unfold DifferentiableOnAlong at *
   exact hX.add hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma smul_differentiableOnAlong {a : ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
     (hX : DifferentiableOnAlong (I := I) (M := M) X s) :
     DifferentiableOnAlong (I := I) (M := M) (smul a X) s := by
   unfold DifferentiableOnAlong at *
   exact hX.const_smul a
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma smulFun_differentiableOnAlong {f : ℝ → ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
     (hf : DifferentiableOn ℝ f s)
     (hX : DifferentiableOnAlong (I := I) (M := M) X s) :

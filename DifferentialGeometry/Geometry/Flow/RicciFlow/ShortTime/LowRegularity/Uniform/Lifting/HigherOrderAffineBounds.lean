@@ -39,12 +39,12 @@ variable
 theorem exists_uniform_higher_order_affine_bounds_at_background
     (g gBase : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters)
-    {T Rcap : ℝ} {hT : 0 < T} {hT1 : T ≤ 1}
+    {T Rcap : ℝ} {hT : 0 < T}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
-    (hsol : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT hT1
+    (hsol : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT
       u gforce Rcap)
     {fseq : ℕ → timeL2
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T}

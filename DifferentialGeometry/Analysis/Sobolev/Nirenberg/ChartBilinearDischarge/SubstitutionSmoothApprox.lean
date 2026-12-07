@@ -81,7 +81,7 @@ theorem exists_chart_target_cutoff
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cutoff_uChart_memLp_two_univ
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -147,7 +147,7 @@ lemma cutoff_uChart_memLp_two_univ
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cutoff_uChart_partial_memLp_two_univ
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -304,7 +304,7 @@ lemma cutoff_uChart_partial_memLp_two_univ
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cutoff_uChart_hasWeakPartialDeriv_univ
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -337,7 +337,7 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weak_partials_cutoff_uChart
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -362,7 +362,7 @@ theorem exists_weak_partials_cutoff_uChart
       hχ_smooth hχ_cs hχ_support_in
 
 private noncomputable def cutoff_uChart_witness
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -417,7 +417,7 @@ private noncomputable def cutoff_uChart_witness
       hχ_smooth hχ_cs hχ_support_in i
 
 theorem exists_smooth_uChart_approx
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -524,7 +524,7 @@ lemma eLpNorm_diffQuot_two_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nirenbergTestFunction_seq_tendsto_eLpNorm
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)

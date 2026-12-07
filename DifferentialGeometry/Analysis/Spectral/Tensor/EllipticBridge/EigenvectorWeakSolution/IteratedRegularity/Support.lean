@@ -355,7 +355,7 @@ lemma eigenvectorChartRHS_ae_zero_off_chartPouKernel
       (I := I) (M := M) g r s i α P₀ l hy)]
   ring
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
 private lemma tensorChartBilinear_uniform_diffQuot_bound_of_data
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}
@@ -452,7 +452,7 @@ private lemma tensorChartBilinear_uniform_diffQuot_bound_of_data
   refine ⟨MBound, hM_nn, fun j k h hh_pos hh_le => ?_⟩
   exact h_bd j k h hh_pos (by rw [hε_def] at *; linarith)
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
 lemma tensorChartBilinear_chartComponent_and_weakPartials_memW1p
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
     {P₀ : TensorCompIdx (E := E) r s}

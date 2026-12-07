@@ -130,6 +130,7 @@ def RampSolutionUniqueness (B : RicciBackground (I := I) (M := Q) D a b) (lambda
     (∀ z, c.map z a = c₀.map z a) → (∀ z, d.map z a = c₀.map z a) →
     ∀ z t, t ∈ Icc a b → d.map z t = c.map z t
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampExistenceInput_iff_solutionExistence_and_uniqueness
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda : ℝ) :
     RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda ↔
@@ -272,11 +273,13 @@ theorem rampInitialData_nonempty (B : RicciBackground (I := I) (M := Q) D a b) {
 def RampExistenceOn (B : RicciBackground (I := I) (M := Q) D a b) (S : Set ℝ) : Prop :=
   ∀ lambda ∈ S, RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampExistenceOn_mono (B : RicciBackground (I := I) (M := Q) D a b) {S T : Set ℝ}
     (hTS : T ⊆ S) (h : RampExistenceOn (I := I) (D := D) (a := a) (b := b) B S) :
     RampExistenceOn (I := I) (D := D) (a := a) (b := b) B T :=
   fun lambda hl => h lambda (hTS hl)
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rampExistenceOn_iff_pointwise (B : RicciBackground (I := I) (M := Q) D a b)
     (S : Set ℝ) :
     RampExistenceOn (I := I) (D := D) (a := a) (b := b) B S ↔
@@ -295,6 +298,7 @@ theorem rampExistenceOn_iff_pointwise (B : RicciBackground (I := I) (M := Q) D a
     exact (rampExistenceInput_iff_solutionExistence_and_uniqueness B lambda).mpr
       ⟨h1 lambda hl, h2 lambda hl⟩
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_family_of_discreteTopology
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda : ℝ)
     {N : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) N) {P : Type*} [TopologicalSpace P]
@@ -323,6 +327,7 @@ theorem rfs_csf_ramp_family_of_discreteTopology
       (fun s _ => isOpen_discrete _)
   exact ⟨fun p => Classical.choose (h p), hcont, fun p => Classical.choose_spec (h p)⟩
 
+omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_family_of_const_initial
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda : ℝ)
     {N : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) N) {P : Type*} [TopologicalSpace P]

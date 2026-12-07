@@ -364,7 +364,7 @@ private def StrongNeck.ofComparison
   time_domain := htime
   comparison := comp
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace P] in
 theorem StrongNeck.exists_transport_of_local_comparisons
     {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
     {p : P} {t₀ : ℝ} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}

@@ -37,10 +37,7 @@ noncomputable def IntrinsicBallChartData.toNormalChartData
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
-    (d : IntrinsicBallChartData (I := I) X hd hcomplete hconn) :
+    (d : IntrinsicBallChartData (I := I) X hd hcomplete) :
     NormalChartData (I := I) X hd where
   ratio := d.ratio
   ratio_pos := d.ratio_pos
@@ -91,10 +88,7 @@ theorem IntrinsicBallChartData.normal_chart_metric_equiv
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
-    (d : IntrinsicBallChartData (I := I) X hd hcomplete hconn)
+    (d : IntrinsicBallChartData (I := I) X hd hcomplete)
     (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -121,7 +115,6 @@ theorem IntrinsicBallChartData.normal_chart_metric_equiv
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    letI : ConnectedSpace (X.obj k).M := hconn k
     (d.normalChart k x).MetricEquivOn (X.obj k).metric
       (Metric.ball (0 : E) (d.normalChart k x).radius) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -149,7 +142,6 @@ theorem IntrinsicBallChartData.normal_chart_metric_equiv
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
     MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  let : ConnectedSpace (X.obj k).M := hconn k
   change (d.toNormalChartData.chart k x).MetricEquivOn (X.obj k).metric
     (Metric.ball (0 : E) (d.toNormalChartData.chart k x).radius)
   intro z hz v
@@ -170,7 +162,7 @@ theorem nonempty_intrinsic_ball_chart_data
     (hgeom : SeqBoundedGeometry (I := I) X)
     (hd : InjectivityRadiusDecay (I := I) X)
     (hreal : hd.RealizesDistance) :
-    Nonempty (IntrinsicBallChartData (I := I) X hd hcomplete hconn) := by
+    Nonempty (IntrinsicBallChartData (I := I) X hd hcomplete) := by
   obtain ⟨r₀, hr₀, hcontrol⟩ :=
     exists_intr_control (I := I) X hcomplete hconn hgeom
   let r₁ : Real := min r₀ 1
@@ -209,7 +201,6 @@ theorem nonempty_intrinsic_ball_chart_data
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    letI : ConnectedSpace (X.obj k).M := hconn k
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -266,7 +257,6 @@ theorem nonempty_intrinsic_ball_chart_data
       (X.obj k).emetricSpace (I := I)
     let : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    let : ConnectedSpace (X.obj k).M := hconn k
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -359,7 +349,6 @@ theorem nonempty_bounded_geometry_normal_chart_data
       (X.obj k).emetricSpace (I := I)
     let : CompleteSpace (X.obj k).M :=
       MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-    let : ConnectedSpace (X.obj k).M := hconn k
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by

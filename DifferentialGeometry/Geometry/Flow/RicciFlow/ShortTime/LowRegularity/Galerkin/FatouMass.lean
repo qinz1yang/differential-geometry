@@ -78,7 +78,7 @@ theorem exists_weighted_energy_bound_up_to_three_of_adapted_solution
     (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (hlo : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
+      g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∀ σ : ℝ, σ ≤ 3 → ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
           (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)

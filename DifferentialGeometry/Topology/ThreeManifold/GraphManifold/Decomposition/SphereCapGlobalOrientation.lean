@@ -129,6 +129,7 @@ variable {E F H K M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
 
+omit [FiniteDimensional ℝ E] in
 set_option backward.isDefEq.respectTransparency false in
 private theorem sphereCapTransition_identity
     (d : PartialDiffeomorph I I M M ∞) (O : ManifoldOrientation I M 3)
@@ -147,6 +148,7 @@ private theorem sphereCapTransition_identity
   rw [hL, Orientation.map_refl, h p hp]
   rfl
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 set_option backward.isDefEq.respectTransparency false in
 private theorem sphereCapTransition_reverse
     (d : PartialDiffeomorph I J M N ∞) (e : PartialDiffeomorph J I N M ∞)

@@ -46,6 +46,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
   {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
 
+omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.jet_contDiffOn
     (C : MetricComparisonOn h g F U times order eps)
     (hJ : UniqueDiffOn ℝ times) (q : ℕ) (y : N)
@@ -74,7 +75,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-omit [T2Space P] [SigmaCompactSpace P] in
+omit [T2Space P] [SigmaCompactSpace P] [SigmaCompactSpace N] in
 theorem jet_zero_eq_metric_difference
     {h : ℝ → SmoothRiemannianMetric J N}
     {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}

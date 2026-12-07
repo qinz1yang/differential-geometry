@@ -322,7 +322,7 @@ noncomputable instance tensor0SCovariantDerivative_succ_contMDiff {s : ℕ}
 omit [SigmaCompactSpace M] in
 structure SmoothCov (s : ℕ)
     (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M] where
+    [IsManifold I ∞ M] where
   toCov : CovariantDerivative I (Tensor0SModel s ℝ E)
     (fun x : M => Tensor0SSpace s I x)
   smooth : ContMDiffCovariantDerivative toCov ∞

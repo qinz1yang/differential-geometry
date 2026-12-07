@@ -47,7 +47,7 @@ def TowerNormGradOn
 namespace TowerNormGradOn
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem upTo
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {B : BernsteinTower.Tower (I := I) G}
@@ -60,7 +60,7 @@ end TowerNormGradOn
 section
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.cross_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -112,7 +112,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.p
       (cut.grad_diff ht x) (cut.parabolic_le n t ht htpos x) p)
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_cross_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -184,7 +184,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.c
 end
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 private theorem support_pow_cross
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -230,7 +230,7 @@ noncomputable def GfunCut
       (cut.chi n t x) ^ (i + 1) * B.w i t x
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] in
 omit [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem GfunCut_nonneg
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -249,7 +249,7 @@ theorem GfunCut_nonneg
     (B.quantity_nonneg i t ht x)
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 @[simp] theorem GfunCut_zero
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -260,7 +260,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   simp [GfunCut, hchi]
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem GfunCut_off
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -271,7 +271,7 @@ theorem GfunCut_off
   GfunCut_zero (I := I) B cut (cut.support_zero n t ht x hx)
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem GfunCut_cont
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -291,7 +291,7 @@ theorem GfunCut_cont
     ((cut.joint_cont n).pow (i + 1))).mul (B.continuous i))
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem GfunCut_one
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -300,7 +300,7 @@ theorem GfunCut_one
     (hchi : cut.chi n t x = 1) :
     GfunCut (I := I) B cut m n t x = BernsteinTower.Tower.Gfun (I := I) B m t x := by
   simp [GfunCut, BernsteinTower.Tower.Gfun, hchi]
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 private theorem cutWterms_nonpos
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -536,7 +536,7 @@ private theorem cutWterms_nonpos
       mul_nonpos_of_nonpos_of_nonneg hcoef hz0]
   exact add_nonpos hmidsum htop
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 private theorem cutWsum_nonpos
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -630,7 +630,7 @@ private theorem cutWsum_nonpos
       (∑ k ∈ Finset.range (m + 1), errTerm k) ≤ errTerm 0
   rw [htime, herr, hneg]
   convert add_le_add_right hcore' (errTerm 0) using 1 <;> ring
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private theorem supportLevel_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -909,7 +909,8 @@ private theorem supportLevel_le
       simp only [Nat.cast_add, Nat.cast_one]
       linarith only [hheat_mul]
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [I.Boundaryless] in
 private theorem cutLevel_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -949,7 +950,8 @@ private theorem cutLevel_le
     (cut.err_nonneg n) d hd hheat
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [I.Boundaryless] in
 private theorem GfunSupport_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -1301,7 +1303,7 @@ private theorem GfunSupport_parabolic_le
   linarith only [hsumBound, hassembled, herr0]
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem GfunCut_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -1342,7 +1344,7 @@ theorem GfunCut_parabolic_le
   exact hbound
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 private theorem GfunCut_time_diff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)
@@ -1383,7 +1385,7 @@ private theorem GfunCut_time_diff
     rw [GfunCut]]
   exact DifferentiableWithinAt.fun_sum hterm
 
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 private theorem GfunCut_space_diff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower.Tower (I := I) G)

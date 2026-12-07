@@ -37,7 +37,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 structure ChartMetricPerturbation (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] where
+    where
   toFun : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → (E → ℝ)
   symmetric : ∀ i j y, toFun i j y = toFun j i y
   contDiff : ∀ i j, ContDiff ℝ ∞ (toFun i j)
@@ -48,11 +48,11 @@ instance : CoeFun (ChartMetricPerturbation E)
     (fun _ => Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → (E → ℝ)) :=
   ⟨ChartMetricPerturbation.toFun⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 lemma symm_fun (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) :
     h i j = h j i := funext (h.symmetric i j)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 lemma differentiableAt (h : ChartMetricPerturbation E)
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentiableAt ℝ (h i j) y :=
@@ -63,11 +63,11 @@ instance : Zero (ChartMetricPerturbation E) :=
      symmetric := fun _ _ _ => rfl
      contDiff := fun _ _ => contDiff_const }⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 @[simp] protected lemma zero_apply (i j : Fin (Module.finrank ℝ E)) (y : E) :
     (0 : ChartMetricPerturbation E) i j y = 0 := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 @[ext] lemma ext {h h' : ChartMetricPerturbation E}
     (hyperbolic : ∀ i j, (h i j) = (h' i j)) : h = h' := by
   cases h; cases h'; congr 1; funext i j; exact hyperbolic i j

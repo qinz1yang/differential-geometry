@@ -1281,6 +1281,7 @@ noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
             (I := I) (M := M) α))) : EuclN → ℝ) ψ] at h_integralForm
     exact h_integralForm
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma chartBilinearH1ComplData_of_laplacianDomain_u_chart_def
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
@@ -1291,6 +1292,7 @@ lemma chartBilinearH1ComplData_of_laplacianDomain_u_chart_def
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α))) : EuclN → ℝ) := rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma chartBilinearH1ComplData_of_laplacianDomain_weak_partial_def
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
@@ -1302,6 +1304,7 @@ lemma chartBilinearH1ComplData_of_laplacianDomain_weak_partial_def
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α))) : EuclN → ℝ) := rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma chartBilinearH1ComplData_of_laplacianDomain_f_chart_def
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :

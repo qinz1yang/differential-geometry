@@ -38,7 +38,6 @@ def chartPulledWeightedMeasure (g : SmoothRiemannianMetric I M) (α : M) :
     (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
 
 structure ChartBilinearH1ComplData
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) where
   uChart : EuclN → ℝ
   fChart : EuclN → ℝ

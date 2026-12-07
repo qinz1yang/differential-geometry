@@ -57,7 +57,7 @@ theorem bases_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hca
         Lc₂ ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 → ζ < θs ^ 2 / 10 ^ 6 →
         ζ < 1 / (100 * (1000000 * Δ)) → εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
         ∀ x₀ : X, ∃ C : StageChainWithPlanes P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ ∧
-          Nonempty (StageBases C.toChain C.rough) := by
+          Nonempty (StageBases C.toChain) := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, σ, η₂, γ₀, ηc, θt, h1, h2, h3, h4, h5, h6,
     h7, h8, hrow⟩ := chainE_row Kj hν hν1 hcadj
   refine ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, σ, η₂, γ₀, ηc, θt, h1, h2, h3, h4, h5, h6,

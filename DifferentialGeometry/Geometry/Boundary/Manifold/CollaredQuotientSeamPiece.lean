@@ -25,6 +25,7 @@ namespace CollaredGluing
 
 variable {G : CollaredGluing I X ι}
 
+omit [Finite ι] in
 theorem quotientMk_preimage_seamChartOpen_image (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (i : ι) (V : Set (↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i)))) :
     Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ⁻¹' (G.seamChartOpen i '' V)
@@ -121,6 +122,7 @@ def seamParamHomeomorph (G : CollaredGluing I X ι) (i : ι) :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
+omit [Finite ι] in
 theorem isOpenEmbedding_seamParamChart (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) :
     IsOpenEmbedding (fun p : ↥(G.seamStrip i) =>
@@ -134,15 +136,18 @@ noncomputable def seamPiece (G : CollaredGluing I X ι) [IsManifold I 1 X]
   exact (G.isOpenEmbedding_seamParamChart h i).toOpenPartialHomeomorph
     (fun p => G.seamChartOpen i (G.seamParamHomeomorph i p))
 
+omit [Finite ι] in
 theorem seamPiece_source (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) : (G.seamPiece h i).source = univ :=
   IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
 
+omit [Finite ι] in
 theorem seamPiece_apply (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) (p : ↥(G.seamStrip i)) :
     G.seamPiece h i p = G.seamChartOpen i (G.seamParamHomeomorph i p) :=
   congrFun (IsOpenEmbedding.toOpenPartialHomeomorph_apply _ _) p
 
+omit [Finite ι] in
 theorem seamPiece_target (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) :
     (G.seamPiece h i).target = range (G.seamChartOpen i) := by
@@ -150,12 +155,14 @@ theorem seamPiece_target (G : CollaredGluing I X ι) [IsManifold I 1 X]
   change range ((G.seamChartOpen i) ∘ (G.seamParamHomeomorph i)) = range (G.seamChartOpen i)
   rw [Set.range_comp, (G.seamParamHomeomorph i).surjective.range_eq, Set.image_univ]
 
+omit [Finite ι] in
 theorem seamPiece_target_eq (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) :
     (G.seamPiece h i).target = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ''
       (range (G.collarLeftOpen i) ∪ range (G.collarRightOpen i)) := by
   rw [G.seamPiece_target h i, G.range_seamChartOpen i]
 
+omit [Finite ι] in
 theorem seamPiece_symm_collarLeft (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι)
     (q : ↥(G.left i).carrier × ↥(Ico (0 : ℝ) (G.ε i))) :
@@ -175,6 +182,7 @@ theorem seamPiece_symm_collarLeft (G : CollaredGluing I X ι) [IsManifold I 1 X]
   rw [← hpiece]
   exact OpenPartialHomeomorph.left_inv _ (Set.mem_univ p)
 
+omit [Finite ι] in
 theorem seamPiece_symm_collarRight (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι)
     (q : ↥(G.right i).carrier × ↥(Ico (0 : ℝ) (G.ε i))) :

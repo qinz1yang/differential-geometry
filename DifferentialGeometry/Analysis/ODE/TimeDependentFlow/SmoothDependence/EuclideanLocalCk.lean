@@ -61,12 +61,11 @@ theorem exists_uniform_norm_fderiv_le_on_flow_box
 
 theorem isVariationalFlowProjection_mono_box
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
-    {hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ}
+    {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {Φ : E × ℝ → E}
     {T T' : ℝ} {ρ ρ' : ℝ≥0} {Y : E × ℝ → (E →L[ℝ] E)} {k : ℕ∞}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y k)
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y k)
     (hT' : T' ≤ T) (hρ' : (ρ' : ℝ) ≤ (ρ : ℝ)) :
-    IsVariationalFlowProjection hΦ T' ρ' Y k := by
+    IsVariationalFlowProjection f t₀ x₀ Φ T' ρ' Y k := by
   have hbox :
       (Metric.ball x₀ (ρ' : ℝ)) ×ˢ Set.Ioo (t₀ - T') (t₀ + T') ⊆
         (Metric.ball x₀ (ρ : ℝ)) ×ˢ Set.Ioo (t₀ - T) (t₀ + T) :=
@@ -163,9 +162,9 @@ theorem exists_isLocalFlow_contDiffOn_Ck
       intro x hx τ hτ
       exact hMglob_bound x (Metric.closedBall_subset_closedBall hρ_out_le_r hx) τ
         (hsub_T_out hτ)
-    have hY : IsVariationalFlowProjection hΦ T ρ Y (m : ℕ∞) :=
+    have hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y (m : ℕ∞) :=
       isVariationalFlowProjection_mono_box hY_raw hT_le_TY hρ_le_ρY
-    have hYlevel : IsVariationalFlowProjection hΦ T ρ Y (((m + 1) - 1 : ℕ) : ℕ∞) := by
+    have hYlevel : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y (((m + 1) - 1 : ℕ) : ℕ∞) := by
       have hmm : ((m + 1) - 1 : ℕ) = m := by omega
       rw [hmm]; exact hY
     have hSmooth :

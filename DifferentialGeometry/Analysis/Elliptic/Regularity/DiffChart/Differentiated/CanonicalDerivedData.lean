@@ -104,6 +104,7 @@ private lemma vol_restrict_complement_absCont_chartTarget (α : M) :
     (MeasureTheory.Measure.restrict_mono
       (chartTarget_diff_K_α_subset_target (I := I) (M := M) α) le_rfl)
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma uChart_ae_eq_chartPushed
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -151,6 +152,7 @@ lemma uChart_ae_eq_chartPushed
     (H1ComplToLp (I := I) (M := M) g u_h)
   exact h_v_abs_w.ae_le h_coeFn
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma base_u_chart_ae_zero_off_K_α
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -250,6 +252,7 @@ private lemma locallyIntegrableOn_of_locally_memLp_two
     (by linarith : 0 < r / 2))
   exact Metric.ball_subset_closedBall
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -368,7 +371,7 @@ private lemma chosenSecondPartialChartPushedU_ae_zero_on_chart_target_complement
   exact weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li h_g_i_ae_zero
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 lemma fChart_memLp_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -390,6 +393,7 @@ lemma fChart_memLp_on_compact
     h_weighted.smul_measure hc_ne_top
   exact h_smul.mono_measure h_le
 
+omit [NeZero (Module.finrank ℝ E)] in
 lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}

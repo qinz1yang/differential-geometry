@@ -87,6 +87,7 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
   exact ⟨LocalCap.map L₂ F hW (orderedNeckChainTransport L₂.chain F htube necks hmap),
     rfl, rfl, rfl⟩
 
+omit [SigmaCompactSpace P] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_depth_image_of_metricComparisonOn
     (h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P) (s : ℝ) (x : P) {A : Set P}
     {rho R margin : ℝ} (hmargin : 0 < margin) (hQ : 0 < metricScalarAt (h s) x)

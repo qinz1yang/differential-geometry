@@ -25,6 +25,7 @@ private lemma contDiff_mollifyEps_of_memLp_two
     ContDiff ℝ (⊤ : ℕ∞) (mollifyEps (d := d) hε u) :=
   mollifyEps_contDiff hε (hu.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2))
 
+omit [NeZero d] in
 private lemma is_smooth_weak_solution_mollifyEps
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : MemLp u 2 (volume : Measure E))
@@ -87,6 +88,7 @@ private lemma integral_sq_le_eLpNorm_sq
   rw [h_int_E] at h_int_le_E
   exact h_int_le_E
 
+omit [NeZero d] in
 theorem exists_mollification
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Set.univ)

@@ -40,9 +40,11 @@ theorem hasDerivAt_cutoffMass {V : Varifold n U} (ξ : E)
 def cutoffNormalMass (V : Varifold n U) (ξ : E) (φ : ℝ → ℝ) (ρ : ℝ) : ℝ :=
   ∫ z, scaledRadialCutoff ξ φ ρ z.1 * (‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) ∂V.toMeasure
 
+omit [BorelSpace E] in
 theorem cutoffMass_eq_weightedCutoffMass (V : Varifold n U) (ξ : E) (φ : ℝ → ℝ) (ρ : ℝ) :
     V.cutoffMass ξ φ ρ = V.weightedCutoffMass ξ (fun _ ↦ 1) φ ρ := rfl
 
+omit [BorelSpace E] in
 theorem cutoffNormalMass_eq_weightedCutoffNormalMass (V : Varifold n U) (ξ : E)
     (φ : ℝ → ℝ) (ρ : ℝ) :
     V.cutoffNormalMass ξ φ ρ = V.weightedCutoffNormalMass ξ (fun _ ↦ 1) φ ρ := by

@@ -136,6 +136,7 @@ theorem Diffeomorph.tangentOrientationEquiv_differentialEquivOfBijective_symm
     rfl
   convert congrArg (fun e : F ≃ₗ[ℝ] E => tangentOrientationEquiv e Y) h using 1
 
+omit [FiniteDimensional ℝ F] in
 theorem Diffeomorph.preservesOrientation_of_orientation_eq_tangentOrientationEquiv
     (f : M ≃ₘ⟮I, J⟯ N)
     (hbij : ∀ x : M, Function.Bijective (mfderiv I J (f : M → N) x))

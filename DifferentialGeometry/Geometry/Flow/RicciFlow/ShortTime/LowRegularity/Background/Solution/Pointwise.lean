@@ -37,13 +37,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 structure IsBackgroundLowRegularitySolutionAt (g₀ g_bg : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters) {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    (K : LowRegularityBoundParameters) {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap : ℝ) : Prop where
   bounds : HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K
-  solve : IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K bounds hT hT1 u gforce
+  solve : IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K bounds hT u gforce
   time_le_horizon : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize
   stateRadius_le : lowRegularityStateRadius K.top K.slope K.outer K.realize ≤ Rcap
 
@@ -56,7 +56,7 @@ variable {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularityBoundParamet
   {Rcap : ℝ}
 
 theorem metric_realization
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     ∀ S : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤
           K.realize →
@@ -65,17 +65,17 @@ theorem metric_realization
   h.bounds.metric_realization
 
 theorem threshold_nonneg
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     0 ≤ K.threshold :=
   h.bounds.threshold_nonneg
 
 theorem threshold_le_third
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     K.threshold ≤ 1 / 3 :=
   h.bounds.threshold_le_third
 
 theorem smoothCore_continuous
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg K.threshold_lt
       (lowRegularityMetricRealization (I := I) (M := M) g₀
         (Ctop := K.top) (B1 := K.slope) (ρ := K.outer)
@@ -83,13 +83,13 @@ theorem smoothCore_continuous
   h.bounds.smoothCore_continuous
 
 theorem remainder_continuous
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     Continuous (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt
       K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization) :=
   h.bounds.remainder_continuous
 
 theorem remainder_lipschitz
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     ∀ v w : lowerState (I := I) (M := M) g₀ 1
       (lowRegularityStateRadius K.top K.slope K.outer K.realize),
     ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
@@ -116,7 +116,7 @@ theorem remainder_lipschitz
   h.bounds.remainder_lipschitz
 
 theorem remainder_zero_bound
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
         K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
@@ -125,12 +125,12 @@ theorem remainder_zero_bound
   h.bounds.remainder_zero_bound
 
 theorem forcing_norm_le_quarter_radius
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     ‖gforce‖ ≤ lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 :=
   h.solve.force_bound
 
 theorem forcing_ae_eq_remainder
-    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
+    (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     gforce =ᵐ[timeMeasure T]
       (fun t => boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt
         K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization

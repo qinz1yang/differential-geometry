@@ -63,6 +63,7 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Top
 
 attribute [local instance] EndAngles.metric
 
+omit [SigmaCompactSpace W] in
 theorem AnnularConvergence.exists_capture_radius_subset_range
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     (C : AnnularConvergence H angles ray d) {a b lambda R : ℝ}
@@ -222,6 +223,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold To
 
 attribute [local instance] EndAngles.metric
 
+omit [SigmaCompactSpace W] in
 theorem AnnularConvergence.exists_marked_inverse_representatives_of_metric_comparison
     {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
@@ -342,6 +344,7 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Top
 
 attribute [local instance] EndAngles.metric
 
+omit [SigmaCompactSpace W] in
 theorem AnnularConvergence.tendsto_source_distance_of_marked_representatives
     (C : AnnularConvergence H angles ray d) {a b lambda R r : ℝ}
     (ha : 0 < a) (hab : a < b) (hR : 0 < R) (hr : 0 ≤ r) (hsmall : r ≤ R / 16)
@@ -424,6 +427,7 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Top
 
 attribute [local instance] EndAngles.metric
 
+omit [SigmaCompactSpace W] in
 theorem AnnularConvergence.exists_local_marked_inverse_distance_family_in_ball
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     (C : AnnularConvergence H angles ray d) {a b lambda R : ℝ}
@@ -583,6 +587,7 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Top
 
 attribute [local instance] EndAngles.metric
 
+omit [SigmaCompactSpace W] in
 theorem AnnularConvergence.exists_marked_local_cone_embedding_of_local_metric_limit
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     (C : AnnularConvergence H angles ray d) {a b lambda R : ℝ}

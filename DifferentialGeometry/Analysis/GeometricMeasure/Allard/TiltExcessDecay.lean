@@ -303,6 +303,7 @@ private theorem exists_restrict_smul {V : Varifold n U} {M : Set E} {θ : E → 
       setIntegral_eq_integral_of_forall_compl_eq_zero hvan,
       setIntegral_eq_integral_of_forall_compl_eq_zero hvan', key, smul_neg]
 
+omit [BorelSpace E] in
 private theorem exists_least_nat_density_point {V : Varifold n U} {θ : E → ℝ}
     (hdens : ∀ᵐ x ∂V.weight, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
       univ x (ENNReal.ofReal (θ x)))

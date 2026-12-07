@@ -24,7 +24,7 @@ attribute [local instance] ballCharts ballSmooth
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 structure SolidModel {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X]
-    [IsManifold (𝓡 3) ∞ X] (A : Set X) where
+    (A : Set X) where
   Piece : Type u
   [topology : TopologicalSpace Piece]
   [charts : ChartedSpace (EuclideanHalfSpace 3) Piece]
@@ -64,6 +64,7 @@ variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡
 
 namespace SolidModel
 
+omit [IsManifold (𝓡 3) ∞ X] in
 theorem mfderiv_bijective (S : SolidModel.{u, v} A) (q : S.Piece) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3) S.param q) :=
   DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt (𝓡∂ 3) (𝓡 3)
@@ -74,11 +75,13 @@ def toPiece {W : CompactCarrier.{u}} (S : SolidModel.{u, v} A) (Ψ : X ≃ₘ⟮
   PieceEmbedding.ofComp S.Piece S.param S.embedding.contMDiff S.mfderiv_bijective
     S.embedding.isEmbedding.injective (Ψ.trans e)
 
+omit [IsManifold (𝓡 3) ∞ X] in
 theorem toPiece_map {W : CompactCarrier.{u}} (S : SolidModel.{u, v} A)
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (q : S.Piece) :
     (S.toPiece Ψ e).map q = e (Ψ (S.param q)) :=
   rfl
 
+omit [IsManifold (𝓡 3) ∞ X] in
 theorem range_toPiece {W : CompactCarrier.{u}} (S : SolidModel.{u, v} A)
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     range (S.toPiece Ψ e).map = e '' (Ψ '' A) := by

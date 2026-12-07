@@ -24,6 +24,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 
+omit [SigmaCompactSpace P] in
 theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hLam : 1 ≤ Lam) {order : ℕ}
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ order) :

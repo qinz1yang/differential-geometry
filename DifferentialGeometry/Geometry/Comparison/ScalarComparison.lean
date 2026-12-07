@@ -49,7 +49,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem MetricComparisonOn.jet_eq_of_genuine_towers
     {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps : ℝ}
@@ -118,7 +118,7 @@ private theorem pullbackMetricOn_rm04
     (⟨F '' (U : Set N), image_opens_isOpen F hU⟩ : TopologicalSpace.Opens M)]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.secLower_image
     {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {A : Set N} {times : Set ℝ}
@@ -356,7 +356,7 @@ private theorem scalar_bound_arith (eps Kb : ℝ) (heps0 : 0 ≤ eps) (heps : ep
   nlinarith [hR, hKbterm, heps0, hKb0]
 
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem metricComparisonOn_scalar_sub_le_ricci
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
@@ -438,7 +438,7 @@ variable {P N : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-omit [SigmaCompactSpace N] in
+omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
@@ -487,6 +487,7 @@ universe u
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
+omit [SigmaCompactSpace P] in
 theorem exists_tolerance_abs_metricScalarAt_sub_lt
     (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P) (s : ℝ) (y : P) {eta : ℝ} (heta : 0 < eta) :
     ∃ delta : ℝ, 0 < delta ∧
@@ -708,7 +709,7 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
   {F : N → M} {K : Set N} {J : Set ℝ} {order : ℕ} {eps : ℝ}
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem scalar_metricComparisonOn_jet_zero_eq
     (C : MetricComparisonOn h g F K J order eps) (s : ℝ) :
     C.jet 0 s = C.pullback s - metricTensorField (h s) := by

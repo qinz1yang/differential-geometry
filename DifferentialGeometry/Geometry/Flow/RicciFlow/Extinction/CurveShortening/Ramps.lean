@@ -479,7 +479,7 @@ structure RampAngleInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
+    [T2Space M]
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda s v : ℝ) where
   pde : ∀ (c : ProductCurve M) (u₀ : ℝ), 0 < u₀ →
@@ -501,7 +501,7 @@ structure RampCurvatureInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
+    [T2Space M]
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (J : Set ℝ) where
   slice_continuous_at_start : ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
@@ -516,7 +516,7 @@ structure RampExistenceInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
+    [T2Space M]
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) where
   exists_solution : ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {a} →
@@ -537,7 +537,7 @@ structure RampFamilyInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
+    [T2Space M]
     {D : RealTimeInterval} {a b : ℝ} {N : ℕ}
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) where
@@ -574,6 +574,7 @@ theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace
 
 include hT2 hCompact hNonempty hBoundary
 
+omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
@@ -605,6 +606,7 @@ theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
   · intro hdeg t ht
     exact ramp_slice_isEmbedding c B.family.metric lambda hlambda hc hpos hdeg ht
 
+omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem ramp_curvature_bound (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ)
     (J : Set ℝ)
@@ -619,6 +621,7 @@ theorem ramp_curvature_bound (B : RicciBackground (I := I) (M := M) D a b)
       (K.slice_continuous_at_start c hc hramp) hramp,
     K.curvature_envelope c hc hramp⟩
 
+omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_existence (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ)
     (c₀ : ProductCurve M) (hsmooth : c₀.SmoothOn (I := I) {a})
@@ -637,6 +640,7 @@ theorem rfs_csf_ramp_existence (B : RicciBackground (I := I) (M := M) D a b)
   exact ⟨c, hsol, hramp', hinit, hcurv,
     fun d hd hd0 z t ht => K.unique c₀ c d hsol hd hinit hd0 z t ht⟩
 
+omit [SigmaCompactSpace M] [hCompact : CompactSpace M] [hNonempty : Nonempty M] [hBoundary : I.Boundaryless] in
 theorem rfs_csf_ramp_family (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ)
     {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)

@@ -111,6 +111,7 @@ private theorem inner_memLp
     memLp_mul_of_continuous_of_hasCompactSupport hcoeff_cont hcoeff_cpt hdq_u
   simpa only [Pi.add_apply, coeff] using! hterm1.add hterm2
 
+omit [NeZero d] in
 private theorem coeff_mul_memLp
     {Omega K : Set E} (B : SmoothEllipticBilinearForm d Omega)
     (hK : IsCompact K) {g : E → ℝ} (hg : MemLp g 2 (volume : Measure E))
@@ -202,6 +203,7 @@ private theorem outer_zero_off
   rw [diffQuot_apply_of_ne (d := d) k (neg_ne_zero.mpr hh), hFshift, hFx]
   ring
 
+omit [NeZero d] in
 theorem nirenberg_substitution_identity_of_eqOn
     {Omega K : Set E}
     {A : DeGiorgi.EllipticCoeff d Omega} {u U : E → ℝ}
@@ -948,6 +950,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 theorem integral_sum_mul_diffQuot_eq_integral_mul_nirenbergTestFunction
     {Omega : Set E} (hOmega : IsOpen Omega)
     {A : EllipticCoeff d Omega} {u f : E → ℝ}
@@ -1043,6 +1046,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 theorem exists_extension_nirenberg_master_inequality
     {Omega : Set E} (hOmega : IsOpen Omega)
     {A : EllipticCoeff d Omega} {u f : E → ℝ}

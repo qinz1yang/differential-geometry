@@ -47,7 +47,6 @@ theorem crossModel_metricDistance_transfer [T2Space M] [T2Space N]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
-    [SigmaCompactSpace N]
     (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) {U : Set N} {order : ℕ} {eps : ℝ}
     (cmp : MetricComparisonOn (fun _ => h) (fun _ => g) (F : N → M) U {0} order eps)

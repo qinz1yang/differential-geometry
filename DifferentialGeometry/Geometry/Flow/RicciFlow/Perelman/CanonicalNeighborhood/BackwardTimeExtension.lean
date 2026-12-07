@@ -986,6 +986,7 @@ variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
+omit [SigmaCompactSpace N] in
 private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.nonempty_metricComparisonOn_glue
     {h₁ h₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : N → M} {K : Set N}

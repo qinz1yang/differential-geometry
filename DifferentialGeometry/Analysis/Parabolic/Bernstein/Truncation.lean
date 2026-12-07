@@ -206,8 +206,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [CompleteSpace E] [T2Space M]
 
 structure Tower
-    [I.Boundaryless]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I)
       (M := M) Real) where
   D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
@@ -245,7 +243,7 @@ namespace Tower
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 variable {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real}
-omit [CompleteSpace E] [T2Space M] in
+omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem sqrt_pow_mul_w_le (B : Tower (I := I) G) (j : ℕ)
     {t : Real} {x : M}
     (hbound : t ^ j * B.w j t x <= (towerConst B.c B.α j) ^ 2 * B.K ^ 2) :
@@ -276,7 +274,7 @@ theorem tpow_mul_sqrt_triple {t : Real} (ht : 0 <= t) (k j : ℕ) (hj : j <= k)
           (Real.sqrt a * Real.sqrt b * Real.sqrt d) := by rw [hsplit]
     _ = Real.sqrt (t ^ j) * Real.sqrt a * (Real.sqrt (t ^ (k - j)) * Real.sqrt b) *
           (Real.sqrt (t ^ k) * Real.sqrt d) := by ring
-omit [CompleteSpace E] [T2Space M] in
+omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem tpow_mul_reactionSum_le (B : Tower (I := I) G) (k : ℕ)
     {t : Real} (htpos : 0 < t) {x : M}
     (hIH : ∀ j, j <= k -> t ^ j * B.w j t x <= (towerConst B.c B.α j) ^ 2 * B.K ^ 2) :
@@ -337,7 +335,7 @@ theorem sum_range_succ_split {α : Type*} [AddCommMonoid α] (f : ℕ -> α) {m 
   rw [Finset.sum_range_succ]
   congr 1
   rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < m)]
-omit [CompleteSpace E] [T2Space M] in
+omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem reactionSum_top_le (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
     {t : Real} (htpos : 0 < t) {x : M}
     (hmem : t ∈ Set.Icc 0 B.T)
@@ -464,7 +462,7 @@ theorem reactionSum_top_le (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
 
 def Gcoef (B : Tower (I := I) G) (m i : ℕ) : Real :=
   if i = m then 1 else towerBeta B.c B.α (towerConst B.c B.α) m * towerFactCoeff m i
-omit [CompleteSpace E] [T2Space M] in
+omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem Gcoef_nonneg (B : Tower (I := I) G) (m i : ℕ) :
     0 ≤ Gcoef (I := I) B m i := by
   rw [Gcoef]
@@ -475,7 +473,7 @@ theorem Gcoef_nonneg (B : Tower (I := I) G) (m i : ℕ) :
 def Gfun (B : Tower (I := I) G) (m : ℕ) (s : Real) (y : M) : Real :=
   ∑ i ∈ Finset.range (m + 1), Gcoef (I := I) B m i * s ^ i * B.w i s y
 omit [CompleteSpace E]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] in
 theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (hmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
     DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
@@ -507,7 +505,7 @@ theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
     (Gcoef (I := I) B m i * t ^ i)
     (Filter.Eventually.of_forall (fun y => B.spatial_differentiable i t hmem htpos y))
     (B.gradient_differentiable i t hmem htpos x)
-omit [CompleteSpace E] [T2Space M] in
+omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem Gfun_hasDerivWithin (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (x : M)
     (dvec : ℕ -> Real)
@@ -541,7 +539,7 @@ theorem Gfun_hasDerivWithin (B : Tower (I := I) G) (m : ℕ)
   · filter_upwards with s using by simp [mul_assoc]
   · simp [mul_assoc]
 omit [CompleteSpace E]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] in
 theorem Gfun_parabolic_eq (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)
     (dvec : ℕ -> Real)
@@ -567,7 +565,7 @@ theorem Gfun_parabolic_eq (B : Tower (I := I) G) (m : ℕ)
   intro i _
   rw [B.heatOperator_eq i t htmem htpos x]
   ring
-omit [CompleteSpace E] [T2Space M] in
+omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem Wterms_nonpos (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
     {t : Real} (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (htK : t * B.K <= B.α) (x : M) :
     (∑ i ∈ Finset.range (m + 1),
@@ -680,7 +678,7 @@ theorem Wterms_nonpos (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
   linarith [hmidsum, htop]
 
 omit [CompleteSpace E]
-  [T2Space M] in
+  [T2Space M] [I.Boundaryless] in
 theorem Gfun_dissipative (B : Tower (I := I) G)
     {m : ℕ} (hm : 1 ≤ m) {t : Real}
     (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)

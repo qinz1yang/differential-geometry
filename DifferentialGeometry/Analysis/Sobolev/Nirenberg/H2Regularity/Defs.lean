@@ -55,7 +55,7 @@ theorem diffQuot_bound_of_smooth_compactSupport
     exact hLip_apply
 
 structure SmoothEllipticBilinearForm
-    (d : ℕ) [NeZero d] (Ω : Set (EuclideanSpace ℝ (Fin d))) where
+    (d : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin d))) where
   a : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ
   c : EuclideanSpace ℝ (Fin d) → ℝ
   symm : ∀ x i j, a x i j = a x j i
@@ -70,20 +70,25 @@ structure SmoothEllipticBilinearForm
 
 namespace SmoothEllipticBilinearForm
 
+omit [NeZero d] in
 theorem continuous_a {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) (i j : Fin d) :
     Continuous (fun x : E => B.a x i j) :=
   (B.smooth_a i j).continuous
 
+omit [NeZero d] in
 theorem continuous_c {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
     Continuous B.c :=
   B.smooth_c.continuous
 
+omit [NeZero d] in
 theorem lam_nonneg {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
     0 ≤ B.lam := B.ellipticity_pos.le
 
+omit [NeZero d] in
 theorem capLam_nonneg {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
     0 ≤ B.capLam := (lt_of_lt_of_le B.ellipticity_pos B.ellipticity_le_upper).le
 
+omit [NeZero d] in
 theorem bounded_a_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {K : Set E} (hK : IsCompact K) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ i j : Fin d, ∀ x ∈ K, |B.a x i j| ≤ M := by
@@ -108,6 +113,7 @@ theorem bounded_a_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     exact pairBound_nn ij
   exact (pairBound_le (i, j) x hx).trans hsingle
 
+omit [NeZero d] in
 theorem bounded_c_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {K : Set E} (hK : IsCompact K) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ x ∈ K, |B.c x| ≤ M := by
@@ -116,6 +122,7 @@ theorem bounded_c_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
   have h := hM (mem_image_of_mem _ hx)
   exact h.trans (le_max_left _ _)
 
+omit [NeZero d] in
 theorem bounded_fderiv_a_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (k : Fin d) {K : Set E} (hK : IsCompact K) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ i j : Fin d, ∀ x ∈ K,
@@ -164,6 +171,7 @@ def IsSmoothWeakSolution {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
   ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ Ω →
     B.bilin u φ = ∫ x in Ω, f x * φ x
 
+omit [NeZero d] in
 theorem principalIntegrand_symm {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u v : E → ℝ) (x : E) :
     B.principalIntegrand u v x = B.principalIntegrand v u x := by
@@ -177,6 +185,7 @@ theorem principalIntegrand_symm {Ω : Set E} (B : SmoothEllipticBilinearForm d �
   rw [B.symm x j i]
   ring
 
+omit [NeZero d] in
 theorem continuous_principalIntegrand {Ω : Set E}
     (B : SmoothEllipticBilinearForm d Ω) {u v : E → ℝ}
     (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v) :
@@ -191,6 +200,7 @@ theorem continuous_principalIntegrand {Ω : Set E}
   · exact (hu.continuous_fderiv (by simp)).clm_apply continuous_const
   · exact (hv.continuous_fderiv (by simp)).clm_apply continuous_const
 
+omit [NeZero d] in
 theorem continuous_bilin_integrand {Ω : Set E}
     (B : SmoothEllipticBilinearForm d Ω) {u v : E → ℝ}
     (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v) :
@@ -201,6 +211,7 @@ theorem continuous_bilin_integrand {Ω : Set E}
 def gradientVec (u : E → ℝ) (x : E) : E :=
   WithLp.toLp 2 (fun i : Fin d => (fderiv ℝ u x) (EuclideanSpace.single i 1))
 
+omit [NeZero d] in
 theorem principalIntegrand_self_eq_inner {Ω : Set E}
     (B : SmoothEllipticBilinearForm d Ω) (u : E → ℝ) (x : E) :
     B.principalIntegrand u u x =
@@ -231,6 +242,7 @@ theorem principalIntegrand_self_eq_inner {Ω : Set E}
   intro i _
   rw [B.symm x i j]
 
+omit [NeZero d] in
 theorem principalIntegrand_self_ge {Ω : Set E}
     (B : SmoothEllipticBilinearForm d Ω) (u : E → ℝ)
     {x : E} (hx : x ∈ Ω) :
@@ -250,6 +262,7 @@ theorem gradientVec_norm_sq_eq_sum (u : E → ℝ) (x : E) :
   change ‖(fderiv ℝ u x) (EuclideanSpace.single i 1)‖ ^ 2 = _
   rw [Real.norm_eq_abs, sq_abs]
 
+omit [NeZero d] in
 theorem bilin_integrand_self_ge {Ω : Set E}
     (B : SmoothEllipticBilinearForm d Ω) (u : E → ℝ)
     {x : E} (hx : x ∈ Ω) :

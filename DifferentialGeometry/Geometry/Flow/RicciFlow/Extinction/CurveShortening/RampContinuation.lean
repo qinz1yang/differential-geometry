@@ -113,6 +113,7 @@ def RampLocalUniqueness
 
 namespace RampExistenceInput
 
+omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem of_uniformExtension_and_localUniqueness
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
     (H : RampUniformExtension (I := I) (M := M) (D := D) (a := a) (b := b) B lambda)

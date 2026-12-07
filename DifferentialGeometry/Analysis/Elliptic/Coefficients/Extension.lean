@@ -22,6 +22,7 @@ open Sobolev.NirenbergEuclidean
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 theorem exists_smoothEllipticBilinearForm_extension
     {Ω K : Set V} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (A : V → Matrix (Fin d) (Fin d) ℝ)
@@ -85,6 +86,7 @@ theorem exists_smoothEllipticBilinearForm_extension
   change χ x • A x + (1 - χ x) • (1 : Matrix (Fin d) (Fin d) ℝ) = A x
   simp only [he, Pi.one_apply, one_smul, sub_self, zero_smul, add_zero]
 
+omit [NeZero d] in
 theorem exists_smoothEllipticBilinearForm_extension_of_compact_density
     {Ω K : Set V} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     {A : V → Matrix (Fin d) (Fin d) ℝ} {c : V → ℝ}
@@ -211,6 +213,7 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
+omit [NeZero d] in
 theorem SmoothEllipticBilinearForm.posDef
     {Ω : Set V} (B : SmoothEllipticBilinearForm d Ω) {x : V} (hx : x ∈ Ω) :
     (B.a x).PosDef := by

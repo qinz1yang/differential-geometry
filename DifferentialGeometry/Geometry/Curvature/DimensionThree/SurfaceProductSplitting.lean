@@ -107,7 +107,7 @@ theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
     {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
     [I.Boundaryless]
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N] [Nonempty N]
+    [T2Space N] [Nonempty N]
     (g : SmoothRiemannianMetric I N)
     (hS : DifferentialGeometry.Geometry.Curvature.DimensionThree.HasCurvatureSurfaceProductSplitting
       (I := I) (M := N) g) :

@@ -57,6 +57,7 @@ private theorem roundInner_congr {p q : sphere (0 : E) 1} (h : p = q)
 
 namespace RoundSphereQuotient
 
+omit [NeZero n] in
 theorem gQuot_inner_proj (D : RoundSphereQuotient E n) (y : sphere (0 : E) 1)
     (V W : TangentSpace (𝓡 n) y) :
     D.gQuot.inner (D.proj y) (mfderiv (𝓡 n) (𝓡 n) D.proj y V)
@@ -134,6 +135,7 @@ theorem gQuot_inner_proj (D : RoundSphereQuotient E n) (y : sphere (0 : E) 1)
       (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ)) y W)).symm.trans
     (roundInner_sphereDiffeo (E := E) (n := n) (D.ρ γ) y V W)
 
+omit [NeZero n] in
 theorem exists_partialDiffeomorph_gQuot_inner (D : RoundSphereQuotient E n) (x₀ : D.Q) :
     ∃ e : PartialDiffeomorph (𝓡 n) (𝓡 n) (sphere (0 : E) 1) D.Q ∞,
       x₀ ∈ e.target ∧ ∀ y ∈ e.source, ∀ (V W : TangentSpace (𝓡 n) y),

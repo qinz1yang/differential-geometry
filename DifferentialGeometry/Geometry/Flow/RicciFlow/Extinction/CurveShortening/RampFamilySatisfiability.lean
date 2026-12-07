@@ -30,6 +30,7 @@ theorem ProductCurve.not_isRampOn_zero (c : ProductCurve M)
   rw [hzero] at hpos
   exact lt_irrefl 0 hpos
 
+omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem nonempty_rampFamilyInput_of_forall_not_isRampOn
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) {N : ℕ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -39,6 +40,7 @@ theorem nonempty_rampFamilyInput_of_forall_not_isRampOn
       B lambda e) :=
   ⟨⟨fun c₀ hs₀ hr₀ => absurd ⟨hs₀, hr₀⟩ (h c₀)⟩⟩
 
+omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem nonempty_rampFamilyInput_zero_lambda
     (B : RicciBackground (I := I) (M := M) D a b) {N : ℕ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :

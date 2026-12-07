@@ -21,7 +21,7 @@ variable {V : Type*}
   [MeasurableSpace V] [BorelSpace V]
 
 structure KochLammCylinderIndex (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (T : ℝ) where
+    [InnerProductSpace ℝ V] (T : ℝ) where
   center : V
   radius : ℝ
   radius_pos : 0 < radius

@@ -22,6 +22,7 @@ variable {H : Type} [TopologicalSpace H]
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
+omit [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem exists_affine_deck_action_of_base_scalar_ne_zero
     (g : SmoothRiemannianMetric I M)
     (P : GlobalSurfaceProductSplitting (I := I) (M := M) g)

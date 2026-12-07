@@ -1,4 +1,6 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.BilinearForm
@@ -72,16 +74,19 @@ def IsHomogeneousWeakSolution {Ω : Set E}
     ∀ (hφ : MemW1pWitness 2 φ Ω),
       bilinFormOfCoeff A hu hφ = 0
 
+omit [NeZero d] in
 /-- Extract Sobolev membership from a subsolution. -/
 theorem isSubsolution_memW1p {Ω : Set E} {A : EllipticCoeff d Ω} {u : E → ℝ}
     (h : IsSubsolution A u) : MemW1p 2 u Ω :=
   h.left
 
+omit [NeZero d] in
 /-- Extract Sobolev membership from a supersolution. -/
 theorem isSupersolution_memW1p {Ω : Set E} {A : EllipticCoeff d Ω} {u : E → ℝ}
     (h : IsSupersolution A u) : MemW1p 2 u Ω :=
   h.left
 
+omit [NeZero d] in
 /-- A homogeneous weak solution is a subsolution. -/
 theorem isHomogeneousWeakSolution_isSubsolution
     {Ω : Set E} {A : EllipticCoeff d Ω} {u : E → ℝ}
@@ -92,6 +97,7 @@ theorem isHomogeneousWeakSolution_isSubsolution
   have hEq : bilinFormOfCoeff A hu hφw = 0 := h.2 hu φ hφ hφw
   simp [hEq]
 
+omit [NeZero d] in
 /-- A homogeneous weak solution is a supersolution. -/
 theorem isHomogeneousWeakSolution_isSupersolution
     {Ω : Set E} {A : EllipticCoeff d Ω} {u : E → ℝ}
@@ -102,6 +108,7 @@ theorem isHomogeneousWeakSolution_isSupersolution
   have hEq : bilinFormOfCoeff A hu hφw = 0 := h.2 hu φ hφ hφw
   simp [hEq]
 
+omit [NeZero d] in
 /-- A homogeneous weak solution is both a subsolution and a supersolution. -/
 theorem isHomogeneousWeakSolution_isSolution
     {Ω : Set E} {A : EllipticCoeff d Ω} {u : E → ℝ}

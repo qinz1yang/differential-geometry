@@ -40,7 +40,7 @@ theorem ker_dihedralRow (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) (Kj 
 theorem ker_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : StageChainWithPlanes (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
-      (∀ st, C.toChain.carrier st = ∅) ∧ Nonempty (StageBases C.toChain C.rough) := by
+      (∀ st, C.toChain.carrier st = ∅) ∧ Nonempty (StageBases C.toChain) := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_dihedralTiny_chainWithPlanes Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C,

@@ -1,5 +1,7 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.Holder.OscillationDecay
@@ -24,6 +26,7 @@ local notation "E" => AmbientSpace d
 local notation "μ1" => volume.restrict (Metric.ball (0 : E) 1)
 local notation "μhalf" => volume.restrict (Metric.ball (0 : E) (1 / 2 : ℝ))
 
+omit [NeZero d] in
 theorem solution_integrableOn_unitBall
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ} (hsol : IsSolution A.1 u) :

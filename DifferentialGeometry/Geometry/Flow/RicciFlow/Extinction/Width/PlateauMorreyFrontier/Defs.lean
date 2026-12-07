@@ -37,7 +37,7 @@ variable {D : RealTimeInterval} {a b : ℝ}
 
 omit hT2 hCompact hBoundary hSigma in
 structure TransportedAreaFirstVariation (W : SmoothMetricWindow (I := I) (M := Q) D a b)
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b) (u : SmoothDisk (I := I) (Q := Q))
+    (t₀ : ℝ) (u : SmoothDisk (I := I) (Q := Q))
     (Phi : ℝ → Diffeomorph I I Q Q ∞) (hid : ∀ q, Phi t₀ q = q) : Prop where
   flux_integrable : IntervalIntegrable
     (u.boundaryFluxDensity (W.family.metric t₀)

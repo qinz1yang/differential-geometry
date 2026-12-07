@@ -1,4 +1,6 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
@@ -38,6 +40,7 @@ noncomputable def bilinFormOfCoeff {Ω : Set E} {u v : E → ℝ}
     (hu : MemW1pWitness 2 u Ω) (hv : MemW1pWitness 2 v Ω) : ℝ :=
   ∫ x in Ω, bilinFormIntegrandOfCoeff A hu hv x
 
+omit [NeZero d] in
 /-- The bilinear-form integrand is a.e. strongly measurable on `Ω`. -/
 theorem aestronglyMeasurable_bilinFormIntegrandOfCoeff
     {Ω : Set E} {u v : E → ℝ}
@@ -81,6 +84,7 @@ theorem aestronglyMeasurable_bilinFormIntegrandOfCoeff
   simp [bilinFormIntegrandOfCoeff, PiLp.inner_apply, matMulE_apply, Matrix.mulVec,
     dotProduct, mul_comm]
 
+omit [NeZero d] in
 /-- The bilinear-form integrand is integrable on `Ω`. -/
 theorem integrable_bilinFormIntegrandOfCoeff
     {Ω : Set E} {u v : E → ℝ}
@@ -106,6 +110,8 @@ theorem integrable_bilinFormIntegrandOfCoeff
     (aestronglyMeasurable_bilinFormIntegrandOfCoeff A hu hv)
     hbound
 
+omit [NeZero d] in
+omit [NeZero d] in
 /-- The weak bilinear form is continuous with respect to the `L²` gradient
 seminorms. -/
 theorem bilinForm_bound
@@ -163,6 +169,8 @@ theorem bilinForm_bound
           (∫ x, ‖hv.weakGrad x‖ ^ (2 : ℝ) ∂μ) ^ (1 / (2 : ℝ)) := by
         ring)
 
+omit [NeZero d] in
+omit [NeZero d] in
 /-- The weak bilinear form is coercive with respect to the `L²` gradient
 seminorm. -/
 theorem bilinForm_coercive
@@ -229,6 +237,7 @@ theorem bilinFormOfCoeff_eq_right
   filter_upwards [hgrad_ae] with x hx
   simp [bilinFormIntegrandOfCoeff, hx]
 
+omit [NeZero d] in
 /-- The bilinear-form integrand is additive in the left slot. -/
 theorem bilinFormIntegrandOfCoeff_add_left
     {Ω : Set E} {u₁ u₂ v : E → ℝ}
@@ -246,6 +255,8 @@ theorem bilinFormIntegrandOfCoeff_add_left
     simp [MemW1pWitness.add, matMulE_apply, Matrix.mulVec_add, Pi.add_apply]
   simp [bilinFormIntegrandOfCoeff, hmat, inner_add_left]
 
+omit [NeZero d] in
+omit [NeZero d] in
 /-- The bilinear form is additive in the left slot. -/
 theorem bilinFormOfCoeff_add_left
     {Ω : Set E} {u₁ u₂ v : E → ℝ}
@@ -262,6 +273,7 @@ theorem bilinFormOfCoeff_add_left
       (integrable_bilinFormIntegrandOfCoeff A hu₁ hv)
       (integrable_bilinFormIntegrandOfCoeff A hu₂ hv)
 
+omit [NeZero d] in
 /-- The bilinear-form integrand is homogeneous in the left slot. -/
 theorem bilinFormIntegrandOfCoeff_smul_left
     {Ω : Set E} {u v : E → ℝ} (c : ℝ)
@@ -279,6 +291,7 @@ theorem bilinFormIntegrandOfCoeff_smul_left
       smul_eq_mul]
   simp [bilinFormIntegrandOfCoeff, hmat, inner_smul_left]
 
+omit [NeZero d] in
 /-- The bilinear form is homogeneous in the left slot. -/
 theorem bilinFormOfCoeff_smul_left
     {Ω : Set E} {u v : E → ℝ} (c : ℝ)
@@ -288,6 +301,7 @@ theorem bilinFormOfCoeff_smul_left
     bilinFormOfCoeff A (hu.smul c) hv = c * bilinFormOfCoeff A hu hv := by
   rw [bilinFormOfCoeff, bilinFormIntegrandOfCoeff_smul_left, integral_const_mul, bilinFormOfCoeff]
 
+omit [NeZero d] in
 /-- The bilinear-form integrand is additive in the right slot. -/
 theorem bilinFormIntegrandOfCoeff_add_right
     {Ω : Set E} {u v₁ v₂ : E → ℝ}
@@ -303,6 +317,8 @@ theorem bilinFormIntegrandOfCoeff_add_right
     simp [MemW1pWitness.add]
   simp [bilinFormIntegrandOfCoeff, hgrad, inner_add_right]
 
+omit [NeZero d] in
+omit [NeZero d] in
 /-- The bilinear form is additive in the right slot. -/
 theorem bilinFormOfCoeff_add_right
     {Ω : Set E} {u v₁ v₂ : E → ℝ}
@@ -319,6 +335,7 @@ theorem bilinFormOfCoeff_add_right
       (integrable_bilinFormIntegrandOfCoeff A hu hv₁)
       (integrable_bilinFormIntegrandOfCoeff A hu hv₂)
 
+omit [NeZero d] in
 /-- The bilinear-form integrand is homogeneous in the right slot. -/
 theorem bilinFormIntegrandOfCoeff_smul_right
     {Ω : Set E} {u v : E → ℝ} (c : ℝ)
@@ -330,6 +347,7 @@ theorem bilinFormIntegrandOfCoeff_smul_right
   ext x
   simp [bilinFormIntegrandOfCoeff, MemW1pWitness.smul, inner_smul_right]
 
+omit [NeZero d] in
 /-- The bilinear form is homogeneous in the right slot. -/
 theorem bilinFormOfCoeff_smul_right
     {Ω : Set E} {u v : E → ℝ} (c : ℝ)

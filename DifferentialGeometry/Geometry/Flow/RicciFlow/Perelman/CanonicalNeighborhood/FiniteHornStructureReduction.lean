@@ -177,8 +177,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop) :
-    ¬ (∀ᶠ i in Filter.atTop, ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (ray.point (d i)) hx), ∀ x : W,
+    ¬ (∀ᶠ i in Filter.atTop, ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
+        (E : EndChart g H (ray.point (d i))), ∀ x : W,
         E.cross.tube.height x ≤ 1 / 2 →
           dist x (ray.point (d i)) ≤
             transverseShortcutConstant W / Real.sqrt (metricScalarAt g (ray.point (d i)))) := by

@@ -252,17 +252,17 @@ section ProjectionPredicate
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
 structure IsVariationalFlowProjection
-    (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ) (T : ℝ) (ρ : ℝ≥0)
+    (f : ℝ → E → E) (t₀ : ℝ) (x₀ : E) (Φ : E × ℝ → E) (T : ℝ) (ρ : ℝ≥0)
     (Y : E × ℝ → (E →L[ℝ] E)) (k : ℕ∞) : Prop where
   contDiffOn : ContDiffOn ℝ k Y ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T))
   fderiv_eq : ∀ q ∈ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)),
     fderiv ℝ Φ q = (Y q).coprod (timePieceFn f Φ q)
 
 omit [CompleteSpace E] in
-lemma IsVariationalFlowProjection.of_le {hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ}
+lemma IsVariationalFlowProjection.of_le
     {T : ℝ} {ρ : ℝ≥0} {Y : E × ℝ → (E →L[ℝ] E)} {k j : ℕ∞}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y k) (hjk : j ≤ k) :
-    IsVariationalFlowProjection hΦ T ρ Y j := by
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y k) (hjk : j ≤ k) :
+    IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y j := by
   refine
   { contDiffOn := ?_,
     fderiv_eq := hY.fderiv_eq }
@@ -290,7 +290,7 @@ theorem contDiffOn_flow_succ_of_isVariationalFlowProjection
     (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E)))
     (hΦ_Ck : ContDiffOn ℝ k Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)))
     {Y : E × ℝ → (E →L[ℝ] E)}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y k) :
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y k) :
     ContDiffOn ℝ (k + 1) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) :=
   contDiffOn_flow_succ_of_spatial_smooth hΦ hT hT_lt_mid hT_mid_lt_out hM hMT_mid
     hsub hr' hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd hf_succ hΦ_Ck
@@ -311,7 +311,7 @@ theorem contDiffOn_flow_of_isVariationalFlowProjection_seq
     (hf_Ck : ContDiffOn ℝ (k : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
     (Y_seq : ℕ → E × ℝ → (E →L[ℝ] E))
     (hY_seq : ∀ j : ℕ, j + 1 ≤ k →
-      IsVariationalFlowProjection hΦ T ρ (Y_seq j) (j : ℕ∞)) :
+      IsVariationalFlowProjection f t₀ x₀ Φ T ρ (Y_seq j) (j : ℕ∞)) :
     ContDiffOn ℝ (k : ℕ∞) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   refine contDiffOn_flow_of_spatial_smooth_seq hΦ hT hT_lt_mid hT_mid_lt_out hM hMT_mid hsub hr'
     hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd k hf_Ck Y_seq ?_ ?_
@@ -334,7 +334,7 @@ theorem contDiffOn_flow_of_isVariationalFlowProjection_top
     (k : ℕ) (hk : 1 ≤ k)
     (hf_Ck : ContDiffOn ℝ (k : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
     {Y : E × ℝ → (E →L[ℝ] E)}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y ((k - 1 : ℕ) : ℕ∞)) :
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y ((k - 1 : ℕ) : ℕ∞)) :
     ContDiffOn ℝ (k : ℕ∞) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   set Y_seq : ℕ → E × ℝ → (E →L[ℝ] E) := fun _ => Y with hY_seq_def
   refine contDiffOn_flow_of_isVariationalFlowProjection_seq hΦ hT hT_lt_mid hT_mid_lt_out hM
@@ -439,7 +439,7 @@ theorem contDiffOn_flow_of_isLocalFlow_C2_of_isVariationalFlowProjection
     (hA_bd : ∀ x ∈ closedBall x₀ (ρ_out : ℝ), ∀ τ ∈ Icc (t₀ - T_out) (t₀ + T_out),
       ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M)
     {Y : E × ℝ → (E →L[ℝ] E)}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y 1) :
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y 1) :
     ContDiffOn ℝ 2 Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
     have h_le : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((2 : ℕ∞) : WithTop ℕ∞) := by
@@ -542,7 +542,7 @@ theorem contDiffOn_flow_succ_of_augmentedFlow
     ContDiffOn ℝ (k + 1) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   have hY_Ck : ContDiffOn ℝ k (fromAugmentedFlow aΦ)
       ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := contDiffOn_fromAugmentedFlow haΦ_Ck hmap
-  have hY : IsVariationalFlowProjection hΦ T ρ (fromAugmentedFlow aΦ) k :=
+  have hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ (fromAugmentedFlow aΦ) k :=
     { contDiffOn := hY_Ck, fderiv_eq := h_fderiv_eq }
   exact contDiffOn_flow_succ_of_isVariationalFlowProjection hΦ hT hT_lt_mid hT_mid_lt_out hM
     hMT_mid hsub hr' hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd hf_succ hΦ_Ck hY

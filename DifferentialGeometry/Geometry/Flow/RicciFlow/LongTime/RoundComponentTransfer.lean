@@ -110,7 +110,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-omit [T2Space N] [SigmaCompactSpace N] in
+omit [T2Space N] [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceModel P}
     {g' : SmoothRiemannianMetric ThreeSpaceModel N} {epsR : ℝ} {x : P} {U : Set P}
     (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)

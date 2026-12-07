@@ -51,6 +51,7 @@ private lemma exists_grad_component_bound
     exact hN_fun_nn k
   exact (hN_fun_le j x).trans hsingle
 
+omit [NeZero d] in
 protected theorem exists_const
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u f : E → ℝ}

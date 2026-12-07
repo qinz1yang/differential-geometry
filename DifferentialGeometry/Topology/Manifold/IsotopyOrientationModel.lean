@@ -39,6 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {U : Type*} [TopologicalSpace U] [ChartedSpace H U] [IsManifold I ∞ U] {n : ℕ}
 
+omit [FiniteDimensional ℝ E] in
 private theorem orientation_map_coordinates_comp_model {o : ManifoldOrientation I U n}
     (R : U ≃ₘ⟮I, I⟯ U) (x₀ : U) (T : TangentSpace I x₀ ≃ₗ[ℝ] E)
     (T' : TangentSpace I (R x₀) ≃ₗ[ℝ] E) (q : Orientation ℝ E (Fin n))

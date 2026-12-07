@@ -859,6 +859,7 @@ lemma extendedMatrix_coercive
       mul_le_mul_of_nonneg_right hlamK_le h_norm_sq_nn
     linarith
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_smooth_metric_extension
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -1001,6 +1002,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_smooth_metric_extension_of_subset_interior
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)

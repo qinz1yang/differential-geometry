@@ -305,6 +305,7 @@ private lemma vol_restrict_chart_target_absCont_weighted (α : M)
     densityOnEuclid_pos (I := I) g α hy_chart
   exact (ENNReal.ofReal_pos.mpr h_pos).ne'
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma base_u_chart_ae_zero_off_K_α
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -737,6 +738,7 @@ private lemma integral_add_thirteen {α : Type*} [MeasurableSpace α]
     MeasureTheory.integral_add hs2 h3,
     MeasureTheory.integral_add h1 h2]
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma numerator_secondOrder_decomp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}

@@ -49,9 +49,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
 structure LocalSmoothSection (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (n : ℕ) [Fact (finrank ℝ E = n + 1)] [NeZero n]
+    (n : ℕ) [Fact (finrank ℝ E = n + 1)]
     (Q : Type*) [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
-    [IsManifold (𝓡 n) ∞ Q]
     (proj : sphere (0 : E) 1 → Q) (x : Q) where
   baseNeighborhood : TopologicalSpace.Opens Q
   sphereNeighborhood : TopologicalSpace.Opens (sphere (0 : E) 1)
@@ -65,7 +64,7 @@ structure LocalSmoothSection (E : Type*) [NormedAddCommGroup E] [InnerProductSpa
     proj ((localSection r : sphereNeighborhood) : sphere (0 : E) 1) = (r : Q)
 
 structure RoundSphereQuotient (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (n : ℕ) [Fact (finrank ℝ E = n + 1)] [NeZero n] where
+    [FiniteDimensional ℝ E] (n : ℕ) [Fact (finrank ℝ E = n + 1)] where
   Q : Type uQ
   [topos : TopologicalSpace Q]
   [charted : ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
@@ -179,9 +178,11 @@ noncomputable def ofLocal
 def toSphere : S.baseNeighborhood → sphere (0 : E) 1 :=
   fun r => ((S.localSection r : S.sphereNeighborhood) : sphere (0 : E) 1)
 
+omit [FiniteDimensional ℝ E] [NeZero n] [IsManifold (𝓡 n) ∞ Q] in
 theorem toSphere_proj (r : S.baseNeighborhood) : proj (S.toSphere r) = (r : Q) :=
   S.proj_localSection r
 
+omit [FiniteDimensional ℝ E] [NeZero n] [IsManifold (𝓡 n) ∞ Q] in
 theorem toSphere_contMDiff : ContMDiff (𝓡 n) (𝓡 n) ∞ S.toSphere := by
   have h : ContMDiff (𝓡 n) (𝓡 n) ∞
       ((Subtype.val : S.sphereNeighborhood → sphere (0 : E) 1) ∘
@@ -189,6 +190,7 @@ theorem toSphere_contMDiff : ContMDiff (𝓡 n) (𝓡 n) ∞ S.toSphere := by
     (contMDiff_subtype_val (I := 𝓡 n)).comp S.localSection.contMDiff
   exact h
 
+omit [FiniteDimensional ℝ E] [NeZero n] [IsManifold (𝓡 n) ∞ Q] in
 theorem mfderiv_toSphere_apply (r : S.baseNeighborhood) (v : TangentSpace (𝓡 n) r) :
     mfderiv (𝓡 n) (𝓡 n) S.toSphere r v = mfderiv (𝓡 n) (𝓡 n) S.localSection r v := by
   have hval : MDifferentiableAt (𝓡 n) (𝓡 n)
@@ -201,6 +203,7 @@ theorem mfderiv_toSphere_apply (r : S.baseNeighborhood) (v : TangentSpace (𝓡 
       (S.localSection : S.baseNeighborhood → S.sphereNeighborhood) := rfl
   rw [hcomp, mfderiv_comp_apply r hval hs v, mfderiv_subtype_val_apply]
 
+omit [FiniteDimensional ℝ E] [NeZero n] in
 theorem pullback_inner_eval {x : Q} (hx : x ∈ S.baseNeighborhood)
     (v w : TangentSpace (𝓡 n) (⟨x, hx⟩ : S.baseNeighborhood)) :
     (Diffeomorph.pullbackMetric
@@ -213,6 +216,7 @@ theorem pullback_inner_eval {x : Q} (hx : x ∈ S.baseNeighborhood)
     mfderiv_toSphere_apply]
   rfl
 
+omit [FiniteDimensional ℝ E] [NeZero n] [IsManifold (𝓡 n) ∞ Q] in
 theorem dproj_sec (hproj : ContMDiff (𝓡 n) (𝓡 n) ∞ proj) (r : S.baseNeighborhood) :
     (mfderiv (𝓡 n) (𝓡 n) proj (S.toSphere r)).comp (mfderiv (𝓡 n) (𝓡 n) S.toSphere r)
       = mfderiv (𝓡 n) (𝓡 n) (Subtype.val : S.baseNeighborhood → Q) r := by
@@ -228,6 +232,7 @@ theorem dproj_sec (hproj : ContMDiff (𝓡 n) (𝓡 n) ∞ proj) (r : S.baseNeig
   rw [hpts] at e1
   exact e1.symm
 
+omit [FiniteDimensional ℝ E] [NeZero n] [IsManifold (𝓡 n) ∞ Q] in
 theorem dproj_inj (hproj : ContMDiff (𝓡 n) (𝓡 n) ∞ proj) (r : S.baseNeighborhood) :
     Function.Injective (mfderiv (𝓡 n) (𝓡 n) proj (S.toSphere r)) := by
   have hcomp := S.dproj_sec hproj r
@@ -251,11 +256,13 @@ namespace RoundSphereQuotient
 
 variable (D : RoundSphereQuotient E n)
 
+omit [NeZero n] in
 theorem proj_surjective : Function.Surjective D.proj := by
   intro x
   exact ⟨(D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩,
     (D.sectionAt x).toSphere_proj ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩⟩
 
+omit [NeZero n] in
 theorem proj_injective_of_subsingleton_deckGroup [Subsingleton D.Γ] :
     Function.Injective D.proj := by
   intro a b hab
@@ -269,6 +276,7 @@ theorem proj_injective_of_subsingleton_deckGroup [Subsingleton D.Γ] :
   rw [ha] at hγ
   exact hγ
 
+omit [NeZero n] in
 theorem proj_isLocalDiffeomorph_of_subsingleton_deckGroup [Subsingleton D.Γ] :
     IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ D.proj := by
   classical
@@ -314,9 +322,11 @@ theorem proj_isLocalDiffeomorph_of_subsingleton_deckGroup [Subsingleton D.Γ] :
   · intro y hy
     rfl
 
+omit [NeZero n] in
 theorem finite_deckGroup : Finite D.Γ :=
   inferInstance
 
+omit [NeZero n] in
 theorem subsingleton_deckGroup_iff_injective_proj :
     Subsingleton D.Γ ↔ Function.Injective D.proj := by
   constructor
@@ -353,6 +363,7 @@ def gm (x : D.Q) : TangentSpace (𝓡 n) x →L[ℝ] TangentSpace (𝓡 n) x →
   ((ContinuousLinearMap.compL ℝ (TangentSpace (𝓡 n) x)
     (TangentSpace (𝓡 n) xW) ℝ).flip e).comp (g.comp e)
 
+omit [NeZero n] in
 theorem gm_apply (x : D.Q) (v w : TangentSpace (𝓡 n) x) :
     D.gm x v w =
       (Diffeomorph.pullbackMetric
@@ -364,6 +375,7 @@ theorem gm_apply (x : D.Q) (v w : TangentSpace (𝓡 n) x) :
             ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩ w) := by
   rfl
 
+omit [NeZero n] in
 theorem gm_symm (x : D.Q) (v w : TangentSpace (𝓡 n) x) : D.gm x v w = D.gm x w v :=
   by
     simp only [D.gm_apply]
@@ -371,6 +383,7 @@ theorem gm_symm (x : D.Q) (v w : TangentSpace (𝓡 n) x) : D.gm x v w = D.gm x 
       ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x).sphereNeighborhood)
       (D.sectionAt x).localSection).symm _ _ _
 
+omit [NeZero n] in
 theorem gm_pos (x : D.Q) (v : TangentSpace (𝓡 n) x) (hv : v ≠ 0) : 0 < D.gm x v v := by
   rw [D.gm_apply]
   apply (Diffeomorph.pullbackMetric
@@ -381,6 +394,7 @@ theorem gm_pos (x : D.Q) (v : TangentSpace (𝓡 n) x) (hv : v ≠ 0) : 0 < D.gm
   exact (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
     ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩).injective (by simpa using h)
 
+omit [NeZero n] in
 theorem sections_agree {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighborhood) :
     ∃ γ : D.Γ,
       (D.sectionAt x₁).toSphere ⟨x, hx⟩
@@ -436,6 +450,7 @@ theorem sections_agree {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighbo
     exact hsx
   exact hA1.trans hA2.symm
 
+omit [NeZero n] in
 theorem gm_locallyEq {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighborhood)
     (v w : TangentSpace (𝓡 n) x) :
     D.gm x v w = (Diffeomorph.pullbackMetric
@@ -455,6 +470,7 @@ theorem gm_locallyEq {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighborh
   obtain ⟨γ, hq₁, hd⟩ := D.sections_agree hx
   rw [hd v, hd w, hq₁, roundInner_sphereDiffeo]
 
+omit [NeZero n] in
 theorem gm_coeff (x₀ : D.Q) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) :
     ContMDiffOn (𝓡 n) 𝓘(ℝ) ∞
       (fun x => D.gm x (frameVec (I := 𝓡 n) x₀ i x) (frameVec (I := 𝓡 n) x₀ j x))
@@ -487,6 +503,7 @@ theorem gm_coeff (x₀ : D.Q) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ
 def gQuot : SmoothRiemannianMetric (𝓡 n) D.Q :=
   (smoothMetric_of_localCoeff (I := 𝓡 n) D.gm D.gm_symm D.gm_pos D.gm_coeff).choose
 
+omit [NeZero n] in
 theorem gQuot_inner (x : D.Q) (v w : TangentSpace (𝓡 n) x) :
     D.gQuot.inner x v w = D.gm x v w :=
   (smoothMetric_of_localCoeff (I := 𝓡 n) D.gm D.gm_symm D.gm_pos D.gm_coeff).choose_spec x v w

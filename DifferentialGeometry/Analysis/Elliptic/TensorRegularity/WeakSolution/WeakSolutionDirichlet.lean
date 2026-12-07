@@ -42,7 +42,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 local notation "chartHaar" =>
   MeasureTheory.Measure.map (toEuclidean : E → EuclN) (modelHaar (E := E))
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_chartBilinIdentity_of_dirichlet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
