@@ -51,20 +51,6 @@ theorem FreelyIndecomposable.subsingleton_of_coprodI {G : Type u} [Group G]
     exact Monoid.CoprodI.of_injective (M := fun k : {k // k ≠ i} => M k.val)
       ⟨j, hij.symm⟩ (Subsingleton.elim _ _)
 
-theorem isCyclic_freeGroup_of_subsingleton (X : Type u) [Subsingleton X] :
-    IsCyclic (FreeGroup X) := by
-  rw [isCyclic_iff_exists_zpowers_eq_top]
-  rcases isEmpty_or_nonempty X with hX | ⟨⟨x⟩⟩
-  · refine ⟨1, top_unique ?_⟩
-    rw [← FreeGroup.closure_range_of, Subgroup.closure_le]
-    rintro _ ⟨y, rfl⟩
-    exact (IsEmpty.false y).elim
-  · refine ⟨FreeGroup.of x, top_unique ?_⟩
-    rw [← FreeGroup.closure_range_of, Subgroup.closure_le]
-    rintro _ ⟨y, rfl⟩
-    rw [Subsingleton.elim y x]
-    exact Subgroup.mem_zpowers _
-
 theorem FreelyIndecomposable.subsingleton_of_freeGroup {G : Type u} [Group G]
     (hG : FreelyIndecomposable G) {X : Type v} (e : G ≃* FreeGroup X) : Subsingleton X := by
   by_contra hX
@@ -77,7 +63,7 @@ theorem FreelyIndecomposable.isCyclic_of_isFreeGroup {G : Type u} [Group G]
     IsCyclic G := by
   let e' := e.trans (IsFreeGroup.toFreeGroup F)
   let := hG.subsingleton_of_freeGroup e'
-  exact e'.isCyclic.mpr (isCyclic_freeGroup_of_subsingleton _)
+  exact e'.isCyclic.mpr inferInstance
 
 theorem exists_le_conjugateSubgroup_of_freelyIndecomposable {ι : Type v} (M : ι → Type u)
     [∀ i, Group (M i)] (H : Subgroup (FreeProduct M)) (hH : FreelyIndecomposable H)

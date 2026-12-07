@@ -45,17 +45,6 @@ theorem isCaratheodory_iff_split_le_finite (μ : OuterMeasure X) (A : Set X) :
     · simp [htop]
     · simpa [add_comm] using h S (lt_top_iff_ne_top.mpr htop)
 
-theorem isCaratheodory_of_eq_zero (μ : OuterMeasure X) {A : Set X} (hA : μ A = 0) :
-    μ.IsCaratheodory A := by
-  apply (OuterMeasure.isCaratheodory_iff_le' μ).mpr
-  intro S
-  have hzero : μ (S ∩ A) = 0 := by
-    apply le_antisymm
-    · exact (μ.mono inter_subset_right).trans_eq hA
-    · exact bot_le
-  rw [hzero, zero_add]
-  exact μ.mono sdiff_subset
-
 theorem inter_iUnion_eq_tsum_of_pairwise_disjoint
     (μ : OuterMeasure X) (A : ℕ → Set X)
     (hA : ∀ n, μ.IsCaratheodory (A n))

@@ -71,15 +71,6 @@ theorem liftPath_mem_connectedComponentIn {E X : Type*} [TopologicalSpace E] [To
   exact (isPreconnected_range (hp.liftPath γ e he).continuous).subset_connectedComponentIn h0
     hsub ⟨t, rfl⟩
 
-theorem monodromy_val_of_lift {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
-    {p : E → X} (hp : IsCoveringMap p) {x y : X} (γ : Path x y) (e : p ⁻¹' {x})
-    (δ : C(I, E)) (hδ : p ∘ δ = γ) (hδ0 : δ 0 = e) :
-    (hp.monodromy (Path.Homotopic.Quotient.mk γ) e : E) = δ 1 := by
-  have h := (hp.eq_liftPath_iff' (γ := (γ : C(I, X))) (e := (e : E))
-    (γ_0 := γ.source.trans e.2.symm)).mpr ⟨hδ, hδ0⟩
-  rw [h]
-  rfl
-
 theorem monodromy_naturality {P S T W : Type*} [TopologicalSpace P] [TopologicalSpace S]
     [TopologicalSpace T] [TopologicalSpace W] {r : P → T} {p : S → W}
     (hr : IsCoveringMap r) (hp : IsCoveringMap p) (f : C(T, W))
@@ -229,7 +220,7 @@ theorem mem_range_collarDeckHom (hp : IsCoveringMap p)
   have hmono : (hp.monodromy (FundamentalGroup.map (collarMap hφ s₀) y₀ a).toPath e : E) =
       e' := by
     rw [← hβ]
-    exact monodromy_val_of_lift hp β e δ rfl δ.source ▸ δ.target
+    exact hp.monodromy_eq_apply_one (γ := β) (e := e) (Γ := δ) rfl δ.source ▸ δ.target
   rw [← collarDeckHom_inv_smul hp hsurj hφ s₀ y₀ e a] at hmono
   have hfix : (g * (collarDeckHom hp hsurj hφ s₀ y₀ e a)⁻¹) • (e : E) = e := by
     rw [mul_smul, hmono, smul_inv_smul]

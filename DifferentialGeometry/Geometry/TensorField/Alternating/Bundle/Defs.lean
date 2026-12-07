@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
@@ -75,60 +76,6 @@ variable {F₃ F₄ : Type*}
 
 local notation "AE₁E₂" =>
   Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; E₁; E₂⟯
-
-omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
-theorem contMDiffOn_continuousAlternatingMapCoordChange
-    [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
-    [MemTrivializationAtlas e₂] [MemTrivializationAtlas e₂'] :
-    ContMDiffOn IB 𝓘(𝕜, (F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] F₁ [⋀^ι]→L[𝕜] F₂) n
-      (continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂')
-      (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)) := by
-  have h₁ := contMDiffOn_coordChangeL (IB := IB) e₁' e₁ (n := n)
-  have h₂ := contMDiffOn_coordChangeL (IB := IB) e₂ e₂' (n := n)
-  have h₁_prod_h₂ := (h₁.mono (t := e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet))
-    (s := e₁'.baseSet ∩ e₁.baseSet) (by mfld_set_tac)).prodMk
-      (h₂.mono (t := e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet))
-      (s := e₂.baseSet ∩ e₂'.baseSet) (by mfld_set_tac))
-  let s (q : (F₁ →L[𝕜] F₁) × (F₂ →L[𝕜] F₂)) :
-      (F₁ →L[𝕜] F₁) × ((F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂)) :=
-    (q.1, ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 F₁ F₂ F₂ ι q.2)
-  have hs : ContMDiff (𝓘(𝕜, (F₁ →L[𝕜] F₁)).prod 𝓘(𝕜, (F₂ →L[𝕜] F₂)))
-      (𝓘(𝕜, (F₁ →L[𝕜] F₁)).prod
-        𝓘(𝕜, ((F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂)))) n s := by
-    let t (p : (F₁ →L[𝕜] F₁) × (F₂ →L[𝕜] F₂)) :
-        (F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂) :=
-      ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 F₁ F₂ F₂ ι p.2
-    have ht : ContMDiff (𝓘(𝕜, (F₁ →L[𝕜] F₁)).prod 𝓘(𝕜, (F₂ →L[𝕜] F₂)))
-        𝓘(𝕜, ((F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂))) n t := by
-      refine ContMDiff.clm_apply ?hg ?hf
-      · exact contMDiff_const
-      · exact contMDiff_snd
-    exact ContMDiff.prodMk contMDiff_fst ht
-  have hcomp : ContMDiff (𝓘(𝕜, F₁ →L[𝕜] F₁))
-      𝓘(𝕜, (F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂)) n
-      (fun p => ContinuousAlternatingMap.compContinuousLinearMapCLM p) :=
-    (ContinuousAlternatingMap.compContinuousLinearMapCLM_contMDiff
-      (𝕜 := 𝕜) (ι := ι) (F₁ := F₁) (F₂ := F₂)).of_le le_top
-  exact ((contMDiff_snd.clm_comp (hcomp.comp contMDiff_fst)).comp hs).comp_contMDiffOn
-    (s := e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)) h₁_prod_h₂
-
-variable [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
-
-instance Bundle.continuousAlternatingMap.vectorPrebundle.isSmooth :
-    (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n where
-  exists_contMDiffCoordChange := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    refine ⟨continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂',
-      contMDiffOn_continuousAlternatingMapCoordChange IB, ?_⟩
-    rintro b hb v
-    apply continuousAlternatingMapCoordChange_apply
-    exact hb
-
-instance SmoothVectorBundle.continuousAlternatingMap :
-    ContMDiffVectorBundle n (F₁ [⋀^ι]→L[𝕜] F₂)
-      (Bundle.continuousAlternatingMap 𝕜 ι E₁ E₂) IB :=
-  (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).contMDiffVectorBundle IB
 
 notation "𝒜⟮" 𝕜 "," ι ";" F₁ "," E₁ ";" F₂ "," E₂ "⟯" =>
   Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; E₁; E₂⟯
