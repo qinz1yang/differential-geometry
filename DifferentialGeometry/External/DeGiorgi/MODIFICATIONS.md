@@ -983,3 +983,101 @@ Declaration headers re-expressed for the new API, with the same statement (a ren
 - `Supersolutions/InverseEnergy.lean`, `real_continuousENorm_eq(reviewed: Mathlib v4.36.0 removed the instance SeminormedAddGroup.toContinuousENorm`
 Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
 
+
+### 2026-12-07 — structure parameters that no field uses removed (Lean 4.36.0 line)
+
+The structures of this package carry no parameter that no field uses (owner decision of 2026-12-07); the instance hypotheses that
+thereby became unused were removed from the declarations that only needed them for those structures. Every change below removes an
+assumption: each statement is the same or more general, and no conclusion changes. Each file carries a change notice at its top.
+
+- `BallScaling.lean`:
+  - `bilinForm_rescaleToUnitBall`: no longer assumes [NeZero d]
+- `EllipticCoefficients.lean`:
+  - `EllipticCoeff`: parameter / hypothesis [NeZero d] removed
+  - `NormalizedEllipticCoeff`: parameter / hypothesis [NeZero d] removed
+  - `ae_coercive_inv_nonneg`: no longer assumes [NeZero d]
+  - `ae_coercive_nonneg`: no longer assumes [NeZero d]
+  - `det_ne_zero_of_coercive`: no longer assumes [NeZero d]
+  - `ellipticityRatio_def`: no longer assumes [NeZero d]
+  - `ellipticityRatio_eq_Λ`: no longer assumes [NeZero d]
+  - `ellipticityRatio_nonneg`: no longer assumes [NeZero d]
+  - `ellipticityRatio_pos`: no longer assumes [NeZero d]
+  - `ellipticityRatio`: parameter / hypothesis [NeZero d] removed
+  - `inv_matMulE_matMulE`: no longer assumes [NeZero d]
+  - `lam_eq_one`: no longer assumes [NeZero d]
+  - `lam_nonneg`: no longer assumes [NeZero d]
+  - `measurable_apply`: no longer assumes [NeZero d]
+  - `mixed_bound`: no longer assumes [NeZero d]
+  - `mulVec_sq_le`: no longer assumes [NeZero d]
+  - `one_le_ellipticityRatio`: no longer assumes [NeZero d]
+  - `quadratic_upper`: no longer assumes [NeZero d]
+  - `Λ_nonneg`: no longer assumes [NeZero d]
+  - `Λ_pos`: no longer assumes [NeZero d]
+- `Harnack.lean`:
+  - `aemeasurable_on_ball_of_isSolution`: no longer assumes [NeZero d]
+- `Localization.lean`:
+  - `IsSolution.congr_ae`: no longer assumes [NeZero d]
+  - `IsSolution.neg_ball`: no longer assumes [NeZero d]
+  - `IsSolution.sub_const_ball`: no longer assumes [NeZero d]
+  - `IsSubsolution.congr_ae`: no longer assumes [NeZero d]
+  - `IsSubsolution.neg_ball`: no longer assumes [NeZero d]
+  - `IsSubsolution.sub_const_ball`: no longer assumes [NeZero d]
+  - `IsSupersolution.congr_ae`: no longer assumes [NeZero d]
+  - `IsSupersolution.neg_ball`: no longer assumes [NeZero d]
+  - `IsSupersolution.sub_const_ball`: no longer assumes [NeZero d]
+  - `restrict_a`: no longer assumes [NeZero d]
+  - `restrict_lam`: no longer assumes [NeZero d]
+  - `restrict_Λ`: no longer assumes [NeZero d]
+- `WeakHarnack.lean`:
+  - `isSupersolution_add_const_unitBall`: no longer assumes [NeZero d]
+  - `one_le_Λ_of_normalized`: no longer assumes [NeZero d]
+  - `rescaledCoeff_Λ_eq`: no longer assumes [NeZero d]
+- `MoserIteration/CutoffPrep/Basics.lean`:
+  - `moser_aestronglyMeasurable_matMulE`: no longer assumes [NeZero d]
+- `Crossover/ExponentialIntegrability.lean`:
+  - `add_const_isSupersolution_unitBall`: no longer assumes [NeZero d]
+- `Supersolutions/TestFunctions.lean`:
+  - `super_aestronglyMeasurable_matMulE`: no longer assumes [NeZero d]
+- `Supersolutions/ForwardIteration/Basics.lean`:
+  - `supersolution_integrableOn_ball_one_rpow`: no longer assumes [NeZero d]
+- `DeGiorgiIteration/Energy.lean`:
+  - `aestronglyMeasurable_matMulE`: no longer assumes [NeZero d]
+- `WeakFormulation/BilinearForm.lean`:
+  - `aestronglyMeasurable_bilinFormIntegrandOfCoeff`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_add_left`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_add_right`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_smul_left`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_smul_right`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_add_left`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_add_right`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_smul_left`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_smul_right`: no longer assumes [NeZero d]
+  - `bilinForm_bound`: no longer assumes [NeZero d]
+  - `bilinForm_coercive`: no longer assumes [NeZero d]
+  - `integrable_bilinFormIntegrandOfCoeff`: no longer assumes [NeZero d]
+- `WeakFormulation/CoefficientOperator.lean`:
+  - `ae_matMulE_norm_le`: no longer assumes [NeZero d]
+  - `coeffAction_component_memLp`: no longer assumes [NeZero d]
+  - `coeffAction_memLp`: no longer assumes [NeZero d]
+  - `coeffApplyLp_ae_eq`: no longer assumes [NeZero d]
+  - `coeffBilinSubmodule_coercive`: no longer assumes [NeZero d]
+  - `coeffMulLpL_inner_gradLpOfWitness_eq_bilinFormOfCoeff`: no longer assumes [NeZero d]
+  - `matMulE_norm_le_of_mixed_bound`: no longer assumes [NeZero d]
+  - `norm_coeffMulLpL_le`: no longer assumes [NeZero d]
+- `WeakFormulation/SolutionInterfaces.lean`:
+  - `isHomogeneousWeakSolution_isSolution`: no longer assumes [NeZero d]
+  - `isHomogeneousWeakSolution_isSubsolution`: no longer assumes [NeZero d]
+  - `isHomogeneousWeakSolution_isSupersolution`: no longer assumes [NeZero d]
+  - `isSubsolution_memW1p`: no longer assumes [NeZero d]
+  - `isSupersolution_memW1p`: no longer assumes [NeZero d]
+- `WeakFormulation/WeightedEstimates.lean`:
+  - `aestronglyMeasurable_norm_matMulE_weakGrad`: no longer assumes [NeZero d]
+  - `bilinFormIntegrand_mul_smooth_eq`: no longer assumes [NeZero d]
+  - `bilinForm_weighted_cauchySchwarz`: no longer assumes [NeZero d]
+  - `integrable_bounded_mul_bilinFormIntegrand`: no longer assumes [NeZero d]
+  - `memLp_abs_mul_norm_matMulE`: no longer assumes [NeZero d]
+- `Holder/LocalBounds.lean`:
+  - `moserHolderNorm_nonneg`: no longer assumes [NeZero d]
+  - `solution_aestronglyMeasurable_on`: no longer assumes [NeZero d]
+- `Holder/Representative.lean`:
+  - `solution_integrableOn_unitBall`: no longer assumes [NeZero d]
