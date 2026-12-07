@@ -4,6 +4,8 @@ Authors: Sebastian Kumar
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged; the changes are recorded in this repository's history. -/
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
