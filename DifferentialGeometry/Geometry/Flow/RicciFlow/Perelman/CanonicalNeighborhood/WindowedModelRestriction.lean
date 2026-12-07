@@ -102,16 +102,19 @@ def WindowedModelWitness.ofRestrictOpen
     obtain ⟨w, hw, hweq⟩ := W.source_capture hz'
     exact ⟨w, hsource.symm ▸ hw, congrArg Subtype.val hweq⟩
 
+omit [SigmaCompactSpace ↥U] in
 @[simp] theorem WindowedModelWitness.ofRestrictOpen_model
     (hU : IsClosed (U : Set M))
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
     (W.ofRestrictOpen hU).model = W.model := rfl
 
+omit [SigmaCompactSpace ↥U] in
 @[simp] theorem WindowedModelWitness.ofRestrictOpen_embedding_apply
     (hU : IsClosed (U : Set M))
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) (y : W.model.M) :
     (W.ofRestrictOpen hU).embedding y = (W.embedding y).val := rfl
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_embedding
     (hU : IsClosed (U : Set M))
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
@@ -119,6 +122,7 @@ theorem WindowedModelWitness.ofRestrictOpen_embedding
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
         (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩) := rfl
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_source
     (hU : IsClosed (U : Set M))
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
@@ -128,6 +132,7 @@ theorem WindowedModelWitness.ofRestrictOpen_source
     y ∈ W.embedding.source
   simp only [mem_univ, and_true]
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_target
     (hU : IsClosed (U : Set M))
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
@@ -141,6 +146,7 @@ theorem WindowedModelWitness.ofRestrictOpen_target
     _ = Subtype.val '' W.embedding.target :=
       congrArg (Set.image Subtype.val) W.embedding.toPartialEquiv.image_source_eq_target
 
+omit [SigmaCompactSpace ↥U] in
 theorem OrientedWitness.ofRestrictOpen
     (hU : IsClosed (U : Set M)) (o : TangentOrientationSection M)
     (h : OrientedWitness (solutionOnRestrictOpen S U) (o.restrictOpen U) eps kappa x t) :

@@ -32,7 +32,7 @@ noncomputable def tensor0SCurryTwo {x : M}
     (ContinuousMultilinearMap.curryLeft
       (show ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ from Ric))
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem tensor0SCurryTwo_apply {x : M}
     (Ric : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
     (X Y : TangentSpace I x) :

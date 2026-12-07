@@ -28,8 +28,8 @@ namespace HalfLineMetricConvergenceData
 
 theorem continuousOn_chartGramMatrix
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : Iic (0 : ℝ) ⊆ X.D.carrier)
     (alpha : P.M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun z : ℝ × P.M => chartGramMatrix (co.gInf z.1) alpha z.2 i j)
@@ -49,7 +49,7 @@ theorem continuousOn_chartGramMatrix
       (fun q : ℝ × P.M => chartGramMatrix (co.gInf q.1) alpha q.2 i j)
       (Icc (-(n : ℝ)) 0 ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet) := by
     refine chartGramLim_contOn (I := I)
-      (fun k t => gSeqExt Phi R bf hsrc htgt (co.φ k) t) co.gInf R (-(n : ℝ)) 0
+      (fun k t => gSeqExt Phi R bf hsrc (co.φ k) t) co.gInf R (-(n : ℝ)) 0
       ?_ alpha i j ?_
     · intro K hK ε hε
       obtain ⟨k₀, hk₀⟩ := (co.convergenceOn n).convergencePt K hK 0 ε hε

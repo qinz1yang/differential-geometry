@@ -111,13 +111,13 @@ def HasHatCenterOfMassEquationSolution
     ∃ (hq : 0 < q gamma)
         (e : OpenPartialHomeomorph (E × E) (E × E))
         (he : IsNormalDiag (I := I) (X.obj (L.φ n))
-          (hcomplete.complete (L.φ n)) (hconn (L.φ n))
+          (hcomplete.complete (L.φ n))
           (seqCenterD hd P L n (gamma.1 : Nat)) (q gamma) (δ gamma) e),
       NormalDiagFence (I := I) (X.obj (L.φ n))
           (seqCenterD hd P L n (gamma.1 : Nat)) (q gamma) e ∧
         let x0 := seqCenterD hd P L n (gamma.1 : Nat)
         let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ n))
-          (hcomplete.complete (L.φ n)) (hconn (L.φ n)) x0 hq he
+          (hcomplete.complete (L.φ n)) x0 hq he
         let c := centerOfMass (I := I) (X.obj (L.φ n)).metric
           mu points join x rad hcm
         let xi : Fin (pb.A r) → E := fun i =>
@@ -208,13 +208,13 @@ def HasHatStrictCenterOfMassSolutionAt
   ∃ (hq : 0 < q alpha)
         (e : OpenPartialHomeomorph (E × E) (E × E))
         (he : IsNormalDiag (I := I) (X.obj (L.φ n))
-          (hcomplete.complete (L.φ n)) (hconn (L.φ n))
+          (hcomplete.complete (L.φ n))
           (seqCenterD hd P L n (alpha.1 : Nat)) (q alpha) (δ alpha) e),
       NormalDiagFence (I := I) (X.obj (L.φ n))
           (seqCenterD hd P L n (alpha.1 : Nat)) (q alpha) e ∧
         let x0 := seqCenterD hd P L n (alpha.1 : Nat)
         let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ n))
-          (hcomplete.complete (L.φ n)) (hconn (L.φ n)) x0 hq he
+          (hcomplete.complete (L.φ n)) x0 hq he
         let c := centerOfMass (I := I) (X.obj (L.φ n)).metric
           mu points join x rad hcm
         let z := NormalCoordinates.normalChartAt
@@ -556,7 +556,7 @@ theorem exists_hat_center_of_mass_tail
       fun y gamma ↦ rho gamma y
     let points := centerAverage.activeFill weights (pointsSeq a b) (fun y ↦ y) x
     let hcomplete' :=
-      NetLimitData.sourceComplete (I := I) hd P L n hcomplete (hconn (L.φ n))
+      NetLimitData.sourceComplete (I := I) hd P L n hcomplete
     have hdata := NetLimitData.hatPOUDataTwo
       (I := I) hd P L pb r n rho _hrho hx
     have hcm : CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
@@ -739,7 +739,7 @@ theorem exists_hat_center_of_mass_tail_support
       intro a ha b hbN x hx join hstrict
       let points := centerAverage.activeFill mu (pointsSeq a b) (fun y => y) x
       let hcomplete' :=
-        NetLimitData.sourceComplete (I := I) hd P L n hcomplete (hconn (L.φ n))
+        NetLimitData.sourceComplete (I := I) hd P L n hcomplete
       have hcm : CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
           (mu x) points join x (radSeq a b x) := by
         simpa only [points] using
@@ -795,7 +795,7 @@ theorem exists_hat_center_of_mass_min
                   PhaseFlow.phaseErr (normalPhaseK hb (2 * q gamma)) < 1 / 24) ∧
             Filter.Eventually
               (fun n ↦ HasControlledLiveNormalBranches (I := I) P L pb r n
-                hcomplete hconn aMin q δ)
+                hcomplete aMin q δ)
               Filter.atTop ∧
             (∀ᶠ n in Filter.atTop, ∀ gamma : LiveSlot L pb r,
               let Rgamma := L.rInf (gamma.1 : Nat) + 1
@@ -894,7 +894,7 @@ theorem exists_hat_center_of_mass_min
     hmin P L pb r
   have hbranchFull : Filter.Eventually
       (fun n ↦ HasControlledLiveNormalBranches (I := I) P L pb r n
-        hcomplete hconn aMin q δ) Filter.atTop := by
+        hcomplete aMin q δ) Filter.atTop := by
     filter_upwards [hbranch] with n hn
     intro gamma
     exact (hn gamma).1
@@ -1035,7 +1035,7 @@ theorem exists_hat_center_of_mass_min
             (4 * L.lamInf (alpha.1 : Nat)) (hquarterN alpha)
             hρ hρq hρmetric hρexp (hpos a b x) hpq hptsFilled hcage6
       let hcomplete' :=
-        NetLimitData.sourceComplete (I := I) hd P L n hcomplete (hconn (L.φ n))
+        NetLimitData.sourceComplete (I := I) hd P L n hcomplete
       have hcm : CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
           (mu x) points join x (radSeq a b x) := by
         simpa only [points, join] using

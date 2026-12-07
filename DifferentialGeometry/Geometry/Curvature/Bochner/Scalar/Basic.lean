@@ -516,7 +516,7 @@ def ricGradCoord
     (k : Idx) : Real :=
   ricciVectorCoord (I := I) Ric basis (gradientFun (I := I) g u x) k
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nabla2DuTrailingSymmCoord_of_tensor
     {Idx : Type*}
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -666,7 +666,7 @@ def MetricTraceInnerProductRuleAt
       (oneFormRoughInnerCoord (I := I) basis gInv alphaX nabla2Alpha +
         oneFormNablaNormCoord (I := I) basis gInv nablaAlphaX)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_inner_product_rule
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -686,7 +686,7 @@ theorem metricTrace_inner_product_rule
           oneFormNablaNormCoord (I := I) basis gInv nablaAlphaX) :=
   h
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_inner_product_rule_of_second_product
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -823,7 +823,7 @@ theorem oneForm_norm_product_rule_of_trace
   rw [hlap, htrace]
   ring
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem oneForm_norm_second_product_of_metric_compatible
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

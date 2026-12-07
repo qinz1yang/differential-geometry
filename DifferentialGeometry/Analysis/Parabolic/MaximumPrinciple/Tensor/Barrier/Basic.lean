@@ -330,7 +330,7 @@ private theorem barrierCore_of_pt
     exact ⟨reactionErr t x v, metricGain t x v,
       hTime t ht x v, hReaction t ht x v, hMargin t ht x v⟩
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 private theorem localEst_of_core
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -357,7 +357,7 @@ private theorem localEst_of_core
       have h := hmargin hv
       linarith
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 private theorem localEst_deriv
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -406,7 +406,7 @@ private theorem localEst_deriv
     (barrierCore_deriv (I := I) (M := M)
       hS hG hGain hReaction hMargin)
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem strictBarrier_of_derivative_estimate
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -490,7 +490,7 @@ theorem strictBarrier_of_derivative_estimate
   have hmargin_t := hmargin hv
   linarith
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem strictParabolic_of_barrier_estimate
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}

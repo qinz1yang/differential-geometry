@@ -200,7 +200,7 @@ theorem uniform_hat_source_of_composition
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
           (center gamma)) '' sourceK gamma -> Binf gamma v ∈ V gamma) :
     let hcomplete :=
-      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -401,7 +401,7 @@ theorem uniform_hat_source_self_composition
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
           (center gamma)) '' sourceK gamma -> Binf gamma v ∈ V gamma) :
     let hcomplete :=
-      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -475,7 +475,7 @@ theorem uniform_hat_source_self_composition
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   let hcomplete :=
-    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
   let pointsSeq :=
     decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
   exact

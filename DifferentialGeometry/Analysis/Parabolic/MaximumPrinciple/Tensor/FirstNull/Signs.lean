@@ -45,7 +45,7 @@ def TensorBarrierStrictSupersolutionOn
     nabla2Barrier nablaBarrier
     (Set.Ioc t0 (t0 + delta))
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem strictBarrier_of_est
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -143,7 +143,7 @@ def TensorStrictCertSlab
     Nonempty (TensorStrictCert (I := I) (M := M) G S X N
       epsilon delta t0)
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem scalarSigns_of_eval
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -228,7 +228,7 @@ theorem scalarSigns_of_eval
     hreaction_nonneg, ?_⟩
   linarith
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem scalarSigns_of_parts
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -277,7 +277,7 @@ theorem scalarSigns_of_parts
       (nabla2Barrier d.t1 d.x1) (nablaBarrier d.t1 d.x1) d.v
       laplacian drift hlap hdrift)
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem scalarSigns_of_lap
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -322,7 +322,7 @@ theorem scalarSigns_of_lap
     hstrict hnull hsym hbilin d laplacian 0 htime_nonpos
     hlaplacian_nonneg rfl hlap hdrift
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem scalarSigns_of_lap_firstNull
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -413,7 +413,6 @@ theorem scalarSigns_of_local
 
 theorem scalarSigns_of_local_min
     [I.Boundaryless]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
     {X : TimeDependentVectorField (I := I) (M := M)}
@@ -494,7 +493,6 @@ theorem scalarSigns_of_local_min
 
 theorem scalarSigns_oneSec
     [I.Boundaryless]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
     {X : TimeDependentVectorField (I := I) (M := M)}

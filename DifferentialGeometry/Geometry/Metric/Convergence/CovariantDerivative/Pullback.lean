@@ -657,7 +657,6 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M
     [BoundarylessManifold I N] in
 theorem normSq0S_pullback_eval_of_orthonormal
     [T2Space M]
-    [IsManifold I 1 M] [IsManifold I 1 N]
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (x : M) (s : Nat)

@@ -21,8 +21,7 @@ abbrev AlternatingSection
     (E : B → Type*) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)]
     [TopologicalSpace (TotalSpace F E)]
     [FiberBundle F E] [VectorBundle 𝕜 F E]
-    (n : WithTop ℕ∞) [hSmooth : ContMDiffVectorBundle n F E IB] (s : ℕ) :=
-  let _ := hSmooth
+    (n : WithTop ℕ∞) (s : ℕ) :=
   ContMDiffSection IB (F [⋀^Fin s]→L[𝕜] 𝕜) n
     (Bundle.continuousAlternatingMap 𝕜 (Fin s) E (Bundle.Trivial B 𝕜))
 
@@ -45,6 +44,7 @@ noncomputable def toMultilinearSection {s : ℕ}
   ⟨fun x => (α x).toContinuousMultilinearMap,
     α.contMDiff_toFun.alternating_bundle_toMultilinear⟩
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp] theorem toMultilinearSection_apply {s : ℕ}
     (α : AlternatingSection 𝕜 F IB E n s) (x : B) :
     α.toMultilinearSection x = (α x).toContinuousMultilinearMap :=
@@ -60,11 +60,13 @@ noncomputable def alternatization {s : ℕ}
   ⟨fun x => ContinuousMultilinearMap.alternatizationCLM (α x),
     α.contMDiff_toFun.multilinear_bundle_alternatization⟩
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp] theorem alternatization_apply {s : ℕ}
     (α : MultilinearSection 𝕜 F IB E n s) (x : B) :
     α.alternatization x = ContinuousMultilinearMap.alternatizationCLM (α x) :=
   rfl
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp] theorem alternatization_toMultilinearSection [CharZero 𝕜] {s : ℕ}
     (α : AlternatingSection 𝕜 F IB E n s) :
     α.toMultilinearSection.alternatization = α := by

@@ -206,7 +206,7 @@ theorem algebraicCurvatureOperatorReaction_nonnegative3
   funext i j
   exact hRic i j
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma ricci_quad_sum_repr
     (Ric : Tensor02At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))

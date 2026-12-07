@@ -31,9 +31,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     letI : IsManifold I ∞ P.M := P.smooth
     SmoothRiemannianMetric I P.M}
   {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
-  {htgt : TargetIsSigmaCompact Φ}
-  (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+  (htgt : TargetIsSigmaCompact Φ)
+  (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
 
+include htgt in
 theorem isHeatPotOn_time_sub_of_chart_weighted_weak_equation
     {μ : Measure (ℝ × E)} [Measure.IsAddHaarMeasure μ]
     (hreg : Iio 0 ⊆ X.D.regular) (a : ℝ) (D : RealTimeInterval)
@@ -67,14 +68,14 @@ theorem isHeatPotOn_time_sub_of_chart_weighted_weak_equation
   intro hu hweak G
   let Dg : RealTimeInterval := RealTimeInterval.openInfinite a (a + 1) (lt_add_one a)
   have hg : MetricFamilySmoothOn Dg G.metric :=
-    co.metric_smooth_time_sub (Φ := Φ) hreg a (by exact Subset.rfl)
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Φ) hreg a (by exact Subset.rfl)
   apply IsHeatPotOn.of_chart_weighted_weak_equation (μ := μ) G hg hJ hJa hcarrier
     (fun _ _ => rfl) hu
   · intro t ht x
     have hxbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
       rw [trivializationAt_baseSet_eq_chartAt_source]
       exact mem_chart_source H x
-    have hd := co.hasDerivAt_chartDensity_time_sub Φ hreg
+    have hd := co.hasDerivAt_chartDensity_time_sub (htgt := htgt) Φ hreg
       (hJa (hcarrier (D.regular_subset ht))) x hxbase
     have hleft : (extChartAt I x).symm (extChartAt I x x) = x :=
       (extChartAt I x).left_inv (by

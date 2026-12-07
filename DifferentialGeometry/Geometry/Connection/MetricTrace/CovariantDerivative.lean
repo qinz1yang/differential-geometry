@@ -480,7 +480,6 @@ def metricTraceFirstTwoField {s : ℕ}
   rfl
 
 private theorem metricTraceFirstTwo0STensor_eq_pair_freeze {s : ℕ}
-    [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) (x : M)
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
     (tail : Fin s -> TangentSpace I x) :
@@ -702,7 +701,7 @@ theorem metricTraceFirstTwoField_smul {s : ℕ}
   ring
 
 theorem metricTraceFirstTwoField_domDomCongr {s s' : ℕ}
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
     (e : Fin (s + 2) ≃ Fin (s' + 2)) (e' : Fin s ≃ Fin s')
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -743,7 +742,7 @@ theorem metricTraceFirstTwoField_domDomCongr {s s' : ℕ}
   exact congrArg (Tensor0SSpace.eval (A x)) (hcompat x _ _ tail)
 
 theorem metricTraceFirstTwoField_domDomCongr_frontExtendEquiv {s s' : ℕ}
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) (e : Fin s ≃ Fin s')
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) :
@@ -766,7 +765,7 @@ theorem metricTraceFirstTwoField_domDomCongr_frontExtendEquiv {s s' : ℕ}
         metricTraceInput, Fin.cases_succ]
 
 theorem metricTraceFirstTwoField_product {k q : ℕ}
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (k + 2))

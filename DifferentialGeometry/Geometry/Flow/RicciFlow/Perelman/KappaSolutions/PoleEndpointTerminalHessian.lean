@@ -130,8 +130,8 @@ local notation "θ" => (fun n : ℕ => (1 : ℝ) + 1 / ((n : ℝ) + 1))
 
 theorem HalfLineMetricConvergenceData.poleEndpoint_chart_hessian_of_gradient_convergence
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (ell : P.M × ℝ → ℝ)
     (hsmooth : ∀ n : ℕ, ContMDiff I 𝓘(ℝ) ∞ (fun x => ell (x, θ n)))
@@ -199,7 +199,7 @@ theorem HalfLineMetricConvergenceData.poleEndpoint_chart_hessian_of_gradient_con
   have htime : Tendsto (fun n => 1 - θ n) atTop (𝓝 (0 : ℝ)) := by
     simpa only [sub_self] using (tendsto_const_nhds (x := (1 : ℝ))).sub hθlim
   have hVconv : TendstoUniformlyOn Vn V₀ atTop W :=
-    (co.tendstoUniformlyOn_chart_coefficients_at_zero Phi hcarrier hregular α hK hKt
+    (co.tendstoUniformlyOn_chart_coefficients_at_zero (htgt := htgt) Phi hcarrier hregular α hK hKt
       (by norm_num : (-1 : ℝ) < 0) (fun n => 1 - θ n) hθband htime).mono hWK
   have hfn (n : ℕ) (z : E) (hz : z ∈ W) : ContDiffAt ℝ ∞ (fn n) z :=
     (scalarOnE_contDiffOn (I := I) α (hsmooth n)).contDiffAt
@@ -362,8 +362,8 @@ theorem ae_eventually_poleEndpoint_redLength_hamilton_jacobi_eq_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -380,7 +380,7 @@ theorem ae_eventually_poleEndpoint_redLength_hamilton_jacobi_eq_chart
         let grad := gradientFun g (fun w => redLength ((U).term i).S 0 p w z.2) y
         fderiv ℝ ell z (0, 1) + (1 / 2 : ℝ) * g.inner y grad grad -
           (1 / 2 : ℝ) * ((U).term i).S.scalar (-z.2) y + ell z / (2 * z.2) = 0 := by
-  have hae := ae_eventually_differentiableAt_poleEndpoint_redLength_chart
+  have hae := ae_eventually_differentiableAt_poleEndpoint_redLength_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
     x hW hWt hWJ
   obtain ⟨N, hN⟩ := Phi.source_subset hJ

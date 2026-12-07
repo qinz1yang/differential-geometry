@@ -156,7 +156,6 @@ noncomputable def normalPair
 def IsNormalDiag
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) Y)
-    (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) (q : NNReal) (δ : Real)
     (e : OpenPartialHomeomorph (E × E) (E × E))
     (c : NormalChartAt (I := I) Y x := c2RadiusNormalBallChart (I := I) Y x) :
@@ -167,7 +166,6 @@ def IsNormalDiag
       (I := I) (M := Y.M) (n := ∞) (by decide)
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
-    letI : ConnectedSpace Y.M := hconn
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : TopologicalSpace.MetrizableSpace Y.M :=
       Manifold.metrizableSpace I Y.M
@@ -181,7 +179,6 @@ def IsNormalDiag
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     Prop := by
-  let _ := hconn
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -189,7 +186,6 @@ def IsNormalDiag
     (I := I) (M := Y.M) (n := ∞) (by decide)
   letI : SigmaCompactSpace Y.M := Y.sigmaCompact
   letI : T2Space Y.M := Y.t2
-  letI : ConnectedSpace Y.M := hconn
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   letI : TopologicalSpace.MetrizableSpace Y.M :=
     Manifold.metrizableSpace I Y.M
@@ -639,7 +635,7 @@ theorem exists_flow_at
             ∀ t ∈ Icc (0 : Real) 1,
               (Φ z t).1 ∈ Metric.ball (0 : E) (h.phaseRadius R)) ∧
           (e : E × E → E × E) = (fun z ↦ (z.1, (Φ z 1).1)) ∧
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
             x q δ e ∧
           NormalDiagFence (I := I) (X.obj k) x q e := by
   let δ : Real := ((‖((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -747,7 +743,7 @@ theorem exists_flow_at
     rw [← hspray]
     exact (hΦwithin z hz t htWide).mono hsmall
   have heDiag : IsNormalDiag (I := I) (X.obj k)
-      (hcomplete.complete k) (hconn k) x q δ e := by
+      (hcomplete.complete k) x q δ e := by
     exact ⟨hsource, heZero, heSmooth, htarget', hinvSmooth, hdiag⟩
   have hfence : NormalDiagFence (I := I) (X.obj k) x q e := by
     intro z hz
@@ -807,7 +803,7 @@ theorem exists_uniform_flow
             ∀ t ∈ Icc (0 : Real) 1,
               (Φ z t).1 ∈ Metric.ball (0 : E) (h.phaseRadius R)) ∧
           (e : E × E → E × E) = (fun z ↦ (z.1, (Φ z 1).1)) ∧
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
             x q δ e := by
   obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
     exists_smooth_q (I := I) hb (h.phaseRadius_pos R)
@@ -841,7 +837,7 @@ theorem exists_uniform_diag
       ∀ k (x : (X.obj k).M),
         hd.dist k x (X.obj k).basepoint ≤ R →
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
             x q δ e := by
   obtain ⟨q, δ, hq, hqR, hδ, hδeq, hflow⟩ :=
     h.exists_uniform_flow hcomplete hconn R
@@ -1389,7 +1385,7 @@ theorem exists_chart_diag_of
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (chartPhaseK Y.metric b (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c) ∧
+      IsNormalDiag (I := I) Y hcomplete x q δ e (c := c) ∧
       NormalDiagFence (I := I) Y x q e (c := c) ∧
       ApproximatesLinearOn
         (e.symm : E × E → E × E)
@@ -1459,7 +1455,7 @@ theorem exists_chart_diag_of
     rw [hcoe]
     simpa only [hΦ0 z hz] using hzdiag
   have hIsDiag :
-      IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c) := by
+      IsNormalDiag (I := I) Y hcomplete x q δ e (c := c) := by
     change e.source = Metric.ball (0 : E × E) q ∧
       e 0 = 0 ∧
       ContDiffOn Real ∞ (e : E × E → E × E) e.source ∧
@@ -1529,7 +1525,7 @@ theorem exists_chart_diag_at
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (chartPhaseK Y.metric b (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c) := by
+      IsNormalDiag (I := I) Y hcomplete x q δ e (c := c) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth

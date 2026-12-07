@@ -31,11 +31,6 @@ noncomputable def sourceFlowOf
     {P : PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
-    (hσsource : letI : TopologicalSpace P.M := P.topology; IsSigmaCompact (Φ.source k))
-    (hσtarget :
-      letI : TopologicalSpace (X.term (subseq k)).M :=
-        (X.term (subseq k)).topology
-      IsSigmaCompact (Φ.target k))
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S :
       letI : TopologicalSpace (X.term (subseq k)).M :=
@@ -49,8 +44,6 @@ noncomputable def sourceFlowOf
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-    letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-      sourceDomSigmaOf (I := I) Φ k hσsource
     letI : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
       IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
         (by decide : (1 : WithTop ℕ∞) ≤ ∞)
@@ -80,10 +73,6 @@ noncomputable def sourceFlowOf
   letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
   letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
   letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-  letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-    sourceDomSigmaOf (I := I) Φ k hσsource
-  letI : SigmaCompactSpace ↥(targetOpen (I := I) Φ k) :=
-    targetDomSigmaOf (I := I) Φ k hσtarget
   letI : T2Space ↥(targetOpen (I := I) Φ k) := targetDomT2 (I := I) Φ k
   letI : IsManifold I 1 ↥(targetOpen (I := I) Φ k) :=
     IsManifold.of_le (I := I) (M := ↥(targetOpen (I := I) Φ k)) (n := (∞ : WithTop ℕ∞))
@@ -100,8 +89,6 @@ noncomputable def sourceFlowOf
   letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (TargetDomain (I := I) Φ k) := by
     change IsManifold I ∞ (TargetDomain (I := I) Φ k)
     infer_instance
-  letI : SigmaCompactSpace (TargetDomain (I := I) Φ k) :=
-    targetDomSigmaOf (I := I) Φ k hσtarget
   letI : T2Space (TargetDomain (I := I) Φ k) := targetDomT2 (I := I) Φ k
   exact
     DifferentialGeometry.RicciFlow.solutionOnPullback (I := I)
@@ -112,18 +99,11 @@ noncomputable def sourceFlow
     {X : PointedFlowSeq (I := I)}
     {P : PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
-    (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
-    (hσsource : letI : TopologicalSpace P.M := P.topology; IsSigmaCompact (Φ.source k))
-    (hσtarget :
-      letI : TopologicalSpace (X.term (subseq k)).M :=
-        (X.term (subseq k)).topology
-      IsSigmaCompact (Φ.target k)) :
+    (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-    letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-      sourceDomSigmaOf (I := I) Φ k hσsource
     letI : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
       IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
         (by decide : (1 : WithTop ℕ∞) ≤ ∞)
@@ -153,10 +133,6 @@ noncomputable def sourceFlow
   letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
   letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
   letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-  letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-    sourceDomSigmaOf (I := I) Φ k hσsource
-  letI : SigmaCompactSpace ↥(targetOpen (I := I) Φ k) :=
-    targetDomSigmaOf (I := I) Φ k hσtarget
   letI : T2Space ↥(targetOpen (I := I) Φ k) := targetDomT2 (I := I) Φ k
   letI : IsManifold I 1 ↥(targetOpen (I := I) Φ k) :=
     IsManifold.of_le (I := I) (M := ↥(targetOpen (I := I) Φ k)) (n := (∞ : WithTop ℕ∞))
@@ -173,8 +149,6 @@ noncomputable def sourceFlow
   letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (TargetDomain (I := I) Φ k) := by
     change IsManifold I ∞ (TargetDomain (I := I) Φ k)
     infer_instance
-  letI : SigmaCompactSpace (TargetDomain (I := I) Φ k) :=
-    targetDomSigmaOf (I := I) Φ k hσtarget
   letI : T2Space (TargetDomain (I := I) Φ k) := targetDomT2 (I := I) Φ k
   exact
     DifferentialGeometry.RicciFlow.solutionOnPullback (I := I)
@@ -225,7 +199,7 @@ theorem isSolutionOn_sourceFlowOf
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    IsSolutionOn (I := I) (sourceFlowOf (I := I) Φ k hσsource hσtarget S) := by
+    IsSolutionOn (I := I) (sourceFlowOf (I := I) Φ k S) := by
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -312,7 +286,7 @@ theorem isSolutionOn_sourceFlow
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    IsSolutionOn (I := I) (sourceFlow (I := I) Φ k hσsource hσtarget) := by
+    IsSolutionOn (I := I) (sourceFlow (I := I) Φ k) := by
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -384,10 +358,6 @@ theorem sourceFlow_metric_eq
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (hσsource : letI : TopologicalSpace P.M := P.topology; IsSigmaCompact (Φ.source k))
-    (hσtarget :
-      letI : TopologicalSpace (X.term (subseq k)).M :=
-        (X.term (subseq k)).topology
-      IsSigmaCompact (Φ.target k))
     (referenceMetric :
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -409,7 +379,7 @@ theorem sourceFlow_metric_eq
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    (sourceFlow (I := I) Φ k hσsource hσtarget).family.metric t
+    (sourceFlow (I := I) Φ k).family.metric t
       = (SourceDomainMetricData.ofRestrictPullback (I := I) hσsource referenceMetric
         gInf).pullbackMetric t := by
   rfl

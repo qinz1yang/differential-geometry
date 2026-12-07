@@ -74,7 +74,7 @@ noncomputable def solutionZeroOrderMetricBoundsPullback
     rw [key]
     exact hData.ricci_bound i t ht (Φ x) hx
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionCovariantDerivativeBounds_pullback
     [BoundarylessManifold I M] [BoundarylessManifold I N]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
@@ -105,7 +105,7 @@ theorem solutionCovariantDerivativeBounds_pullback
       rw [metricCovDerivNorm_pullback (I := I) r (gSeq i t0) gRef Φ x]
       exact hinitCbound r hr1 hrn i (Φ x) hx
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionMetricLipschitzBounds_pullback
     [NeZero (Module.finrank ℝ E)]
     [BoundarylessManifold I M] [BoundarylessManifold I N]
@@ -138,7 +138,7 @@ theorem solutionMetricLipschitzBounds_pullback
     · exact metricCovDerivOrderBoundOnWindow_pullback (I := I) K β ψ gSeq gRef a CN hCN Φ
         (fun _x hx => hx)
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionMetricField_pullback
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
     (r : ℝ) (y : M) (slots : Fin 2 → TangentSpace I y) :
@@ -149,7 +149,7 @@ theorem solutionMetricField_pullback
   rw [Tensor0SBundle.metricTensorField_apply, Tensor0SBundle.metricTensorField_apply]
   exact Diffeomorph.pullbackMetric_inner (I := I) (S.family.metric r) Φ y (slots 0) (slots 1)
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionRicField_pullback
     [BoundarylessManifold I M] [BoundarylessManifold I N]
     [IsManifold I 1 M]
@@ -162,7 +162,7 @@ theorem solutionRicField_pullback
           (fun q : Fin 2 => mfderiv I I (Φ : M → N) y (slots q)) :=
   ricciSection_pullback (I := I) (S.family.metric t) Φ y slots
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionEvolutionField_pullback
     [BoundarylessManifold I M] [BoundarylessManifold I N]
     [IsManifold I 1 M]
@@ -177,7 +177,7 @@ theorem solutionEvolutionField_pullback
     Tensor0SBundle.Tensor0SSpace.smul_apply,
     solutionRicField_pullback (I := I) S Φ t y slots]
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionTimeDerivativeCommutation_pullback
     [NeZero (Module.finrank ℝ E)]
     [BoundarylessManifold I M] [BoundarylessManifold I N]

@@ -386,6 +386,7 @@ noncomputable def traceNormalizedCurvatureOperatorMatrixAt
   traceNormalizedCurvatureOperatorMatrix3
     (curvatureOperatorMatrixAt (I := I) x basis A)
 
+omit [IsManifold I ∞ M] in
 @[simp] theorem traceNormalizedCurvatureOperatorMatrixAt_apply
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -397,6 +398,7 @@ noncomputable def traceNormalizedCurvatureOperatorMatrixAt
         (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
   rfl
 
+omit [IsManifold I ∞ M] in
 theorem traceNormalizedCurvatureOperatorMatrixAt_trace_eq_twice_sectionalSum
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -410,12 +412,14 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_trace_eq_twice_sectionalSum
     traceNormalizedCurvatureOperatorMatrix3_trace,
     curvatureOperatorMatrixAt_trace_eq_sectionalSum]
 
+omit [IsManifold I ∞ M] in
 theorem traceNormalizedCurvatureOperatorMatrixAt_isHermitian
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     (traceNormalizedCurvatureOperatorMatrixAt (I := I) x basis A).IsHermitian :=
   (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).smul (by rfl)
 
+omit [IsManifold I ∞ M] in
 theorem traceNormalizedCurvatureOperatorMatrixAt_eigenvalues
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :

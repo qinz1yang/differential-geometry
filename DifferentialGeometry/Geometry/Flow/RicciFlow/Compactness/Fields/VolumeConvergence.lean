@@ -34,8 +34,8 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_chartDensity
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -45,7 +45,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_chartDensity
     let : ChartedSpace H P.M := P.charted
     let : IsManifold I ∞ P.M := P.smooth
     TendstoUniformlyOn
-      (fun k z => chartDensity (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+      (fun k z => chartDensity (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
         alpha ((extChartAt I alpha).symm z))
       (fun z => chartDensity (co.gInf t) alpha ((extChartAt I alpha).symm z)) atTop K := by
   let : TopologicalSpace P.M := P.topology
@@ -53,7 +53,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_chartDensity
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   apply Integral.Measure.tendstoUniformlyOn_chartDensity_of_metricDerivNorm
-    (fun k => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) (co.gInf t) R alpha hKc hKchart
+    (fun k => gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t) R alpha hKc hKchart
   have hKbase : IsCompact ((extChartAt I alpha).symm '' K) :=
     hKc.image_of_continuousOn
       ((continuousOn_extChartAt_symm (I := I) alpha).mono hKchart)
@@ -64,7 +64,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_chartDensity
   intro z hz
   have h := hk₀ k hk t ht 0 le_rfl ((extChartAt I alpha).symm z) ⟨z, hz, rfl⟩
   have hn : 0 ≤ metricDerivNorm 0
-      (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
       (co.gInf t) R ((extChartAt I alpha).symm z) := Real.sqrt_nonneg _
   simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using h
 
@@ -85,8 +85,8 @@ theorem FlowMetricConvergenceData.tendstoUniformly_chartDensity
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -108,7 +108,7 @@ theorem FlowMetricConvergenceData.tendstoUniformly_chartDensity
     let : IsManifold I ∞ P.M := P.smooth
     let : SigmaCompactSpace P.M := P.sigmaCompact
     TendstoUniformly
-      (fun k q => chartDensity (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) (tau q))
+      (fun k q => chartDensity (gSeqExt (I := I) Φ R bf hsrc (co.φ k) (tau q))
         alpha ((extChartAt I alpha).symm (u k q)))
       (fun q => chartDensity (co.gInf (tau q)) alpha ((extChartAt I alpha).symm (uLim q)))
       atTop := by
@@ -119,11 +119,11 @@ theorem FlowMetricConvergenceData.tendstoUniformly_chartDensity
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let GSeq : ℕ → MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun k =>
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)).restrict X.D
+      (fun t => gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)).restrict X.D
   let GInf : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
     (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
   apply tendstoUniformly_chartDensity_of_chartGramOp GSeq GInf alpha
-    (co.tendstoUniformly_chartGramOp Φ R bf hsrc htgt beta psi alpha
+    (co.tendstoUniformly_chartGramOp Φ R bf hsrc beta psi alpha
       hKchart hKc hcont htau huK hlimK hu)
   exact ((isCompact_Icc.prod hKc).image_of_continuousOn hcont).isBounded.subset (by
     rintro A ⟨q, rfl⟩
@@ -135,7 +135,7 @@ theorem FlowMetricConvergenceData.tendstoUniformly_chartDensity_of_subset_carrie
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -151,11 +151,11 @@ theorem FlowMetricConvergenceData.tendstoUniformly_chartDensity_of_subset_carrie
     let : IsManifold I ∞ P.M := P.smooth
     let : SigmaCompactSpace P.M := P.sigmaCompact
     TendstoUniformly
-      (fun k q => chartDensity (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) (tau q))
+      (fun k q => chartDensity (gSeqExt (I := I) Φ R bf hsrc (co.φ k) (tau q))
         alpha ((extChartAt I alpha).symm (u k q)))
       (fun q => chartDensity (co.gInf (tau q)) alpha ((extChartAt I alpha).symm (uLim q)))
       atTop := by
-  exact co.tendstoUniformly_chartDensity Φ R bf hsrc htgt beta psi alpha hKchart hKc
+  exact co.tendstoUniformly_chartDensity Φ R bf hsrc beta psi alpha hKchart hKc
     (co.continuousOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc hcarrier)
     htau huK hlimK hu
 
@@ -189,7 +189,7 @@ theorem paramDensity_chartParametrization
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (k : ℕ) (t : ℝ) (alpha : P.M) {w : E}
     (hw : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -217,7 +217,7 @@ theorem paramDensity_chartParametrization
       (X.term (subseq k)).sigmaCompact
     paramDensity (I := I) ((X.term (subseq k)).S.base.metric t)
         (PointedCGHMaps.chartParametrization (I := I) Φ k alpha) w =
-      chartDensity (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) alpha
+      chartDensity (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) alpha
         ((extChartAt I alpha).symm w) := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -291,12 +291,12 @@ theorem paramDensity_chartParametrization
   let D := SourceDomainMetricData.ofRestrictPullback (I := I)
     (Φ := Φ) (k := k) (hsrc k)
     (fun _ ↦ sourceMetricRestriction (I := I) Φ R k) (fun _ ↦ R)
-  have hMetric : sourceMetric (I := I) Φ hsrc htgt k t = D.pullbackMetric t := by
+  have hMetric : sourceMetric (I := I) Φ k t = D.pullbackMetric t := by
     simpa only [sourceMetric, D] using
-      sourceFlow_metric_eq (I := I) Φ k (hsrc k) (htgt k)
+      sourceFlow_metric_eq (I := I) Φ k (hsrc k)
         (fun _ ↦ sourceMetricRestriction (I := I) Φ R k) (fun _ ↦ R) t
   have hSrcInner (v q : TangentSpace I xsrc) :
-      (sourceMetric (I := I) Φ hsrc htgt k t).inner xsrc v q =
+      (sourceMetric (I := I) Φ k t).inner xsrc v q =
         ((X.term (subseq k)).S.family.metric t).inner (Φ.map k x)
           (mfderiv I I pointMap x v) (mfderiv I I pointMap x q) := by
     rw [hMetric]
@@ -307,7 +307,7 @@ theorem paramDensity_chartParametrization
   have hGram :
       paramGramMatrix (I := I) ((X.term (subseq k)).S.base.metric t)
           (PointedCGHMaps.chartParametrization (I := I) Φ k alpha) w =
-        paramGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t)
+        paramGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc k t)
           chart w := by
     ext i j
     simp only [paramGramMatrix_apply]
@@ -316,8 +316,8 @@ theorem paramDensity_chartParametrization
     rw [hMap, hDeriv]
     change ((X.term (subseq k)).S.base.metric t).inner (Φ.map k x)
         (mfderiv I I pointMap x v) (mfderiv I I pointMap x q) =
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner (chart w) v q
-    have hExt := gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t x hxSrc v q
+      (gSeqExt (I := I) Φ R bf hsrc k t).inner (chart w) v q
+    have hExt := gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t x hxSrc v q
     have hOne' : bf.chi k x = 1 := hOne
     rw [hOne'] at hExt
     simp only [one_smul, sub_self, zero_smul, add_zero] at hExt
@@ -325,12 +325,12 @@ theorem paramDensity_chartParametrization
   have hParam :
       paramDensity (I := I) ((X.term (subseq k)).S.base.metric t)
           (PointedCGHMaps.chartParametrization (I := I) Φ k alpha) w =
-        paramDensity (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t)
+        paramDensity (I := I) (gSeqExt (I := I) Φ R bf hsrc k t)
           chart w := by
     unfold paramDensity
     rw [hGram]
   exact hParam.trans (paramDensity_extChartAt_symm
-    (gSeqExt (I := I) Φ R bf hsrc htgt k t) alpha hwChart)
+    (gSeqExt (I := I) Φ R bf hsrc k t) alpha hwChart)
 
 end Parametrization
 

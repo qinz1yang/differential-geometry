@@ -941,6 +941,7 @@ theorem scalar_curvature_hessian_trace_symmetric
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor0S_update_zero {s : ℕ} {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> TangentSpace I x) (a : Fin s) :

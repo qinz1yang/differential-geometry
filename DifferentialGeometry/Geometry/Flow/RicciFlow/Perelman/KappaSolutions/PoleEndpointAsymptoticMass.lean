@@ -195,8 +195,8 @@ namespace HalfLineMetricConvergenceData
 
 theorem lintegral_poleEndpoint_redDensity_limit_eq_asymptoticReducedVolume_of_tendsto
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -227,8 +227,8 @@ theorem lintegral_poleEndpoint_redDensity_limit_eq_asymptoticReducedVolume_of_te
 
 theorem lintegral_poleEndpoint_redDensity_limit_eq_asymptoticReducedVolume
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)

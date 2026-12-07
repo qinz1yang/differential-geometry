@@ -475,7 +475,7 @@ theorem standardRmNormSq3_at
   simp_rw [hcomp]
   exact standardRmNormSq3_diag l1 l2 l3
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_four_delta3_eq_standardRmNormSq3
     {Rm04 : Tensor04At (I := I) (M := M) x}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)} :
@@ -605,7 +605,7 @@ theorem normSqLeOfRicNonneg
     exact ⟨hscalar, hric⟩
   exact normSq0S_four_at_le (I := I) htrace_basis hdiag h1 h2 h3
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem ricciDiagAt_neg
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar l1 l2 l3 : Real}
@@ -740,7 +740,7 @@ theorem scalarRealizesRicciTraceAt_delta3 {x : M}
   rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
     (I := I) g basis DifferentialGeometry.Geometry.Curvature.delta3 hinv Ric]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt {x : M}
     {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
     {scalar scalar0 l1 l2 l3 : Real}

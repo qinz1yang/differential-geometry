@@ -29,9 +29,9 @@ theorem FlowMetricConvergenceData.metric_hasDerivAt
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b : ℝ} (hwin : Icc a b ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     {t : ℝ} (ht : t ∈ Ioo a b) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -64,7 +64,7 @@ theorem FlowMetricConvergenceData.metric_hasDerivAt
       HasDerivAt
         (fun s => chartGramOnE (I := I) (co.gInf s) x i j (extChartAt I x x))
         (-2 * chartRicciTensor (I := I) (co.gInf t) x i j (extChartAt I x x)) t := by
-    have hpde := (FlowMetricConvergenceData.gramPDE (I := I) (Φ := Φ)
+    have hpde := (FlowMetricConvergenceData.gramPDE (htgt := htgt) (I := I) (Φ := Φ)
       hwin co x i j (Set.Ioo_subset_Icc_self ht) hy).hasDerivAt
         (Icc_mem_nhds_iff.mpr ht)
     let gt : SmoothRiemannianMetric I P.M := co.gInf t
@@ -93,8 +93,8 @@ theorem HalfLineMetricConvergenceData.metric_hasDerivAt
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData Φ R bf hsrc htgt)
+    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData Φ R bf hsrc)
     (hreg : Iio 0 ⊆ X.D.regular) {t : ℝ} (ht : t < 0) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -111,7 +111,7 @@ theorem HalfLineMetricConvergenceData.metric_hasDerivAt
     fun s hs => hreg (lt_of_le_of_lt hs.2 hhalf)
   have hsub : Icc (-(n : ℝ)) (t / 2) ⊆ Icc (-(n : ℝ)) 0 :=
     fun s hs => ⟨hs.1, (hs.2.trans_lt hhalf).le⟩
-  exact FlowMetricConvergenceData.metric_hasDerivAt Φ hwin
+  exact FlowMetricConvergenceData.metric_hasDerivAt (htgt := htgt) Φ hwin
     (FlowMetricConvergenceData.restrict (Φ := Φ)
       (HalfLineMetricConvergenceData.atWindow Φ co n) hsub) ⟨hleft, hmid⟩ x
 

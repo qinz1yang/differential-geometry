@@ -109,8 +109,7 @@ theorem compactCorePointedMaps_initial
       compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
         (compactCapApproximationRadius_large (j + 2)) g) (j : ℕ) :
     sourceMetric (compactCorePointedMaps g north S hS)
-      (compactCorePointedMaps_sourceSigma g north S hS)
-      (compactCorePointedMaps_targetSigma g north S hS) j 0 =
+      j 0 =
         sourceMetricRestriction (compactCorePointedMaps g north S hS) g j := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -165,8 +164,7 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain (compactCoreP
 
 private theorem canonical_metric (j : ℕ) (t : ℝ) :
     sourceMetric (compactCorePointedMaps g north S hS)
-      (compactCorePointedMaps_sourceSigma g north S hS)
-      (compactCorePointedMaps_targetSigma g north S hS) j t =
+      j t =
       Diffeomorph.pullbackMetric
         (((S j).base.metric t).restrictOpen (targetOpen (compactCorePointedMaps g north S hS) j))
         (sourceTargetDiff (compactCorePointedMaps g north S hS) j) := rfl
@@ -186,23 +184,21 @@ theorem compactCorePointedMaps_reference_bounds
     (∀ j, ∀ t ∈ Icc 0 τ,
       MetricUniformEquivalentOn univ (sourceMetricRestriction (compactCorePointedMaps g north S hS) g j)
         (sourceMetric (compactCorePointedMaps g north S hS)
-          (compactCorePointedMaps_sourceSigma g north S hS)
-          (compactCorePointedMaps_targetSigma g north S hS) j t) Λ) ∧
+          j t) Λ) ∧
     SourceMetricCovariantLipschitzBounds (compactCorePointedMaps g north S hS) g
-      (compactCorePointedMaps_sourceSigma g north S hS)
-      (compactCorePointedMaps_targetSigma g north S hS) 0 τ := by
+      0 τ := by
   let Φ := compactCorePointedMaps g north S hS
   let hsrc := compactCorePointedMaps_sourceSigma g north S hS
   let htgt := compactCorePointedMaps_targetSigma g north S hS
   have hi := compactCorePointedMaps_initial g north S hS hzero
   have hcov (N j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : SourceDomain Φ j) :
-      metricCovDerivNorm N (sourceMetric Φ hsrc htgt j t) (sourceMetricRestriction Φ g j) y ≤ C N := by
+      metricCovDerivNorm N (sourceMetric Φ j t) (sourceMetricRestriction Φ g j) y ≤ C N := by
     rw [← hi j, canonical_metric, canonical_metric,
       metricCovDerivNorm_pullback, covNorm_restrictOpen]
     exact hc j N t ht _
   have hlip (N j : ℕ) (s : ℝ) (hs : s ∈ Icc 0 τ)
       (t : ℝ) (ht : t ∈ Icc 0 τ) (y : SourceDomain Φ j) :
-      metricDerivNorm N (sourceMetric Φ hsrc htgt j s) (sourceMetric Φ hsrc htgt j t)
+      metricDerivNorm N (sourceMetric Φ j s) (sourceMetric Φ j t)
         (sourceMetricRestriction Φ g j) y ≤ L N * |s - t| := by
     rw [← hi j, canonical_metric, canonical_metric, canonical_metric,
       metricDerivNorm_pullback, metricDerivNorm_restrictOpen]

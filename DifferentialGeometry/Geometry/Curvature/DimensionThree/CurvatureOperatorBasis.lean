@@ -613,6 +613,7 @@ theorem tensor04CurvatureOperatorMatrixAt_conj_of_orthonormal
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_independent_of_membership
     (x : M) (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (A : Tensor04At (I := I) (M := M) x)

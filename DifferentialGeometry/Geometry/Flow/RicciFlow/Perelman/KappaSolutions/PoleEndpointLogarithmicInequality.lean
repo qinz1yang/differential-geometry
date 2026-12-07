@@ -87,8 +87,8 @@ theorem exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) (a : P.M) {J : Set P.M} (hJ : IsCompact J)
     (hchart : J ⊆ (chartAt H a).source) {A δ T : ℝ} (hδ : 1 ≤ δ)
@@ -125,7 +125,7 @@ theorem exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
   have hK : IsCompact K :=
     hVc.image_of_continuousOn ((continuousOn_extChartAt_symm (I := I) a).mono hVt)
   obtain ⟨C, hC, hdiff⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hK hδ hbase
   refine ⟨⟨C, hC⟩ * B, ?_⟩
   filter_upwards [hdiff] with k hk
@@ -198,7 +198,7 @@ theorem exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -218,23 +218,23 @@ theorem exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact
   have hsub : Icc (1 - T) (-(δ - 1) / 2) ⊆ Icc (-(m : ℝ)) 0 := by
     intro t ht
     constructor <;> linarith [ht.1, ht.2]
-  let coW : FlowMetricConvergenceData Phi R bf hsrc htgt (1 - T) (-(δ - 1) / 2) :=
+  let coW : FlowMetricConvergenceData Phi R bf hsrc (1 - T) (-(δ - 1) / 2) :=
     FlowMetricConvergenceData.restrict Phi
       (HalfLineMetricConvergenceData.atWindow Phi co m) hsub
   have hG : MetricFamilySmoothOn (Y).D co.gInf :=
-    HalfLineMetricConvergenceData.metricSmooth (Φ := Phi) co rfl (fun _ hx => hx)
+    HalfLineMetricConvergenceData.metricSmooth (htgt := htgt) (Φ := Phi) co rfl (fun _ hx => hx)
   obtain ⟨W, _, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p hJ
       (zero_lt_one.trans hδ) hbase
   obtain ⟨K, hK, hJK, hcapture⟩ :=
-    exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_bound
+    exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_bound (htgt := htgt)
       F hcar hreg b hbmem times q hsigma Phi R hR co hcomplete kappa hF p hJ hδ hbase
-  obtain ⟨L, hLip⟩ := exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
+  obtain ⟨L, hLip⟩ := exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart (htgt := htgt)
     F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p a hJ hchart hδ.le hbase
   exact
     exists_eventually_poleEndpoint_redLength_affine_upper_support_of_geodesic_capture_and_lipschitz
-    F hcar hreg b hbmem times q hsigma Phi R bf hsrc htgt hδ coW hG hboundary
+    F hcar hreg b hbmem times q hsigma Phi R bf hsrc hδ coW hG hboundary
     kappa hF p a hJ hchart hK hJK
     (hcost.mono fun _ hk t ht y hy => hk y hy t ht) hcapture L hLip
 
@@ -290,7 +290,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_in_chart_sub_quadrati
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -352,7 +352,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_in_chart_sub_quadrati
           have hshift : v + (x + r) • w = (v + x • w) + r • w := by
             rw [add_smul, add_assoc]
           simpa only [f, hcoord, hshift] using hr
-    exact exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
+    exact exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart (htgt := htgt)
       F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p a hJ hchart hδ.le hbase
   exact exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact
     F hcar hreg b hbmem times q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
@@ -410,7 +410,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_on_convex_chart_subse
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -489,7 +489,7 @@ theorem exists_eventually_locallyLipschitzOn_concaveOn_poleEndpoint_redLength_ch
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -524,7 +524,7 @@ theorem exists_eventually_locallyLipschitzOn_concaveOn_poleEndpoint_redLength_ch
     change D₀ * inner ℝ z z = D₀ * ‖z‖ ^ 2
     rw [real_inner_self_eq_norm_sq]
   refine ⟨B, ?_⟩
-  have hLip := eventually_locallyLipschitzOn_poleEndpoint_redLength_chart
+  have hLip := eventually_locallyLipschitzOn_poleEndpoint_redLength_chart (htgt := htgt)
     F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p hJ (c := T) hδ.le hbase a hWt hWInv
   filter_upwards [hrho.eventually hLip, hrho.eventually (eventually_ge_atTop n)] with k hk hn
   dsimp only
@@ -590,7 +590,7 @@ theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_n
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -607,7 +607,7 @@ theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_n
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - s)
+        fun s => gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - s)
       let ell : ℝ → P.M → ℝ := fun s y =>
         redLength ((U).term (phi (co.φ (rho k)))).S 0 p0 (Phi.map (co.φ (rho k)) y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -723,7 +723,7 @@ theorem eventually_integrable_integral_poleEndpoint_redLength_chart_laplacian_no
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -739,7 +739,7 @@ theorem eventually_integrable_integral_poleEndpoint_redLength_chart_laplacian_no
     (hsupport : tsupport test ⊆ Ioo δ T ×ˢ W) (htestn : ∀ p, 0 ≤ test p) :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - s)
+        fun s => gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - s)
       let ell : ℝ → P.M → ℝ := fun s y =>
         redLength ((U).term (phi (co.φ (rho k)))).S 0 p0 (Phi.map (co.φ (rho k)) y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -756,7 +756,7 @@ theorem eventually_integrable_integral_poleEndpoint_redLength_chart_laplacian_no
               fderiv ℝ test p (0, chartModelBasis E ij.2)
       Integrable Q (volume.prod μ) ∧ 0 ≤ ∫ p, Q p ∂volume.prod μ := by
   let metric : ℕ → ℝ → SmoothRiemannianMetric I P.M :=
-    fun k s => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - s)
+    fun k s => gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - s)
   let ell : ℕ → ℝ → P.M → ℝ := fun k s y =>
     redLength ((U).term (phi (co.φ (rho k)))).S 0 p0 (Phi.map (co.φ (rho k)) y) s
   let f : ℕ → ℝ × E → ℝ := fun k p => scalarOnE (I := I) a (ell k p.1) p.2
@@ -861,7 +861,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -892,9 +892,9 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
       (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
         (ContinuousLinearMap.inl ℝ E ℝ)
     let B := fun k (z : E × ℝ) =>
-      (w z * chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      (w z * chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)) •
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
     let B₀ := fun z : E × ℝ =>
       (w z * chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)) •
@@ -922,9 +922,9 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
       (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
         (ContinuousLinearMap.inl ℝ E ℝ)
   let B := fun k (z : E × ℝ) =>
-      (w z * chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      (w z * chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)) •
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
   let B₀ := fun z : E × ℝ =>
       (w z * chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)) •
@@ -950,7 +950,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
     constructor
     · linarith only [hn, ht.1]
     · linarith only [ha, haa, ht.2]
-  let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc htgt
+  let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc
     co.φ co.strictMono co.gInf n (co.convergenceOn n).convergence).restrict Phi hwindow
   have hcwMetric : cw.gInf = co.gInf := rfl
   have hcwIndex : cw.φ = co.φ := rfl
@@ -963,9 +963,9 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
   have hB (k : ℕ) : ContinuousOn (B k) C := by
     let Gk : MetricConnectionFamilyOn (I := I) (M := P.M) (Y).D :=
       (lcMetricFamily (I := I) (M := P.M)
-        (fun t => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) t)).restrict (Y).D
+        (fun t => gSeqExt Phi R bf hsrc (co.φ (rho k)) t)).restrict (Y).D
     have hGk (t : ℝ) : Gk.metric t =
-        gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) t := rfl
+        gSeqExt Phi R bf hsrc (co.φ (rho k)) t := rfl
     have hgram := continuousOn_chartGramOp_gSeqExt
       Phi R bf hsrc htgt (co.φ (rho k)) x hKT
     have h := (Geometry.Curvature.continuousOn_chartDensity_smul_chartGradientBilin
@@ -1070,7 +1070,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_logarithmic_residual
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1099,12 +1099,12 @@ theorem integrable_and_tendsto_integral_poleEndpoint_logarithmic_residual
     let d := fun k z => (fderiv ℝ (f k) z).comp (ContinuousLinearMap.inl ℝ E ℝ)
     let d₀ := fun z => (fderiv ℝ f₀ z).comp (ContinuousLinearMap.inl ℝ E ℝ)
     let r := fun k (z : E × ℝ) =>
-      chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
     let r₀ := fun z : E × ℝ =>
       chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
     let B := fun k (z : E × ℝ) =>
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
     let B₀ := fun z : E × ℝ =>
       chartGradientBilin (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
@@ -1139,12 +1139,12 @@ theorem integrable_and_tendsto_integral_poleEndpoint_logarithmic_residual
   let d := fun k z => (fderiv ℝ (f k) z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let d₀ := fun z => (fderiv ℝ f₀ z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let r := fun k (z : E × ℝ) =>
-    chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+    chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
       ((extChartAt I x).symm z.1)
   let r₀ := fun z : E × ℝ =>
     chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
   let B := fun k (z : E × ℝ) =>
-    chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+    chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
       ((extChartAt I x).symm z.1)
   let B₀ := fun z : E × ℝ =>
     chartGradientBilin (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
@@ -1172,12 +1172,12 @@ theorem integrable_and_tendsto_integral_poleEndpoint_logarithmic_residual
     (fun _ => 1) continuousOn_const v hv
   have ha' : 1 ≤ a' := (ha.trans haa).le
   have hKt : K ⊆ (extChartAt I x).target := hKW.trans hWt
-  have hs := integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar
+  have hs := integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c') ha' rho hrho x hK hKt w hw
   have htime : ContinuousOn (fun z : E × ℝ => w z / (2 * z.2)) C :=
     hw.div (continuousOn_const.mul continuous_snd.continuousOn) (fun z hz =>
       mul_ne_zero (by norm_num) (ne_of_gt (zero_lt_one.trans_le (ha'.trans hz.2.1))))
-  have hz := integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLength
+  have hz := integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLength (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c') ha' hbase
     rho hrho ell
     (fun y hy t ht => hconv y hy t ⟨haa.le.trans ht.1, ht.2.trans hcc.le⟩)
@@ -1277,7 +1277,7 @@ theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_source_inequalities
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1306,12 +1306,12 @@ theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_source_inequalities
     let d := fun k z => (fderiv ℝ (f k) z).comp (ContinuousLinearMap.inl ℝ E ℝ)
     let d₀ := fun z => (fderiv ℝ f₀ z).comp (ContinuousLinearMap.inl ℝ E ℝ)
     let r := fun k (z : E × ℝ) =>
-      chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
     let r₀ := fun z : E × ℝ =>
       chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
     let B := fun k (z : E × ℝ) =>
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
     let B₀ := fun z : E × ℝ =>
       chartGradientBilin (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
@@ -1392,7 +1392,7 @@ theorem integrable_and_integral_logarithmic_nonneg_of_eventually_nonneg_source_i
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1413,7 +1413,7 @@ theorem integrable_and_integral_logarithmic_nonneg_of_eventually_nonneg_source_i
     (htestc : HasCompactSupport test) (hsupport : tsupport test ⊆ Ioo a c ×ˢ W)
     (hsource :
       let μ := modelHaar (E := E)
-      let g := fun k s => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - s)
+      let g := fun k s => gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - s)
       let l := fun k y s => redLength ((U).term (phi (co.φ (rho k)))).S 0 p
         (Phi.map (co.φ (rho k)) y) s
       let r := fun k (z : ℝ × E) =>
@@ -1454,10 +1454,10 @@ theorem integrable_and_integral_logarithmic_nonneg_of_eventually_nonneg_source_i
   have hlim := integral_poleEndpoint_logarithmic_residual_nonneg_of_source_inequalities
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
     kappa hF p hJ ha hbase rho hrho ell hconv x hW hK hKW hWt hWJ haa hcc w hw v hv
-  have hsourceEq := eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
+  have hsourceEq := eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
     rho hrho x hW hK hKW hWt hWJ haa hcc
-  have htarget := integrable_poleEndpoint_logarithmic_residual_iff_and_integral_eq_joint
+  have htarget := integrable_poleEndpoint_logarithmic_residual_iff_and_integral_eq_joint (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
     rho hrho ell hconv x hW hK hKW hWt hWJ haa hcc test
       (htest.differentiable (by norm_num)) hsupp
@@ -1526,7 +1526,7 @@ theorem integrable_and_integral_poleEndpoint_logarithmic_nonneg
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1580,7 +1580,7 @@ theorem integrable_and_integral_poleEndpoint_logarithmic_nonneg_of_isCompact_clo
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)

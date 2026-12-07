@@ -53,7 +53,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
               sourceDomCharted (I := I) Phi k
             letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Phi k t).inner y v v)
     (hcovTail : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : T2Space mc.limit.M := mc.limit.t2
@@ -63,7 +63,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
         t ∈ RealTimeInterval.openWindow a b 0 n ->
         forall z : mc.limit.M, z ∈ bf.grow k ->
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k t)
+            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k t)
               mc.limit.metric z <= C)
     (hlipTail : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -76,8 +76,8 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
           t ∈ RealTimeInterval.openWindow a b 0 n ->
           forall q : Nat, q <= p -> forall z : mc.limit.M, z ∈ bf.grow k ->
             metricDerivNorm (I := I) q
-              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k s)
-              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k t)
+              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k s)
+              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k t)
               mc.limit.metric z <= Lt * |s - t|)
     (hlipSource : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -106,8 +106,8 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
               forall q : Nat, q <= p ->
                 forall y : SourceDomain (I := I) Phi k, y ∈ C ->
                   metricDerivNorm (I := I) q
-                    (sourceMetric (I := I) Phi hsrc htgt k s)
-                    (sourceMetric (I := I) Phi hsrc htgt k t)
+                    (sourceMetric (I := I) Phi k s)
+                    (sourceMetric (I := I) Phi k t)
                     (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y <=
                       Ls * |s - t|)
     (hcp : letI : TopologicalSpace mc.limit.M := mc.limit.topology
@@ -127,7 +127,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
            letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
               sourceDomSigmaOf (I := I) Phi k (hsrc k)
            metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Phi k K) 0
-             (sourceMetric (I := I) Phi hsrc htgt k 0)
+             (sourceMetric (I := I) Phi k 0)
              (sourceMetricRestriction (I := I) Phi (k := k) mc.limit.metric)
              (sourceMetricRestriction (I := I) Phi mc.limit.metric k) < eps)) :
     exists d : SmoothFlowLimitSubsequence (I := I) X mc,
@@ -147,20 +147,20 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
   obtain ⟨co⟩ := exists_openMetricConvergenceData_of_bounds (I := I) (Φ := Phi)
     (R := mc.limit.metric) (bf := bf) (hsrc := hsrc) (htgt := htgt)
     hzero_mem cLow hcLow hbound hcovTail hlipTail hlipSource
-  have hsol := OpenMetricConvergenceData.isSolution (I := I) (Φ := Phi)
+  have hsol := OpenMetricConvergenceData.isSolution (htgt := htgt) (I := I) (Φ := Phi)
     hzero_mem hD co cLow hcLow hbound hcovTail
   have hzero : co.gInf 0 = mc.limit.metric :=
-    OpenMetricConvergenceData.gInf_zero_eq (I := I) Phi mc.limit.metric bf hsrc htgt co
+    OpenMetricConvergenceData.gInf_zero_eq (I := I) Phi mc.limit.metric bf hsrc co
       hzero_mem mc.limit.metric
-      (conv0_of_cp (I := I) Phi mc.limit.metric hsrc htgt mc.limit.metric hcp)
+      (conv0_of_cp (I := I) Phi mc.limit.metric hsrc mc.limit.metric hcp)
   let L := flowOfMetric (I := I) X.D mc.limit co.gInf hsol
   have hL0 : L.atTime (I := I) 0 = mc.limit :=
     flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero
-  have hscalarRaw := OpenMetricConvergenceData.scalar_convergence (I := I) (Φ := Phi)
+  have hscalarRaw := OpenMetricConvergenceData.scalar_convergence (htgt := htgt) (I := I) (Φ := Phi)
     hzero_mem hD co cLow hcLow hbound hcovTail
-  have hricciRaw := OpenMetricConvergenceData.ricci_convergence (I := I) (Φ := Phi)
+  have hricciRaw := OpenMetricConvergenceData.ricci_convergence (htgt := htgt) (I := I) (Φ := Phi)
     hzero_mem hD co cLow hcLow hbound hcovTail
-  have hricRaw := OpenMetricConvergenceData.ricNorm_convergence (I := I) (Φ := Phi)
+  have hricRaw := OpenMetricConvergenceData.ricNorm_convergence (htgt := htgt) (I := I) (Φ := Phi)
     hzero_mem hD co cLow hcLow hbound hcovTail
   have map_cast {P Q : PointedRiemannianManifold (I := I)}
       {s : Nat -> Nat} (h : P = Q) (maps : PointedCGHMaps (I := I) X Q s)
@@ -239,7 +239,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
       (fun y => DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (X.term ((mc.subseq ∘ co.φ) k)).S t y) (hmap k x).symm
   let d := smoothFlowLimitSubsequenceOfOpenMetricConvergence (I := I) mc L mc.limit rfl hL0 Phi
-    mc.limit.metric bf hsrc htgt hzero_mem hD co (fun _ _ => HEq.rfl) scalar
+    mc.limit.metric bf hsrc hzero_mem hD co (fun _ _ => HEq.rfl) scalar
     hricciRaw ricciNorm
   refine ⟨d, ?_⟩
   intro t ht
@@ -251,9 +251,9 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
       s ∈ RealTimeInterval.openWindow a b 0 n ->
         forall (x : mc.limit.M) (v : TangentSpace I x),
           min (cLow n) 1 * mc.limit.metric.inner x v v <=
-            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt (co.φ k) s).inner x v v := by
+            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc (co.φ k) s).inner x v v := by
     intro n k s hs x v
-    exact gSeqExt_lower (I := I) Phi mc.limit.metric bf hsrc htgt
+    exact gSeqExt_lower (I := I) Phi mc.limit.metric bf hsrc
       (cLow n) (RealTimeInterval.openWindowLeft a 0 n)
       (RealTimeInterval.openWindowRight b 0 n) (hcLow n)
       (fun j u hu => hbound n j u hu) (co.φ k) s hs x v
@@ -261,7 +261,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_open_metric_bounds
     (fun n => min (cLow n) 1) hcExt hseq htOpen
   have hdL : d.limit.L = L := by
     exact smoothFlowLimitSubsequenceOfOpenMetricConvergence_limit (I := I) mc L mc.limit rfl hL0 Phi
-      mc.limit.metric bf hsrc htgt hzero_mem hD co (fun _ _ => HEq.rfl) scalar
+      mc.limit.metric bf hsrc hzero_mem hD co (fun _ _ => HEq.rfl) scalar
       hricciRaw ricciNorm
   rw [hdL]
   change MetricComplete (I := I)

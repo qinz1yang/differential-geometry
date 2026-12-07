@@ -36,14 +36,14 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem HalfLineMetricConvergenceData.isSolutionOn_of_time_lipschitz
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (htime : ∀ n : ℕ, ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ k in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc (-(n : ℝ)) 0, ∀ t ∈ Icc (-(n : ℝ)) 0,
         ∀ q ≤ p, ∀ x ∈ K,
-          metricDerivNorm q (gSeqExt Phi R bf hsrc htgt k s)
-            (gSeqExt Phi R bf hsrc htgt k t) R x ≤ L * |s - t|) :
+          metricDerivNorm q (gSeqExt Phi R bf hsrc k s)
+            (gSeqExt Phi R bf hsrc k t) R x ≤ L * |s - t|) :
     IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M) X.D) := by
   let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
   apply isSolutionOn_of_closed_backward_windows S hcarrier.subset
@@ -55,7 +55,7 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_time_lipschitz
   have hreg : Ioo (-((n + 1 : ℕ) : ℝ)) 0 ⊆ X.D.regular :=
     Ioo_subset_Iio_self.trans hregular
   have hsol := (HalfLineMetricConvergenceData.atWindow Phi co (n + 1)).isSolutionOn_closed_interval
-    hab hcar hreg (htime (n + 1))
+    (htgt := htgt) hab hcar hreg (htime (n + 1))
   have htransfer (a : ℝ) (ha : a ≤ 0) (heq : a = -((n + 1 : ℕ) : ℝ)) :
       IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M)
         (RealTimeInterval.closed a 0 ha)) := by
@@ -67,12 +67,12 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_time_lipschitz
 omit [I.Boundaryless] in
 theorem HalfLineMetricConvergenceData.metricComplete_of_eventually_lower
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hR : MetricComplete ({ P with metric := R } : PointedRiemannianManifold (I := I)))
     {t c : ℝ} (ht : t ≤ 0) (hc : 0 < c)
     (hlower : ∀ x : P.M, ∀ v : TangentSpace I x, ∀ᶠ k in atTop,
-      c * R.inner x v v ≤ (gSeqExt Phi R bf hsrc htgt (co.φ k) t).inner x v v) :
+      c * R.inner x v v ≤ (gSeqExt Phi R bf hsrc (co.φ k) t).inner x v v) :
     MetricComplete ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
@@ -81,9 +81,9 @@ theorem HalfLineMetricConvergenceData.metricComplete_of_eventually_lower
       c * R.inner x v v ≤ (co.gInf t).inner x v v := by
     intro x v
     have hinner : Tendsto
-        (fun k => (gSeqExt Phi R bf hsrc htgt (co.φ k) t).inner x v v)
+        (fun k => (gSeqExt Phi R bf hsrc (co.φ k) t).inner x v v)
         atTop (𝓝 ((co.gInf t).inner x v v)) := by
-      apply metricInner_tendsto (fun k => gSeqExt Phi R bf hsrc htgt (co.φ k) t)
+      apply metricInner_tendsto (fun k => gSeqExt Phi R bf hsrc (co.φ k) t)
         (co.gInf t) R x
       intro epsilon hepsilon
       obtain ⟨N, hN⟩ := (co.convergenceOn n).convergencePt {x} isCompact_singleton 0
@@ -120,16 +120,16 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem HalfLineMetricConvergenceData.canonical_metric_convergence
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {t : ℝ} (ht : t ≤ 0) :
     MetricCInfConvergenceOnCompacts
-      (fun k => gSeqExt Phi R bf hsrc htgt (co.φ k) t) (co.gInf t) (co.gInf t) := by
+      (fun k => gSeqExt Phi R bf hsrc (co.φ k) t) (co.gInf t) (co.gInf t) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htwin : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
   have hconv : MetricCInfConvergenceOnCompacts
-      (fun k => gSeqExt Phi R bf hsrc htgt (co.φ k) t) (co.gInf t) R := by
+      (fun k => gSeqExt Phi R bf hsrc (co.φ k) t) (co.gInf t) R := by
     intro K hK p epsilon hepsilon
     obtain ⟨N, hN⟩ := (co.convergenceOn n).convergence K hK p epsilon hepsilon
     exact ⟨N, fun k hk => hN k hk t htwin⟩
@@ -162,8 +162,8 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt) {t : ℝ} (ht : t ≤ 0) :
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc) {t : ℝ} (ht : t ≤ 0) :
     let Psi := (Phi.compSubseq co.φ co.strictMono).atTimeWithMetric t (co.gInf t)
     ∃ C : MetricConvergenceData Psi,
       (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Psi k) ∧
@@ -176,7 +176,7 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Gseq : ℕ → SmoothRiemannianMetric I P.M :=
     fun k => gSeqExt (I := I) (X := X) (P := P) (subseq := phi)
-      Phi R bf hsrc htgt (co.φ k) t
+      Phi R bf hsrc (co.φ k) t
   have hconv : MetricCInfConvergenceOnCompacts (I := I) Gseq (co.gInf t) (co.gInf t) :=
     HalfLineMetricConvergenceData.canonical_metric_convergence
       (I := I) (X := X) (P := P) (subseq := phi) Phi co ht
@@ -189,7 +189,7 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
     intro K hK
     have hG := co.strictMono.tendsto_atTop.eventually
       (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-        Phi R bf hsrc htgt K hK)
+        Phi R bf hsrc K hK)
     filter_upwards [hG] with k hk
     obtain ⟨U, hU, hKU, hUsrc, hGk⟩ := hk
     exact ⟨U, hU, hKU, hUsrc, hGk t⟩

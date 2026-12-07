@@ -34,8 +34,8 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -87,13 +87,13 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
       co.gInf hG isCompact_Icc hcarrier hK R
   obtain ⟨J, hJ, N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hK 1
+      Φ R bf hsrc co hG hreg hK 1
   obtain ⟨N₂, hN₂⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-      Φ R bf hsrc htgt co hK hL hlimit
+      Φ R bf hsrc co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-      Φ R bf hsrc htgt K hK)
+      Φ R bf hsrc K hK)
   obtain ⟨N₃, hN₃⟩ := eventually_atTop.mp hevent
   let A : ℝ := 3 / 2 * (2 * L) ^ 3 * J
   have hLp : 0 < 2 * L := by linarith
@@ -141,10 +141,10 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
   · intro t ht x hx u w
     have hEq := hN₂ k hk₂ t ht
     have hJet : MetricCovDerivOrderBoundOn K 1
-        (gSeqExt Φ R bf hsrc htgt (co.φ k) t) R J :=
+        (gSeqExt Φ R bf hsrc (co.φ k) t) R J :=
       fun y hy ↦ hN₁ k hk₁ t ht 1 le_rfl y hy
     apply connectionDifference_norm_le_of_local_isometry_on
-      (gSeqExt Φ R bf hsrc htgt (co.φ k) t) R
+      (gSeqExt Φ R bf hsrc (co.φ k) t) R
       ((X.term (subseq (co.φ k))).S.base.metric t) h U.isOpen hf
       (fun y hy v w ↦ hmetric t y hy.1 v w) hrefU (hKU hx) ?_ u w
     intro v z

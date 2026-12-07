@@ -335,7 +335,7 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
               sourceDomCharted (I := I) Phi k
             let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Phi k t).inner y v v)
     (hcovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -344,8 +344,8 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc htgt beta psi)
+            (gSeqExt (I := I) Phi R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc beta psi)
     (htime : Icc beta psi ⊆ X.D.carrier)
     (hLmetric : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
@@ -470,7 +470,7 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
         metricScalarAt (I := I) (L.S.base.metric (T - s)) (alpha s)
       rw [← SolutionOn.family_metric, hLmetric (T - s) (hback hs)]
       rfl
-  have hKineticRaw := FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map (I := I) Phi R bf hsrc htgt
+  have hKineticRaw := FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map (I := I) Phi R bf hsrc
     beta psi co T (min a b) (max a b) alpha halpha hback
   have hKinetic : TendstoUniformlyOn kineticSeq kineticLim atTop (uIcc a b) := by
     simpa only [kineticSeq, kineticLim, Function.comp_apply, Set.uIcc] using
@@ -607,7 +607,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
               sourceDomCharted (I := I) Phi k
             let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hSrc hTgt k t).inner y v v)
+            (sourceMetric (I := I) Phi k t).inner y v v)
     (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -616,8 +616,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hSrc hTgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+            (gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (hReg : Icc beta psi ⊆ X.D.regular)
     (hLMetric : let : TopologicalSpace L.M := L.topology
         let : ChartedSpace H L.M := L.charted
@@ -746,7 +746,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   let tau : Real → Real := fun r ↦ T - (a + r) ^ 2
   let GSeq : Nat → MetricConnectionFamilyOn (I := I) (M := (L.atTime 0).M) X.D := fun n ↦
     (lcMetricFamily (I := I) (M := (L.atTime 0).M)
-      (fun t ↦ gSeqExt (I := I) Phi R bf hSrc hTgt (co.φ n) t)).restrict X.D
+      (fun t ↦ gSeqExt (I := I) Phi R bf hSrc (co.φ n) t)).restrict X.D
   let GInf : MetricConnectionFamilyOn (I := I) (M := (L.atTime 0).M) X.D :=
     (lcMetricFamily (I := I) (M := (L.atTime 0).M) co.gInf).restrict X.D
   let mapped (n : Nat) : Real → (X.term (subseq (co.φ n))).M :=
@@ -914,11 +914,11 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         hOne _ (hGrowW hGrowAt)
       have hDiffR' : MDiffAt (alpha n) (r + a) := by
         simpa only [add_comm r a] using hDiffR
-      have hExt := gSeqExt_inner_of_mem (I := I) Phi R bf hSrc hTgt
+      have hExt := gSeqExt_inner_of_mem (I := I) Phi R bf hSrc
         (co.φ n) (T - (r + a) ^ 2) (alpha n (r + a)) hSource
         (lVelocity (I := I) (alpha n) (r + a))
         (lVelocity (I := I) (alpha n) (r + a))
-      have hMap := PointedCGHMaps.sourceMetric_inner_lVelocity (I := I) Phi hSrc hTgt
+      have hMap := PointedCGHMaps.sourceMetric_inner_lVelocity (I := I) Phi hSrc
         (co.φ n) (T - (r + a) ^ 2)
         (alpha n) (r + a) hSource hDiffR'
       have hExt' := by
@@ -1151,7 +1151,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         (fun n (r : Icc (0 : ℝ) len) =>
           chartGramOp (I := I) (GSeq n) p (tau r.1, (u n).toFun r.1))
         (fun r => chartGramOp (I := I) GInf p (tau r.1, uLim.toFun r.1)) atTop := by
-      exact co.tendstoUniformly_chartGramOp Phi R bf hSrc hTgt beta psi p hKChart hKc hGInfCont
+      exact co.tendstoUniformly_chartGramOp Phi R bf hSrc beta psi p hKChart hKc hGInfCont
         (tau := fun r : Icc (0 : ℝ) len => tau r.1)
         (u := fun n r => (u n).toFun r.1) (uLim := fun r => uLim.toFun r.1)
         (fun r => hTau r.2) (Eventually.of_forall huK) huLimK hu

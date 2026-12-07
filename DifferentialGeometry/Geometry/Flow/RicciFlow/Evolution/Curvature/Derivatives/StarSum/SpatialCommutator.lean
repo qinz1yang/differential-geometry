@@ -35,6 +35,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem cotangentSharp_ortho_expand
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -60,6 +61,7 @@ private theorem cotangentSharp_ortho_expand
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor_zero_five_vec_five_sum_last_idx
     {Idx : Type*} [Fintype Idx] {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -91,6 +93,7 @@ private theorem tensor_zero_five_vec_five_sum_last_idx
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor04_vec4_sum_last_idx
     {Idx : Type*} [Fintype Idx] {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)

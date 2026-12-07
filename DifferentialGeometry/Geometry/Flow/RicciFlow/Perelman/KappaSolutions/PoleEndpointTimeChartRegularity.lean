@@ -50,8 +50,8 @@ theorem locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -65,7 +65,7 @@ theorem locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
     (hWJ : MapsTo (extChartAt I x).symm W J) :
     LocallyLipschitzOn (Icc a c ×ˢ W)
       (fun v : ℝ × E => ell ((extChartAt I x).symm v.2, v.1)) := by
-  have hlip := locallyLipschitzOn_poleEndpoint_redLength_limit_chart
+  have hlip := locallyLipschitzOn_poleEndpoint_redLength_limit_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconv x hWt hWJ
   have hswap : LipschitzWith 1 (Prod.swap : ℝ × E → E × ℝ) := by
@@ -81,8 +81,8 @@ theorem ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -99,7 +99,7 @@ theorem ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice
     ∀ᵐ y ∂(DifferentialGeometry.Integral.Measure.modelHaar (E := E)).restrict W,
       LocallyLipschitzOn (Icc a' c')
         (fun t : ℝ => ell ((extChartAt I x).symm y, t)) := by
-  have hlip := locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+  have hlip := locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconv x hWt hWJ
   filter_upwards [ae_restrict_mem hW] with y hy
@@ -114,8 +114,8 @@ theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -135,7 +135,7 @@ theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
       DifferentiableAt ℝ (fun y : E => ell ((extChartAt I x).symm y, z.1)) z.2 := by
   exact DifferentialGeometry.Analysis.ae_differentiableAt_slices_of_locallyLipschitzOn
     (f := fun v : ℝ × E => ell ((extChartAt I x).symm v.2, v.1)) hW haa hcc
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
       rho hrho ell hconv x hWt hWJ)
 

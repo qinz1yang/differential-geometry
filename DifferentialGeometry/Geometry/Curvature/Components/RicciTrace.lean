@@ -138,7 +138,7 @@ def RicciRealizesRm04FirstTraceAt
       ∑ k : Idx, ∑ l : Idx,
         gInv k l * Rm04 (vec4 (basis k) (basis a) (basis b) (basis l))
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem ricciSymm_of_rm04
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -231,7 +231,7 @@ def ScalarRealizesRicciTraceAt
     ∑ i : Idx, ∑ j : Idx, gInv i j * Ric (vec2 (basis i) (basis j))
 
 open scoped Classical in
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem ricciComp_eq_trace_rm04
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Ric : Tensor02At (I := I) (M := M) x)
@@ -246,7 +246,7 @@ theorem ricciComp_eq_trace_rm04
   simp_rw [rm04CompAt_apply]
   exact hRic (basis i) (basis j)
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem scalar_eq_trace_ricci
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (scalar : Real)

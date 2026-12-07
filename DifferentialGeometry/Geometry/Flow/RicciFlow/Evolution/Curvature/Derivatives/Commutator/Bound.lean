@@ -47,6 +47,7 @@ def nabla3SlotFields
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] in
 theorem nabla3SlotFields_swap
     (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x)
     (d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -71,6 +72,7 @@ theorem nabla3SlotFields_swap
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] in
 theorem nabla3FrameTuple_eq_cons_slotFields
     (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x) (x : M)
     (a d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -90,6 +92,7 @@ theorem nabla3FrameTuple_eq_cons_slotFields
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] in
 theorem nabla3InnerSlots_eq_tail_slotFields
     (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x) (x : M)
     (d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -154,6 +157,7 @@ theorem nabla3Rm04Field_eval_expand
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] in
 theorem nabla3SlotFields_eq_metricTraceInput
     (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x) (x : M)
     (b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :

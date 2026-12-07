@@ -166,6 +166,7 @@ theorem hasDerivAt_metricCovDeriv_of_velocity
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] [T2Space M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [IsManifold I 1 M] in
 theorem abs_tensor02_apply_le_norm_mul
     (g : SmoothRiemannianMetric I M) {x : M}
     (A : Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)

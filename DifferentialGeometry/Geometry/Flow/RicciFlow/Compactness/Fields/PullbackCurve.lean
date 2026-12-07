@@ -115,7 +115,7 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq)
-    (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (hsrc : SourceIsSigmaCompact Phi)
     (k : Nat) (t : Real) (alpha : Real → P.M) (s : Real)
     (hs : let : TopologicalSpace P.M := P.topology
       alpha s ∈ Phi.source k)
@@ -146,7 +146,7 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
       (X.term (subseq k)).smooth
     let : SigmaCompactSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).sigmaCompact
-    (sourceMetric (I := I) Phi hsrc htgt k t).inner ⟨alpha s, hs⟩
+    (sourceMetric (I := I) Phi k t).inner ⟨alpha s, hs⟩
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) =
       ((X.term (subseq k)).S.family.metric t).inner
         (Phi.map k (alpha s))
@@ -185,9 +185,9 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
     SourceDomainMetricData.ofRestrictPullback (I := I) (hsrc k)
       (fun _ ↦ sourceMetricRestriction (I := I) Phi P.metric k) (fun _ ↦ P.metric)
   have hmetric :
-      sourceMetric (I := I) Phi hsrc htgt k t = D.pullbackMetric t := by
+      sourceMetric (I := I) Phi k t = D.pullbackMetric t := by
     simpa only [sourceMetric] using
-      sourceFlow_metric_eq (I := I) Phi k (hsrc k) (htgt k)
+      sourceFlow_metric_eq (I := I) Phi k (hsrc k)
         (fun _ ↦ sourceMetricRestriction (I := I) Phi P.metric k) (fun _ ↦ P.metric) t
   have hmap : MDifferentiableAt I I (fun x : P.M ↦ Phi.map k x) (alpha s) := by
     exact ((Phi.partialDiffeomorph k).contMDiffOn_toFun.contMDiffAt

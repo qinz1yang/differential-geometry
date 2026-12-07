@@ -19891,12 +19891,11 @@ private theorem morseHandleAdjunctionEquivRoundedSublevelSharp_symm_rel_deep {m 
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    [hk0 : NeZero k] [hcomp0 : NeZero (m + 1 - k)] :
+    [hk0 : NeZero k] :
     ChartedSpace (MorseHalfSpace m)
       ({x : M // x ∈ morseCapRoundedLowerSublevel hk c ε r δ θ data ∪
         Set.range (handleRoundEmbedding hk c ε r δ θ data)}) := by
   let _ := hk0
-  let _ := hcomp0
   let _ : ChartedSpace (MorseHalfSpace m)
       (Handle.AdjunctionSpace k (m + 1 - k)
         (morseAttachingEmbedding hk c ε r data hε
@@ -19963,7 +19962,7 @@ private theorem morseCapRoundedLowerUnionIsManifold {m k : ℕ} (hk : k ≤ m + 
     (hcont : Continuous f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hreg_f : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
-    [NeZero k] [NeZero (m + 1 - k)] :
+    [NeZero k] :
     @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
       (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
       ({x : M // x ∈ morseCapRoundedLowerSublevel hk c ε r δ θ data ∪

@@ -557,17 +557,17 @@ def toTimeL2ₗ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] (T : ℝ)
     rw [htcu, RingHom.id_apply, htsmul, Pi.smul_apply, htu, toFun_smul c u htmem]
 
 def toTimeL2 (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [hComplete : CompleteSpace X] (T : ℝ) : timeH1 X T →L[ℝ] timeL2 X T :=
+    (T : ℝ) : timeH1 X T →L[ℝ] timeL2 X T :=
   LinearMap.mkContinuous (toTimeL2ₗ X T) (Real.sqrt T * (1 + Real.sqrt T)) (fun u => by
-    let _ := hComplete
     have h := u.norm_toFunL2_le
     rwa [← mul_assoc] at h)
 
+omit [CompleteSpace X] in
 @[simp]
 theorem toTimeL2_apply (u : timeH1 X T) : toTimeL2 X T u = u.toFunL2 := rfl
 
 theorem norm_toTimeL2_le (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [CompleteSpace X] (T : ℝ) :
+    (T : ℝ) :
     ‖toTimeL2 X T‖ ≤ Real.sqrt T * (1 + Real.sqrt T) :=
   LinearMap.mkContinuous_norm_le _
     (mul_nonneg (Real.sqrt_nonneg T) (by positivity)) _

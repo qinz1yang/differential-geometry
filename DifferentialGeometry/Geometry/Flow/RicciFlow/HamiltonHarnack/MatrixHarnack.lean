@@ -642,6 +642,7 @@ private theorem sub_sq_mul_hasDerivWithinAt_zero_of_continuousWithinAt
 
 omit [CompleteSpace E] [FiniteDimensional Real E] [SigmaCompactSpace M]
   [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor02At_hasDerivWithinAt_of_affine_slots
     {x : M} {s : Set Real} {t : Real}
     (T : Real → Tensor02At (I := I) (M := M) x)
@@ -941,7 +942,7 @@ noncomputable def hamiltonTensor0SOfComponents
     (c : (Fin s -> A) -> Real) : Tensor0SSpace s I x :=
   (coordEquiv0S (I := I) basis s).symm c
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem hamiltonTensor0SOfComponents_apply
     {A : Type*} [Fintype A] {s : Nat} {x : M}
     (basis : Module.Basis A Real (TangentSpace I x))
@@ -3665,7 +3666,7 @@ def tensor0SOneFormToStrongDual {x : M}
   (continuousMultilinearCurryFin0 Real (TangentSpace I x) Real).toContinuousLinearEquiv.toContinuousLinearMap.comp
     (W.curryMid 0)
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem hamiltonTensor0SOfSkewComponents_skew
     {A : Type*} [Fintype A] {x : M}
     (basis : Module.Basis A Real (TangentSpace I x))
@@ -3742,7 +3743,7 @@ private theorem hamiltonTwoFormOfComponents_apply
           fin_cases i <;> rfl
     _ = (c a b - c b a) / 2 := by simpa using h
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem hamiltonTensor0SOfCovectorComponents_apply
     {A : Type*} [Fintype A] {x : M}
     (basis : Module.Basis A Real (TangentSpace I x))

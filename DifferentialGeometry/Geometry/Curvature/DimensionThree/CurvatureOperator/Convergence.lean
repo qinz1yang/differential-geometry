@@ -38,6 +38,7 @@ private theorem iInf_rayleighQuotient_matrixToOp (N : Matrix (Fin 3) (Fin 3) ℝ
   unfold minimumRayleighQuotient3
   congr 1
 
+omit [IsManifold I ∞ M] in
 private theorem tensor04_tendsto_apply {ι : Type*} {l : Filter ι} {x : M}
     {A : ι → Tensor04At (I := I) (M := M) x} {A₀ : Tensor04At (I := I) (M := M) x}
     (hA : ∀ v w u z, Tendsto (fun k => tensor04StandardAt (A k) v w u z) l

@@ -205,8 +205,9 @@ private local instance (k : ℕ) :
     (standardClosedPointedMaps_sourceSigma
       (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k)
 
+include hsrc in
 theorem standardCylinderPointedMaps_initial (k : ℕ) :
-    sourceMetric (standardCylinderPointedMaps τ hτ hlt S x φ hfit) hsrc htgt k 0 =
+    sourceMetric (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k 0 =
       sourceMetricRestriction (standardCylinderPointedMaps τ hτ hlt S x φ hfit) cylinderReferenceMetric k := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
@@ -253,8 +254,8 @@ theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
         (∀ k : ℕ, ∃ hfit : transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖,
           Φ.partialDiffeomorph k = cylinderReferenceInitialMap
             (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) hfit) ∧
-        (∀ k : ℕ, sourceMetric Φ (standardClosedPointedMaps_sourceSigma Φ)
-          (standardClosedPointedMaps_targetSigma Φ) k 0 =
+        (∀ k : ℕ, sourceMetric Φ
+          k 0 =
             sourceMetricRestriction Φ cylinderReferenceMetric k) := by
   classical
   obtain ⟨φ, hφ, hcharts⟩ := escaping_initial_centers_growing_subsequence S x hescape
@@ -266,7 +267,7 @@ theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
     exact ⟨hfit k, rfl⟩
   · intro k
     exact standardCylinderPointedMaps_initial τ hτ hlt S x φ hfit
-      (standardClosedPointedMaps_sourceSigma Φ) (standardClosedPointedMaps_targetSigma Φ) k
+      (standardClosedPointedMaps_sourceSigma Φ) k
 
 end DifferentialGeometry.RicciFlow
 

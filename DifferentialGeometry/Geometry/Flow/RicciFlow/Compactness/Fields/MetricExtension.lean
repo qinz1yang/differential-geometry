@@ -67,7 +67,7 @@ theorem TargetIsSigmaCompact.compSubseq (htgt : TargetIsSigmaCompact Φ)
     TargetIsSigmaCompact (Φ.compSubseq ρ hρ) :=
   fun k => htgt (ρ k)
 
-noncomputable def sourceMetric (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ) (k : Nat) :
+noncomputable def sourceMetric (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
@@ -76,22 +76,19 @@ noncomputable def sourceMetric (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIs
   letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
   letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
   letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-  letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf (I := I) Φ k (hsrc k)
   letI : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
     IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
     change IsManifold I ∞ (SourceDomain (I := I) Φ k); infer_instance
-  fun t => (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).family.metric t
+  fun t => (sourceFlow (I := I) Φ k).family.metric t
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] theorem sourceMetric_compSubseq
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (ρ : Nat -> Nat) (hρ : StrictMono ρ) (k : Nat) :
     sourceMetric (I := I) (Φ.compSubseq ρ hρ)
-        (SourceIsSigmaCompact.compSubseq (I := I) Φ hsrc ρ hρ)
-        (TargetIsSigmaCompact.compSubseq (I := I) Φ htgt ρ hρ) k =
-      sourceMetric (I := I) Φ hsrc htgt (ρ k) :=
+        k =
+      sourceMetric (I := I) Φ (ρ k) :=
   rfl
 
 noncomputable def sourceMetricRestriction (R : letI : TopologicalSpace P.M := P.topology;
@@ -170,7 +167,7 @@ def BumpFamily.compSubseq (bf : BumpFamily (I := I) Φ)
 noncomputable def gSeqExt (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (k : Nat) (t : Real) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -194,7 +191,7 @@ noncomputable def gSeqExt (R : letI : TopologicalSpace P.M := P.topology;
     exact sourceDomT2 (I := I) Φ k
   @SmoothRiemannianMetric.bumpExtendOpen E _ _ _ H _ I P.M _ _ _ R
     (sourceOpen (I := I) Φ k) sourceSigma sourceT2
-    (sourceMetric (I := I) Φ hsrc htgt k t)
+    (sourceMetric (I := I) Φ k t)
     (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k) (bf.chi_support k)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -203,13 +200,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (ρ : Nat -> Nat) (hρ : StrictMono ρ) (k : Nat) (t : Real) :
     gSeqExt (I := I) (Φ.compSubseq ρ hρ) R
         (BumpFamily.compSubseq (I := I) Φ bf ρ hρ)
         (SourceIsSigmaCompact.compSubseq (I := I) Φ hsrc ρ hρ)
-        (TargetIsSigmaCompact.compSubseq (I := I) Φ htgt ρ hρ) k t =
-      gSeqExt (I := I) Φ R bf hsrc htgt (ρ k) t :=
+        k t =
+      gSeqExt (I := I) Φ R bf hsrc (ρ k) t :=
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -260,8 +257,8 @@ theorem gSeqExt_inner_of_mem (k : Nat) (t : Real)
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-    (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner x v w =
-      bf.chi k x • (sourceMetric (I := I) Φ hsrc htgt k t).inner ⟨x, hx⟩ v w
+    (gSeqExt (I := I) Φ R bf hsrc k t).inner x v w =
+      bf.chi k x • (sourceMetric (I := I) Φ k t).inner ⟨x, hx⟩ v w
         + (1 - bf.chi k x) • R.inner x v w := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -280,7 +277,7 @@ theorem gSeqExt_inner_of_mem (k : Nat) (t : Real)
     change T2Space (SourceDomain (I := I) Φ k); exact sourceDomT2 (I := I) Φ k
   exact @bumpExtendOpen_inner_of_mem E _ _ _ H _ I P.M _ _ _ R
     (sourceOpen (I := I) Φ k) sourceSigma sourceT2
-    (sourceMetric (I := I) Φ hsrc htgt k t) (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k)
+    (sourceMetric (I := I) Φ k t) (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k)
     (bf.chi_support k) x hx v w
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -293,7 +290,7 @@ theorem gSeqExt_inner_of_notMem (k : Nat) (t : Real)
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
-    (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner x v w = R.inner x v w := by
+    (gSeqExt (I := I) Φ R bf hsrc k t).inner x v w = R.inner x v w := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -307,9 +304,10 @@ theorem gSeqExt_inner_of_notMem (k : Nat) (t : Real)
     change T2Space (SourceDomain (I := I) Φ k); exact sourceDomT2 (I := I) Φ k
   exact @bumpExtendOpen_inner_of_notMem_tsupport E _ _ _ H _ I P.M _ _ _ R
     (sourceOpen (I := I) Φ k) sourceSigma sourceT2
-    (sourceMetric (I := I) Φ hsrc htgt k t) (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k)
+    (sourceMetric (I := I) Φ k t) (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k)
     (bf.chi_support k) x hx v w
 
+include htgt in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -319,7 +317,7 @@ theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
     ContinuousOn
       (fun p : ℝ × P.M =>
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ p.2 i j)
+          (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ p.2 i j)
       (X.D.carrier ×ˢ
         (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   classical
@@ -444,7 +442,7 @@ theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
       (P := ↥sU) (τ := fun q => q.1.1) (b := b)
       hτ hτK hb hv
   have hsrcC : Continuous (fun q : ↥sU =>
-      (sourceMetric (I := I) Φ hsrc htgt k q.1.1).inner (b q)
+      (sourceMetric (I := I) Φ k q.1.1).inner (b q)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.1.2)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j q.1.2)) := by
     refine heval.congr ?_
@@ -461,7 +459,7 @@ theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
         (continuous_snd.comp continuous_subtype_val) (fun q => q.2.2.1)
   have hblend : Continuous (fun q : ↥sU =>
       bf.chi k q.1.2 *
-          (sourceMetric (I := I) Φ hsrc htgt k q.1.1).inner (b q)
+          (sourceMetric (I := I) Φ k q.1.1).inner (b q)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.1.2)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j q.1.2)
         + (1 - bf.chi k q.1.2) *
@@ -469,18 +467,18 @@ theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
     (hχ.mul hsrcC).add ((continuous_const.sub hχ).mul hRsrc)
   have hinside : Continuous (fun q : ↥sU =>
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-        (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) x₀ q.1.2 i j) := by
+        (gSeqExt (I := I) Φ R bf hsrc k q.1.1) x₀ q.1.2 i j) := by
     refine hblend.congr ?_
     intro q
     simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
     rw [
-      gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k q.1.1
+      gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k q.1.1
         q.1.2 q.2.2.2]
     simp only [smul_eq_mul, b]
   have hinsideOn : ContinuousOn
       (fun p : ℝ × P.M =>
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ p.2 i j) sU := by
+          (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ p.2 i j) sU := by
     rw [continuousOn_iff_continuous_domRestrict]
     exact hinside
   have hROn : ContinuousOn
@@ -517,18 +515,18 @@ theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
     have heq :
         (fun q : ℝ × P.M =>
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k q.1) x₀ q.2 i j)
+            (gSeqExt (I := I) Φ R bf hsrc k q.1) x₀ q.2 i j)
           =ᶠ[𝓝[s] p]
         (fun q : ℝ × P.M =>
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) R x₀ q.2 i j) := by
       filter_upwards [nhdsWithin_le_nhds hopen] with q hq
       simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
       rw [
-        gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k q.1 q.2 hq]
+        gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc k q.1 q.2 hq]
     refine (hROn p hp).congr_of_eventuallyEq heq ?_
     simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
     rw [
-      gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k p.1 p.2 hxNotSupport]
+      gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc k p.1 p.2 hxNotSupport]
 
 end Eval
 
@@ -539,7 +537,7 @@ theorem gSeqExt_lower
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (cLow β ψ : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
@@ -552,14 +550,14 @@ theorem gSeqExt_lower
             letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
             letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v) :
+            (sourceMetric (I := I) Φ k t).inner y v v) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     forall (k : Nat) (t : Real), t ∈ Set.Icc β ψ ->
       forall (x : P.M) (v : TangentSpace I x),
         min cLow 1 * R.inner x v v <=
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner x v v := by
+          (gSeqExt (I := I) Φ R bf hsrc k t).inner x v v := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -571,10 +569,10 @@ theorem gSeqExt_lower
   · let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     let : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t x hx v v]
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t x hx v v]
     have h := DifferentialGeometry.Analysis.InnerProductSpace.min_mul_inner_le_convexCombination
       (S := fun (a b : TangentSpace I x) =>
-        (sourceMetric (I := I) Φ hsrc htgt k t).inner (⟨x, hx⟩ : SourceDomain (I := I) Φ k) a b)
+        (sourceMetric (I := I) Φ k t).inner (⟨x, hx⟩ : SourceDomain (I := I) Φ k) a b)
       (R := fun (a b : TangentSpace I x) => R.inner x a b)
       (c := cLow) (χ := bf.chi k x)
       (fun a => metric_inner_self_nonneg R x a)
@@ -582,7 +580,7 @@ theorem gSeqExt_lower
       (bf.chi_mem_Icc k x).1 (bf.chi_mem_Icc k x).2 v
     simpa only [smul_eq_mul] using h
   · have hxsupp : x ∉ tsupport (bf.chi k) := fun h => hx (bf.chi_support k h)
-    rw [gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k t x hxsupp v v]
+    rw [gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc k t x hxsupp v v]
     exact mul_le_of_le_one_left (metric_inner_self_nonneg R x v) (min_le_right _ _)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -590,7 +588,7 @@ theorem hlow_gSeqExt
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (cLow β ψ : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
@@ -603,13 +601,13 @@ theorem hlow_gSeqExt
             letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
             letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v) :
+            (sourceMetric (I := I) Φ k t).inner y v v) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     forall rho : Nat -> Nat, forall t, t ∈ Set.Icc β ψ ->
       exists c : Real, 0 < c /\ forall (k : Nat) (x : P.M) (v : TangentSpace I x),
-        c * R.inner x v v <= (gSeqExt (I := I) Φ R bf hsrc htgt (rho k) t).inner x v v := by
+        c * R.inner x v v <= (gSeqExt (I := I) Φ R bf hsrc (rho k) t).inner x v v := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -617,7 +615,7 @@ theorem hlow_gSeqExt
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro rho t ht
   refine ⟨min cLow 1, lt_min hcLow one_pos, fun k x v => ?_⟩
-  exact gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound (rho k) t ht x v
+  exact gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound (rho k) t ht x v
 
 end Low
 
@@ -628,14 +626,14 @@ theorem hbdd_gSeqExt
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
     (hcovTail : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
       forall q : Nat, exists C : Real, forall (k : Nat) (t : Real), t ∈ Set.Icc β ψ ->
         forall z : P.M, z ∈ bf.grow k ->
-          metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= C) :
+          metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc k t) R z <= C) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -644,7 +642,7 @@ theorem hbdd_gSeqExt
     forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc β ψ ->
       forall q : Nat, forall K' : Set P.M, IsCompact K' -> exists C : Real,
         forall (k : Nat) (z : P.M), z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc htgt (rho k) t) R z <= C := by
+          metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc (rho k) t) R z <= C := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -654,10 +652,10 @@ theorem hbdd_gSeqExt
   obtain ⟨Ctail, hCtail⟩ := hcovTail q
   obtain ⟨k0, hk0⟩ := bf.grow_cover K' hK'
   have hhead : forall k : Nat, exists Ck : Real, forall z : P.M, z ∈ K' ->
-      metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc htgt (rho k) t) R z <= Ck := by
+      metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc (rho k) t) R z <= Ck := by
     intro k
     exact metricCovDerivNorm_bddOn (I := I) hK' q
-      (gSeqExt (I := I) Φ R bf hsrc htgt (rho k) t) R
+      (gSeqExt (I := I) Φ R bf hsrc (rho k) t) R
   choose Chead hChead using hhead
   have hne : (Finset.range (k0 + 1)).Nonempty := ⟨0, Finset.mem_range.2 (Nat.succ_pos k0)⟩
   refine ⟨max Ctail ((Finset.range (k0 + 1)).sup' hne Chead), fun k z hz => ?_⟩
@@ -678,7 +676,7 @@ theorem hgLip_gSeqExt
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
     (hlipTail : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
@@ -686,8 +684,8 @@ theorem hgLip_gSeqExt
       forall p : Nat, exists Lt : Real, 0 <= Lt /\
         forall (k : Nat) (s t : Real), s ∈ Set.Icc β ψ -> t ∈ Set.Icc β ψ ->
           forall a : Nat, a <= p -> forall z : P.M, z ∈ bf.grow k ->
-            metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= Lt * |s - t|)
+            metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+              (gSeqExt (I := I) Φ R bf hsrc k t) R z <= Lt * |s - t|)
     (hlipSource : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
@@ -705,8 +703,8 @@ theorem hgLip_gSeqExt
           exists Ls : Real, 0 <= Ls /\
             forall (s t : Real), s ∈ Set.Icc β ψ -> t ∈ Set.Icc β ψ ->
               forall b : Nat, b <= p -> forall y : SourceDomain (I := I) Φ k, y ∈ C ->
-                metricDerivNorm (I := I) b (sourceMetric (I := I) Φ hsrc htgt k s)
-                  (sourceMetric (I := I) Φ hsrc htgt k t)
+                metricDerivNorm (I := I) b (sourceMetric (I := I) Φ k s)
+                  (sourceMetric (I := I) Φ k t)
                   (sourceMetricRestriction (I := I) Φ R k) y <= Ls * |s - t|) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -717,8 +715,8 @@ theorem hgLip_gSeqExt
       exists Lp : Real, 0 <= Lp /\
         forall k : Nat, forall s, s ∈ Set.Icc β ψ -> forall t, t ∈ Set.Icc β ψ ->
           forall a : Nat, a <= p -> forall x, x ∈ K' ->
-            metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t) R x <= Lp * |s - t| := by
+            metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+              (gSeqExt (I := I) Φ R bf hsrc k t) R x <= Lp * |s - t| := by
   classical
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -731,8 +729,8 @@ theorem hgLip_gSeqExt
   have hhead : forall k : Nat, exists Lk : Real, 0 <= Lk /\
       forall s, s ∈ Set.Icc β ψ -> forall t, t ∈ Set.Icc β ψ ->
         forall a : Nat, a <= p -> forall x, x ∈ K' ->
-          metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R x <= Lk * |s - t| := by
+          metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R x <= Lk * |s - t| := by
     as_aux_lemma =>
       intro k
       let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
@@ -808,58 +806,58 @@ theorem hgLip_gSeqExt
           intro i j
           simpa [identityInvMetric, diagonalInvMetric] using h' i j
         have hsmul : metricTensorField (I := I)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
                 (sourceOpen (I := I) Φ k))
             - metricTensorField (I := I)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
                 (sourceOpen (I := I) Φ k))
             = tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H) (I := I)
                 (M := SourceDomain (I := I) Φ k) (∞ : WithTop ℕ∞) χ' hχ'
-                (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-                  - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t)) := by
+                (metricTensorField (I := I) (sourceMetric (I := I) Φ k s)
+                  - metricTensorField (I := I) (sourceMetric (I := I) Φ k t)) := by
           refine DFunLike.ext _ _ (fun y => ?_)
           refine ContinuousMultilinearMap.ext (fun v => ?_)
           change (metricTensorField (I := I)
-                ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+                ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
                   (sourceOpen (I := I) Φ k)) y
               - metricTensorField (I := I)
-                ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+                ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
                   (sourceOpen (I := I) Φ k)) y) v
-            = (χ' y • (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s) y
-                - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) y)) v
+            = (χ' y • (metricTensorField (I := I) (sourceMetric (I := I) Φ k s) y
+                - metricTensorField (I := I) (sourceMetric (I := I) Φ k t) y)) v
           rw [sub_apply, smul_apply,
             sub_apply]
           rw [metricTensorField_apply, metricTensorField_apply,
             metricTensorField_apply, metricTensorField_apply]
           rw [SmoothRiemannianMetric.restrictOpen_inner,
             SmoothRiemannianMetric.restrictOpen_inner]
-          rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k s (y : P.M) y.2 (v 0) (v 1),
-            gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t (y : P.M) y.2 (v 0) (v 1)]
+          rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k s (y : P.M) y.2 (v 0) (v 1),
+            gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t (y : P.M) y.2 (v 0) (v 1)]
           simp only [hχ'def, smul_eq_mul]
           ring
         have hres : metricDerivNorm (I := I) a
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
                 (sourceOpen (I := I) Φ k))
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
                 (sourceOpen (I := I) Φ k))
               (sourceMetricRestriction (I := I) Φ R k)
               (⟨x, hxU⟩ : SourceDomain (I := I) Φ k)
-            = metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t) R x :=
+            = metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+              (gSeqExt (I := I) Φ R bf hsrc k t) R x :=
           metricDerivNorm_restrictOpen (I := I) _ _ _ (sourceOpen (I := I) Φ k) a ⟨x, hxU⟩
         rw [← hres,
           metricDerivNorm_eq_iterCov (I := I)
-            ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+            ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
               (sourceOpen (I := I) Φ k))
-            ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+            ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
               (sourceOpen (I := I) Φ k))
             (sourceMetricRestriction (I := I) Φ R k) a basis hinv,
           hsmul]
         refine le_trans (iterCov_smulF_le (I := I)
           (sourceMetricRestriction (I := I) Φ R k)
           (⟨x, hxU⟩ : SourceDomain (I := I) Φ k) basis hinv a χ' hχ'
-          (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-            - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t))) ?_
+          (metricTensorField (I := I) (sourceMetric (I := I) Φ k s)
+            - metricTensorField (I := I) (sourceMetric (I := I) Φ k t))) ?_
         have hterm : forall c : Nat, c ∈ Finset.range (a + 1) ->
             (a.choose c : Real) *
               Real.sqrt (normSq0S (I := I)
@@ -872,8 +870,8 @@ theorem hgLip_gSeqExt
                 (sourceMetricRestriction (I := I) Φ R k) (⟨x, hxU⟩ :
                   SourceDomain (I := I) Φ k) (2 + (a - c))
                 (iterCov (I := I) (sourceMetricRestriction (I := I) Φ R k) 2
-                  (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-                    - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t))
+                  (metricTensorField (I := I) (sourceMetric (I := I) Φ k s)
+                    - metricTensorField (I := I) (sourceMetric (I := I) Φ k t))
                   (a - c) ⟨x, hxU⟩))
             <= (a.choose c : Real) * Cx * (Ls * |s - t|) := by
           intro c hc
@@ -889,11 +887,11 @@ theorem hgLip_gSeqExt
               (sourceMetricRestriction (I := I) Φ R k) (⟨x, hxU⟩ :
                 SourceDomain (I := I) Φ k) (2 + (a - c))
               (iterCov (I := I) (sourceMetricRestriction (I := I) Φ R k) 2
-                (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-                  - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t))
+                (metricTensorField (I := I) (sourceMetric (I := I) Φ k s)
+                  - metricTensorField (I := I) (sourceMetric (I := I) Φ k t))
                 (a - c) ⟨x, hxU⟩)) <= Ls * |s - t| := by
-            rw [← metricDerivNorm_eq_iterCov (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-              (sourceMetric (I := I) Φ hsrc htgt k t)
+            rw [← metricDerivNorm_eq_iterCov (I := I) (sourceMetric (I := I) Φ k s)
+              (sourceMetric (I := I) Φ k t)
               (sourceMetricRestriction (I := I) Φ R k) (a - c) basis hinv]
             exact hLs s t hs ht (a - c) (le_trans (Nat.sub_le a c) ha) ⟨x, hxU⟩ hyC
           calc (a.choose c : Real) *
@@ -907,16 +905,16 @@ theorem hgLip_gSeqExt
                   (sourceMetricRestriction (I := I) Φ R k) (⟨x, hxU⟩ :
                     SourceDomain (I := I) Φ k) (2 + (a - c))
                   (iterCov (I := I) (sourceMetricRestriction (I := I) Φ R k) 2
-                    (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-                      - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t))
+                    (metricTensorField (I := I) (sourceMetric (I := I) Φ k s)
+                      - metricTensorField (I := I) (sourceMetric (I := I) Φ k t))
                     (a - c) ⟨x, hxU⟩))
               <= (a.choose c : Real) * Cx *
                 Real.sqrt (normSq0S (I := I)
                   (sourceMetricRestriction (I := I) Φ R k) (⟨x, hxU⟩ :
                     SourceDomain (I := I) Φ k) (2 + (a - c))
                   (iterCov (I := I) (sourceMetricRestriction (I := I) Φ R k) 2
-                    (metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
-                      - metricTensorField (I := I) (sourceMetric (I := I) Φ hsrc htgt k t))
+                    (metricTensorField (I := I) (sourceMetric (I := I) Φ k s)
+                      - metricTensorField (I := I) (sourceMetric (I := I) Φ k t))
                     (a - c) ⟨x, hxU⟩)) :=
                 mul_le_mul_of_nonneg_right
                   (mul_le_mul_of_nonneg_left hχle (Nat.cast_nonneg _)) (Real.sqrt_nonneg _)
@@ -954,53 +952,53 @@ theorem hgLip_gSeqExt
           change IsManifold I ∞ ↥U₀; infer_instance
         have hx0 : x ∈ U₀ := hxsupp
         have hres : metricDerivNorm (I := I) a
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I) U₀)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀)
               (R.restrictOpen (I := I) U₀) (⟨x, hx0⟩ : ↥U₀)
-            = metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t) R x :=
+            = metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+              (gSeqExt (I := I) Φ R bf hsrc k t) R x :=
           metricDerivNorm_restrictOpen (I := I) _ _ _ U₀ a ⟨x, hx0⟩
         have hmTF : metricTensorField (I := I)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I) U₀)
             = metricTensorField (I := I)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀) := by
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀) := by
           refine DFunLike.ext _ _ (fun y => ?_)
           refine ContinuousMultilinearMap.ext (fun v => ?_)
           calc
             metricTensorField (I := I)
-                ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I) U₀) y v =
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I) U₀).inner
+                ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I) U₀) y v =
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I) U₀).inner
                 y (v 0) (v 1) := metricTensorField_apply _ _ _
-            _ = (gSeqExt (I := I) Φ R bf hsrc htgt k s).inner
+            _ = (gSeqExt (I := I) Φ R bf hsrc k s).inner
                 (y : P.M) (v 0) (v 1) := by
               rw [SmoothRiemannianMetric.restrictOpen_inner]
             _ = R.inner (y : P.M) (v 0) (v 1) :=
-              gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k s
+              gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc k s
                 (y : P.M) y.2 (v 0) (v 1)
-            _ = (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+            _ = (gSeqExt (I := I) Φ R bf hsrc k t).inner
                 (y : P.M) (v 0) (v 1) :=
-              (gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k t
+              (gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc k t
                 (y : P.M) y.2 (v 0) (v 1)).symm
-            _ = ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀).inner
+            _ = ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀).inner
                 y (v 0) (v 1) := by
               rw [SmoothRiemannianMetric.restrictOpen_inner]
             _ = metricTensorField (I := I)
-                ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀) y v :=
+                ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀) y v :=
               (metricTensorField_apply _ _ _).symm
         have hswap : metricDerivNorm (I := I) a
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I) U₀)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀)
               (R.restrictOpen (I := I) U₀) (⟨x, hx0⟩ : ↥U₀)
             = metricDerivNorm (I := I) a
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀)
               (R.restrictOpen (I := I) U₀) (⟨x, hx0⟩ : ↥U₀) := by
           unfold metricDerivNorm metricDiffCovDerivAt
           rw [metricCovDeriv_eq_covDerivOfField (I := I)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I) U₀)
               (R.restrictOpen (I := I) U₀) a,
             metricCovDeriv_eq_covDerivOfField (I := I)
-              ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I) U₀)
+              ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I) U₀)
               (R.restrictOpen (I := I) U₀) a,
             hmTF]
         rw [← hres, hswap, metricDerivNorm_self]

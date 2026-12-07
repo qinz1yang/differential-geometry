@@ -75,7 +75,7 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
 private theorem standard_closed_source_ricci_nonnegative
     (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v : TangentSpace (𝓡 3) q) :
-    0 ≤ ricciTensor (sourceMetric Φ hsrc htgt j t) q v v := by
+    0 ≤ ricciTensor (sourceMetric Φ j t) q v v := by
   change 0 ≤ ricciTensor
     (Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric t).restrictOpen (targetOpen Φ j))
@@ -88,12 +88,12 @@ private theorem standard_closed_source_ricci_nonnegative
       (hlt.trans_le (uniformStandardLifetime_le_lifetime (S (φ j)))) ht
 
 theorem standard_closed_limit_ricci_nonnegative
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ) :
+    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ) :
     ∀ t ∈ Icc 0 τ, ∀ (q : P.M) (v : TangentSpace (𝓡 3) q),
       0 ≤ ricciTensor (co.gInf t) q v v := by
   intro t ht q v
   apply ricciTensor_nonnegative_of_local_metric_jet_convergence
-    (fun k => gSeqExt Φ P.metric bf hsrc htgt (co.φ k) t) (co.gInf t) P.metric q v
+    (fun k => gSeqExt Φ P.metric bf hsrc (co.φ k) t) (co.gInf t) P.metric q v
   · intro ε hε
     obtain ⟨kc, hkc⟩ := co.convergencePt {q} isCompact_singleton 2 ε hε
     exact ⟨kc, fun k hk a ha => hkc k hk t ht a ha q (mem_singleton q)⟩
@@ -102,8 +102,8 @@ theorem standard_closed_limit_ricci_nonnegative
     intro k hk
     have hq : q ∈ bf.grow (co.φ k) :=
       hkg (co.φ k) (hk.trans (co.strictMono.id_le k)) (mem_singleton q)
-    rw [gSeqExt_ricci Φ P.metric bf hsrc htgt (co.φ k) t q hq v v]
-    exact standard_closed_source_ricci_nonnegative Φ hsrc htgt (co.φ k) t ht
+    rw [gSeqExt_ricci Φ P.metric bf hsrc (co.φ k) t q hq v v]
+    exact standard_closed_source_ricci_nonnegative Φ (co.φ k) t ht
       ⟨q, bf.grow_subset (co.φ k) hq⟩ v
 
 end Maps

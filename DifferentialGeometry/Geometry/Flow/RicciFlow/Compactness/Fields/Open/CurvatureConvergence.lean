@@ -36,10 +36,10 @@ theorem metric_convergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀) :
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
     MetricInnerPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
   have htOpen : t ∈ Set.Ioo a b := by
@@ -48,7 +48,7 @@ theorem metric_convergence
   have htWin : t ∈ RealTimeInterval.openWindow a b t₀ n :=
     mem_of_mem_nhds hn
   simp only [Function.comp_apply, PointedCGHMaps.compSubseq_map]
-  convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc htgt
+  convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc
     (RealTimeInterval.openWindowLeft a t₀ n)
     (RealTimeInterval.openWindowRight b t₀ n)
     (OpenMetricConvergenceData.atWindow Φ co n) htWin x v w using 1
@@ -62,10 +62,10 @@ theorem ricci_convergence
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
-    {htgt : TargetIsSigmaCompact Φ}
+    (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -85,7 +85,7 @@ theorem ricci_convergence
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -95,7 +95,7 @@ theorem ricci_convergence
         t ∈ RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
     MetricRicciPullbackTendsto (I := I)
       (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
@@ -116,10 +116,10 @@ theorem scalar_convergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -139,7 +139,7 @@ theorem scalar_convergence
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -149,7 +149,7 @@ theorem scalar_convergence
         t ∈ RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
     FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
         letI : TopologicalSpace (X.term ((subseq ∘ co.φ) k)).M :=
@@ -196,10 +196,10 @@ theorem ricNorm_convergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -219,7 +219,7 @@ theorem ricNorm_convergence
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -229,7 +229,7 @@ theorem ricNorm_convergence
         t ∈ RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
     FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
         letI : TopologicalSpace (X.term ((subseq ∘ co.φ) k)).M :=

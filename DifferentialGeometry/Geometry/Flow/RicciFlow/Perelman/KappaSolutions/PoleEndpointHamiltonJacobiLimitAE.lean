@@ -61,7 +61,7 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -111,14 +111,14 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi
       IntegrableOn (fun z => w z * Q z) (K ×ˢ Icc a c) ν := by
     let _ : IsFiniteMeasure (ν.restrict (K ×ˢ Icc a c)) :=
       isFiniteMeasure_restrict.mpr (hK.prod isCompact_Icc).measure_ne_top
-    have hi := integrableOn_poleEndpoint_redLength_limit_gradient_quadratic
+    have hi := integrableOn_poleEndpoint_redLength_limit_gradient_quadratic (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hW hK hKW hWt hWJ ν w hw
     simpa only [smul_apply, smul_eq_mul] using hi
   have hSint {K : Set E} (hK : IsCompact K) (hKW : K ⊆ W)
       (w : E × ℝ → ℝ) (hw : ContinuousOn w (K ×ˢ Icc a c)) :
       IntegrableOn (fun z => w z * S z) (K ×ˢ Icc a c) ν :=
-    integrableOn_poleEndpoint_scalar_limit_chart
+    integrableOn_poleEndpoint_scalar_limit_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha.le x hK (hKW.trans hWt) w hw
   have hZint {K : Set E} (hK : IsCompact K) (hKW : K ⊆ W)
       (w : E × ℝ → ℝ) (hw : ContinuousOn w (K ×ˢ Icc a c)) :
@@ -127,7 +127,7 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi
       hw.div (continuousOn_const.mul continuous_snd.continuousOn) (by
         intro z hz
         exact mul_ne_zero (by norm_num) (ha0.trans_le hz.2.1).ne')
-    exact integrableOn_poleEndpoint_redLength_limit_chart
+    exact integrableOn_poleEndpoint_redLength_limit_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha0 hbase
       rho hrho ell hconv x hK (hKW.trans hWt) (hWJ.mono_left hKW) _ hv
   have hG : LocallyIntegrableOn G Ω ν := by
@@ -153,7 +153,7 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi
       ((hQi.const_mul (1 / 2 : ℝ)).sub (hSi.const_mul (1 / 2 : ℝ))).add hZi
     exact hi.mono_set hTC
   have hLip : LocallyLipschitzOn Ω f :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_chart
+    (locallyLipschitzOn_poleEndpoint_redLength_limit_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ).mono
         (Set.prod_mono Subset.rfl Ioo_subset_Icc_self)

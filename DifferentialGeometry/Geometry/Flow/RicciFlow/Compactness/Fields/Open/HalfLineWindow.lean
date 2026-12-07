@@ -38,7 +38,7 @@ noncomputable def flowMetricConvergenceDataOfHalfLineWindow
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (φ : Nat → Nat) (hφ : StrictMono φ)
     (gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -53,8 +53,8 @@ noncomputable def flowMetricConvergenceDataOfHalfLineWindow
       ∀ K : Set P.M, IsCompact K → ∀ p : Nat, ∀ ε : Real, 0 < ε →
         ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k → ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
           metricDerivNormSupOn (I := I) K p
-            (gSeqExt (I := I) Φ R bf hsrc htgt (φ k) t) (gInf t) R < ε) :
-    FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(n : Real)) 0 where
+            (gSeqExt (I := I) Φ R bf hsrc (φ k) t) (gInf t) R < ε) :
+    FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(n : Real)) 0 where
   φ := φ
   strictMono := hφ
   gInf := gInf
@@ -70,7 +70,7 @@ noncomputable def flowMetricConvergenceDataOfHalfLineWindow
     exact ⟨k₀, fun k hk t ht a ha x hx =>
       lt_of_le_of_lt
         (derivNorm_le_sup (I := I) (a := a) (p := p) hK ha
-          (gSeqExt (I := I) Φ R bf hsrc htgt (φ k) t) (gInf t) R hx)
+          (gSeqExt (I := I) Φ R bf hsrc (φ k) t) (gInf t) R hx)
         (hk₀ k hk t ht)⟩
 
 theorem halfLineWindow_gInf_pde
@@ -78,9 +78,9 @@ theorem halfLineWindow_gInf_pde
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (cLow : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -99,7 +99,7 @@ theorem halfLineWindow_gInf_pde
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -108,7 +108,7 @@ theorem halfLineWindow_gInf_pde
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     {t : Real} (hβt : β < t) (htψ : t < ψ)
     (x : P.M) (v w : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -131,9 +131,9 @@ theorem halfLineWindow_gInf_pde
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem halfLineWindow_metricComplete
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real} (hP : MetricComplete (I := I) P)
-    (co : FlowMetricConvergenceData (I := I) Φ P.metric bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ P.metric bf hsrc β ψ)
     {c : Real} (hc : 0 < c)
     (hseq : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -141,7 +141,7 @@ theorem halfLineWindow_metricComplete
       ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ (x : P.M) (v : TangentSpace I x),
           c * P.metric.inner x v v ≤
-            (gSeqExt (I := I) Φ P.metric bf hsrc htgt (co.φ k) t).inner x v v)
+            (gSeqExt (I := I) Φ P.metric bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ Set.Icc β ψ) :
     MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by

@@ -394,7 +394,7 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
         C1 gamma ⊆ Metric.ball 0 ((q gamma : Real) / 2)) ∧
       Filter.Eventually
         (fun n ↦ HasControlledLiveNormalBranches (I := I) P Lphi inp.pack r n
-          hcomplete hconn aMin q δ)
+          hcomplete aMin q δ)
         Filter.atTop ∧
       (∀ᶠ n in Filter.atTop, ∀ gamma : LiveSlot L inp.pack r,
         let Rgamma := Lphi.rInf (gamma.1 : Nat) + 1
@@ -684,7 +684,7 @@ theorem MetricCompactBase.exists_support_diag_fin
           (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
             gInf alpha z v v ≤ 2 * ‖v‖ ^ 2) ∧
       (∀ n, HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
-        hcomplete hconn aMin q δ) ∧
+        hcomplete aMin q δ) ∧
       (∀ n (gamma : LiveSlot L inp.pack r),
         let Rgamma := Ltheta.rInf (gamma.1 : Nat) + 1
         let rho := aMin * inp.decay.mu Rgamma
@@ -704,7 +704,6 @@ theorem MetricCompactBase.exists_support_diag_fin
             (I := I) (X.obj (Ltheta.φ n)).metric x) ∧
       (∀ alpha,
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           (δ alpha) (deltaInf alpha) (e alpha) (eInf alpha) ∧
         ∀ n, NormalDiagFence (I := I) (Xtheta.obj n)
@@ -795,7 +794,7 @@ theorem MetricCompactBase.exists_support_diag_fin
     with_unfolding_all exact hmetric0 alpha
   have hbranchTheta : ∀ n,
       HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
-        hcomplete hconn aMin q δ := by
+        hcomplete aMin q δ := by
     intro n
     with_unfolding_all exact hbranchAll n
   have hscaleAll : ∀ n (gamma : LiveSlot L inp.pack r),
@@ -825,7 +824,6 @@ theorem MetricCompactBase.exists_support_diag_fin
     fun alpha n ↦ seqCenterD inp.decay P Ltheta n (alpha.1 : Nat)
   have hpair : ∀ alpha,
       HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           (δ alpha) (deltaInf alpha) (e alpha) (eInf alpha) ∧
         ∀ n, NormalDiagFence (I := I) (Xtheta.obj n)

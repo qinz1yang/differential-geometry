@@ -26,9 +26,7 @@ def kochLammTailCore (t : ℝ) : ℝ :=
 def kochLammTailRoot (t : ℝ) : ℝ :=
   (kochLammTailCore (V := V) t) ^ (1 / kochLammQDual V)
 
-def kochLammLateTailC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [hFinite : FiniteDimensional ℝ V] : ℝ := by
-  let _ := hFinite
+def kochLammLateTailC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] : ℝ := by
   exact kochLammTailRoot (V := V) 1
 
 omit [FiniteDimensional ℝ V] in
@@ -85,6 +83,7 @@ theorem kochLammTailCore_scale {R : ℝ} (hR : 0 < R) :
   norm_num only [one_div, one_pow]
   ring
 
+omit [FiniteDimensional ℝ V] in
 theorem kochLammTailRoot_scale {R : ℝ} (hR : 0 < R) :
     kochLammTailRoot (V := V) (R ^ 2) =
       kochLammLateTailC V * kochLammLqScaleR (V := V) R := by

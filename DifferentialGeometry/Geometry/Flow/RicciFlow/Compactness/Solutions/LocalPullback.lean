@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_local_solution_of_partialDiffeomorph
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D)
     (hS : IsSolutionOn S) (Phi : PartialDiffeomorph I I M N ∞)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
+    (U : TopologicalSpace.Opens M)
     (hU : (U : Set M) ⊆ Phi.source) :
     ∃ S' : SolutionOn (I := I) (M := U) D, IsSolutionOn S' ∧
       ∀ t (x : U) (v w : TangentSpace I x),
@@ -52,7 +52,7 @@ theorem exists_local_solution_of_pullback
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D)
     (hS : IsSolutionOn (I := I) S)
     (Phi : PartialDiffeomorph I I M N ∞)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
+    (U : TopologicalSpace.Opens M)
     (hU : (U : Set M) ⊆ Phi.source)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hmet : ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,

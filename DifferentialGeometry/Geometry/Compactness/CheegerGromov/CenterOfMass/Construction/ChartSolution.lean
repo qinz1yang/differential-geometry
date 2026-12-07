@@ -133,7 +133,7 @@ theorem has_live_chart_center_solution_of_cage
         (X.obj (L.φ k)).t2TangentBundle
       ∃ e : OpenPartialHomeomorph (E × E) (E × E),
         IsNormalDiag (I := I) (X.obj (L.φ k))
-            (hcomplete.complete (L.φ k)) (hconn (L.φ k))
+            (hcomplete.complete (L.φ k))
             x0 (q gamma) (δ gamma) e (c := d.chart (L.φ k) x0) ∧
           NormalDiagFence (I := I) (X.obj (L.φ k))
             x0 (q gamma) e (c := d.chart (L.φ k) x0) ∧
@@ -385,7 +385,7 @@ theorem exists_live_chart_center_solutions
                 let x0 := seqCenterD hd P L n (gamma.1 : Nat)
                 ∃ e : OpenPartialHomeomorph (E × E) (E × E),
                   IsNormalDiag (I := I) (X.obj (L.φ n))
-                      (hcomplete.complete (L.φ n)) (hconn (L.φ n))
+                      (hcomplete.complete (L.φ n))
                       x0 (q gamma) (δ gamma) e
                       (c := d.chart (L.φ n) x0) ∧
                     NormalDiagFence (I := I) (X.obj (L.φ n))

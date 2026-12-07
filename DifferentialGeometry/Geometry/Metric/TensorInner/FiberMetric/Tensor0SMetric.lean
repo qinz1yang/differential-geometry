@@ -320,7 +320,7 @@ def tensor0SComponent {Idx : Type*} {s : Nat} {x : M}
     (slots : Fin s -> Idx) : Real :=
   A (fun a => frame (slots a))
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem tensor0SComponent_apply {Idx : Type*} {s : Nat} {x : M}
     (A : Tensor0SSpace s I x)
     (frame : Idx -> TangentSpace I x)
@@ -544,7 +544,7 @@ private theorem inner0S_zero_eq
   rw [hzero]
   rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem coordInner0S_zero_eq
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)
@@ -558,7 +558,7 @@ private theorem coordInner0S_zero_eq
     Finset.sum_singleton]
   congr <;> funext a <;> exact Fin.elim0 a
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem coordInner0S_one_eq
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)

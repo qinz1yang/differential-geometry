@@ -88,9 +88,9 @@ def HasChartCenterOfMassSolution
     HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   ∃ (hq : 0 < q)
       (e : OpenPartialHomeomorph (E × E) (E × E))
-      (he : IsNormalDiag (I := I) Y hcomplete hconn p q delta e (c := c)),
+      (he : IsNormalDiag (I := I) Y hcomplete p q delta e (c := c)),
     NormalDiagFence (I := I) Y p q e (c := c) ∧
-      let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn p hq he
+      let B := IsNormalDiag.toBranch (I := I) Y hcomplete p hq he
       let y := centerOfMass (I := I) Y.metric mu points join x rad hcm
       let z := c.inv y
       let xi : ι → E := fun i ↦ c.inv (points i)

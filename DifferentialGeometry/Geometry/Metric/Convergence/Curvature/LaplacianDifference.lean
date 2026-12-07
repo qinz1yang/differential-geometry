@@ -119,6 +119,7 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [Compa
     [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [IsManifold I 1 M] in
 private theorem normSq0S_nonneg'
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (A : Tensor0SBundle.Tensor0SSpace s I x) :
@@ -161,6 +162,7 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [Compa
     [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [IsManifold I 1 M] in
 private theorem trace_sq_le
     (g : SmoothRiemannianMetric I M) (x : M)
     (A : Tensor0SBundle.Tensor0SSpace 2 I x) :

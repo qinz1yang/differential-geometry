@@ -139,8 +139,8 @@ theorem exists_complete_halfLineMetricConvergenceData_of_poleEndpoint_redLength_
         (R : SmoothRiemannianMetric I P.M),
         R = P.metric ∧ RiemannianMetricComplete R ∧
         ∃ (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-          (htgt : TargetIsSigmaCompact Phi)
-          (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+          (_ : TargetIsSigmaCompact Phi)
+          (co : HalfLineMetricConvergenceData Phi R bf hsrc),
           ConnectedSpace P.M ∧ ∀ t : ℝ, t ≤ 0 →
             MetricComplete ({ P with metric := co.gInf t } : PointedRiemannianManifold I) := by
   intro Y
@@ -248,8 +248,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (T : ℝ) (hT : 0 < T) (K : Set P.M) (hK : IsCompact K)
     (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
@@ -268,7 +268,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
       rw [add_div, div_self (htau (phi (co.φ i))).ne']
     rw [heq]
     simpa only [add_zero] using tendsto_const_nhds.add (htauTop.const_div_atTop b)
-  filter_upwards [co.eventually_parabolicRescale_fixed_metric_comparison Phi rfl rfl
+  filter_upwards [co.eventually_parabolicRescale_fixed_metric_comparison (htgt := htgt) Phi rfl rfl
     c hc hctop T hT K hK order eps heps] with i hi
   obtain ⟨C⟩ := hi
   have hsource : (fun s => scaleMetric (c i) (hc i)
@@ -292,16 +292,16 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun theta => co.gInf (1 - theta))
       (backwardScaledMetric F.S (tau (phi (co.φ i))) (htau (phi (co.φ i))))
       (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
-  have hL : IsSolutionOn L := co.isSolutionOn Phi rfl Subset.rfl
-  filter_upwards [co.eventually_backwardSlice_parabolic_comparison F b hbmem tau htau hescape
+  have hL : IsSolutionOn L := co.isSolutionOn (htgt := htgt) Phi rfl Subset.rfl
+  filter_upwards [co.eventually_backwardSlice_parabolic_comparison (htgt := htgt) F b hbmem tau htau hescape
     q hsigma hphi Phi 2 (by norm_num) K hK order eps heps] with i hi
   obtain ⟨C⟩ := hi
   let v := phi (co.φ i)
@@ -383,8 +383,8 @@ theorem exists_poleEndpoint_shrinker_limit
         (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
       (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (bf : BumpFamily Phi)
-      (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-      (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+      (hsrc : SourceIsSigmaCompact Phi) (_ : TargetIsSigmaCompact Phi)
+      (co : HalfLineMetricConvergenceData Phi R bf hsrc),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
@@ -456,7 +456,7 @@ theorem exists_poleEndpoint_shrinker_limit
   obtain ⟨Psi, hPsi, C, hC, _href⟩ :=
     exists_backwardSlice_canonical_metric_convergence_of_poleEndpoint
       F hF.carrier_eq hF.regular_eq b hbmem tauN (fun i => htau (i + N)) qN hsigma
-        Phi R bf hsrc htgt co hphi htauTop
+        Phi R bf hsrc co hphi htauTop
   let Q : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel := { P with metric := co.gInf 0 }
   let PsiOriginal : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) Q
       (fun i => phi (co.φ i) + N) :=
@@ -476,15 +476,15 @@ theorem exists_poleEndpoint_shrinker_limit
         (backwardScaledMetric F.S (tau (phi (co.φ i) + N)) (htau (phi (co.φ i) + N)))
         (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps) := by
     intro K hK order eps heps
-    exact co.eventually_backwardScaledMetric_comparison F b hbmem tauN (fun i => htau (i + N))
+    exact co.eventually_backwardScaledMetric_comparison (htgt := htgt) F b hbmem tauN (fun i => htau (i + N))
       htauTop qN hsigma hphi Phi K hK order eps heps
   refine ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
     ?_⟩
-  refine ⟨hphi, hRP, hR, hconn, hcomplete, co.isSolutionOn Phi rfl Subset.rfl,
+  refine ⟨hphi, hRP, hR, hconn, hcomplete, co.isSolutionOn (htgt := htgt) Phi rfl Subset.rfl,
     ⟨f, hsol, hpotential, hmass, hmasslt⟩, hscalar, ?_,
     hback, PsiOriginal, hPsi, COriginal, hCOriginal, hrefOriginal⟩
   intro a c hac hc K hK order eps heps
-  have hh := co.eventually_metric_comparison Phi rfl Subset.rfl hac hc K hK order eps heps
+  have hh := co.eventually_metric_comparison (htgt := htgt) Phi rfl Subset.rfl hac hc K hK order eps heps
   filter_upwards [hh] with i hi
   have heq : (fun s => ((poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq
       b hbmem tauN qN hsigma).term (phi (co.φ i))).S.base.metric s) =
@@ -682,15 +682,15 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hconnected : ConnectedSpace P.M)
     (hcomplete : ∀ s ≤ (0 : ℝ), MetricComplete
       ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel))
     {f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯}
     (hmodels : NoncompactShrinkerIsometryModels
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel) (co.gInf 0) f) :
-    IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) := by
+    IsAncientKappaSolution kappa (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl) := by
   apply co.pointedFlow_isAncientKappaSolution Phi rfl
     (poleEndpointRescaledFlowSeq_isAncientKappaSolution F hF b hbmem tau htau q hsigma)
     hconnected hcomplete (fun x => (hmodels.scalar_eq_one _ x).le)
@@ -736,8 +736,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hconnected : ConnectedSpace P.M) (hnoncompact : NoncompactSpace P.M)
     (hcomplete : ∀ s ≤ (0 : ℝ), MetricComplete
       ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel))
@@ -752,8 +752,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
   let _ : Inhabited P.M := ⟨P.basepoint⟩
   let _ : LocallyPathConnectedSpace P.M := ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
   let _ : SemilocallySimplyConnectedSpace P.M := manifold_semilocallySimplyConnectedSpace (I := Topology.Manifold.ThreeSpaceModel)
-  let G := co.pointedFlow Phi rfl Subset.rfl
-  have hG := co.poleEndpoint_isAncientKappaSolution F hF b hbmem tau htau q hsigma Phi
+  let G := co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl
+  have hG := co.poleEndpoint_isAncientKappaSolution (htgt := htgt) F hF b hbmem tau htau q hsigma Phi
     hconnected hcomplete hmodels
   have hnonflat : ∃ x : P.M, metricScalarAt (co.gInf 0) x ≠ 0 :=
     ⟨P.basepoint, by rw [hmodels.scalar_eq_one _ P.basepoint]; norm_num⟩
@@ -814,8 +814,8 @@ theorem exists_poleEndpoint_cylindrical_shrinker_limit_of_not_round
         (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
       (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (bf : BumpFamily Phi)
-      (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-      (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+      (hsrc : SourceIsSigmaCompact Phi) (_ : TargetIsSigmaCompact Phi)
+      (co : HalfLineMetricConvergenceData Phi R bf hsrc),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
@@ -922,7 +922,7 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
       (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (bf : BumpFamily Phi)
       (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-      (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+      (co : HalfLineMetricConvergenceData Phi R bf hsrc),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
@@ -954,7 +954,7 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
       ∀ x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient,
         f (d x) = cylinderDiagonalQuotientPotential x))) ∧
       (∀ y : P.M, 0 < metricScalarAt (co.gInf 0) y) ∧
-      IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) ∧
+      IsAncientKappaSolution kappa (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
           2 * t * ricciTensor (co.gInf 0) x v w) ∧
@@ -986,14 +986,14 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
   have hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
       (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
         2 * t * ricciTensor (co.gInf 0) x v w :=
-    co.poleEndpoint_metric_inner_eq_sub_two_mul_ricci F hF b hbmem
+    co.poleEndpoint_metric_inner_eq_sub_two_mul_ricci (htgt := htgt) F hF b hbmem
       (fun i => tau (i + N)) (fun i => htau (i + N)) (fun i => q (i + N)) hsigma Phi
       hconn hnoncompact hcomplete hsol hmodels
   refine ⟨hphi, hRP, hR, hconn, hcomplete, hsolution, ?_, hscalar, ?_, hflow,
     hcomparison, hback, Psi, hPsi, C, hC, href⟩
   · exact ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels,
       hmodels.exists_shrinking_quotient_models _ hflow⟩
-  · exact co.poleEndpoint_isAncientKappaSolution F hF b hbmem (fun i => tau (i + N))
+  · exact co.poleEndpoint_isAncientKappaSolution (htgt := htgt) F hF b hbmem (fun i => tau (i + N))
       (fun i => htau (i + N)) (fun i => q (i + N)) hsigma Phi hconn hcomplete hmodels
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -1044,7 +1044,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
       (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (bf : BumpFamily Phi)
       (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-      (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+      (co : HalfLineMetricConvergenceData Phi R bf hsrc),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
@@ -1089,7 +1089,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
       ∀ x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient,
         f (d x) = cylinderDiagonalQuotientPotential x))) ∧
       (∀ y : P.M, 0 < metricScalarAt (co.gInf 0) y) ∧
-      IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) ∧
+      IsAncientKappaSolution kappa (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
           2 * t * ricciTensor (co.gInf 0) x v w) ∧
@@ -1223,7 +1223,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
       (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (bf : BumpFamily Phi)
       (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-      (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+      (co : HalfLineMetricConvergenceData Phi R bf hsrc),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
@@ -1269,7 +1269,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
         f (d x) = cylinderDiagonalQuotientPotential x) ∧
       ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ y : Surgery.Topology.Sphere 2,
         ∀ L R : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L → L < R → R - L < (2 * alpha)⁻¹ →
-        ∃ nk : StrongNeck (co.pointedFlow Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha)
+        ∃ nk : StrongNeck (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha)
             (d (cylinderDiagonalQuotientMap (y, L))) 0,
           nk.map.source = univ ×ˢ Ioi (-L) ∧
           (∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
@@ -1283,7 +1283,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
                 (chain.necks j).map = ns.map ∧
                 chain.lo j = 0 ∧ chain.hi j = R - L))) ∧
       (∀ y : P.M, 0 < metricScalarAt (co.gInf 0) y) ∧
-      IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) ∧
+      IsAncientKappaSolution kappa (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
           2 * t * ricciTensor (co.gInf 0) x v w) ∧
@@ -1339,7 +1339,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
         hcomparison (-A) 0 (neg_nonpos.mpr hA.le) le_rfl K hK order delta hdelta
     intro alpha ha hsmall y L R hL hLR hwidth
     have hh := exists_diagonal_tube_chain_of_backward_comparisons F tau htau q Psi
-      (co.pointedFlow Phi rfl Subset.rfl).S hsolution d hd b
+      (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S hsolution d hd b
       (fun i => hsigma (phi (co.φ i))) hcompPsi ha hsmall y L R hL hLR hwidth
     obtain ⟨nk, hsource, hmap, hchains⟩ := hh
     refine ⟨nk, hsource, hmap, ?_⟩
@@ -1399,7 +1399,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
       (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (bf : BumpFamily Phi)
       (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-      (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+      (co : HalfLineMetricConvergenceData Phi R bf hsrc),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
@@ -1445,7 +1445,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
         f (d x) = cylinderDiagonalQuotientPotential x) ∧
       (∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ y : Surgery.Topology.Sphere 2,
         ∀ L R : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L → L < R → R - L < (2 * alpha)⁻¹ →
-        ∃ nk : StrongNeck (co.pointedFlow Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha)
+        ∃ nk : StrongNeck (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha)
             (d (cylinderDiagonalQuotientMap (y, L))) 0,
           nk.map.source = univ ×ˢ Ioi (-L) ∧
           (∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
@@ -1462,7 +1462,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
         ∃ p : Neck.Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
       ∃ L r C rsource Csource : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
         let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-        ∃ cap : LocalCap (co.pointedFlow Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
+        ∃ cap : LocalCap (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
           cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
           cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
           (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
@@ -1470,8 +1470,8 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
           (∀ j, cap.chain.centers j = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
             (∀ z : Neck.Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
-          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance ((co.pointedFlow Phi rfl Subset.rfl).S.base.metric 0) P.basepoint y) ∧
-          (∃ K : CanonicalWitness (co.pointedFlow Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
+          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance ((co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S.base.metric 0) P.basepoint y) ∧
+          (∃ K : CanonicalWitness (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
             K.domain.carrier = U ∧ K.radius = r ∧
             ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap) ∧
           Tendsto (fun i => (tau (phi (co.φ i) + N) + b) * F.S.scalar (-tau (phi (co.φ i) + N)) (q (phi (co.φ i) + N))) atTop (𝓝 1) ∧
@@ -1517,7 +1517,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
                           (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1,
                             e (realProjectiveThreeAffineBallMap (L + 1) z) = G (D z)))))) ∧
       (∀ y : P.M, 0 < metricScalarAt (co.gInf 0) y) ∧
-      IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) ∧
+      IsAncientKappaSolution kappa (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
           2 * t * ricciTensor (co.gInf 0) x v w) ∧
@@ -1555,7 +1555,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
     basepoint_map i := Phi.basepoint_map (co.φ i) }
   have hcompDirect : ∀ K : Set Q.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (Metric.Comparison.MetricComparisonOn (co.pointedFlow Phi rfl Subset.rfl).S.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S.base.metric
           (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
             (inv_pos.mpr (hsigma (phi (co.φ i))))
             (F.S.base.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
@@ -1574,7 +1574,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
     refine ⟨d, hd, hf, htubes, ?_⟩
     intro alpha ha hsmall
     exact exists_diagonal_basepoint_canonical_transport_with_projective_presentation F hF tau htau q PsiDirect
-      (co.pointedFlow Phi rfl Subset.rfl).S hsolution ⟨hcomplete 0 le_rfl⟩ d hd b
+      (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S hsolution ⟨hcomplete 0 le_rfl⟩ d hd b
       (fun i => hsigma (phi (co.φ i))) hcompDirect ha hsmall
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

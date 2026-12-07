@@ -25,14 +25,14 @@ section Covariant
 variable {s q : Nat}
 variable (basis : Module.Basis Idx Real (TangentSpace I x))
 
-omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_add
     (A B : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (A + B) slots =
       component0S (I := I) basis A slots + component0S (I := I) basis B slots := by
   rfl
 
-omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_smul
     (c : Real) (A : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (c • A) slots =

@@ -54,6 +54,7 @@ private theorem sum_fin_four_fun
       exact fin4SlotsEquiv.left_inv s
     rw [hslot]
 
+omit [IsManifold I ∞ M] in
 theorem tensor04StandardAt_eq_curvatureTensorEval3_of_components
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : Tensor04At (I := I) (M := M) x)
@@ -92,6 +93,7 @@ theorem tensor04StandardAt_eq_curvatureTensorEval3_of_components
   simp [componentSlots4, vec4]
   ring
 
+omit [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_eq_curvatureOperatorQuadraticEval3_of_components
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)

@@ -170,7 +170,7 @@ theorem exists_complete_closed_reference_limit
     (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (Λ : ℝ) (hΛ : 1 ≤ Λ)
     (hinit : ∀ j : ℕ,
-      sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
+      sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
     (hequiv :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -185,25 +185,25 @@ theorem exists_complete_closed_reference_limit
         letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
         ∀ t ∈ Icc 0 τ,
           MetricUniformEquivalentOn univ (sourceMetricRestriction Φ P.metric j)
-            (sourceMetric Φ hsrc htgt j t) Λ)
-    (src : SourceMetricCovariantLipschitzBounds Φ P.metric hsrc htgt 0 τ) :
+            (sourceMetric Φ j t) Λ)
+    (src : SourceMetricCovariantLipschitzBounds Φ P.metric 0 τ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ bf : BumpFamily Φ,
-    ∃ co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ,
+    ∃ co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ,
       (∀ (j : ℕ) (t : ℝ), t ∈ Icc 0 τ →
         letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
         letI : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
         letI : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
         ∀ (y : SourceDomain Φ j) (v : TangentSpace I y),
           Λ⁻¹ * P.metric.inner y.val v v ≤
-            (sourceMetric Φ hsrc htgt j t).inner y v v) ∧
+            (sourceMetric Φ j t).inner y v v) ∧
       (∀ q : ℕ, ∃ Cq : ℝ, ∀ (j : ℕ) (t : ℝ), t ∈ Icc 0 τ →
         ∀ x ∈ bf.grow j,
-          metricCovDerivNorm q (gSeqExt Φ P.metric bf hsrc htgt j t)
+          metricCovDerivNorm q (gSeqExt Φ P.metric bf hsrc j t)
             P.metric x ≤ Cq) ∧
       co.gInf 0 = P.metric ∧
       (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
@@ -228,7 +228,7 @@ theorem exists_complete_closed_reference_limit
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let bf : BumpFamily Φ := Classical.choice (nonempty_bumpFamily Φ)
-  let co := metricConvergenceDataOfSourceCovariantLipschitz Φ P.metric bf hsrc htgt hτ.le hΛ hequiv src
+  let co := metricConvergenceDataOfSourceCovariantLipschitz Φ P.metric bf hsrc hτ.le hΛ hequiv src
   have hlow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hbound : ∀ (j : ℕ) (t : ℝ), t ∈ Icc 0 τ →
       letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
@@ -236,24 +236,24 @@ theorem exists_complete_closed_reference_limit
       letI : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
       ∀ (y : SourceDomain Φ j) (v : TangentSpace I y),
         Λ⁻¹ * P.metric.inner y.val v v ≤
-          (sourceMetric Φ hsrc htgt j t).inner y v v := by
+          (sourceMetric Φ j t).inner y v v := by
     intro j t ht
     let : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
     let : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
     let : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
     intro y v
     exact ((hequiv j t ht).2 y (mem_univ y) v).1
-  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc htgt 0 τ (by
+  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc 0 τ (by
     intro q
     obtain ⟨Cq, hCq, hcov⟩ := src.cov q
     exact ⟨Cq, hCq, fun j t ht y _ => hcov j t ht y⟩)
-  have hlipTail := lipTail_of_source Φ P.metric bf hsrc htgt 0 τ (by
+  have hlipTail := lipTail_of_source Φ P.metric bf hsrc 0 τ (by
     intro p
     obtain ⟨Lp, hLp, hlip⟩ := src.lip p
     exact ⟨Lp, hLp, fun j s t hs ht a ha y _ => hlip j s t hs ht a ha y⟩)
-  have hseq := gSeqExt_lower Φ P.metric bf hsrc htgt Λ⁻¹ 0 τ hlow hbound
+  have hseq := gSeqExt_lower Φ P.metric bf hsrc Λ⁻¹ 0 τ hlow hbound
   have hzero : co.gInf 0 = P.metric := by
-    apply gInf_zero_eq Φ P.metric bf hsrc htgt 0 τ co ⟨le_rfl, hτ.le⟩ P.metric
+    apply gInf_zero_eq Φ P.metric bf hsrc 0 τ co ⟨le_rfl, hτ.le⟩ P.metric
     intro x v w ε hε
     refine ⟨0, ?_⟩
     intro j _ hx
@@ -271,20 +271,20 @@ theorem exists_complete_closed_reference_limit
       ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
         metricDerivNorm a (co.gInf s) (co.gInf t) P.metric x ≤ Lp * |s - t| := by
     intro K hK p
-    obtain ⟨Lp, hLp, hseqLip⟩ := hgLip_gSeqExt Φ P.metric bf hsrc htgt 0 τ hlipTail (by
+    obtain ⟨Lp, hLp, hseqLip⟩ := hgLip_gSeqExt Φ P.metric bf hsrc 0 τ hlipTail (by
       intro j C _ p
       obtain ⟨Lp, hLp, hlip⟩ := src.lip p
       exact ⟨Lp, hLp, fun s t hs ht a ha y _ => hlip j s t hs ht a ha y⟩) K hK p
     refine ⟨Lp, hLp, ?_⟩
-    apply metric_limit_derivative_norm_lipschitz K 0 τ p (gSeqExt Φ P.metric bf hsrc htgt) co.gInf P.metric co.φ Lp hseqLip
+    apply metric_limit_derivative_norm_lipschitz K 0 τ p (gSeqExt Φ P.metric bf hsrc) co.gInf P.metric co.φ Lp hseqLip
     intro t ht ε hε
     obtain ⟨j₀, hj₀⟩ := co.convergencePt K hK p ε hε
     exact ⟨j₀, fun j hj a ha x hx => hj₀ j hj t ht a ha x hx⟩
   have hjets := closed_gram_jets_of_time_bounds P.metric τ co.gInf hlimLip
   refine ⟨bf, co, hbound, hcovTail, hzero, hcomplete, hjets, ?_, ?_, hlimLip⟩
-  · exact co.gramSmoothIcc Φ hτ hcar hreg hjets
+  · exact co.gramSmoothIcc (htgt := htgt) Φ hτ hcar hreg hjets
   · intro t ht x v w
-    exact co.metricPDE_regular Φ hcar (hreg ht) x v w
+    exact co.metricPDE_regular (htgt := htgt) Φ hcar (hreg ht) x v w
 
 end ReferenceLimit
 end DifferentialGeometry.RicciFlow
@@ -453,17 +453,16 @@ theorem exists_uniform_complete_cap_reference_core_restarts
                 ((Z stage).base.metric 0) x ≤ LZ N * |s - t|) ∧
           let Φ := compactCorePointedMaps g north Z hZ
           let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
-          let htgt := compactCorePointedMaps_targetSigma g north Z hZ
           ∃ bf : BumpFamily Φ,
-          ∃ co : FlowMetricConvergenceData Φ g bf hsrc htgt 0 τ,
+          ∃ co : FlowMetricConvergenceData Φ g bf hsrc 0 τ,
             (∀ stage t, t ∈ Icc 0 τ →
               letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
               letI : ChartedSpace CapReferenceRestart.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
               letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
               ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
-                ΛZ⁻¹ * g.inner y.val v v ≤ (sourceMetric Φ hsrc htgt stage t).inner y v v) ∧
+                ΛZ⁻¹ * g.inner y.val v v ≤ (sourceMetric Φ stage t).inner y v v) ∧
             (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-              metricCovDerivNorm q (gSeqExt Φ g bf hsrc htgt stage t) g x ≤ Cq) ∧
+              metricCovDerivNorm q (gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) ∧
             co.gInf 0 = g ∧
             (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
             (∀ (r : ℕ) (x₀ : CapReferenceRestart.E3) (i j : Fin (Module.finrank ℝ CapReferenceRestart.E3)),

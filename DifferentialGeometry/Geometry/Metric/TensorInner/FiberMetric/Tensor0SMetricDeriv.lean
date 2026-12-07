@@ -109,7 +109,7 @@ theorem hasDerivWithinAt_coordContract {s : Nat}
   simp only [Pi.mul_apply]
   ring
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordContract_eq_coordInner0S {s : Nat} {x : M}
     (gInv : Idx -> Idx -> Real)
     (A B : Tensor0SSpace s I x)

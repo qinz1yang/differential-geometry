@@ -71,9 +71,8 @@ abbrev CircleHsPi
 
 def circleHsPiInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (ι : Type*) [hι : Fintype ι] {a b : ℝ} (hab : a ≤ b) :
+    (ι : Type*) {a b : ℝ} (hab : a ≤ b) :
     CircleHsPi g ι b →L[ℝ] CircleHsPi g ι a :=
-  let _ := hι
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g)
     (r := 0) (s := 0) hab)
 

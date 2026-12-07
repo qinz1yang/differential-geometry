@@ -60,7 +60,7 @@ theorem tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -91,7 +91,7 @@ theorem tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
         (ContinuousLinearMap.inl ℝ E ℝ)
     let B := fun k (z : E × ℝ) =>
       w z •
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
     let B₀ := fun z : E × ℝ =>
       w z •
@@ -113,7 +113,7 @@ theorem tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
         (ContinuousLinearMap.inl ℝ E ℝ)
   let B := fun k (z : E × ℝ) =>
       w z •
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1)
   let B₀ := fun z : E × ℝ =>
       w z •
@@ -137,7 +137,7 @@ theorem tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
   have hwindow : Icc (1 - c') (1 - a') ⊆ Icc (-(n : ℝ)) 0 := by
     intro t ht
     constructor <;> linarith [ht.1, ht.2]
-  let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc htgt
+  let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc
     co.φ co.strictMono co.gInf n (co.convergenceOn n).convergence).restrict Phi hwindow
   have hcwMetric : cw.gInf = co.gInf := rfl
   have hcwIndex : cw.φ = co.φ := rfl
@@ -150,9 +150,9 @@ theorem tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
   have hB (k : ℕ) : ContinuousOn (B k) C := by
     let Gk : MetricConnectionFamilyOn (I := I) (M := P.M) (Y).D :=
       (lcMetricFamily (I := I) (M := P.M)
-        (fun t => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) t)).restrict (Y).D
+        (fun t => gSeqExt Phi R bf hsrc (co.φ (rho k)) t)).restrict (Y).D
     have hGk (t : ℝ) : Gk.metric t =
-        gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) t := rfl
+        gSeqExt Phi R bf hsrc (co.φ (rho k)) t := rfl
     have hgram := continuousOn_chartGramOp_gSeqExt
       Phi R bf hsrc htgt (co.φ (rho k)) x hKT
     have h := (Geometry.Curvature.continuousOn_smul_chartGradientBilin

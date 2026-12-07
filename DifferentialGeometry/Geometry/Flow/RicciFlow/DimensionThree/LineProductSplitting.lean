@@ -113,14 +113,10 @@ theorem exists_surface_product_on_closed_interval_of_line [SimplyConnectedSpace 
     (hline : ∀ s t : ℝ, riemannianEDistOf (S.base.metric b) (gamma s) (gamma t) =
       ENNReal.ofReal |s - t|) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold (𝓡 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hSigma : SigmaCompactSpace N,
-            let _ := hSigma
+      (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
+      ∃ _ : IsManifold (𝓡 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric (𝓡 2) N)
               (Phi : (N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), I⟯ M),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
@@ -155,14 +151,10 @@ theorem exists_universalCover_surface_product_on_closed_interval_of_line
     (hline : ∀ s t : ℝ, riemannianEDistOf (S.base.metric b) (gamma s) (gamma t) =
       ENNReal.ofReal |s - t|) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold (𝓡 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hSigma : SigmaCompactSpace N,
-            let _ := hSigma
+      (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
+      ∃ _ : IsManifold (𝓡 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric (𝓡 2) N)
               (Phi : (N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), I⟯ UniversalCover M),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧

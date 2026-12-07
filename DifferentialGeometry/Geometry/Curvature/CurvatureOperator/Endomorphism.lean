@@ -28,7 +28,7 @@ def twoFormTensorLinearAt {x : M} :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 @[simp] theorem twoFormTensorLinearAt_apply {x : M}
     (a : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
     twoFormTensorLinearAt (I := I) a = twoFormTensorAt (I := I) a :=
@@ -120,7 +120,7 @@ private def curvaturePairSwap : Fin 4 ≃ Fin 4 where
   left_inv i := by fin_cases i <;> simp
   right_inv i := by fin_cases i <;> simp
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem algebraicCurvatureTensor_domDomCongr_curvaturePairSwap
     {x : M}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :

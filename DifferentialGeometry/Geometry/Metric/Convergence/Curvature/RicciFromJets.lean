@@ -248,6 +248,7 @@ private lemma sRep_pd2_val
 
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M] in
+omit [IsManifold I 1 M] in
 private lemma eval_le
     [Module.Finite ℝ E]
     (s : ℕ) (slots : Fin s → TangentSpace I x) :

@@ -36,8 +36,8 @@ namespace HalfLineMetricConvergenceData
 private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
     {X : PointedFlowSeq.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (α : P.M) {x : P.M} (hx : x ∈ (chartAt H α).source)
     {a : ℝ} (ha : a < 0) (t : ℕ → ℝ)
@@ -48,7 +48,7 @@ private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
       Tendsto (fun n => metricScalarAt (co.gInf (t n)) x) atTop
         (𝓝 (metricScalarAt (co.gInf 0) x)) := by
   let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S := co.isSolutionOn Phi hcarrier hregular
+  have hS : IsSolutionOn S := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hslab : Icc (a - 1) 0 ⊆ X.D.carrier := by
     rw [hcarrier]
     exact Icc_subset_Iic_self
@@ -110,8 +110,8 @@ theorem pole_redLength_limit_terminal_hamilton_jacobi
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -146,7 +146,7 @@ theorem pole_redLength_limit_terminal_hamilton_jacobi
       Tendsto (fun k => redLength ((U).term (phi (co.φ (rho k)))).S 0 p
         (Phi.map (co.φ (rho k)) y) t) atTop (𝓝 (ell (y, t))) :=
     fun y _ t ht => hconv y t ht
-  obtain ⟨hdiff, hD⟩ := poleEndpoint_redLength_limit_chart_terminal_fderiv
+  obtain ⟨hdiff, hD⟩ := poleEndpoint_redLength_limit_chart_terminal_fderiv (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ hbase
       rho hrho ell hconvJ hsmooth hsol x z
       (r := rOut / 4) (rMid := rOut / 2) (rOut := rOut)
@@ -175,7 +175,7 @@ theorem pole_redLength_limit_terminal_hamilton_jacobi
     constructor <;> linarith
   have htend : Tendsto (fun n => 1 - θ n) atTop (𝓝 (0 : ℝ)) := by
     simpa only [sub_self] using (tendsto_const_nhds (x := (1 : ℝ))).sub hθlim
-  obtain ⟨hInv, hScalar⟩ := tendsto_chartInvGramMatrix_and_scalar_at_zero
+  obtain ⟨hInv, hScalar⟩ := tendsto_chartInvGramMatrix_and_scalar_at_zero (htgt := htgt)
     Phi co (by rfl : (Y).D.carrier = Iic 0) (by intro t ht; exact ht)
       x (mem_chart_source H x) (by norm_num : (-1 : ℝ) < 0)
       (fun n => 1 - θ n) ht htend
@@ -192,7 +192,7 @@ theorem pole_redLength_limit_terminal_hamilton_jacobi
     (fun i => ((continuous_id.clm_apply (continuous_const :
       Continuous (fun _ : E →L[ℝ] ℝ => chartModelBasis E i))).tendsto _).comp
         (hD.tendsto_at hzsmall))
-  have hLL := locallyLipschitzOn_poleEndpoint_redLength_limit_chart
+  have hLL := locallyLipschitzOn_poleEndpoint_redLength_limit_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ le_rfl hbase
       rho hrho ell hconvJ x hWt hWJ
   have hpath : Tendsto (fun n => (z, θ n)) atTop

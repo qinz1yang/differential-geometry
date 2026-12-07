@@ -53,8 +53,8 @@ private theorem integrable_limit_and_integral_convergence
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 0 < a)
@@ -100,7 +100,7 @@ private theorem integrable_limit_and_integral_convergence
       simpa only [f, Function.comp_def] using hk.comp hcoord hcoordJ
     exact (hw.mul hf).aestronglyMeasurable hC.measurableSet
   obtain ⟨V, _hV, hupper⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
   have hnonneg (k : ℕ) (z : E × ℝ) (hz : z ∈ C) : 0 ≤ f k z := by
     obtain ⟨B, hB⟩ := (hancient (phi (co.φ (rho k)))).globalScalarBound
@@ -139,8 +139,8 @@ theorem tendsto_integral_poleEndpoint_redLength_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 0 < a)
@@ -161,7 +161,7 @@ theorem tendsto_integral_poleEndpoint_redLength_chart
       redLength ((U).term (phi (co.φ (rho k)))).S 0 p
         (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) z.2 ∂ν) atTop
       (𝓝 (∫ z in K ×ˢ Icc a c, w z * ell ((extChartAt I x).symm z.1, z.2) ∂ν)) := by
-  exact (integrable_limit_and_integral_convergence
+  exact (integrable_limit_and_integral_convergence (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconv x hK hKt hKJ w hw).2
 
@@ -169,8 +169,8 @@ theorem integrableOn_poleEndpoint_redLength_limit_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 0 < a)
@@ -189,15 +189,15 @@ theorem integrableOn_poleEndpoint_redLength_limit_chart
       (volume : Measure ℝ)
     IntegrableOn (fun z => w z * ell ((extChartAt I x).symm z.1, z.2))
       (K ×ˢ Icc a c) ν := by
-  exact (integrable_limit_and_integral_convergence
+  exact (integrable_limit_and_integral_convergence (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconv x hK hKt hKJ w hw).1
 
 theorem eventually_integrableOn_poleEndpoint_redLength_chart
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 0 < a)

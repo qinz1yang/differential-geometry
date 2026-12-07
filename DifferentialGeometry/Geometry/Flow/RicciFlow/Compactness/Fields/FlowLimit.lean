@@ -38,14 +38,14 @@ theorem FlowMetricConvergenceData.metric_convergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ) :
     MetricInnerPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
   simp only [Function.comp_apply, PointedCGHMaps.compSubseq_map]
-  convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc htgt β ψ co
+  convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc β ψ co
     (hcarrier ht) x v w using 1
 
 theorem FlowMetricConvergenceData.scalar_convergence
@@ -76,7 +76,7 @@ theorem FlowMetricConvergenceData.scalar_convergence
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -85,8 +85,8 @@ theorem FlowMetricConvergenceData.scalar_convergence
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ) :
     FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
@@ -148,7 +148,7 @@ theorem FlowMetricConvergenceData.ricci_convergence
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -157,8 +157,8 @@ theorem FlowMetricConvergenceData.ricci_convergence
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ) :
     MetricRicciPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
@@ -194,7 +194,7 @@ theorem FlowMetricConvergenceData.ricNorm_convergence
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -203,8 +203,8 @@ theorem FlowMetricConvergenceData.ricNorm_convergence
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ) :
     FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
@@ -266,10 +266,9 @@ noncomputable def smoothFlowLimitSubsequenceOfMaps
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ)
     (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
     (β ψ : Real)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -303,7 +302,7 @@ noncomputable def smoothFlowLimitSubsequenceOfMaps
     fun t ht => eq_of_heq (hLmetric t ht)
   have hmetricRaw : MetricInnerPullbackTendsto (I := I)
       (Φ.compSubseq co.φ co.strictMono) co.gInf :=
-    FlowMetricConvergenceData.metric_convergence (I := I) Φ R bf hsrc htgt β ψ co hcarrier
+    FlowMetricConvergenceData.metric_convergence (I := I) Φ R bf hsrc β ψ co hcarrier
   have hmetric : MetricPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) :=
     MetricInnerPullbackTendsto.congr_metric (I := I)
       (fun t ht => (hLm t (hcarrier ht)).symm) hmetricRaw
@@ -338,7 +337,7 @@ noncomputable def smoothFlowLimitSubsequenceOfMaps
   · intro k
     exact fun _ => sourceMetricRestriction (I := I) Φ' R k
   · intro K hK p a b hab ε hε
-    have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) (Φ) R bf hsrc htgt β ψ
+    have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) (Φ) R bf hsrc β ψ
       co (letI : TopologicalSpace L.M := L.topology; letI : ChartedSpace H L.M := L.charted; letI :
                                                                                                IsManifold I ∞ L.M := L.smooth; letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.M := (by change IsManifold I ∞ L.M; infer_instance); letI : SigmaCompactSpace L.M := L.sigmaCompact; letI : T2Space L.M := L.t2; L.S.family.metric) hLm K hK p ε hε
     obtain ⟨k0, hk0⟩ := hbridge
@@ -362,10 +361,9 @@ theorem smoothFlowLimitSubsequenceOfMaps_limit
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ)
     (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
     (β ψ : Real)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -382,7 +380,7 @@ theorem smoothFlowLimitSubsequenceOfMaps_limit
     (ricciNorm : RicNormPullback (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ))) :
-    (smoothFlowLimitSubsequenceOfMaps (I := I) mc L P hPlim hPL Φ R bf hsrc htgt
+    (smoothFlowLimitSubsequenceOfMaps (I := I) mc L P hPlim hPL Φ R bf hsrc
       β ψ hcarrier co hLmetric scalar ricci ricciNorm).limit.L = L := by
   cases hPL
   rfl
@@ -402,10 +400,9 @@ theorem flowLimit_of_maps
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ)
     (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
     (β ψ : Real)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -423,7 +420,7 @@ theorem flowLimit_of_maps
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ))) :
     HasSmoothCheegerGromovLimit (I := I) X :=
-  (smoothFlowLimitSubsequenceOfMaps (I := I) (X := X) mc L P hPlim hPL Φ R bf hsrc htgt
+  (smoothFlowLimitSubsequenceOfMaps (I := I) (X := X) mc L P hPlim hPL Φ R bf hsrc
     β ψ hcarrier co hLmetric scalar ricci ricciNorm).hasSmoothCheegerGromovLimit
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -438,10 +435,9 @@ theorem flowLimit_of_co
       SmoothRiemannianMetric I L.M)
     (bf : BumpFamily (I := I) (endgamePhi (I := I) mc L hL0))
     (hsrc : SourceIsSigmaCompact (I := I) (endgamePhi (I := I) mc L hL0))
-    (htgt : TargetIsSigmaCompact (I := I) (endgamePhi (I := I) mc L hL0))
     (β ψ : Real)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) (endgamePhi (I := I) mc L hL0) R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) (endgamePhi (I := I) mc L hL0) R bf hsrc β ψ)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -457,7 +453,7 @@ theorem flowLimit_of_co
       ((endgamePhi (I := I) mc L hL0).compSubseq co.φ co.strictMono)) :
     HasSmoothCheegerGromovLimit (I := I) X :=
   flowLimit_of_maps (I := I) mc L (L.atTime 0) hL0 rfl (endgamePhi
-    (I := I) mc L hL0) R bf hsrc htgt β ψ
+    (I := I) mc L hL0) R bf hsrc β ψ
     hcarrier co (fun t ht => heq_of_eq (hLmetric t ht)) scalar ricci ricciNorm
 
 noncomputable def smoothFlowLimitSubsequenceOfMetricLimit
@@ -470,10 +466,9 @@ noncomputable def smoothFlowLimitSubsequenceOfMetricLimit
       SmoothRiemannianMetric I mc.limit.M)
     (bf : BumpFamily (I := I) Φ₀)
     (hsrc : SourceIsSigmaCompact (I := I) Φ₀)
-    (htgt : TargetIsSigmaCompact (I := I) Φ₀)
     (β ψ : Real)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ₀ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ₀ R bf hsrc β ψ)
     (hzero :
       letI : TopologicalSpace mc.limit.M := mc.limit.topology
       letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -514,7 +509,7 @@ noncomputable def smoothFlowLimitSubsequenceOfMetricLimit
     flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero
   exact smoothFlowLimitSubsequenceOfMaps (I := I) mc
     (flowOfMetric (I := I) X.D mc.limit co.gInf hsol) mc.limit rfl hL0 Φ₀
-    R bf hsrc htgt β ψ hcarrier co (fun t _ => HEq.rfl) scalar ricci ricciNorm
+    R bf hsrc β ψ hcarrier co (fun t _ => HEq.rfl) scalar ricci ricciNorm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem flowLimit_of_mc
@@ -527,10 +522,9 @@ theorem flowLimit_of_mc
       SmoothRiemannianMetric I mc.limit.M)
     (bf : BumpFamily (I := I) Φ₀)
     (hsrc : SourceIsSigmaCompact (I := I) Φ₀)
-    (htgt : TargetIsSigmaCompact (I := I) Φ₀)
     (β ψ : Real)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ₀ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ₀ R bf hsrc β ψ)
     (hzero :
       letI : TopologicalSpace mc.limit.M := mc.limit.topology
       letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -566,7 +560,7 @@ theorem flowLimit_of_mc
           ((flowOfMetric (I := I) X.D mc.limit co.gInf hsol).atTime 0)
           (mc.subseq ∘ co.φ))) :
     HasSmoothCheegerGromovLimit (I := I) X :=
-  (smoothFlowLimitSubsequenceOfMetricLimit (I := I) (X := X) mc Φ₀ R bf hsrc htgt β ψ
+  (smoothFlowLimitSubsequenceOfMetricLimit (I := I) (X := X) mc Φ₀ R bf hsrc β ψ
     hcarrier co hzero hsol scalar ricci ricciNorm).hasSmoothCheegerGromovLimit
 
 noncomputable def endgameCo
@@ -623,7 +617,7 @@ noncomputable def endgameCo
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
             letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
               sourceDomSigmaOf (I := I) Φ k (hsrc k)
-            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ hsrc htgt k t)
+            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ k t)
               (sourceMetricRestriction (I := I) Φ R k) y <= Cs)
     (hlipG : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
@@ -638,15 +632,15 @@ noncomputable def endgameCo
               letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
               letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
                 sourceDomSigmaOf (I := I) Φ k (hsrc k)
-              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ hsrc htgt k s)
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ k s)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y <= Lt * |s - t|) :
-    FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ :=
-  flowMetricConvergenceData (I := I) (Φ := Φ) R bf hsrc htgt β ψ hβψ ((Crel * Bmax)⁻¹)
+    FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ :=
+  flowMetricConvergenceData (I := I) (Φ := Φ) R bf hsrc β ψ hβψ ((Crel * Bmax)⁻¹)
     (inv_pos.2 (mul_pos (lt_of_lt_of_le one_pos hCrel1) (lt_of_lt_of_le one_pos hBmax1)))
     (hbound_of_equiv (I := I) (Φ := Φ) R hsrc htgt β ψ gRefT B Crel Bmax hBmax hCrel1 hequivT hrel)
-    (covTail_of_bounds (I := I) (Φ := Φ) R bf hsrc htgt β ψ hcovSource)
-    (lipTail_of_source (I := I) (Φ := Φ) R bf hsrc htgt β ψ hlipG)
+    (covTail_of_bounds (I := I) (Φ := Φ) R bf hsrc β ψ hcovSource)
+    (lipTail_of_source (I := I) (Φ := Φ) R bf hsrc β ψ hlipG)
     (lipschitz_source_of_solution (I := I) (Φ := Φ) R hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1
       hBmax1 hequivT hrel hShiT)
 
@@ -705,7 +699,7 @@ theorem endgameCo_zero
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
             letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
               sourceDomSigmaOf (I := I) Φ k (hsrc k)
-            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ hsrc htgt k t)
+            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ k t)
               (sourceMetricRestriction (I := I) Φ R k) y <= Cs)
     (hlipG : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
@@ -720,8 +714,8 @@ theorem endgameCo_zero
               letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
               letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
                 sourceDomSigmaOf (I := I) Φ k (hsrc k)
-              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ hsrc htgt k s)
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ k s)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y <= Lt * |s - t|)
     (g0 : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
@@ -739,7 +733,7 @@ theorem endgameCo_zero
            letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
              sourceDomSigmaOf (I := I) Φ k (hsrc k)
            metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ k K) 0
-             (sourceMetric (I := I) Φ hsrc htgt k 0)
+             (sourceMetric (I := I) Φ k 0)
              (sourceMetricRestriction (I := I) Φ (k := k) g0)
              (sourceMetricRestriction (I := I) Φ R k) < ε)) :
     letI : TopologicalSpace P.M := P.topology
@@ -747,10 +741,10 @@ theorem endgameCo_zero
     letI : IsManifold I ∞ P.M := P.smooth
     (endgameCo Φ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1 hBmax1 hequivT hrel
       hShiT hcovSource hlipG).gInf 0 = g0 :=
-  gInf_zero_eq (I := I) Φ R bf hsrc htgt β ψ
+  gInf_zero_eq (I := I) Φ R bf hsrc β ψ
     (endgameCo Φ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1 hBmax1 hequivT hrel
       hShiT hcovSource hlipG) h0 g0
-    (conv0_of_cp (I := I) Φ R hsrc htgt g0 hcp)
+    (conv0_of_cp (I := I) Φ R hsrc g0 hcp)
 
 theorem flowLimit_endgame
     (mc : MetricCompactLimit (I := I) (X.atZero (I := I)))
@@ -809,7 +803,7 @@ theorem flowLimit_endgame
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) := sourceDomSmooth (I := I) Φ₀ k
             letI : SigmaCompactSpace (SourceDomain (I := I) Φ₀ k) :=
               sourceDomSigmaOf (I := I) Φ₀ k (hsrc k)
-            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ₀ hsrc htgt k t)
+            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ₀ k t)
               (sourceMetricRestriction (I := I) Φ₀ R k) y <= Cs)
     (hlipG : letI : TopologicalSpace mc.limit.M := mc.limit.topology;
         letI : ChartedSpace H mc.limit.M := mc.limit.charted; letI : T2Space mc.limit.M :=
@@ -826,8 +820,8 @@ theorem flowLimit_endgame
               letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) := sourceDomSmooth (I := I) Φ₀ k
               letI : SigmaCompactSpace (SourceDomain (I := I) Φ₀ k) :=
                 sourceDomSigmaOf (I := I) Φ₀ k (hsrc k)
-              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ₀ hsrc htgt k s)
-                (sourceMetric (I := I) Φ₀ hsrc htgt k t)
+              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ₀ k s)
+                (sourceMetric (I := I) Φ₀ k t)
                 (sourceMetricRestriction (I := I) Φ₀ R k) y <= Lt * |s - t|)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
     (h0 : (0 : Real) ∈ Set.Icc β ψ)
@@ -845,7 +839,7 @@ theorem flowLimit_endgame
            letI : SigmaCompactSpace (SourceDomain (I := I) Φ₀ k) :=
              sourceDomSigmaOf (I := I) Φ₀ k (hsrc k)
            metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ₀ k K) 0
-             (sourceMetric (I := I) Φ₀ hsrc htgt k 0)
+             (sourceMetric (I := I) Φ₀ k 0)
              (sourceMetricRestriction (I := I) Φ₀ (k := k) mc.limit.metric)
              (sourceMetricRestriction (I := I) Φ₀ R k) < ε))
     (hsol :
@@ -909,7 +903,7 @@ theorem flowLimit_endgame
       (lt_of_lt_of_le one_pos hBmax1)))
     (hbound_of_equiv (I := I) (Φ := Φ₀) R hsrc htgt β ψ gRefT B Crel Bmax
       hBmax hCrel1 hequivT hrel)
-    (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc htgt β ψ hcovSource)
+    (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc β ψ hcovSource)
     co hcarrier
   have hricRaw := FlowMetricConvergenceData.ricNorm_convergence (I := I) (Φ := Φ₀) R bf hsrc htgt β ψ
     ((Crel * Bmax)⁻¹)
@@ -917,7 +911,7 @@ theorem flowLimit_endgame
       (lt_of_lt_of_le one_pos hBmax1)))
     (hbound_of_equiv (I := I) (Φ := Φ₀) R hsrc htgt β ψ gRefT B Crel Bmax
       hBmax hCrel1 hequivT hrel)
-    (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc htgt β ψ hcovSource)
+    (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc β ψ hcovSource)
     co hcarrier
   have map_cast {P Q : PointedRiemannianManifold (I := I)}
       {s : Nat → Nat} (h : P = Q) (maps : PointedCGHMaps (I := I) X Q s)
@@ -968,7 +962,7 @@ theorem flowLimit_endgame
     exact congrArg
       (fun y => DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (X.term ((mc.subseq ∘ co.φ) k)).S t y) (hmap k x).symm
-  exact flowLimit_of_mc (I := I) mc Φ₀ R bf hsrc htgt β ψ hcarrier co hzero
+  exact flowLimit_of_mc (I := I) mc Φ₀ R bf hsrc β ψ hcarrier co hzero
     hsol scalar hricciRaw ricciNorm
 
 theorem flowLimit_of_regularity
@@ -1028,7 +1022,7 @@ theorem flowLimit_of_regularity
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) := sourceDomSmooth (I := I) Φ₀ k
             letI : SigmaCompactSpace (SourceDomain (I := I) Φ₀ k) :=
               sourceDomSigmaOf (I := I) Φ₀ k (hsrc k)
-            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ₀ hsrc htgt k t)
+            metricCovDerivNorm (I := I) j (sourceMetric (I := I) Φ₀ k t)
               (sourceMetricRestriction (I := I) Φ₀ R k) y ≤ Cs)
     (hlipG : letI : TopologicalSpace mc.limit.M := mc.limit.topology;
         letI : ChartedSpace H mc.limit.M := mc.limit.charted;
@@ -1045,8 +1039,8 @@ theorem flowLimit_of_regularity
               letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) := sourceDomSmooth (I := I) Φ₀ k
               letI : SigmaCompactSpace (SourceDomain (I := I) Φ₀ k) :=
                 sourceDomSigmaOf (I := I) Φ₀ k (hsrc k)
-              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ₀ hsrc htgt k s)
-                (sourceMetric (I := I) Φ₀ hsrc htgt k t)
+              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ₀ k s)
+                (sourceMetric (I := I) Φ₀ k t)
                 (sourceMetricRestriction (I := I) Φ₀ R k) y ≤ Lt * |s - t|)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
     (h0 : (0 : Real) ∈ Set.Icc β ψ)
@@ -1064,7 +1058,7 @@ theorem flowLimit_of_regularity
            letI : SigmaCompactSpace (SourceDomain (I := I) Φ₀ k) :=
              sourceDomSigmaOf (I := I) Φ₀ k (hsrc k)
            metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ₀ k K) 0
-             (sourceMetric (I := I) Φ₀ hsrc htgt k 0)
+             (sourceMetric (I := I) Φ₀ k 0)
              (sourceMetricRestriction (I := I) Φ₀ (k := k) mc.limit.metric)
              (sourceMetricRestriction (I := I) Φ₀ R k) < ε)) :
     letI : TopologicalSpace mc.limit.M := mc.limit.topology
@@ -1122,7 +1116,7 @@ theorem flowLimit_of_regularity
         (lt_of_lt_of_le one_pos hBmax1)))
       (hbound_of_equiv (I := I) (Φ := Φ₀) R hsrc htgt β ψ gRefT B Crel Bmax
         hBmax hCrel1 hequivT hrel)
-      (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc htgt β ψ hcovSource)
+      (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc β ψ hcovSource)
       co x v w htIcc).hasDerivAt hIcc
   have hsol : IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := mc.limit.M) X.D) :=
@@ -1140,7 +1134,7 @@ theorem flowLimit_of_regularity
       (lt_of_lt_of_le one_pos hBmax1)))
     (hbound_of_equiv (I := I) (Φ := Φ₀) R hsrc htgt β ψ gRefT B Crel Bmax
       hBmax hCrel1 hequivT hrel)
-    (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc htgt β ψ hcovSource)
+    (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc β ψ hcovSource)
     co hcarrier
   have map_cast {P Q : PointedRiemannianManifold (I := I)}
       {s : Nat → Nat} (h : P = Q) (maps : PointedCGHMaps (I := I) X Q s)

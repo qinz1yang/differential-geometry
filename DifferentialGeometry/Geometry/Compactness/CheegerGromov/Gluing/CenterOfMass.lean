@@ -89,7 +89,7 @@ theorem exists_center_of_mass_scale
                 (X.obj (L.φ n)).t2TangentBundle
               ∃ e : OpenPartialHomeomorph (E × E) (E × E),
                 IsNormalDiag (I := I) (X.obj (L.φ n))
-                    (hcomplete.complete (L.φ n)) (hconn (L.φ n))
+                    (hcomplete.complete (L.φ n))
                     x (q gamma) (δ gamma) e (c := d.chart (L.φ n) x) ∧
                   NormalDiagFence (I := I) (X.obj (L.φ n))
                     x (q gamma) e (c := d.chart (L.φ n) x) ∧
@@ -164,7 +164,7 @@ theorem has_live_chart_center_solution_of_cage
         (X.obj (L.φ k)).t2TangentBundle
       ∃ e : OpenPartialHomeomorph (E × E) (E × E),
         IsNormalDiag (I := I) (X.obj (L.φ k))
-            (hcomplete.complete (L.φ k)) (hconn (L.φ k))
+            (hcomplete.complete (L.φ k))
             x0 (q gamma) (δ gamma) e (c := d.chart (L.φ k) x0) ∧
           NormalDiagFence (I := I) (X.obj (L.φ k))
             x0 (q gamma) e (c := d.chart (L.φ k) x0) ∧
@@ -321,7 +321,7 @@ theorem exists_live_chart_center_solutions
                 let x0 := seqCenterD hd P L n (gamma.1 : Nat)
                 ∃ e : OpenPartialHomeomorph (E × E) (E × E),
                   IsNormalDiag (I := I) (X.obj (L.φ n))
-                      (hcomplete.complete (L.φ n)) (hconn (L.φ n))
+                      (hcomplete.complete (L.φ n))
                       x0 (q gamma) (δ gamma) e
                       (c := d.chart (L.φ n) x0) ∧
                     NormalDiagFence (I := I) (X.obj (L.φ n))
@@ -396,7 +396,7 @@ theorem strict_distance_convexity
     {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))

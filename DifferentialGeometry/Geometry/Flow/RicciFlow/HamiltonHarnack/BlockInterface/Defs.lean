@@ -63,7 +63,6 @@ def hamiltonCoordinateCurvature
     {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners Real E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M]
     {x : M}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (basis : Module.Basis Idx Real (TangentSpace I x))

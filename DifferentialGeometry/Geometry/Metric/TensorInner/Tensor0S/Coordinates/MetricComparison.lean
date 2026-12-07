@@ -104,7 +104,7 @@ theorem metricInverseInBasis_identity_of_orthonormal
     · intro h
       exact absurd (Finset.mem_univ j) h
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_diagonal_eq_sum
     (s : Nat) (μ : Idx -> Real)
     (A : Tensor0SSpace s I x)
@@ -129,7 +129,7 @@ theorem coordInner0S_diagonal_eq_sum
   · intro hnotmem
     exact False.elim (hnotmem (Finset.mem_univ I0))
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_eq_sum_sq
     (s : Nat) (A : Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
@@ -144,7 +144,7 @@ theorem coordInner0S_identity_eq_sum_sq
   rw [coordInner0S_diagonal_eq_sum (I := I) (x := x) s (fun _ : Idx => 1) A basis]
   simp
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_eq_sum
     (s : Nat) (A B : Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
@@ -300,7 +300,6 @@ theorem normSq0S_le_card_of_component_bound
 
 omit [FiniteDimensional Real E] in
 theorem normSq0S_le_card_of_orthonormal_component_bound
-    [IsManifold I 1 M]
     [Module.Finite Real E]
     (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -374,7 +373,7 @@ theorem normSq0S_three_identity_eq_sum
   intro d _
   rw [sum_fin_two_fun]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_diagonal_le_pow_identity
     (s : Nat) (μ : Idx -> Real) (C : Real)
     (hμ_nonneg : forall i : Idx, 0 <= μ i)
@@ -393,7 +392,7 @@ theorem coordInner0S_diagonal_le_pow_identity
     (prod_mu_le_pow (μ := μ) (C := C) hμ_nonneg hμ_le I0)
     (sq_nonneg _)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_le_pow_diagonal
     (s : Nat) (μ : Idx -> Real) (m : Real) (hm : 0 < m)
     (hμ_lb : forall i : Idx, m <= μ i)
@@ -436,7 +435,7 @@ theorem normSq0S_diag_le
     normSq0S_eq_coord (I := I) g x s basis (identityInvMetric (Idx := Idx)) hginv A]
   exact coordInner0S_diagonal_le_pow_identity (I := I) (x := x) s μ C hμ_nonneg hμ_le A basis
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_identity_le_pow_quad
     (s : Nat) (Q : Idx -> Idx -> Real) (C : Real) (hC : 0 < C)
     (hQsymm : forall i j : Idx, Q i j = Q j i)

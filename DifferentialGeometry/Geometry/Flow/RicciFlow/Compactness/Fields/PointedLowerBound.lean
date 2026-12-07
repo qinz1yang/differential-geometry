@@ -131,7 +131,6 @@ theorem exists_eventually_pointed_metric_extension_lower_bound
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
     (bf : BumpFamily (pointedCGHMapsOfManifold X P phi F))
     (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold X P phi F))
-    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold X P phi F))
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
         ∀ v : TangentSpace I x,
@@ -142,14 +141,14 @@ theorem exists_eventually_pointed_metric_extension_lower_bound
         ∀ t ∈ Icc (-T) 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
           c * P.metric.inner x v v ≤
             (gSeqExt (pointedCGHMapsOfManifold X P phi F)
-              P.metric bf hsrc htgt i t).inner x v v := by
+              P.metric bf hsrc i t).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro T hT
   obtain ⟨c, hc, hlow⟩ := exists_eventually_pointed_pullback_lower_bound_on_window
     X hphi F C hcanonical hlower T hT
   refine ⟨c, hc, fun K hK => ?_⟩
   have heq := eventually_gSeqExt_eq_pullback
-    (pointedCGHMapsOfManifold X P phi F) P.metric bf hsrc htgt K hK
+    (pointedCGHMapsOfManifold X P phi F) P.metric bf hsrc K hK
   filter_upwards [hlow K hK, heq] with i hi hGi
   obtain ⟨U, _hU, hKU, _hUsrc, hG⟩ := hGi
   intro t ht x hx v

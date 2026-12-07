@@ -45,7 +45,7 @@ theorem strict_distance_convexity
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete hconn x q δ ρ)
+    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
     (hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
     {ι : Type} [Fintype ι] (points : ι → (X.obj k).M)

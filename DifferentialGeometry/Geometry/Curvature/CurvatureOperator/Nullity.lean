@@ -43,7 +43,7 @@ private theorem tensor04_apply_basis_eq_zero_of_mem_curvatureOperatorImageAnnihi
   rw [curvatureOperatorEndomorphismAt_elementaryCovector_apply g x basis horth A] at happ
   exact neg_eq_zero.mp happ
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor04_apply_eq_zero_of_basis {Idx : Type*} (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (A : Tensor0SSpace 4 I x) (v w a b : TangentSpace I x)

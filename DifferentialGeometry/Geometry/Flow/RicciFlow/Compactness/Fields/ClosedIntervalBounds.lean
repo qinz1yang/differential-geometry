@@ -38,7 +38,7 @@ theorem source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
       letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
       letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
       MetricUniformEquivalentOn univ (sourceMetricRestriction Φ R k)
-        (sourceMetric Φ hsrc htgt k t) B)
+        (sourceMetric Φ k t) B)
     (hShiT : ∀ k,
       letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
       letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
@@ -56,9 +56,9 @@ theorem source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
     ∀ t, t ∈ Icc a b → ∀ x : SourceDomain Φ k, ∀ v w : TangentSpace I x,
       Real.sqrt ((sourceMetricRestriction Φ R k).inner x v v) ≤ Rv →
       Real.sqrt ((sourceMetricRestriction Φ R k).inner x w w) ≤ Rw →
-      HasDerivWithinAt (fun s => (sourceMetric Φ hsrc htgt k s).inner x v w)
-        (-2 * (sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t x (vec2 v w)) (Icc a b) t ∧
-      ‖-2 * (sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t x (vec2 v w)‖ ≤
+      HasDerivWithinAt (fun s => (sourceMetric Φ k s).inner x v w)
+        (-2 * (sourceFlow Φ k).ricciAt t x (vec2 v w)) (Icc a b) t ∧
+      ‖-2 * (sourceFlow Φ k).ricciAt t x (vec2 v w)‖ ≤
         2 * C * B * (Rv * Rw) := by
   let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
   let : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -71,16 +71,16 @@ theorem source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
   have hShi := sourceShi Φ hsrc htgt a b 0 C hShiT k 0 (le_refl 0) 0 t ht x (mem_univ x)
   constructor
   · exact metric_inner_hasDerivWithinAt_on_closed_interval
-      (sourceFlow Φ k (hsrc k) (htgt k)) hS hab hcarrier hregular ht x v w
+      (sourceFlow Φ k) hS hab hcarrier hregular ht x v w
   · have h := abs_ricci_pairing_le_of_metric_le (I := I)
-      ((sourceFlow Φ k (hsrc k) (htgt k)).base.metric t) (sourceMetricRestriction Φ R k)
+      ((sourceFlow Φ k).base.metric t) (sourceMetricRestriction Φ R k)
       x v w (zero_le_one.trans hEq.1) (fun u => (hEq.2 x (mem_univ x) u).2) hShi hv hw
-    have h' : |(sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t x (vec2 v w)| ≤
+    have h' : |(sourceFlow Φ k).ricciAt t x (vec2 v w)| ≤
         C * B * (Rv * Rw) := by
       simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
     rw [Real.norm_eq_abs, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
     calc
-      2 * |(sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t x (vec2 v w)| ≤
+      2 * |(sourceFlow Φ k).ricciAt t x (vec2 v w)| ≤
           2 * (C * B * (Rv * Rw)) := mul_le_mul_of_nonneg_left h' (by norm_num)
       _ = 2 * C * B * (Rv * Rw) := by ring
 

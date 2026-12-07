@@ -180,7 +180,6 @@ theorem exists_stage_pair
         (eInf : LiveSlot L inp.pack r →
           OpenPartialHomeomorph (E × E) (E × E)),
       (∀ alpha, HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-        (PointedRiemannianSeq.connected_subseq hconn index)
         (c alpha) (q alpha) (q alpha / 2)
         (deltaStage alpha) (deltaInf alpha) (e alpha) (eInf alpha)
         (chart := dphi.chart)) ∧
@@ -213,7 +212,6 @@ theorem exists_stage_pair
           (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
           (eInf : OpenPartialHomeomorph (E × E) (E × E)),
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           deltaStage deltaInf e eInf (chart := dphi.chart) ∧
         ∀ n, NormalDiagFence (I := I) (Xphi.obj n)

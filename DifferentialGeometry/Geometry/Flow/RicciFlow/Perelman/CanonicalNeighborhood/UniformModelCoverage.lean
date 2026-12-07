@@ -111,7 +111,7 @@ private theorem pinching_restrict_open
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
     {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {W : Set ℝ} {Phi : ℝ → ℝ} (hpin : PhiAlmostNonnegative S W Phi)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] :
+    (U : TopologicalSpace.Opens M) :
     PhiAlmostNonnegative (solutionOnRestrictOpen S U) W Phi := by
   apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt _ _ _ (by simp [ThreeSpace])).mpr
   have h := (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt _ _ _ (by simp [ThreeSpace])).mp hpin

@@ -97,6 +97,7 @@ theorem algebraicCurvatureIdentityQuadraticEval_scaleMetric
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_smul
     (a : Real) {x : M} {n : Nat}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)

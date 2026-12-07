@@ -503,14 +503,12 @@ theorem driftTerm_eq_zero_at_spatial_min
     (I := I) G t X hmin BoundarylessManifold.isInteriorPoint hf
 
 def laplacianNonnegativeAtSpatialMinFamily
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : MetricConnectionFamily (I := I) (M := M) Time) : Prop :=
   forall t : Time,
     LaplacianNonnegativeAtSpatialMin (I := I) (G.connection t) (G.metric t)
 
 theorem laplacian_nonnegative_at_spatial_min_family
     [I.Boundaryless]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : MetricConnectionFamily (I := I) (M := M) Time) :
     laplacianNonnegativeAtSpatialMinFamily (I := I) G := by
   intro t

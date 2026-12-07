@@ -97,7 +97,7 @@ private noncomputable def tensor02BilinForm
         fin_cases i <;> simp [m]
       simpa [h0, h1, smul_eq_mul] using h)
 
-omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 @[simp] private theorem tensor02BilinForm_apply
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -105,7 +105,7 @@ omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
     tensor02BilinForm (I := I) (M := M) A v w =
       A (fun i : Fin 2 => if i = 0 then v else w) := rfl
 
-omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 private theorem tensor02BilinForm_self
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)

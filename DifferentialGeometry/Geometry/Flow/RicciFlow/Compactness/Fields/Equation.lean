@@ -44,7 +44,7 @@ variable (Φ : PointedCGHMaps (I := I) X P subseq)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem sourceMetric_inner_pullback
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (hsrc : SourceIsSigmaCompact Φ)
     (k : Nat) (t : Real) (x : P.M)
     (hx : letI : TopologicalSpace P.M := P.topology; x ∈ Φ.source k)
     (v w : letI : TopologicalSpace P.M := P.topology
@@ -71,7 +71,7 @@ private theorem sourceMetric_inner_pullback
       sourceDomCharted (I := I) Φ k
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
       sourceDomSmooth (I := I) Φ k
-    (sourceMetric (I := I) Φ hsrc htgt k t).inner ⟨x, hx⟩ v w =
+    (sourceMetric (I := I) Φ k t).inner ⟨x, hx⟩ v w =
       ((X.term (subseq k)).S.family.metric t).inner (Φ.map k x)
         (mfderiv I I (Φ.map k) x v)
         (mfderiv I I (Φ.map k) x w) := by
@@ -103,8 +103,8 @@ private theorem sourceMetric_inner_pullback
   let D := SourceDomainMetricData.ofRestrictPullback (I := I)
     (Φ := Φ) (k := k) (hsrc k)
     (fun _ => sourceMetricRestriction (I := I) Φ P.metric k) (fun _ => P.metric)
-  have hmetric : (sourceMetric (I := I) Φ hsrc htgt k t) = D.pullbackMetric t := by
-    exact sourceFlow_metric_eq (I := I) Φ k (hsrc k) (htgt k)
+  have hmetric : (sourceMetric (I := I) Φ k t) = D.pullbackMetric t := by
+    exact sourceFlow_metric_eq (I := I) Φ k (hsrc k)
       (fun _ => sourceMetricRestriction (I := I) Φ P.metric k) (fun _ => P.metric) t
   have hpull := D.pullback_inner t xsrc
     (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w)
@@ -182,7 +182,7 @@ theorem gSeqExt_ricci
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (k : Nat) (t : Real) (x : P.M)
     (hx : letI : TopologicalSpace P.M := P.topology; x ∈ bf.grow k)
     (v w : letI : TopologicalSpace P.M := P.topology
@@ -199,8 +199,8 @@ theorem gSeqExt_ricci
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
       sourceDomSigmaOf (I := I) Φ k (hsrc k)
-    ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x v w =
-      ricciTensor (I := I) (sourceMetric (I := I) Φ hsrc htgt k t)
+    ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x v w =
+      ricciTensor (I := I) (sourceMetric (I := I) Φ k t)
         ⟨x, bf.grow_subset k hx⟩ v w := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -243,32 +243,32 @@ theorem gSeqExt_ricci
   let xsrc : SourceDomain (I := I) Φ k := ⟨x, bf.grow_subset k hx⟩
   have hxO : xsrc ∈ O := hgrowW hx
   have hres :
-      (sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O =
+      (sourceMetric (I := I) Φ k t).restrictOpen (I := I) O =
         (sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O := by
+          (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O := by
     apply smoothRiemannianMetric_eq_of_inner (I := I)
     funext y
     ext a b
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t)).inner
+      (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t)).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b)
     rw [resSource_inner (I := I) Φ k]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+      (gSeqExt (I := I) Φ R bf hsrc k t).inner
         (((y : SourceDomain (I := I) Φ k) : P.M))
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from b)
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
       ((y : SourceDomain (I := I) Φ k) : P.M)
       (y : SourceDomain (I := I) Φ k).2
       (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
@@ -276,10 +276,10 @@ theorem gSeqExt_ricci
     rw [hW1 _ y.2]
     simp
   have hricSource :
-      ricciTensor (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc
+      ricciTensor (I := I) (sourceMetric (I := I) Φ k t) xsrc
           (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w) =
         ricciTensor (I := I)
-          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
           xsrc (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w) := by
     let xO : O := ⟨xsrc, hxO⟩
     let vO : TangentSpace I xO := show E from v
@@ -290,19 +290,19 @@ theorem gSeqExt_ricci
     have hwO : mfderiv I I (Subtype.val : O → SourceDomain (I := I) Φ k) xO wO =
         (show TangentSpace I xsrc from w) := by
       rw [mfderiv_subtype_val_apply]
-    change ricciTensor (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc
+    change ricciTensor (I := I) (sourceMetric (I := I) Φ k t) xsrc
         (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w) =
       ricciTensor (I := I)
-        (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t)) xsrc
+        (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t)) xsrc
         (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w)
     calc
       _ = ricciTensor (I := I)
-          ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O)
+          ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O)
           xO vO wO := by
         rw [ricciTensor_restrictOpen, hvO, hwO]
       _ = ricciTensor (I := I)
           ((sourceMetricRestriction (I := I) Φ (k := k)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O)
+            (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O)
           xO vO wO := by rw [hres]
       _ = _ := by
         rw [ricciTensor_restrictOpen, hvO, hwO]
@@ -322,17 +322,17 @@ theorem gSeqExt_ricci
   have sourceT2Inst : T2Space ↥(sourceOpen (I := I) Φ k) := sourceT2
   have hricAmbient :
       ricciTensor (I := I)
-          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t)) xsrc
+          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t)) xsrc
           (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w) =
-        ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x v w := by
+        ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x v w := by
     have h :=
       DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen (I := I)
-        (gSeqExt (I := I) Φ R bf hsrc htgt k t) (sourceOpen (I := I) Φ k) xsrc
+        (gSeqExt (I := I) Φ R bf hsrc k t) (sourceOpen (I := I) Φ k) xsrc
         (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w)
     rw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply] at h
     exact h
-  change ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x v w =
-    ricciTensor (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc
+  change ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x v w =
+    ricciTensor (I := I) (sourceMetric (I := I) Φ k t) xsrc
       (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w)
   exact hricAmbient.symm.trans hricSource.symm
 
@@ -360,7 +360,7 @@ theorem gSeqExt_ricci_pullback
     letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
     letI : SigmaCompactSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).sigmaCompact
-    ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x v w =
+    ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x v w =
       ricciTensor (I := I) ((X.term (subseq k)).S.family.metric t) (Φ.map k x)
         (mfderiv I I (Φ.map k) x v) (mfderiv I I (Φ.map k) x w) := by
   classical
@@ -476,7 +476,7 @@ theorem gSeqExt_ricci_pullback
         exact (congrArg
           (fun f => (show E from mfderiv I I f xsrc z)) hfun).symm
       _ = _ := hleft z
-  rw [gSeqExt_ricci (I := I) Φ R bf hsrc htgt k t x hx v w]
+  rw [gSeqExt_ricci (I := I) Φ R bf hsrc k t x hx v w]
   change ricciTensor (I := I)
       (Diffeomorph.pullbackMetric (I := I)
         (((X.term (subseq k)).S.family.metric t).restrictOpen (I := I)
@@ -524,7 +524,7 @@ theorem gSeqExt_scalar
     letI : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
     letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
     letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
-    metricScalarAt (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x =
+    metricScalarAt (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x =
       (X.term (subseq k)).S.scalar t (Φ.map k x) := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -605,32 +605,32 @@ theorem gSeqExt_scalar
   let xsrc : SourceDomain (I := I) Φ k := ⟨x, bf.grow_subset k hx⟩
   have hxO : xsrc ∈ O := hgrowW hx
   have hres :
-      (sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O =
+      (sourceMetric (I := I) Φ k t).restrictOpen (I := I) O =
         (sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O := by
+          (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O := by
     apply smoothRiemannianMetric_eq_of_inner (I := I)
     funext y
     ext a b
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t)).inner
+      (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t)).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b)
     rw [resSource_inner (I := I) Φ k]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+      (gSeqExt (I := I) Φ R bf hsrc k t).inner
         (((y : SourceDomain (I := I) Φ k) : P.M))
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from b)
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
       ((y : SourceDomain (I := I) Φ k) : P.M)
       (y : SourceDomain (I := I) Φ k).2
       (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
@@ -638,13 +638,13 @@ theorem gSeqExt_scalar
     rw [hW1 _ y.2]
     simp
   have hscalarSource :
-      metricScalarAt (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc =
+      metricScalarAt (I := I) (sourceMetric (I := I) Φ k t) xsrc =
         metricScalarAt (I := I)
-          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t)) xsrc := by
+          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t)) xsrc := by
     rw [← metricScalarAt_restrictOpen (I := I)
-        (sourceMetric (I := I) Φ hsrc htgt k t) O ⟨xsrc, hxO⟩,
+        (sourceMetric (I := I) Φ k t) O ⟨xsrc, hxO⟩,
       ← metricScalarAt_restrictOpen (I := I)
-        (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+        (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
         O ⟨xsrc, hxO⟩,
       hres]
   let sourceTopInst : TopologicalSpace ↑(sourceOpen (I := I) Φ k) :=
@@ -665,13 +665,13 @@ theorem gSeqExt_scalar
     @metricScalarAt_restrictOpen E _ _ _ _ H _ I P.M
       P.topology P.charted P.smooth P.t2
       (by infer_instance) (by infer_instance)
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t) (sourceOpen (I := I) Φ k)
+      (gSeqExt (I := I) Φ R bf hsrc k t) (sourceOpen (I := I) Φ k)
       sourceT2 (by infer_instance) (by infer_instance) xsrc
   calc
-    metricScalarAt (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x =
-        metricScalarAt (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc :=
+    metricScalarAt (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x =
+        metricScalarAt (I := I) (sourceMetric (I := I) Φ k t) xsrc :=
       hscalarAmbient.symm.trans hscalarSource.symm
-    _ = (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).scalar t xsrc := rfl
+    _ = (sourceFlow (I := I) Φ k).scalar t xsrc := rfl
     _ = (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S
           (targetOpen (I := I) Φ k)).scalar t
           (sourceTargetDiff (I := I) Φ k xsrc) := by
@@ -707,8 +707,8 @@ theorem gSeqExt_ricNorm
     letI : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
     letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
     letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
-    normSq0S (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x 2
-        (metricRicci (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x) =
+    normSq0S (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x 2
+        (metricRicci (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x) =
       DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (X.term (subseq k)).S t (Φ.map k x) := by
   classical
@@ -800,32 +800,32 @@ theorem gSeqExt_ricNorm
   let xsrc : SourceDomain (I := I) Φ k := ⟨x, bf.grow_subset k hx⟩
   have hxO : xsrc ∈ O := hgrowW hx
   have hres :
-      (sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O =
+      (sourceMetric (I := I) Φ k t).restrictOpen (I := I) O =
         (sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O := by
+          (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O := by
     apply smoothRiemannianMetric_eq_of_inner (I := I)
     funext y
     ext a b
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t)).inner
+      (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t)).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b)
     rw [resSource_inner (I := I) Φ k]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+      (gSeqExt (I := I) Φ R bf hsrc k t).inner
         (((y : SourceDomain (I := I) Φ k) : P.M))
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from b)
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
       ((y : SourceDomain (I := I) Φ k) : P.M)
       (y : SourceDomain (I := I) Φ k).2
       (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
@@ -833,19 +833,19 @@ theorem gSeqExt_ricNorm
     rw [hW1 _ y.2]
     simp
   have hnormSource :
-      normSq0S (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc 2
-          (metricRicci (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc) =
+      normSq0S (I := I) (sourceMetric (I := I) Φ k t) xsrc 2
+          (metricRicci (I := I) (sourceMetric (I := I) Φ k t) xsrc) =
         normSq0S (I := I)
           (sourceMetricRestriction (I := I) Φ (k := k)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t)) xsrc 2
+            (gSeqExt (I := I) Φ R bf hsrc k t)) xsrc 2
           (metricRicci (I := I)
             (sourceMetricRestriction (I := I) Φ (k := k)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t)) xsrc) := by
+              (gSeqExt (I := I) Φ R bf hsrc k t)) xsrc) := by
     rw [← ricNorm_restrict (I := I)
-        (sourceMetric (I := I) Φ hsrc htgt k t) O ⟨xsrc, hxO⟩,
+        (sourceMetric (I := I) Φ k t) O ⟨xsrc, hxO⟩,
       ← ricNorm_restrict (I := I)
         (sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)) O ⟨xsrc, hxO⟩,
+          (gSeqExt (I := I) Φ R bf hsrc k t)) O ⟨xsrc, hxO⟩,
       hres]
   let sourceTopInst : TopologicalSpace ↑(sourceOpen (I := I) Φ k) :=
     sourceDomTop (I := I) Φ k
@@ -863,16 +863,16 @@ theorem gSeqExt_ricNorm
   have sourceT2Inst : T2Space ↑(sourceOpen (I := I) Φ k) := sourceT2
   have hnormAmbient :=
     ricNorm_restrict (E := E) (H := H) (I := I)
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t) (sourceOpen (I := I) Φ k)
+      (gSeqExt (I := I) Φ R bf hsrc k t) (sourceOpen (I := I) Φ k)
       xsrc
   calc
-    normSq0S (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x 2
-        (metricRicci (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x) =
-        normSq0S (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc 2
-          (metricRicci (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc) :=
+    normSq0S (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x 2
+        (metricRicci (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x) =
+        normSq0S (I := I) (sourceMetric (I := I) Φ k t) xsrc 2
+          (metricRicci (I := I) (sourceMetric (I := I) Φ k t) xsrc) :=
       hnormAmbient.symm.trans hnormSource.symm
     _ = DifferentialGeometry.RicciFlow.ricciNorm (I := I)
-          (sourceFlow (I := I) Φ k (hsrc k) (htgt k)) t xsrc := by
+          (sourceFlow (I := I) Φ k) t xsrc := by
       rfl
     _ = DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S
@@ -912,9 +912,9 @@ theorem gSeqExt_pde
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     HasDerivWithinAt
-      (fun s : Real => (gSeqExt (I := I) Φ R bf hsrc htgt k s).inner x v w)
+      (fun s : Real => (gSeqExt (I := I) Φ R bf hsrc k s).inner x v w)
       ((-2 : Real) * ricciTensor (I := I)
-        (gSeqExt (I := I) Φ R bf hsrc htgt k t) x v w)
+        (gSeqExt (I := I) Φ R bf hsrc k t) x v w)
       (Set.Icc β ψ) t := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -942,24 +942,24 @@ theorem gSeqExt_pde
   let wsrc : TangentSpace I xsrc := show E from w
   let τ : RealTimeInterval.RegularTime X.D := ⟨t, hwin ht⟩
   have hflow := metric_derivWithin_eq_neg_two_ricci (I := I)
-    (sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+    (sourceFlow (I := I) Φ k)
     (isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k)) τ xsrc vsrc wsrc
   have hflow' : HasDerivWithinAt
-      (fun s : Real => (sourceMetric (I := I) Φ hsrc htgt k s).inner xsrc vsrc wsrc)
+      (fun s : Real => (sourceMetric (I := I) Φ k s).inner xsrc vsrc wsrc)
       ((-2 : Real) * ricciTensor (I := I)
-        (sourceMetric (I := I) Φ hsrc htgt k t) xsrc vsrc wsrc)
+        (sourceMetric (I := I) Φ k t) xsrc vsrc wsrc)
       X.D.carrier t := by
     change HasDerivWithinAt
-      (fun s : Real => (sourceMetric (I := I) Φ hsrc htgt k s).inner xsrc vsrc wsrc)
+      (fun s : Real => (sourceMetric (I := I) Φ k s).inner xsrc vsrc wsrc)
       ((-2 : Real) * metricRicciAt (I := I)
-        (sourceMetric (I := I) Φ hsrc htgt k t) xsrc (vec2 (I := I) vsrc wsrc))
+        (sourceMetric (I := I) Φ k t) xsrc (vec2 (I := I) vsrc wsrc))
       X.D.carrier t at hflow
     exact hflow.congr_deriv (by rw [metricRicciAt_apply_eq_ricciTensor])
   have hcoeff : ∀ s : Real,
-      (gSeqExt (I := I) Φ R bf hsrc htgt k s).inner x v w =
-        (sourceMetric (I := I) Φ hsrc htgt k s).inner xsrc vsrc wsrc := by
+      (gSeqExt (I := I) Φ R bf hsrc k s).inner x v w =
+        (sourceMetric (I := I) Φ k s).inner xsrc vsrc wsrc := by
     intro s
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k s x xsrc.2 v w]
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k s x xsrc.2 v w]
     obtain ⟨W, _hWopen, hgrowW, hW1⟩ := bf.chi_one k
     rw [hW1 x (hgrowW hx)]
     simp only [one_smul, sub_self, zero_smul, add_zero]
@@ -968,12 +968,12 @@ theorem gSeqExt_pde
   have hwindow : Set.Icc β ψ ⊆ X.D.carrier :=
     hwin.trans X.D.regular_subset
   have hder : HasDerivWithinAt
-      (fun s : Real => (gSeqExt (I := I) Φ R bf hsrc htgt k s).inner x v w)
+      (fun s : Real => (gSeqExt (I := I) Φ R bf hsrc k s).inner x v w)
       ((-2 : Real) * ricciTensor (I := I)
-        (sourceMetric (I := I) Φ hsrc htgt k t) xsrc vsrc wsrc)
+        (sourceMetric (I := I) Φ k t) xsrc vsrc wsrc)
       (Set.Icc β ψ) t :=
     hflow'.congr_mono (fun s _hs => hcoeff s) (hcoeff t) hwindow
-  have hric := gSeqExt_ricci (I := I) Φ R bf hsrc htgt k t x hx v w
+  have hric := gSeqExt_ricci (I := I) Φ R bf hsrc k t x hx v w
   exact hder.congr_deriv (congrArg (fun q : Real => (-2 : Real) * q) hric.symm)
 
 theorem FlowMetricConvergenceData.gInf_pde
@@ -1001,7 +1001,7 @@ theorem FlowMetricConvergenceData.gInf_pde
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -1010,8 +1010,8 @@ theorem FlowMetricConvergenceData.gInf_pde
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x : P.M)
     (v w : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -1033,7 +1033,7 @@ theorem FlowMetricConvergenceData.gInf_pde
   let : SigmaCompactSpace P.M := P.sigmaCompact
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover {x} isCompact_singleton
   let gTail : Nat → Real → SmoothRiemannianMetric I P.M := fun k s ↦
-    gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) s
+    gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) s
   have hxgrow : ∀ k : Nat, x ∈ bf.grow (co.φ (k + kgrow)) := by
     intro k
     have hkgrow_add : kgrow ≤ k + kgrow := by omega
@@ -1064,7 +1064,7 @@ theorem FlowMetricConvergenceData.gInf_pde
       lam * R.inner x ξ ξ ≤ (gTail k u).inner x ξ ξ := by
     intro k u hu ξ
     simpa only [lam, gTail] using
-      gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound
+      gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound
         (co.φ (k + kgrow)) u hu x ξ
   have hlowInf : ∀ u ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * R.inner x ξ ξ ≤ (co.gInf u).inner x ξ ξ := by
@@ -1122,9 +1122,9 @@ theorem FlowMetricConvergenceData.metric_convergence_at
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     {t : Real} (ht : t ∈ Set.Icc β ψ) (x : P.M)
     (v w : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -1159,7 +1159,7 @@ theorem FlowMetricConvergenceData.metric_convergence_at
   let : T2Space (TangentBundle I P.M) := P.t2TangentBundle
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover {x} isCompact_singleton
   let gTail : Nat → SmoothRiemannianMetric I P.M := fun k ↦
-    gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t
+    gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t
   have hxgrow : ∀ k : Nat, x ∈ bf.grow (co.φ (k + kgrow)) := by
     intro k
     have hkgrow_add : kgrow ≤ k + kgrow := by omega
@@ -1193,16 +1193,16 @@ theorem FlowMetricConvergenceData.metric_convergence_at
     hW1 x (hgrowW (hxgrow k))
   calc
     (gTail k).inner x v w =
-        (sourceMetric (I := I) Φ hsrc htgt (co.φ (k + kgrow)) t).inner
+        (sourceMetric (I := I) Φ (co.φ (k + kgrow)) t).inner
           ⟨x, hxsrc⟩ v w := by
-      rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt
+      rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc
         (co.φ (k + kgrow)) t x hxsrc v w, hχ]
       simp
     _ = ((X.term (subseq (co.φ (k + kgrow)))).S.family.metric t).inner
         (Φ.map (co.φ (k + kgrow)) x)
         (mfderiv I I (Φ.map (co.φ (k + kgrow))) x v)
         (mfderiv I I (Φ.map (co.φ (k + kgrow))) x w) :=
-      sourceMetric_inner_pullback (I := I) Φ hsrc htgt
+      sourceMetric_inner_pullback (I := I) Φ hsrc
         (co.φ (k + kgrow)) t x hxsrc v w
 
 theorem FlowMetricConvergenceData.scalar_convergence_at
@@ -1229,7 +1229,7 @@ theorem FlowMetricConvergenceData.scalar_convergence_at
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -1238,8 +1238,8 @@ theorem FlowMetricConvergenceData.scalar_convergence_at
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     {t : Real} (ht : t ∈ Set.Icc β ψ) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -1272,7 +1272,7 @@ theorem FlowMetricConvergenceData.scalar_convergence_at
   let : SigmaCompactSpace P.M := P.sigmaCompact
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover {x} isCompact_singleton
   let gTail : Nat → Real → SmoothRiemannianMetric I P.M := fun k s ↦
-    gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) s
+    gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) s
   have hxgrow : ∀ k : Nat, x ∈ bf.grow (co.φ (k + kgrow)) := by
     intro k
     have hkgrow_add : kgrow ≤ k + kgrow := by omega
@@ -1303,7 +1303,7 @@ theorem FlowMetricConvergenceData.scalar_convergence_at
       lam * R.inner x ξ ξ ≤ (gTail k u).inner x ξ ξ := by
     intro k u hu ξ
     simpa only [lam, gTail] using
-      gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound
+      gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound
         (co.φ (k + kgrow)) u hu x ξ
   have hlowInf : ∀ u ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * R.inner x ξ ξ ≤ (co.gInf u).inner x ξ ξ := by
@@ -1386,7 +1386,7 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -1395,8 +1395,8 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     {t : Real} (ht : t ∈ Set.Icc β ψ) (x : P.M)
     (v w : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -1432,7 +1432,7 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
   let : SigmaCompactSpace P.M := P.sigmaCompact
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover {x} isCompact_singleton
   let gTail : Nat → Real → SmoothRiemannianMetric I P.M := fun k s ↦
-    gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) s
+    gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) s
   have hxgrow : ∀ k : Nat, x ∈ bf.grow (co.φ (k + kgrow)) := by
     intro k
     have hkgrow_add : kgrow ≤ k + kgrow := by omega
@@ -1463,7 +1463,7 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
       lam * R.inner x ξ ξ ≤ (gTail k u).inner x ξ ξ := by
     intro k u hu ξ
     simpa only [lam, gTail] using
-      gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound
+      gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound
         (co.φ (k + kgrow)) u hu x ξ
   have hlowInf : ∀ u ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * R.inner x ξ ξ ≤ (co.gInf u).inner x ξ ξ := by
@@ -1574,7 +1574,7 @@ theorem FlowMetricConvergenceData.ricNorm_convergence_at
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -1583,8 +1583,8 @@ theorem FlowMetricConvergenceData.ricNorm_convergence_at
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     {t : Real} (ht : t ∈ Set.Icc β ψ) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -1620,7 +1620,7 @@ theorem FlowMetricConvergenceData.ricNorm_convergence_at
   let : SigmaCompactSpace P.M := P.sigmaCompact
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover {x} isCompact_singleton
   let gTail : Nat → Real → SmoothRiemannianMetric I P.M := fun k s ↦
-    gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) s
+    gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) s
   have hxgrow : ∀ k : Nat, x ∈ bf.grow (co.φ (k + kgrow)) := by
     intro k
     have hkgrow_add : kgrow ≤ k + kgrow := by omega
@@ -1651,7 +1651,7 @@ theorem FlowMetricConvergenceData.ricNorm_convergence_at
       lam * R.inner x ξ ξ ≤ (gTail k u).inner x ξ ξ := by
     intro k u hu ξ
     simpa only [lam, gTail] using
-      gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound
+      gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound
         (co.φ (k + kgrow)) u hu x ξ
   have hlowInf : ∀ u ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * R.inner x ξ ξ ≤ (co.gInf u).inner x ξ ξ := by

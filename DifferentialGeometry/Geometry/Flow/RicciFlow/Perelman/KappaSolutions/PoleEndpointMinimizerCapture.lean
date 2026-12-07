@@ -72,8 +72,8 @@ namespace HalfLineMetricConvergenceData
 
 theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -177,8 +177,8 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_boun
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -209,17 +209,17 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_boun
   have hcarrier : Icc (-((1 : ℕ) : ℝ)) 0 ⊆ (Y).D.carrier := by
     intro t ht
     exact ht.2
-  have hG := FlowMetricConvergenceData.metric_cont (Φ := Phi) hcarrier coW
+  have hG := FlowMetricConvergenceData.metric_cont (htgt := htgt) (Φ := Phi) hcarrier coW
   obtain ⟨D, hD, N, hdist⟩ :=
     FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
-      Phi R hR bf hsrc htgt coW hG hJ
+      Phi R hR bf hsrc coW hG hJ
   have hdistEv : ∀ᶠ k in atTop, ∀ y ∈ J,
       riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
         (q (phi (co.φ k))) (Phi.map (co.φ k) y) ≤ ENNReal.ofReal D := by
     filter_upwards [eventually_ge_atTop N] with k hk
     exact hdist k hk 0 (by norm_num)
   obtain ⟨V, _hV, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p hJ
         (zero_lt_one.trans hδ) hbase
   exact exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval

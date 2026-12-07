@@ -66,13 +66,13 @@ section ManifoldLieDeriv
 variable {s : ℕ}
 
 abbrev Tensor0SBundle (s : ℕ) (I : ModelWithCorners 𝕜 E H) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] :=
+    [TopologicalSpace M] [ChartedSpace H M] :=
   TotalSpace (Tensor0SModel (𝕜 := 𝕜) (E := E) s) (fun x : M => Tensor0SSpace s I x)
 
 noncomputable def mpullbackTensor0S
     {H' : Type*} [TopologicalSpace H'] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {I' : ModelWithCorners 𝕜 E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M]
+    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
     (f : M → M')
     (α : (x : M') → ContinuousMultilinearMap 𝕜 (fun _ : Fin s => TangentSpace I' x) 𝕜)
     (x : M) :
@@ -84,7 +84,7 @@ noncomputable def mpullbackTensor0S
 noncomputable def mpullbackWithinTensor0S
     {H' : Type*} [TopologicalSpace H'] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {I' : ModelWithCorners 𝕜 E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M]
+    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
     (f : M → M') (t : Set M)
     (α : (x : M') → ContinuousMultilinearMap 𝕜 (fun _ : Fin s => TangentSpace I' x) 𝕜)
     (x : M) :

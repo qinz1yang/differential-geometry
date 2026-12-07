@@ -98,6 +98,7 @@ private def nablaRicTraceSlots : Equiv.Perm (Fin 5) where
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
   [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem normSq0S_le_of_nablaRicTraceAt
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {y : M}
@@ -198,6 +199,7 @@ def koszulRicciCovector {y : M}
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 @[simp] theorem koszulRicciCovector_apply {y : M}
     (NRy : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y)
     (u w v : TangentSpace I y) :

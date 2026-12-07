@@ -35,7 +35,7 @@ structure HalfLineMetricConvergenceData
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ) where
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) where
   φ : Nat → Nat
   strictMono : StrictMono φ
   gInf : letI : TopologicalSpace P.M := P.topology
@@ -43,29 +43,29 @@ structure HalfLineMetricConvergenceData
     letI : IsManifold I ∞ P.M := P.smooth
     Real → SmoothRiemannianMetric I P.M
   convergenceOn : ∀ n : Nat,
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt φ gInf (-(n : Real)) 0
+    BumpMetricConvergence (I := I) Φ R bf hsrc φ gInf (-(n : Real)) 0
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem nonempty_halfLineMetricConvergenceData
     {R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     (hrefine : ∀ n : Nat, ∀ ρ : Nat → Nat, StrictMono ρ →
       ∃ τ : Nat → Nat, StrictMono τ ∧
         ∃ gN : letI : TopologicalSpace P.M := P.topology
           letI : ChartedSpace H P.M := P.charted
           letI : IsManifold I ∞ P.M := P.smooth
           Real → SmoothRiemannianMetric I P.M,
-          BumpMetricConvergence (I := I) Φ R bf hsrc htgt (ρ ∘ τ) gN (-(n : Real)) 0) :
-    Nonempty (HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt) := by
+          BumpMetricConvergence (I := I) Φ R bf hsrc (ρ ∘ τ) gN (-(n : Real)) 0) :
+    Nonempty (HalfLineMetricConvergenceData (I := I) Φ R bf hsrc) := by
   classical
   let Pwin : Nat → (Nat → Nat) → Prop := fun n ρ =>
     ∃ gN : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M,
-      BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gN (-(n : Real)) 0
+      BumpMetricConvergence (I := I) Φ R bf hsrc ρ gN (-(n : Real)) 0
   obtain ⟨φ, hφ, hPφ⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall Pwin
     (fun n ρ hρ => by
       obtain ⟨τ, hτ, gN, hgN⟩ := hrefine n ρ hρ
@@ -139,10 +139,10 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 def HalfLineMetricConvergenceData.compSubseq
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (psi : ℕ → ℕ) (hpsi : StrictMono psi) :
-    HalfLineMetricConvergenceData Phi R bf hsrc htgt where
+    HalfLineMetricConvergenceData Phi R bf hsrc where
   φ := co.φ ∘ psi
   strictMono := co.strictMono.comp hpsi
   gInf := co.gInf

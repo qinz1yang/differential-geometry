@@ -73,7 +73,6 @@ theorem exists_live_diag
         fun alpha k ↦ seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)
       ∀ alpha,
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (qStage alpha) (qInf alpha)
           (deltaStage alpha) (deltaInf alpha) (e alpha) (eInf alpha) := by
   classical
@@ -90,7 +89,6 @@ theorem exists_live_diag
           (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
           (eInf : OpenPartialHomeomorph (E × E) (E × E)),
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) qStage qInf deltaStage deltaInf e eInf := by
     intro alpha
     have hc : ∀ k,
@@ -193,7 +191,6 @@ theorem exists_slot_diag
         fun alpha n => seqCenterD inp.decay P L (psi n) (alpha.1 : Nat)
       ∀ alpha,
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           (deltaStage alpha) (deltaInf alpha) (e alpha) (eInf alpha) ∧
         ∀ n, NormalDiagFence (I := I) (Xpsi.obj n) (c alpha n)
@@ -210,7 +207,6 @@ theorem exists_slot_diag
           (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
           (eInf : OpenPartialHomeomorph (E × E) (E × E)),
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           deltaStage deltaInf e eInf ∧
         ∀ n, NormalDiagFence (I := I) (Xpsi.obj n) (c alpha n)
@@ -282,7 +278,7 @@ theorem exists_diagonal_subsequence_of_eventually
             (normalPhaseK inp.normalBounds (2 * q alpha)) < 1 / 24)
     (hbranch : Filter.Eventually
       (fun n ↦ HasControlledLiveNormalBranches (I := I) P L inp.pack r n
-        hcomplete hconn aMin q δ) Filter.atTop)
+        hcomplete aMin q δ) Filter.atTop)
     (Q : Nat → Prop) (hQ : Filter.Eventually Q Filter.atTop) :
     ∃ (psi : Nat → Nat) (hpsi : StrictMono psi)
         (gInf : LiveSlot L inp.pack r →
@@ -313,14 +309,13 @@ theorem exists_diagonal_subsequence_of_eventually
             gInf alpha z v v ≤ 2 * ‖v‖ ^ 2) ∧
       let Lpsi := L.subseq hpsi
       (∀ n, HasControlledLiveNormalBranches (I := I) P Lpsi inp.pack r n
-        hcomplete hconn aMin q δ) ∧
+        hcomplete aMin q δ) ∧
       let index : Nat → Nat := fun n ↦ L.φ (psi n)
       let Xpsi : PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
       let c : LiveSlot L inp.pack r → ∀ n : Nat, (Xpsi.obj n).M :=
         fun alpha n ↦ seqCenterD inp.decay P Lpsi n (alpha.1 : Nat)
       ∀ alpha,
         HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           (δ alpha) (deltaInf alpha) (e alpha) (eInf alpha)
           (chart := c2RadiusNormalChartFamily (I := I) Xpsi) ∧
@@ -343,12 +338,12 @@ theorem exists_diagonal_subsequence_of_eventually
   let Lpsi := L.subseq hpsi
   have hbranchAll : ∀ n,
       HasControlledLiveNormalBranches (I := I) P Lpsi inp.pack r n
-        hcomplete hconn aMin q δ := by
+        hcomplete aMin q δ := by
     intro n
     have hn := (hN (shift n) (by simp only [shift]; omega)).1
     with_unfolding_all
       change HasControlledLiveNormalBranches (I := I) P L inp.pack r (psi n)
-        hcomplete hconn aMin q δ
+        hcomplete aMin q δ
     simpa only [psi, Function.comp_apply] using hn
   have hQAll : ∀ n, Q (psi n) := by
     intro n
@@ -356,7 +351,7 @@ theorem exists_diagonal_subsequence_of_eventually
   have hselected : ∀ (alpha : LiveSlot L inp.pack r) n,
       ∃ e : OpenPartialHomeomorph (E × E) (E × E),
         IsNormalDiag (I := I) (X.obj (L.φ (psi n)))
-          (hcomplete.complete (L.φ (psi n))) (hconn (L.φ (psi n)))
+          (hcomplete.complete (L.φ (psi n)))
           (seqCenterD inp.decay P Lpsi n (alpha.1 : Nat))
           (q alpha) (δ alpha) e
           (c := c2RadiusNormalBallChart (I := I) (X.obj (L.φ (psi n)))
@@ -404,7 +399,6 @@ theorem exists_diagonal_subsequence_of_eventually
       let c : ∀ n : Nat, (Xpsi.obj n).M :=
         fun n ↦ seqCenterD inp.decay P Lpsi n (alpha.1 : Nat)
       HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-        (PointedRiemannianSeq.connected_subseq hconn index)
         c (q alpha) (q alpha / 2) (δ alpha) (deltaInf alpha)
         (e alpha) (eInf alpha)
         (chart := c2RadiusNormalChartFamily (I := I) Xpsi) := by

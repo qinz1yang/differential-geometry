@@ -32,14 +32,14 @@ theorem StaticTerminalLimit.exists_bumpMetricConvergence_on_window
     let Y := L.windowSequence (hw.le.trans hwd.le)
     let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
     ∃ (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-      (htgt : TargetIsSigmaCompact Phi) (rho : ℕ → ℕ), StrictMono rho ∧
+      (_ : TargetIsSigmaCompact Phi) (rho : ℕ → ℕ), StrictMono rho ∧
       ∃ gInf : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
-        BumpMetricConvergence Phi L.space.metric bf hsrc htgt rho gInf (-width) 0 := by
+        BumpMetricConvergence Phi L.space.metric bf hsrc rho gInf (-width) 0 := by
   classical
   let Y := L.windowSequence (hw.le.trans hwd.le)
   let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
   obtain ⟨bf, hsrc, htgt, hG, hind⟩ := L.exists_metric_extensions_on_window hw hwd
-  let G := gSeqExt Phi L.space.metric bf hsrc htgt
+  let G := gSeqExt Phi L.space.metric bf hsrc
   obtain ⟨rho, hrho, gInf, hconv⟩ :=
     exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual_pointwise_lower
       (neg_nonpos.mpr hw.le) L.space.metric G hind

@@ -55,10 +55,10 @@ theorem pointed_srcMetric_inner_eq_pullback
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X P phi)
-    (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (hsrc : SourceIsSigmaCompact Phi)
     (i : ℕ) (t : ℝ) (x : P.M) (hx : x ∈ Phi.source i)
     (v w : TangentSpace I x) :
-    (sourceMetric Phi hsrc htgt i t).inner ⟨x, hx⟩ v w =
+    (sourceMetric Phi i t).inner ⟨x, hx⟩ v w =
       ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   let : TopologicalSpace (SourceDomain Phi i) := sourceDomTop Phi i
@@ -68,8 +68,8 @@ theorem pointed_srcMetric_inner_eq_pullback
   let : SigmaCompactSpace (SourceDomain Phi i) := sourceDomSigmaOf Phi i (hsrc i)
   let d := SourceDomainMetricData.ofRestrictPullback (I := I) (Φ := Phi) (k := i)
     (hsrc i) (fun _ => sourceMetricRestriction Phi P.metric i) (fun _ => P.metric)
-  have hmetric : sourceMetric Phi hsrc htgt i t = d.pullbackMetric t :=
-    sourceFlow_metric_eq Phi i (hsrc i) (htgt i)
+  have hmetric : sourceMetric Phi i t = d.pullbackMetric t :=
+    sourceFlow_metric_eq Phi i (hsrc i)
       (fun _ => sourceMetricRestriction Phi P.metric i) (fun _ => P.metric) t
   have hval : MDifferentiableAt I I
       (fun y : SourceDomain Phi i => (y : P.M)) ⟨x, hx⟩ :=
@@ -107,7 +107,7 @@ theorem exists_pointed_pullback_metric_extensions
   have htgt : TargetIsSigmaCompact Phi := fun i =>
     DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Phi.target_open i)
   obtain ⟨bf⟩ := nonempty_bumpFamily Phi
-  refine ⟨gSeqExt Phi P.metric bf hsrc htgt, ?_⟩
+  refine ⟨gSeqExt Phi P.metric bf hsrc, ?_⟩
   intro K hK
   obtain ⟨N, hN⟩ := bf.grow_cover K hK
   filter_upwards [Filter.eventually_ge_atTop N] with i hi
@@ -116,9 +116,9 @@ theorem exists_pointed_pullback_metric_extensions
     fun x hx => ⟨hgrow (hN i hi hx), bf.grow_subset i (hN i hi hx)⟩,
     inter_subset_right, ?_⟩
   intro t x hx v w
-  have heq := gSeqExt_inner_of_mem Phi P.metric bf hsrc htgt i t x hx.2 v w
+  have heq := gSeqExt_inner_of_mem Phi P.metric bf hsrc i t x hx.2 v w
   rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
-  exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
+  exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc i t x hx.2 v w)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -153,11 +153,11 @@ theorem eventually_gSeqExt_eq_pullback
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X P phi)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi) :
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) :
     ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (gSeqExt Phi R bf hsrc htgt i t).inner x v w =
+          (gSeqExt Phi R bf hsrc i t).inner x v w =
             ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
               (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   intro K hK
@@ -168,9 +168,9 @@ theorem eventually_gSeqExt_eq_pullback
     fun x hx => ⟨hgrow (hN i hi hx), bf.grow_subset i (hN i hi hx)⟩,
     inter_subset_right, ?_⟩
   intro t x hx v w
-  have heq := gSeqExt_inner_of_mem Phi R bf hsrc htgt i t x hx.2 v w
+  have heq := gSeqExt_inner_of_mem Phi R bf hsrc i t x hx.2 v w
   rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
-  exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
+  exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc i t x hx.2 v w)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

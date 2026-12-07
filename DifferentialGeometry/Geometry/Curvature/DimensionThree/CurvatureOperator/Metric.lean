@@ -29,7 +29,7 @@ noncomputable def tensor04CurvatureOperatorMatrixAt {x : M}
       (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
       (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1)
 
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 @[simp] theorem tensor04CurvatureOperatorMatrixAt_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : Tensor04At (I := I) (M := M) x) (i j : Fin 3) :
@@ -39,7 +39,7 @@ omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] in
         (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
   rfl
 
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor04CurvatureOperatorMatrixAt_eq_curvatureOperatorMatrixAt {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -48,7 +48,7 @@ theorem tensor04CurvatureOperatorMatrixAt_eq_curvatureOperatorMatrixAt {x : M}
       curvatureOperatorMatrixAt (I := I) x basis A := by
   rfl
 
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor04CurvatureOperatorMatrixAt_sub {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A B : Tensor04At (I := I) (M := M) x) :

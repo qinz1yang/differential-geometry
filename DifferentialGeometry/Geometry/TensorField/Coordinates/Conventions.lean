@@ -117,7 +117,7 @@ theorem component13_apply
     · simp [h1]
     · simp [h0, h1]
 
-omit [CompleteSpace K] [FiniteDimensional K E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace K] [FiniteDimensional K E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component02_apply
     (A : Tensor0SSpace 2 I x) (i j : Idx) :
     component0S (I := I) basis A
@@ -128,7 +128,7 @@ theorem component02_apply
   funext q
   by_cases h0 : q = 0 <;> simp [h0]
 
-omit [CompleteSpace K] [FiniteDimensional K E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace K] [FiniteDimensional K E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component04_apply
     (A : Tensor0SSpace 4 I x) (i j k l : Idx) :
     component0S (I := I) basis A

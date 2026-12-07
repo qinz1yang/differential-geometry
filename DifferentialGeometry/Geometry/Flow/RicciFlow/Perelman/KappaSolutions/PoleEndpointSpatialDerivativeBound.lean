@@ -48,8 +48,8 @@ theorem exists_eventually_norm_fderiv_poleEndpoint_redLength_chart_le
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -63,7 +63,7 @@ theorem exists_eventually_norm_fderiv_poleEndpoint_redLength_chart_le
           (Phi.map (co.φ k) ((extChartAt I x).symm z.1)) z.2) (v, t)).comp
             (ContinuousLinearMap.inl ℝ E ℝ)‖ ≤ B := by
   obtain ⟨C, Dt, hC, _hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   obtain ⟨N, hN⟩ := eventually_atTop.mp hmodulus
@@ -98,8 +98,8 @@ theorem eventually_memLp_fderiv_poleEndpoint_redLength_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -115,7 +115,7 @@ theorem eventually_memLp_fderiv_poleEndpoint_redLength_chart
           (Phi.map (co.φ k) ((extChartAt I x).symm v.1)) v.2) z).comp
             (ContinuousLinearMap.inl ℝ E ℝ)) pExp (μ.restrict (K ×ˢ Icc a c)) := by
   obtain ⟨B, _hB, hbound⟩ :=
-    exists_eventually_norm_fderiv_poleEndpoint_redLength_chart_le
+    exists_eventually_norm_fderiv_poleEndpoint_redLength_chart_le (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
       x hW hK hKW hWt hWJ
   filter_upwards [hbound] with k hk
@@ -183,8 +183,8 @@ theorem memLp_fderiv_poleEndpoint_redLength_limit_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -203,7 +203,7 @@ theorem memLp_fderiv_poleEndpoint_redLength_limit_chart
       (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
         (ContinuousLinearMap.inl ℝ E ℝ)) pExp (μ.restrict (K ×ˢ Icc a c)) := by
   obtain ⟨C, Dt, hC, _hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   have hlim : ∀ y ∈ J, ∀ w ∈ J, ∀ t ∈ Icc a c,

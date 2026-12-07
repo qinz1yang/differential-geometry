@@ -50,7 +50,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real}
     (cLow : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology
@@ -70,7 +70,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -79,8 +79,8 @@ theorem FlowMetricConvergenceData.ricciCont_window
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hkcont : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -89,7 +89,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
       ∀ (k : Nat) (x₀ : P.M) (i j : Fin (Module.finrank Real E)),
         ContinuousOn
           (fun q : Real × P.M =>
-            chartRicciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) q.1)
+            chartRicciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc (co.φ k) q.1)
               x₀ i j (extChartAt I x₀ q.2))
           (Set.Icc β ψ ×ˢ
             (chartLeviCivitaGoodSet (I := I) x₀ ∩ bf.grow (co.φ k)))) :
@@ -114,9 +114,9 @@ theorem FlowMetricConvergenceData.ricciCont_window
     exact lt_min hcLow one_pos
   have hlowSeqAll : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
       ∀ (x : P.M) (v : TangentSpace I x),
-        lam * R.inner x v v ≤ (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner x v v := by
+        lam * R.inner x v v ≤ (gSeqExt (I := I) Φ R bf hsrc k t).inner x v v := by
     intro k t ht x v
-    exact gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound k t ht x v
+    exact gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound k t ht x v
   have hlowInfAll : ∀ (t : Real), t ∈ Set.Icc β ψ →
       ∀ (x : P.M) (v : TangentSpace I x),
         lam * R.inner x v v ≤ (co.gInf t).inner x v v :=
@@ -154,7 +154,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
         exact (hKcgood hy).1.1
       have hbddSeq : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ a : Nat, a ≤ 2 →
           metricCovDerivNorm (I := I) a
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) R y ≤ B0 := by
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) R y ≤ B0 := by
         intro k t ht y hy a ha
         have hgrow : Kc ⊆ bf.grow (co.φ (k + kgrow)) :=
           hkgrow _ (le_trans (Nat.le_add_left kgrow k) (co.strictMono.id_le (k + kgrow)))
@@ -164,7 +164,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
       have hconv : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
           ∀ t ∈ Set.Icc β ψ,
             metricDerivNormSupOn (I := I) Kc 2
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) (co.gInf t) R < ε := by
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf t) R < ε := by
         intro ε hε
         obtain ⟨k0, hk0⟩ := co.convergence Kc hKcc 2 ε hε
         refine ⟨k0, fun k hk t ht => hk0 (k + kgrow) ?_ t ht⟩
@@ -174,20 +174,20 @@ theorem FlowMetricConvergenceData.ricciCont_window
           metricCovDerivNorm (I := I) a (co.gInf t) R y ≤ B0 := by
         intro t ht y hy a ha
         have hdiff : metricDerivNorm (I := I) a (co.gInf t)
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y < 1 := by
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y < 1 := by
           rw [metricDerivNorm_symm (I := I) a (co.gInf t)
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y]
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y]
           exact (derivNorm_le_sup (I := I) hKcc ha
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) (co.gInf t) R hy).trans_lt
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) (co.gInf t) R hy).trans_lt
               (hkconv kconv le_rfl t ht)
         have htri := covNorm_le_add (I := I) a (co.gInf t)
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y
         calc
           metricCovDerivNorm (I := I) a (co.gInf t) R y
               ≤ metricCovDerivNorm (I := I) a
-                  (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y +
+                  (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y +
                 metricDerivNorm (I := I) a (co.gInf t)
-                  (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y := htri
+                  (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y := htri
           _ ≤ Cmax + 1 := add_le_add
             ((hC a ha _ t ht y (hkgrow _
               (le_trans (Nat.le_add_left kgrow kconv) (co.strictMono.id_le (kconv + kgrow))) hy)).trans
@@ -195,7 +195,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
           _ ≤ B0 := le_max_right _ _
       have hlowSeq : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ ξ : TangentSpace I y,
           lam * R.inner y ξ ξ ≤
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t).inner y ξ ξ :=
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t).inner y ξ ξ :=
         fun k t ht y _ ξ => hlowSeqAll (co.φ (k + kgrow)) t ht y ξ
       have hlowInf : ∀ (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ ξ : TangentSpace I y,
           lam * R.inner y ξ ξ ≤ (co.gInf t).inner y ξ ξ :=
@@ -203,7 +203,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
       have hkcontK : ∀ k : Nat, ContinuousOn
           (fun q : Real × P.M =>
             chartRicciTensor (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) q.1) x₀ i j
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) q.1) x₀ i j
               (extChartAt I x₀ q.2))
           (Set.Icc β ψ ×ˢ Kc) := by
         intro k
@@ -212,7 +212,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
         exact ⟨hKcgood hy,
           hkgrow _ (le_trans (Nat.le_add_left kgrow k) (co.strictMono.id_le (k + kgrow))) hy⟩
       exact chartRicciLim_contOn (I := I) R x₀ hKcc hKchart
-        (fun k t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) (co.gInf)
+        (fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf)
         β ψ lam B0 hlam hlowSeq hlowInf hbddSeq hbddInf hconv i j hkcontK
   choose Kc hKcc hKcn hKcgood hKch using hric
   apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
@@ -245,7 +245,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.carrier)
     (cLow : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology
@@ -265,7 +265,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -274,8 +274,8 @@ theorem FlowMetricConvergenceData.rm04Cont_window
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hkcont : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -284,7 +284,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
       ∀ (k : Nat) (x₀ : P.M) (i j k' l : Fin (Module.finrank Real E)),
         ContinuousOn
           (fun q : Real × P.M =>
-            chartRiemannTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) q.1)
+            chartRiemannTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc (co.φ k) q.1)
               x₀ i j k' l (extChartAt I x₀ q.2))
           (Set.Icc β ψ ×ˢ
             (chartLeviCivitaGoodSet (I := I) x₀ ∩ bf.grow (co.φ k)))) :
@@ -309,9 +309,9 @@ theorem FlowMetricConvergenceData.rm04Cont_window
     exact lt_min hcLow one_pos
   have hlowSeqAll : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
       ∀ (x : P.M) (v : TangentSpace I x),
-        lam * R.inner x v v ≤ (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner x v v := by
+        lam * R.inner x v v ≤ (gSeqExt (I := I) Φ R bf hsrc k t).inner x v v := by
     intro k t ht x v
-    exact gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound k t ht x v
+    exact gSeqExt_lower (I := I) Φ R bf hsrc cLow β ψ hcLow hbound k t ht x v
   have hlowInfAll : ∀ (t : Real), t ∈ Set.Icc β ψ →
       ∀ (x : P.M) (v : TangentSpace I x),
         lam * R.inner x v v ≤ (co.gInf t).inner x v v :=
@@ -357,7 +357,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
           exact (hKcgood hy).1.1
         have hbddSeq : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ a : Nat, a ≤ 2 →
             metricCovDerivNorm (I := I) a
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) R y ≤ B0 := by
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) R y ≤ B0 := by
           intro k t ht y hy a ha
           have hgrow : Kc ⊆ bf.grow (co.φ (k + kgrow)) :=
             hkgrow _ (le_trans (Nat.le_add_left kgrow k) (co.strictMono.id_le (k + kgrow)))
@@ -367,7 +367,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
         have hconv : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
             ∀ t ∈ Set.Icc β ψ,
               metricDerivNormSupOn (I := I) Kc 2
-                (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) (co.gInf t) R < ε := by
+                (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf t) R < ε := by
           intro ε hε
           obtain ⟨k0, hk0⟩ := co.convergence Kc hKcc 2 ε hε
           refine ⟨k0, fun k hk t ht => hk0 (k + kgrow) ?_ t ht⟩
@@ -377,20 +377,20 @@ theorem FlowMetricConvergenceData.rm04Cont_window
             metricCovDerivNorm (I := I) a (co.gInf t) R y ≤ B0 := by
           intro t ht y hy a ha
           have hdiff : metricDerivNorm (I := I) a (co.gInf t)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y < 1 := by
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y < 1 := by
             rw [metricDerivNorm_symm (I := I) a (co.gInf t)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y]
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y]
             exact (derivNorm_le_sup (I := I) hKcc ha
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) (co.gInf t) R hy).trans_lt
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) (co.gInf t) R hy).trans_lt
                 (hkconv kconv le_rfl t ht)
           have htri := covNorm_le_add (I := I) a (co.gInf t)
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y
           calc
             metricCovDerivNorm (I := I) a (co.gInf t) R y
                 ≤ metricCovDerivNorm (I := I) a
-                    (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y +
+                    (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y +
                   metricDerivNorm (I := I) a (co.gInf t)
-                    (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (kconv + kgrow)) t) R y := htri
+                    (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y := htri
             _ ≤ Cmax + 1 := add_le_add
               ((hC a ha _ t ht y (hkgrow _
                 (le_trans (Nat.le_add_left kgrow kconv)
@@ -399,7 +399,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
             _ ≤ B0 := le_max_right _ _
         have hlowSeq : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ ξ : TangentSpace I y,
             lam * R.inner y ξ ξ ≤
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t).inner y ξ ξ :=
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t).inner y ξ ξ :=
           fun k t ht y _ ξ => hlowSeqAll (co.φ (k + kgrow)) t ht y ξ
         have hlowInf : ∀ (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ ξ : TangentSpace I y,
             lam * R.inner y ξ ξ ≤ (co.gInf t).inner y ξ ξ :=
@@ -407,7 +407,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
         have hkcontK : ∀ k : Nat, ContinuousOn
             (fun q : Real × P.M =>
               chartRiemannTensor (I := I)
-                (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) q.1) x₀ i j k' l
+                (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) q.1) x₀ i j k' l
                 (extChartAt I x₀ q.2))
             (Set.Icc β ψ ×ˢ Kc) := by
           intro k
@@ -416,11 +416,11 @@ theorem FlowMetricConvergenceData.rm04Cont_window
           exact ⟨hKcgood hy,
             hkgrow _ (le_trans (Nat.le_add_left kgrow k) (co.strictMono.id_le (k + kgrow))) hy⟩
         exact chartRiemannLim_contOn (I := I) R x₀ hKcc hKchart
-          (fun k t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) (co.gInf)
+          (fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf)
           β ψ lam B0 hlam hlowSeq hlowInf hbddSeq hbddInf hconv i j k' l hkcontK
       · intro i j
         refine (chartGramLim_contOn (I := I)
-          (fun k t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) (co.gInf) R β ψ
+          (fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf) R β ψ
           (fun K hK ε hε => ?_) x₀ i j (fun k => ?_)).mono
           (Set.prod_mono Set.Subset.rfl hKcbase)
         · obtain ⟨k0, hk0⟩ := co.convergencePt K hK 0 ε hε

@@ -555,7 +555,7 @@ theorem HasSupportedCenterMapConvergence.cm_tail
         (2 / 3 : Real) * (q gamma : Real))
     (hbranch : ∀ᶠ n in Filter.atTop,
       HasControlledLiveNormalBranches (I := I) P (L.subseq hphi) inp.pack r n
-        hcomplete hconn aMin q δ)
+        hcomplete aMin q δ)
     (hscale : ∀ᶠ n in Filter.atTop,
       ∀ gamma : LiveSlot L inp.pack r,
         let Lphi := L.subseq hphi
@@ -812,7 +812,6 @@ theorem HasSupportedCenterMapConvergence.cm_tail
         hquarter hρ hρq hρmetric hρexp hrad hpq hptsFilled hcage
   let hcomplete' :=
     NetLimitData.sourceComplete (I := I) inp.decay P Lphi l hcomplete
-      (hconn (Lphi.φ l))
   have hcm : CenterOfMassConditions (I := I) Yl.metric (mu z) points join p rad := by
     exact centerAverage.inputOfFillSelf (I := I)
         (g := Yl.metric) (μ := mu) (points := stagePoints) (join := join)
@@ -843,7 +842,7 @@ theorem HasSupportedCenterMapConvergence.cm_tail
       letI : T2Space (TangentBundle I (X.obj (Lphi.φ l)).M) :=
         (X.obj (Lphi.φ l)).t2TangentBundle
       HasControlledNormalBranch (I := I) (X.obj (Lphi.φ l))
-          (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l)) xGamma
+          (hcomplete.complete (Lphi.φ l)) xGamma
           (q gamma) (δ gamma) rhoGamma ∧
         rhoGamma ≤ inp.normalBounds.radius (Lphi.φ l) xGamma ∧
         rhoGamma / 2 ≤ metricCoerciveExpRadius
@@ -1817,7 +1816,6 @@ theorem cm_tail
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (δ gamma) e
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))
@@ -2180,7 +2178,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
         (2 / 3 : Real) * (q gamma : Real))
     (hbranch : ∀ᶠ n in Filter.atTop,
       HasControlledLiveNormalBranches (I := I) P (L.subseq hphi) inp.pack r n
-        hcomplete hconn aMin q δ)
+        hcomplete aMin q δ)
     (hscale : ∀ᶠ n in Filter.atTop,
       ∀ gamma : LiveSlot L inp.pack r,
         let Lphi := L.subseq hphi
@@ -2204,7 +2202,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
     (hdiag :
       let Lphi := L.subseq hphi
       ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (δ alpha) (e n))
     (hfence :
@@ -2299,7 +2297,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
       (normal_enorm (I := I) Yl) x0
       (c2RadiusNormalBallChart (I := I) Yl x0)
       (IsNormalDiag.toBranch (I := I) Yl
-        (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l))
+        (hcomplete.complete (Lphi.φ l))
         x0 hqSel heSel) zc (mu z, xi) := by
     with_unfolding_all exact hsol
   let chartSel := c2RadiusNormalBallChart (I := I) Yl x0
@@ -2327,14 +2325,14 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
       x0 hqSel heSel hfSel zc (mu z) xi htgtSel).mp hsolSel.2.2.2.1
   have hzcBall := hsolSel.1
   have heCanon : IsNormalDiag (I := I) Yl
-      (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l)) x0
+      (hcomplete.complete (Lphi.φ l)) x0
       (q alpha) (δ alpha) (e l) := by
     simpa only [Lphi, Yl, x0] using hdiag l
   have hfCanon : NormalDiagFence (I := I) Yl x0 (q alpha) (e l) := by
     simpa only [Lphi, Yl, x0] using hfence l
   have heq : e l ≈ eSel :=
     IsNormalDiag.eqOnSource (I := I) Yl
-      (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l)) x0
+      (hcomplete.complete (Lphi.φ l)) x0
       heCanon hfCanon heSel hfSel
   have hcanonXiZero : invVelocitySum (e l) (mu z) xi zc = 0 := by
     calc
@@ -2923,7 +2921,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_tail
     (hC1q : ∀ gamma : LiveSlot L inp.pack r,
       C1 gamma ⊆ Metric.ball 0 ((q gamma : Real) / 2))
     (hbranch : ∀ n, HasControlledLiveNormalBranches (I := I) P (L.subseq hphi)
-      inp.pack r n hcomplete hconn aMin q δ)
+      inp.pack r n hcomplete aMin q δ)
     (hscale : ∀ n (gamma : LiveSlot L inp.pack r),
       let Lphi := L.subseq hphi
       let rho := aMin * inp.decay.mu (Lphi.rInf (gamma.1 : Nat) + 1)
@@ -2953,7 +2951,6 @@ theorem HasSupportedCenterMapConvergence.exists_stage_tail
       let c : LiveSlot L inp.pack r → ∀ n : Nat, (Xphi.obj n).M :=
         fun alpha n => seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
       ∀ alpha, HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-        (PointedRiemannianSeq.connected_subseq hconn index)
         (c alpha) (q alpha) (q alpha / 2) (δ alpha) (deltaInf alpha)
         (e alpha) (eInf alpha)
         (chart := c2RadiusNormalChartFamily (I := I) Xphi))
@@ -2997,7 +2994,7 @@ theorem HasSupportedCenterMapConvergence.exists_stage_tail
         (Phi3 alpha) := by
     intro alpha
     have hdiag : ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (δ alpha) (e alpha n) := by
       with_unfolding_all

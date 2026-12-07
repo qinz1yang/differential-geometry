@@ -94,20 +94,20 @@ theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
     {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (c : ℕ → ℝ) (hc : ∀ i, 0 < c i) (hctop : Tendsto c atTop (𝓝 1))
     (T : ℝ) (hT : 0 < T) (K : Set P.M) (hK : IsCompact K) (order : ℕ) :
     ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop, ∀ s ∈ Icc (-T) 0,
       metricDerivNormSupOn K order
-        (scaleMetric (c i) (hc i) (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i)))
+        (scaleMetric (c i) (hc i) (gSeqExt Phi R bf hsrc (co.φ i) (s / c i)))
         (co.gInf s) R < eps := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
   let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
   have hL : IsSolutionOn L := by
-    have hsol := co.isSolutionOn Phi hcarrier hregular
+    have hsol := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
     apply isSolutionOn_timeRestrict hsol
     · rw [hcarrier]; exact Subset.rfl
     · exact hregular
@@ -130,13 +130,13 @@ theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
   apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K order _ _ R
     (eps / 2) (by positivity) ?_) (by linarith)
   intro q hq x hx
-  have hseq : metricDerivNorm q (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i))
+  have hseq : metricDerivNorm q (gSeqExt Phi R bf hsrc (co.φ i) (s / c i))
       (co.gInf (s / c i)) R x < eps / 8 :=
     (derivNorm_le_sup hK hq _ _ _ hx).trans_lt (hN i hNi _ ht)
   have hrefx : metricDerivNorm q (scaleMetric (c i) (hc i) (co.gInf (s / c i)))
       (co.gInf s) R x < eps / 4 := (derivNorm_le_sup hK hq _ _ _ hx).trans_lt href
   have hh := metricDerivNorm_triangle q
-    (scaleMetric (c i) (hc i) (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i)))
+    (scaleMetric (c i) (hc i) (gSeqExt Phi R bf hsrc (co.φ i) (s / c i)))
     (scaleMetric (c i) (hc i) (co.gInf (s / c i))) (co.gInf s) R x
   rw [metricDerivNorm_scaleMetric_both_left] at hh
   have hmul := mul_le_mul_of_nonneg_left hseq.le (hc i).le

@@ -347,7 +347,7 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 private theorem eventually_exists_poleEndpoint_redLength_upper_support_laplacian_lt
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop, ∀ (p : F.M) (y : P.M), y ∈ K → ∀ s : ℝ, 0 < s →
@@ -363,9 +363,9 @@ private theorem eventually_exists_poleEndpoint_redLength_upper_support_laplacian
         ∃ f : P.M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V ∧
           f y = redLength ((U).term (phi k)).S 0 p (Phi.map k y) s ∧
           (∀ z ∈ V, redLength ((U).term (phi k)).S 0 p (Phi.map k z) s ≤ f z) ∧
-          laplacian (leviCivitaConnection (gSeqExt Phi R bf hsrc htgt k (1 - s)))
-            (gSeqExt Phi R bf hsrc htgt k (1 - s)) f y <
-              (1 / 2 : ℝ) * normGradSqFun (gSeqExt Phi R bf hsrc htgt k (1 - s))
+          laplacian (leviCivitaConnection (gSeqExt Phi R bf hsrc k (1 - s)))
+            (gSeqExt Phi R bf hsrc k (1 - s)) f y <
+              (1 / 2 : ℝ) * normGradSqFun (gSeqExt Phi R bf hsrc k (1 - s))
                 (fun z => redLength ((U).term (phi k)).S 0 p (Phi.map k z) s) y -
               (1 / 2 : ℝ) * ((U).term (phi k)).S.scalar (-s) (Phi.map k y) +
               ((Module.finrank ℝ E : ℝ) -
@@ -373,9 +373,9 @@ private theorem eventually_exists_poleEndpoint_redLength_upper_support_laplacian
               epsilon := by
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
-  filter_upwards [eventually_gSeqExt_eq_pullback Phi R bf hsrc htgt K hK,
-    eventually_laplacian_gSeqExt_comp_map Phi R bf hsrc htgt hK,
-    eventually_normGradSqFun_gSeqExt_eq_on_compact Phi R bf hsrc htgt hK]
+  filter_upwards [eventually_gSeqExt_eq_pullback Phi R bf hsrc K hK,
+    eventually_laplacian_gSeqExt_comp_map Phi R bf hsrc hK,
+    eventually_normGradSqFun_gSeqExt_eq_on_compact Phi R bf hsrc hK]
     with k hk hlap hgrad
   intro p y hy s hs B hB alpha halpha hstart hend hdiff epsilon hepsilon
   obtain ⟨W, hW, hKW, hWs, _⟩ := hk
@@ -452,7 +452,7 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 private theorem eventually_exists_poleEndpoint_redLength_chart_upper_contacts
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop, ∀ {κ : Type uκ} [Fintype κ], ∀ (p : F.M) (a : P.M) (z : E),
@@ -467,11 +467,11 @@ private theorem eventually_exists_poleEndpoint_redLength_chart_upper_contacts
         ((extChartAt I a).symm z) →
       ∀ (v : κ → E) (w : κ → ℝ),
       (∀ i j : Fin (Module.finrank ℝ E),
-        chartDensityOnE (gSeqExt Phi R bf hsrc htgt k (1 - s)) a z *
-          chartInvGramOnE (gSeqExt Phi R bf hsrc htgt k (1 - s)) a i j z =
+        chartDensityOnE (gSeqExt Phi R bf hsrc k (1 - s)) a z *
+          chartInvGramOnE (gSeqExt Phi R bf hsrc k (1 - s)) a i j z =
           ∑ l, w l * (chartModelBasis E).repr (v l) i * (chartModelBasis E).repr (v l) j) →
       ∀ epsilon : ℝ, 0 < epsilon →
-      let g := gSeqExt Phi R bf hsrc htgt k (1 - s)
+      let g := gSeqExt Phi R bf hsrc k (1 - s)
       let f := fun y => redLength ((U).term (phi k)).S 0 p (Phi.map k y) s
       let y := (extChartAt I a).symm z
       ∃ ψ : κ → ℝ → ℝ,
@@ -490,10 +490,10 @@ private theorem eventually_exists_poleEndpoint_redLength_chart_upper_contacts
                   iteratedFDeriv ℝ 1 (scalarOnE (I := I) a f) z
                     (fun _ => chartModelBasis E ij.2)) + epsilon := by
   filter_upwards [eventually_exists_poleEndpoint_redLength_upper_support_laplacian_lt
-    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt hb hg hK] with k hk
+    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc hb hg hK] with k hk
   intro κ _ p a z hz hyK s hs B hB alpha halpha hstart hend hdiff v w hC epsilon hepsilon
   dsimp only
-  let g := gSeqExt Phi R bf hsrc htgt k (1 - s)
+  let g := gSeqExt Phi R bf hsrc k (1 - s)
   let f := fun y => redLength ((U).term (phi k)).S 0 p (Phi.map k y) s
   let y := (extChartAt I a).symm z
   let rho := chartDensityOnE g a z
@@ -563,14 +563,14 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 private theorem eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M)
     (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
     {K : Set P.M} (hK : IsCompact K)
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt k (1 - s)
+        fun s => gSeqExt Phi R bf hsrc k (1 - s)
       let ell : ℝ → P.M → ℝ :=
         fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -606,7 +606,7 @@ private theorem eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
               fderiv ℝ (fun z => f (p.1, z)) p.2 (chartModelBasis E ij.2)) + ε := by
   classical
   filter_upwards [eventually_exists_poleEndpoint_redLength_chart_upper_contacts
-    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt hb hg hK] with k hk
+    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc hb hg hK] with k hk
   intro metric ell f B κ instκ J V hJ hV hJpos hVt hVK hRm hcurve hlip v w hC
   filter_upwards [hlip.ae_differentiableAt_of_isOpen
     (μ := volume.prod μ) (hJ.prod hV)] with p hp hpJV ε hε
@@ -623,8 +623,8 @@ private theorem eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
   obtain ⟨alpha, halpha, ha0, hat⟩ := hcurve p.1 hpJV.1 p.2 hpJV.2
   obtain ⟨L, hL⟩ := hRm p.1 hpJV.1
   have hcoeff : ∀ i j : Fin (Module.finrank ℝ E),
-      chartDensityOnE (gSeqExt Phi R bf hsrc htgt k (1 - p.1)) a p.2 *
-        chartInvGramOnE (gSeqExt Phi R bf hsrc htgt k (1 - p.1)) a i j p.2 =
+      chartDensityOnE (gSeqExt Phi R bf hsrc k (1 - p.1)) a p.2 *
+        chartInvGramOnE (gSeqExt Phi R bf hsrc k (1 - p.1)) a i j p.2 =
         ∑ m, w m p * (chartModelBasis E).repr (v m) i *
           (chartModelBasis E).repr (v m) j := hC p hpJV
   specialize hk (κ := κ) p0 a p.2 (hVt hpJV.2) (hVK hpJV.2)
@@ -638,14 +638,14 @@ private theorem eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
 
 private theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_nonneg
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M)
     (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
     {K : Set P.M} (hK : IsCompact K)
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt k (1 - s)
+        fun s => gSeqExt Phi R bf hsrc k (1 - s)
       let ell : ℝ → P.M → ℝ :=
         fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -684,7 +684,7 @@ private theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_nonne
             fderiv ℝ φ p (0, chartModelBasis E ij.2) ∂volume.prod μ := by
   classical
   filter_upwards [eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
-    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt p0 a hb hg hK (μ := μ)] with k hk
+    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc p0 a hb hg hK (μ := μ)] with k hk
   intro metric ell f B κ instκ J V hJ hV hJpos hVt hVK hRm hcurve hlip A hconc v w hw hwn hC hB
     φ hφ hφc hφV hφn
   have hcontact := hk (κ := κ) J V hJ hV hJpos hVt hVK hRm hcurve hlip v w hC
@@ -703,7 +703,7 @@ private theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_lap
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt k (1 - s)
+        fun s => gSeqExt Phi R bf hsrc k (1 - s)
       let ell : ℝ → P.M → ℝ :=
         fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -738,7 +738,7 @@ private theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_lap
   classical
   obtain ⟨N0, hN0⟩ := bf.grow_cover K hK
   filter_upwards [eventually_integral_poleEndpoint_redLength_chart_laplacian_nonneg
-    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt p0 a hb hg hK (μ := μ),
+    F hcar hreg b hbmem tau q hsigma Phi R bf hsrc p0 a hb hg hK (μ := μ),
     eventually_ge_atTop N0] with k hk hkN
   intro metric ell f B J V hJ hV hJpos hVt hVK hRm hcurve hlip A hconc hB q0 hq0
   have hqt : 1 - q0.1 ∈ (Y).D.regular := by
@@ -824,7 +824,7 @@ theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_n
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt k (1 - s)
+        fun s => gSeqExt Phi R bf hsrc k (1 - s)
       let ell : ℝ → P.M → ℝ :=
         fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2

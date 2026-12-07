@@ -49,8 +49,8 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 theorem HalfLineMetricConvergenceData.sqrt_redLength_limit_sub_le_distance
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {s : ℝ} (hs : 1 ≤ s)
     (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop) (ell : P.M → ℝ)
@@ -169,8 +169,8 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 theorem HalfLineMetricConvergenceData.redLength_limit_gradient_norm_le
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {s : ℝ} (hs : 1 ≤ s)
     (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop) (ell : P.M → ℝ)
@@ -266,8 +266,8 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 theorem HalfLineMetricConvergenceData.abs_inner_redLength_limit_gradient_radialDistanceCutoff_le
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a s : ℝ} (ha : 1 ≤ a) (has : a ≤ s)
     (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop) (ell : P.M → ℝ)
@@ -307,8 +307,8 @@ theorem HalfLineMetricConvergenceData.abs_inner_redLength_limit_gradient_radialD
 theorem HalfLineMetricConvergenceData.abs_redDensity_limit_mul_inner_radialDistanceCutoff_le
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a s : ℝ} (ha : 1 ≤ a) (has : a ≤ s)
     (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop) (ell : P.M → ℝ)
@@ -340,8 +340,8 @@ theorem HalfLineMetricConvergenceData.abs_redDensity_limit_mul_inner_radialDista
 theorem HalfLineMetricConvergenceData.abs_chartGradientBilin_redLength_limit_radialDistanceCutoff_le
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a s : ℝ} (ha : 1 ≤ a) (has : a ≤ s)
     (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop) (ell : P.M → ℝ)
@@ -369,8 +369,8 @@ namespace HalfLineMetricConvergenceData
 theorem abs_redDensity_limit_mul_chartGradientBilin_radialDistanceCutoff_le
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a s : ℝ} (ha : 1 ≤ a) (has : a ≤ s)
     (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop) (ell : P.M → ℝ)

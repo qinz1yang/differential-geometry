@@ -691,7 +691,7 @@ theorem exists_min_scale_of_hasFullRadiusChartBounds
               (X.obj k).t2TangentBundle
             ∃ e : OpenPartialHomeomorph (E × E) (E × E),
               IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
-                  (hconn k) x q δ e (c := d.chart k x) ∧
+                  x q δ e (c := d.chart k x) ∧
                 NormalDiagFence (I := I) (X.obj k) x q e
                   (c := d.chart k x) ∧
                 ApproximatesLinearOn
@@ -854,7 +854,7 @@ theorem exists_diag_inv_of_hasFullRadiusChartBounds
         letI : T2Space (X.obj k).M := (X.obj k).t2
         letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
             NormalDiagFence (I := I) (X.obj k) x q e
               (c := d.chart k x) ∧
@@ -988,7 +988,7 @@ theorem exists_uniform_diag_of_hasFullRadiusChartBounds
         letI : T2Space (X.obj k).M := (X.obj k).t2
         letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
             NormalDiagFence (I := I) (X.obj k) x q e (c := d.chart k x) := by
   intro hb₀1 hb₀2
@@ -1052,7 +1052,7 @@ theorem exists_min_scale_of_hasQuarterRadiusChartBounds
               (X.obj k).t2TangentBundle
             ∃ e : OpenPartialHomeomorph (E × E) (E × E),
               IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
-                  (hconn k) x q δ e (c := d.chart k x) ∧
+                  x q δ e (c := d.chart k x) ∧
                 NormalDiagFence (I := I) (X.obj k) x q e
                   (c := d.chart k x) ∧
                 ApproximatesLinearOn
@@ -1115,7 +1115,7 @@ theorem exists_diag_inv_of_hasQuarterRadiusChartBounds
         letI : T2Space (X.obj k).M := (X.obj k).t2
         letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
             NormalDiagFence (I := I) (X.obj k) x q e
               (c := d.chart k x) ∧
@@ -1174,7 +1174,7 @@ theorem exists_uniform_diag_of_hasQuarterRadiusChartBounds
         letI : T2Space (X.obj k).M := (X.obj k).t2
         letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
             NormalDiagFence (I := I) (X.obj k) x q e (c := d.chart k x) := by
   exact

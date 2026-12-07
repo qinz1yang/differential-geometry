@@ -1635,6 +1635,7 @@ private theorem basis_coord_eq_inner_of_orthonormal
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
   [T2Space (TangentBundle I M)] [I.Boundaryless] in
+omit manifoldOne in
 private theorem tensor0S_apply_eq_sum_inner
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)

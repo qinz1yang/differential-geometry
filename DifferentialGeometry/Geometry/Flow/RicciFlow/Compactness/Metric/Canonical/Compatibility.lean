@@ -34,11 +34,7 @@ variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)] in
 theorem metric_converges_on_compact_sets
-    (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I)))
-    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold (I := I) X
-      D.compactness.limit D.compactness.subseq D.compactness.maps))
-    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold (I := I) X
-      D.compactness.limit D.compactness.subseq D.compactness.maps)) :
+    (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I))) :
     let mc := D.compactness
     let Phi := pointedCGHMapsOfManifold (I := I) X
       mc.limit mc.subseq mc.maps
@@ -56,10 +52,8 @@ theorem metric_converges_on_compact_sets
          letI : T2Space (SourceDomain (I := I) Phi k) := sourceDomT2 (I := I) Phi k
          letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
             sourceDomSmooth (I := I) Phi k
-         letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
-            sourceDomSigmaOf (I := I) Phi k (hsrc k)
          metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Phi k K) 0
-           (sourceMetric (I := I) Phi hsrc htgt k 0)
+           (sourceMetric (I := I) Phi k 0)
            (sourceMetricRestriction (I := I) Phi (k := k) mc.limit.metric)
            (sourceMetricRestriction (I := I) Phi mc.limit.metric k) < eps) := by
   dsimp only
@@ -73,11 +67,7 @@ theorem metric_converges_on_compact_sets
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)] in
 theorem metric_uniformly_equivalent
-    (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I)))
-    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold (I := I) X
-      D.compactness.limit D.compactness.subseq D.compactness.maps))
-    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold (I := I) X
-      D.compactness.limit D.compactness.subseq D.compactness.maps)) :
+    (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I))) :
     let mc := D.compactness
     let Phi := pointedCGHMapsOfManifold (I := I) X
       mc.limit mc.subseq mc.maps
@@ -96,7 +86,7 @@ theorem metric_uniformly_equivalent
       MetricUniformEquivalentOn (I := I)
         (Set.univ : Set (SourceDomain (I := I) Phi k))
         (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
-        (sourceMetric (I := I) Phi hsrc htgt k 0) Crel := by
+        (sourceMetric (I := I) Phi k 0) Crel := by
   dsimp only
   obtain ⟨Crel, hCrel, hrel⟩ := D.uniformly_equivalent
   refine ⟨Crel, hCrel, fun k => ?_⟩
@@ -107,11 +97,7 @@ theorem metric_uniformly_equivalent
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)] in
 theorem metric_covariant_derivatives_bounded
-    (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I)))
-    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold (I := I) X
-      D.compactness.limit D.compactness.subseq D.compactness.maps))
-    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold (I := I) X
-      D.compactness.limit D.compactness.subseq D.compactness.maps)) :
+    (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I))) :
     let mc := D.compactness
     let Phi := pointedCGHMapsOfManifold (I := I) X
       mc.limit mc.subseq mc.maps
@@ -128,11 +114,9 @@ theorem metric_covariant_derivatives_bounded
       letI : T2Space (SourceDomain (I := I) Phi k) := sourceDomT2 (I := I) Phi k
       letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
         sourceDomSmooth (I := I) Phi k
-      letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
-        sourceDomSigmaOf (I := I) Phi k (hsrc k)
       forall y : SourceDomain (I := I) Phi k,
         metricCovDerivNorm (I := I) q
-          (sourceMetric (I := I) Phi hsrc htgt k 0)
+          (sourceMetric (I := I) Phi k 0)
           (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y <= Cq := by
   dsimp only
   intro q

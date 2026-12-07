@@ -35,6 +35,7 @@ variable {E H M : Type*}
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [SigmaCompactSpace M] in
 theorem isSolutionOn_restrict_connCompOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) (p : M) :
     IsSolutionOn (I := I) (solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) p)) := by
@@ -45,7 +46,7 @@ theorem isSolutionOn_restrict_connCompOpen
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem rmNormSq_solutionOnRestrictOpen
     (S : SolutionOn (I := I) (M := M) D) (U : Opens M)
-    [SigmaCompactSpace U] (t : ℝ) (x : U) :
+    (t : ℝ) (x : U) :
     FlowMetricBall.rmNormSq (solutionOnRestrictOpen (I := I) S U) t x =
       FlowMetricBall.rmNormSq S t (x : M) := by
   have hsec : metricRm04 (I := I) (M := U) ((S.base.metric t).restrictOpen U) x =
@@ -60,6 +61,7 @@ private theorem rmNormSq_solutionOnRestrictOpen
       (metricRm04 (I := I) (M := M) (S.base.metric t) (x : M))
   rw [normSq0S_restrictOpen_apply, hsec]
 
+omit [SigmaCompactSpace M] in
 theorem rmNormSq_restrict_connCompOpen
     (S : SolutionOn (I := I) (M := M) D) (p : M) (t : ℝ)
     (x : connectedComponentOpen (I := I) p) :
@@ -82,6 +84,7 @@ theorem FlowMetricBall.set_subset_connCompOpen (B : FlowMetricBall S time) :
     B.set ⊆ (connectedComponentOpen (I := I) B.center : Set M) :=
   edistOf_ball_subset_connCompOpen (I := I) (S.base.metric (time : ℝ)) B.center B.radius
 
+omit [SigmaCompactSpace M] in
 theorem FlowMetricBall.onConnectedComponent_set (B : FlowMetricBall S time) :
     (FlowMetricBall.onConnectedComponent B).set = (Subtype.val : connectedComponentOpen (I := I) B.center → M) ⁻¹' B.set := by
   ext x
@@ -119,6 +122,7 @@ theorem FlowMetricBall.onConnectedComponent_noncollapsed_iff
     (0 < kappa ∧ ENNReal.ofReal kappa * ENNReal.ofReal B.radius ^ Module.finrank ℝ E ≤ B.volume)
   rw [FlowMetricBall.onConnectedComponent_volume B]
 
+omit [SigmaCompactSpace M] in
 theorem FlowMetricBall.fixed_terminal_rm_control_onConnectedComponent
     (B : FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)

@@ -81,10 +81,9 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
             Φ.partialDiffeomorph j = cylinderReferenceInitialMap
               (Geometry.Neck.StandardCap.pointedInitialRotation (x (φ j))) ‖x (φ j)‖ ((j : ℝ) + 1) hfit) ∧
           let hsrc := standardClosedPointedMaps_sourceSigma Φ
-          let htgt := standardClosedPointedMaps_targetSigma Φ
           ∃ bf : BumpFamily Φ,
-          ∃ co : FlowMetricConvergenceData Φ cylinderReferenceMetric bf hsrc htgt 0 τ,
-            (∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ cylinderReferenceMetric j) ∧
+          ∃ co : FlowMetricConvergenceData Φ cylinderReferenceMetric bf hsrc 0 τ,
+            (∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ cylinderReferenceMetric j) ∧
             StrictMono (φ ∘ co.φ) ∧
             (∀ k : ℕ,
               ∃ hfit : transitionEnd + ((co.φ k : ℝ) + 1) ≤ ‖x ((φ ∘ co.φ) k)‖,
@@ -128,7 +127,7 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
   obtain ⟨φ, hφ, Φ, hcharts, hinit⟩ := exists_standard_cylinder_pointed_maps τ hτ hlt S x hescape
   let hsrc := standardClosedPointedMaps_sourceSigma Φ
   let htgt := standardClosedPointedMaps_targetSigma Φ
-  have hbounds := hb S x cylinderPointedReference φ Φ hsrc htgt hinit
+  have hbounds := hb S x cylinderPointedReference φ Φ hsrc hinit
   obtain ⟨bf, co, _hlower, _hcov, hzero, hcomplete, hjets, hgram, hpde, hlip⟩ :=
     exists_complete_closed_reference_limit Φ τ hτ (fun _ ht => ht) (fun _ ht => ht)
       cylinderPointedReference_complete hsrc htgt Λ hΛ hinit
@@ -143,7 +142,7 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
   · intro a b ha hab hbτ
     exact interior_solution_of_closed_gram τ co.gInf hgram hpde a b ha hab hbτ
   · intro K hK p ε hε
-    obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ cylinderReferenceMetric bf hsrc htgt
+    obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ cylinderReferenceMetric bf hsrc
       0 τ co co.gInf (fun _ _ => rfl) K hK p ε hε
     obtain ⟨kg, hkg⟩ := bf.grow_cover K hK
     refine ⟨max kc kg, ?_⟩

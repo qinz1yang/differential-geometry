@@ -22,7 +22,7 @@ section Lowering
 
 variable {x : M}
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 private theorem tensor0S_one_apply_add
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y : TangentSpace I x) :
@@ -51,7 +51,7 @@ private theorem tensor0S_one_apply_add
   rw [← hleft, ← hX, ← hY]
   exact h
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 private theorem tensor0S_one_apply_smul
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (c : Real) (X : TangentSpace I x) :
@@ -283,7 +283,7 @@ section Expansion
 
 variable {x : M}
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 theorem tensor02_expand {ι : Type*} [Fintype ι]
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (b : Module.Basis ι Real (TangentSpace I x)) (W Z : TangentSpace I x) :

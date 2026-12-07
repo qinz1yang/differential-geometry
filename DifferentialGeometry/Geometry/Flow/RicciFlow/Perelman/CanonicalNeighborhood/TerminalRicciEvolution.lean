@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor_eval_update_basis {J : Type*} [Fintype J] {n : ℕ} {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x))
     (T : Tensor0SSpace n I x) (m : Fin n → TangentSpace I x) (a : Fin n)
@@ -46,7 +46,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor_eval_updat
         smul_eq_mul, Module.Basis.coord_apply]
       rfl
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor02_second_basis {J : Type*} [Fintype J] {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x)) (T : Tensor0SSpace 2 I x)
     (u v : TangentSpace I x) :
@@ -56,7 +56,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor02_second_b
     fin_cases i <;> rfl
   simpa only [hu] using tensor_eval_update_basis b T (vec2 u 0) 1 v
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_third_basis {J : Type*} [Fintype J] {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x)) (T : Tensor0SSpace 4 I x)
     (u v w z : TangentSpace I x) :
@@ -67,7 +67,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_third_ba
     fin_cases i <;> rfl
   simpa only [hu] using tensor_eval_update_basis b T (vec4 u v 0 z) 2 w
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_last_basis {J : Type*} [Fintype J] {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x)) (T : Tensor0SSpace 4 I x)
     (u v w z : TangentSpace I x) :

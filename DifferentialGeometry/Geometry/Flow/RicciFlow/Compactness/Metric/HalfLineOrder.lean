@@ -29,8 +29,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem HalfLineMetricConvergenceData.inner_le_of_eventually_source_inner_le
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {s t : ℝ} (hs : s ≤ 0) (ht : t ≤ 0)
     (horder : ∀ᶠ k in atTop, ∀ (y : (X.term (phi (co.φ k))).M)
       (w : TangentSpace I y),
@@ -40,12 +40,12 @@ theorem HalfLineMetricConvergenceData.inner_le_of_eventually_source_inner_le
     (co.gInf s).inner x v v ≤ (co.gInf t).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconv (r : ℝ) (hr : r ≤ 0) :
-      Tendsto (fun k => (gSeqExt Phi R bf hsrc htgt (co.φ k) r).inner x v v)
+      Tendsto (fun k => (gSeqExt Phi R bf hsrc (co.φ k) r).inner x v v)
         atTop (𝓝 ((co.gInf r).inner x v v)) := by
     obtain ⟨n, hn⟩ := exists_nat_ge (-r)
     have hrwin : r ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, hr⟩
     apply metricInner_tendsto
-      (fun k => gSeqExt Phi R bf hsrc htgt (co.φ k) r) (co.gInf r) R x
+      (fun k => gSeqExt Phi R bf hsrc (co.φ k) r) (co.gInf r) R x
     intro epsilon hepsilon
     obtain ⟨N, hN⟩ := (co.convergenceOn n).convergencePt {x} isCompact_singleton 0
       epsilon hepsilon
@@ -53,7 +53,7 @@ theorem HalfLineMetricConvergenceData.inner_le_of_eventually_source_inner_le
   apply le_of_tendsto_of_tendsto (hconv s hs) (hconv t ht)
   have hpull := co.strictMono.tendsto_atTop.eventually
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-      Phi R bf hsrc htgt {x} isCompact_singleton)
+      Phi R bf hsrc {x} isCompact_singleton)
   filter_upwards [hpull, horder] with k hk hle
   obtain ⟨U, _hU, hxU, _hsource, heq⟩ := hk
   rw [heq s x (hxU (mem_singleton x)) v v, heq t x (hxU (mem_singleton x)) v v]

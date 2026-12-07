@@ -33,6 +33,7 @@ variable [SigmaCompactSpace M]
 variable {N : Type uN} [TopologicalSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N] [T2Space N]
 
+omit [SigmaCompactSpace M] in
 theorem lDensity_pullback
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (alpha : Real → M) (s : Real) :
@@ -45,6 +46,7 @@ theorem lDensity_pullback
   exact weightedDensity_pullback (g := fun t => S.base.metric (T - t))
     Φ (fun t x => S.scalar (T - t) x) alpha s
 
+omit [SigmaCompactSpace M] in
 theorem lLength_pullback
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (alpha : Real → M) (a b : Real) :
@@ -75,7 +77,7 @@ end Pullback
 
 theorem lDensity_restrictOpen
     (S : SolutionOn (I := I) (M := M) D)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
+    (U : TopologicalSpace.Opens M)
     (T : Real) (gamma : Real → U) (s : Real) :
     lDensity (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma s =
       lDensity S T (fun r => (gamma r : M)) s := by
@@ -86,7 +88,7 @@ theorem lDensity_restrictOpen
 
 theorem lLength_restrictOpen
     (S : SolutionOn (I := I) (M := M) D)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
+    (U : TopologicalSpace.Opens M)
     (T : Real) (gamma : Real → U) (a b : Real) :
     lLength (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma a b =
       lLength S T (fun s => (gamma s : M)) a b := by

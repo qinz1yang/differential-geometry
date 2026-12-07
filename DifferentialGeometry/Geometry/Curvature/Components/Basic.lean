@@ -51,7 +51,7 @@ def rm04CompAt
     (Rm04 : Tensor04At (I := I) (M := M) x) (i j k l : Idx) : Real :=
   component0S (I := I) basis Rm04 (slots4 i j k l)
 
-omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] [IsManifold I ∞ M] in
 @[simp]
 theorem ricciCompAt_apply
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -63,7 +63,7 @@ theorem ricciCompAt_apply
   funext a
   fin_cases a <;> simp
 
-omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] [IsManifold I ∞ M] in
 @[simp]
 theorem rm04CompAt_apply
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -75,7 +75,7 @@ theorem rm04CompAt_apply
   funext a
   fin_cases a <;> simp
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem tensor0SSpace_sum_apply {ι : Type*} [Fintype ι] {s : ℕ}
     (T : ι -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (v : Fin s -> TangentSpace I x) :
@@ -83,7 +83,7 @@ theorem tensor0SSpace_sum_apply {ι : Type*} [Fintype ι] {s : ℕ}
   classical
   exact sum_apply Finset.univ T v
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem basisTensor0S_empty_eq_scalarOne
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (slots : Fin 0 -> Idx) :

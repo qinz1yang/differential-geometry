@@ -414,7 +414,7 @@ theorem diagonalInverseCoordinates_normalPair_eq
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e) {w : E × E} (hw : w ∈ e.target) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -436,7 +436,7 @@ theorem diagonalInverseCoordinates_normalPair_eq
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    (toBranch (I := I) Y hcomplete hconn x hq he).diagonalInverseCoordinates
+    (toBranch (I := I) Y hcomplete x hq he).diagonalInverseCoordinates
         (normalPair (I := I) Y x w) =
       normalReadCLM (I := I) Y x w.1 (e.symm w).2 := by
   let : TopologicalSpace Y.M := Y.topology
@@ -510,7 +510,7 @@ theorem chartCenterOfMassEquation_factor
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target) :
@@ -535,7 +535,7 @@ theorem chartCenterOfMassEquation_factor
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he)
+        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) =
       invVelocitySum e mu xi z := by
   classical
@@ -564,7 +564,7 @@ theorem chartCenterOfMassEquation_factor
   intro i _hi
   congr 1
   change
-    (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).chartDiagonalInverseCoordinates c
+    (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).chartDiagonalInverseCoordinates c
         (normalPair (I := I) Y x (z, xi i) (c := c)) =
       (e.symm (z, xi i)).2
   exact IsNormalDiag.chartDiagonalInverseCoordinates_normalPair (I := I) Y hcomplete hconn x
@@ -579,7 +579,7 @@ theorem chartCenterOfMassEquation_zero_iff
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target) :
@@ -604,7 +604,7 @@ theorem chartCenterOfMassEquation_zero_iff
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     (chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he)
+        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) = 0 ↔
       invVelocitySum e mu xi z = 0) := by
   rw [chartCenterOfMassEquation_factor (I := I) Y hcomplete hconn x
@@ -619,7 +619,7 @@ theorem HasCenterOfMassChartSolution.target_mem
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -643,7 +643,7 @@ theorem HasCenterOfMassChartSolution.target_mem
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     HasCenterOfMassChartSolution (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he)
+        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) →
       ∀ i, (z, xi i) ∈ e.target := by
   let : TopologicalSpace Y.M := Y.topology
@@ -695,7 +695,7 @@ theorem HasCenterOfMassChartSolution.invVelocity_zero
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -720,7 +720,7 @@ theorem HasCenterOfMassChartSolution.invVelocity_zero
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     HasCenterOfMassChartSolution (I := I) Y.metric (normal_enorm (I := I) Y) x c
-        (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he)
+        (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
         z (mu, xi) →
       invVelocitySum e mu xi z = 0 := by
   let : TopologicalSpace Y.M := Y.topology
@@ -758,7 +758,7 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -792,7 +792,7 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
       HasFDerivAt
         (fun u : E =>
           chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he)
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
             u (mu, xi))
         (L : E →L[Real] E) z := by
   classical
@@ -837,7 +837,7 @@ theorem chartCenterOfMassEquation_has_invertible_derivative
   have heq :
       (fun u : E =>
         chartCenterOfMassEquation (I := I) Y.metric (normal_enorm (I := I) Y) x c
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he)
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he)
           u (mu, xi)) =ᶠ[nhds z]
       invVelocitySum e mu xi := by
     filter_upwards [Filter.eventually_all.mpr htgtNhd] with u hu
@@ -853,7 +853,7 @@ theorem chartCenterOfMassEquation_has_strict_solution
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -884,7 +884,7 @@ theorem chartCenterOfMassEquation_has_strict_solution
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
       letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-      let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+      let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
       z ∈ Metric.ball (0 : E) c.radius ∧
         (∀ i, xi i ∈ Metric.ball (0 : E) c.radius) ∧
         (∀ i, (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c) ∧
@@ -910,7 +910,7 @@ theorem chartCenterOfMassEquation_has_strict_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
           (fun u : E =>
@@ -948,7 +948,7 @@ theorem chartCenterOfMassEquation_has_strict_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   rcases hdata with ⟨hz, hxi, hdom, hzero⟩
   obtain ⟨L, hL⟩ := chartCenterOfMassEquation_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
     happrox heta z mu xi htgt hmu hsum
@@ -964,7 +964,7 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
     {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -996,7 +996,7 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
       letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-      let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+      let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
       z ∈ Metric.ball (0 : E) c.radius ∧
         (∀ i, xi i ∈ Metric.ball (0 : E) c.radius) ∧
         (∀ i, (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c) ∧
@@ -1022,7 +1022,7 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ f : ((ι → Real) × (ι → E)) → E,
       f (mu, xi) = z ∧ ContDiffAt Real (n : ℕ∞) f (mu, xi) ∧
         (∀ᶠ params in nhds (mu, xi),
@@ -1053,7 +1053,7 @@ theorem chartCenterOfMassEquation_has_contDiff_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   rcases hdata with ⟨hz, hxi, hdom, hzero⟩
   obtain ⟨L, hL⟩ := chartCenterOfMassEquation_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
     happrox heta z mu xi htgt hmu hsum
@@ -1065,7 +1065,7 @@ theorem normalChartCenterOfMassEquationWithBranch_factor
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e)
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target) :
@@ -1090,7 +1090,7 @@ theorem normalChartCenterOfMassEquationWithBranch_factor
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete hconn x hq he) z (mu, xi) =
+        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) =
       normalReadCLM (I := I) Y x z (invVelocitySum e mu xi z) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1118,7 +1118,7 @@ theorem normalChartCenterOfMassEquationWithBranch_factor
   intro i hi
   rw [map_smul]
   congr 1
-  change (toBranch (I := I) Y hcomplete hconn x hq he).diagonalInverseCoordinates
+  change (toBranch (I := I) Y hcomplete x hq he).diagonalInverseCoordinates
       (normalPair (I := I) Y x (z, xi i)) =
     normalReadCLM (I := I) Y x z (e.symm (z, xi i)).2
   exact diagonalInverseCoordinates_normalPair_eq (I := I) Y hcomplete hconn x hq he hf (htgt i)
@@ -1129,7 +1129,7 @@ theorem normalChartCenterOfMass_zero_iff
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e)
     {ι : Type} [Fintype ι] (z : E) (mu : ι → Real) (xi : ι → E)
     (htgt : ∀ i, (z, xi i) ∈ e.target)
@@ -1155,7 +1155,7 @@ theorem normalChartCenterOfMass_zero_iff
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     (normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete hconn x hq he) z (mu, xi) = 0 ↔
+        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0 ↔
       invVelocitySum e mu xi z = 0) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -1200,7 +1200,7 @@ theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e
+    (he : IsNormalDiag (I := I) Y hcomplete x q delta e
       (c := c2RadiusNormalBallChart (I := I) Y x))
     (hf : NormalDiagFence (I := I) Y x q e
       (c := c2RadiusNormalBallChart (I := I) Y x))
@@ -1235,7 +1235,7 @@ theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     let c := c2RadiusNormalBallChart (I := I) Y x
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
           (fun u : E =>
@@ -1274,7 +1274,7 @@ theorem chartCenterOfMassEquation_solution_of_inverse_velocity_sum
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
   let c := c2RadiusNormalBallChart (I := I) Y x
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   have hzBall : z ∈ Metric.ball (0 : E) c.radius := by
     with_unfolding_all
       exact hz
@@ -1309,7 +1309,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e)
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -1340,12 +1340,12 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
     normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete hconn x hq he) z (mu, xi) = 0 →
+        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0 →
       ∃ L : E ≃L[Real] E,
       HasFDerivAt
         (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) Y.metric
           (normal_enorm (I := I) Y) x
-          (toBranch (I := I) Y hcomplete hconn x hq he) u (mu, xi))
+          (toBranch (I := I) Y hcomplete x hq he) u (mu, xi))
         (L : E →L[Real] E) z := by
   classical
   let : TopologicalSpace Y.M := Y.topology
@@ -1436,7 +1436,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_invertible_derivative
   have heq :
       (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) Y.metric
         (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete hconn x hq he) u (mu, xi)) =ᶠ[nhds z]
+        (toBranch (I := I) Y hcomplete x hq he) u (mu, xi)) =ᶠ[nhds z]
       (fun u : E => normalReadCLM (I := I) Y x u (invVelocitySum e mu xi u)) := by
     filter_upwards [Filter.eventually_all.mpr htgtNhd] with u hu
     exact normalChartCenterOfMassEquationWithBranch_factor (I := I) Y hcomplete hconn x
@@ -1449,7 +1449,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e)
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -1481,7 +1481,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
       letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
       normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete hconn x hq he) z (mu, xi) = 0) :
+        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1502,7 +1502,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := toBranch (I := I) Y hcomplete hconn x hq he
+    let B := toBranch (I := I) Y hcomplete x hq he
     ∃ L : E ≃L[Real] E,
       HasFDerivAt
           (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) Y.metric
@@ -1539,7 +1539,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_strict_solution
     (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := toBranch (I := I) Y hcomplete hconn x hq he
+  let B := toBranch (I := I) Y hcomplete x hq he
   obtain ⟨L, hL⟩ := normalChartCenterOfMassEquationWithBranch_has_invertible_derivative (I := I) Y hcomplete hconn x hq he hf
     happrox heta z mu xi htgt hmu hsum hzero
   refine ⟨L, hL, ?_⟩
@@ -1631,7 +1631,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e)
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -1664,7 +1664,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
       letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
       normalChartCenterOfMassEquationWithBranch (I := I) Y.metric (normal_enorm (I := I) Y) x
-        (toBranch (I := I) Y hcomplete hconn x hq he) z (mu, xi) = 0) :
+        (toBranch (I := I) Y hcomplete x hq he) z (mu, xi) = 0) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -1685,7 +1685,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := toBranch (I := I) Y hcomplete hconn x hq he
+    let B := toBranch (I := I) Y hcomplete x hq he
     ∃ f : ((ι → Real) × (ι → E)) → E,
       f (mu, xi) = z ∧ ContDiffAt Real (n : ℕ∞) f (mu, xi) ∧
         (∀ᶠ params in nhds (mu, xi),
@@ -1716,7 +1716,7 @@ theorem normalChartCenterOfMassEquationWithBranch_has_contDiff_solution
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let B := toBranch (I := I) Y hcomplete hconn x hq he
+  let B := toBranch (I := I) Y hcomplete x hq he
   obtain ⟨L, hL, _hstrict⟩ := normalChartCenterOfMassEquationWithBranch_has_strict_solution (I := I) Y hcomplete hconn x
     hq he hf happrox heta z mu xi htgt hmu hsum hzero
   have heData := he
@@ -1811,7 +1811,7 @@ theorem hess_pos
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete hconn x q δ ρ)
+    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
     (hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real)) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology

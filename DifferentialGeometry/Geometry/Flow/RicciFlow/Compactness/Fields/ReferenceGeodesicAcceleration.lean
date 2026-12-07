@@ -34,8 +34,8 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -71,10 +71,10 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_reference_geodesic_acceleration_bound
-      Φ R bf hsrc htgt co hG hreg hK
+      Φ R bf hsrc co hG hreg hK
   have hevent := co.strictMono.tendsto_atTop.eventually
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-      Φ R bf hsrc htgt K hK)
+      Φ R bf hsrc K hK)
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hevent
   refine ⟨C, hC, max N₁ N₂, ?_⟩
   intro k hk
@@ -92,7 +92,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
     intro x
     exact (Φ.partialDiffeomorph (co.φ k)).isLocalDiffeomorphAt I I ∞ (hUs x.2)
   have hnorm := covDerivAlong_velocity_norm_map_of_local_isometry_on
-    (gSeqExt Φ R bf hsrc htgt (co.φ k) t)
+    (gSeqExt Φ R bf hsrc (co.φ k) t)
     ((X.term (subseq (co.φ k))).S.base.metric t) hU hf (hmetric t)
     beta (hKU hbetaK) (DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt hbeta)
   exact hnorm.le.trans (hN₁ k ((le_max_left _ _).trans hk) t ht beta r hbetaK hbeta)

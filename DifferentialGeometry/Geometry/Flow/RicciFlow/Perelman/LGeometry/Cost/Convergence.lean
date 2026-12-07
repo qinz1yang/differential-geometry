@@ -54,7 +54,7 @@ theorem FlowMetricConvergenceData.eventually_lSegmentValue_lt_lLength_add
               sourceDomCharted (I := I) Phi k
             let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Phi k t).inner y v v)
     (hcovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -63,8 +63,8 @@ theorem FlowMetricConvergenceData.eventually_lSegmentValue_lt_lLength_add
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc htgt beta psi)
+            (gSeqExt (I := I) Phi R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc beta psi)
     (htime : Icc beta psi ⊆ X.D.carrier)
     (hLmetric : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
@@ -266,7 +266,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
               sourceDomCharted (I := I) Phi k
             let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hSrc hTgt k t).inner z v v)
+            (sourceMetric (I := I) Phi k t).inner z v v)
     (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -275,8 +275,8 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hSrc hTgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+            (gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (hReg : Icc beta psi ⊆ X.D.regular)
     (hLMetric : let : TopologicalSpace L.M := L.topology
         let : ChartedSpace H L.M := L.charted
@@ -699,7 +699,7 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
               sourceDomCharted (I := I) Phi k
             let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hSrc hTgt k t).inner z v v)
+            (sourceMetric (I := I) Phi k t).inner z v v)
     (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -708,8 +708,8 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hSrc hTgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+            (gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (hReg : Icc beta psi ⊆ X.D.regular)
     (hLMetric : let : TopologicalSpace L.M := L.topology
         let : ChartedSpace H L.M := L.charted

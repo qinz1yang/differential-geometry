@@ -188,7 +188,7 @@ private theorem positive_component_restrictOpen
       rw [hetarget, htgt, inter_self, himage]
 
 private def roundComponentRestrictOpen
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (x : U)
+    (U : TopologicalSpace.Opens M) (x : U)
     (R : RoundComponent S eps (x : M) t (U : Set M)) :
     RoundComponent (solutionOnRestrictOpen S U) eps x t univ := by
   letI := R.topology
@@ -338,7 +338,7 @@ private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
       (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
 theorem CanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (xU : U)
+    (U : TopologicalSpace.Opens M) (xU : U)
     (hU : (U : Set M) = connectedComponent (xU : M))
     (W : CanonicalWitness S eps C1 C2 (xU : M) t)
     (hchart : W.capTubeHasNeckChart eps)

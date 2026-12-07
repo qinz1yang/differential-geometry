@@ -43,10 +43,10 @@ theorem isSolution
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -66,7 +66,7 @@ theorem isSolution
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -76,7 +76,7 @@ theorem isSolution
         t ∈ RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -96,16 +96,16 @@ theorem isSolution
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) P.M := by
     change IsManifold I ∞ P.M
     infer_instance
-  have hgram := OpenMetricConvergenceData.gramSmooth (I := I) (Φ := Φ) ht₀ hD co
+  have hgram := OpenMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) ht₀ hD co
   have hsmooth : MetricFamilySmoothOn (I := I) (M := P.M) X.D
       ({ base := { metric := co.gInf } } :
         SolutionOn (I := I) (M := P.M) X.D).family.metric := by
     exact hD.symm ▸
-      OpenMetricConvergenceData.smoothMetric_of_convergence (I := I) (Φ := Φ) ht₀ hD co
+      OpenMetricConvergenceData.smoothMetric_of_convergence (htgt := htgt) (I := I) (Φ := Φ) ht₀ hD co
   have hpde : ∀ t ∈ X.D.regular, ∀ (x : P.M) (v w : TangentSpace I x),
       HasDerivAt (fun s : Real => (co.gInf s).inner x v w)
         ((-2 : Real) * ricciTensor (I := I) (co.gInf t) x v w) t :=
-    fun t ht x v w => OpenMetricConvergenceData.gInf_pde (I := I) (Φ := Φ) ht₀ hD co
+    fun t ht x v w => OpenMetricConvergenceData.gInf_pde (htgt := htgt) (I := I) (Φ := Φ) ht₀ hD co
       cLow hcLow hbound hcovTail ht x v w
   have hscalarCont : ContinuousOn
       (fun q : Real × P.M => metricScalarAt (I := I) (co.gInf q.1) q.2)
@@ -151,10 +151,9 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ)
     (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -243,7 +242,7 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
       apply hLm t
       have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
       simpa only [hD, RealTimeInterval.openInterval] using htOpen
-    have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) Φ R bf hsrc htgt
+    have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) Φ R bf hsrc
       (RealTimeInterval.openWindowLeft a t₀ n)
       (RealTimeInterval.openWindowRight b t₀ n) coN
       (letI : TopologicalSpace L.M := L.topology;
@@ -275,10 +274,9 @@ theorem smoothFlowLimitSubsequenceOfOpenMetricConvergence_limit
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ)
     (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -295,7 +293,7 @@ theorem smoothFlowLimitSubsequenceOfOpenMetricConvergence_limit
     (ricciNorm : RicNormPullback (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ))) :
-    (smoothFlowLimitSubsequenceOfOpenMetricConvergence (I := I) mc L P hPlim hPL Φ R bf hsrc htgt ht₀ hD co
+    (smoothFlowLimitSubsequenceOfOpenMetricConvergence (I := I) mc L P hPlim hPL Φ R bf hsrc ht₀ hD co
       hLmetric scalar ricci ricciNorm).limit.L = L := by
   cases hPL
   rfl
@@ -316,10 +314,9 @@ theorem flowLimit_of_open
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ)
     (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -337,7 +334,7 @@ theorem flowLimit_of_open
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ))) :
     HasSmoothCheegerGromovLimit (I := I) X :=
-  (smoothFlowLimitSubsequenceOfOpenMetricConvergence (I := I) mc L P hPlim hPL Φ R bf hsrc htgt ht₀ hD co
+  (smoothFlowLimitSubsequenceOfOpenMetricConvergence (I := I) mc L P hPlim hPL Φ R bf hsrc ht₀ hD co
     hLmetric scalar ricci ricciNorm).hasSmoothCheegerGromovLimit
 
 end CheegerGromovCompactness

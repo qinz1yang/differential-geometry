@@ -213,15 +213,12 @@ theorem HasSupportedCenterMapConvergence.invVelocity_sub_convergence
 
 theorem HasDiagPairConvergence.exists_invVelocity_on
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (hpair : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (hpair : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     {ι : Type} [Fintype ι]
     {S K : Set E} {V : Set (E × E)}
@@ -292,15 +289,12 @@ theorem HasDiagPairConvergence.exists_invVelocity_on
 
 theorem HasDiagPairConvergence.exists_invVelocity_tube
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (hpair : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (hpair : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     {ι : Type} [Fintype ι]
     {S K : Set E} (hS : IsOpen S) (hK : IsCompact K)

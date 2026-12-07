@@ -48,8 +48,8 @@ namespace HalfLineMetricConvergenceData
 
 private theorem poleEndpoint_scalar_chart_tendstoUniformlyOn
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
     (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target) :
@@ -61,7 +61,7 @@ private theorem poleEndpoint_scalar_chart_tendstoUniformlyOn
   let J : Set P.M := (extChartAt I x).symm '' K
   have hJ : IsCompact J :=
     hK.image_of_continuousOn ((continuousOn_extChartAt_symm x).mono hKt)
-  have hu := tendstoUniformlyOn_poleEndpoint_scalar
+  have hu := tendstoUniformlyOn_poleEndpoint_scalar (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha hJ
   rw [Metric.tendstoUniformlyOn_iff] at hu ⊢
   intro epsilon hepsilon
@@ -71,8 +71,8 @@ private theorem poleEndpoint_scalar_chart_tendstoUniformlyOn
 
 private theorem poleEndpoint_scalar_limit_chart_continuousOn
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target) :
     ContinuousOn
@@ -80,14 +80,14 @@ private theorem poleEndpoint_scalar_limit_chart_continuousOn
       (K ×ˢ Icc a c) := by
   have hcontinuous := PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
     F hcar hreg b hbmem tau q hsigma Phi co.φ co.strictMono.tendsto_atTop x hK hKt (c := c) ha
-  have hu := poleEndpoint_scalar_chart_tendstoUniformlyOn
+  have hu := poleEndpoint_scalar_chart_tendstoUniformlyOn (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha id tendsto_id x hK hKt
   exact hu.continuousOn hcontinuous.frequently
 
 theorem integrableOn_poleEndpoint_scalar_limit_chart
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target)
     (w : E × ℝ → ℝ) (hw : ContinuousOn w (K ×ˢ Icc a c)) :
@@ -97,14 +97,14 @@ theorem integrableOn_poleEndpoint_scalar_limit_chart
       (K ×ˢ Icc a c)
       ((DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
         (volume : Measure ℝ)) := by
-  have hcont := poleEndpoint_scalar_limit_chart_continuousOn
+  have hcont := poleEndpoint_scalar_limit_chart_continuousOn (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha x hK hKt
   exact (hw.mul hcont).integrableOn_compact (hK.prod isCompact_Icc)
 
 theorem tendsto_integral_poleEndpoint_scalar_chart
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
     (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target)
@@ -124,7 +124,7 @@ theorem tendsto_integral_poleEndpoint_scalar_chart
     metricScalarAt (co.gInf (1 - z.2)) ((extChartAt I x).symm z.1)
   have hC : IsCompact C := hK.prod isCompact_Icc
   have hu : TendstoUniformlyOn f f₀ atTop C :=
-    poleEndpoint_scalar_chart_tendstoUniformlyOn
+    poleEndpoint_scalar_chart_tendstoUniformlyOn (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha rho hrho x hK hKt
   have hcontinuous : ∀ᶠ k in atTop, ContinuousOn (f k) C :=
     PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart

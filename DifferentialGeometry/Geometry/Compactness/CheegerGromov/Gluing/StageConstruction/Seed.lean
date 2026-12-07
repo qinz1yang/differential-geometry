@@ -355,7 +355,7 @@ theorem MetricCompactBase.exists_stage_seed
       exact hmetric0 alpha
   have hbranchTheta : ∀ n,
       HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
-        hcomplete hconn aMin q δ := by
+        hcomplete aMin q δ := by
     intro n
     with_unfolding_all
       exact hbranchAll n
@@ -387,7 +387,6 @@ theorem MetricCompactBase.exists_stage_seed
     fun alpha n => seqCenterD inp.decay P Ltheta n (alpha.1 : Nat)
   have hpair : ∀ alpha,
       HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
           (c alpha) (q alpha) (q alpha / 2)
           (δ alpha) (deltaInf alpha) (e alpha) (eInf alpha) ∧
         ∀ n, NormalDiagFence (I := I) (Xtheta.obj n)

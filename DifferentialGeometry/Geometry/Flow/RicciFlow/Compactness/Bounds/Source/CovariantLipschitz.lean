@@ -35,7 +35,6 @@ structure SourceMetricCovariantLipschitzBounds
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (β ψ : ℝ) : Prop where
   cov :
     letI : TopologicalSpace P.M := P.topology
@@ -53,12 +52,10 @@ structure SourceMetricCovariantLipschitzBounds
           sourceDomT2 (I := I) Φ k
         letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
           sourceDomSmooth (I := I) Φ k
-        letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
         ∀ t : ℝ, t ∈ Set.Icc β ψ →
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq
   lip :
     letI : TopologicalSpace P.M := P.topology
@@ -76,14 +73,12 @@ structure SourceMetricCovariantLipschitzBounds
           sourceDomT2 (I := I) Φ k
         letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
           sourceDomSmooth (I := I) Φ k
-        letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
         ∀ s t : ℝ, s ∈ Set.Icc β ψ → t ∈ Set.Icc β ψ →
           ∀ q : Nat, q ≤ p →
             ∀ y : SourceDomain (I := I) Φ k,
               metricDerivNorm (I := I) q
-                  (sourceMetric (I := I) Φ hsrc htgt k s)
-                  (sourceMetric (I := I) Φ hsrc htgt k t)
+                  (sourceMetric (I := I) Φ k s)
+                  (sourceMetric (I := I) Φ k t)
                   (sourceMetricRestriction (I := I) Φ R k) y ≤ Lp * |s - t|
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -143,7 +138,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (hsrc : SourceIsSigmaCompact Φ)
     (D : Nat → DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (S : (k : Nat) →
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -181,7 +176,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
         sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      (S k).family.metric r = sourceMetric (I := I) Φ hsrc htgt k r)
+      (S k).family.metric r = sourceMetric (I := I) Φ k r)
     {β ψ t₀ : ℝ}
     (ht₀ : t₀ ∈ Set.Icc β ψ)
     (hreg : ∀ k : Nat, Set.Icc β ψ ⊆ (D k).regular)
@@ -207,7 +202,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
           MetricUniformEquivalentOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k))
             (sourceMetricRestriction (I := I) Φ R k)
-            (sourceMetric (I := I) Φ hsrc htgt k t) Bmax)
+            (sourceMetric (I := I) Φ k t) Bmax)
     (hShi :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -228,7 +223,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
           MovingShiBoundOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k)) β ψ
-            (fun _ t ↦ sourceMetric (I := I) Φ hsrc htgt k t) N KShi)
+            (fun _ t ↦ sourceMetric (I := I) Φ k t) N KShi)
     (hinit :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -249,9 +244,9 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k t₀)
+                (sourceMetric (I := I) Φ k t₀)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) :
-    SourceMetricCovariantLipschitzBounds (I := I) Φ R hsrc htgt β ψ := by
+    SourceMetricCovariantLipschitzBounds (I := I) Φ R β ψ := by
   classical
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -273,7 +268,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         ∀ t : ℝ, t ∈ Set.Icc β ψ →
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) 0
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ C0) ∧
       (∀ k : Nat,
         letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -293,7 +288,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
                   (sourceMetricRestriction (I := I) Φ R k) y 2
                   ((-2 : ℝ) •
                     nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) 0 0 t y)) ≤ L0) := by
     obtain ⟨K0, hK0, hShi0⟩ := hShi 0
     refine ⟨Bmax * Real.sqrt (Module.finrank ℝ E : ℝ),
@@ -315,7 +310,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
       intro t ht y
       exact
         (covRic0_le (I := I)
-          (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+          (fun _ t' ↦ sourceMetric (I := I) Φ k t')
           (sourceMetricRestriction (I := I) Φ R k) (i := 0) (t := t)
           (B := Bmax) (K := K0) hBmax (hequiv k t ht) y
           (hShi0 k 0 le_rfl 0 t ht y (Set.mem_univ y))).1
@@ -333,7 +328,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
       intro t ht y
       exact
         (covRic0_le (I := I)
-          (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+          (fun _ t' ↦ sourceMetric (I := I) Φ k t')
           (sourceMetricRestriction (I := I) Φ R k) (i := 0) (t := t)
           (B := Bmax) (K := K0) hBmax (hequiv k t ht) y
           (hShi0 k 0 le_rfl 0 t ht y (Set.mem_univ y))).2
@@ -352,7 +347,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         ∀ t : ℝ, t ∈ Set.Icc β ψ →
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) ∧
       (∀ k : Nat,
         letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -372,7 +367,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
                   (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                   ((-2 : ℝ) •
                     nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤ Lq) := by
     intro q
     induction q using Nat.strong_induction_on with
@@ -423,7 +418,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
               ∀ t : ℝ, t ∈ Set.Icc β ψ →
                 ∀ y : SourceDomain (I := I) Φ k,
                   metricCovDerivNorm (I := I) q
-                      (sourceMetric (I := I) Φ hsrc htgt k t)
+                      (sourceMetric (I := I) Φ k t)
                       (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq := by
           intro k
           let : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -451,7 +446,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
             fun {r} hr => (D k).regular_isOpen.mem_nhds hr
           have hev := hevComp_of_solutions (I := I)
             (β := β) (ψ := ψ)
-            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
             (gRef := sourceMetricRestriction (I := I) Φ R k) (N := q)
             (fun _ ↦ D k)
             (fun _ ↦ S k)
@@ -465,7 +460,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
           have hstage := covOrderBound_stage_on (I := I)
             (U := (Set.univ : Set (SourceDomain (I := I) Φ k)))
             (β := β) (ψ := ψ) (t0 := t₀)
-            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
             (gRef := sourceMetricRestriction (I := I) Φ R k)
             isOpen_univ q hq_pos Bmax hBmax
             (fun _ t ht ↦ hequiv k t ht) Cg
@@ -498,7 +493,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
                         (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                         ((-2 : ℝ) •
                           nablaRicReal (I := I)
-                            (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                            (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                             (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤ Lq := by
           intro k
           let : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -528,18 +523,18 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
                   (Tensor0SBundle.normSq0S (I := I)
                     (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                     (nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤
                 coeff.slope *
                     metricCovDerivNorm (I := I) q
-                      (sourceMetric (I := I) Φ hsrc htgt k t)
+                      (sourceMetric (I := I) Φ k t)
                       (sourceMetricRestriction (I := I) Φ R k) y +
                   coeff.offset := by
             simpa only [coeff] using
               ric_bound_field_on (I := I)
                 (U := (Set.univ : Set (SourceDomain (I := I) Φ k)))
                 (β := β) (ψ := ψ)
-                (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
                 (gRef := sourceMetricRestriction (I := I) Φ R k)
                 isOpen_univ q hq_pos Bmax hBmax
                 (fun _ t' ht' ↦ hequiv k t' ht') Cg
@@ -552,7 +547,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
                   (Tensor0SBundle.normSq0S (I := I)
                     (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                     (nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤
                 coeff.slope * Cq + coeff.offset :=
             hfield.trans <|
@@ -591,7 +586,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
                     (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                     ((-2 : ℝ) •
                       nablaRicReal (I := I)
-                        (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                        (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                         (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤ Lq := by
       intro q
       obtain ⟨_Cq, Lq, _hCq, hLq, _hcov, hric⟩ := hcore q
@@ -628,7 +623,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
       fun {r} hr => (D k).regular_isOpen.mem_nhds hr
     have hev := hevComp_of_solutions (I := I)
       (β := β) (ψ := ψ)
-      (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+      (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
       (gRef := sourceMetricRestriction (I := I) Φ R k) (N := q)
       (fun _ ↦ D k)
       (fun _ ↦ S k)
@@ -640,15 +635,15 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
           (S k) (hS k)
           q hDreg p' hp V x₀)
     have hqLip : metricDerivNorm (I := I) q
-          (sourceMetric (I := I) Φ hsrc htgt k s)
-          (sourceMetric (I := I) Φ hsrc htgt k t)
+          (sourceMetric (I := I) Φ k s)
+          (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ R k) y ≤ Lq q * |s - t| := by
       exact timeLipschitz_of_hasDerivAt (I := I)
         (sourceMetricRestriction (I := I) Φ R k) q
-        (fun t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+        (fun t' ↦ sourceMetric (I := I) Φ k t')
         (fun t' y' ↦ (-2 : ℝ) •
           nablaRicReal (I := I)
-            (fun _ r ↦ sourceMetric (I := I) Φ hsrc htgt k r)
+            (fun _ r ↦ sourceMetric (I := I) Φ k r)
             (sourceMetricRestriction (I := I) Φ R k) q 0 t' y')
         Set.univ β ψ (Lq q)
         (fun y' _hy' t' ht' v ↦ hev 0 y' t' ht' v)
@@ -696,7 +691,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
           MetricUniformEquivalentOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k))
             (sourceMetricRestriction (I := I) Φ R k)
-            (sourceMetric (I := I) Φ hsrc htgt k t) Bmax)
+            (sourceMetric (I := I) Φ k t) Bmax)
     (hShi :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -717,7 +712,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
           MovingShiBoundOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k)) β ψ
-            (fun _ t ↦ sourceMetric (I := I) Φ hsrc htgt k t) N KShi)
+            (fun _ t ↦ sourceMetric (I := I) Φ k t) N KShi)
     (hinit :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -738,9 +733,9 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k t₀)
+                (sourceMetric (I := I) Φ k t₀)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) :
-    SourceMetricCovariantLipschitzBounds (I := I) Φ R hsrc htgt β ψ := by
+    SourceMetricCovariantLipschitzBounds (I := I) Φ R β ψ := by
   classical
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -762,7 +757,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
         ∀ t : ℝ, t ∈ Set.Icc β ψ →
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) 0
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ C0) ∧
       (∀ k : Nat,
         letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -782,7 +777,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
                   (sourceMetricRestriction (I := I) Φ R k) y 2
                   ((-2 : ℝ) •
                     nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) 0 0 t y)) ≤ L0) := by
     obtain ⟨K0, hK0, hShi0⟩ := hShi 0
     refine ⟨Bmax * Real.sqrt (Module.finrank ℝ E : ℝ),
@@ -804,7 +799,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
       intro t ht y
       exact
         (covRic0_le (I := I)
-          (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+          (fun _ t' ↦ sourceMetric (I := I) Φ k t')
           (sourceMetricRestriction (I := I) Φ R k) (i := 0) (t := t)
           (B := Bmax) (K := K0) hBmax (hequiv k t ht) y
           (hShi0 k 0 le_rfl 0 t ht y (Set.mem_univ y))).1
@@ -822,7 +817,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
       intro t ht y
       exact
         (covRic0_le (I := I)
-          (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+          (fun _ t' ↦ sourceMetric (I := I) Φ k t')
           (sourceMetricRestriction (I := I) Φ R k) (i := 0) (t := t)
           (B := Bmax) (K := K0) hBmax (hequiv k t ht) y
           (hShi0 k 0 le_rfl 0 t ht y (Set.mem_univ y))).2
@@ -841,7 +836,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
         ∀ t : ℝ, t ∈ Set.Icc β ψ →
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) ∧
       (∀ k : Nat,
         letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -861,7 +856,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
                   (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                   ((-2 : ℝ) •
                     nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤ Lq) := by
     intro q
     induction q using Nat.strong_induction_on with
@@ -912,7 +907,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
               ∀ t : ℝ, t ∈ Set.Icc β ψ →
                 ∀ y : SourceDomain (I := I) Φ k,
                   metricCovDerivNorm (I := I) q
-                      (sourceMetric (I := I) Φ hsrc htgt k t)
+                      (sourceMetric (I := I) Φ k t)
                       (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq := by
           intro k
           let : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -940,22 +935,22 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
             fun {r} hr => X.D.regular_isOpen.mem_nhds hr
           have hev := hevComp_of_solutions (I := I)
             (β := β) (ψ := ψ)
-            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
             (gRef := sourceMetricRestriction (I := I) Φ R k) (N := q)
             (fun _ ↦ X.D)
-            (fun _ ↦ sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+            (fun _ ↦ sourceFlow (I := I) Φ k)
             (fun _ ↦ isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
             (fun _ _ ↦ rfl)
             (fun _ ↦ hwin)
             (fun _ p' hp V x₀ ↦
               solutionTowerSwap_regularity (I := I) (sourceMetricRestriction (I := I) Φ R k)
-                (sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+                (sourceFlow (I := I) Φ k)
                 (isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
                 q hDreg p' hp V x₀)
           have hstage := covOrderBound_stage_on (I := I)
             (U := (Set.univ : Set (SourceDomain (I := I) Φ k)))
             (β := β) (ψ := ψ) (t0 := t₀)
-            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+            (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
             (gRef := sourceMetricRestriction (I := I) Φ R k)
             isOpen_univ q hq_pos Bmax hBmax
             (fun _ t ht ↦ hequiv k t ht) Cg
@@ -988,7 +983,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
                         (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                         ((-2 : ℝ) •
                           nablaRicReal (I := I)
-                            (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                            (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                             (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤ Lq := by
           intro k
           let : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -1018,18 +1013,18 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
                   (Tensor0SBundle.normSq0S (I := I)
                     (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                     (nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤
                 coeff.slope *
                     metricCovDerivNorm (I := I) q
-                      (sourceMetric (I := I) Φ hsrc htgt k t)
+                      (sourceMetric (I := I) Φ k t)
                       (sourceMetricRestriction (I := I) Φ R k) y +
                   coeff.offset := by
             simpa only [coeff] using
               ric_bound_field_on (I := I)
                 (U := (Set.univ : Set (SourceDomain (I := I) Φ k)))
                 (β := β) (ψ := ψ)
-                (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
                 (gRef := sourceMetricRestriction (I := I) Φ R k)
                 isOpen_univ q hq_pos Bmax hBmax
                 (fun _ t' ht' ↦ hequiv k t' ht') Cg
@@ -1042,7 +1037,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
                   (Tensor0SBundle.normSq0S (I := I)
                     (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                     (nablaRicReal (I := I)
-                      (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                      (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                       (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤
                 coeff.slope * Cq + coeff.offset :=
             hfield.trans <|
@@ -1081,7 +1076,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
                     (sourceMetricRestriction (I := I) Φ R k) y (q + 2)
                     ((-2 : ℝ) •
                       nablaRicReal (I := I)
-                        (fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+                        (fun _ t' ↦ sourceMetric (I := I) Φ k t')
                         (sourceMetricRestriction (I := I) Φ R k) q 0 t y)) ≤ Lq := by
       intro q
       obtain ⟨_Cq, Lq, _hCq, hLq, _hcov, hric⟩ := hcore q
@@ -1118,28 +1113,28 @@ theorem source_metric_covariant_lipschitz_bounds_of_solution
       fun {r} hr => X.D.regular_isOpen.mem_nhds hr
     have hev := hevComp_of_solutions (I := I)
       (β := β) (ψ := ψ)
-      (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+      (gSeq := fun _ t' ↦ sourceMetric (I := I) Φ k t')
       (gRef := sourceMetricRestriction (I := I) Φ R k) (N := q)
       (fun _ ↦ X.D)
-      (fun _ ↦ sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+      (fun _ ↦ sourceFlow (I := I) Φ k)
       (fun _ ↦ isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
       (fun _ _ ↦ rfl)
       (fun _ ↦ hwin)
       (fun _ p' hp V x₀ ↦
         solutionTowerSwap_regularity (I := I) (sourceMetricRestriction (I := I) Φ R k)
-          (sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+          (sourceFlow (I := I) Φ k)
           (isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
           q hDreg p' hp V x₀)
     have hqLip : metricDerivNorm (I := I) q
-          (sourceMetric (I := I) Φ hsrc htgt k s)
-          (sourceMetric (I := I) Φ hsrc htgt k t)
+          (sourceMetric (I := I) Φ k s)
+          (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ R k) y ≤ Lq q * |s - t| := by
       exact timeLipschitz_of_hasDerivAt (I := I)
         (sourceMetricRestriction (I := I) Φ R k) q
-        (fun t' ↦ sourceMetric (I := I) Φ hsrc htgt k t')
+        (fun t' ↦ sourceMetric (I := I) Φ k t')
         (fun t' y' ↦ (-2 : ℝ) •
           nablaRicReal (I := I)
-            (fun _ r ↦ sourceMetric (I := I) Φ hsrc htgt k r)
+            (fun _ r ↦ sourceMetric (I := I) Φ k r)
             (sourceMetricRestriction (I := I) Φ R k) q 0 t' y')
         Set.univ β ψ (Lq q)
         (fun y' _hy' t' ht' v ↦ hev 0 y' t' ht' v)

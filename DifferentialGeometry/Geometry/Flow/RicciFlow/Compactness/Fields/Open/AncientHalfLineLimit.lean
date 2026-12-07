@@ -42,10 +42,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
   {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
   {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-  {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
+  {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
 
 def HalfLineMetricConvergenceData.pointedFlow
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular) :
     PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel X.D := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
@@ -59,7 +59,7 @@ def HalfLineMetricConvergenceData.pointedFlow
           t2TangentBundle := P.t2TangentBundle
           basepoint := P.basepoint
           S := { base := { metric := co.gInf } }
-          isSolution := co.isSolutionOn Phi hcarrier hregular }
+          isSolution := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular }
 
 end DifferentialGeometry.CheegerGromovCompactness
 

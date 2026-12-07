@@ -644,7 +644,7 @@ theorem hamilton_source_chart_jet_bound
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     (k r : Nat) (x₀ : P₀.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
     (hCtarget : letI : TopologicalSpace P₀.M := P₀.topology
@@ -661,7 +661,7 @@ theorem hamilton_source_chart_jet_bound
       (fun p : Real × E =>
         iteratedFDeriv Real r
           (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j) p.2)
+            (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
       (Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 ×ˢ C) := by
   let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
   change PointedCGHMaps (I := I) X P₀ subseq at Φ
@@ -773,7 +773,7 @@ theorem hamilton_source_chart_jet_bound
     have htleft := ht.1
     nlinarith [sq_pos_of_pos hamilton_reference_radius_pos]
   apply FlowMetricConvergenceData.gSeqJet_of_solution (Φ := Φ) (R := R) (bf := bf)
-    (hsrc := hsrc) (htgt := htgt) k S hS hreg
+    (hsrc := hsrc) k S hS hreg
   · intro t x v w
     rfl
   · exact hCtarget
@@ -798,8 +798,8 @@ theorem hamilton_limit_chart_jets_continuous
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0) :
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0) :
     letI : TopologicalSpace P₀.M := P₀.topology
     letI : ChartedSpace H P₀.M := P₀.charted
     letI : T2Space P₀.M := P₀.t2
@@ -826,7 +826,7 @@ theorem hamilton_limit_chart_jets_continuous
       ((continuousOn_extChartAt_symm (I := I) x₀).mono hCtgt)
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover K hKc
   filter_upwards [Filter.eventually_ge_atTop kgrow] with k hk
-  apply hamilton_source_chart_jet_bound (I := I) h0omega P hD Q hsel hwindow Φ
+  apply hamilton_source_chart_jet_bound (I := I) (htgt := htgt) h0omega P hD Q hsel hwindow Φ
     (co.φ k) r x₀ i j hCtgt
   simpa only [K] using hkgrow (co.φ k) (hk.trans (co.strictMono.id_le k))
 
@@ -849,8 +849,8 @@ theorem hamilton_limit_chart_gram_smooth
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0) :
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0) :
     letI : TopologicalSpace P₀.M := P₀.topology
     letI : ChartedSpace H P₀.M := P₀.charted
     letI : T2Space P₀.M := P₀.t2
@@ -867,11 +867,11 @@ theorem hamilton_limit_chart_gram_smooth
   let : T2Space P₀.M := P₀.t2
   let : IsManifold I ∞ P₀.M := P₀.smooth
   let : SigmaCompactSpace P₀.M := P₀.sigmaCompact
-  apply FlowMetricConvergenceData.gramSmoothIcc (I := I) (Φ := Φ)
+  apply FlowMetricConvergenceData.gramSmoothIcc (htgt := htgt) (I := I) (Φ := Φ)
     (neg_lt_zero.mpr (sq_pos_of_pos hamilton_reference_radius_pos))
   · exact Set.Subset.rfl
   · exact Set.Subset.rfl
-  · exact hamilton_limit_chart_jets_continuous (I := I) h0omega P hD Q hsel hwindow Φ co
+  · exact hamilton_limit_chart_jets_continuous (htgt := htgt) (I := I) h0omega P hD Q hsel hwindow Φ co
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hamilton_limit_is_solution
@@ -892,8 +892,8 @@ theorem hamilton_limit_is_solution
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0) :
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0) :
     letI : TopologicalSpace P₀.M := P₀.topology
     letI : ChartedSpace H P₀.M := P₀.charted
     letI : T2Space P₀.M := P₀.t2
@@ -920,9 +920,9 @@ theorem hamilton_limit_is_solution
   have hcarrierSub :
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier ⊆ J := by
     simpa only [hcarrier] using (Set.Subset.rfl : J ⊆ J)
-  have hjoint := hamilton_limit_chart_gram_smooth (I := I) h0omega P hD Q hsel hwindow Φ co
+  have hjoint := hamilton_limit_chart_gram_smooth (htgt := htgt) (I := I) h0omega P hD Q hsel hwindow Φ co
   have hsmooth :=
-    FlowMetricConvergenceData.metricSmooth (I := I) (Φ := Φ) hcarrier co
+    FlowMetricConvergenceData.metricSmooth (htgt := htgt) (I := I) (Φ := Φ) hcarrier co
   have hpde : ∀ t ∈
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.regular,
       ∀ (x : P₀.M) (v w : TangentSpace I x),
@@ -931,7 +931,7 @@ theorem hamilton_limit_is_solution
             DifferentialGeometry.Geometry.Curvature.ricciTensor
               (I := I) (co.gInf t) x v w) t := by
     intro t ht x v w
-    exact FlowMetricConvergenceData.metricPDE_regular (I := I) (Φ := Φ)
+    exact FlowMetricConvergenceData.metricPDE_regular (htgt := htgt) (I := I) (Φ := Φ)
       hcarrierSub co ht x v w
   have hscalarCont :
       ContinuousOn
@@ -1145,7 +1145,7 @@ theorem hamilton_source_covariant_lipschitz_bound
           MetricUniformEquivalentOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k))
             (sourceMetricRestriction (I := I) Φ R k)
-            (sourceMetric (I := I) Φ hsrc htgt k t) Bmax)
+            (sourceMetric (I := I) Φ k t) Bmax)
     (hShi :
       letI : TopologicalSpace P₀.M := P₀.topology
       letI : ChartedSpace H P₀.M := P₀.charted
@@ -1167,7 +1167,7 @@ theorem hamilton_source_covariant_lipschitz_bound
           MovingShiBoundOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k))
             (-(hamiltonReferenceRadius ^ 2)) 0
-            (fun _ t ↦ sourceMetric (I := I) Φ hsrc htgt k t) N KShi)
+            (fun _ t ↦ sourceMetric (I := I) Φ k t) N KShi)
     (hinit :
       letI : TopologicalSpace P₀.M := P₀.topology
       letI : ChartedSpace H P₀.M := P₀.charted
@@ -1188,12 +1188,12 @@ theorem hamilton_source_covariant_lipschitz_bound
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
           ∀ y : SourceDomain (I := I) Φ k,
             metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k 0)
+                (sourceMetric (I := I) Φ k 0)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) :
-    SourceMetricCovariantLipschitzBounds (I := I) Φ R hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 := by
+    SourceMetricCovariantLipschitzBounds (I := I) Φ R (-(hamiltonReferenceRadius ^ 2)) 0 := by
   refine source_metric_covariant_lipschitz_bounds_of_flow (I := I)
     (β := -(hamiltonReferenceRadius ^ 2)) (ψ := 0) (t₀ := 0)
-    Φ R hsrc htgt
+    Φ R hsrc
     (fun k ↦
       DifferentialGeometry.RicciFlow.parabolicInterval P.D
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + subseq k))
@@ -1201,7 +1201,7 @@ theorem hamilton_source_covariant_lipschitz_bound
           (hamiltonStart (I := I) P Q hsel hwindow + subseq k))
         (hsel.2.2.1
           (hamiltonStart (I := I) P Q hsel hwindow + subseq k)))
-    (fun k ↦ sourceFlowOf (I := I) Φ k (hsrc k) (htgt k)
+    (fun k ↦ sourceFlowOf (I := I) Φ k
       (hamiltonRescaledSolution (I := I) P Q hsel
         (hamiltonStart (I := I) P Q hsel hwindow + subseq k)))
     (fun k ↦ isSolutionOn_sourceFlowOf (I := I) Φ k (hsrc k) (htgt k)
@@ -1291,7 +1291,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).sigmaCompact
       (X.term (mc.subseq k)).S.family.metric 0
-  have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon hsrc htgt
+  have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon
   obtain ⟨Crel, hCrel, hrelZero⟩ := hcanonRel
   have hrel : ∀ k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
@@ -1309,8 +1309,8 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     intro k
     with_unfolding_all
       exact hrelZero k
-  have hinit := CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon hsrc htgt
-  have hcp := CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon hsrc htgt
+  have hinit := CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon
+  have hcp := CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon
   obtain ⟨A, Bmax, hA, hBmax, hBmajor, hwindowRaw⟩ :=
     hamilton_win_equiv (I := I) h0omega P hD Q hsel hwindow hrm
   let B : Real → Real := fun t => metricEquivalenceFactor 1 A t 0
@@ -1393,7 +1393,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         MovingShiBoundOn (I := I)
           (Set.univ : Set (SourceDomain (I := I) Phi k))
           (-(hamiltonReferenceRadius ^ 2)) 0
-          (fun _ t => sourceMetric (I := I) Phi hsrc htgt k t) N KShi := by
+          (fun _ t => sourceMetric (I := I) Phi k t) N KShi := by
     intro N
     obtain ⟨KShi, hKShi, hShi⟩ := hShiT N
     exact ⟨KShi, hKShi, fun k =>
@@ -1416,7 +1416,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         MetricUniformEquivalentOn (I := I)
           (Set.univ : Set (SourceDomain (I := I) Phi k))
           (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
-          (sourceMetric (I := I) Phi hsrc htgt k t) (Crel * Bmax) := by
+          (sourceMetric (I := I) Phi k t) (Crel * Bmax) := by
     intro k t ht
     let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
       sourceDomTop (I := I) Phi k
@@ -1433,7 +1433,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     exact metricUniformEquivalentOn_of_le (I := I) hEq
       (mul_le_mul_of_nonneg_left (hBmajor t ht)
         (zero_le_one.trans hCrel))
-  have sourceData : SourceMetricCovariantLipschitzBounds (I := I) Phi mc.limit.metric hsrc htgt
+  have sourceData : SourceMetricCovariantLipschitzBounds (I := I) Phi mc.limit.metric
       (-(hamiltonReferenceRadius ^ 2)) 0 :=
     hamilton_source_covariant_lipschitz_bound (I := I) h0omega P hD Q hsel hwindow
       Phi mc.limit.metric hsrc htgt (Crel * Bmax) hBsrc
@@ -1459,7 +1459,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
               sourceDomCharted (I := I) Phi k
             letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v := by
+            (sourceMetric (I := I) Phi k t).inner y v v := by
     intro k t ht y v
     with_unfolding_all
       exact ((hequivSource k t ht).2 y (Set.mem_univ y) v).1
@@ -1473,7 +1473,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
           ∀ z : mc.limit.M, z ∈ bf.grow k →
             metricCovDerivNorm (I := I) q
-              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k t)
+              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k t)
               mc.limit.metric z ≤ C := by
     have hcovSource : ∀ q : Nat, ∃ C : Real, 0 ≤ C ∧
         ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
@@ -1490,14 +1490,14 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
               letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
                 sourceDomSigmaOf (I := I) Phi k (hsrc k)
               metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Phi hsrc htgt k t)
+                (sourceMetric (I := I) Phi k t)
                 (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y ≤ C := by
       intro q
       obtain ⟨C, hC, hcov⟩ := sourceData.cov q
       exact ⟨C, hC, fun k t ht y _hy => hcov k t ht y⟩
-    exact covTail_of_bounds (I := I) Phi mc.limit.metric bf hsrc htgt
+    exact covTail_of_bounds (I := I) Phi mc.limit.metric bf hsrc
       (-(hamiltonReferenceRadius ^ 2)) 0 hcovSource
-  let co := metricConvergenceDataOfSourceCovariantLipschitz (I := I) Phi mc.limit.metric bf hsrc htgt
+  let co := metricConvergenceDataOfSourceCovariantLipschitz (I := I) Phi mc.limit.metric bf hsrc
     (neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius)) hBsrc hequivSource sourceData
   have hcarrier : X.D.carrier ⊆ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 := by
     intro t ht
@@ -1506,12 +1506,12 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
   have hzeroMem : (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 :=
     ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
   have hzero : co.gInf 0 = mc.limit.metric :=
-    gInf_zero_eq (I := I) Phi mc.limit.metric bf hsrc htgt
+    gInf_zero_eq (I := I) Phi mc.limit.metric bf hsrc
       (-(hamiltonReferenceRadius ^ 2)) 0 co hzeroMem mc.limit.metric
-      (conv0_of_cp (I := I) Phi mc.limit.metric hsrc htgt
+      (conv0_of_cp (I := I) Phi mc.limit.metric hsrc
         mc.limit.metric hcp)
   have hsol :=
-    hamilton_limit_is_solution (I := I) h0omega P hD Q hsel hwindow Phi co
+    hamilton_limit_is_solution (I := I) (htgt := htgt) h0omega P hD Q hsel hwindow Phi co
   let L := flowOfMetric (I := I) X.D mc.limit co.gInf hsol
   have hL0 : L.atTime (I := I) 0 = mc.limit :=
     flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero
@@ -1610,7 +1610,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         (I := I) (X.term ((mc.subseq ∘ co.φ) k)).S t y)
       (hmap k x).symm
   let d := smoothFlowLimitSubsequenceOfMaps (I := I) (X := X) mc L mc.limit rfl hL0
-    Phi mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
+    Phi mc.limit.metric bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
     (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm
   refine ⟨d, ?_⟩
   intro t ht
@@ -1619,16 +1619,16 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       s ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
         ∀ (x : mc.limit.M) (v : TangentSpace I x),
           min cLow 1 * mc.limit.metric.inner x v v ≤
-            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt
+            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc
               (co.φ k) s).inner x v v := by
     intro k s hs x v
-    exact gSeqExt_lower (I := I) Phi mc.limit.metric bf hsrc htgt
+    exact gSeqExt_lower (I := I) Phi mc.limit.metric bf hsrc
       cLow (-(hamiltonReferenceRadius ^ 2)) 0 hcLow hbound (co.φ k) s hs x v
   have hcomplete := FlowMetricConvergenceData.complete_at (I := I) Phi mc.limit_complete co
     (lt_min hcLow one_pos) hseq htWindow
   have hdL : d.limit.L = L :=
     smoothFlowLimitSubsequenceOfMaps_limit (I := I) (X := X) mc L mc.limit rfl hL0
-      Phi mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
+      Phi mc.limit.metric bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
       (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm
   rw [hdL]
   change MetricComplete (I := I)

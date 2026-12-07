@@ -37,8 +37,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
-    (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular)
     (hboundary : BoundarylessManifold I P.M)
@@ -57,13 +56,13 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_
             (S.ricci t) x)) ≤ N := by
   obtain ⟨B₀, hB₀, k₀, hzero⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hboundary hK 0
+      Φ R bf hsrc co hG hreg hboundary hK 0
   obtain ⟨B₁, hB₁, k₁, hone⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hboundary hK 1
+      Φ R bf hsrc co hG hreg hboundary hK 1
   obtain ⟨B₂, hB₂, k₂, htwo⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hboundary hK 2
+      Φ R bf hsrc co hG hreg hboundary hK 2
   refine ⟨B₀, (Module.finrank ℝ E : ℝ) ^ 5 * B₂,
     Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * B₁,
     hB₀, by positivity, by positivity, max k₀ (max k₁ k₂), ?_⟩
@@ -82,8 +81,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
-    (htgt : TargetIsSigmaCompact Φ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-1) (-1 / 4))
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (-1) (-1 / 4))
     (hG : MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc (-1 : ℝ) (-1 / 4) ⊆ X.D.regular)
     (hboundary : BoundarylessManifold I P.M)
@@ -102,7 +100,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds
             (S.ricci (0 - s ^ 2)) x)) ≤ N := by
   obtain ⟨K₀, C, N, hK₀, hC, hN, k₀, hbound⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_time_interval
-      Φ R bf hsrc htgt co hG hreg hboundary hK
+      Φ R bf hsrc co hG hreg hboundary hK
   refine ⟨K₀, C, N, hK₀, hC, hN, k₀, ?_⟩
   intro k hk
   dsimp only

@@ -78,14 +78,10 @@ theorem exists_surface_product_on_closed_interval_of_terminal_rank_one
     (x₀ : M) (hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric b) x₀
       (metricAlgebraicCurvatureTensorAt (S.base.metric b) x₀)) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold (𝓡 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hSigma : SigmaCompactSpace N,
-            let _ := hSigma
+      (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
+      ∃ _ : IsManifold (𝓡 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric (𝓡 2) N)
               (Phi : (N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), I⟯ M),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧

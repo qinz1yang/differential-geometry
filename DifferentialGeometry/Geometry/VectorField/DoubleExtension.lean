@@ -344,11 +344,9 @@ theorem exists_contMDiff_vectorField_extension_of_double
         (fun q' : B × ℝ => doubleFold B
           (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q')) q).inverse
         (V (doubleFold B (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q)))) :
-    ∃ (A : ChartedSpace E (Double B)) (hA : IsManifold 𝓘(ℝ, E) ∞ (Double B))
-      (hT : T2Space (Double B)),
+    ∃ (A : ChartedSpace E (Double B)) (_ : IsManifold 𝓘(ℝ, E) ∞ (Double B))
+      (_ : T2Space (Double B)),
       let _ := A
-      let _ := hA
-      let _ := hT
       ∃ X : (z : Double B) → TangentSpace 𝓘(ℝ, E) z,
         ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞
           (fun z => (⟨z, X z⟩ : TangentBundle 𝓘(ℝ, E) (Double B))) ∧

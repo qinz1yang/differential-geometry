@@ -32,9 +32,9 @@ namespace FlowMetricConvergenceData
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem complete_at
     (hP : MetricComplete (I := I) P)
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ c : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ P.metric bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ P.metric bf hsrc β ψ)
     (hc : 0 < c)
     (hseq : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted;
@@ -42,7 +42,7 @@ theorem complete_at
       ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ (x : P.M) (v : TangentSpace I x),
           c * P.metric.inner x v v ≤
-            (gSeqExt (I := I) Φ P.metric bf hsrc htgt (co.φ k) t).inner x v v)
+            (gSeqExt (I := I) Φ P.metric bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ Set.Icc β ψ) :
     MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by

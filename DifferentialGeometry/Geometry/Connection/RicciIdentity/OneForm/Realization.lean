@@ -322,7 +322,7 @@ def OneFormLastTwoSymmAt {x : M}
   ∀ X Y Z : TangentSpace I x,
     nabla2Alpha (vec3 X Y Z) = nabla2Alpha (vec3 X Z Y)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem one_form_last_two_symm {x : M}
     (nabla2Alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -381,7 +381,7 @@ def ricciVectorCoord
     (k : Idx) : Real :=
   Ric x (vec2 (basis k) curvatureVector)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nabla2OneFormTrailingSymmCoord_of_tensor
     {Idx : Type*}
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

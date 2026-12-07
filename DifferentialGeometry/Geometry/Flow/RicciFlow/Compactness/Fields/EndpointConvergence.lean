@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [I.Boundaryless] in
 theorem gSeqExt_inner_eventually_eq_source_on_compact
     (Φ : PointedCGHMaps (I := I) X P subseq)
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (hsrc : SourceIsSigmaCompact Φ)
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -41,8 +41,8 @@ theorem gSeqExt_inner_eventually_eq_source_on_compact
         letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
         letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
         ∀ t : ℝ, ∀ v w : TangentSpace I x,
-          (gSeqExt Φ R bf hsrc htgt k t).inner x v w =
-            (sourceMetric Φ hsrc htgt k t).inner ⟨x, hx⟩ v w := by
+          (gSeqExt Φ R bf hsrc k t).inner x v w =
+            (sourceMetric Φ k t).inner ⟨x, hx⟩ v w := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : IsManifold I ∞ P.M := P.smooth
@@ -57,7 +57,7 @@ theorem gSeqExt_inner_eventually_eq_source_on_compact
   let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
   intro t v w
   obtain ⟨W, _, hgrow, hchi⟩ := bf.chi_one k
-  have heq := gSeqExt_inner_of_mem Φ R bf hsrc htgt k t x hsrcx v w
+  have heq := gSeqExt_inner_of_mem Φ R bf hsrc k t x hsrcx v w
   rw [hchi x (hgrow (hN k hk hx))] at heq
   simpa only [one_smul, sub_self, zero_smul, add_zero] using heq
 
@@ -76,7 +76,7 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
       letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
       letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
       MetricUniformEquivalentOn univ (sourceMetricRestriction Φ R k)
-        (sourceMetric Φ hsrc htgt k t) B)
+        (sourceMetric Φ k t) B)
     (hShiT : ∀ k,
       letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
       letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
@@ -96,7 +96,7 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
         ∃ d : ℕ → ℝ → P.M → ℝ,
           (∀ k x, x ∈ K → ∀ t ∈ Icc a b,
             HasDerivWithinAt
-              (fun s => chartGramMatrix (gSeqExt Φ R bf hsrc htgt k s) x₀ x i j)
+              (fun s => chartGramMatrix (gSeqExt Φ R bf hsrc k s) x₀ x i j)
               (d k t x) (Icc a b) t) ∧
           (∀ k x, x ∈ K → ∀ t ∈ Icc a b, ‖d k t x‖ ≤ L) := by
   classical
@@ -120,7 +120,7 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
       IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
         (by decide : (1 : WithTop ℕ∞) <= ∞)
     if hx : x ∈ Φ.source k then
-      bf.chi k x * (-2 * (sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t ⟨x, hx⟩
+      bf.chi k x * (-2 * (sourceFlow Φ k).ricciAt t ⟨x, hx⟩
         (vec2 (chartBasisVecFiber (I := I) x₀ i x) (chartBasisVecFiber (I := I) x₀ j x)))
     else 0
   refine ⟨max 0 (2 * C * B * (Rframe * Rframe)), le_max_left _ _, d, ?_, ?_⟩
@@ -138,24 +138,24 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
         Φ hsrc htgt hab hcarrier hregular R hmetric hShiT k t ht ⟨x, hs⟩
         (chartBasisVecFiber (I := I) x₀ i x) (chartBasisVecFiber (I := I) x₀ j x)
         (hframe x hx i) (hframe x hx j)
-      have heq : (fun s => chartGramMatrix (gSeqExt Φ R bf hsrc htgt k s) x₀ x i j) =
-          (fun s => bf.chi k x * (sourceMetric Φ hsrc htgt k s).inner ⟨x, hs⟩
+      have heq : (fun s => chartGramMatrix (gSeqExt Φ R bf hsrc k s) x₀ x i j) =
+          (fun s => bf.chi k x * (sourceMetric Φ k s).inner ⟨x, hs⟩
             (chartBasisVecFiber (I := I) x₀ i x) (chartBasisVecFiber (I := I) x₀ j x) +
             (1 - bf.chi k x) * R.inner x (chartBasisVecFiber (I := I) x₀ i x)
               (chartBasisVecFiber (I := I) x₀ j x)) := by
         funext s
-        exact gSeqExt_inner_of_mem Φ R bf hsrc htgt k s x hs _ _
+        exact gSeqExt_inner_of_mem Φ R bf hsrc k s x hs _ _
       rw [heq]
       simpa only [d, dite_eq_left hs] using
         (hd.const_mul (bf.chi k x)).add_const
           ((1 - bf.chi k x) * R.inner x (chartBasisVecFiber (I := I) x₀ i x)
             (chartBasisVecFiber (I := I) x₀ j x))
     · have hsupp : x ∉ tsupport (bf.chi k) := fun h => hs (bf.chi_support k h)
-      have heq : (fun s => chartGramMatrix (gSeqExt Φ R bf hsrc htgt k s) x₀ x i j) =
+      have heq : (fun s => chartGramMatrix (gSeqExt Φ R bf hsrc k s) x₀ x i j) =
           (fun _ => R.inner x (chartBasisVecFiber (I := I) x₀ i x)
             (chartBasisVecFiber (I := I) x₀ j x)) := by
         funext s
-        exact gSeqExt_inner_of_notMem Φ R bf hsrc htgt k s x hsupp _ _
+        exact gSeqExt_inner_of_notMem Φ R bf hsrc k s x hsupp _ _
       rw [heq]
       simpa only [d, dite_eq_right hs] using hasDerivWithinAt_const t (Icc a b)
         (R.inner x (chartBasisVecFiber (I := I) x₀ i x) (chartBasisVecFiber (I := I) x₀ j x))
@@ -196,7 +196,7 @@ theorem exists_tendstoUniformlyOn_gSeqExt_chartGramMatrix_right_endpoint
       letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
       letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
       MetricUniformEquivalentOn univ (sourceMetricRestriction Φ R k)
-        (sourceMetric Φ hsrc htgt k t) B)
+        (sourceMetric Φ k t) B)
     (hShiT : ∀ k,
       letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
       letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
@@ -214,11 +214,11 @@ theorem exists_tendstoUniformlyOn_gSeqExt_chartGramMatrix_right_endpoint
       K ⊆ (trivializationAt E (TangentSpace I) x₀).baseSet →
       ∀ i j : Fin (Module.finrank ℝ E), ∀ g : ℝ → P.M → ℝ,
       (∀ t ∈ Ioo a b, TendstoUniformlyOn
-        (fun k x => chartGramMatrix (gSeqExt Φ R bf hsrc htgt k t) x₀ x i j)
+        (fun k x => chartGramMatrix (gSeqExt Φ R bf hsrc k t) x₀ x i j)
         (g t) atTop K) →
       ∃ gEnd : P.M → ℝ,
         TendstoUniformlyOn
-          (fun k x => chartGramMatrix (gSeqExt Φ R bf hsrc htgt k b) x₀ x i j)
+          (fun k x => chartGramMatrix (gSeqExt Φ R bf hsrc k b) x₀ x i j)
           gEnd atTop K ∧
         TendstoUniformlyOn g gEnd (𝓝[Ioo a b] b) K := by
   let : TopologicalSpace P.M := P.topology
@@ -229,7 +229,7 @@ theorem exists_tendstoUniformlyOn_gSeqExt_chartGramMatrix_right_endpoint
   obtain ⟨L, _, d, hd, hbound⟩ := exists_gSeqExt_chartGramMatrix_deriv_bound
     Φ hsrc htgt hab hcarrier hregular R hmetric hShiT bf x₀ K hK hchart i j
   exact DifferentialGeometry.Analysis.exists_tendstoUniformlyOn_right_endpoint_of_deriv_bound
-    hab (fun k t x => chartGramMatrix (gSeqExt Φ R bf hsrc htgt k t) x₀ x i j)
+    hab (fun k t x => chartGramMatrix (gSeqExt Φ R bf hsrc k t) x₀ x i j)
     d g hd (fun k x hx t ht => hbound k x hx t ⟨ht.1, ht.2.le⟩) hconv
 
 end DifferentialGeometry.CheegerGromovCompactness

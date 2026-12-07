@@ -127,7 +127,7 @@ def ricciQuadraticAt
     raisedSecondCompAt (I := I) basis gInv A a k *
       A (vec2 (basis k) (basis b))
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem raised02CompAt_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -155,7 +155,7 @@ private theorem raised02CompAt_symm
           rw [hInv a p, hInv b q, hA p q]
           ring
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem ricciQuadraticAt_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -196,7 +196,7 @@ theorem ricciQuadraticAt_symm
           A (vec2 (basis p) (basis a)) := by
           simp [Finset.sum_mul, mul_assoc]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem rm04RicciContractionAt_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -236,7 +236,7 @@ theorem rm04RicciContractionAt_symm
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [raised02CompAt_symm (I := I) basis gInv A hA hInv l k]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem rm04_slot1_trace_eq_neg_ricci
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -277,7 +277,7 @@ private theorem rm04_slot1_trace_eq_neg_ricci
     _ = -A (vec2 (basis p) (basis a)) := by
           rw [hTrace p a]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem trace_first_third_eq_neg_ricci
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -306,7 +306,7 @@ theorem trace_first_third_eq_neg_ricci
     _ = -A (vec2 (basis k) (basis l)) := by
         rw [hTrace k l]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem contracted_slot1_eq_quadratic
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -425,7 +425,7 @@ private theorem contracted_slot1_eq_quadratic
                   A (vec2 (basis p) (basis b)) := by
                   simp [Finset.sum_mul, mul_assoc]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem contracted_slot0_eq_neg_rm04RicciContraction
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -517,7 +517,7 @@ private theorem contracted_slot0_eq_neg_rm04RicciContraction
           dsimp [B]
           simp [rm04RicciContractionAt, mul_comm]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem metricTrace_rm04RicciContractionAt_eq_neg_inner
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -780,7 +780,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
           rw [← hslot1_contracted, hslot0_contracted]
           ring
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem curvature_ricci_rhs_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)

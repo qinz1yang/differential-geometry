@@ -452,7 +452,7 @@ def ricciCubeAt {x : M}
       DifferentialGeometry.Geometry.Curvature.ricciCompAt (I := I) basis Ric j k *
       DifferentialGeometry.Geometry.Curvature.ricciCompAt (I := I) basis Ric k i
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 theorem ricciCubeAt_diag {x : M}
     {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
     {scalar l1 l2 l3 : Real}
@@ -709,7 +709,7 @@ private theorem sum2ij {α : Type*} [AddCommMonoid α]
       exact fin2ij.left_inv I0
     rw [hslot]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem coordRic02 {x : M}
     (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
@@ -753,7 +753,7 @@ theorem ricciNorm_frame {x : M}
   rw [ricciNorm_inner (I := I) g Ric basis₁ hinv₁,
     ricciNorm_inner (I := I) g Ric basis₂ hinv₂]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 theorem ricciNormAt_diag {x : M}
     {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
     {scalar l1 l2 l3 : Real}
@@ -770,7 +770,7 @@ theorem ricciNormAt_diag {x : M}
   simp [Fin.sum_univ_three]
   ring
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 theorem reactAt_diag {x : M}
     {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
     {Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x}
@@ -790,7 +790,7 @@ theorem reactAt_diag {x : M}
   rw [curv3_neg_eq]
   ring
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 theorem trace_free_ricci_reaction_relation_in_basis {x : M}
     {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
     {Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x}

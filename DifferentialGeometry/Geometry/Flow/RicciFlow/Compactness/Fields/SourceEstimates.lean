@@ -110,7 +110,7 @@ theorem sourceEquivOn
     MetricUniformEquivalentOn (I := I)
       (Set.univ : Set (SourceDomain (I := I) Φ k))
       (sourceMetricRestriction (I := I) Φ R k)
-      (sourceMetric (I := I) Φ hsrc htgt k t) (Crel * B t) := by
+      (sourceMetric (I := I) Φ k t) (Crel * B t) := by
   let : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
   let : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
@@ -165,7 +165,7 @@ theorem sourceShi
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf (I := I) Φ k (hsrc k)
     MovingShiBoundOn (I := I) (Set.univ : Set (SourceDomain (I := I) Φ k)) β ψ
-      (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t) N KShi := by
+      (fun _ t => sourceMetric (I := I) Φ k t) N KShi := by
   let : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
   let : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
@@ -268,7 +268,7 @@ theorem hbound_of_equiv
           letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
           letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
           letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-          (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v := by
+          (sourceMetric (I := I) Φ k t).inner y v v := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -301,7 +301,7 @@ theorem conv0_of_cp
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (hsrc : SourceIsSigmaCompact Φ)
     (g0 : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
@@ -317,7 +317,7 @@ theorem conv0_of_cp
            letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
              sourceDomSigmaOf (I := I) Φ k (hsrc k)
            metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ k K) 0
-             (sourceMetric (I := I) Φ hsrc htgt k 0)
+             (sourceMetric (I := I) Φ k 0)
              (sourceMetricRestriction (I := I) Φ (k := k) g0)
              (sourceMetricRestriction (I := I) Φ R k) < ε)) :
     letI : TopologicalSpace P.M := P.topology;
@@ -328,7 +328,7 @@ theorem conv0_of_cp
         |(letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
           letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
           letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-          (sourceMetric (I := I) Φ hsrc htgt k 0).inner ⟨x, hx⟩ v w)
+          (sourceMetric (I := I) Φ k 0).inner ⟨x, hx⟩ v w)
           - g0.inner x v w| < ε := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -385,18 +385,18 @@ theorem conv0_of_cp
       rfl
   rw [hsing] at hsup
   have hpt := derivNorm_le_sup_sing (I := I) 0
-    (sourceMetric (I := I) Φ hsrc htgt k 0)
+    (sourceMetric (I := I) Φ k 0)
     (sourceMetricRestriction (I := I) Φ (k := k) g0)
     (sourceMetricRestriction (I := I) Φ R k)
     y 0 le_rfl
   have hlt : metricDerivNorm (I := I) 0
-      (sourceMetric (I := I) Φ hsrc htgt k 0)
+      (sourceMetric (I := I) Φ k 0)
       (sourceMetricRestriction (I := I) Φ (k := k) g0)
       (sourceMetricRestriction (I := I) Φ R k)
       y < ε / (n * Cx + 1) :=
     lt_of_le_of_lt hpt hsup
   have hbound := metricInnerApply_diff_le (I := I)
-    (sourceMetric (I := I) Φ hsrc htgt k 0)
+    (sourceMetric (I := I) Φ k 0)
     (sourceMetricRestriction (I := I) Φ (k := k) g0)
     (sourceMetricRestriction (I := I) Φ R k)
     y vSource wSource
@@ -412,13 +412,13 @@ theorem conv0_of_cp
     norm_cast
   rw [hres0, hrefsum, hnfin] at hbound
   have h1 : n * metricDerivNorm (I := I) 0
-        (sourceMetric (I := I) Φ hsrc htgt k 0)
+        (sourceMetric (I := I) Φ k 0)
         (sourceMetricRestriction (I := I) Φ (k := k) g0)
         (sourceMetricRestriction (I := I) Φ R k)
         y * Cx
       <= n * (ε / (n * Cx + 1)) * Cx := by
     have hd0 : 0 <= metricDerivNorm (I := I) 0
-        (sourceMetric (I := I) Φ hsrc htgt k 0)
+        (sourceMetric (I := I) Φ k 0)
         (sourceMetricRestriction (I := I) Φ (k := k) g0)
         (sourceMetricRestriction (I := I) Φ R k)
         y := Real.sqrt_nonneg _
@@ -439,7 +439,7 @@ theorem lipTail_of_source
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
     (hlipG : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
@@ -454,8 +454,8 @@ theorem lipTail_of_source
               letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
               letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
                 sourceDomSigmaOf (I := I) Φ k (hsrc k)
-              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ hsrc htgt k s)
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+              metricDerivNorm (I := I) a (sourceMetric (I := I) Φ k s)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y <= Lt * |s - t|) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -465,8 +465,8 @@ theorem lipTail_of_source
     forall p : Nat, exists Lt : Real, 0 <= Lt /\
       forall (k : Nat) (s t : Real), s ∈ Set.Icc β ψ -> t ∈ Set.Icc β ψ ->
         forall a : Nat, a <= p -> forall z : P.M, z ∈ bf.grow k ->
-          metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= Lt * |s - t| := by
+          metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z <= Lt * |s - t| := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -504,71 +504,71 @@ theorem lipTail_of_source
     change IsManifold I ∞ ↥O; infer_instance
   have hyO : y ∈ O := hgrowW hzgrow
   have hdiffO : Tensor0SBundle.metricTensorField (I := I)
-        (((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+        (((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
           (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O)
       - Tensor0SBundle.metricTensorField (I := I)
-        (((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+        (((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
           (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O)
       = Tensor0SBundle.metricTensorField (I := I)
-          ((sourceMetric (I := I) Φ hsrc htgt k s).restrictOpen (I := I) O)
+          ((sourceMetric (I := I) Φ k s).restrictOpen (I := I) O)
         - Tensor0SBundle.metricTensorField (I := I)
-          ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O) := by
+          ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O) := by
     refine DFunLike.ext _ _ (fun w => ?_)
     refine ContinuousMultilinearMap.ext (fun vs => ?_)
     have hwW : (((w : SourceDomain (I := I) Φ k)) : P.M) ∈ W := w.2
     have hwsrc : (((w : SourceDomain (I := I) Φ k)) : P.M) ∈ Φ.source k :=
       (w : SourceDomain (I := I) Φ k).2
     change (Tensor0SBundle.metricTensorField (I := I)
-          (((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+          (((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O) w
         - Tensor0SBundle.metricTensorField (I := I)
-          (((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+          (((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O) w) vs
       = (Tensor0SBundle.metricTensorField (I := I)
-            ((sourceMetric (I := I) Φ hsrc htgt k s).restrictOpen (I := I) O) w
+            ((sourceMetric (I := I) Φ k s).restrictOpen (I := I) O) w
         - Tensor0SBundle.metricTensorField (I := I)
-            ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O) w) vs
+            ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O) w) vs
     rw [sub_apply, sub_apply]
     change
-      (gSeqExt (I := I) Φ R bf hsrc htgt k s).inner
+      (gSeqExt (I := I) Φ R bf hsrc k s).inner
           (((w : SourceDomain (I := I) Φ k)) : P.M) (vs 0) (vs 1)
-        - (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+        - (gSeqExt (I := I) Φ R bf hsrc k t).inner
           (((w : SourceDomain (I := I) Φ k)) : P.M) (vs 0) (vs 1)
-        = (sourceMetric (I := I) Φ hsrc htgt k s).inner
+        = (sourceMetric (I := I) Φ k s).inner
             (w : SourceDomain (I := I) Φ k) (vs 0) (vs 1)
-          - (sourceMetric (I := I) Φ hsrc htgt k t).inner
+          - (sourceMetric (I := I) Φ k t).inner
             (w : SourceDomain (I := I) Φ k) (vs 0) (vs 1)
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k s
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k s
         (((w : SourceDomain (I := I) Φ k)) : P.M) hwsrc (vs 0) (vs 1),
-      gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+      gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
         (((w : SourceDomain (I := I) Φ k)) : P.M) hwsrc (vs 0) (vs 1),
       hW1 _ hwW]
     simp
-  calc metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-        (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z
+  calc metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+        (gSeqExt (I := I) Φ R bf hsrc k t) R z
       = metricDerivNorm (I := I) a
-          ((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+          ((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k))
-          ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+          ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k))
           (sourceMetricRestriction (I := I) Φ R k) y :=
         (metricDerivNorm_restrictOpen (I := I) _ _ _ (sourceOpen (I := I) Φ k) a y).symm
     _ = metricDerivNorm (I := I) a
-          (((gSeqExt (I := I) Φ R bf hsrc htgt k s).restrictOpen (I := I)
+          (((gSeqExt (I := I) Φ R bf hsrc k s).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O)
-          (((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+          (((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O)
           ((sourceMetricRestriction (I := I) Φ R k).restrictOpen (I := I) O)
           (⟨y, hyO⟩ : ↥O) :=
         (metricDerivNorm_restrictOpen (I := I) _ _ _ O a (⟨y, hyO⟩ : ↥O)).symm
     _ = metricDerivNorm (I := I) a
-          ((sourceMetric (I := I) Φ hsrc htgt k s).restrictOpen (I := I) O)
-          ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O)
+          ((sourceMetric (I := I) Φ k s).restrictOpen (I := I) O)
+          ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O)
           ((sourceMetricRestriction (I := I) Φ R k).restrictOpen (I := I) O)
           (⟨y, hyO⟩ : ↥O) :=
         metricDerivNorm_congr_difference (I := I) a _ _ _ _ _ (⟨y, hyO⟩ : ↥O) hdiffO
-    _ = metricDerivNorm (I := I) a (sourceMetric (I := I) Φ hsrc htgt k s)
-          (sourceMetric (I := I) Φ hsrc htgt k t)
+    _ = metricDerivNorm (I := I) a (sourceMetric (I := I) Φ k s)
+          (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ R k) y :=
         metricDerivNorm_restrictOpen (I := I) _ _ _ O a (⟨y, hyO⟩ : ↥O)
     _ <= Lt * |s - t| := hLt k s t hs ht a ha y hzgrow
@@ -578,7 +578,7 @@ theorem covTail_of_bounds
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
     (hcovSource : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
@@ -592,7 +592,7 @@ theorem covTail_of_bounds
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
             letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
               sourceDomSigmaOf (I := I) Φ k (hsrc k)
-            metricCovDerivNorm (I := I) q (sourceMetric (I := I) Φ hsrc htgt k t)
+            metricCovDerivNorm (I := I) q (sourceMetric (I := I) Φ k t)
               (sourceMetricRestriction (I := I) Φ R k) y <= C) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -602,7 +602,7 @@ theorem covTail_of_bounds
     forall q : Nat, exists C : Real, forall (k : Nat) (t : Real), t ∈ Set.Icc β ψ ->
       forall z : P.M, z ∈ bf.grow k ->
         metricCovDerivNorm (I := I) q
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= C := by
+          (gSeqExt (I := I) Φ R bf hsrc k t) R z <= C := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -633,45 +633,45 @@ theorem covTail_of_bounds
   let : T2Space ↥O := inferInstance
   have hyO : y ∈ O := hgrowW hzgrow
   have hfieldO : Tensor0SBundle.metricTensorField (I := I)
-        (((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+        (((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
           (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O) =
       Tensor0SBundle.metricTensorField (I := I)
-        ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O) := by
+        ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O) := by
     refine DFunLike.ext _ _ (fun w => ?_)
     refine ContinuousMultilinearMap.ext (fun vs => ?_)
     have hwW : (((w : SourceDomain (I := I) Φ k)) : P.M) ∈ W := w.2
     have hwsrc : (((w : SourceDomain (I := I) Φ k)) : P.M) ∈ Φ.source k :=
       (w : SourceDomain (I := I) Φ k).2
     change
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+      (gSeqExt (I := I) Φ R bf hsrc k t).inner
           (((w : SourceDomain (I := I) Φ k)) : P.M) (vs 0) (vs 1) =
-        (sourceMetric (I := I) Φ hsrc htgt k t).inner
+        (sourceMetric (I := I) Φ k t).inner
           (w : SourceDomain (I := I) Φ k) (vs 0) (vs 1)
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
       (((w : SourceDomain (I := I) Φ k)) : P.M) hwsrc (vs 0) (vs 1), hW1 _ hwW]
     simp
   calc
     metricCovDerivNorm (I := I) q
-        (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z =
+        (gSeqExt (I := I) Φ R bf hsrc k t) R z =
       metricCovDerivNorm (I := I) q
-        ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+        ((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
           (sourceOpen (I := I) Φ k))
         (sourceMetricRestriction (I := I) Φ R k) y :=
       (covNorm_restrictOpen (I := I) _ _ (sourceOpen (I := I) Φ k) q y).symm
     _ = metricCovDerivNorm (I := I) q
-        (((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
+        (((gSeqExt (I := I) Φ R bf hsrc k t).restrictOpen (I := I)
           (sourceOpen (I := I) Φ k)).restrictOpen (I := I) O)
         ((sourceMetricRestriction (I := I) Φ R k).restrictOpen (I := I) O)
         (⟨y, hyO⟩ : ↥O) :=
       (covNorm_restrictOpen (I := I) _ _ O q (⟨y, hyO⟩ : ↥O)).symm
     _ = metricCovDerivNorm (I := I) q
-        ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O)
+        ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O)
         ((sourceMetricRestriction (I := I) Φ R k).restrictOpen (I := I) O)
         (⟨y, hyO⟩ : ↥O) := by
       unfold metricCovDerivNorm
       rw [metricCovDeriv_eq_covDerivOfField, metricCovDeriv_eq_covDerivOfField, hfieldO]
     _ = metricCovDerivNorm (I := I) q
-        (sourceMetric (I := I) Φ hsrc htgt k t)
+        (sourceMetric (I := I) Φ k t)
         (sourceMetricRestriction (I := I) Φ R k) y :=
       covNorm_restrictOpen (I := I) _ _ O q (⟨y, hyO⟩ : ↥O)
     _ <= C := hC k t ht y hzgrow
@@ -737,8 +737,8 @@ theorem lipschitz_source_of_solution
         exists Ls : Real, 0 <= Ls /\
           forall (s t : Real), s ∈ Set.Icc β ψ -> t ∈ Set.Icc β ψ ->
             forall b : Nat, b <= p -> forall y : SourceDomain (I := I) Φ k, y ∈ C ->
-              metricDerivNorm (I := I) b (sourceMetric (I := I) Φ hsrc htgt k s)
-                (sourceMetric (I := I) Φ hsrc htgt k t)
+              metricDerivNorm (I := I) b (sourceMetric (I := I) Φ k s)
+                (sourceMetric (I := I) Φ k t)
                 (sourceMetricRestriction (I := I) Φ R k) y <= Ls * |s - t| := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -771,39 +771,39 @@ theorem lipschitz_source_of_solution
   have hequivU : MetricUniformEquivalentOnWindow (I := I)
       (Set.univ : Set (SourceDomain (I := I) Φ k)) β ψ
       (sourceMetricRestriction (I := I) Φ R k)
-      (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t) (fun t => Crel * B t) :=
+      (fun _ t => sourceMetric (I := I) Φ k t) (fun t => Crel * B t) :=
     fun _ t ht => sourceEquivOn (I := I) Φ R hsrc htgt β ψ gRefT B Crel hequivT hrel k t ht
   have hBmax'1 : (1 : Real) <= Crel * Bmax := by nlinarith
   have hBmax' : forall t : Real, t ∈ Set.Icc β ψ -> Crel * B t <= Crel * Bmax :=
     fun t ht => mul_le_mul_of_nonneg_left (hBmax t ht) (le_trans zero_le_one hCrel1)
   have hShiU : forall N : Nat, MovingShiBoundOn (I := I)
       (Set.univ : Set (SourceDomain (I := I) Φ k)) β ψ
-      (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t) N (KShiF N) :=
+      (fun _ t => sourceMetric (I := I) Φ k t) N (KShiF N) :=
     fun N => sourceShi (I := I) Φ hsrc htgt β ψ N (KShiF N) (hKShiF N) k
   have hS : forall _i : Nat, IsSolutionOn (I := I)
-      (sourceFlow (I := I) Φ k (hsrc k) (htgt k)) :=
+      (sourceFlow (I := I) Φ k) :=
     fun _ => isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k)
   have hmet : forall (_i : Nat) (r : Real),
-      (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).family.metric r
-        = sourceMetric (I := I) Φ hsrc htgt k r := fun _ _ => rfl
+      (sourceFlow (I := I) Φ k).family.metric r
+        = sourceMetric (I := I) Φ k r := fun _ _ => rfl
   have hreg : forall _i : Nat, Set.Icc β ψ ⊆ X.D.regular := fun _ => hwin
   have hDreg : forall {t : Real}, t ∈ X.D.regular -> X.D.regular ∈ nhds t :=
     fun {t} ht => X.D.regular_isOpen.mem_nhds ht
   have h0 := hgLip0Solution (I := I)
     (K := C) (U := (Set.univ : Set (SourceDomain (I := I) Φ k)))
-    (gSeq := fun _ t => sourceMetric (I := I) Φ hsrc htgt k t)
+    (gSeq := fun _ t => sourceMetric (I := I) Φ k t)
     (gRef := sourceMetricRestriction (I := I) Φ R k)
     (Set.subset_univ C) (fun t => Crel * B t) hequivU
     (Crel * Bmax) hBmax'1 hBmax'
     (KShiF 0) (hKShiF0 0)
     (fun i t ht x hx => hShiU 0 0 le_rfl i t ht x hx)
-    (fun _ => X.D) (fun _ => sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+    (fun _ => X.D) (fun _ => sourceFlow (I := I) Φ k)
     hS hmet hreg
   have hswap : SolutionTimeDerivativeCommutation (I := I) (sourceMetricRestriction (I := I) Φ R k)
-      (fun _ => X.D) (fun _ => sourceFlow (I := I) Φ k (hsrc k) (htgt k)) :=
+      (fun _ => X.D) (fun _ => sourceFlow (I := I) Φ k) :=
     fun _i N p' hp V x0 =>
       solutionTowerSwap_regularity (I := I) (sourceMetricRestriction (I := I) Φ R k)
-        (sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+        (sourceFlow (I := I) Φ k)
         (isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
         N hDreg p' hp V x0
   have hpack : forall a : Nat, 1 <= a -> a <= p ->
@@ -812,11 +812,11 @@ theorem lipschitz_source_of_solution
         exists KShi : Real, exists CN : Real,
           MetricUniformEquivalentOnWindow (I := I) U β ψ
             (sourceMetricRestriction (I := I) Φ R k)
-            (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t) B' /\
+            (fun _ t => sourceMetric (I := I) Φ k t) B' /\
           1 <= Bmax' /\ (forall t, t ∈ Set.Icc β ψ -> B' t <= Bmax') /\
           (forall r : Nat, 1 <= r -> r < a ->
             MetricCovDerivOrderBoundOnWindow (I := I) U β ψ
-              (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t)
+              (fun _ t => sourceMetric (I := I) Φ k t)
               (sourceMetricRestriction (I := I) Φ R k) r (Cg r)) /\
           0 <= KShi /\
           (forall s : Nat, s <= a -> forall i : Nat,
@@ -824,12 +824,12 @@ theorem lipschitz_source_of_solution
               forall x : SourceDomain (I := I) Φ k, x ∈ U ->
                 Real.sqrt
                   (Tensor0SBundle.normSq0S (I := I)
-                    (sourceMetric (I := I) Φ hsrc htgt k t) x (2 + s)
-                    (ricCovTower (I := I) (sourceMetric (I := I) Φ hsrc htgt k t)
-                      (sourceMetric (I := I) Φ hsrc htgt k t) s x)) <= KShi) /\
+                    (sourceMetric (I := I) Φ k t) x (2 + s)
+                    (ricCovTower (I := I) (sourceMetric (I := I) Φ k t)
+                      (sourceMetric (I := I) Φ k t) s x)) <= KShi) /\
           0 <= CN /\
           MetricCovDerivOrderBoundOnWindow (I := I) C β ψ
-            (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t)
+            (fun _ t => sourceMetric (I := I) Φ k t)
             (sourceMetricRestriction (I := I) Φ R k) a CN := by
     intro a ha1 hap
     obtain ⟨U₁, hU₁o, hCU₁, hU₁c⟩ :=
@@ -838,17 +838,17 @@ theorem lipschitz_source_of_solution
       exists_isOpen_superset_and_isCompact_closure hU₁c
     have hbd : forall r : Nat, exists c : Real,
         forall z : SourceDomain (I := I) Φ k, z ∈ closure U₂ ->
-          metricCovDerivNorm (I := I) r (sourceMetric (I := I) Φ hsrc htgt k β)
+          metricCovDerivNorm (I := I) r (sourceMetric (I := I) Φ k β)
             (sourceMetricRestriction (I := I) Φ R k) z <= c :=
       fun r => metricCovDerivNorm_bddOn (I := I) hU₂c r
-        (sourceMetric (I := I) Φ hsrc htgt k β) (sourceMetricRestriction (I := I) Φ R k)
+        (sourceMetric (I := I) Φ k β) (sourceMetricRestriction (I := I) Φ R k)
     choose cInitial hcInitial using hbd
     have horders := covOrderBound_of_solution (I := I)
       (K := closure U₁) (U := U₂) (β := β) (ψ := ψ) (t0 := β)
-      (gSeq := fun _ t => sourceMetric (I := I) Φ hsrc htgt k t)
+      (gSeq := fun _ t => sourceMetric (I := I) Φ k t)
       (gRef := sourceMetricRestriction (I := I) Φ R k)
       hU₁c hU₂o hclU₂ a
-      (fun _ => X.D) (fun _ => sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+      (fun _ => X.D) (fun _ => sourceFlow (I := I) Φ k)
       hS hmet hreg
       (fun t => Crel * B t)
       (metricUniformEquivalentOnWindow_mono (I := I) (Set.subset_univ U₂) hequivU)
@@ -866,7 +866,7 @@ theorem lipschitz_source_of_solution
         exact sub_le_sub_right ht.2 β)
     have hCw : forall r : Nat, exists Cw : Real, 1 <= r -> r <= a ->
         MetricCovDerivOrderBoundOnWindow (I := I) (closure U₁) β ψ
-          (fun _ t => sourceMetric (I := I) Φ hsrc htgt k t)
+          (fun _ t => sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ R k) r Cw := by
       intro r
       by_cases h : 1 <= r ∧ r <= a
@@ -885,10 +885,10 @@ theorem lipschitz_source_of_solution
         (le_max_left _ _)
   obtain ⟨Ls, hLs0, hLs⟩ := hgLipFinSolution (I := I)
     (K := C) (β := β) (ψ := ψ) (p := p)
-    (gSeq := fun _ t => sourceMetric (I := I) Φ hsrc htgt k t)
+    (gSeq := fun _ t => sourceMetric (I := I) Φ k t)
     (gRef := sourceMetricRestriction (I := I) Φ R k)
     (D := fun _ => X.D)
-    (S := fun _ => sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+    (S := fun _ => sourceFlow (I := I) Φ k)
     hC hS hmet hreg hswap h0 ⟨hpack⟩
   exact ⟨Ls, hLs0, fun s t hs ht b hb y hy => hLs 0 s hs t ht b hb y hy⟩
 

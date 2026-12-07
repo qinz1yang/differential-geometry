@@ -80,8 +80,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
       ∀ y, PointedFlowData.rmNormSq (X.term i) t y ≤ C) :
     let Φ := FlowSequence.singletonTimeMaps P.maps 0 hzero
     ∃ (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
-      (htgt : TargetIsSigmaCompact Φ),
-      Nonempty (HalfLineMetricConvergenceData Φ P.limit.metric bf hsrc htgt) := by
+      (_ : TargetIsSigmaCompact Φ),
+      Nonempty (HalfLineMetricConvergenceData Φ P.limit.metric bf hsrc) := by
   classical
   let Φ := FlowSequence.singletonTimeMaps P.maps 0 hzero
   have hsrc : SourceIsSigmaCompact Φ := fun i =>
@@ -117,8 +117,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
   intro i t ht x hx hy v w
   exact (KappaSolutions.pointed_srcMetric_inner_eq_pullback
     (pointedCGHMapsOfManifold (L.windowSequence (hw.le.trans hwd.le))
-      L.space L.subseq L.maps) ksrc ktgt (σ i) t x hx v w).trans
-    (KappaSolutions.pointed_srcMetric_inner_eq_pullback Φ hsrc htgt
+      L.space L.subseq L.maps) ksrc (σ i) t x hx v w).trans
+    (KappaSolutions.pointed_srcMetric_inner_eq_pullback Φ hsrc
       ((ρ ∘ τ) i) t x hy v w).symm
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -162,9 +162,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
     (hzero : ∀ i, 0 ∈ (X.interval i).carrier)
     {bf : BumpFamily (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
     {hsrc : SourceIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
-    {htgt : TargetIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
     (co : HalfLineMetricConvergenceData (FlowSequence.singletonTimeMaps P.maps 0 hzero)
-      P.limit.metric bf hsrc htgt)
+      P.limit.metric bf hsrc)
     {A width C : ℝ} (hw : 0 < width) (hwd : width < A) (N : ℕ)
     (hcarrier : ∀ i, Icc (-A) 0 ⊆
       (X.interval (P.subseq (co.φ (i + N)))).carrier)
@@ -179,8 +178,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
     let Ψ := pointedCGHMapsOfManifold (L.windowSequence (hw.le.trans hwd.le))
       L.space L.subseq L.maps
     ∃ (cg : BumpFamily Ψ) (ksrc : SourceIsSigmaCompact Ψ)
-      (ktgt : TargetIsSigmaCompact Ψ),
-      BumpMetricConvergence Ψ L.space.metric cg ksrc ktgt id co.gInf (-width) 0 := by
+      (_ : TargetIsSigmaCompact Ψ),
+      BumpMetricConvergence Ψ L.space.metric cg ksrc id co.gInf (-width) 0 := by
   classical
   let k : ℕ → ℕ := fun i => co.φ (i + N)
   have hk : StrictMono k := co.strictMono.comp (fun _ _ h => Nat.add_lt_add_right h N)
@@ -204,9 +203,9 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
     strictMono_id htail
   intro i t ht x hx hy v w
   exact (KappaSolutions.pointed_srcMetric_inner_eq_pullback
-    (FlowSequence.singletonTimeMaps P.maps 0 hzero) hsrc htgt
+    (FlowSequence.singletonTimeMaps P.maps 0 hzero) hsrc
       ((co.φ ∘ fun i => i + N) i) t x hx v w).trans
-    (KappaSolutions.pointed_srcMetric_inner_eq_pullback Ψ ksrc ktgt i t x hy v w).symm
+    (KappaSolutions.pointed_srcMetric_inner_eq_pullback Ψ ksrc i t x hy v w).symm
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

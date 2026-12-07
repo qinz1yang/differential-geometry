@@ -109,7 +109,7 @@ private theorem repr_eq_sum_gInv_mul_inner {Idx : Type*} [Fintype Idx] [Decidabl
   simp only [← Finset.mul_sum, step2]
   simp
 
-omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 private theorem tensor0S_sum_smul_apply {Idx : Type*} {x : M} {q : ℕ}
     (c : (Fin q → Idx) → Real)
     (F : (Fin q → Idx) →
@@ -125,7 +125,7 @@ private theorem tensor0S_sum_smul_apply {Idx : Type*} {x : M} {q : ℕ}
       rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih]
       rfl
 
-omit [IsManifold I ∞ M] in
+omit [IsManifold I ∞ M] [IsManifold I 1 M] in
 private theorem tensor0S_apply_eq_sum_component {Idx : Type*} [Fintype Idx]
     {x : M} {q : ℕ}
     (bas : Module.Basis Idx Real (TangentSpace I x))

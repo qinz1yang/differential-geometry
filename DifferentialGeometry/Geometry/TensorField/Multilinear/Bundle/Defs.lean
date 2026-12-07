@@ -801,8 +801,7 @@ abbrev MultilinearSection
     (E : B → Type*) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)]
     [TopologicalSpace (TotalSpace F E)]
     [FiberBundle F E] [VectorBundle 𝕜 F E]
-    (n : WithTop ℕ∞) [hSmooth : ContMDiffVectorBundle n F E IB] (s : ℕ) :=
-  let _ := hSmooth
+    (n : WithTop ℕ∞) (s : ℕ) :=
   ContMDiffSection IB
     (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
     n
@@ -819,7 +818,7 @@ def smulByFun {s : ℕ}
     MultilinearSection 𝕜 F IB E n s :=
   ⟨fun x => φ x • α x, hφ.smul_section α.contMDiff⟩
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem smulByFun_apply {s : ℕ}
     (φ : B → 𝕜) (hφ : ContMDiff IB 𝓘(𝕜) n φ)
@@ -846,6 +845,7 @@ noncomputable def fromScalarField
     simp_rw [hcoord]
     exact hf.contMDiffAt⟩
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem fromScalarField_apply
     (f : B → 𝕜) (hf : ContMDiff IB 𝓘(𝕜) n f) (x : B)
@@ -857,6 +857,7 @@ noncomputable def toScalarField
     (α : MultilinearSection 𝕜 F IB E n 0) : B → 𝕜 :=
   fun x => α.toFun x Fin.elim0
 
+omit [ContMDiffVectorBundle n F E IB] in
 theorem toScalarField_contMDiff
     (α : MultilinearSection 𝕜 F IB E n 0) :
     ContMDiff IB 𝓘(𝕜) n α.toScalarField := by
@@ -874,6 +875,7 @@ theorem toScalarField_contMDiff
   simp_rw [continuousMultilinearMap_basis_repr]
   exact congrArg (α.toFun x) (Subsingleton.elim _ _)
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem toScalarField_fromScalarField
     (f : B → 𝕜) (hf : ContMDiff IB 𝓘(𝕜) n f) :
@@ -881,6 +883,7 @@ theorem toScalarField_fromScalarField
   ext x
   exact fromScalarField_apply n f hf x Fin.elim0
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem fromScalarField_toScalarField
     (α : MultilinearSection 𝕜 F IB E n 0) :
@@ -893,7 +896,7 @@ theorem fromScalarField_toScalarField
   rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
   exact congrArg (α.toFun x) (Subsingleton.elim Fin.elim0 v)
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem toScalarField_add
     (α β : MultilinearSection 𝕜 F IB E n 0) :
@@ -904,7 +907,7 @@ theorem toScalarField_add
   rw [show (α + β).toFun x = α.toFun x + β.toFun x from rfl]
   exact add_apply _ _ _
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem toScalarField_smulByFun
     (φ : B → 𝕜) (hφ : ContMDiff IB 𝓘(𝕜) n φ)

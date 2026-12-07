@@ -135,7 +135,7 @@ theorem tensor0S_two_eval_coordFrame_sum
           simp [b, pair]
 
 omit [IsManifold I 2 M] in
-omit h_mfd [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
+omit h_mfd [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 theorem tensor0S_two_symm_of_coordFrame
     {Idx : Type*}
     {x₀ : M}

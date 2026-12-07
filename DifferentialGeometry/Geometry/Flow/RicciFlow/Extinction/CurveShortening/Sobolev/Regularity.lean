@@ -42,7 +42,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_eq_of_inclusion
-    {ι : Type*} [Fintype ι]
+    {ι : Type*} [Finite ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (v : CircleHsPi g ι ((k : ℝ) + 3)) (w : CircleHsPi g ι 3)
     (hp : circleHsPiInclusion g ι
@@ -57,6 +57,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_eq_of_i
     Lm (AddCircle.firstJetHs g (k + 2) (Em v)) =
       circleFirstJet g
         (circleHsPiInclusion g ι (by norm_num : (1 : ℝ) + 1 ≤ 3) w) := by
+  have : Fintype ι := Fintype.ofFinite ι
   intro Em Lm
   let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)

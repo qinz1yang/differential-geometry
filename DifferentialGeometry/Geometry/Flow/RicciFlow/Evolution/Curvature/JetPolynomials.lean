@@ -30,6 +30,7 @@ def tensorOfPolynomialComponents {n r : ℕ} {σ : Type*} {x : M}
     Tensor0SSpace r I x :=
   (coordEquiv0S (I := I) basis r).symm (fun slots => MvPolynomial.eval v (P slots))
 
+omit [IsManifold I ∞ M] in
 theorem component0S_tensorOfPolynomialComponents
     {n r : ℕ} {σ : Type*} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
@@ -41,6 +42,7 @@ theorem component0S_tensorOfPolynomialComponents
     (fun slots => MvPolynomial.eval v (P slots))) slots
   simpa only [tensorOfPolynomialComponents, coordEquiv0S_apply] using h
 
+omit [IsManifold I ∞ M] in
 theorem tensorOfPolynomialComponents_eq_of_components
     {n r : ℕ} {σ : Type*} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))

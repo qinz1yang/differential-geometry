@@ -46,7 +46,7 @@ private theorem directionalDeriv_congr_nhds
   rfl
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_add {x : M}
     (alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -59,7 +59,7 @@ private theorem oneForm_eval_const_add {x : M}
   exact map_add (cotangentToDual (I := I) alpha) A B
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_sub {x : M}
     (alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -72,7 +72,7 @@ private theorem oneForm_eval_const_sub {x : M}
   exact map_sub (cotangentToDual (I := I) alpha) A B
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_neg {x : M}
     (alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -83,7 +83,7 @@ private theorem oneForm_eval_const_neg {x : M}
   exact map_neg (cotangentToDual (I := I) alpha) A
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_smul {x : M}
     (alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -94,7 +94,7 @@ private theorem oneForm_eval_const_smul {x : M}
   simp [smul_eq_mul]
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_sub_add_sub {x : M}
     (alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -1136,7 +1136,7 @@ theorem firstBianchiAt_of_leviCivita_realizes
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem rm04_pair_symm_of_input_output_first
     {x : M}
     {Rm04 : Tensor04At (I := I) (M := M) x}
@@ -1552,7 +1552,7 @@ theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
   linarith
 
 omit [IsManifold I 3 M] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [IsManifold I 1 M] in
 theorem tensor0S_ricciIdentity_of_leviCivita
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13Section (I := I) (M := M))

@@ -56,7 +56,7 @@ theorem exists_metric_extension_covariant_derivative_bound_on_closed_interval
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ C : ℝ, 0 < C ∧ ∀ q ≤ p, ∀ t ∈ Icc a b, ∀ x ∈ K,
-      metricCovDerivNorm q (gSeqExt Φ R bf hsrc htgt i t) R x ≤ C := by
+      metricCovDerivNorm q (gSeqExt Φ R bf hsrc i t) R x ≤ C := by
   classical
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -65,11 +65,11 @@ theorem exists_metric_extension_covariant_derivative_bound_on_closed_interval
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   choose C hC using fun q : ℕ =>
-    metricCovDerivNorm_bddOn hK q (gSeqExt Φ R bf hsrc htgt i a) R
+    metricCovDerivNorm_bddOn hK q (gSeqExt Φ R bf hsrc i a) R
   let B : ℝ := ∑ q ∈ Finset.range (p + 1), max (C q) 0
   have hB : 0 ≤ B := Finset.sum_nonneg fun q _ => le_max_right _ _
   have hbaseBound (q : ℕ) (hq : q ≤ p) (x : P.M) (hx : x ∈ K) :
-      metricCovDerivNorm q (gSeqExt Φ R bf hsrc htgt i a) R x ≤ B := by
+      metricCovDerivNorm q (gSeqExt Φ R bf hsrc i a) R x ≤ B := by
     have hqb : C q ≤ B := (le_max_left _ _).trans
       (Finset.single_le_sum (fun j _ => le_max_right (C j) 0)
         (Finset.mem_range.mpr (by omega)))
@@ -79,7 +79,7 @@ theorem exists_metric_extension_covariant_derivative_bound_on_closed_interval
       exists_metric_extension_time_lipschitz_constant_on_closed_interval
         Φ R bf hsrc htgt hab hslab hregular i K hK p
     exact exists_metricCovDerivNorm_bound_on_closed_interval
-      (g := fun t => gSeqExt Φ R bf hsrc htgt i t) R hab.le p hlip hbaseBound
+      (g := fun t => gSeqExt Φ R bf hsrc i t) R hab.le p hlip hbaseBound
   · have hba : b ≤ a := le_of_not_gt hab
     refine ⟨B + 1, by positivity, ?_⟩
     intro q hq t ht x hx

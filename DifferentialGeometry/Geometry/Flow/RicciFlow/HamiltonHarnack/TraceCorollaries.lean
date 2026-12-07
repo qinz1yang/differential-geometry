@@ -195,7 +195,7 @@ private theorem scalar_path_differential_inequality
   dsimp only [w] at htrace' hupperHalf ⊢
   nlinarith
 
-omit [SigmaCompactSpace M] [IsManifold I 1 M] [CompleteSpace E] [T2Space M] in
+omit [SigmaCompactSpace M] [IsManifold I 1 M] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor02_apply_eq_coordinate_sum
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -214,7 +214,7 @@ private theorem tensor02_apply_eq_coordinate_sum
   simp [vec2, Fin.prod_univ_two, Module.Basis.coord_apply]
   ring
 
-omit [SigmaCompactSpace M] [IsManifold I 1 M] [CompleteSpace E] [T2Space M] in
+omit [SigmaCompactSpace M] [IsManifold I 1 M] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor02_apply_basis_left_eq_sum
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

@@ -388,7 +388,6 @@ theorem components
     (hcpt : IsCompact (C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier ∩
       Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
     let _ := A.edgeChartedSpace1
-    have _ := A.edge_isManifold1.1
     ∃ (m l : ℕ) (e : (Fin m ⊕ Fin l) ≃ Component
         (C.edgeProj '' {x : C.edgeSource |
         (x : X) ∈ C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier ∧ C.edgeHeight x ≤ 4 * Δ}))

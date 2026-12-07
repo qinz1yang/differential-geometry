@@ -37,18 +37,18 @@ theorem contDiffAt_gSeqExt_chartDensity_mul_chartInvGram
     (hqgrow : (extChartAt I a).symm q.2 ∈ bf.grow k) :
     ContDiffAt ℝ ∞
       (fun z : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-        chartDensityOnE (gSeqExt Φ R bf hsrc htgt k z.1) a z.2 *
-          chartInvGramOnE (gSeqExt Φ R bf hsrc htgt k z.1) a i j z.2) q := by
+        chartDensityOnE (gSeqExt Φ R bf hsrc k z.1) a z.2 *
+          chartInvGramOnE (gSeqExt Φ R bf hsrc k z.1) a i j z.2) q := by
   let G : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun z i j => chartGramOnE (gSeqExt Φ R bf hsrc htgt k z.1) a i j z.2
+    fun z i j => chartGramOnE (gSeqExt Φ R bf hsrc k z.1) a i j z.2
   have hG : ContDiffAt ℝ ∞ G q := by
     apply contDiffAt_pi' fun i => contDiffAt_pi' fun j => ?_
     exact contDiffAt_gSeqExt_chartGramOnE_of_solution Φ k
-      (sourceFlow Φ k (hsrc k) (htgt k))
+      (sourceFlow Φ k)
       (isSolutionOn_sourceFlow Φ k (hsrc k) (htgt k))
       (fun _ _ _ _ => rfl) a i j q hqt hqtarget hqgrow
   have hdet : 0 < (G q).det :=
-    chartGramMatrix_det_pos (gSeqExt Φ R bf hsrc htgt k q.1) a
+    chartGramMatrix_det_pos (gSeqExt Φ R bf hsrc k q.1) a
       (extChartAt_symm_mem_trivializationAt_baseSet a hqtarget)
   have hmain : ContDiffAt ℝ ∞
       (fun A : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ =>
@@ -74,21 +74,21 @@ theorem exists_contDiffOn_gSeqExt_positive_rank_one_decomposition_one_sub
       (∀ l, ContDiffOn ℝ r (w l) U) ∧
       (∀ z ∈ U, ∀ l, 0 < w l z) ∧
       ∀ z ∈ U, ∀ i j : Fin (Module.finrank ℝ E),
-        chartDensityOnE (gSeqExt Φ R bf hsrc htgt k (1 - z.1)) a z.2 *
-          chartInvGramOnE (gSeqExt Φ R bf hsrc htgt k (1 - z.1)) a i j z.2 =
+        chartDensityOnE (gSeqExt Φ R bf hsrc k (1 - z.1)) a z.2 *
+          chartInvGramOnE (gSeqExt Φ R bf hsrc k (1 - z.1)) a i j z.2 =
           ∑ l, w l z * (chartModelBasis E).repr (v l) i *
             (chartModelBasis E).repr (v l) j := by
   classical
   let C : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun z i j => chartDensityOnE (gSeqExt Φ R bf hsrc htgt k (1 - z.1)) a z.2 *
-      chartInvGramOnE (gSeqExt Φ R bf hsrc htgt k (1 - z.1)) a i j z.2
+    fun z i j => chartDensityOnE (gSeqExt Φ R bf hsrc k (1 - z.1)) a z.2 *
+      chartInvGramOnE (gSeqExt Φ R bf hsrc k (1 - z.1)) a i j z.2
   have hC : ContDiffAt ℝ ∞ C q :=
     (contDiffAt_gSeqExt_chartDensity_mul_chartInvGram Φ R bf hsrc htgt k a
       (1 - q.1, q.2) hqt hqtarget hqgrow).comp q
       ((contDiffAt_const.sub contDiffAt_fst).prodMk contDiffAt_snd)
   have hpos (z : ℝ × E) (hz : z.2 ∈ (extChartAt I a).target) : (C z).PosDef := by
-    exact (chartInvGramOnE_posDef (gSeqExt Φ R bf hsrc htgt k (1 - z.1)) a hz).smul
-      (chartDensity_pos (gSeqExt Φ R bf hsrc htgt k (1 - z.1)) a
+    exact (chartInvGramOnE_posDef (gSeqExt Φ R bf hsrc k (1 - z.1)) a hz).smul
+      (chartDensity_pos (gSeqExt Φ R bf hsrc k (1 - z.1)) a
         (extChartAt_symm_mem_trivializationAt_baseSet a hz))
   have hsymm : ∀ᶠ z in 𝓝 q, (C z).IsSymm := by
     filter_upwards [(continuous_snd.tendsto q).eventually

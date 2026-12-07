@@ -62,9 +62,8 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
     (Φ : PointedCGHMaps (I := I) Y P phi)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
-    (htgt : TargetIsSigmaCompact Φ)
     {δ T : ℝ} (hδ : 1 < δ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (1 - T) (-(δ - 1) / 2))
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (1 - T) (-(δ - 1) / 2))
     (hG : MetricFamilySmoothOn (Y).D co.gInf)
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -96,7 +95,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
           (Φ.map (co.φ k) (beta r)) t - D / 2 * r ^ 2) := by
   obtain ⟨D, hD, n₁, hsupport⟩ :=
     exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_of_geodesic_capture
-      F hcar hreg b hbmem tau q hsigma Φ R bf hsrc htgt hδ co hG hboundary
+      F hcar hreg b hbmem tau q hsigma Φ R bf hsrc hδ co hG hboundary
         kappa hF p hK hJK hcost hcapture
   obtain ⟨m, hm⟩ := Φ.source_subset hK
   obtain ⟨n₂, hn₂⟩ := eventually_atTop.mp
@@ -195,7 +194,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -217,21 +216,21 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
   have hsub : Icc (1 - T) (-(δ - 1) / 2) ⊆ Icc (-(m : ℝ)) 0 := by
     intro t ht
     constructor <;> linarith [ht.1, ht.2]
-  let coW : FlowMetricConvergenceData Phi R bf hsrc htgt (1 - T) (-(δ - 1) / 2) :=
+  let coW : FlowMetricConvergenceData Phi R bf hsrc (1 - T) (-(δ - 1) / 2) :=
     FlowMetricConvergenceData.restrict Phi
       (HalfLineMetricConvergenceData.atWindow Phi co m) hsub
   have hG : MetricFamilySmoothOn (Y).D co.gInf :=
-    HalfLineMetricConvergenceData.metricSmooth (Φ := Phi) co rfl (fun _ hx ↦ hx)
+    HalfLineMetricConvergenceData.metricSmooth (htgt := htgt) (Φ := Phi) co rfl (fun _ hx ↦ hx)
   obtain ⟨W, _hW, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ
         (zero_lt_one.trans hδ) hbase
   obtain ⟨K, hK, hJK, hcapture⟩ :=
-    exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_bound
+    exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_bound (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co hcomplete kappa hF p hJ hδ hbase
   exact
     flow_semiconcavity
-      F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt hδ coW hG hboundary
+      F hcar hreg b hbmem tau q hsigma Phi R bf hsrc hδ coW hG hboundary
       kappa hF p hK hJK (hcost.mono fun _ hk t ht y hy ↦ hk y hy t ht) hcapture
 
 end HalfLineMetricConvergenceData
@@ -288,7 +287,7 @@ theorem tendsto_mvfderiv_poleEndpoint_redLength_along_of_geodesic
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -396,7 +395,7 @@ theorem ae_tendsto_fderiv_poleEndpoint_redLength_chart_apply
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -423,9 +422,9 @@ theorem ae_tendsto_fderiv_poleEndpoint_redLength_chart_apply
           (𝓝 (((fderiv ℝ
             (fun w : E × ℝ => ell ((extChartAt I x).symm w.1, w.2)) z).comp
               (ContinuousLinearMap.inl ℝ E ℝ)) v)) := by
-  have hsource := ae_eventually_differentiableAt_poleEndpoint_redLength_chart
+  have hsource := ae_eventually_differentiableAt_poleEndpoint_redLength_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c) ha.le hbase x hW hWt hWJ
-  have hlimit := ae_differentiableAt_poleEndpoint_redLength_limit_chart
+  have hlimit := ae_differentiableAt_poleEndpoint_redLength_limit_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hW hWt hWJ
   filter_upwards [hsource, hlimit] with z hsz hlz
@@ -562,7 +561,7 @@ theorem exists_tendsto_toLp_fderiv_poleEndpoint_redLength_chart
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -609,15 +608,15 @@ theorem exists_tendsto_toLp_fderiv_poleEndpoint_redLength_chart
   have hinterval : Icc a' c' ⊆ Icc a c := fun _ ht =>
     ⟨haa.le.trans ht.1, ht.2.trans hcc.le⟩
   have hmem : ∀ᶠ k in atTop, MemLp (d k) pExp μ := by
-    exact hrho.eventually (eventually_memLp_fderiv_poleEndpoint_redLength_chart
+    exact hrho.eventually (eventually_memLp_fderiv_poleEndpoint_redLength_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha' hbase
       x hW hK hKW hWt hWJ ν pExp)
   have hmem₀ : MemLp d₀ pExp μ :=
-    memLp_fderiv_poleEndpoint_redLength_limit_chart
+    memLp_fderiv_poleEndpoint_redLength_limit_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha' hbase
       rho hrho ell (fun y hy t ht => hconv y hy t (hinterval ht))
       x hW hK hKW hWt hWJ ν pExp
-  obtain ⟨B, _hB, hbound⟩ := exists_eventually_norm_fderiv_poleEndpoint_redLength_chart_le
+  obtain ⟨B, _hB, hbound⟩ := exists_eventually_norm_fderiv_poleEndpoint_redLength_chart_le (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c') ha' hbase
     x hW hK hKW hWt hWJ
   have hbound' : ∀ᶠ k in atTop, ∀ᵐ z ∂μ, ‖d k z‖ ≤ B := by

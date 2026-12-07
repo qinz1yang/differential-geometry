@@ -43,8 +43,8 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -60,10 +60,10 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
   have hcarrier : Icc (-((1 : ℕ) : ℝ)) 0 ⊆ (Y).D.carrier := by
     intro t ht
     exact ht.2
-  have hG := FlowMetricConvergenceData.metric_cont (Φ := Phi) hcarrier coW
+  have hG := FlowMetricConvergenceData.metric_cont (htgt := htgt) (Φ := Phi) hcarrier coW
   obtain ⟨B, hB, N, hdist⟩ :=
     FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
-      Phi R hR bf hsrc htgt coW hG hJ
+      Phi R hR bf hsrc coW hG hJ
   refine ⟨(Real.sqrt A + Real.sqrt 3 / 2 * B) ^ 2, sq_nonneg _, ?_⟩
   filter_upwards [hbase, eventually_ge_atTop N] with k hk hkN
   intro y hy
@@ -94,8 +94,8 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 0 < a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -103,7 +103,7 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
     ∃ V : ℝ, 0 ≤ V ∧ ∀ᶠ k in atTop, ∀ y ∈ J, ∀ t ∈ Icc a c,
       redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t ≤ V := by
   obtain ⟨V, hV, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact
+    exists_eventually_poleEndpoint_redLength_le_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ hbase
   refine ⟨max (c ^ 2) ((1 / a) ^ 2) * V, ?_, ?_⟩
   · exact mul_nonneg ((sq_nonneg c).trans (le_max_left _ _)) hV

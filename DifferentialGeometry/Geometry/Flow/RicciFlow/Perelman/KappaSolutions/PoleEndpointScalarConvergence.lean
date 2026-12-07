@@ -40,8 +40,8 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_poleEndpoint_scalar
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) {K : Set P.M} (hK : IsCompact K) :
     TendstoUniformlyOn
       (fun k (z : ℝ × P.M) =>

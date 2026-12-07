@@ -153,6 +153,7 @@ private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor3_expand_slot0 {Idx : Type} [Fintype Idx] {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (bas : Module.Basis Idx Real (TangentSpace I x))
@@ -173,6 +174,7 @@ private theorem tensor3_expand_slot0 {Idx : Type} [Fintype Idx] {x : M}
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor3_expand_slot1 {Idx : Type} [Fintype Idx] {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (bas : Module.Basis Idx Real (TangentSpace I x))
@@ -193,6 +195,7 @@ private theorem tensor3_expand_slot1 {Idx : Type} [Fintype Idx] {x : M}
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor3_expand_slot2 {Idx : Type} [Fintype Idx] {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (bas : Module.Basis Idx Real (TangentSpace I x))

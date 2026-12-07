@@ -58,7 +58,7 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi_time_chart
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -90,7 +90,7 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi_time_chart
   have hEq := ae_poleEndpoint_redLength_limit_hamilton_jacobi
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
     kappa hF p hJ ha hbase rho hrho ell hconv x hW hWt hWJ
-  have hDiff := ae_differentiableAt_poleEndpoint_redLength_limit_chart
+  have hDiff := ae_differentiableAt_poleEndpoint_redLength_limit_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
     rho hrho ell hconv x hW hWt hWJ
   have hswap := (Measure.measurePreserving_swap

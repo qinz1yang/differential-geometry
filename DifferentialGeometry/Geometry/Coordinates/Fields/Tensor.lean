@@ -55,7 +55,7 @@ def tensor0SComponentInFrame {s : Nat}
     (vectorSlots : Fin s -> Idx) : 𝕜 :=
   T x (fun a => frame (vectorSlots a) x)
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 @[simp] theorem tensor0SComponentInFrame_eval {s : Nat}
     (T : FrameTensor0SField (I := I) (M := M) s)
     (frame : Idx -> (x : M) -> TangentSpace I x)

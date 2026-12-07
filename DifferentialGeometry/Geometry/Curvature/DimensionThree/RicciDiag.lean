@@ -19,7 +19,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem diag_neg {x : M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}

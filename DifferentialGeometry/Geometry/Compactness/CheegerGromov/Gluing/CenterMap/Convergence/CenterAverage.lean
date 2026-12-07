@@ -159,7 +159,7 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (center gamma)) ''
             NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
         forall a : Nat, B gamma a v ∈ V' gamma) :
-    let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -315,7 +315,7 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (center gamma)) ''
             NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
         forall a : Nat, B gamma a v ∈ V' gamma) :
-    let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -547,7 +547,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
         forall a : Nat, normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a) v ∈ V'
           gamma) :
     exists phi : Nat -> Nat, StrictMono phi /\
-      (let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      (let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
        letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
        letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
        letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth

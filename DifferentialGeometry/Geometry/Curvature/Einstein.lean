@@ -205,7 +205,7 @@ theorem nablaRic_eq_smul_of_einstein
           (fun _ : Fin 1 => A) * g.inner x B C := hprodEval
 
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [T2Space M] [IsManifold I 1 M] in
 theorem dR_zero_nablaEin_of_card_ne_two
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M}

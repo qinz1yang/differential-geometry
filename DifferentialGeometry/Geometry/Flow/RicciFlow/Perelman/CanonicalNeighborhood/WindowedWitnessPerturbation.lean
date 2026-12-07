@@ -82,8 +82,6 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (Phi : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (U : TopologicalSpace.Opens N)
     [SigmaCompactSpace U] (hU : (U : Set N) ⊆ Phi.source)
-    [SigmaCompactSpace (⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩ :
-      TopologicalSpace.Opens M)]
     (A : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := N) (n := ∞) 2)
     (hzero : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel x,
       A 0 t x v = (X.base.metric t).inner (Phi x)

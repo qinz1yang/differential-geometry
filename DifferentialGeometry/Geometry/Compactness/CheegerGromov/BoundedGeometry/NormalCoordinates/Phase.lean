@@ -375,7 +375,7 @@ theorem exists_min_scale
               (X.obj k).t2TangentBundle
             ∃ e : OpenPartialHomeomorph (E × E) (E × E),
               IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
-                  (hconn k) x q δ e (c := d.chart k x) ∧
+                  x q δ e (c := d.chart k x) ∧
                 NormalDiagFence (I := I) (X.obj k) x q e
                   (c := d.chart k x) ∧
                 ApproximatesLinearOn
@@ -501,7 +501,7 @@ theorem exists_diag_inv
         letI : T2Space (TangentBundle I (X.obj k).M) :=
           (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
             NormalDiagFence (I := I) (X.obj k) x q e
               (c := d.chart k x) ∧
@@ -614,7 +614,7 @@ theorem exists_uniform_diag
         letI : T2Space (TangentBundle I (X.obj k).M) :=
           (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
             NormalDiagFence (I := I) (X.obj k) x q e
               (c := d.chart k x) := by

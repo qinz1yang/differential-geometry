@@ -34,7 +34,7 @@ variable {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : P
   {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
 
 theorem HalfLineMetricConvergenceData.pointedFlow_isAncientKappaSolution
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hD : X.D = ancientTimeInterval) {kappa : ℝ}
     (hsource : ∀ i, IsAncientKappaSolution kappa (X.term i))
     (hconnected : ConnectedSpace P.M)
@@ -43,8 +43,8 @@ theorem HalfLineMetricConvergenceData.pointedFlow_isAncientKappaSolution
     {B : ℝ} (hbound : ∀ x : P.M, metricScalarAt (co.gInf 0) x ≤ B)
     (hnonflat : ∃ x : P.M, metricScalarAt (co.gInf 0) x ≠ 0) :
     IsAncientKappaSolution kappa
-      (co.pointedFlow Phi (hD ▸ rfl) (hD ▸ Subset.rfl)) := by
-  let G := co.pointedFlow Phi (hD ▸ rfl) (hD ▸ Subset.rfl)
+      (co.pointedFlow (htgt := htgt) Phi (hD ▸ rfl) (hD ▸ Subset.rfl)) := by
+  let G := co.pointedFlow (htgt := htgt) Phi (hD ▸ rfl) (hD ▸ Subset.rfl)
   let Psi : PointedCGHMaps X (G.atTime 0) (phi ∘ co.φ) := {
     partialDiffeomorph i := Phi.partialDiffeomorph (co.φ i)
     source_exhausts := (Phi.compSubseq co.φ co.strictMono).source_exhausts

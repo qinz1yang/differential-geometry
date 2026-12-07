@@ -40,8 +40,8 @@ theorem gramSmooth
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -66,7 +66,7 @@ theorem gramSmooth
     fun s hs => hreg (lt_of_le_of_lt hs.2 hhalf)
   have hsub : Set.Icc (-(n : ℝ)) (p.1 / 2) ⊆ Set.Icc (-(n : ℝ)) 0 :=
     fun s hs => ⟨hs.1, le_of_lt (lt_of_le_of_lt hs.2 hhalf)⟩
-  have hlocal := FlowMetricConvergenceData.gramSmooth (I := I) (Φ := Φ) hwin
+  have hlocal := FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
     (FlowMetricConvergenceData.restrict (Φ := Φ)
       (HalfLineMetricConvergenceData.atWindow Φ co n) hsub) x₀ i j p
     ⟨⟨hβ, hmemI⟩, hp.2⟩
@@ -82,8 +82,8 @@ theorem metricCLMSection_smooth
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -110,7 +110,7 @@ theorem metricCLMSection_smooth
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Ioo (-(n : ℝ)) (q.1 / 2) ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) :=
-    fun x₀ i j => (gramSmooth (I := I) (Φ := Φ) co hreg x₀ i j).mono
+    fun x₀ i j => (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg x₀ i j).mono
       (Set.prod_mono (fun s hs => lt_of_lt_of_le hs.2 hhalf.le) Set.Subset.rfl)
   have hlocal := DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) co.gInf
     (-(n : ℝ)) (q.1 / 2) hgram
@@ -124,8 +124,8 @@ theorem metric_cont
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : Set.Iic 0 ⊆ X.D.carrier) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -147,7 +147,7 @@ theorem metric_cont
   refine ⟨Set.Ioo ((t - (n : ℝ)) / 2) 1, isOpen_Ioo, ⟨by linarith, by linarith⟩, ?_⟩
   have hwin : Set.Icc (-(n : ℝ)) 0 ⊆ X.D.carrier :=
     fun s hs => hcarrier hs.2
-  have hper := FlowMetricConvergenceData.metric_cont (I := I) (Φ := Φ) hwin
+  have hper := FlowMetricConvergenceData.metric_cont (htgt := htgt) (I := I) (Φ := Φ) hwin
     (HalfLineMetricConvergenceData.atWindow Φ co n)
   have hsub : Set.Iic 0 ∩ Set.Ioo ((t - (n : ℝ)) / 2) 1 ⊆ Set.Icc (-(n : ℝ)) 0 := by
     intro s hs
@@ -160,8 +160,8 @@ theorem metricSmooth
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier = Set.Iic 0)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
@@ -184,10 +184,10 @@ theorem metricSmooth
       rw [← X.D.regular_isOpen.interior_eq]
       exact interior_mono hsub
     rwa [interior_Iic] at h
-  have hsec := metricCLMSection_smooth (I := I) (Φ := Φ) co hreg
+  have hsec := metricCLMSection_smooth (htgt := htgt) (I := I) (Φ := Φ) co hreg
   have hcontTensor : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.carrier
       (fun t x => Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x) :=
-    (metric_cont (I := I) (Φ := Φ) co (le_of_eq hcarrier.symm)).mono
+    (metric_cont (htgt := htgt) (I := I) (Φ := Φ) co (le_of_eq hcarrier.symm)).mono
       (le_of_eq hcarrier)
   refine ⟨?_, ?_, hcontTensor, ?_⟩
   · intro x v w
@@ -249,7 +249,7 @@ theorem metricSmooth
               (co.gInf q.1) x₀ q.2 i j)
           (Set.Ioo (-(n : ℝ)) (p.1 / 2) ×ˢ
             (trivializationAt E (TangentSpace I) x₀).baseSet) :=
-      fun x₀ i j => (gramSmooth (I := I) (Φ := Φ) co hreg x₀ i j).mono
+      fun x₀ i j => (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg x₀ i j).mono
         (Set.prod_mono (fun s hs => lt_of_lt_of_le hs.2 hhalf.le) Set.Subset.rfl)
     refine (DifferentialGeometry.Geometry.Metric.metricFrameComp_jointContMDiffOn_of_chartGram (I := I) co.gInf
       (-(n : ℝ)) (p.1 / 2) hgram frame hframe i j).mono ?_
@@ -275,8 +275,8 @@ theorem ricciCont_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier = Set.Iic 0)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
@@ -292,7 +292,7 @@ theorem ricciCont_regular
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   exact (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
-    (I := I) co.gInf (Set.Iio 0) (gramSmooth (I := I) (Φ := Φ) co hreg)).1.mono
+    (I := I) co.gInf (Set.Iio 0) (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg)).1.mono
     (regular_subset_Iio (I := I) (X := X) hcarrier)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -301,8 +301,8 @@ theorem rm04Cont_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier = Set.Iic 0)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
@@ -318,7 +318,7 @@ theorem rm04Cont_regular
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   exact (DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint (I := I) co.gInf (Set.Iio 0)
-    (gramSmooth (I := I) (Φ := Φ) co hreg)).mono
+    (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg)).mono
     (regular_subset_Iio (I := I) (X := X) hcarrier)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -327,8 +327,8 @@ theorem scalarCont_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier = Set.Iic 0)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
@@ -344,7 +344,7 @@ theorem scalarCont_regular
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   exact (DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint (I := I) co.gInf (Set.Iio 0)
-    (gramSmooth (I := I) (Φ := Φ) co hreg)).mono
+    (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg)).mono
     (Set.prod_mono (regular_subset_Iio (I := I) (X := X) hcarrier) Set.Subset.rfl)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -353,8 +353,8 @@ theorem scalarTime_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier = Set.Iic 0)
     (hreg : Set.Iio 0 ⊆ X.D.regular) :
     letI : TopologicalSpace P.M := P.topology
@@ -372,7 +372,7 @@ theorem scalarTime_regular
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro t ht x
   exact (scalarTime_of_joint (I := I) co.gInf (Set.Iio 0) isOpen_Iio.uniqueDiffOn
-    (gramSmooth (I := I) (Φ := Φ) co hreg) t
+    (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg) t
     (regular_subset_Iio (I := I) (X := X) hcarrier ht) x).mono
     (regular_subset_Iio (I := I) (X := X) hcarrier)
 
@@ -382,8 +382,8 @@ theorem scalarCont_carrier
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : Set.Iic 0 ⊆ X.D.carrier)
     (cLow : Nat → ℝ) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
@@ -403,7 +403,7 @@ theorem scalarCont_carrier
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -412,7 +412,7 @@ theorem scalarCont_carrier
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -460,7 +460,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
       SmoothRiemannianMetric I mc.limit.M)
     (bf : BumpFamily (I := I) Φ₀) (hsrc : SourceIsSigmaCompact (I := I) Φ₀)
     (htgt : TargetIsSigmaCompact (I := I) Φ₀)
-    (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc)
     (hzero : co.gInf 0 = mc.limit.metric)
     (hR : MetricComplete (I := I)
       ({ mc.limit with metric := R } : PointedRiemannianManifold (I := I)))
@@ -482,7 +482,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
               sourceDomCharted (I := I) Φ₀ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) :=
               sourceDomSmooth (I := I) Φ₀ k
-            (sourceMetric (I := I) Φ₀ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ₀ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : T2Space mc.limit.M := mc.limit.t2
@@ -491,7 +491,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : mc.limit.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ₀ R bf hsrc htgt k t) R z ≤ C)
+            (gSeqExt (I := I) Φ₀ R bf hsrc k t) R z ≤ C)
     (hcarrier : Y.D.carrier = Set.Iic 0)
     (hregular : Y.D.regular = Set.Iio 0)
     (hscalarTime : letI : TopologicalSpace mc.limit.M := mc.limit.topology
@@ -524,12 +524,12 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
   let : IsManifold I ∞ mc.limit.M := mc.limit.smooth
   let : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
   have hsmooth : MetricFamilySmoothOn (I := I) (M := mc.limit.M) Y.D co.gInf :=
-    HalfLineMetricConvergenceData.metricSmooth (I := I) (Φ := Φ₀) co hcarrier
+    HalfLineMetricConvergenceData.metricSmooth (htgt := htgt) (I := I) (Φ := Φ₀) co hcarrier
       (le_of_eq hregular.symm)
   have hscalarCont : ContinuousOn
       (fun q : Real × mc.limit.M => metricScalarAt (I := I) (co.gInf q.1) q.2)
       (Y.D.carrier ×ˢ (Set.univ : Set mc.limit.M)) :=
-    (HalfLineMetricConvergenceData.scalarCont_carrier (I := I) (Φ := Φ₀) co
+    (HalfLineMetricConvergenceData.scalarCont_carrier (htgt := htgt) (I := I) (Φ := Φ₀) co
       (le_of_eq hcarrier.symm) cLow hcLow hbound hcovTail).mono
       (Set.prod_mono (le_of_eq hcarrier) Set.Subset.rfl)
   exact exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity (I := I) mc Φ₀ R

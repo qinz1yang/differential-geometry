@@ -42,9 +42,8 @@ theorem metric_lower_on_window_of_pointed_convergence
     {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (pointedCGHMapsOfManifold X P phi F)}
     {hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold X P phi F)}
-    {htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold X P phi F)}
     (co : HalfLineMetricConvergenceData
-      (pointedCGHMapsOfManifold X P phi F) R bf hsrc htgt) :
+      (pointedCGHMapsOfManifold X P phi F) R bf hsrc) :
     ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ t ∈ Icc (-T) 0, ∀ x : P.M, ∀ v : TangentSpace I x,
         c * P.metric.inner x v v ≤ (co.gInf t).inner x v v := by
@@ -57,7 +56,7 @@ theorem metric_lower_on_window_of_pointed_convergence
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htn : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht.2⟩
   have hconv := FlowMetricConvergenceData.metric_convergence_at
-    (pointedCGHMapsOfManifold X P phi F) R bf hsrc htgt (-(n : ℝ)) 0
+    (pointedCGHMapsOfManifold X P phi F) R bf hsrc (-(n : ℝ)) 0
     (co.atWindow (pointedCGHMapsOfManifold X P phi F) n) htn x v v
   apply ge_of_tendsto hconv
   filter_upwards [co.strictMono.tendsto_atTop.eventually
@@ -80,9 +79,8 @@ theorem metric_complete_of_pointed_convergence
     {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (pointedCGHMapsOfManifold X P phi F)}
     {hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold X P phi F)}
-    {htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold X P phi F)}
     (co : HalfLineMetricConvergenceData
-      (pointedCGHMapsOfManifold X P phi F) R bf hsrc htgt)
+      (pointedCGHMapsOfManifold X P phi F) R bf hsrc)
     {t : ℝ} (ht : t ≤ 0) :
     MetricComplete ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by
   obtain ⟨c, hc, hlowerLimit⟩ := metric_lower_on_window_of_pointed_convergence

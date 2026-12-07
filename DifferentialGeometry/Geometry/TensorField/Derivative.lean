@@ -24,6 +24,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
+omit [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M] in
 theorem tensor0S_hasDerivAt_of_components
     {A : Type*} [Finite A]
     {s : Nat} {x : M} {t : Real}

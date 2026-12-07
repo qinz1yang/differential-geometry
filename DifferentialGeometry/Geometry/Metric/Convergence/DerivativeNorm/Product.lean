@@ -190,6 +190,7 @@ theorem iterCov_product_one [FiniteDimensional Real E] {s q : ℕ}
 
 omit [Module.Finite ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     [IsManifold I 2 M] in
+omit [IsManifold I 1 M] in
 theorem sqrt_normSq0S_add_le [FiniteDimensional Real E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gRef : SmoothRiemannianMetric I M) {s : ℕ} {x : M}

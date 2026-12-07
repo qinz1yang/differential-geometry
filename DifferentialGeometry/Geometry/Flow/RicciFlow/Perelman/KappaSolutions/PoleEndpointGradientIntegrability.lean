@@ -108,8 +108,8 @@ theorem eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -128,9 +128,9 @@ theorem eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic
               (ContinuousLinearMap.inl ℝ E ℝ)
       IntegrableOn (fun z =>
         (w z • chartGradientBilin
-          (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+          (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
             ((extChartAt I x).symm z.1)) (d z) (d z)) (K ×ˢ Icc a c) μ := by
-  have hmem := eventually_memLp_fderiv_poleEndpoint_redLength_chart (c := c)
+  have hmem := eventually_memLp_fderiv_poleEndpoint_redLength_chart (htgt := htgt) (c := c)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     x hW hK hKW hWt hWJ μ 2
   have hKt : K ⊆ (extChartAt I x).target := hKW.trans hWt
@@ -141,7 +141,7 @@ theorem eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic
   filter_upwards [hrho.eventually hmem] with k hk
   let Gk : MetricConnectionFamilyOn (I := I) (M := P.M) (Y).D :=
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) t)).restrict (Y).D
+      (fun t => gSeqExt Phi R bf hsrc (co.φ (rho k)) t)).restrict (Y).D
   have hgram : ContinuousOn (chartGramOp Gk x) (Icc (1 - c) (1 - a) ×ˢ K) :=
     (continuousOn_chartGramOp_gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) x hKt).mono
       (fun z hz => ⟨hcarrier hz.1, hz.2⟩)
@@ -151,8 +151,8 @@ theorem integrableOn_poleEndpoint_redLength_limit_gradient_quadratic
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -173,7 +173,7 @@ theorem integrableOn_poleEndpoint_redLength_limit_gradient_quadratic
     IntegrableOn (fun z =>
       (w z • chartGradientBilin (co.gInf (1 - z.2)) x
         ((extChartAt I x).symm z.1)) (d₀ z) (d₀ z)) (K ×ˢ Icc a c) μ := by
-  have hmem := memLp_fderiv_poleEndpoint_redLength_limit_chart
+  have hmem := memLp_fderiv_poleEndpoint_redLength_limit_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconv x hW hK hKW hWt hWJ μ 2
   have hKt : K ⊆ (extChartAt I x).target := hKW.trans hWt
@@ -181,7 +181,7 @@ theorem integrableOn_poleEndpoint_redLength_limit_gradient_quadratic
   have hwindow : Icc (1 - c) (1 - a) ⊆ Icc (-(n : ℝ)) 0 := by
     intro t ht
     constructor <;> linarith only [ht.1, ht.2, hn, ha]
-  let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc htgt
+  let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc
     co.φ co.strictMono co.gInf n (co.convergenceOn n).convergence).restrict Phi hwindow
   have hcarrier : Icc (1 - c) (1 - a) ⊆ (Y).D.carrier := by
     intro t ht

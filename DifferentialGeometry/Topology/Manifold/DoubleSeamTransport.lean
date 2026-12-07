@@ -346,11 +346,9 @@ theorem exists_doubleSeam_transport_of_eq_zero_on_collar
     (hV : ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))
     (hsupp : IsCompact (tsupport V))
     (hVzero : ∀ x : M, r x < a → V x = 0) :
-    ∃ (A : ChartedSpace E (Double B)) (hA : IsManifold 𝓘(ℝ, E) ∞ (Double B))
-      (hT : T2Space (Double B)),
+    ∃ (A : ChartedSpace E (Double B)) (_ : IsManifold 𝓘(ℝ, E) ∞ (Double B))
+      (_ : T2Space (Double B)),
       let _ := A
-      let _ := hA
-      let _ := hT
       ∃ X : (z : Double B) → TangentSpace 𝓘(ℝ, E) z,
         ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞
           (fun z => (⟨z, X z⟩ : TangentBundle 𝓘(ℝ, E) (Double B))) ∧

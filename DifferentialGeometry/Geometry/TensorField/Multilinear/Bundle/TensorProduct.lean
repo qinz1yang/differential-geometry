@@ -464,6 +464,7 @@ noncomputable def product
     exact (contMDiffAt_const (c := ContinuousLinearMap.mul 𝕜 𝕜).clm_apply
       (hα (σ ∘ Fin.castAdd q) x₀)).clm_apply (hβ (σ ∘ Fin.natAdd s) x₀)⟩
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp] theorem product_zero (α : MultilinearSection 𝕜 F IB E n s) :
     product (IB := IB) n α (0 : MultilinearSection 𝕜 F IB E n q)
       = (0 : MultilinearSection 𝕜 F IB E n (s + q)) := by
@@ -473,6 +474,7 @@ noncomputable def product
     ((0 : MultilinearSection 𝕜 F IB E n q) x) V = _
   simp [Bundle.continuousMultilinearMap.product_fun_apply, ContMDiffSection.coe_zero]
 
+omit [ContMDiffVectorBundle n F E IB] in
 theorem product_add_left (α β : MultilinearSection 𝕜 F IB E n s)
     (γ : MultilinearSection 𝕜 F IB E n q) :
     product (IB := IB) n (α + β) γ

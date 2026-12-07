@@ -68,8 +68,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem HalfLineMetricConvergenceData.exists_chart_coefficient_bound_on_closed_band
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (α : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I α).target) {T : ℝ} (hT : 1 < T) :
@@ -86,7 +86,7 @@ theorem HalfLineMetricConvergenceData.exists_chart_coefficient_bound_on_closed_b
         |chartChristoffel (co.gInf (1 - θ)) α i j k y| ≤ B) := by
   classical
   let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S := co.isSolutionOn Phi hcarrier hregular
+  have hS : IsSolutionOn S := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hab : (1 - T) - 1 < 1 - T := sub_lt_self _ zero_lt_one
   have hb : 1 - T < 0 := sub_neg.mpr hT
   have hslab : Icc ((1 - T) - 1) 0 ⊆ X.D.carrier := by

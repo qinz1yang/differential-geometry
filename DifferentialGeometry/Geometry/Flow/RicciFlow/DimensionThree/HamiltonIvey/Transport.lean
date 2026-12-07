@@ -24,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private lemma tensor04StandardAt_compU_apply
     {x : M} (X : Tensor04At (I := I) (M := M) x)
     (U : TangentSpace I x →L[ℝ] TangentSpace I x)
@@ -39,7 +39,7 @@ private lemma tensor04StandardAt_compU_apply
   funext i
   fin_cases i <;> simp [vec4]
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 lemma uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule
     {x : M}
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))

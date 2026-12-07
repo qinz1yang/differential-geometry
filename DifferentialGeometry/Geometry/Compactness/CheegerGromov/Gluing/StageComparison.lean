@@ -273,7 +273,6 @@ theorem exists_stage_pair
         (eInf : LiveSlot L inp.pack r →
           OpenPartialHomeomorph (E × E) (E × E)),
       (∀ alpha, HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-        (PointedRiemannianSeq.connected_subseq hconn index)
         (c alpha) (q alpha) (q alpha / 2)
         (deltaStage alpha) (deltaInf alpha) (e alpha) (eInf alpha)
         (chart := fun k x => d.chart (index k) x)) ∧
@@ -406,7 +405,6 @@ theorem of_boundedGeometryNormalChartData_exists_stage_pair
         (eInf : LiveSlot L inp.pack r →
           OpenPartialHomeomorph (E × E) (E × E)),
       (∀ alpha, HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-        (PointedRiemannianSeq.connected_subseq hconn index)
         (c alpha) (q alpha) (q alpha / 2)
         (deltaStage alpha) (deltaInf alpha) (e alpha) (eInf alpha)
         (chart := fun k x => d.chart (index k) x)) ∧

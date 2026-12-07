@@ -432,7 +432,7 @@ private def fin3PairEquiv :
     rcases p with ⟨⟨⟨⟨⟨a, b⟩, i⟩, j⟩, k⟩, l⟩
     simp
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] [IsManifold I 1 M] in
 private theorem coordInner3_eq
     {x : M}
     (gInv : Idx -> Idx -> Real)

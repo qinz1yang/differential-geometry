@@ -35,6 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
+omit [IsManifold I ∞ M] in
 private lemma cotCLM_apply {x : M} (α : Tensor0SSpace 1 I x)
     (w : TangentSpace I x) :
     cotangentToCLM (I := I) α w = α (fun _ : Fin 1 => w) := by
@@ -116,6 +117,7 @@ private lemma covDeriv01_eq
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
+omit [IsManifold I ∞ M] in
 private lemma cotCLM_sub {x : M} (α β : Tensor0SSpace 1 I x) :
     cotangentToCLM (I := I) (α - β) =
       cotangentToCLM (I := I) α - cotangentToCLM (I := I) β := by
@@ -137,6 +139,7 @@ private lemma cotCLM_dual {x : M} (α : TangentSpace I x →L[ℝ] ℝ) :
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
+omit [IsManifold I ∞ M] in
 private lemma cotCLM_sum {ι : Type*} [Fintype ι] {x : M}
     (A : ι → Tensor0SSpace 1 I x) :
     cotangentToCLM (I := I) (∑ i, A i) =

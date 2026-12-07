@@ -28,7 +28,7 @@ theorem compNormSqMulti_le_card {Idx : Type*} [Fintype Idx] {r : ℕ}
 
 theorem correction_sum_swap_reindex {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {x₀ : M}
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x₀)
     (S : Fin 6 → TangentSpace I x₀) (D : Fin 6 → TangentSpace I x₀) :

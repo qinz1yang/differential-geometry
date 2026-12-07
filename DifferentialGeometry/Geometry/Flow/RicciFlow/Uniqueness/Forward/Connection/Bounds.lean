@@ -523,13 +523,13 @@ theorem lower_connection_difference_eq_hamilton_combination [DecidableEq Idx]
     funext a; fin_cases a <;> simp [hamiltonConnectionDifferencePermutation]
   rw [h0, h1, h2]
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem reindexCovariantThreeTensor_sub (e : Equiv.Perm (Fin 3))
     (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
     reindexCovariantThreeTensor (I := I) e (A - B) = reindexCovariantThreeTensor (I := I) e A - reindexCovariantThreeTensor (I := I) e B :=
   domDomCongr_sub (I := I) e A B
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem hamiltonConnectionDifferenceCombination_sub (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
     hamiltonConnectionDifferenceCombination (I := I) A - hamiltonConnectionDifferenceCombination (I := I) B = hamiltonConnectionDifferenceCombination (I := I) (A - B) := by
   rw [hamiltonConnectionDifferenceCombination, hamiltonConnectionDifferenceCombination, hamiltonConnectionDifferenceCombination, reindexCovariantThreeTensor_sub, reindexCovariantThreeTensor_sub]

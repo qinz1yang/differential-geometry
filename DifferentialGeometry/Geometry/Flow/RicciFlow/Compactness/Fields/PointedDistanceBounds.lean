@@ -38,8 +38,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
       (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
@@ -55,10 +55,10 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
       co.gInf R isCompact_Icc hK hG
   obtain ⟨N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-      Φ R bf hsrc htgt co hK hL hlimit
+      Φ R bf hsrc co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-      Φ R bf hsrc htgt K hK)
+      Φ R bf hsrc K hK)
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hevent
   have hLpos : 0 < 2 * L := by linarith
   refine ⟨max 1 (Real.sqrt (2 * L) * r), lt_of_lt_of_le zero_lt_one (le_max_left _ _),
@@ -125,22 +125,22 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metricFamilySmoothOn
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (hG : MetricFamilySmoothOn X.D co.gInf) (hcarrier : Icc a b ⊆ X.D.carrier)
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
       riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
         (X.term (subseq (co.φ k))).basepoint (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B :=
-  co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc htgt
+  co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc
     (metricTensor_cont_restrict_of_metricFamilySmoothOn co.gInf hG hcarrier) hK
 
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
       (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
@@ -150,7 +150,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
       riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
         (Φ.map (co.φ k) x) (Φ.map (co.φ k) y) ≤ ENNReal.ofReal B := by
   obtain ⟨B, hB, N, hN⟩ :=
-    co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc htgt hG hK
+    co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc hG hK
   refine ⟨2 * B, mul_pos (by norm_num) hB, N, ?_⟩
   intro k hk t ht x y hx hy
   let g := (X.term (subseq (co.φ k))).S.base.metric t
@@ -179,8 +179,8 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace P.M]
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
       (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
     {K : Set P.M} (hK : IsCompact K) :
@@ -194,7 +194,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
     ⟨R.inner, R.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   let : MetricSpace P.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := P.M)
   obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_ball P.basepoint).mp hK.isBounded
-  obtain ⟨B, hB, N, hN⟩ := co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc htgt hG
+  obtain ⟨B, hB, N, hN⟩ := co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc hG
     (hR.closedEBall_isCompact P.basepoint r)
   refine ⟨B, hB, N, ?_⟩
   intro k hk t ht x hx

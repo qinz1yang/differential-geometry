@@ -77,35 +77,35 @@ section Covariant
 variable {s q : Nat}
 variable (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_add_field
     (A B : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (A + B) slots =
       component0S (I := I) basis A slots + component0S (I := I) basis B slots := by
   rfl
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_neg_field
     (A : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (-A) slots =
       -component0S (I := I) basis A slots := by
   rfl
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_sub_field
     (A B : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (A - B) slots =
       component0S (I := I) basis A slots - component0S (I := I) basis B slots := by
   rfl
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_smul_field
     (c : 𝕜) (A : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (c • A) slots =
       c * component0S (I := I) basis A slots := by
   rfl
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_nsmul
     (n : ℕ) (A : Tensor0SSpace s I x) (slots : Fin s -> Idx) :
     component0S (I := I) basis (n • A) slots =

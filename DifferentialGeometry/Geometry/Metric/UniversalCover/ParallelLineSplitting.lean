@@ -123,17 +123,13 @@ theorem exists_global_product_diffeomorph_of_parallel_line
     manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace
+      (_ : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      ∃ _ : IsManifold
           (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
           (↑(⊤ : ℕ∞) : WithTop ℕ∞) N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) N,
               And (ConnectedSpace N)

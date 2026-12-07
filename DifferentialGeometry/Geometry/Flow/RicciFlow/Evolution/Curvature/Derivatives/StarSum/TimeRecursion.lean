@@ -217,6 +217,7 @@ def lfChr
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem traceOrthoEq
     [Module.Finite ℝ E]
     (g : SmoothRiemannianMetric I M) {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

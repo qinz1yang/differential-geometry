@@ -268,7 +268,6 @@ omit [CompleteSpace E]
   [NeZero (Module.finrank ℝ F)] in
 theorem normSq0S_pullbackCross_eval_of_orthonormal
     [SigmaCompactSpace M] [T2Space M]
-    [IsManifold I 1 M] [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (x : M) (s : Nat)

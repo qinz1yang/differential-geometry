@@ -73,8 +73,8 @@ theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_e
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 < a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -121,7 +121,7 @@ theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_e
   intro ν f u uV hresidual
   let W := (toEuclidean (E := E)).symm '' closure Ω
   have hfchart : LocallyLipschitzOn (Icc a c ×ˢ W) f :=
-    locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha.le hbase
         rho hrho ell hconv x hΩt hΩJ
   let T : ℝ × EuStd → ℝ × E := fun v => (v.1, (toEuclidean (E := E)).symm v.2)
@@ -142,7 +142,7 @@ theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_e
     change Iio 0 ⊆ ancientTimeInterval.regular
     rw [ancientTimeInterval_regular]
   have hg : MetricFamilySmoothOn (I := I) Dτ (fun t => co.gInf (1 - t)) :=
-    co.metric_smooth_time_sub (Φ := Phi) hYreg 1 (fun _ ht => ht)
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Phi) hYreg 1 (fun _ ht => ht)
   have hinterval : Icc a c ⊆ Dτ.regular := fun _ ht => ha.trans_le ht.1
   have hΩtV : closure Ω ⊆ chartTargetEuclid (I := I) x := by
     intro v hv
@@ -482,8 +482,8 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 < a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -513,7 +513,7 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
     ContDiffOn ℝ (⊤ : ℕ∞) uV (Ioo a c ×ˢ Ω) := by
   intro f u uV hresidual
   obtain ⟨V, K, hV, hK, _, _, hweak⟩ :=
-    exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
+    exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
       rho hrho ell hconv x hΩ hΩc hΩt hΩJ hresidual
   have hΩtV : closure Ω ⊆ chartTargetEuclid (I := I) x := by
@@ -523,7 +523,7 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
   have hweakActual :=
     pullback_metric_weak_equation_of_ae_chart_representatives
       (fun t => co.gInf (1 - t)) x hΩ hΩtV a c uV V K hV hK hweak
-  have hchart := locallyLipschitzOn_poleEndpoint_redDensity_limit_time_chart
+  have hchart := locallyLipschitzOn_poleEndpoint_redDensity_limit_time_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha.le hbase
       rho hrho ell hconv x hΩt hΩJ
   let T : ℝ × EuStd → ℝ × E := fun v => (v.1, (toEuclidean (E := E)).symm v.2)
@@ -546,7 +546,7 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
     change Iio 0 ⊆ ancientTimeInterval.regular
     rw [ancientTimeInterval_regular]
   have hg : MetricFamilySmoothOn (I := I) Dτ (fun t => co.gInf (1 - t)) :=
-    co.metric_smooth_time_sub (Φ := Phi) hYreg 1 (fun _ ht => ht)
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Phi) hYreg 1 (fun _ ht => ht)
   have hinterval : Icc a c ⊆ Dτ.regular := fun _ ht => ha.trans_le ht.1
   have hΩtarget : ∀ y ∈ Ω,
       (toEuclidean (E := E)).symm y ∈ (extChartAt I x).target :=
@@ -564,8 +564,8 @@ private theorem contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartRes
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -615,7 +615,7 @@ private theorem contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartRes
       Tendsto (fun k => redLength ((U).term (phi (co.φ (rho k)))).S 0 p
         (Phi.map (co.φ (rho k)) x) t) atTop (𝓝 (ell (x, t))) :=
     fun x _ t ht => hconv x t (ha.le.trans ht.1)
-  exact contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero
+  exact contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconvLocal z.2 hΩ hΩc hΩt hΩJ
     (hchartResidual z.2 Ω hΩ hΩc hΩt a c ha (ht.1.trans ht.2))
@@ -624,8 +624,8 @@ theorem contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -667,7 +667,7 @@ theorem contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
       (mem_univ (y, (⟨t, ht⟩ : Ici (1 : ℝ))))
     rw [hagree y t ht]
     exact hpt
-  exact contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartResidual_eq_zero
+  exact contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartResidual_eq_zero (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hbase
     rho hrho.tendsto_atTop ell hconvPointwise hchartResidual
 

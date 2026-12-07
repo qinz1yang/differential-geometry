@@ -318,6 +318,7 @@ noncomputable def Tensor0SField.domDomCongr {s s' : ℕ} (e : Fin s ≃ Fin s')
     TangentBundle.contMDiffVectorBundle
   exact MultilinearSection.domDomCongr (F := E) (E := TangentSpace I) (IB := I) n e α
 
+omit [IsManifold I (n + 1) M] in
 @[simp]
 theorem Tensor0SField.domDomCongr_apply {s s' : ℕ} (e : Fin s ≃ Fin s')
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
@@ -338,6 +339,7 @@ noncomputable def tensor0SFieldProduct
     TangentBundle.contMDiffVectorBundle
   exact MultilinearSection.product (F := E) (E := TangentSpace I) (IB := I) n α β
 
+omit [IsManifold I (n + 1) M] in
 @[simp]
 theorem Tensor0SField.domDomCongr_zero {s s' : ℕ} (e : Fin s ≃ Fin s') :
     Tensor0SField.domDomCongr n e
@@ -413,6 +415,7 @@ theorem tensor0SField_product_domDomCongr_left {s' : ℕ} (e : Fin s ≃ Fin s')
   unfold tensor0SFieldProduct Tensor0SField.domDomCongr
   exact MultilinearSection.product_domDomCongr_left n e α β
 
+omit [IsManifold I (n + 1) M] in
 theorem Tensor0SField.domDomCongr_id_of_valPres {s : ℕ} (e : Fin s ≃ Fin s)
     (he : ∀ i, ((e i : Fin s) : ℕ) = (i : ℕ))
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :

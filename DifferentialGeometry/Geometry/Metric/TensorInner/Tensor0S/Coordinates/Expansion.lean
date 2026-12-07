@@ -426,7 +426,7 @@ theorem tensor0S_curry_apply_cons
         (Fin.cons X tail)
   rw [continuousMultilinearCurryLeftEquiv_apply]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_zero_eq
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)
@@ -440,7 +440,7 @@ theorem coordInner0S_zero_eq
     Finset.sum_singleton]
   congr <;> funext a <;> exact Fin.elim0 a
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_one_eq
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)
@@ -575,7 +575,7 @@ theorem coordInner0S_succ_eq
           intro tailJ _
           ring
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_smul_smul
     {Idx : Type*} [Fintype Idx] {x : M} (s : Nat)
     (gInv : Idx -> Idx -> Real)
@@ -588,7 +588,7 @@ theorem coordInner0S_smul_smul
   unfold coordInner0S tensor0SComponent
   simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_smul_right
     {Idx : Type*} [Fintype Idx] {x : M} (s : Nat)
     (gInv : Idx -> Idx -> Real)
@@ -601,7 +601,7 @@ theorem coordInner0S_smul_right
   unfold coordInner0S tensor0SComponent
   simp [Finset.mul_sum, mul_left_comm, mul_comm]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_smul_left
     {Idx : Type*} [Fintype Idx] {x : M} (s : Nat)
     (gInv : Idx -> Idx -> Real)
@@ -614,7 +614,7 @@ theorem coordInner0S_smul_left
   unfold coordInner0S tensor0SComponent
   simp [Finset.mul_sum, mul_left_comm, mul_comm]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_zero_left
     {Idx : Type*} [Fintype Idx] {x : M} (s : Nat)
     (gInv : Idx -> Idx -> Real)
@@ -625,7 +625,7 @@ theorem coordInner0S_zero_left
   unfold coordInner0S tensor0SComponent
   simp
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_add_left
     {Idx : Type*} [Fintype Idx] {x : M} (s : Nat)
     (gInv : Idx -> Idx -> Real)
@@ -638,7 +638,7 @@ theorem coordInner0S_add_left
   unfold coordInner0S tensor0SComponent
   simp [Finset.sum_add_distrib, mul_add, mul_left_comm, mul_comm]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_sum_left
     {Idx ι : Type*} [Fintype Idx] [Fintype ι] {x : M} (s : Nat)
     (gInv : Idx -> Idx -> Real)

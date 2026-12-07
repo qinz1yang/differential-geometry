@@ -25,10 +25,8 @@ theorem exists_small_diffeomorph
     {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
     [ChartedSpace H M] [IsManifold I ∞ M] [LindelofSpace M]
     (L : E ≃L[𝕜] F) :
-    ∃ (N : Type w) (_ : TopologicalSpace N) (hcs : ChartedSpace F N),
-      let _ := hcs
-      ∃ hman : IsManifold 𝓘(𝕜, F) ∞ N,
-        let _ := hman
+    ∃ (N : Type w) (_ : TopologicalSpace N) (_ : ChartedSpace F N),
+      ∃ _ : IsManifold 𝓘(𝕜, F) ∞ N,
         Nonempty (N ≃ₘ⟮𝓘(𝕜, F), I⟯ M) := by
   let e : H ≃ₜ F := I.toHomeomorph.trans L.toHomeomorph
   let _ : Small.{w} H := small_of_injective e.injective

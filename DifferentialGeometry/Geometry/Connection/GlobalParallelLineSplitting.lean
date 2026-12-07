@@ -600,18 +600,15 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
         mvfderiv (I := I) f x v = g.inner x (X x) v)
       (_ : ∀ x, f x = 0 →
         ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x),
-      ∃ hcs : ChartedSpace
+      ∃ _ : ChartedSpace
           (DifferentialGeometry.Topology.Morse.MorseModel m)
           (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
-        let _ := hcs
-        ∃ hmanifold : IsManifold
+        ∃ _ : IsManifold
             (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
             (↑(⊤ : ℕ∞) : WithTop ℕ∞)
             (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
-          let _ := hmanifold
-          ∃ hσ : SigmaCompactSpace
+          ∃ _ : SigmaCompactSpace
               (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
-            let _ := hσ
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
                 (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
@@ -999,17 +996,13 @@ theorem exists_global_product_diffeomorph_from_parallel_unit_section
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
       (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace
+      (_ : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      ∃ _ : IsManifold
           (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
           (↑(⊤ : ℕ∞) : WithTop ℕ∞) N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) N,
               And (ConnectedSpace N)
@@ -1076,17 +1069,13 @@ theorem ContMDiffVectorSubbundle.exists_global_product_diffeomorph_of_rank_eq_on
     (hSrank : S.rank = 1)
     (hS : IsParallelSubmoduleFamily g S.fiber) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace
+      (_ : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      ∃ _ : IsManifold
           (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
           (↑(⊤ : ℕ∞) : WithTop ℕ∞) N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) N,
               And (ConnectedSpace N)

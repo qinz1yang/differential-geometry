@@ -95,7 +95,7 @@ theorem tan_mem_of_ctrl
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {y : Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
@@ -128,7 +128,7 @@ theorem tan_mem_of_ctrl
     ‖c.inv y‖ < ρ →
     Real.sqrt (Y.metric.inner y v v) < ρ →
     (⟨y, v⟩ : TangentBundle I Y.M) ∈
-      (IsNormalDiag.toBranch (I := I) Y hcomplete hconn
+      (IsNormalDiag.toBranch (I := I) Y hcomplete
         x hq he).hom.source := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -242,7 +242,7 @@ theorem inv_is_min_ctrl
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {y pt : Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
@@ -273,7 +273,7 @@ theorem inv_is_min_ctrl
     y ∈ c.restrictBall.target →
     ‖c.inv y‖ < ρ →
     riemannianEDist I y pt < ENNReal.ofReal ρ →
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete
       x hq he
     ∃ v : TangentSpace I y,
       (y, pt) ∈ B.dom ∧
@@ -316,7 +316,7 @@ theorem inv_is_min_ctrl
     exact hyperbolicReal
   have hvsrc := tan_mem_of_ctrl (I := I) Y hcomplete hconn x mb
     hq he hf hρ hρq hρmetric hyTarget hyCoord hvSmall
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   have hinv : B.inv (y, pt) =
       (⟨y, v⟩ : TangentBundle I Y.M) :=
     B.inv_eq_of_exp hvsrc hexp
@@ -350,7 +350,7 @@ theorem halfSq_eq_ctrl
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {y pt : Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
@@ -383,7 +383,7 @@ theorem halfSq_eq_ctrl
     y ∈ c.restrictBall.target →
     ‖c.inv y‖ < ρ →
     riemannianEDist I y pt < ENNReal.ofReal ρ →
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete
       x hq he
     CenterOfMass.halfSqDist pt y =
       (1 / 2 : Real) * Y.metric.inner
@@ -440,7 +440,7 @@ theorem halfSqDist_contMDiffOn_of_normalDiagFence
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {pt : Y.M} {S : Set Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
@@ -500,7 +500,7 @@ theorem halfSqDist_contMDiffOn_of_normalDiagFence
   let : MetricSpace Y.M :=
     HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   intro hρ hρq hρmetric hctrl
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   have hdom : ∀ y ∈ S, (y, pt) ∈ B.dom := by
     intro y hy
     exact (inv_is_min_ctrl (I := I) Y hcomplete hconn x mb hq he hf
@@ -579,7 +579,7 @@ theorem grad_half_ctrl
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {y pt : Y.M} {S : Set Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
@@ -615,7 +615,7 @@ theorem grad_half_ctrl
       z ∈ c.restrictBall.target ∧
       ‖c.inv z‖ < ρ ∧
       riemannianEDist I z pt < ENNReal.ofReal ρ) →
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete
       x hq he
     gradientFun (I := I) Y.metric
       (CenterOfMass.halfSqDist pt) y =
@@ -645,7 +645,7 @@ theorem grad_half_ctrl
   let : MetricSpace Y.M :=
     HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   intro hρ hρq hρmetric hSopen hyS hctrl
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   have hdata : ∀ z ∈ S, (z, pt) ∈ B.dom ∧
       expMapIntrinsic (I := I) Y.metric (normal_enorm (I := I) Y) z
         ((B.inv (z, pt)).snd) = pt ∧
@@ -683,7 +683,7 @@ theorem hess_half_ctrl
     {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e (c := c))
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e (c := c))
     (hf : NormalDiagFence (I := I) Y x q e (c := c))
     {y pt : Y.M} {S : Set Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
@@ -720,7 +720,7 @@ theorem hess_half_ctrl
       z ∈ c.restrictBall.target ∧
       ‖c.inv z‖ < ρ ∧
       riemannianEDist I z pt < ENNReal.ofReal ρ) →
-    let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) Y hcomplete
       x hq he
     hessFun (I := I) Y.metric
         (CenterOfMass.halfSqDist pt) y v w =
@@ -753,7 +753,7 @@ theorem hess_half_ctrl
   let : MetricSpace Y.M :=
     HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   intro v w hρ hρq hρmetric hSopen hyS hctrl
-  let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) Y hcomplete x hq he
   have hdata : ∀ z ∈ S, (z, pt) ∈ B.dom ∧
       expMapIntrinsic (I := I) Y.metric (normal_enorm (I := I) Y) z
         ((B.inv (z, pt)).snd) = pt ∧
@@ -782,7 +782,7 @@ theorem tan_mem_of_small
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) (X.obj k) x q e)
     {y : (X.obj k).M} :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -817,7 +817,7 @@ theorem tan_mem_of_small
     riemannianEDist I x y < ENNReal.ofReal (ρ / 2) →
     Real.sqrt ((X.obj k).metric.inner y v v) < ρ →
     (⟨y, v⟩ : TangentBundle I (X.obj k).M) ∈
-      (IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn
+      (IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
         x hq he).hom.source := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -987,7 +987,7 @@ theorem inv_is_min
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
@@ -1022,7 +1022,7 @@ theorem inv_is_min
     ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2) →
-    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
       x hq he
     ∃ v : TangentSpace I y,
       (y, pt) ∈ B.dom ∧
@@ -1087,7 +1087,7 @@ theorem inv_is_min
     exact hyperbolicReal
   have hvsrc := tan_mem_of_small (I := I) hb k hcomplete hconn x hq he hf
     hρ hρq hρmetric hρexp hy hvSmall
-  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   have hinv : B.inv (y, pt) =
       (⟨y, v⟩ : TangentBundle I (X.obj k).M) :=
     B.inv_eq_of_exp hvsrc hexp
@@ -1113,7 +1113,7 @@ theorem halfSq_eq_inv
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
@@ -1150,7 +1150,7 @@ theorem halfSq_eq_inv
     ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2) →
-    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
       x hq he
     CenterOfMass.halfSqDist pt y =
       (1 / 2 : Real) * (X.obj k).metric.inner
@@ -1199,7 +1199,7 @@ theorem halfSqDist_contMDiffOn
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
@@ -1267,7 +1267,7 @@ theorem halfSqDist_contMDiffOn
   let S : Set (X.obj k).M :=
     {y | max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2)}
-  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   have hdom : ∀ y ∈ S, (y, pt) ∈ B.dom := by
     intro y hy
     exact (inv_is_min (I := I) hb k hcomplete hconn x hq he hf
@@ -1334,7 +1334,7 @@ theorem grad_half_inv
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
@@ -1371,7 +1371,7 @@ theorem grad_half_inv
     ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2) →
-    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
       x hq he
     gradientFun (I := I) (X.obj k).metric
       (CenterOfMass.halfSqDist pt) y =
@@ -1406,7 +1406,7 @@ theorem grad_half_inv
   let S : Set (X.obj k).M :=
     {z | max (riemannianEDist I x z) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2)}
-  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   have hSopen : IsOpen S := by
     dsimp only [S]
     exact isOpen_lt
@@ -1444,7 +1444,7 @@ theorem hess_half_inv
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := c2RadiusNormalBallChart (I := I) (X.obj k) x))
@@ -1482,7 +1482,7 @@ theorem hess_half_inv
     ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2) →
-    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn
+    let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete
       x hq he
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y v w =
@@ -1520,7 +1520,7 @@ theorem hess_half_inv
   let S : Set (X.obj k).M :=
     {z | max (riemannianEDist I x z) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2)}
-  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   have hSopen : IsOpen S := by
     dsimp only [S]
     exact isOpen_lt

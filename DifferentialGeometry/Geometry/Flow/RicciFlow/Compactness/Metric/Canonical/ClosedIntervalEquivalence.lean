@@ -37,7 +37,7 @@ theorem CanonicalMetricCompactness.metric_uniformly_equivalent_on_closed_interva
       letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
       ∀ t ∈ Icc a b,
         MetricUniformEquivalentOn univ (sourceMetricRestriction Φ mc.limit.metric k)
-          (sourceMetric Φ hsrc htgt k t) B := by
+          (sourceMetric Φ k t) B := by
   let mc := canon.compactness
   let Φ := pointedCGHMapsOfManifold X mc.limit mc.subseq mc.maps
   let : TopologicalSpace mc.limit.M := mc.limit.topology
@@ -56,7 +56,7 @@ theorem CanonicalMetricCompactness.metric_uniformly_equivalent_on_closed_interva
     letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
     letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
     (X.term (mc.subseq k)).S.family.metric 0
-  obtain ⟨Crel, hCrel, hrelZero⟩ := canon.metric_uniformly_equivalent hsrc htgt
+  obtain ⟨Crel, hCrel, hrelZero⟩ := canon.metric_uniformly_equivalent
   obtain ⟨B, hB, hEqTarget⟩ := hcurv.metric_equiv_on_closed_interval X hab hcarrier hregular hzero
   have hrel : ∀ k : ℕ,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k

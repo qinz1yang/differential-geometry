@@ -27,8 +27,8 @@ theorem FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -43,7 +43,7 @@ theorem FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b,
       ∀ q ≤ p, ∀ x ∈ K,
-        metricCovDerivNorm q (gSeqExt Φ R bf hsrc htgt (co.φ k) t) R x ≤ C := by
+        metricCovDerivNorm q (gSeqExt Φ R bf hsrc (co.φ k) t) R x ≤ C := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -55,7 +55,7 @@ theorem FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
   obtain ⟨N, hN⟩ := co.convergencePt K hK p 1 zero_lt_one
   refine ⟨C + 1, by positivity, N, ?_⟩
   intro k hk t ht q hq x hx
-  exact (covNorm_le_add q (gSeqExt Φ R bf hsrc htgt (co.φ k) t)
+  exact (covNorm_le_add q (gSeqExt Φ R bf hsrc (co.φ k) t)
     (co.gInf t) R x).trans
       (add_le_add (hbound q hq t ht x hx) (hN k hk t ht q hq x hx).le)
 

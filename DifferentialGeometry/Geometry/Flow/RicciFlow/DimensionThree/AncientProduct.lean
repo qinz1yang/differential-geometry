@@ -35,14 +35,10 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
     (hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric s) x₀
       ⟨metricRm04At (S.family.metric s) x₀,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 1) :
-    ∃ (N : Type) (_ : TopologicalSpace N) (hcs : ChartedSpace (MorseModel 2) N),
-      let _ := hcs
-      ∃ hman : IsManifold 𝓘(ℝ, MorseModel 2) ∞ N,
-        let _ := hman
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+    ∃ (N : Type) (_ : TopologicalSpace N) (_ : ChartedSpace (MorseModel 2) N),
+      ∃ _ : IsManifold 𝓘(ℝ, MorseModel 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric 𝓘(ℝ, MorseModel 2) N)
               (Phi : (N × ℝ) ≃ₘ⟮(𝓘(ℝ, MorseModel 2)).prod 𝓘(ℝ, ℝ), I⟯ M),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧

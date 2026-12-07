@@ -69,6 +69,7 @@ omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [IsManifold I 2 M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [IsManifold I 1 M] in
 private theorem velNormSq0S_nonneg
     [Module.Finite ℝ E]
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)

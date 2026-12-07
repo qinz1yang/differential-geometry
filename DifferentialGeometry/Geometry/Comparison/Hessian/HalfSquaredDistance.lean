@@ -54,7 +54,7 @@ theorem inv_cov_coord
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {delta : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete hconn x q delta e)
+    (hq : 0 < q) (he : IsNormalDiag (I := I) Y hcomplete x q delta e)
     (hf : NormalDiagFence (I := I) Y x q e)
     {z xi : E} (hw : (z, xi) ∈ e.target)
     (hzQ : z ∈ normalQuarter (I := I) Y x) (v : E) :
@@ -78,7 +78,7 @@ theorem inv_cov_coord
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-    let B := toBranch (I := I) Y hcomplete hconn x hq he
+    let B := toBranch (I := I) Y hcomplete x hq he
     mfderiv 𝓘(Real, E) I
         (fun u : E => expMapDiffeo (I := I) Y.metric x u) z
         (((DifferentialGeometry.Geometry.Curvature.metricCov (I := 𝓘(Real, E)) (M := E)
@@ -112,7 +112,7 @@ theorem inv_cov_coord
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
   dsimp only
-  let B := toBranch (I := I) Y hcomplete hconn x hq he
+  let B := toBranch (I := I) Y hcomplete x hq he
   let pt : Y.M := expMapDiffeo (I := I) Y.metric x xi
   let y0 : Y.M := expMapDiffeo (I := I) Y.metric x z
   let Vloc : E → E := fun u => (e.symm (u, xi)).2
@@ -264,7 +264,7 @@ theorem hess_inv_coord
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) (X.obj k) x q e)
     {z xi : E} (hw : (z, xi) ∈ e.target)
     (hzQ : z ∈ normalQuarter (I := I) (X.obj k) x)
@@ -350,7 +350,7 @@ theorem hess_inv_coord
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
   intro hρ hρq hρmetric hρexp hpairs
-  let B := toBranch (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := toBranch (I := I) (X.obj k) hcomplete x hq he
   let pt : (X.obj k).M :=
     expMapDiffeo (I := I) (X.obj k).metric x xi
   let y0 : (X.obj k).M :=
@@ -436,11 +436,9 @@ theorem inv_cov_expand
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
     (hcomplete : MetricComplete (I := I) (X.obj k))
-    (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     {z xi : E} (hw : (z, xi) ∈ e.target)
     (hzQ : z ∈ normalQuarter (I := I) (X.obj k) x)
     (hzMetric : z ∈ Metric.ball (0 : E) (hb.radius k x)) (v : E) :
@@ -523,7 +521,7 @@ theorem halfSqDist_hess_lower_bound
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) (X.obj k) x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -706,7 +704,7 @@ theorem halfSqDist_hess_lower_bound
           g K v := by ring
   have hhess := hess_inv_coord (I := I) hb k hcomplete hconn x hq he hf
     hw hzQ v v hρ hρq hρmetric hρexp hpairs
-  have hcov := inv_cov_expand (I := I) hb k hcomplete hconn x he hw hzQ
+  have hcov := inv_cov_expand (I := I) hb k hcomplete x he hw hzQ
     hzMetric v
   have hhess' :
       hessFun (I := I) (X.obj k).metric
@@ -736,7 +734,7 @@ theorem halfSqDist_hess_lower_bound_one_sixth
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) (X.obj k) x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -873,7 +871,7 @@ theorem hessian_halfSqDist_lower_bound
     (x : Y.M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) Y x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -935,7 +933,7 @@ theorem hessian_halfSqDist_sixth
     (x : Y.M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) Y hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) Y x q e)
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :

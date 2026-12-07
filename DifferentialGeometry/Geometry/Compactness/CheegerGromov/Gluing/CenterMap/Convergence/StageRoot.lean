@@ -44,15 +44,12 @@ theorem HasSupportedCenterMapConvergenceOn.exists_compactRootTube
     (alpha : LiveSlot L inp.pack r)
     {Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcompletePair : SeqMetricComplete (I := I) Y}
-    {hconnPair : ∀ k,
-      letI : TopologicalSpace (Y.obj k).M := (Y.obj k).topology
-      ConnectedSpace (Y.obj k).M}
     {c : ∀ n : Nat, (Y.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chartPair : NormalChartFamily (I := I) Y}
-    (hpair : HasDiagPairConvergence (I := I) hcompletePair hconnPair c
+    (hpair : HasDiagPairConvergence (I := I) hcompletePair c
       qStage qInf deltaStage deltaInf e eInf (chart := chartPair))
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     let i0 := baseIndex inp.decay inp.realizes inp.pack hr
@@ -128,14 +125,11 @@ theorem HasSupportedCenterMapConvergence.exists_compactRootTube
     (alpha : LiveSlot L inp.pack r)
     {Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcompletePair : SeqMetricComplete (I := I) Y}
-    {hconnPair : ∀ k,
-      letI : TopologicalSpace (Y.obj k).M := (Y.obj k).topology
-      ConnectedSpace (Y.obj k).M}
     {c : ∀ n : Nat, (Y.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
-    (hpair : HasDiagPairConvergence (I := I) hcompletePair hconnPair c
+    (hpair : HasDiagPairConvergence (I := I) hcompletePair c
       qStage qInf deltaStage deltaInf e eInf)
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     let i0 := baseIndex inp.decay inp.realizes inp.pack hr
@@ -313,15 +307,12 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
     (alpha : LiveSlot L inp.pack r)
     {Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcompletePair : SeqMetricComplete (I := I) Y}
-    {hconnPair : ∀ k,
-      letI : TopologicalSpace (Y.obj k).M := (Y.obj k).topology
-      ConnectedSpace (Y.obj k).M}
     {c : ∀ n : Nat, (Y.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chartPair : NormalChartFamily (I := I) Y}
-    (hpair : HasDiagPairConvergence (I := I) hcompletePair hconnPair c
+    (hpair : HasDiagPairConvergence (I := I) hcompletePair c
       qStage qInf deltaStage deltaInf e eInf (chart := chartPair))
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     ∃ (W : Set E) (PhiInf : E → E) (rho : Real),
@@ -402,7 +393,7 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_root
     fun q hq => hlimPairs (subset_closure hq)
   have hVstageN := hnn.eventually hVstage
   have hnormal : ∀ n, IsNormalDiag (I := I) (Y.obj n)
-      (hcompletePair.complete n) (hconnPair n) (c n)
+      (hcompletePair.complete n) (c n)
         qStage deltaStage (e n) (c := chartPair n (c n)) := by
     exact hpair.2.2.2.2.2.1
   have heC : ∀ᶠ m in atTop, ContDiffOn Real ∞
@@ -478,14 +469,11 @@ theorem HasSupportedCenterMapConvergence.exists_stage_root
     (alpha : LiveSlot L inp.pack r)
     {Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcompletePair : SeqMetricComplete (I := I) Y}
-    {hconnPair : ∀ k,
-      letI : TopologicalSpace (Y.obj k).M := (Y.obj k).topology
-      ConnectedSpace (Y.obj k).M}
     {c : ∀ n : Nat, (Y.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
-    (hpair : HasDiagPairConvergence (I := I) hcompletePair hconnPair c
+    (hpair : HasDiagPairConvergence (I := I) hcompletePair c
       qStage qInf deltaStage deltaInf e eInf)
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     ∃ (W : Set E) (PhiInf : E → E) (rho : Real),
@@ -531,15 +519,12 @@ theorem HasSupportedCenterMapConvergenceOn.exists_stage_cube
     (alpha : LiveSlot L inp.pack r)
     {Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcompletePair : SeqMetricComplete (I := I) Y}
-    {hconnPair : ∀ k,
-      letI : TopologicalSpace (Y.obj k).M := (Y.obj k).topology
-      ConnectedSpace (Y.obj k).M}
     {c : ∀ n : Nat, (Y.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chartPair : NormalChartFamily (I := I) Y}
-    (hpair : HasDiagPairConvergence (I := I) hcompletePair hconnPair c
+    (hpair : HasDiagPairConvergence (I := I) hcompletePair c
       qStage qInf deltaStage deltaInf e eInf (chart := chartPair))
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     ∃ (W : Set E) (PhiInf : E → E) (rho : Real)
@@ -631,14 +616,11 @@ theorem HasSupportedCenterMapConvergence.exists_stage_cube
     (alpha : LiveSlot L inp.pack r)
     {Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcompletePair : SeqMetricComplete (I := I) Y}
-    {hconnPair : ∀ k,
-      letI : TopologicalSpace (Y.obj k).M := (Y.obj k).topology
-      ConnectedSpace (Y.obj k).M}
     {c : ∀ n : Nat, (Y.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
-    (hpair : HasDiagPairConvergence (I := I) hcompletePair hconnPair c
+    (hpair : HasDiagPairConvergence (I := I) hcompletePair c
       qStage qInf deltaStage deltaInf e eInf)
     (hC1q : C1 alpha ⊆ Metric.ball (0 : E) qInf) :
     ∃ (W : Set E) (PhiInf : E → E) (rho : Real)

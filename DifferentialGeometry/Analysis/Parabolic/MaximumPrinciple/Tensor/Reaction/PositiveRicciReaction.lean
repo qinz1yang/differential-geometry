@@ -649,7 +649,7 @@ def tensor04Pair
   (Bundle.continuousMultilinearMap.productFun
     (𝕜 := Real) (F := E) (E := TangentSpace I) (s := 2) (q := 2) A B).domDomCongr σ
 
-omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor04Pair_apply
     {x : M} (A B : Tensor02At (I := I) (M := M) x)
     (σ : Equiv.Perm (Fin 4)) (slots : Fin 4 -> TangentSpace I x) :
@@ -669,7 +669,7 @@ theorem tensor04Pair_apply
   rw [Bundle.continuousMultilinearMap.product_fun_apply]
   rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04Pair_zero_two_one_three_apply
     {x : M} (A B : Tensor02At (I := I) (M := M) x)
@@ -681,7 +681,7 @@ theorem tensor04Pair_zero_two_one_three_apply
     simp [tensorPairPermutationZeroTwoOneThree, vec2, vec4, DifferentialGeometry.Geometry.Curvature.vec2,
       DifferentialGeometry.Geometry.Curvature.vec4, Function.comp_def]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04Pair_zero_three_one_two_apply
     {x : M} (A B : Tensor02At (I := I) (M := M) x)
@@ -693,7 +693,7 @@ theorem tensor04Pair_zero_three_one_two_apply
     simp [tensorPairPermutationZeroThreeOneTwo, vec2, vec4, DifferentialGeometry.Geometry.Curvature.vec2,
       DifferentialGeometry.Geometry.Curvature.vec4, Function.comp_def]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04Pair_one_two_zero_three_apply
     {x : M} (A B : Tensor02At (I := I) (M := M) x)
@@ -705,7 +705,7 @@ theorem tensor04Pair_one_two_zero_three_apply
     simp [tensorPairPermutationOneTwoZeroThree, vec2, vec4, DifferentialGeometry.Geometry.Curvature.vec2,
       DifferentialGeometry.Geometry.Curvature.vec4, Function.comp_def]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04Pair_one_three_zero_two_apply
     {x : M} (A B : Tensor02At (I := I) (M := M) x)
@@ -844,7 +844,7 @@ def rm04MidCLMAt
     ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x)
       (Rm04.domDomCongr tensorPairPermutationZeroTwoOneThree))
 
-omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 2 M] [IsManifold I ∞ M] in
 @[simp]
 theorem rm04MidCLMAt_apply
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -861,7 +861,7 @@ def inner02RightCLM
   LinearMap.toContinuousLinearMap
     ((flat0S (I := I) g x 2) A)
 
-omit [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [IsManifold I 2 M] in
 @[simp]
 theorem inner02RightCLM_apply
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -1538,7 +1538,7 @@ def tensor02FromBasis
   (coordEquiv0S (I := I) basis 2).symm
     (fun slots : Fin 2 -> Fin 3 => C (slots 0) (slots 1))
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem tensor02FromBasis_component
     {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -1550,7 +1550,7 @@ theorem tensor02FromBasis_component
     (tensor02FromBasis (I := I) (M := M) basis C)]
   simp [tensor02FromBasis, slots2]
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I ∞ M] [IsManifold I 1 M] in
 @[simp]
 theorem tensor02FromBasis_apply
     {x : M}
@@ -1568,7 +1568,7 @@ theorem tensor02FromBasis_apply
     (tensor02FromBasis (I := I) (M := M) basis C) (slots2 i j) = C i j
   exact tensor02FromBasis_component (I := I) (M := M) basis C i j
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor02_smul2
     {x : M} (T : Tensor02At (I := I) (M := M) x)
     (r : Real) (X Y : TangentSpace I x) :

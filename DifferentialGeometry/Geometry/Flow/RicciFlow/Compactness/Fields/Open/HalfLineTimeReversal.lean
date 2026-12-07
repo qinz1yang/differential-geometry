@@ -25,8 +25,8 @@ theorem HalfLineMetricConvergenceData.metric_smooth_time_sub
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (I := I) Φ}
-    {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hreg : Set.Iio 0 ⊆ X.D.regular)
     {D : RealTimeInterval} (a : ℝ) (hD : D.carrier ⊆ Set.Ioi a) :
     letI : TopologicalSpace P.M := P.topology
@@ -47,6 +47,6 @@ theorem HalfLineMetricConvergenceData.metric_smooth_time_sub
     intro p hp
     change a - p.1 < 0 ∧ p.2 ∈ Set.univ
     exact ⟨sub_neg.mpr (hD hp.1), hp.2⟩
-  exact (co.metricCLMSection_smooth (Φ := Φ) hreg).comp hmap.contMDiffOn hmaps
+  exact (co.metricCLMSection_smooth (htgt := htgt) (Φ := Φ) hreg).comp hmap.contMDiffOn hmaps
 
 end DifferentialGeometry.CheegerGromovCompactness

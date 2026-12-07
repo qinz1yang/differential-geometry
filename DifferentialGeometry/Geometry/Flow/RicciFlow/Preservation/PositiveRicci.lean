@@ -36,14 +36,14 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem real_smul0S_apply {s : ℕ} {x : M} (c : Real)
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (v : Fin s → TangentSpace I x) :
     (c • A) v = c * A v := by
   rw [Tensor0SSpace.smul_apply, smul_eq_mul]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem tensor02_zero_apply {x : M}
     (A : Tensor02At (I := I) (M := M) x) :
     A (0 : Fin 2 → TangentSpace I x) = 0 := by

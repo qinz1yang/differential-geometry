@@ -57,8 +57,8 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDens
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hTime : T - tau ∈ Icc beta psi)
     (hBChart : let : TopologicalSpace L.M := L.topology
@@ -118,7 +118,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDens
     Tendsto
       (fun k ↦ ∫⁻ z in B,
         w z * (ENNReal.ofReal (chartDensity (I := I)
-          (gSeqExt (I := I) Phi R bf hSrc hTgt (co.φ k) (T - tau)) alpha
+          (gSeqExt (I := I) Phi R bf hSrc (co.φ k) (T - tau)) alpha
           ((extChartAt I alpha).symm z)) *
         (let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -138,7 +138,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDens
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
-  exact co.tendsto_lintegral_mul_chartDensity_mul_density Phi R bf hSrc hTgt
+  exact co.tendsto_lintegral_mul_chartDensity_mul_density Phi R bf hSrc
     beta psi (T - tau) alpha
     (fun k =>
       let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
@@ -160,8 +160,8 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hTime : T - tau ∈ Icc beta psi)
     (hBChart : let : TopologicalSpace L.M := L.topology
@@ -218,7 +218,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
     Tendsto
       (fun k ↦ ∫⁻ z in B,
         ENNReal.ofReal (chartDensity (I := I)
-          (gSeqExt (I := I) Phi R bf hSrc hTgt (co.φ k) (T - tau)) alpha
+          (gSeqExt (I := I) Phi R bf hSrc (co.φ k) (T - tau)) alpha
           ((extChartAt I alpha).symm z)) *
         (let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -235,7 +235,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
           ((extChartAt I alpha).symm z)) *
         ENNReal.ofReal (redDensity L.S T x ((extChartAt I alpha).symm z) tau)
         ∂(modelHaar (E := E)))) := by
-  have h := FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity Phi R bf hSrc hTgt beta psi co
+  have h := FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity Phi R bf hSrc beta psi co
     T tau x alpha hTime hBChart hBc (fun _ => 1) aemeasurable_const
     (by simpa only [lintegral_const, Measure.restrict_apply_univ, one_mul] using hBc.measure_lt_top)
     hRedMeas hRedLim Cred hRedBd
@@ -290,7 +290,7 @@ theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
               sourceDomCharted (I := I) Phi k
             let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hSrc hTgt k t).inner z v v)
+            (sourceMetric (I := I) Phi k t).inner z v v)
     (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -299,8 +299,8 @@ theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hSrc hTgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+            (gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (hReg : Icc beta psi ⊆ X.D.regular)
     (hLMetric : let : TopologicalSpace L.M := L.topology
         let : ChartedSpace H L.M := L.charted
@@ -506,8 +506,8 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametr
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hTime : T - tau ∈ Icc beta psi)
     (hBChart : let : TopologicalSpace L.M := L.topology
@@ -584,7 +584,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametr
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
-  exact co.tendsto_lintegral_mul_density_chartParametrization Phi R bf hSrc hTgt
+  exact co.tendsto_lintegral_mul_density_chartParametrization Phi R bf hSrc
     beta psi (T - tau) alpha
     (fun k =>
       let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
@@ -606,8 +606,8 @@ theorem FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hBChart : let : TopologicalSpace L.M := L.topology
       let : ChartedSpace H L.M := L.charted
@@ -786,11 +786,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 variable {Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq}
   {R : SmoothRiemannianMetric I L.M} {bf : BumpFamily (I := I) Phi}
-  {hSrc : SourceIsSigmaCompact Phi} {hTgt : TargetIsSigmaCompact Phi}
+  {hSrc : SourceIsSigmaCompact Phi} (hTgt : TargetIsSigmaCompact Phi)
   {beta psi : ℝ}
 
 private theorem limit_positive_chart_decomposition
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (f g : C_c(L.M, ℝ))
     (hgSupp : tsupport (g : L.M → ℝ) ⊆ tsupport (f : L.M → ℝ))
     (hd : ∀ i ∈ indices (I := I) (M := L.M) f,
@@ -832,7 +832,7 @@ private theorem limit_positive_chart_decomposition
     ENNReal.ofReal_mul ((chartAtlasPOU I L.M).nonneg _ _)] using! h
 
 private theorem source_positive_chart_decomposition [I.Boundaryless]
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (f g : C_c(L.M, ℝ))
     (hgSupp : tsupport (g : L.M → ℝ) ⊆ tsupport (f : L.M → ℝ))
     (hd : ∀ᶠ k in atTop,
@@ -907,20 +907,20 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
 variable [I.Boundaryless]
 
 private def sourceMeasure
-    (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (k : ℕ) : Measure L.M :=
   Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
     ((redDensityMeasure (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) tau).restrict
       (Phi.partialDiffeomorph (co.φ k)).target)
 
 private def limitMeasure
-    (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) : Measure L.M :=
   (riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).withDensity
     (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
 
 private theorem test_lintegral_convergence
-    (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (hTime : T - tau ∈ Icc beta psi)
     (f g : C_c(L.M, ℝ))
     (hgSupp : tsupport (g : L.M → ℝ) ⊆ tsupport (f : L.M → ℝ))
@@ -979,10 +979,10 @@ private theorem test_lintegral_convergence
     have hwInt : ∫⁻ z in image (I := I) (M := L.M) f i, w i z ∂modelHaar < ⊤ :=
       (hc.integrableOn_compact hB (μ := modelHaar)).lintegral_lt_top
     exact ⟨FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametrization
-      Phi R bf hSrc hTgt beta psi co T tau x i hTime ht hB (w i) hw hwInt
+      Phi R bf hSrc beta psi co T tau x i hTime ht hB (w i) hw hwInt
       (hRedMeas i hi) (hRedLim i hi) (Cred i) (hRedBd i hi),
       FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
-        Phi R bf hSrc hTgt beta psi co T tau x i ht hB (w i) hwInt
+        Phi R bf hSrc beta psi co T tau x i ht hB (w i) hwInt
         (hRedLim i hi) (Cred i) (hRedBd i hi)⟩
   have hSource : ∀ᶠ k in atTop,
       (∫⁻ y, ENNReal.ofReal (g y) ∂sourceMeasure co T tau x k) =
@@ -999,7 +999,7 @@ private theorem test_lintegral_convergence
     (ENNReal.sum_ne_top.mpr fun i hi => (hpq i hi).2.ne).lt_top⟩
 
 theorem FlowMetricConvergenceData.tendsto_integral_map_redDensityMeasure
-    (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (hTime : T - tau ∈ Icc beta psi)
     (f : C_c(L.M, ℝ))
     (hSrcDens : ∀ᶠ k in atTop, ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn

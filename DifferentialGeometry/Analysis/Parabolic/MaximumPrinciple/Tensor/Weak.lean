@@ -219,7 +219,7 @@ private theorem firstNullOrder
     simpa [sub_eq_add_neg] using add_nonpos htime (neg_nonpos.mpr hlap)
   exact (not_lt_of_ge htarget_nonpos) htarget_pos
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem tensor_first_null_contradiction
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -290,7 +290,7 @@ theorem tensor_first_null_contradiction
   exact firstNullOrder htime_nonpos hlaplacian_nonneg hdrift_zero
     hreaction_nonneg hstrict_ineq
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem shortSlab_cert
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -339,7 +339,7 @@ theorem shortSlab_cert
     (fun t ht => hreg.bilinear t (hsub ht))
     d (cert.signs hnull_slab d)
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem tensorBarrier_nonnegative_on_short_slab
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -366,7 +366,7 @@ theorem tensorBarrier_nonnegative_on_short_slab
       ht0 ht0T hreg hparabolic)
     hnull hinit
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem weak_maximum_principle_of_cert
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -479,7 +479,7 @@ theorem tensor_weak_maximum_principle
     data.connection_contMDiff_one data.connection_contMDiff_infty
       data.metricCompatible data.spatial
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem hamilton_tensor_weak_maximum_principle
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}

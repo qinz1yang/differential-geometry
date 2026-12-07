@@ -351,7 +351,7 @@ theorem curvatureBlock_eq_sum {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
       funext i
       fin_cases i <;> simp [vec2]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem curvatureKernel_finAddFlip {x : M}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     (((A : Tensor0SSpace 4 I x).domDomCongr curvatureSlotSwap).domDomCongr

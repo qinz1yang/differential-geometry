@@ -120,7 +120,7 @@ theorem normSq0S_prod {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
   rw [hprod, mul_pow]
   rfl
 
-omit [IsManifold I 2 M] [T2Space M] in
+omit [IsManifold I 2 M] [T2Space M] [IsManifold I 1 M] in
 theorem normSq0S_domDomCongr {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M) {s s' : ℕ}
     (basis : Module.Basis Idx Real (TangentSpace I x))

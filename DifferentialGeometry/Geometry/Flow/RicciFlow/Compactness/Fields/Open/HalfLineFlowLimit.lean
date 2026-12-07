@@ -40,8 +40,8 @@ theorem metricComplete
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hR : MetricComplete (I := I)
       ({ P with metric := R } : PointedRiemannianManifold (I := I)))
     (hcarrier : X.D.carrier ⊆ Set.Iic 0)
@@ -52,7 +52,7 @@ theorem metricComplete
       ∀ (n k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ (x : P.M) (v : TangentSpace I x),
           c n * R.inner x v v ≤
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t).inner x v v)
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ X.D.carrier) :
     MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by
@@ -87,8 +87,7 @@ noncomputable def smoothFlowLimitSubsequenceOfHalfLineMetricData
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : Y.D.carrier ⊆ Set.Iic 0)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
@@ -166,7 +165,7 @@ noncomputable def smoothFlowLimitSubsequenceOfHalfLineMetricData
       have hLmN : ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
           L.S.family.metric t = co.gInf t :=
         fun t ht => hLm t ht.2
-      have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) Φ R bf hsrc htgt (-(n : Real)) 0
+      have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) Φ R bf hsrc (-(n : Real)) 0
         (HalfLineMetricConvergenceData.atWindow Φ co n) (L.S.family.metric) hLmN K hK p ε hε
       obtain ⟨k0, hk0⟩ := hbridge
       exact ⟨k0, fun k hk t ht => hk0 k hk t (hsub' ht)⟩
@@ -185,8 +184,7 @@ theorem smoothFlowLimitSubsequenceOfHalfLineMetricData_limit
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact (I := I) Φ)
-    (htgt : TargetIsSigmaCompact (I := I) Φ)
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : Y.D.carrier ⊆ Set.Iic 0)
     (hLmetric :
       letI : TopologicalSpace L.M := L.topology
@@ -203,7 +201,7 @@ theorem smoothFlowLimitSubsequenceOfHalfLineMetricData_limit
     (ricciNorm : RicNormPullback (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) Y (L.atTime 0) (mc.subseq ∘ co.φ))) :
-    (smoothFlowLimitSubsequenceOfHalfLineMetricData (I := I) mc L P hPlim hPL Φ R bf hsrc htgt co
+    (smoothFlowLimitSubsequenceOfHalfLineMetricData (I := I) mc L P hPlim hPL Φ R bf hsrc co
       hcarrier hLmetric scalar ricci ricciNorm).limit.L = L := by
   cases hPL
   rfl
@@ -217,7 +215,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
       SmoothRiemannianMetric I mc.limit.M)
     (bf : BumpFamily (I := I) Φ₀) (hsrc : SourceIsSigmaCompact (I := I) Φ₀)
     (htgt : TargetIsSigmaCompact (I := I) Φ₀)
-    (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc)
     (hsol : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
@@ -253,7 +251,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
               sourceDomCharted (I := I) Φ₀ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) :=
               sourceDomSmooth (I := I) Φ₀ k
-            (sourceMetric (I := I) Φ₀ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ₀ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : T2Space mc.limit.M := mc.limit.t2
@@ -262,7 +260,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : mc.limit.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ₀ R bf hsrc htgt k t) R z ≤ C)
+            (gSeqExt (I := I) Φ₀ R bf hsrc k t) R z ≤ C)
     (hcarrier : Y.D.carrier ⊆ Set.Iic 0) :
     ∃ d : SmoothFlowLimitSubsequence (I := I) Y mc,
       ∀ t ∈ Y.D.carrier, MetricComplete (I := I) (d.limit.L.atTime (I := I) t) := by
@@ -283,9 +281,9 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
   have hseq : ∀ (n k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
       ∀ (x : mc.limit.M) (v : TangentSpace I x),
         min (cLow n) 1 * R.inner x v v ≤
-          (gSeqExt (I := I) Φ₀ R bf hsrc htgt (co.φ k) t).inner x v v := by
+          (gSeqExt (I := I) Φ₀ R bf hsrc (co.φ k) t).inner x v v := by
     intro n k t ht x v
-    exact gSeqExt_lower (I := I) Φ₀ R bf hsrc htgt (cLow n) (-(n : Real)) 0 (hcLow n)
+    exact gSeqExt_lower (I := I) Φ₀ R bf hsrc (cLow n) (-(n : Real)) 0 (hcLow n)
       (fun j u hu => hbound n j u hu) (co.φ k) t ht x v
   have map_cast {P Q : PointedRiemannianManifold (I := I)}
       {s : Nat → Nat} (h : P = Q) (maps : PointedCGHMaps (I := I) Y Q s)
@@ -303,11 +301,11 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
         (φ := fun Q : PointedRiemannianManifold (I := I) => Q.M) hL0) x)
     exact (eq_of_heq (map_cast hL0 (Φ₀.compSubseq co.φ co.strictMono) k x)).trans
       (congrArg (fun y => (Φ₀.compSubseq co.φ co.strictMono).map k y) hx)
-  have hscalarRaw := HalfLineMetricConvergenceData.scalar_convergence (I := I) Φ₀
+  have hscalarRaw := HalfLineMetricConvergenceData.scalar_convergence (htgt := htgt) (I := I) Φ₀
     cLow hcLow hbound hcovTail co hcarrier
-  have hricciRaw := HalfLineMetricConvergenceData.ricci_convergence (I := I) Φ₀
+  have hricciRaw := HalfLineMetricConvergenceData.ricci_convergence (htgt := htgt) (I := I) Φ₀
     cLow hcLow hbound hcovTail co hcarrier
-  have hricRaw := HalfLineMetricConvergenceData.ricNorm_convergence (I := I) Φ₀
+  have hricRaw := HalfLineMetricConvergenceData.ricNorm_convergence (htgt := htgt) (I := I) Φ₀
     cLow hcLow hbound hcovTail co hcarrier
   have scalar : ScalarPullbackTendsto (I := I)
       (hL0.symm ▸ (Φ₀.compSubseq co.φ co.strictMono) : PointedCGHMaps (I := I) Y
@@ -370,10 +368,10 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds
       (fun y => DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (Y.term ((mc.subseq ∘ co.φ) k)).S t y) (hmap k x).symm
   refine ⟨smoothFlowLimitSubsequenceOfHalfLineMetricData (I := I) mc L mc.limit rfl hL0 Φ₀ R
-    bf hsrc htgt co hcarrier (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm, ?_⟩
+    bf hsrc co hcarrier (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm, ?_⟩
   intro t ht
   rw [smoothFlowLimitSubsequenceOfHalfLineMetricData_limit (I := I) mc L mc.limit rfl hL0 Φ₀ R
-    bf hsrc htgt co hcarrier (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm]
+    bf hsrc co hcarrier (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm]
   change MetricComplete (I := I)
     ({ mc.limit with metric := co.gInf t } : PointedRiemannianManifold (I := I))
   exact HalfLineMetricConvergenceData.metricComplete (I := I) Φ₀ co hR hcarrier
@@ -388,7 +386,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
       SmoothRiemannianMetric I mc.limit.M)
     (bf : BumpFamily (I := I) Φ₀) (hsrc : SourceIsSigmaCompact (I := I) Φ₀)
     (htgt : TargetIsSigmaCompact (I := I) Φ₀)
-    (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc)
     (hzero : co.gInf 0 = mc.limit.metric)
     (hR : MetricComplete (I := I)
       ({ mc.limit with metric := R } : PointedRiemannianManifold (I := I)))
@@ -410,7 +408,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
               sourceDomCharted (I := I) Φ₀ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) :=
               sourceDomSmooth (I := I) Φ₀ k
-            (sourceMetric (I := I) Φ₀ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ₀ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : T2Space mc.limit.M := mc.limit.t2
@@ -419,7 +417,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : mc.limit.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ₀ R bf hsrc htgt k t) R z ≤ C)
+            (gSeqExt (I := I) Φ₀ R bf hsrc k t) R z ≤ C)
     (hcarrier : Y.D.carrier ⊆ Set.Iic 0)
     (hregular : Y.D.regular = Set.Iio 0)
     (hsmooth : letI : TopologicalSpace mc.limit.M := mc.limit.topology
@@ -486,7 +484,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
     intro t ht x v w
     have htneg : t < 0 := by
       simpa only [hregular, Set.mem_Iio] using ht
-    exact HalfLineMetricConvergenceData.gInf_pde (I := I) Φ₀ co cLow hcLow hbound hcovTail
+    exact HalfLineMetricConvergenceData.gInf_pde (htgt := htgt) (I := I) Φ₀ co cLow hcLow hbound hcovTail
       (fun s hs => by simpa only [hregular] using hs) htneg x v w
   have hsol : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } :

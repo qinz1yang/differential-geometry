@@ -34,6 +34,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 private theorem tensor_eval_cont
     {K : Set Real}
     {A : (t : Real) → (x : M) →

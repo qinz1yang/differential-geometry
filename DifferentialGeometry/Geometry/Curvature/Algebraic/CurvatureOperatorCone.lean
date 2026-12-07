@@ -69,7 +69,7 @@ theorem mem_algebraicCurvatureOperatorNonnegative_dualZeroFace
           (I := I) (M := M) A c v w = 0 := by
   simp [ProperCone.mem_dualZeroFace]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_singleton {x : M}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (v w : TangentSpace I x) :

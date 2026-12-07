@@ -39,15 +39,11 @@ theorem exists_global_product_of_curvatureOperatorImage_rank_eq_one
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -95,15 +91,11 @@ theorem exists_global_product_on_interval_of_curvatureOperatorImage_rank_eq_one
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -149,15 +141,11 @@ theorem exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (Phi : Diffeomorph

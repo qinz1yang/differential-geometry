@@ -80,7 +80,7 @@ theorem exists_center_of_mass_scale
                 (X.obj (L.φ n)).t2TangentBundle
               ∃ e : OpenPartialHomeomorph (E × E) (E × E),
                 IsNormalDiag (I := I) (X.obj (L.φ n))
-                    (hcomplete.complete (L.φ n)) (hconn (L.φ n))
+                    (hcomplete.complete (L.φ n))
                     x (q gamma) (δ gamma) e (c := d.chart (L.φ n) x) ∧
                   NormalDiagFence (I := I) (X.obj (L.φ n))
                     x (q gamma) e (c := d.chart (L.φ n) x) ∧
@@ -124,7 +124,7 @@ theorem exists_center_of_mass_scale
               (X.obj k).t2TangentBundle
             ∃ e : OpenPartialHomeomorph (E × E) (E × E),
               IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
-                  (hconn k) x q δ e (c := d.chart k x) ∧
+                  x q δ e (c := d.chart k x) ∧
                 NormalDiagFence (I := I) (X.obj k) x q e
                   (c := d.chart k x) ∧
                 ApproximatesLinearOn

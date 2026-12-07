@@ -30,7 +30,7 @@ noncomputable def hamiltonP {x : M}
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x :=
   nablaRic - nablaRic.domDomCongr (Equiv.swap (0 : Fin 3) 1)
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 @[simp] theorem hamiltonP_apply {x : M}
     (nablaRic :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -46,7 +46,7 @@ omit [FiniteDimensional Real E] in
     fin_cases q <;> rfl
   rw [hslots]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem hamiltonP_skew {x : M}
     (nablaRic :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -56,7 +56,7 @@ theorem hamiltonP_skew {x : M}
   rw [hamiltonP_apply, hamiltonP_apply]
   ring
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem hamiltonP_cyclic {x : M}
     (nablaRic :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -69,7 +69,7 @@ theorem hamiltonP_cyclic {x : M}
     hSymm A B C, hSymm B A C, hSymm C B A]
   ring
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem hamiltonP_first_trace
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -103,7 +103,7 @@ theorem hamiltonP_first_trace
   rw [hleft, ← hScalar X]
   ring
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem hamiltonP_second_trace
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -137,7 +137,7 @@ theorem hamiltonP_second_trace
   rw [← hScalar X, hright]
   ring
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem curvature_divergence_eq_hamiltonP
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

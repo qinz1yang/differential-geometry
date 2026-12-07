@@ -21,7 +21,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem tensor02_vec2_smul
     (Q : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
     Q (vec2 (I := I) (c • v) (c • v)) = c ^ 2 * Q (vec2 (I := I) v v) := by

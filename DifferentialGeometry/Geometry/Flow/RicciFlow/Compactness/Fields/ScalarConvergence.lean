@@ -53,7 +53,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -62,8 +62,8 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
       ∀ q : ℕ, q ≤ 2 → ∃ C : ℝ, ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (K : Set P.M)
     (hK : letI : TopologicalSpace P.M := P.topology; IsCompact K) :
     letI : TopologicalSpace P.M := P.topology
@@ -98,10 +98,10 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   have hlowSeq : ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
       ∀ (x : P.M) (v : TangentSpace I x),
         lam * R.inner x v v ≤
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t).inner x v v := by
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v := by
     intro k t ht x v
     simpa only [lam] using
-      gSeqExt_lower (I := I) Φ R bf hsrc htgt cLow beta psi hcLow hbound
+      gSeqExt_lower (I := I) Φ R bf hsrc cLow beta psi hcLow hbound
         (co.φ k) t ht x v
   have hlowInf : ∀ (t : ℝ), t ∈ Set.Icc beta psi →
       ∀ (x : P.M) (v : TangentSpace I x),
@@ -121,7 +121,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
       t ∈ Set.Icc beta psi → ∀ (x : P.M), x ∈ K →
         ∀ (a : ℕ) (ha : a ≤ 2),
           metricCovDerivNorm (I := I) a
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) R x ≤ C a ha := by
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) R x ≤ C a ha := by
     intro k hk t ht x hx a ha
     exact hC a ha (co.φ k) t ht x
       (hkgrow (co.φ k) (hk.trans (co.strictMono.id_le k)) hx)
@@ -129,7 +129,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
       t ∈ Set.Icc beta psi → ∀ (x : P.M), x ∈ K →
         ∀ a : ℕ, a ≤ 2 →
           metricCovDerivNorm (I := I) a
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) R x ≤ B0 := by
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) R x ≤ B0 := by
     intro k hk t ht x hx a ha
     exact (hbddSeqC k hk t ht x hx a ha).trans
       ((hCmax a ha).trans
@@ -143,30 +143,30 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
         metricCovDerivNorm (I := I) a (co.gInf t) R x ≤ B0 := by
     intro t ht x hx a ha
     have hdiff : metricDerivNorm (I := I) a (co.gInf t)
-        (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ kbase) t) R x < 1 := by
+        (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x < 1 := by
       rw [metricDerivNorm_symm (I := I) a (co.gInf t)
-        (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ kbase) t) R x]
+        (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x]
       exact (derivNorm_le_sup (I := I) hK ha
-        (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ kbase) t) (co.gInf t) R hx).trans_lt
+        (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) (co.gInf t) R hx).trans_lt
           (hkconv kbase hkbaseConv t ht)
     have htri := covNorm_le_add (I := I) a (co.gInf t)
-      (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ kbase) t) R x
+      (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x
     calc
       metricCovDerivNorm (I := I) a (co.gInf t) R x
           ≤ metricCovDerivNorm (I := I) a
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ kbase) t) R x +
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x +
             metricDerivNorm (I := I) a (co.gInf t)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ kbase) t) R x := htri
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ kbase) t) R x := htri
       _ ≤ Cmax + 1 := add_le_add
         ((hbddSeqC kbase hkbaseGrow t ht x hx a ha).trans (hCmax a ha)) hdiff.le
       _ ≤ B0 := le_max_right _ _
   have hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc beta psi →
       metricDerivNormSupOn (I := I) K 2
-        (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) (co.gInf t) R < ε :=
+        (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t) R < ε :=
     fun ε hε => eventually_atTop.mpr (co.convergence K hK 2 ε hε)
   have hmetric := tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
     (I := I) (M := P.M) (R := R)
-    (gSeq := fun k t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+    (gSeq := fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
     (gInf := co.gInf) (β := beta) (ψ := psi) (K := K) hK lam B0 hlam
     (fun k t ht x _hx v => hlowSeq k t ht x v)
     (fun t ht x _hx v => hlowInf t ht x v)
@@ -205,7 +205,7 @@ theorem FlowMetricConvergenceData.continuousOn_scalar
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -214,8 +214,8 @@ theorem FlowMetricConvergenceData.continuousOn_scalar
       ∀ q : ℕ, q ≤ 2 → ∃ C : ℝ, ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (K : Set P.M)
     (hK : letI : TopologicalSpace P.M := P.topology; IsCompact K)
     (htime : Icc beta psi ⊆ X.D.carrier) :
@@ -305,7 +305,7 @@ theorem FlowMetricConvergenceData.tendstoUniformly_scalar
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -314,8 +314,8 @@ theorem FlowMetricConvergenceData.tendstoUniformly_scalar
       ∀ q : ℕ, q ≤ 2 → ∃ C : ℝ, ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc beta psi →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     {Q : Type*} (tau : Q → ℝ)
     (alpha : ℕ → Q → P.M)
     (alphaLim : Q → P.M)

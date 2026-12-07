@@ -94,7 +94,6 @@ theorem stage_root_tail
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (δ gamma) e
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))
@@ -117,7 +116,7 @@ theorem stage_root_tail
     (hdiag :
       let Lphi := L.subseq hphi
       ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (δ alpha) (e n)
         (c := d.chart (Lphi.φ n)
@@ -221,7 +220,7 @@ theorem stage_root_tail
   have hsolSel : HasCenterOfMassChartSolution (I := I) Yl.metric
       (normal_enorm (I := I) Yl) x0 chartSel
       (IsNormalDiag.toBranch (I := I) Yl
-        (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l))
+        (hcomplete.complete (Lphi.φ l))
         x0 hqSel heSel) zc (mu z, xi) := by
     with_unfolding_all
       exact hsol
@@ -255,7 +254,7 @@ theorem stage_root_tail
       x0 hqSel heSel hfSel zc (mu z) xi htgtSel).mp
         hsolSel.2.2.2.1
   have heCanon : IsNormalDiag (I := I) Yl
-      (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l)) x0
+      (hcomplete.complete (Lphi.φ l)) x0
       (q alpha) (δ alpha) (e l) (c := chiL) := by
     simpa only [Lphi, Yl, x0, chiL] using hdiag l
   have hfCanon : NormalDiagFence (I := I) Yl x0
@@ -263,7 +262,7 @@ theorem stage_root_tail
     simpa only [Lphi, Yl, x0, chiL] using hfence l
   have heq : e l ≈ eSel :=
     IsNormalDiag.eqOnSource (I := I) Yl
-      (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l)) x0
+      (hcomplete.complete (Lphi.φ l)) x0
       heCanon hfCanon heSel hfSel
   have hcanonXiZero : invVelocitySum (e l) (mu z) xi zc = 0 := by
     calc
@@ -700,7 +699,6 @@ theorem stage_jet_tail
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (δ gamma) e
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))
@@ -723,7 +721,7 @@ theorem stage_jet_tail
     (hdiag : ∀ alpha,
       let Lphi := L.subseq hphi
       ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (δ alpha) (e alpha n)
         (c := d.chart (Lphi.φ n)
@@ -991,7 +989,7 @@ theorem stage_jet_convergence_of_supported_center_maps_and_metrics
   have hdiag : ∀ alpha,
       let Lphi := L.subseq hphi
       ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (deltaStage alpha) (e alpha n)
         (c := d.chart (Lphi.φ n)
@@ -1099,7 +1097,6 @@ theorem stage_jet_convergence_of_supported_center_maps_and_metrics
         ∃ e0 : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (deltaStage gamma) e0
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))

@@ -53,7 +53,7 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
   let htgt := standardClosedPointedMaps_targetSigma Φ
   let e : StandardCylinderSliceConvergence.C ≃ₘ⟮StandardCylinderSliceConvergence.CylinderModel, 𝓡 3⟯ cylinderPointedReference.M := cylinderReferenceCopy.equiv
   let ψ := φ ∘ co.φ
-  let g := fun n => gSeqExt Φ cylinderReferenceMetric bf hsrc htgt (co.φ n) (time (ψ n))
+  let g := fun n => gSeqExt Φ cylinderReferenceMetric bf hsrc (co.φ n) (time (ψ n))
   let G := fun n => Diffeomorph.pullbackMetricCross (g n) e
   let F : ℕ → PartialDiffeomorph StandardCylinderSliceConvergence.CylinderModel (𝓡 3) StandardCylinderSliceConvergence.C StandardCylinderSliceConvergence.E3 ∞ := fun n => e.toPartialDiffeomorph.trans (Φ.partialDiffeomorph (co.φ n))
   have hF (n : ℕ) (z : StandardCylinderSliceConvergence.C) : F n z = Φ.map (co.φ n) (e z) := rfl
@@ -65,7 +65,7 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
     obtain ⟨L, hL, hLip⟩ := htimeBound (e '' K) hKe p
     have hc : MetricCPConvergenceOn (e '' K) p g (co.gInf t) cylinderReferenceMetric := by
       apply metric_cp_convergence_at_tendsto_time (e '' K) p (Icc 0 τ)
-        (fun n r => gSeqExt Φ cylinderReferenceMetric bf hsrc htgt (co.φ n) r)
+        (fun n r => gSeqExt Φ cylinderReferenceMetric bf hsrc (co.φ n) r)
         co.gInf cylinderReferenceMetric (fun n => time (ψ n))
         (fun n => htime (ψ n)) (hlim.comp hmono.tendsto_atTop)
       · intro epsilon hepsilon
@@ -95,7 +95,7 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
   · intro K hK
     have hl := co.strictMono.tendsto_atTop.eventually
       (Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-        Φ cylinderReferenceMetric bf hsrc htgt (e '' K) (hK.image e.continuous))
+        Φ cylinderReferenceMetric bf hsrc (e '' K) (hK.image e.continuous))
     filter_upwards [hl] with n hn
     obtain ⟨U, hU, hKU, hUs, hmet⟩ := hn
     refine ⟨e ⁻¹' U, hU.preimage e.continuous,

@@ -45,7 +45,7 @@ theorem strict_distance_convexity
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
     (hf : NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))

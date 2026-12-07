@@ -30,8 +30,8 @@ theorem
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -50,15 +50,15 @@ theorem
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ A : ℝ, 0 < A ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
       ∀ x ∈ K, ∀ u w : TangentSpace I x,
-        Real.sqrt ((gSeqExt Φ R bf hsrc htgt (co.φ k) s).inner x
+        Real.sqrt ((gSeqExt Φ R bf hsrc (co.φ k) s).inner x
           (CovariantDerivative.difference
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) t))
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) s)) x u w)
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) t))
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) s)) x u w)
           (CovariantDerivative.difference
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) t))
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) s)) x u w)) ≤
-          A * Real.sqrt ((gSeqExt Φ R bf hsrc htgt (co.φ k) s).inner x u u) *
-            Real.sqrt ((gSeqExt Φ R bf hsrc htgt (co.φ k) s).inner x w w) := by
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) t))
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) s)) x u w)) ≤
+          A * Real.sqrt ((gSeqExt Φ R bf hsrc (co.φ k) s).inner x u u) *
+            Real.sqrt ((gSeqExt Φ R bf hsrc (co.φ k) s).inner x w w) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -66,10 +66,10 @@ theorem
   let : SigmaCompactSpace P.M := P.sigmaCompact
   obtain ⟨J, hJ, N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hK 1
+      Φ R bf hsrc co hG hreg hK 1
   obtain ⟨N₂, hN₂⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-      Φ R bf hsrc htgt co hK hL hlimit
+      Φ R bf hsrc co hK hL hlimit
   let A : ℝ := Real.sqrt (2 * L) ^ 3 * (3 * (2 * L) ^ 3 * J)
   have hLp : 0 < 2 * L := by linarith
   have hA : 0 < A := by dsimp [A]; positivity
@@ -78,8 +78,8 @@ theorem
   have hk₁ : N₁ ≤ k := (le_max_left _ _).trans hk
   have hk₂ : N₂ ≤ k := (le_max_right _ _).trans hk
   have hbound := connectionDifference_norm_le_of_reference_metric_bounds R
-    (gSeqExt Φ R bf hsrc htgt (co.φ k) s)
-    (gSeqExt Φ R bf hsrc htgt (co.φ k) t)
+    (gSeqExt Φ R bf hsrc (co.φ k) s)
+    (gSeqExt Φ R bf hsrc (co.φ k) t)
     (hN₂ k hk₂ s hs) (hN₂ k hk₂ t ht)
     (fun y hy ↦ hN₁ k hk₁ s hs 1 le_rfl y hy)
     (fun y hy ↦ hN₁ k hk₁ t ht 1 le_rfl y hy) hx u w
@@ -93,8 +93,8 @@ theorem FlowMetricConvergenceData.exists_eventually_connection_difference_norm_b
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -108,15 +108,15 @@ theorem FlowMetricConvergenceData.exists_eventually_connection_difference_norm_b
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ A : ℝ, 0 < A ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
       ∀ x ∈ K, ∀ u w : TangentSpace I x,
-        Real.sqrt ((gSeqExt Φ R bf hsrc htgt (co.φ k) s).inner x
+        Real.sqrt ((gSeqExt Φ R bf hsrc (co.φ k) s).inner x
           (CovariantDerivative.difference
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) t))
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) s)) x u w)
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) t))
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) s)) x u w)
           (CovariantDerivative.difference
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) t))
-            (metricCov (gSeqExt Φ R bf hsrc htgt (co.φ k) s)) x u w)) ≤
-          A * Real.sqrt ((gSeqExt Φ R bf hsrc htgt (co.φ k) s).inner x u u) *
-            Real.sqrt ((gSeqExt Φ R bf hsrc htgt (co.φ k) s).inner x w w) := by
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) t))
+            (metricCov (gSeqExt Φ R bf hsrc (co.φ k) s)) x u w)) ≤
+          A * Real.sqrt ((gSeqExt Φ R bf hsrc (co.φ k) s).inner x u u) *
+            Real.sqrt ((gSeqExt Φ R bf hsrc (co.φ k) s).inner x w w) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -128,6 +128,6 @@ theorem FlowMetricConvergenceData.exists_eventually_connection_difference_norm_b
       co.gInf hG isCompact_Icc hcarrier hK R
   exact
   FlowMetricConvergenceData.exists_eventually_connection_difference_norm_bound_of_limit_equivalence
-    Φ R bf hsrc htgt co hG hreg hK hL hlimit
+    Φ R bf hsrc co hG hreg hK hL hlimit
 
 end DifferentialGeometry.CheegerGromovCompactness

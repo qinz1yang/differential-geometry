@@ -115,6 +115,7 @@ def smulByFun {r s : ℕ}
     MixedSection 𝕜 F IB E n r s :=
   ⟨fun x => φ x • T x, hφ.smul_section T.contMDiff⟩
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem toMultilinearSection_add {s : ℕ}
     (T₁ T₂ : MixedSection 𝕜 F IB E n 0 s) :
@@ -126,6 +127,7 @@ theorem toMultilinearSection_add {s : ℕ}
   intro m
   rfl
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem toMultilinearSection_smulByFun {s : ℕ}
     (φ : B → 𝕜) (hφ : ContMDiff IB 𝓘(𝕜) n φ)
@@ -151,6 +153,7 @@ theorem zero_fiber_eq_smul_constOfIsEmpty {x : B}
     ContinuousMultilinearMap.constOfIsEmpty_apply, smul_eq_mul, mul_one]
   exact (congrArg ψ (Subsingleton.elim _ _)).symm
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem toMultilinearSection_fromMultilinearSection {s : ℕ}
     (α : MultilinearSection 𝕜 F IB E n s) :
@@ -162,6 +165,7 @@ theorem toMultilinearSection_fromMultilinearSection {s : ℕ}
   rw [ContinuousLinearMap.smulRight_apply, eval₀_apply,
     ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
 
+omit [ContMDiffVectorBundle n F E IB] in
 @[simp]
 theorem fromMultilinearSection_toMultilinearSection {s : ℕ}
     (T : MixedSection 𝕜 F IB E n 0 s) :
@@ -175,6 +179,7 @@ theorem fromMultilinearSection_toMultilinearSection {s : ℕ}
   rw [ContinuousLinearMap.smulRight_apply, eval₀_apply]
   rw [← map_smul (T x), zero_fiber_eq_smul_constOfIsEmpty ψ]
 
+omit [ContMDiffVectorBundle n F E IB] in
 theorem fromMultilinearSection_add {s : ℕ}
     (α β : MultilinearSection 𝕜 F IB E n s) (x : B) :
     (fromMultilinearSection n (α + β)).1 x =
@@ -188,6 +193,7 @@ theorem fromMultilinearSection_add {s : ℕ}
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smulRight_apply,
     smul_add]
 
+omit [ContMDiffVectorBundle n F E IB] in
 theorem fromMultilinearSection_smulByFun {s : ℕ}
     (φ : B → 𝕜) (hφ : ContMDiff IB 𝓘(𝕜) n φ)
     (α : MultilinearSection 𝕜 F IB E n s) (x : B) :

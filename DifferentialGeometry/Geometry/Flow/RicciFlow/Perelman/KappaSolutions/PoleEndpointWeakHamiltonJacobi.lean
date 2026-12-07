@@ -59,8 +59,8 @@ theorem eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -76,14 +76,14 @@ theorem eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
           (Phi.map (co.φ k) ((extChartAt I x).symm w.1)) w.2
         let d := (fderiv ℝ ell z).comp (ContinuousLinearMap.inl ℝ E ℝ)
         fderiv ℝ ell z (0, 1) + (1 / 2 : ℝ) *
-          chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ k) (1 - z.2)) x v d d -
+          chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ k) (1 - z.2)) x v d d -
           (1 / 2 : ℝ) * ((Y).term i).S.scalar (1 - z.2) (Phi.map (co.φ k) v) +
           ell z / (2 * z.2) = 0 := by
-  have hae := eventually_ae_differentiableAt_poleEndpoint_redLength_chart
+  have hae := eventually_ae_differentiableAt_poleEndpoint_redLength_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
     x hW hWt hWJ
   have henergy := co.strictMono.tendsto_atTop.eventually
-    (eventually_normGradSqFun_gSeqExt_eq_on_compact Phi R bf hsrc htgt hJ)
+    (eventually_normGradSqFun_gSeqExt_eq_on_compact Phi R bf hsrc hJ)
   obtain ⟨N, hN⟩ := Phi.source_subset hJ
   have hsource : ∀ᶠ k in atTop, J ⊆ Phi.source (co.φ k) :=
     (co.strictMono.tendsto_atTop.eventually (eventually_ge_atTop N)).mono
@@ -132,7 +132,7 @@ theorem eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
   have hv : v ∈ (chartAt H x).source := by
     simpa only [extChartAt_source] using (extChartAt I x).map_target (hWt hzw.1)
   have hchart := normGradSqFun_eq_chartGradientBilin_comp_inl
-    (gSeqExt Phi R bf hsrc htgt (co.φ k) (1 - z.2))
+    (gSeqExt Phi R bf hsrc (co.φ k) (1 - z.2))
     (f := fun w s => L (Phi.map (co.φ k) w) s)
     (t := z.2) hv (by
       simpa only [v, (extChartAt I x).right_inv (hWt hzw.1), Prod.mk.eta] using hcoord)
@@ -147,8 +147,8 @@ theorem ae_eventually_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -163,11 +163,11 @@ theorem ae_eventually_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
           (Phi.map (co.φ k) ((extChartAt I x).symm w.1)) w.2
         let d := (fderiv ℝ ell z).comp (ContinuousLinearMap.inl ℝ E ℝ)
         fderiv ℝ ell z (0, 1) + (1 / 2 : ℝ) *
-          chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ k) (1 - z.2)) x v d d -
+          chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ k) (1 - z.2)) x v d d -
           (1 / 2 : ℝ) * ((Y).term i).S.scalar (1 - z.2) (Phi.map (co.φ k) v) +
           ell z / (2 * z.2) = 0 := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp
-    (eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBilin
+    (eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBilin (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
       x hW hWt hWJ)
   have hcommon := ae_all_iff.mpr (fun k : {k : ℕ // N ≤ k} => hN k.1 k.2)
@@ -226,8 +226,8 @@ theorem eventually_poleEndpoint_redLength_weak_hamilton_jacobi
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -244,15 +244,15 @@ theorem eventually_poleEndpoint_redLength_weak_hamilton_jacobi
       let d := fun z => (fderiv ℝ f z).comp (ContinuousLinearMap.inl ℝ E ℝ)
       ∫ z, f z * fderiv ℝ ψ z (0, 1) ∂ν =
         ∫ z, ((1 / 2 : ℝ) *
-          chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ k) (1 - z.2)) x
+          chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ k) (1 - z.2)) x
             ((extChartAt I x).symm z.1) (d z) (d z) -
           (1 / 2 : ℝ) * ((Y).term (phi (co.φ k))).S.scalar (1 - z.2)
             (Phi.map (co.φ k) ((extChartAt I x).symm z.1)) +
           f z / (2 * z.2)) * ψ z ∂ν := by
-  have hlip := eventually_locallyLipschitzOn_poleEndpoint_redLength_chart
+  have hlip := eventually_locallyLipschitzOn_poleEndpoint_redLength_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
     x hWt hWJ
-  have hhj := eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBilin
+  have hhj := eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBilin (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
     x hW hWt hWJ
   filter_upwards [hlip, hhj] with k hkLip hkHJ
@@ -262,7 +262,7 @@ theorem eventually_poleEndpoint_redLength_weak_hamilton_jacobi
     (Phi.map (co.φ k) ((extChartAt I x).symm z.1)) z.2
   let d := fun z => (fderiv ℝ f z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let H := fun z => (1 / 2 : ℝ) *
-      chartGradientBilin (gSeqExt Phi R bf hsrc htgt (co.φ k) (1 - z.2)) x
+      chartGradientBilin (gSeqExt Phi R bf hsrc (co.φ k) (1 - z.2)) x
         ((extChartAt I x).symm z.1) (d z) (d z) -
       (1 / 2 : ℝ) * ((Y).term (phi (co.φ k))).S.scalar (1 - z.2)
         (Phi.map (co.φ k) ((extChartAt I x).symm z.1)) + f z / (2 * z.2)

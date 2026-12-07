@@ -37,8 +37,8 @@ theorem metric_lower
       letI : ChartedSpace H P.M := P.charted;
       letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    {a b t₀ : Real} (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {a b t₀ : Real} (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (c : Nat → Real) (hc : ∀ n, 0 < c n)
     (hseq : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted;
@@ -47,7 +47,7 @@ theorem metric_lower
         t ∈ RealTimeInterval.openWindow a b t₀ n →
           ∀ (x : P.M) (v : TangentSpace I x),
             c n * R.inner x v v ≤
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t).inner x v v)
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ Set.Ioo a b) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted

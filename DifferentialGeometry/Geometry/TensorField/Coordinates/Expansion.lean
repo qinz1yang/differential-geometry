@@ -50,7 +50,7 @@ section Tensor0S
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 variable {s : Nat} {x : M}
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I 1 M] in
 theorem basisTensor0S_apply
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
     (slots : Fin s -> Idx) (v : Fin s -> TangentSpace I x) :
@@ -62,7 +62,7 @@ theorem basisTensor0S_apply
   rw [continuousMultilinearMapBasis_apply]
   simp [continuousMultilinearMapBasisElem]
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I 1 M] in
 theorem tensor0S_apply_eq_sum
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
     (A : Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
@@ -88,7 +88,7 @@ theorem tensor0S_apply_eq_sum
     exact basisTensor0S_apply (I := I) basis slots v
   rw [hb]
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I 1 M] in
 theorem tensor0S_apply_eq_sum_toMatrix
     (f : Module.Basis Idx 𝕜 (TangentSpace I x))
     (e : Idx → TangentSpace I x) (T : Tensor0SSpace s I x)

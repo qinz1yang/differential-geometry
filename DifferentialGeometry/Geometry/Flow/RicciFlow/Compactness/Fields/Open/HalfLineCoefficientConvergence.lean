@@ -63,8 +63,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_zero
     (Phi : PointedCGHMaps X P subseq) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     (α : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I α).target)
@@ -84,7 +84,7 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_z
       atTop K := by
   classical
   let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S := co.isSolutionOn Phi hcarrier hregular
+  have hS : IsSolutionOn S := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hslab : Icc (a - 1) 0 ⊆ X.D.carrier := by
     rw [hcarrier]
     exact Icc_subset_Iic_self

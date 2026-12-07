@@ -449,7 +449,7 @@ theorem metricUnitTimeSlab_icc_compact_of_bundle
     (metricUnitTimeSlabParam_cont_of_bundle (I := I) (M := M)
       G (Set.Icc t0 t1) g₀ hquad)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 theorem unitAbsBound_to_all
     (g : SmoothRiemannianMetric I M)
     (A : (x : M) ->
@@ -516,7 +516,7 @@ theorem unitAbsBound_to_all
       rw [hss]
       ring
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 theorem compactUnitSlab_absBound
     (G : Real -> SmoothRiemannianMetric I M)
     (A : (t : Real) -> (x : M) ->

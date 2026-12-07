@@ -158,7 +158,7 @@ theorem gSeqExt_metricCurvatureAt
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (k : Nat) (t : Real) (x : P.M)
     (hx : letI : TopologicalSpace P.M := P.topology; x ∈ bf.grow k)
     (slots : letI : TopologicalSpace P.M := P.topology
@@ -175,8 +175,8 @@ theorem gSeqExt_metricCurvatureAt
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
       sourceDomSigmaOf (I := I) Φ k (hsrc k)
-    metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x slots =
-      metricRm04At (I := I) (sourceMetric (I := I) Φ hsrc htgt k t)
+    metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x slots =
+      metricRm04At (I := I) (sourceMetric (I := I) Φ k t)
         ⟨x, bf.grow_subset k hx⟩ slots := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -220,33 +220,33 @@ theorem gSeqExt_metricCurvatureAt
   let slotsSrc : Fin 4 -> TangentSpace I xsrc := fun q => show E from slots q
   have hxO : xsrc ∈ O := hgrowW hx
   have hres :
-      (sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O =
+      (sourceMetric (I := I) Φ k t).restrictOpen (I := I) O =
         (sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O := by
+          (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O := by
     apply smoothRiemannianMetric_eq_of_inner (I := I)
     funext y
     ext a b
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
       (sourceMetricRestriction (I := I) Φ (k := k)
-        (gSeqExt (I := I) Φ R bf hsrc htgt k t)).inner
+        (gSeqExt (I := I) Φ R bf hsrc k t)).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b)
     rw [resSource_inner (I := I) Φ k]
-    change (sourceMetric (I := I) Φ hsrc htgt k t).inner
+    change (sourceMetric (I := I) Φ k t).inner
         (y : SourceDomain (I := I) Φ k)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from a)
         (show TangentSpace I (y : SourceDomain (I := I) Φ k) from b) =
-      (gSeqExt (I := I) Φ R bf hsrc htgt k t).inner
+      (gSeqExt (I := I) Φ R bf hsrc k t).inner
         (((y : SourceDomain (I := I) Φ k) : P.M))
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
         (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from b)
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
       ((y : SourceDomain (I := I) Φ k) : P.M)
       (y : SourceDomain (I := I) Φ k).2
       (show TangentSpace I (((y : SourceDomain (I := I) Φ k) : P.M)) from a)
@@ -254,9 +254,9 @@ theorem gSeqExt_metricCurvatureAt
     rw [hW1 _ y.2]
     simp
   have hrmSource :
-      metricRm04 (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc slotsSrc =
+      metricRm04 (I := I) (sourceMetric (I := I) Φ k t) xsrc slotsSrc =
         metricRm04 (I := I)
-          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
           xsrc slotsSrc := by
     let xO : O := ⟨xsrc, hxO⟩
     let slotsO : Fin 4 -> TangentSpace I xO := fun q => show E from slotsSrc q
@@ -266,34 +266,34 @@ theorem gSeqExt_metricCurvatureAt
           slotsSrc := by
       funext q
       rw [mfderiv_subtype_val_apply]
-    calc metricRm04 (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc slotsSrc
+    calc metricRm04 (I := I) (sourceMetric (I := I) Φ k t) xsrc slotsSrc
         = metricRm04 (I := I)
-            ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O)
+            ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O)
             xO slotsO := by
-          rw [metricRm04_restrictOpen_eval (I := I) (sourceMetric (I := I) Φ hsrc htgt k t)
+          rw [metricRm04_restrictOpen_eval (I := I) (sourceMetric (I := I) Φ k t)
             O xO slotsO, hderivO]
       _ = metricRm04 (I := I)
             ((sourceMetricRestriction (I := I) Φ (k := k)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O)
+              (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O)
             xO slotsO := by
           rw [hres]
       _ = metricRm04 (I := I)
             (sourceMetricRestriction (I := I) Φ (k := k)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t)) xsrc slotsSrc := by
+              (gSeqExt (I := I) Φ R bf hsrc k t)) xsrc slotsSrc := by
           rw [metricRm04_restrictOpen_eval (I := I)
             (sourceMetricRestriction (I := I) Φ (k := k)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t)) O xO slotsO, hderivO]
+              (gSeqExt (I := I) Φ R bf hsrc k t)) O xO slotsO, hderivO]
   have hrmAmbient :
       metricRm04 (I := I)
-          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
           xsrc slotsSrc =
-        metricRm04 (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x slots := by
-    have h := metricRm04_restrictOpen_eval (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t)
+        metricRm04 (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x slots := by
+    have h := metricRm04_restrictOpen_eval (I := I) (gSeqExt (I := I) Φ R bf hsrc k t)
       (sourceOpen (I := I) Φ k) xsrc slotsSrc
     simp only [mfderiv_subtype_val_apply] at h
     exact h
-  rw [← metricRm04_apply (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k t) x,
-    ← metricRm04_apply (I := I) (sourceMetric (I := I) Φ hsrc htgt k t) xsrc]
+  rw [← metricRm04_apply (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x,
+    ← metricRm04_apply (I := I) (sourceMetric (I := I) Φ k t) xsrc]
   exact hrmAmbient.symm.trans hrmSource.symm
 
 omit [NeZero (Module.finrank Real E)] in
@@ -310,7 +310,7 @@ theorem gSeqExt_chartRicci_contOn
     letI : IsManifold I ∞ P.M := P.smooth
     ContinuousOn
       (fun p : Real × P.M =>
-        chartRicciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j
+        chartRicciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j
           (extChartAt I x₀ p.2))
       (X.D.carrier ×ˢ (chartLeviCivitaGoodSet (I := I) x₀ ∩ bf.grow k)) := by
   let : TopologicalSpace P.M := P.topology
@@ -371,34 +371,34 @@ theorem gSeqExt_chartRicci_contOn
     funext a
     fin_cases a <;> rfl
   have hricciMetric :
-      (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).ricci q.1.1 (b q) =
-        metricRicciAt (I := I) (sourceMetric (I := I) Φ hsrc htgt k q.1.1) (b q) := by
+      (sourceFlow (I := I) Φ k).ricci q.1.1 (b q) =
+        metricRicciAt (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q) := by
     simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
       sourceMetric, SolutionOn.family_metric]
-  calc (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).ricci q.1.1 (b q)
+  calc (sourceFlow (I := I) Φ k).ricci q.1.1 (b q)
         (fun a : Fin 2 => v a q)
-      = (metricRicciAt (I := I) (sourceMetric (I := I) Φ hsrc htgt k q.1.1) (b q))
+      = (metricRicciAt (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q))
           (fun a : Fin 2 => v a q) := by simp only [hricciMetric]
-    _ = metricRicciAt (I := I) (sourceMetric (I := I) Φ hsrc htgt k q.1.1) (b q)
+    _ = metricRicciAt (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q)
           (vec2
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.1.2)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j q.1.2)) := by
           rw [hvec]
           rfl
-    _ = ricciTensor (I := I) (sourceMetric (I := I) Φ hsrc htgt k q.1.1) (b q)
+    _ = ricciTensor (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.1.2)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j q.1.2) :=
           metricRicciAt_apply_eq_ricciTensor (I := I) _ _ _ _
-    _ = ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) q.1.2
+    _ = ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k q.1.1) q.1.2
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.1.2)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j q.1.2) :=
-          (gSeqExt_ricci (I := I) Φ R bf hsrc htgt k q.1.1 q.1.2 q.2.2.2
+          (gSeqExt_ricci (I := I) Φ R bf hsrc k q.1.1 q.1.2 q.2.2.2
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.1.2)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j q.1.2)).symm
-    _ = chartRicciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) x₀ i j
+    _ = chartRicciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k q.1.1) x₀ i j
           (extChartAt I x₀ q.1.2) :=
           ricciTensor_chartBasisVec_alpha_eq (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) x₀ i j q.2.2.1
+            (gSeqExt (I := I) Φ R bf hsrc k q.1.1) x₀ i j q.2.2.1
 
 omit [NeZero (Module.finrank Real E)] in
 theorem gSeqExt_metricRm04At_contOn
@@ -414,7 +414,7 @@ theorem gSeqExt_metricRm04At_contOn
     letI : IsManifold I ∞ P.M := P.smooth
     ContinuousOn
       (fun p : Real × P.M =>
-        metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) p.2
+        metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) p.2
           (fun a : Fin 4 =>
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
               (idx a) p.2))
@@ -471,18 +471,18 @@ theorem gSeqExt_metricRm04At_contOn
       (P := ↥S) (τ := fun q => q.1.1) (b := b) hτ hτK hb hv
   refine heval.congr (fun q => ?_)
   have hrmMetric :
-      (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).base.rm04 q.1.1 (b q) =
-        metricRm04At (I := I) (sourceMetric (I := I) Φ hsrc htgt k q.1.1) (b q) := by
+      (sourceFlow (I := I) Φ k).base.rm04 q.1.1 (b q) =
+        metricRm04At (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q) := by
     simp only [SolutionFamily.rm04, SolutionOn.family_metric, sourceMetric, metricRm04_apply]
-  calc (sourceFlow (I := I) Φ k (hsrc k) (htgt k)).base.rm04 q.1.1 (b q)
+  calc (sourceFlow (I := I) Φ k).base.rm04 q.1.1 (b q)
         (fun a : Fin 4 => v a q)
-      = (metricRm04At (I := I) (sourceMetric (I := I) Φ hsrc htgt k q.1.1) (b q))
+      = (metricRm04At (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q))
           (fun a : Fin 4 => v a q) := by simp only [hrmMetric]
-    _ = metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) q.1.2
+    _ = metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc k q.1.1) q.1.2
           (fun a : Fin 4 => v a q) := by
-          exact (gSeqExt_metricCurvatureAt (I := I) Φ R bf hsrc htgt k q.1.1 q.1.2 q.2.2.2
+          exact (gSeqExt_metricCurvatureAt (I := I) Φ R bf hsrc k q.1.1 q.1.2 q.2.2.2
             (fun a : Fin 4 => v a q)).symm
-    _ = metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) q.1.2
+    _ = metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc k q.1.1) q.1.2
           (fun a : Fin 4 =>
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
               (idx a) q.1.2) := by
@@ -502,7 +502,7 @@ theorem gSeqExt_chartInvGramMatrix_contOn
     letI : IsManifold I ∞ P.M := P.smooth
     ContinuousOn
       (fun p : Real × P.M =>
-        chartInvGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ p.2 d m)
+        chartInvGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ p.2 d m)
       (X.D.carrier ×ˢ (chartLeviCivitaGoodSet (I := I) x₀ ∩ bf.grow k)) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -514,7 +514,7 @@ theorem gSeqExt_chartInvGramMatrix_contOn
   let A : Real × P.M -> Matrix (Fin (Module.finrank Real E))
       (Fin (Module.finrank Real E)) Real :=
     fun p => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-      (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ p.2
+      (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ p.2
   have hentry : ∀ i j : Fin (Module.finrank Real E),
       ContinuousOn (fun p : Real × P.M => A p i j) S := by
     intro i j
@@ -528,13 +528,13 @@ theorem gSeqExt_chartInvGramMatrix_contOn
   have hdetne : ∀ q : ↥S, (A q.1).det ≠ 0 := by
     intro q
     exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I)
-      (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) x₀
+      (gSeqExt (I := I) Φ R bf hsrc k q.1.1) x₀
       (chartLeviCivitaGoodSet_mem_baseSet (I := I) q.2.2.1))
   have hinv : Continuous (fun q : ↥S => ((A q.1).det)⁻¹) := hdet.inv₀ hdetne
   have hadj : Continuous (fun q : ↥S => (A q.1).adjugate d m) :=
     (continuous_apply m).comp ((continuous_apply d).comp hA.matrix_adjugate)
   have hchart : Continuous (fun q : ↥S =>
-      chartInvGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) x₀ q.1.2 d m) := by
+      chartInvGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc k q.1.1) x₀ q.1.2 d m) := by
     refine (hinv.mul hadj).congr (fun q => ?_)
     simp only [Pi.mul_apply, A, chartInvGramMatrix, Matrix.inv_def, Matrix.smul_apply,
       smul_eq_mul, Ring.inverse_eq_inv]
@@ -554,7 +554,7 @@ theorem gSeqExt_chartRiemann_contOn
     letI : IsManifold I ∞ P.M := P.smooth
     ContinuousOn
       (fun p : Real × P.M =>
-        chartRiemannTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j k' l
+        chartRiemannTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j k' l
           (extChartAt I x₀ p.2))
       (X.D.carrier ×ˢ (chartLeviCivitaGoodSet (I := I) x₀ ∩ bf.grow k)) := by
   let : TopologicalSpace P.M := P.topology
@@ -567,8 +567,8 @@ theorem gSeqExt_chartRiemann_contOn
   have hsum : ContinuousOn
       (fun p : Real × P.M =>
         ∑ d : Fin (Module.finrank Real E),
-          chartInvGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ p.2 l d *
-            metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) p.2
+          chartInvGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ p.2 l d *
+            metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) p.2
               (fun a : Fin 4 =>
                 DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
                   (![j, k', i, d] a) p.2)) S := by
@@ -577,7 +577,7 @@ theorem gSeqExt_chartRiemann_contOn
       (gSeqExt_metricRm04At_contOn (I := I) Φ R bf hsrc htgt k x₀ ![j, k', i, d])
   refine hsum.congr (fun p hp => ?_)
   exact chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix (I := I)
-    (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ j k' i l hp.2.1
+    (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ j k' i l hp.2.1
 
 omit [NeZero (Module.finrank Real E)] in
 theorem FlowMetricConvergenceData.ricciCont_window_of_carrier
@@ -585,7 +585,7 @@ theorem FlowMetricConvergenceData.ricciCont_window_of_carrier
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.carrier)
     (cLow : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology
@@ -605,7 +605,7 @@ theorem FlowMetricConvergenceData.ricciCont_window_of_carrier
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -614,8 +614,8 @@ theorem FlowMetricConvergenceData.ricciCont_window_of_carrier
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -637,7 +637,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window_of_carrier
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.carrier)
     (cLow : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology
@@ -657,7 +657,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window_of_carrier
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -666,8 +666,8 @@ theorem FlowMetricConvergenceData.rm04Cont_window_of_carrier
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -678,7 +678,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window_of_carrier
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
-  exact FlowMetricConvergenceData.rm04Cont_window (I := I) Φ hwin cLow hcLow hbound hcovTail co
+  exact FlowMetricConvergenceData.rm04Cont_window (htgt := htgt) (I := I) Φ hwin cLow hcLow hbound hcovTail co
     (fun k x₀ i j k' l =>
       (gSeqExt_chartRiemann_contOn (I := I) Φ R bf hsrc htgt (co.φ k) x₀ i j k' l).mono
         (Set.prod_mono hwin Subset.rfl))

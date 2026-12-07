@@ -184,15 +184,15 @@ theorem poleEndpoint_scaled_extension_converges
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hphi : StrictMono phi) (hescape : Tendsto tau atTop atTop) :
     MetricCInfConvergenceOnCompacts
       (fun k => scaleMetric ((tau (phi (co.φ k)) + b) / tau (phi (co.φ k)))
         (div_pos (hsigma (phi (co.φ k))) (htau (phi (co.φ k))))
-        (gSeqExt Phi R bf hsrc htgt (co.φ k) 0)) (co.gInf 0) (co.gInf 0) := by
+        (gSeqExt Phi R bf hsrc (co.φ k) 0)) (co.gInf 0) (co.gInf 0) := by
   have hconv : MetricCInfConvergenceOnCompacts (I := I) (M := P.M)
-      (fun k => gSeqExt Phi R bf hsrc htgt (co.φ k) 0) (co.gInf 0) (co.gInf 0) :=
+      (fun k => gSeqExt Phi R bf hsrc (co.φ k) 0) (co.gInf 0) (co.gInf 0) :=
     HalfLineMetricConvergenceData.canonical_metric_convergence
       (I := I) (X := poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma)
       (P := P) (subseq := phi) Phi co (t := 0) le_rfl
@@ -218,18 +218,18 @@ theorem eventually_poleEndpoint_scaled_extension_eq_backwardSlice_pullback
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (K : Set P.M) (hK : IsCompact K) :
     ∀ᶠ i in atTop, ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ x ∈ U, ∀ v w : TangentSpace I x,
         (scaleMetric ((tau (phi i) + b) / tau (phi i))
           (div_pos (hsigma (phi i)) (htau (phi i)))
-          (gSeqExt Phi R bf hsrc htgt i 0)).inner x v w =
+          (gSeqExt Phi R bf hsrc i 0)).inner x v w =
         ((backwardSliceSequence F tau htau q).obj (phi i)).metric.inner
           (Phi.map i x) (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   filter_upwards [eventually_gSeqExt_eq_pullback (I := I)
     (X := poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) (P := P)
-    (phi := phi) Phi R bf hsrc htgt K hK] with i hi
+    (phi := phi) Phi R bf hsrc K hK] with i hi
   obtain ⟨U, hU, hKU, hUsrc, hinner⟩ := hi
   refine ⟨U, hU, hKU, hUsrc, fun x hx v w => ?_⟩
   let y : F.M := Phi.map i x
@@ -249,10 +249,10 @@ theorem eventually_poleEndpoint_scaled_extension_eq_backwardSlice_pullback
       ((tau (phi i) + b) / tau (phi i)) * g.inner y v' w' := by
     simpa only [scaleMetric_inner] using
       congrArg (fun metric : SmoothRiemannianMetric I F.M => metric.inner y v' w') hmetric
-  have hpull : (gSeqExt Phi R bf hsrc htgt i 0).inner x v w = g.inner y v' w' :=
+  have hpull : (gSeqExt Phi R bf hsrc i 0).inner x v w = g.inner y v' w' :=
     hinner 0 x hx v w
   change ((tau (phi i) + b) / tau (phi i)) *
-    (gSeqExt Phi R bf hsrc htgt i 0).inner x v w = gBack.inner y v' w'
+    (gSeqExt Phi R bf hsrc i 0).inner x v w = gBack.inner y v' w'
   exact (congrArg (fun z : ℝ => ((tau (phi i) + b) / tau (phi i)) * z) hpull).trans
     heval.symm
 
@@ -264,8 +264,8 @@ theorem exists_backwardSlice_canonical_metric_convergence_of_poleEndpoint
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hphi : StrictMono phi) (hescape : Tendsto tau atTop atTop) :
     ∃ Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q)
         ({ P with metric := co.gInf 0 } : PointedRiemannianManifold (I := I))
@@ -304,11 +304,11 @@ theorem exists_backwardSlice_canonical_metric_convergence_of_poleEndpoint
     scaleMetric ((tau (phi (co.φ k)) + b) / tau (phi (co.φ k)))
       (div_pos (hsigma (phi (co.φ k))) (htau (phi (co.φ k))))
       (gSeqExt (I := I) (X := Y₀) (P := P) (subseq := phi)
-        Phi R bf hsrc htgt (co.φ k) 0)
+        Phi R bf hsrc (co.φ k) 0)
   have hG : MetricCInfConvergenceOnCompacts (I := I) (M := P.M) G
       (co.gInf 0) (co.gInf 0) :=
     poleEndpoint_scaled_extension_converges F hcar hreg b hbmem
-      tau htau q hsigma Phi R bf hsrc htgt co hphi hescape
+      tau htau q hsigma Phi R bf hsrc co hphi hescape
   have hlocal : ∀ K : Set Q.M, IsCompact K → ∀ᶠ k in atTop,
       ∃ U : Set Q.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Psi.source k ∧
         ∀ x ∈ U, ∀ v w : TangentSpace I x,
@@ -318,7 +318,7 @@ theorem exists_backwardSlice_canonical_metric_convergence_of_poleEndpoint
     intro K hK
     filter_upwards [co.strictMono.tendsto_atTop.eventually
       (eventually_poleEndpoint_scaled_extension_eq_backwardSlice_pullback
-        F hcar hreg b hbmem tau htau q hsigma Phi R bf hsrc htgt K hK)] with k hk
+        F hcar hreg b hbmem tau htau q hsigma Phi R bf hsrc K hK)] with k hk
     exact hk
   refine ⟨Psi, fun _ => rfl, ?_⟩
   exact exists_canonicalMetricConvergenceData_of_metric_extension

@@ -510,7 +510,7 @@ private theorem exists_stage_flow
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (d.phaseK (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n) (hconn n)
+      IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n)
         x q delta e (c := d.chart n x) ∧
       NormalDiagFence (I := I) (X.obj n) x q e
         (c := d.chart n x) ∧
@@ -616,7 +616,7 @@ private theorem exists_stage_flow
     rw [hcoe]
     simpa only [hΦ0 z hz] using hzdiag
   have hIsDiag : IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) x q delta e (c := c) := by
+      (hcomplete.complete n) x q delta e (c := c) := by
     change e.source = Metric.ball (0 : E × E) q ∧
       e 0 = 0 ∧
       ContDiffOn Real ∞ (e : E × E → E × E) e.source ∧
@@ -689,9 +689,6 @@ theorem exists_diagInv_convergence
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
     (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
     (R : Real) (c : ∀ n : Nat, (X.obj n).M)
     (hc : ∀ n, hd.dist n (c n) (X.obj n).basepoint ≤ R)
     (qStage qInf : NNReal) (hqInf : 0 < qInf)
@@ -729,7 +726,7 @@ theorem exists_diagInv_convergence
     (heInf : (eInf : E × E → E × E) =
       fun z ↦ (z.1, (ΦInf z 1).1))
     (hdiag : ∀ n, IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n) qStage delta (e n)
+      (hcomplete.complete n) (c n) qStage delta (e n)
       (c := d.chart n (c n)))
     (hInf_source : eInf.source = Metric.ball (0 : E × E) qInf)
     (hInf_zero : eInf 0 = 0)
@@ -887,7 +884,7 @@ theorem exists_diagPair_at
     ∃ (deltaStage deltaInf : Real)
         (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-      HasDiagPairConvergence (I := I) hcomplete hconn c q (q / 2)
+      HasDiagPairConvergence (I := I) hcomplete c q (q / 2)
         deltaStage deltaInf e eInf (chart := d.chart) ∧
       ∀ n, NormalDiagFence (I := I) (X.obj n) (c n) q (e n)
           (c := d.chart n (c n)) ∧
@@ -950,7 +947,7 @@ theorem exists_diagPair_at
           (E × E) →L[Real] (E × E))‖₊⁻¹ -
             PhaseFlow.phaseErr (d.phaseK (2 * q)) : NNReal) : Real) *
           ((q : Real) / 2) ∧
-        IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n) (hconn n)
+        IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n)
           (c n) q delta e (c := d.chart n (c n)) ∧
         NormalDiagFence (I := I) (X.obj n) (c n) q e
           (c := d.chart n (c n)) ∧
@@ -987,7 +984,7 @@ theorem exists_diagPair_at
   have hdeltaStage : 0 < deltaStage := by
     simpa only [deltaStage, hdeltaEq 0] using hdelta 0
   have hdiagStage : ∀ n, IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n) q deltaStage (e n)
+      (hcomplete.complete n) (c n) q deltaStage (e n)
       (c := d.chart n (c n)) := by
     intro n
     simpa only [deltaStage, hdeltaEq n] using hdiag n
@@ -998,7 +995,7 @@ theorem exists_diagPair_at
       hqInfRadius hqInfAcc hqInfErr
   obtain ⟨hforward, delta₀, hdelta₀, hdelta₀lt, hInfMaps,
       hstageMaps, hinverse⟩ :=
-    d.exists_diagInv_convergence hcomplete hconn R c hc q qInf hqInf
+    d.exists_diagInv_convergence hcomplete R c hc q qInf hqInf
       hqInfStage deltaStage deltaInf hdeltaStage hdeltaInf
       hgInf_cd hgInf_lo hg_convergence
       (fun n z hz ↦ ⟨hΦ0 n z hz, hΦcurve n z hz⟩)
@@ -1029,7 +1026,7 @@ theorem exists_diagPair_at
     simpa only [η, N, cInf] using hInfApprox
   refine ⟨deltaStage, deltaInf, e, eInf, ?_, ?_⟩
   · simpa only [qInf] using
-      (show HasDiagPairConvergence (I := I) hcomplete hconn c q qInf
+      (show HasDiagPairConvergence (I := I) hcomplete c q qInf
         deltaStage deltaInf e eInf (chart := d.chart) from
         ⟨hq, hqInf, hqInfStage, hdeltaStage, hdeltaInf, hdiagStage,
           hInfSource, hInfZero, hInfTarget, hInfSmooth, hInfSymmSmooth,

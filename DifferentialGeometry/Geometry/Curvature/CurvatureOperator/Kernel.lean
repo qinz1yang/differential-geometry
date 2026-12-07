@@ -38,7 +38,7 @@ def twoFormTensorAt {x : M}
     Tensor0SSpace 2 I x :=
   a.toContinuousMultilinearMap
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 @[simp] theorem twoFormTensorAt_apply {x : M}
     (a : TangentSpace I x [⋀^Fin 2]→L[Real] Real)
     (v : Fin 2 -> TangentSpace I x) :

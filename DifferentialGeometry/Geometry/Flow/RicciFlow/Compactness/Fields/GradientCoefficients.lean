@@ -45,7 +45,7 @@ theorem continuousOn_smul_chartGradientBilin_gSeqExt [I.Boundaryless]
     ContinuousOn
       (fun q : ℝ × E =>
         w q •
-        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc htgt k q.1)
+        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc k q.1)
           alpha ((extChartAt I alpha).symm q.2))
       (X.D.carrier ×ˢ K) := by
   let : TopologicalSpace P.M := P.topology
@@ -55,7 +55,7 @@ theorem continuousOn_smul_chartGradientBilin_gSeqExt [I.Boundaryless]
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let G : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrict X.D
+      (fun t => gSeqExt (I := I) Φ R bf hsrc k t)).restrict X.D
   exact continuousOn_smul_chartGradientBilin G alpha
     (fun q hq => by exact hKchart hq.2)
     (continuousOn_chartGramOp_gSeqExt Φ R bf hsrc htgt k alpha hKchart) w hw
@@ -67,7 +67,7 @@ theorem FlowMetricConvergenceData.continuousOn_smul_chartGradientBilin [I.Bounda
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -103,7 +103,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -118,7 +118,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
     TendstoUniformlyOn
       (fun k (q : ℝ × E) =>
         w q •
-        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) q.1)
+        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc (co.φ k) q.1)
           alpha ((extChartAt I alpha).symm q.2))
       (fun q =>
         w q •
@@ -131,13 +131,13 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let GSeq : ℕ → MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun k =>
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)).restrict X.D
+      (fun t => gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)).restrict X.D
   let GInf : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
     (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
   exact Geometry.Curvature.tendstoUniformlyOn_smul_chartGradientBilin
     GSeq GInf alpha (isCompact_Icc.prod hKc) (fun q hq => hKchart hq.2)
     (co.continuousOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc hcarrier)
-    (co.tendstoUniformlyOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc)
+    (co.tendstoUniformlyOn_chartGramOp Φ R bf hsrc beta psi alpha hKchart hKc)
     w hw
 
 end DifferentialGeometry.CheegerGromovCompactness

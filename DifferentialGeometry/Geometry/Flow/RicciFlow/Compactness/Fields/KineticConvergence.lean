@@ -34,8 +34,8 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (T a b : ℝ) (alpha : ℝ → P.M)
     (halpha : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -49,7 +49,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     TendstoUniformlyOn
       (fun k s ↦
-        (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) (T - s)).inner (alpha s)
+        (gSeqExt (I := I) Φ R bf hsrc (co.φ k) (T - s)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
       (fun s ↦
         (co.gInf (T - s)).inner (alpha s)
@@ -70,7 +70,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity
       exact ⟨continuousAt_id, by simpa using continuousAt_const⟩
     exact (halpha.continuous_tangentMap le_rfl).comp hone
   apply SmoothRiemannianMetric.tendstoUniformlyOn_inner_of_isCompact
-    (fun k s => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) (T - s))
+    (fun k s => gSeqExt (I := I) Φ R bf hsrc (co.φ k) (T - s))
     (fun s => co.gInf (T - s)) R alpha
     (fun s => lVelocity (I := I) alpha s) (fun s => lVelocity (I := I) alpha s)
     isCompact_Icc hv.continuousOn hv.continuousOn
@@ -82,7 +82,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity
   intro s hs
   have h := hk₀ k hk (T - s) (hback hs) 0 le_rfl (alpha s) ⟨s, hs, rfl⟩
   have hn : 0 ≤ metricDerivNorm 0
-      (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) (T - s))
+      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) (T - s))
       (co.gInf (T - s)) R (alpha s) := Real.sqrt_nonneg _
   simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using h
 
@@ -95,8 +95,8 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc htgt beta psi)
+    (bf : BumpFamily (I := I) Phi) (hsrc : SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc beta psi)
     (T a b : Real) (alpha : Real → P.M)
     (halpha : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -133,7 +133,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  have hkin := FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity (I := I) Phi R bf hsrc htgt beta psi co
+  have hkin := FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity (I := I) Phi R bf hsrc beta psi co
     T a b alpha halpha hback
   let K : Set P.M := alpha '' Icc a b
   have hK : IsCompact K :=
@@ -162,17 +162,17 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map
   let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
     (X.term (subseq (co.φ k))).smooth
   have hext :
-      (gSeqExt (I := I) Phi R bf hsrc htgt (co.φ k) (T - s)).inner
+      (gSeqExt (I := I) Phi R bf hsrc (co.φ k) (T - s)).inner
           (alpha s) (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) =
-        (sourceMetric (I := I) Phi hsrc htgt (co.φ k) (T - s)).inner
+        (sourceMetric (I := I) Phi (co.φ k) (T - s)).inner
           ⟨alpha s, hsource⟩
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) := by
-    rw [gSeqExt_inner_of_mem (I := I) Phi R bf hsrc htgt
+    rw [gSeqExt_inner_of_mem (I := I) Phi R bf hsrc
       (co.φ k) (T - s) (alpha s) hsource]
     simp only [hchi, one_smul, sub_self, zero_smul, add_zero]
   have hdiff : MDifferentiableAt 𝓘(Real, Real) I alpha s :=
     halpha.contMDiffAt.mdifferentiableAt (by norm_num)
-  have hmap := Phi.sourceMetric_inner_lVelocity (I := I) hsrc htgt (co.φ k) (T - s)
+  have hmap := Phi.sourceMetric_inner_lVelocity (I := I) hsrc (co.φ k) (T - s)
     alpha s hsource hdiff
   simpa only [Function.comp_apply] using hext.trans hmap
 
@@ -199,7 +199,7 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (hcarrier : Icc beta psi ⊆ X.D.carrier)
     (alpha : P.M) {L : ℝ} (hL : 0 ≤ L) (tau : ℝ → ℝ)
     (htauCont : ContinuousOn tau (Icc (0 : ℝ) L))
@@ -232,7 +232,7 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
         (1 / 2 : ℝ) * inner ℝ
           (chartGramOp (I := I)
             ((lcMetricFamily (I := I) (M := P.M)
-              (fun t ↦ gSeqExt (I := I) Φ R bf hsrc htgt (co.φ n) t)).restrict X.D)
+              (fun t ↦ gSeqExt (I := I) Φ R bf hsrc (co.φ n) t)).restrict X.D)
             alpha (tau r, (u n).toFun r) ((u n).deriv r))
           ((u n).deriv r)) atTop := by classical
   let : TopologicalSpace P.M := P.topology
@@ -242,7 +242,7 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let GSeq : ℕ → MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun n ↦
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t ↦ gSeqExt (I := I) Φ R bf hsrc htgt (co.φ n) t)).restrict X.D
+      (fun t ↦ gSeqExt (I := I) Φ R bf hsrc (co.φ n) t)).restrict X.D
   let GInf : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
     (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
   let A : ℕ → ℝ → E →L[ℝ] E := fun n r ↦
@@ -274,7 +274,7 @@ theorem FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf
       (fun r ↦ chartGramOp (I := I) GInf alpha
         (tau r.1, uLim.toFun r.1)) atTop := by
     simpa only [GSeq, GInf] using
-      (co.tendstoUniformly_chartGramOp Φ R bf hsrc htgt
+      (co.tendstoUniformly_chartGramOp Φ R bf hsrc
         beta psi alpha hKchart hKc hGInfCont
         (tau := fun r : Icc (0 : ℝ) L ↦ tau r.1)
         (u := fun n r ↦ (u n).toFun r.1)

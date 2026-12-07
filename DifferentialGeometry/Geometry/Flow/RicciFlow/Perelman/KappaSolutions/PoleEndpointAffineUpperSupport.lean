@@ -48,9 +48,8 @@ theorem
     (Φ : PointedCGHMaps (I := I) Y P phi)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
-    (htgt : TargetIsSigmaCompact Φ)
     {δ T : ℝ} (hδ : 1 < δ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (1 - T) (-(δ - 1) / 2))
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (1 - T) (-(δ - 1) / 2))
     (hG : MetricFamilySmoothOn (Y).D co.gInf)
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -92,7 +91,7 @@ theorem
     exists_affine_chart_upper_support_bounds_of_geodesic_support_bounds R a hJ hchart
   obtain ⟨D₀, hD₀, n₁, hsupport⟩ :=
     exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_of_geodesic_capture
-      F hcar hreg b hbmem times q hsigma Φ R bf hsrc htgt hδ co hG hboundary
+      F hcar hreg b hbmem times q hsigma Φ R bf hsrc hδ co hG hboundary
       kappa hF p hK hJK (B := B) hcost hcapture
   obtain ⟨n₂, hLip₂⟩ := eventually_atTop.mp hLip
   refine ⟨D₀ + 2 * (L : ℝ) * (C + 1), by positivity, max n₁ n₂, ?_⟩

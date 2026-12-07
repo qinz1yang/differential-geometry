@@ -143,8 +143,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
     (Phi : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (t : ℝ) (ht : t ∈ Icc beta psi)
     (density : ∀ k, (X.term (subseq (co.φ k))).M → ℝ)
     (densityLim : P.M → ℝ) (hDensity : ∀ k, Measurable (density k))
@@ -236,7 +236,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSup
       filter_upwards [ae_restrict_mem hB.measurableSet] with z hz
       exact hk _ (inverse_chart_mem_carrier f i hz).2
     exact FlowMetricConvergenceData.tendsto_lintegral_mul_density_chartParametrization
-      Phi R bf hSrc hTgt beta psi co t i density densityLim ht hBt hB
+      Phi R bf hSrc beta psi co t i density densityLim ht hBt hB
       (w i) hw hwInt hMeas hLim C hBd
   have hfSupport : Function.support (fun y => ENNReal.ofReal (f y)) ⊆ K := by
     intro y hy
@@ -318,8 +318,8 @@ private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSupport
     (Phi : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (t : ℝ) (ht : t ∈ Icc beta psi)
     (density : ∀ k, (X.term (subseq (co.φ k))).M → ℝ)
     (densityLim : P.M → ℝ) (hDensity : ∀ k, Measurable (density k))
@@ -382,7 +382,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSup
     exact lintegral_congr fun y =>
       mul_comm (ENNReal.ofReal (densityLim y)) (ENNReal.ofReal (f y))
   have h := FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
-    Phi R bf hSrc hTgt beta psi co t ht density densityLim hDensity hDensityLim hconv f
+    Phi R bf hSrc beta psi co t ht density densityLim hDensity hDensityLim hconv f
   simp_rw [hSource] at h
   rw [hLimit] at h
   exact h
@@ -427,8 +427,8 @@ private local instance densityTailSourceBorel (i : ℕ) :
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_compl_target_of_ball_tails
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {t : ℝ} (ht : t ≤ 0)
     (hcomplete : MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)))
@@ -494,8 +494,8 @@ private local instance (j : ℕ) : BorelSpace (X.term j).M := ⟨rfl⟩
 
 theorem HalfLineMetricConvergenceData.exists_isCompact_inverse_map_compl_le_of_ball_tails
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {t : ℝ} (ht : t ≤ 0)
     (hcomplete : MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)))
@@ -576,8 +576,8 @@ private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupport
     (Phi : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData Phi R bf hSrc hTgt beta psi)
+    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (t : ℝ) (ht : t ∈ Icc beta psi)
     (density : ∀ k, (X.term (subseq (co.φ k))).M → ℝ)
     (densityLim : P.M → ℝ) (hDensity : ∀ k, Measurable (density k))
@@ -619,10 +619,10 @@ theorem FlowMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupp
     (F := fun (_ : ℕ) (y : P.M) => f y)
     (Eventually.of_forall fun _ => f.continuous.aestronglyMeasurable) hf
   · exact FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
-      Phi R bf hSrc hTgt beta psi co t ht density densityLim hDensity hDensityLim hconv f
+      Phi R bf hSrc beta psi co t ht density densityLim hDensity hDensityLim hconv f
   · simpa only [CompactlySupportedContinuousMap.coe_neg, Pi.neg_apply] using
       FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
-        Phi R bf hSrc hTgt beta psi co t ht density densityLim hDensity hDensityLim hconv (-f)
+        Phi R bf hSrc beta psi co t ht density densityLim hDensity hDensityLim hconv (-f)
 
 end DifferentialGeometry.CheegerGromovCompactness
 
@@ -663,8 +663,8 @@ private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
     (Phi : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hSrc hTgt)
+    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hSrc)
     (t : ℝ) (ht : t ≤ 0)
     (density : ∀ k, (X.term (subseq (co.φ k))).M → ℝ)
     (densityLim : P.M → ℝ) (hDensity : ∀ k, Measurable (density k))
@@ -685,13 +685,13 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompac
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htwin : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
   exact FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
-    Phi R bf hSrc hTgt (-(n : ℝ)) 0 (HalfLineMetricConvergenceData.atWindow Phi co n)
+    Phi R bf hSrc (-(n : ℝ)) 0 (HalfLineMetricConvergenceData.atWindow Phi co n)
     t htwin density densityLim hDensity hDensityLim hconv f
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSupport
     (Phi : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hSrc hTgt)
+    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hSrc)
     (t : ℝ) (ht : t ≤ 0)
     (density : ∀ k, (X.term (subseq (co.φ k))).M → ℝ)
     (densityLim : P.M → ℝ) (hDensity : ∀ k, Measurable (density k))
@@ -710,13 +710,13 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompac
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htwin : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
   exact FlowMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSupport
-    Phi R bf hSrc hTgt (-(n : ℝ)) 0 (HalfLineMetricConvergenceData.atWindow Phi co n)
+    Phi R bf hSrc (-(n : ℝ)) 0 (HalfLineMetricConvergenceData.atWindow Phi co n)
     t htwin density densityLim hDensity hDensityLim hconv f
 
 theorem HalfLineMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupport
     (Phi : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hSrc hTgt)
+    (bf : BumpFamily Phi) (hSrc : SourceIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hSrc)
     (t : ℝ) (ht : t ≤ 0)
     (density : ∀ k, (X.term (subseq (co.φ k))).M → ℝ)
     (densityLim : P.M → ℝ) (hDensity : ∀ k, Measurable (density k))
@@ -737,7 +737,7 @@ theorem HalfLineMetricConvergenceData.tendsto_integral_map_density_of_hasCompact
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
   have htwin : t ∈ Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
   exact FlowMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupport
-    Phi R bf hSrc hTgt (-(n : ℝ)) 0 (HalfLineMetricConvergenceData.atWindow Phi co n)
+    Phi R bf hSrc (-(n : ℝ)) 0 (HalfLineMetricConvergenceData.atWindow Phi co n)
     t htwin density densityLim hDensity hDensityLim hconv f
 
 end DifferentialGeometry.CheegerGromovCompactness
@@ -779,8 +779,8 @@ private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {t : ℝ} (ht : t ≤ 0)
     (hcomplete : MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)))
@@ -830,7 +830,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
   have hlocal (f : C_c(P.M, ℝ)) :
       Tendsto (fun k => ∫⁻ y, ENNReal.ofReal (f y) ∂pushed k) atTop
         (𝓝 (∫⁻ y, ENNReal.ofReal (f y) ∂nu)) :=
-    co.tendsto_lintegral_map_density_of_hasCompactSupport Phi R bf hsrc htgt
+    co.tendsto_lintegral_map_density_of_hasCompactSupport Phi R bf hsrc
       t ht density densityLim hDensity hDensityLim hconv f
   have hcompact (K : Set P.M) (hK : IsCompact K) : nu K ≤ C := by
     obtain ⟨f, hfK, hfsupp, _, hfrange⟩ :=
@@ -896,7 +896,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
   have hmassNN : Tendsto (fun k => (finitePushed k).mass) atTop (𝓝 finiteNu.mass) := by
     apply DifferentialGeometry.Analysis.Measure.tendsto_mass_of_integral_tendsto_of_tight
     · intro f
-      exact co.tendsto_integral_map_density_of_hasCompactSupport Phi R bf hsrc htgt
+      exact co.tendsto_integral_map_density_of_hasCompactSupport Phi R bf hsrc
         t ht density densityLim hDensity hDensityLim hconv f
     · intro ε hε
       have he : 0 < ENNReal.ofReal ε := ENNReal.ofReal_pos.mpr hε

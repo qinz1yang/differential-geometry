@@ -158,6 +158,7 @@ private theorem regionSupport_eq_of_mem_algebraic
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem fiberHamiltonIveySupport_eq_of_mem_algebraic
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K τ : ℝ) (x : M) {ν : Tensor04At (I := I) (M := M) x}
@@ -1386,7 +1387,7 @@ variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (b
 
 omit [CompleteSpace E] [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [IsManifold I ∞ M] in
 private theorem compUhlenbeck_mem_algebraicCurvatureTensorSubmodule
     {x : M}
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -1970,6 +1971,7 @@ private theorem fiberInner_compUhlenbeck_isometry_tensor
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I 1 M] in
 private lemma fiberRegion_tensor_sum_antiPair
     {n : ℕ} {x : M}
     (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) n x)
@@ -1983,6 +1985,7 @@ private lemma fiberRegion_tensor_sum_antiPair
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I 1 M] in
 private lemma fiberRegion_tensor_sum_cyclePair
     {n : ℕ} {x : M}
     (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) n x)
@@ -2365,6 +2368,7 @@ private lemma fiberRegion_pulledComponent_continuousOn_time
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem fiberRegion_pullbackTensorAt_apply
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (A : Tensor04At (I := I) (M := M) x) (X Y Z W : TangentSpace I x) :
@@ -2443,6 +2447,7 @@ private theorem fiberRegion_sum5_swap
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem fiberRegion_compU_mem_algebraicCurvatureTensorSubmodule
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (A : Tensor04At (I := I) (M := M) x)
@@ -2856,6 +2861,7 @@ private lemma fiberRegion_continuousMultilinearMap_update_sum
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I ∞ M] in
 private lemma fiberRegion_pulledTensor_apply_basis
     {x : M} (Q : Tensor04At (I := I) (M := M) x)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))

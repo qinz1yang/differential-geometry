@@ -212,9 +212,9 @@ theorem metric_cont
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.carrier)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -231,7 +231,7 @@ theorem metric_cont
   let : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   apply metricTensorContLim (I := I)
     (gSeq := fun k t =>
-      gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+      gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
     (gInf := co.gInf) (gRef := R) β ψ
   · intro K hK ε hε
     obtain ⟨k₀, hk₀⟩ := co.convergencePt K hK 0 ε hε
@@ -248,7 +248,7 @@ theorem gSeqJet_of_solution
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real} (k : Nat)
     {D : RealTimeInterval}
     (S : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -282,7 +282,7 @@ theorem gSeqJet_of_solution
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
       ∀ (t : Real) (x : SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
-        (sourceMetric (I := I) Φ hsrc htgt k t).inner x v w =
+        (sourceMetric (I := I) Φ k t).inner x v w =
           (S.family.metric t).inner x v w)
     (r : Nat) (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
@@ -300,7 +300,7 @@ theorem gSeqJet_of_solution
       (fun p : Real × E =>
         iteratedFDeriv Real r
           (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j) p.2)
+            (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -434,7 +434,7 @@ theorem gSeqJet_of_solution
       htend.eventually hσi0, htend.eventually hσj0] with z hzt hzs hzW hzi hzj
     exact ⟨hzt, hzs, hzW, hzi, hzj⟩
   let F : Real × E → Real := fun p =>
-    chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j p.2
+    chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2
   have hFG : F =ᶠ[𝓝 q] G := by
     filter_upwards [(continuous_snd.tendsto q).eventually hevY] with p hp
     rcases hp with ⟨hpt, hps, hpW, hpi, hpj⟩
@@ -457,7 +457,7 @@ theorem gSeqJet_of_solution
       simpa only [V, Matrix.cons_val_one, Matrix.cons_val_zero] using hVjz
     simp only [F, G, chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
     rw [hcorez]
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k p.1 z hps
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k p.1 z hps
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i z) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j z),
       hWone z hpW, hV0, hV1]
     simp only [one_smul, sub_self, zero_smul, add_zero]
@@ -475,7 +475,7 @@ private theorem gSeqJet_contOn
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
     (k r : Nat) (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
@@ -493,11 +493,11 @@ private theorem gSeqJet_contOn
       (fun p : Real × E =>
         iteratedFDeriv Real r
           (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j) p.2)
+            (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) := by
   apply gSeqJet_of_solution (Φ := Φ) (R := R) (bf := bf)
-    (hsrc := hsrc) (htgt := htgt) k
-    (sourceFlow (I := I) Φ k (hsrc k) (htgt k))
+    (hsrc := hsrc) k
+    (sourceFlow (I := I) Φ k)
     (isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k))
     hwin
   · intro t x v w
@@ -511,9 +511,9 @@ theorem gramJets_of_stage
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hstage : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -526,7 +526,7 @@ theorem gramJets_of_stage
             (fun p : Real × E =>
               iteratedFDeriv Real r
                 (chartGramOnE (I := I)
-                  (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) p.1)
+                  (gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1)
                   x₀ i j) p.2)
             (Set.Icc β ψ ×ˢ C)) :
     letI : TopologicalSpace P.M := P.topology
@@ -578,7 +578,7 @@ theorem gramJets_of_stage
       (fun (k : Nat) (p : Real × E) =>
         iteratedFDeriv Real r
           (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) p.1) x₀ i j) p.2)
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1) x₀ i j) p.2)
       (fun p : Real × E =>
         iteratedFDeriv Real r
           (chartGramOnE (I := I) (co.gInf p.1) x₀ i j) p.2)
@@ -600,7 +600,7 @@ theorem gramJets_of_stage
     have hsum :
         (∑ q ∈ Finset.range (r + 1),
           metricDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
             (co.gInf t) R y) ≤ ((r + 1 : Nat) : Real) * δ := by
       calc
         _ ≤ ∑ _q ∈ Finset.range (r + 1), δ := by
@@ -611,7 +611,7 @@ theorem gramJets_of_stage
         _ = ((r + 1 : Nat) : Real) * δ := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     have hbound := hjet
-      (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) (co.gInf t) y hyK i j
+      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t) y hyK i j
     rw [hright] at hbound
     calc
       dist
@@ -619,16 +619,16 @@ theorem gramJets_of_stage
             (chartGramOnE (I := I) (co.gInf t) x₀ i j) z)
           (iteratedFDeriv Real r
             (chartGramOnE (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀ i j) z) =
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀ i j) z) =
           ‖iteratedFDeriv Real r
               (chartGramOnE (I := I)
-                (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀ i j) z -
+                (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀ i j) z -
             iteratedFDeriv Real r
               (chartGramOnE (I := I) (co.gInf t) x₀ i j) z‖ := by
             rw [dist_eq_norm, norm_sub_rev]
       _ ≤ Cjet * ∑ q ∈ Finset.range (r + 1),
           metricDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
             (co.gInf t) R y := hbound
       _ ≤ Cjet * (((r + 1 : Nat) : Real) * δ) :=
         mul_le_mul_of_nonneg_left hsum hCjet0
@@ -643,7 +643,7 @@ theorem gramJets_of_stage
       (fun p : Real × E =>
         iteratedFDeriv Real r
           (chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) p.1) x₀ i j) p.2)
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) p.1) x₀ i j) p.2)
       (Set.Icc β ψ ×ˢ C) :=
     hstage r x₀ i j C hCc hCtgt
   have hcOn : ContinuousOn
@@ -668,9 +668,9 @@ theorem gramJets
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -697,7 +697,7 @@ theorem gramJets
     infer_instance
   classical
   refine gramJets_of_stage (I := I) (Φ := Φ) (R := R) (bf := bf)
-    (hsrc := hsrc) (htgt := htgt) co ?_
+    (hsrc := hsrc) co ?_
   intro r x₀ i j C hCc hCsub
   let K : Set P.M := (extChartAt I x₀).symm '' C
   have hKc : IsCompact K := by
@@ -716,9 +716,9 @@ private theorem gramPiJets
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -815,9 +815,9 @@ private theorem gramPiJet_contOn
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -854,8 +854,8 @@ private theorem gramJet_tendsto
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    {β ψ : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {β ψ : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x₀ : P.M) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -867,7 +867,7 @@ private theorem gramJet_tendsto
     TendstoUniformlyOn
       (fun k t => Analysis.jet2
         (chartGramPi (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀) y)
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y)
       (fun t => Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)
       atTop (Set.Icc β ψ) := by
   let : TopologicalSpace P.M := P.topology
@@ -925,7 +925,7 @@ private theorem gramJet_tendsto
   have hsum :
       (∑ q ∈ Finset.range 3,
         metricDerivNorm (I := I) q
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
           (co.gInf t) R x) ≤ 3 * δ := by
     calc
       _ ≤ ∑ _q ∈ Finset.range 3, δ := by
@@ -937,7 +937,7 @@ private theorem gramJet_tendsto
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
         norm_num
   have hbound := hjet
-    (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) (co.gInf t)
+    (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) (co.gInf t)
     x (Set.mem_singleton x)
   rw [hxy] at hbound
   calc
@@ -945,15 +945,15 @@ private theorem gramJet_tendsto
         (Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)
         (Analysis.jet2
           (chartGramPi (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀) y) =
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y) =
         ‖Analysis.jet2
             (chartGramPi (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀) y -
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y -
           Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y‖ := by
             rw [dist_eq_norm, norm_sub_rev]
     _ ≤ C * ∑ q ∈ Finset.range 3,
         metricDerivNorm (I := I) q
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
           (co.gInf t) R x := hbound
     _ ≤ C * (3 * δ) := mul_le_mul_of_nonneg_left hsum hC
     _ = A * δ := by simp only [A]; ring
@@ -968,9 +968,9 @@ private theorem gramRHS_tendsto
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -994,7 +994,7 @@ private theorem gramRHS_tendsto
         (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
           (Analysis.jet2
             (chartGramPi (I := I)
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀) y)) i j)
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y)) i j)
       (fun t =>
         (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
           (Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y)) i j)
@@ -1035,7 +1035,7 @@ private theorem gramRHS_tendsto
   let J : Nat → Real → Analysis.MatJet E (Module.finrank Real E) := fun k t =>
     Analysis.jet2
       (chartGramPi (I := I)
-        (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t) x₀) y
+        (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t) x₀) y
   let Jinf : Real → Analysis.MatJet E (Module.finrank Real E) := fun t =>
     Analysis.jet2 (chartGramPi (I := I) (co.gInf t) x₀) y
   let op : Analysis.MatJet E (Module.finrank Real E) → Real := fun p =>
@@ -1075,9 +1075,9 @@ theorem gramPDE
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {t : Real} (ht : t ∈ Set.Icc β ψ) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
@@ -1124,12 +1124,12 @@ theorem gramPDE
     exact ⟨hxsrc, hxbase, hxy ▸ hy⟩
   let f : Nat → Real → Real := fun k s =>
     chartGramOnE (I := I)
-      (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) s) x₀ i j y
+      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) s) x₀ i j y
   let f' : Nat → Real → Real := fun k u =>
     (Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
       (Analysis.jet2
         (chartGramPi (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) u) x₀) y)) i j
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) u) x₀) y)) i j
   let g : Real → Real := fun s =>
     chartGramOnE (I := I) (co.gInf s) x₀ i j y
   let h : Real → Real := fun u =>
@@ -1148,10 +1148,10 @@ theorem gramPDE
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
     have hentry := chartGramEntryPDE_of_metricPDE (I := I)
-      (fun s => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) s)
+      (fun s => gSeqExt (I := I) Φ R bf hsrc (co.φ k) s)
       x₀ hxgood hxy i j hmpde
     let gu : SmoothRiemannianMetric I P.M :=
-      gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) u
+      gSeqExt (I := I) Φ R bf hsrc (co.φ k) u
     have hStatic : ContDiffOn Real ∞ (chartGramPi (I := I) gu x₀)
         (interior (extChartAt I x₀).target) := by
       refine contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr fun b => ?_
@@ -1175,19 +1175,19 @@ theorem gramPDE
     intro u hu
     have hconv : ∀ ε : Real, 0 < ε → ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k →
         metricDerivNorm (I := I) 0
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) u)
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) u)
           (co.gInf u) R x < ε := by
       intro ε hε
       obtain ⟨k₀, hk₀⟩ := co.convergencePt {x} isCompact_singleton 0 ε hε
       exact ⟨k₀, fun k hk => hk₀ k hk u hu 0 le_rfl x (Set.mem_singleton x)⟩
     have hinner := metricInner_tendsto (I := I)
-      (fun k => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) u)
+      (fun k => gSeqExt (I := I) Φ R bf hsrc (co.φ k) u)
       (co.gInf u) R x hconv
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
     simpa only [f, g, chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, x] using hinner
   have hRHS := gramRHS_tendsto (I := I) (Φ := Φ) co
-    (gramJets (I := I) (Φ := Φ) hwin co) x₀ i j hy
+    (gramJets (htgt := htgt) (I := I) (Φ := Φ) hwin co) x₀ i j hy
   rw [Metric.tendstoUniformlyOn_iff] at hRHS
   have huniform : ∀ ε : Real, 0 < ε → ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k →
       ∀ u ∈ Set.Icc β ψ, |f' k u - h u| < ε := by
@@ -1323,10 +1323,10 @@ theorem gramPDE_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {t : Real} (ht : t ∈ X.D.regular) {y : E}
     (hy : letI : TopologicalSpace P.M := P.topology
@@ -1349,7 +1349,7 @@ theorem gramPDE_regular
   obtain ⟨a, b, htLocal, hwin⟩ := X.D.exists_Icc_regular ht
   have hsub : Set.Icc a b ⊆ Set.Icc β ψ :=
     hwin.trans (X.D.regular_subset.trans hcarrier)
-  have hpde := gramPDE (I := I) (Φ := Φ) hwin
+  have hpde := gramPDE (htgt := htgt) (I := I) (Φ := Φ) hwin
     (FlowMetricConvergenceData.restrict (Φ := Φ) co hsub) x₀ i j
     (Set.Ioo_subset_Icc_self htLocal) hy
   simpa only [FlowMetricConvergenceData.restrict] using
@@ -1361,10 +1361,10 @@ theorem metricPDE_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     {t : Real} (ht : t ∈ X.D.regular) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -1398,7 +1398,7 @@ theorem metricPDE_regular
       HasDerivAt
         (fun s => chartGramOnE (I := I) (co.gInf s) x i j (extChartAt I x x))
         (-2 * chartRicciTensor (I := I) (co.gInf t) x i j (extChartAt I x x)) t := by
-    have hpde := gramPDE_regular (I := I) (Φ := Φ) hcarrier co x i j ht hy
+    have hpde := gramPDE_regular (htgt := htgt) (I := I) (Φ := Φ) hcarrier co x i j ht hy
     let gt : SmoothRiemannianMetric I P.M := co.gInf t
     have hStatic : ContDiffOn Real ∞ (chartGramPi (I := I) gt x)
         (interior (extChartAt I x).target) := by
@@ -1426,9 +1426,9 @@ theorem gramSmooth
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real} (hwin : Set.Icc β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -1550,7 +1550,7 @@ theorem gramSmooth
       HasDerivAt (fun s => G s y) (RHS t y) t := by
     intro t ht y hy
     refine hasDerivAt_pi.mpr fun a => hasDerivAt_pi.mpr fun b => ?_
-    have hab := gramPDE (I := I) (Φ := Φ) hwin co x₀ a b
+    have hab := gramPDE (htgt := htgt) (I := I) (Φ := Φ) hwin co x₀ a b
       (t := t) (Set.Ioo_subset_Icc_self ht) (y := y) hy
     have hab' := hab.hasDerivAt (Icc_mem_nhds_iff.mpr ht)
     simpa only [G, RHS, chartGramPi_apply] using hab'
@@ -1558,7 +1558,7 @@ theorem gramSmooth
     intro r
     apply contDiffOn_zero.2
     exact (gramPiJets (I := I) (Φ := Φ) co
-      (gramJets (I := I) (Φ := Φ) hwin co) r x₀).mono
+      (gramJets (htgt := htgt) (I := I) (Φ := Φ) hwin co) r x₀).mono
       (Set.prod_mono Set.Ioo_subset_Icc_self Set.Subset.rfl)
   have hAll : ∀ q : Nat, Analysis.SpaceJetDiff q G J V := by
     intro q
@@ -1679,12 +1679,12 @@ theorem gramSmoothIcc
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hβψ : β < ψ)
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
     (hregular : Set.Ioo β ψ ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hjets : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : T2Space P.M := P.t2
@@ -1864,7 +1864,7 @@ theorem gramSmoothIcc
     apply Analysis.hasDerivIcc_of_int hβψ hGcont hRcont
     · intro s hs
       simpa only [G, RHS, chartGramPi_apply] using
-        gramPDE_regular (I := I) (Φ := Φ) hcarrier co x₀ a b
+        gramPDE_regular (htgt := htgt) (I := I) (Φ := Φ) hcarrier co x₀ a b
           (hregular hs) hy
     · exact ht
   have hGinf : ContDiffOn Real ∞ (Function.uncurry G) U :=
@@ -1890,10 +1890,10 @@ theorem gramSmooth_regular
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier ⊆ Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -1914,7 +1914,7 @@ theorem gramSmooth_regular
   have hsub : Set.Icc a b ⊆ Set.Icc β ψ :=
     hwin.trans (X.D.regular_subset.trans hcarrier)
   have hlocal :=
-    FlowMetricConvergenceData.gramSmooth (I := I) (Φ := Φ) hwin
+    FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
       (FlowMetricConvergenceData.restrict (Φ := Φ) co hsub)
       x₀ i j p ⟨ht, hp.2⟩
   have hnhds :
@@ -1931,10 +1931,10 @@ theorem metricSmooth
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {β ψ : Real}
     (hcarrier : X.D.carrier = Set.Icc β ψ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -1954,8 +1954,8 @@ theorem metricSmooth
   have hwin : Set.Icc β ψ ⊆ X.D.carrier := by
     simpa only [hcarrier] using
       (Set.Subset.rfl : Set.Icc β ψ ⊆ Set.Icc β ψ)
-  have hgram := FlowMetricConvergenceData.gramSmooth_regular (I := I) (Φ := Φ) hcar_le co
-  have hcontWindow := FlowMetricConvergenceData.metric_cont (I := I) (Φ := Φ) hwin co
+  have hgram := FlowMetricConvergenceData.gramSmooth_regular (htgt := htgt) (I := I) (Φ := Φ) hcar_le co
+  have hcontWindow := FlowMetricConvergenceData.metric_cont (htgt := htgt) (I := I) (Φ := Φ) hwin co
   have hcontTensor : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2
       X.D.carrier
       (fun t x => metricTensorField (I := I) (co.gInf t) x) := by
@@ -2017,9 +2017,9 @@ theorem smoothMetric
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (hgramWin : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -2121,10 +2121,10 @@ theorem gramSmooth
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀) :
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -2146,7 +2146,7 @@ theorem gramSmooth
     intro t ht
     have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
     simpa only [hD, RealTimeInterval.openInterval] using htOpen
-  have hlocal := FlowMetricConvergenceData.gramSmooth (I := I) (Φ := Φ) hwin
+  have hlocal := FlowMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) hwin
     (OpenMetricConvergenceData.atWindow Φ co n) x₀ i j p ⟨htn, hp.2⟩
   have hnhds : Set.Ioo (RealTimeInterval.openWindowLeft a t₀ n)
         (RealTimeInterval.openWindowRight b t₀ n) ×ˢ
@@ -2161,10 +2161,10 @@ theorem smoothMetric_of_convergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀) :
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -2177,7 +2177,7 @@ theorem smoothMetric_of_convergence
           (RealTimeInterval.openInterval a b t₀ ht₀)).family.metric := by
   apply OpenMetricConvergenceData.smoothMetric (Φ := Φ) ht₀ co
   intro n
-  apply FlowMetricConvergenceData.gramSmooth (Φ := Φ) (co := OpenMetricConvergenceData.atWindow Φ co n)
+  apply FlowMetricConvergenceData.gramSmooth (htgt := htgt) (Φ := Φ) (co := OpenMetricConvergenceData.atWindow Φ co n)
   intro t ht
   have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
   simpa only [hD, RealTimeInterval.openInterval] using htOpen

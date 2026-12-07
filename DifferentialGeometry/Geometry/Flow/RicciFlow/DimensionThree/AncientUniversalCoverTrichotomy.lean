@@ -67,14 +67,10 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
         riemannOp (Geometry.Connection.leviCivitaConnection (S.family.metric t))
           x u v w = 0)
     let product := (∃ (N : Type) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -262,14 +258,10 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
         riemannOp (Geometry.Connection.leviCivitaConnection (S.family.metric t))
           x u v w = 0)
     let product := (∃ (N : Type) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph

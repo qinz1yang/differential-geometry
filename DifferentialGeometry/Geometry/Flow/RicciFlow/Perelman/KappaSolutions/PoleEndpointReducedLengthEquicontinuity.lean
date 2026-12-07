@@ -183,8 +183,8 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -209,19 +209,19 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
         _ = 0 - c := (zero_sub c).symm
         _ ≤ 1 - c := sub_le_sub_right zero_le_one c).trans hs.1
     · exact hs.2.trans (sub_nonpos.mpr ha)
-  let coW : FlowMetricConvergenceData Phi R bf hsrc htgt (1 - c) (1 - a) :=
+  let coW : FlowMetricConvergenceData Phi R bf hsrc (1 - c) (1 - a) :=
     FlowMetricConvergenceData.restrict Phi
       (HalfLineMetricConvergenceData.atWindow Phi co n) hsub
   have hcarrier : Icc (1 - c) (1 - a) ⊆ (Y).D.carrier := by
     intro s hs
     change s ≤ 0
     exact hs.2.trans (sub_nonpos.mpr ha)
-  have hG := FlowMetricConvergenceData.metric_cont (Φ := Phi) hcarrier coW
+  have hG := FlowMetricConvergenceData.metric_cont (htgt := htgt) (Φ := Phi) hcarrier coW
   obtain ⟨B, hB, hdist⟩ :=
     FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_compact
-      Phi R hR bf hsrc htgt coW hG hJ
+      Phi R hR bf hsrc coW hG hJ
   obtain ⟨V, _hV, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) hapos hbase
   refine ⟨(Real.sqrt 3 / Real.sqrt a * Real.sqrt V) * B,
@@ -262,8 +262,8 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_inte
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 0 < a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -273,7 +273,7 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_inte
         redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t| ≤
           C * |s - t| := by
   obtain ⟨V, hV, hcost⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   refine ⟨(2 * max c 0 / a ^ 2) * V, by positivity, ?_⟩
@@ -287,8 +287,8 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -300,11 +300,11 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on
         redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t| ≤
           C * (riemannianEDistOf R x y).toReal + D * |s - t| := by
   obtain ⟨C, hC, hspace⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   obtain ⟨Dt, hDt, htime⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) (zero_lt_one.trans_le ha) hbase
   refine ⟨C, Dt, hC, hDt, ?_⟩
@@ -319,8 +319,8 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -342,7 +342,7 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
   have hedist (x y : P.M) : edist x y = riemannianEDistOf R x y :=
     IsRiemannianManifold.out (I := I) x y
   obtain ⟨C, Dt, _hC, _hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   obtain ⟨N, hN⟩ := eventually_atTop.mp hmodulus

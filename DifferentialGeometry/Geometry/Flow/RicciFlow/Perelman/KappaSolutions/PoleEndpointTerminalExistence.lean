@@ -98,7 +98,7 @@ private theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -235,7 +235,7 @@ private theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -367,7 +367,7 @@ private theorem contMDiffOn_poleEndpoint_redDensity_limit_of_ancient
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -394,7 +394,7 @@ private theorem contMDiffOn_poleEndpoint_redDensity_limit_of_ancient
   have hbaseSelected : ∀ᶠ k in atTop,
       redLength ((U).term (phi (co.φ k))).S 0 p (q (phi (co.φ k))) 1 ≤ A :=
     Eventually.of_forall fun k => hbase (phi (co.φ k))
-  apply contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
+  apply contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p
     hbaseSelected psi hpsi ellC hconv ell hagree
   intro x Ω hΩ hΩc hΩt a c ha hac
@@ -477,7 +477,7 @@ private theorem isHeatPotOn_poleEndpoint_redDensity_limit_of_ancient
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -517,8 +517,8 @@ private theorem isHeatPotOn_poleEndpoint_redDensity_limit_of_ancient
   let Dg := RealTimeInterval.openInfinite (1 : ℝ) 2 (by norm_num)
   have hYreg : Iio 0 ⊆ (Y).D.regular := fun _ ht => ht
   have hg : MetricFamilySmoothOn (I := I) Dg (fun t => co.gInf (1 - t)) :=
-    co.metric_smooth_time_sub (Φ := Phi) hYreg 1 (fun _ ht => ht)
-  apply co.isHeatPotOn_time_sub_of_chart_weighted_weak_equation
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Phi) hYreg 1 (fun _ ht => ht)
+  apply co.isHeatPotOn_time_sub_of_chart_weighted_weak_equation (htgt := htgt)
     (μ := (volume : Measure ℝ).prod (modelHaar (E := E))) Phi hYreg 1 Dsol
       isOpen_Ioi Subset.rfl hcarrier u hu
   intro α φ hφ hφc hφs
@@ -569,8 +569,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 private theorem continuousOn_halfLine_hamilton_jacobi_residual
     (Phi : PointedCGHMaps X P φ) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hYreg : Iio (0 : ℝ) ⊆ X.D.regular) {a c : ℝ} (ha : 1 < a)
     (x : P.M) {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I x).target)
     {f : ℝ × E → ℝ} (hf : ContDiffOn ℝ ∞ f (Ioo a c ×ˢ W)) :
@@ -617,14 +617,14 @@ private theorem continuousOn_halfLine_hamilton_jacobi_residual
   have hshift : ContinuousOn (fun z : ℝ × E => 1 - z.1) Ω :=
     continuousOn_const.sub continuous_fst.continuousOn
   have hB : ContinuousOn B Ω := by
-    apply (co.continuousOn_chartGradientBilin (Φ := Phi) hYreg x).comp
+    apply (co.continuousOn_chartGradientBilin (htgt := htgt) (Φ := Phi) hYreg x).comp
       (hshift.prodMk continuous_snd.continuousOn)
     intro z hz
     exact ⟨hlag z hz, hWt hz.2⟩
   have hscalar : ContinuousOn (fun z : ℝ × P.M => metricScalarAt (co.gInf z.1) z.2)
       (Iio (0 : ℝ) ×ˢ univ) :=
     DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint co.gInf (Iio 0)
-        (HalfLineMetricConvergenceData.gramSmooth (I := I) (Φ := Phi) co hYreg)
+        (HalfLineMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Phi) co hYreg)
   have hS : ContinuousOn S Ω := by
     have hchart : ContinuousOn (fun z : ℝ × E => (extChartAt I x).symm z.2) Ω :=
       (continuousOn_extChartAt_symm (I := I) x).comp continuous_snd.continuousOn
@@ -684,7 +684,7 @@ private theorem poleEndpoint_redLength_limit_hamilton_jacobi_of_contMDiffOn
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -734,7 +734,7 @@ private theorem poleEndpoint_redLength_limit_hamilton_jacobi_of_contMDiffOn
       (I := I) (f := fun t y => ell (y, t)) x hell
     exact hchart.mono (Set.prod_mono Subset.rfl hWt)
   have hH : ContinuousOn HJ Ω :=
-    continuousOn_halfLine_hamilton_jacobi_residual Phi co hYreg ha x hW hWt hf
+    continuousOn_halfLine_hamilton_jacobi_residual (htgt := htgt) Phi co hYreg ha x hW hWt hf
   have hae : ∀ᵐ z ∂ν, z ∈ Ω → HJ z = 0 :=
     ae_poleEndpoint_redLength_limit_hamilton_jacobi_time_chart
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
@@ -820,7 +820,7 @@ private theorem poleEndpoint_redLength_limit_hamilton_jacobi
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -935,7 +935,7 @@ private theorem poleEndpoint_redLength_limit_gradientRicciSoliton_and_hamiltonNo
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1007,7 +1007,7 @@ private theorem poleEndpoint_redLength_limit_gradientRicciSoliton_and_hamiltonNo
     exact (congrFun (perelmanDensity_eq_exp_log (Module.finrank ℝ E)
       hrpos (fun y => ell (y, r))) x).symm
   have hYreg : Iio 0 ⊆ (Y).D.regular := fun _ hr => hr
-  exact co.gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
+  exact co.gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi (htgt := htgt)
     hYreg 1 Dsol (fun r x => ell (x, r)) (show t ∈ Dsol.regular from ht)
     (zero_lt_one.trans ht) ht hconjugate (fun r hr _ x => hHJ r hr x)
 
@@ -1060,8 +1060,8 @@ private theorem poleEndpoint_redLength_limit_chart_terminal_derivatives
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -1089,13 +1089,13 @@ private theorem poleEndpoint_redLength_limit_chart_terminal_derivatives
           ∑ k : Fin (Module.finrank ℝ E), chartChristoffel (co.gInf 0) α i j k y *
             fderiv ℝ (fun w : E => ell ((extChartAt I α).symm w, 1)) y
               (chartModelBasis E k) := by
-  obtain ⟨hd, hgrad⟩ := poleEndpoint_redLength_limit_chart_terminal_fderiv
+  obtain ⟨hd, hgrad⟩ := poleEndpoint_redLength_limit_chart_terminal_fderiv (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ hbase
       rho hrho ell hconv hsmooth hsol α center hr hMid hWt hWJ
   have hWK : Metric.ball center r ⊆ Metric.closedBall center rOut := by
     intro y hy
     exact Metric.mem_closedBall.mpr ((Metric.mem_ball.mp hy).trans (hr.trans hMid)).le
-  have hsecond := co.poleEndpoint_chart_hessian_of_gradient_convergence Phi
+  have hsecond := co.poleEndpoint_chart_hessian_of_gradient_convergence (htgt := htgt) Phi
     (by rfl : (Y).D.carrier = Iic 0) (by intro t ht; exact ht)
     ell hsmooth hsol α (isCompact_closedBall center rOut) hWt Metric.isOpen_ball hWK hgrad
   intro y hy
@@ -1148,8 +1148,8 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_gradientRicciSolito
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i)
       ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i))
     (p : F.M) {A : ℝ}
@@ -1187,7 +1187,7 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_gradientRicciSolito
     ((continuousOn_extChartAt_symm (I := I) α).mono hclosed)
   have hmaps : MapsTo (extChartAt I α).symm (Metric.closedBall center (3 * a)) J :=
     fun y hy => ⟨y, hy, rfl⟩
-  have hderiv := poleEndpoint_redLength_limit_chart_terminal_derivatives
+  have hderiv := poleEndpoint_redLength_limit_chart_terminal_derivatives (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ hbase
     rho hrho ell (fun y _ t ht => hconv y t ht) hsmooth hsol α center
     (r := a) (rMid := 2 * a) (rOut := 3 * a)
@@ -1249,8 +1249,8 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i)
       ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i))
     (p : F.M) {A : ℝ}
@@ -1315,7 +1315,7 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton
     have hpoint := (tendstoLocallyUniformlyOn_univ.mpr hconv).tendsto_at
       (a := (x, (⟨t, ht.1⟩ : Ici (1 : ℝ)))) (mem_univ _)
     exact hpoint
-  obtain ⟨hfExt, hsolTerminal⟩ := poleEndpoint_redLength_limit_exists_terminal_gradientRicciSoliton
+  obtain ⟨hfExt, hsolTerminal⟩ := poleEndpoint_redLength_limit_exists_terminal_gradientRicciSoliton (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p
       (Eventually.of_forall fun k => hbase (phi (co.φ k)))
       psi hpsi.tendsto_atTop ellExt hconvExt hsmoothExt hsolExt
@@ -1326,7 +1326,7 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton
     ext x
     exact hext x 1 le_rfl
   rw [hbundle] at hsolTerminal
-  have hterminal := pole_redLength_limit_terminal_hamilton_jacobi
+  have hterminal := pole_redLength_limit_terminal_hamilton_jacobi (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p
       (Eventually.of_forall fun k => hbase (phi (co.φ k)))
       psi hpsi.tendsto_atTop ellExt hconvExt hsmoothExt hsolExt
@@ -1405,7 +1405,7 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton_
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1473,7 +1473,7 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton_
     intro C
     filter_upwards [htau.eventually_ge_atTop (C - b)] with k hk
     exact sub_le_iff_le_add.mp hk
-  exact poleEndpoint_redLength_limit_exists_terminal_normalized_soliton
+  exact poleEndpoint_redLength_limit_exists_terminal_normalized_soliton (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hbase hmono
       psi hpsi hselected ellC hconv hcomplete hsmooth hsol
       (fun t ht x => by
@@ -1526,7 +1526,7 @@ theorem exists_poleEndpoint_terminal_normalized_soliton_of_ancient
       (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1551,7 +1551,7 @@ theorem exists_poleEndpoint_terminal_normalized_soliton_of_ancient
         IsHamiltonNormalizedPotential (co.gInf 0) f₁ ∧
         normalizedShrinkerMass (co.gInf 0) f₁ = asymptoticReducedVolume F.S b p := by
   obtain ⟨psi, ellC, hpsi, hconv⟩ :=
-    exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
+    exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p
       (Eventually.of_forall fun k => hbase (phi (co.φ k)))
   refine ⟨psi, ellC, hpsi, hconv, ?_⟩

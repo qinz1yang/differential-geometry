@@ -30,7 +30,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 section TraceSlots
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem traceInput_domDomCongr {x : M}
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (X Y : TangentSpace I x) (tail : Fin 2 -> TangentSpace I x) :
@@ -46,7 +46,7 @@ private theorem traceInput_domDomCongr {x : M}
   funext m
   fin_cases m <;> rfl
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem domDomCongr_sub {x : M} {s s' : Nat} (e : Fin s ≃ Fin s')
     (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
     (A - B).domDomCongr e = A.domDomCongr e - B.domDomCongr e := by

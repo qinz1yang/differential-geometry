@@ -33,8 +33,8 @@ theorem FlowMetricConvergenceData.exists_eventually_reference_geodesic_accelerat
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -48,7 +48,7 @@ theorem FlowMetricConvergenceData.exists_eventually_reference_geodesic_accelerat
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b,
       ∀ (beta : ℝ → P.M) (r : ℝ), beta r ∈ K → IsGeodesicAt R beta r →
-        let G := gSeqExt Φ R bf hsrc htgt (co.φ k) t
+        let G := gSeqExt Φ R bf hsrc (co.φ k) t
         Real.sqrt (G.inner (beta r)
           (covDerivAlong G beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) r)
           (covDerivAlong G beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) r)) ≤
@@ -67,10 +67,10 @@ theorem FlowMetricConvergenceData.exists_eventually_reference_geodesic_accelerat
       co.gInf hG isCompact_Icc hcarrier hK R
   obtain ⟨J, hJ, N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricCovDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hK 1
+      Φ R bf hsrc co hG hreg hK 1
   obtain ⟨N₂, hN₂⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-      Φ R bf hsrc htgt co hK hL hlimit
+      Φ R bf hsrc co hK hL hlimit
   let A : ℝ := 3 / 2 * (2 * L) ^ 3 * J
   let C : ℝ := Real.sqrt (2 * L) * A
   have hLp : 0 < 2 * L := by linarith
@@ -78,7 +78,7 @@ theorem FlowMetricConvergenceData.exists_eventually_reference_geodesic_accelerat
   have hC : 0 < C := mul_pos (Real.sqrt_pos.mpr hLp) hA
   refine ⟨C, hC, max N₁ N₂, ?_⟩
   intro k hk t ht beta r hx hbeta
-  let G := gSeqExt Φ R bf hsrc htgt (co.φ k) t
+  let G := gSeqExt Φ R bf hsrc (co.φ k) t
   have hk₁ : N₁ ≤ k := (le_max_left _ _).trans hk
   have hk₂ : N₂ ≤ k := (le_max_right _ _).trans hk
   have hEq : MetricUniformEquivalentOn K R G (2 * L) := hN₂ k hk₂ t ht
@@ -105,8 +105,8 @@ theorem
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -124,7 +124,7 @@ theorem
         Real.sqrt (R.inner (beta r)
           (mfderiv 𝓘(ℝ, ℝ) I beta r (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I beta r (1 : ℝ))) ≤ B →
-        let G := gSeqExt Φ R bf hsrc htgt (co.φ k) t
+        let G := gSeqExt Φ R bf hsrc (co.φ k) t
         Real.sqrt (G.inner (beta r)
           (covDerivAlong G beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) r)
           (covDerivAlong G beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) r)) ≤ C * B ^ 2 := by
@@ -135,7 +135,7 @@ theorem
   let : SigmaCompactSpace P.M := P.sigmaCompact
   obtain ⟨C, hC, N, hN⟩ :=
     FlowMetricConvergenceData.exists_eventually_reference_geodesic_acceleration_bound
-      Φ R bf hsrc htgt co hG hreg hK
+      Φ R bf hsrc co hG hreg hK
   refine ⟨C, hC, N, ?_⟩
   intro k hk t ht beta r hpoint hbeta B hspeed
   have hB : 0 ≤ B := (Real.sqrt_nonneg _).trans hspeed

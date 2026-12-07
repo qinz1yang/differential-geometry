@@ -75,7 +75,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_of_ancient
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -139,7 +139,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_of_ancient
     rw [hagree y t htOne]
     exact hpt
   have hfChart : LocallyLipschitzOn (Icc a c ×ˢ K) f :=
-    locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbaseSelected
       psi hpsi.tendsto_atTop ell hconvPointwise x hKt hKJ
   let T : ℝ × EuStd → ℝ × E := fun v => (v.1, e.symm v.2)
@@ -162,7 +162,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_of_ancient
   let Dτ := RealTimeInterval.openInfinite 1 a ha
   have hYreg : Iio 0 ⊆ (Y).D.regular := fun _ ht => ht
   have hg : MetricFamilySmoothOn (I := I) Dτ (fun t => co.gInf (1 - t)) :=
-    co.metric_smooth_time_sub (Φ := Phi) hYreg 1 (fun _ ht => ht)
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Phi) hYreg 1 (fun _ ht => ht)
   have hinterval : Icc a' c' ⊆ Dτ.regular := fun _ ht => (ha.trans haa).trans_le ht.1
   have hΩtV : closure Ω ⊆
       DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid (I := I) x := by

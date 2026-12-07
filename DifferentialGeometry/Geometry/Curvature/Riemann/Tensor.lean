@@ -87,7 +87,7 @@ theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
   funext a
   fin_cases a <;> simp [vec3, Function.update]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04StandardAt_apply
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -95,7 +95,7 @@ theorem tensor04StandardAt_apply
     tensor04StandardAt (I := I) (M := M) Rm04 X Y Z W =
       Rm04 (vec4 X Y Z W) := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04OutAt_apply
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -103,7 +103,7 @@ theorem tensor04OutAt_apply
     tensor04OutAt (I := I) (M := M) Rm04 W X Y Z =
       Rm04 (vec4 X Y Z W) := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp]
 theorem tensor04StandardOfOutAt_apply
     {x : M} (Rm04Out : Tensor04At (I := I) (M := M) x)

@@ -149,7 +149,7 @@ theorem HasFDerivAt.hasMFDerivAt_model
     (_root_.HasFDerivWithinAt.hasMFDerivWithinAt
       (s := Set.univ) h.hasFDerivWithinAt)
 
-theorem tangentBilinearFormToModel_apply [IsManifold I 1 M] (x : M)
+theorem tangentBilinearFormToModel_apply (x : M)
     (A : TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] 𝕜) (v w : E) :
     tangentBilinearFormToModel (I := I) x A v w =
       A ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)

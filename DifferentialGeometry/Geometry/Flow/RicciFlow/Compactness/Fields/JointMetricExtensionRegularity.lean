@@ -30,7 +30,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     (k : Nat)
     {D : RealTimeInterval}
     (S : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -63,7 +63,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
       ∀ (t : Real) (x : SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
-        (sourceMetric (I := I) Φ hsrc htgt k t).inner x v w =
+        (sourceMetric (I := I) Φ k t).inner x v w =
           (S.family.metric t).inner x v w)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E)) (q : Real × E)
     (hqt : q.1 ∈ D.regular)
@@ -80,7 +80,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     ContDiffAt Real ∞
       (fun p : Real × E =>
         chartGramOnE (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j p.2) q := by
+          (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2) q := by
   let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -214,7 +214,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       htend.eventually hσi0, htend.eventually hσj0] with z hzt hzs hzW hzi hzj
     exact ⟨hzt, hzs, hzW, hzi, hzj⟩
   let F : Real × E → Real := fun p =>
-    chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j p.2
+    chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2
   have hFG : F =ᶠ[𝓝 q] G := by
     filter_upwards [(continuous_snd.tendsto q).eventually hevY] with p hp
     rcases hp with ⟨hpt, hps, hpW, hpi, hpj⟩
@@ -237,7 +237,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       simpa only [V, Matrix.cons_val_one, Matrix.cons_val_zero] using hVjz
     simp only [F, G, chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
     rw [hcorez]
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k p.1 z hps
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k p.1 z hps
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i z) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j z),
       hWone z hpW, hV0, hV1]
     simp only [one_smul, sub_self, zero_smul, add_zero]

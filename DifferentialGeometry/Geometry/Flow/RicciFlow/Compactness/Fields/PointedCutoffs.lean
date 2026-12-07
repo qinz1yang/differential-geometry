@@ -34,8 +34,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem HalfLineMetricConvergenceData.exists_inverse_capture_cutoff_at
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {t : ℝ} (ht : t ≤ 0)
     (hcomplete : MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)))

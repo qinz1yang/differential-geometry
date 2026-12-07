@@ -128,7 +128,7 @@ private theorem mlieBracket_jacobi_cyclic
   rw [h0]
   abel
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem first_bianchi {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (h : FirstBianchiAt (I := I) Rm04)
     (X Y Z W : TangentSpace I x) :
@@ -799,7 +799,7 @@ theorem curvSecondBianchi
     S = S + T := by rw [hT, add_zero]
     _ = 0 := hsum
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem second_bianchi {x : M}
     (nablaRm04 :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -810,7 +810,7 @@ theorem second_bianchi {x : M}
         nablaRm04 (vec5 Y A X Z W) = 0 :=
   h A X Y Z W
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem second_bianchi_apply
     (nablaRm04 : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -821,7 +821,7 @@ theorem second_bianchi_apply
         nablaRm04 x (vec5 Y A X Z W) = 0 :=
   h x A X Y Z W
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contracted_bianchi
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -912,7 +912,7 @@ theorem dR_zero_nablaEin3
     rw [← hBianchi X, htrace]
   nlinarith
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contrBianchi_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -926,7 +926,7 @@ theorem contrBianchi_apply
     ContractedBianchiAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x) :=
   h x
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem dScalarTrace_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -940,7 +940,7 @@ theorem dScalarTrace_apply
     DScalarTraceAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x) :=
   h x
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nablaRicTrace_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -954,7 +954,7 @@ theorem nablaRicTrace_apply
     NablaRicTraceAt (I := I) (basis x) (gInv x) (nablaRm04 x) (nablaRic x) :=
   h x
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nablaRicSymm_apply
     (nablaRic : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -962,7 +962,7 @@ theorem nablaRicSymm_apply
     NablaRicSymmAt (I := I) (nablaRic x) :=
   h x
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nablaRmSymm_apply
     (nablaRm04 : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -988,7 +988,7 @@ private theorem trace_swap_symm
     _ = ∑ k : Idx, ∑ l : Idx, gInv k l * N k l := by
           rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contractTracesAt
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1042,7 +1042,7 @@ theorem contractTracesAt
             gInv k l * nablaRic (vec3 (basis a) (basis k) (basis l))) := by
             rw [hScalarA]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contrOfSecond_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1214,7 +1214,7 @@ private theorem sum4_kjli
   rw [Fintype.sum_prod_type]
   rw [Fintype.sum_prod_type]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contractSum
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1338,7 +1338,7 @@ theorem contractSum
     linarith
   linarith
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contractOfSecond
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1386,7 +1386,7 @@ theorem contractOfSecond
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hRicTrace X (basis i) (basis j)]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contracted_bianchi_of_second
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1403,7 +1403,7 @@ theorem contracted_bianchi_of_second
     ContractedBianchiAt (I := I) basis gInv nablaRic dScalar :=
   hcontract hsecond
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contrOfSecond_sec
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))

@@ -90,7 +90,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M]
 private theorem vec2_apply_one {x : M} (v w : TangentSpace I x) :
     vec2 (I := I) v w 1 = w := rfl
 
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless] in
+omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem tensor0S_eq_zero_iff_vec2 {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     T = 0 ↔ ∀ v w : TangentSpace I x, T (vec2 (I := I) v w) = 0 := by

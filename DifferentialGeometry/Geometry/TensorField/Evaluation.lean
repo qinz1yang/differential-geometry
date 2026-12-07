@@ -23,7 +23,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 @[simp] theorem self
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -36,7 +36,7 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
   · simp [hi]
   · simp [hi]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem tensor02_smul2
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)

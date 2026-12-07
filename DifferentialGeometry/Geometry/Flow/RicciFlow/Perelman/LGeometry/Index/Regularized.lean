@@ -173,6 +173,7 @@ theorem lRegularizedIndex_congr_of_eqOn
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor_slot_smul
     {n : Nat} {x : M} (L : Tensor0SSpace n I x)
     (v : Fin n → TangentSpace I x) (i : Fin n)

@@ -57,8 +57,8 @@ theorem ae_eventually_differentiableAt_poleEndpoint_redLength_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -71,7 +71,7 @@ theorem ae_eventually_differentiableAt_poleEndpoint_redLength_chart
           redLength ((U).term (phi (co.φ k))).S 0 p
             (Phi.map (co.φ k) ((extChartAt I x).symm v.1)) v.2) z := by
   obtain ⟨C, Dt, hC, hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   obtain ⟨N, hN⟩ := eventually_atTop.mp hmodulus
@@ -104,8 +104,8 @@ theorem ae_differentiableAt_poleEndpoint_redLength_limit_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -122,7 +122,7 @@ theorem ae_differentiableAt_poleEndpoint_redLength_limit_chart
         DifferentiableAt ℝ
           (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z := by
   obtain ⟨C, Dt, hC, hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   have hlim : ∀ y ∈ J, ∀ w ∈ J, ∀ s ∈ Icc a c, ∀ t ∈ Icc a c,
@@ -195,8 +195,8 @@ theorem eventually_ae_differentiableAt_poleEndpoint_redLength_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -210,7 +210,7 @@ theorem eventually_ae_differentiableAt_poleEndpoint_redLength_chart
           redLength ((U).term (phi (co.φ k))).S 0 p
             (Phi.map (co.φ k) ((extChartAt I x).symm v.1)) v.2) z := by
   obtain ⟨C, Dt, hC, hDt, hmodulus⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact
+    exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_add_time_on_compact (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha hbase
   filter_upwards [hmodulus] with k hk
@@ -279,8 +279,8 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p0 : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p0
@@ -291,7 +291,7 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
     (hWJ : MapsTo (extChartAt I x).symm W J)
     {a' c' : ℝ} (haa : a < a') (hcc : c' < c) :
     let μ := modelHaar (E := E)
-    let g := fun k s => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - s)
+    let g := fun k s => gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - s)
     let l := fun k y s => redLength ((U).term (phi (co.φ (rho k)))).S 0 p0
       (Phi.map (co.φ (rho k)) y) s
     let d := fun k (z : E × ℝ) =>
@@ -324,14 +324,14 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
                 (d k z) ((fderiv ℝ (fun v : E × ℝ => test v.swap) z).comp
                   (ContinuousLinearMap.inl ℝ E ℝ))) ∂μ.prod volume := by
   dsimp only
-  have hdiff := eventually_ae_differentiableAt_poleEndpoint_redLength_chart
+  have hdiff := eventually_ae_differentiableAt_poleEndpoint_redLength_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p0 hJ
       (c := c) ha hbase x hW hWt hWJ
   filter_upwards [hrho.eventually hdiff] with k hk
   intro test htest hsupp
   apply integral_chart_laplacian_residual_eq_setIntegral_gradient
     (modelHaar (E := E))
-    (fun s => gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - s))
+    (fun s => gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - s))
     x (fun y s => redLength ((U).term (phi (co.φ (rho k)))).S 0 p0
       (Phi.map (co.φ (rho k)) y) s)
     test (1 / 2)
@@ -350,8 +350,8 @@ theorem integrable_poleEndpoint_logarithmic_residual_iff_and_integral_eq_joint
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p0 : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p0
@@ -392,7 +392,7 @@ theorem integrable_poleEndpoint_logarithmic_residual_iff_and_integral_eq_joint
           B z.swap (d z) (e z))
     (Integrable S (volume.prod μ) ↔ IntegrableOn Q (K ×ˢ Icc a' c') (μ.prod volume)) ∧
       (∫ p, S p ∂volume.prod μ) = ∫ z in K ×ˢ Icc a' c', Q z ∂μ.prod volume := by
-  have hdiff := ae_differentiableAt_poleEndpoint_redLength_limit_chart
+  have hdiff := ae_differentiableAt_poleEndpoint_redLength_limit_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p0 hJ
       ha hbase rho hrho ell hconv x hW hWt hWJ
   have hsmall : ∀ᵐ z ∂(modelHaar (E := E)).prod (volume : Measure ℝ),

@@ -139,7 +139,7 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
   targetDomSigmaOf Φ j (standardClosedPointedMaps_targetSigma Φ j)
 
 private theorem source_ricci_lipschitz_of_original
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
+    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
     (L : ℝ)
     (hL : ∀ U : StandardSolution,
       ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (y : StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) y),
@@ -148,8 +148,8 @@ private theorem source_ricci_lipschitz_of_original
             Real.sqrt ((U.val.metric 0).inner y w w) * |s - t|)
     (j : ℕ) (s : ℝ) (hs : s ∈ Icc 0 τ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q) :
-    |ricciTensor (sourceMetric Φ hsrc htgt j s) q v w -
-        ricciTensor (sourceMetric Φ hsrc htgt j t) q v w| ≤
+    |ricciTensor (sourceMetric Φ j s) q v w -
+        ricciTensor (sourceMetric Φ j t) q v w| ≤
       L * Real.sqrt (P.metric.inner q.val v v) *
         Real.sqrt (P.metric.inner q.val w w) * |s - t| := by
   have hzero (z : TangentSpace (𝓡 3) q) :
@@ -184,8 +184,8 @@ theorem standard_closed_source_ricci_lipschitz
       ∀ (S : ℕ → StandardSolution) (x : ℕ → StandardClosedRicciLipschitz.E3)
         (P : PointedRiemannianManifold (𝓡 3)) (φ : ℕ → ℕ)
         (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
-        (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ),
-        (∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j) →
+        (hsrc : SourceIsSigmaCompact Φ),
+        (∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j) →
         letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -199,13 +199,13 @@ theorem standard_closed_source_ricci_lipschitz
           letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
           ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
             ∀ (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q),
-              |ricciTensor (sourceMetric Φ hsrc htgt j s) q v w -
-                  ricciTensor (sourceMetric Φ hsrc htgt j t) q v w| ≤
+              |ricciTensor (sourceMetric Φ j s) q v w -
+                  ricciTensor (sourceMetric Φ j t) q v w| ≤
                 L * Real.sqrt (P.metric.inner q.val v v) *
                   Real.sqrt (P.metric.inner q.val w w) * |s - t| := by
   obtain ⟨L, hL, hactual⟩ := uniformStandardLifetime_ricci_lipschitz_closed τ hτ hlt
   refine ⟨L, hL, ?_⟩
-  intro S x P φ Φ hsrc htgt hinit
+  intro S x P φ Φ hsrc hinit
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
   let : T2Space P.M := P.t2
@@ -217,7 +217,7 @@ theorem standard_closed_source_ricci_lipschitz
   let : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
   let : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
   let : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
-  exact source_ricci_lipschitz_of_original Φ hsrc htgt hinit L hactual j
+  exact source_ricci_lipschitz_of_original Φ hinit L hactual j
 
 end DifferentialGeometry.RicciFlow
 
@@ -271,8 +271,8 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
 private theorem standard_closed_source_right_equation
     (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q) :
-    HasDerivWithinAt (fun s => (sourceMetric Φ hsrc htgt j s).inner q v w)
-      (-2 * ricciTensor (sourceMetric Φ hsrc htgt j t) q v w) (Ici 0) t := by
+    HasDerivWithinAt (fun s => (sourceMetric Φ j s).inner q v w)
+      (-2 * ricciTensor (sourceMetric Φ j t) q v w) (Ici 0) t := by
   have htime : t ∈ (S (φ j)).val.domain :=
     (Icc_subset_lifetimeInterval_iff (S (φ j)).val.lifetime
       (S (φ j)).val.lifetime_pos τ hτ.le).mpr
@@ -290,30 +290,30 @@ private theorem standard_closed_source_right_equation
   exact (S (φ j)).val.equation t htime _ _ _
 
 theorem standard_closed_source_ricci_converges
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ)
+    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
+    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
     (q : P.M) (v w : TangentSpace (𝓡 3) q) :
     ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k ≥ k₀,
       ∃ hq : q ∈ Φ.source (co.φ k),
         ∀ t ∈ Icc 0 τ,
-          |ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) t) ⟨q, hq⟩ v w -
+          |ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w -
             ricciTensor (co.gInf t) q v w| < ε := by
   classical
   obtain ⟨Λ, hΛ, _C, _L, _hC, _hL, hb⟩ := standard_closed_reference_bounds τ hτ hlt
-  have hbounds := hb S x P φ Φ hsrc htgt hinit
+  have hbounds := hb S x P φ Φ hsrc hinit
   have hcLow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hbound : ∀ j t, t ∈ Icc 0 τ → ∀ (y : SourceDomain Φ j)
       (z : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * P.metric.inner y.val z z ≤ (sourceMetric Φ hsrc htgt j t).inner y z z := by
+      Λ⁻¹ * P.metric.inner y.val z z ≤ (sourceMetric Φ j t).inner y z z := by
     intro j t ht y z
     exact (((hbounds.1 j).1 t ht).2 y (mem_univ y) z).1
-  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc htgt 0 τ (by
+  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc 0 τ (by
     intro a
     obtain ⟨Ca, hCa, hcov⟩ := hbounds.2.cov a
     exact ⟨Ca, hCa, fun j t ht y _ => hcov j t ht y⟩)
   obtain ⟨kg, hkg⟩ := bf.grow_cover {q} isCompact_singleton
   let gTail : ℕ → ℝ → SmoothRiemannianMetric (𝓡 3) P.M := fun k t =>
-    gSeqExt Φ P.metric bf hsrc htgt (co.φ (max k kg)) t
+    gSeqExt Φ P.metric bf hsrc (co.φ (max k kg)) t
   have hqgrow (k : ℕ) : q ∈ bf.grow (co.φ (max k kg)) :=
     hkg (co.φ (max k kg)) ((le_max_right k kg).trans (co.strictMono.id_le _)) (mem_singleton q)
   have hconv (p : ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ k₀ : ℕ, ∀ k ≥ k₀,
@@ -332,7 +332,7 @@ theorem standard_closed_source_ricci_converges
   have hlam : 0 < lam := lt_min hcLow one_pos
   have hlowSeq (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (z : TangentSpace (𝓡 3) q) :
       lam * P.metric.inner q z z ≤ (gTail k t).inner q z z :=
-    gSeqExt_lower Φ P.metric bf hsrc htgt Λ⁻¹ 0 τ hcLow hbound _ t ht q z
+    gSeqExt_lower Φ P.metric bf hsrc Λ⁻¹ 0 τ hcLow hbound _ t ht q z
   have hlowInf (t : ℝ) (ht : t ∈ Icc 0 τ) (z : TangentSpace (𝓡 3) q) :
       lam * P.metric.inner q z z ≤ (co.gInf t).inner q z z :=
     ge_of_tendsto (hinner t ht z) (Eventually.of_forall (fun k => hlowSeq k t ht z))
@@ -375,12 +375,12 @@ theorem standard_closed_source_ricci_converges
   intro t ht
   have hh := hkc k ((le_max_left kc kg).trans hk) t ht
   dsimp only [gTail] at hh
-  rw [max_eq_left hkgk, gSeqExt_ricci Φ P.metric bf hsrc htgt (co.φ k) t q hqg v w] at hh
+  rw [max_eq_left hkgk, gSeqExt_ricci Φ P.metric bf hsrc (co.φ k) t q hqg v w] at hh
   exact hh
 
 theorem standard_closed_source_first_time_jet_converges
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ)
+    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
+    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
     (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ StandardFirstTimeJet.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
@@ -394,13 +394,13 @@ theorem standard_closed_source_first_time_jet_converges
       ∃ hq : q ∈ Φ.source (co.φ k),
         ∀ t ∈ Icc 0 θ,
           HasDerivWithinAt
-            (fun s => (sourceMetric Φ hsrc htgt (co.φ k) s).inner ⟨q, hq⟩ v w)
-            (-2 * ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) t) ⟨q, hq⟩ v w) (Ici 0) t ∧
+            (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hq⟩ v w)
+            (-2 * ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w) (Ici 0) t ∧
           HasDerivWithinAt (fun s => (co.gInf s).inner q v w)
             (-2 * ricciTensor (co.gInf t) q v w) (Ici 0) t ∧
-          |ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) t) ⟨q, hq⟩ v w -
+          |ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w -
             ricciTensor (co.gInf t) q v w| < ε ∧
-          |derivWithin (fun s => (sourceMetric Φ hsrc htgt (co.φ k) s).inner ⟨q, hq⟩ v w)
+          |derivWithin (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hq⟩ v w)
               (Ici 0) t -
             derivWithin (fun s => (co.gInf s).inner q v w) (Ici 0) t| < ε := by
   have hlim (t : ℝ) (ht : t ∈ Icc 0 θ) :
@@ -411,7 +411,7 @@ theorem standard_closed_source_first_time_jet_converges
       exact hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
     · exact (hpde t ⟨hpos, ht.2.trans_lt hθτ⟩ q v w).hasDerivWithinAt
   intro ε hε
-  obtain ⟨k₀, hk₀⟩ := standard_closed_source_ricci_converges Φ hsrc htgt hinit bf co q v w
+  obtain ⟨k₀, hk₀⟩ := standard_closed_source_ricci_converges Φ hsrc hinit bf co q v w
     (ε / 2) (by positivity)
   refine ⟨k₀, ?_⟩
   intro k hk
@@ -419,7 +419,7 @@ theorem standard_closed_source_first_time_jet_converges
   refine ⟨hq, ?_⟩
   intro t ht
   have htτ : t ∈ Icc 0 τ := ⟨ht.1, ht.2.trans hθτ.le⟩
-  have hdsrc := standard_closed_source_right_equation Φ hsrc htgt (co.φ k) t htτ ⟨q, hq⟩ v w
+  have hdsrc := standard_closed_source_right_equation Φ (co.φ k) t htτ ⟨q, hq⟩ v w
   have hdlim := hlim t ht
   have herr := hRic t htτ
   refine ⟨hdsrc, hdlim, herr.trans (by linarith), ?_⟩
@@ -472,13 +472,13 @@ private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 
 theorem standard_closed_source_limit_ricci_lipschitz
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ) :
+    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
+    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ) :
     ∃ L : ℝ, 0 ≤ L ∧
       (∀ j : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
         ∀ (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q),
-          |ricciTensor (sourceMetric Φ hsrc htgt j s) q v w -
-              ricciTensor (sourceMetric Φ hsrc htgt j t) q v w| ≤
+          |ricciTensor (sourceMetric Φ j s) q v w -
+              ricciTensor (sourceMetric Φ j t) q v w| ≤
             L * Real.sqrt (P.metric.inner q.val v v) *
               Real.sqrt (P.metric.inner q.val w w) * |s - t|) ∧
       (∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
@@ -487,16 +487,16 @@ theorem standard_closed_source_limit_ricci_lipschitz
             L * Real.sqrt (P.metric.inner q v v) *
               Real.sqrt (P.metric.inner q w w) * |s - t|) := by
   obtain ⟨L, hL, hfamily⟩ := standard_closed_source_ricci_lipschitz τ hτ hlt
-  have hsource := hfamily S x P φ Φ hsrc htgt hinit
+  have hsource := hfamily S x P φ Φ hsrc hinit
   refine ⟨L, hL, hsource, ?_⟩
   intro s hs t ht q v w
   apply le_of_forall_pos_le_add
   intro ε hε
-  obtain ⟨k, hk⟩ := standard_closed_source_ricci_converges Φ hsrc htgt hinit bf co q v w
+  obtain ⟨k, hk⟩ := standard_closed_source_ricci_converges Φ hsrc hinit bf co q v w
     (ε / 2) (by positivity)
   obtain ⟨hq, herror⟩ := hk k le_rfl
-  let us : ℝ := ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) s) ⟨q, hq⟩ v w
-  let ut : ℝ := ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) t) ⟨q, hq⟩ v w
+  let us : ℝ := ricciTensor (sourceMetric Φ (co.φ k) s) ⟨q, hq⟩ v w
+  let ut : ℝ := ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w
   let vs : ℝ := ricciTensor (co.gInf s) q v w
   let vt : ℝ := ricciTensor (co.gInf t) q v w
   have hsClose : |us - vs| < ε / 2 := herror s hs
@@ -565,8 +565,8 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
 private theorem source_right_equation
     (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q) :
-    HasDerivWithinAt (fun s => (sourceMetric Φ hsrc htgt j s).inner q v w)
-      (-2 * ricciTensor (sourceMetric Φ hsrc htgt j t) q v w) (Ici 0) t := by
+    HasDerivWithinAt (fun s => (sourceMetric Φ j s).inner q v w)
+      (-2 * ricciTensor (sourceMetric Φ j t) q v w) (Ici 0) t := by
   have htime : t ∈ (S (φ j)).val.domain :=
     (Icc_subset_lifetimeInterval_iff (S (φ j)).val.lifetime
       (S (φ j)).val.lifetime_pos τ hτ.le).mpr
@@ -591,19 +591,19 @@ private theorem value_error_of_canonical_sup
         (I := 𝓡 3) K 0 t < η)
     (q : P.M) (hq : q ∈ K) (v w : TangentSpace (𝓡 3) q)
     (hv : P.metric.inner q v v ≤ 1) (hw : P.metric.inner q w w ≤ 1) :
-    |(sourceMetric Φ hsrc htgt j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w| ≤ η := by
+    |(sourceMetric Φ j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w| ≤ η := by
   let qs : SourceDomain Φ j := ⟨q, hKsrc hq⟩
   have hcompact : IsCompact (sourceCompactSet Φ j K) :=
     sourceCompactSet_isCompact Φ j hK hKsrc
   have hqs : qs ∈ sourceCompactSet Φ j K := hq
   have hs : metricDerivNormSupOn (sourceCompactSet Φ j K) 0
-      (sourceMetric Φ hsrc htgt j t) (sourceMetricRestriction Φ (g t) j)
+      (sourceMetric Φ j t) (sourceMetricRestriction Φ (g t) j)
         (sourceMetricRestriction Φ P.metric j) < η := by
     exact herr
   have hn := (derivNorm_le_sup hcompact (le_refl 0)
-    (sourceMetric Φ hsrc htgt j t) (sourceMetricRestriction Φ (g t) j)
+    (sourceMetric Φ j t) (sourceMetricRestriction Φ (g t) j)
       (sourceMetricRestriction Φ P.metric j) hqs).trans_lt hs
-  have hpair := metricDifference_abs_le (sourceMetric Φ hsrc htgt j t)
+  have hpair := metricDifference_abs_le (sourceMetric Φ j t)
     (sourceMetricRestriction Φ (g t) j) (sourceMetricRestriction Φ P.metric j) qs v w
   have hres : (sourceMetricRestriction Φ (g t) j).inner qs v w = (g t).inner q v w := rfl
   rw [hres] at hpair
@@ -616,8 +616,8 @@ private theorem value_error_of_canonical_sup
   have hfactor : Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs v v) *
       Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs w w) ≤ 1 := by
     simpa only [one_mul] using mul_le_mul hsv hsw (Real.sqrt_nonneg _) zero_le_one
-  calc |(sourceMetric Φ hsrc htgt j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w|
-      ≤ metricDerivNorm 0 (sourceMetric Φ hsrc htgt j t) (sourceMetricRestriction Φ (g t) j)
+  calc |(sourceMetric Φ j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w|
+      ≤ metricDerivNorm 0 (sourceMetric Φ j t) (sourceMetricRestriction Φ (g t) j)
           (sourceMetricRestriction Φ P.metric j) qs *
             Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs v v) *
               Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs w w) := hpair
@@ -630,8 +630,8 @@ private theorem value_error_of_canonical_sup
     _ = η := by ring
 
 theorem standard_closed_source_first_time_jet_converges_on_compacts
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ)
+    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
+    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
     (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ StandardCompactFirstTimeJet.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
@@ -646,17 +646,17 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
           P.metric.inner q v v ≤ 1 → P.metric.inner q w w ≤ 1 →
           ∀ t ∈ Icc 0 θ,
             HasDerivWithinAt
-              (fun s => (sourceMetric Φ hsrc htgt (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
-              (-2 * ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) t) ⟨q, hKsrc hq⟩ v w)
+              (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
+              (-2 * ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hKsrc hq⟩ v w)
               (Ici 0) t ∧
             HasDerivWithinAt (fun s => (co.gInf s).inner q v w)
               (-2 * ricciTensor (co.gInf t) q v w) (Ici 0) t ∧
             |derivWithin
-                (fun s => (sourceMetric Φ hsrc htgt (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
+                (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
                 (Ici 0) t -
               derivWithin (fun s => (co.gInf s).inner q v w) (Ici 0) t| < ε := by
   obtain ⟨L, hL, hsource, hlimit⟩ :=
-    standard_closed_source_limit_ricci_lipschitz Φ hsrc htgt hinit bf co
+    standard_closed_source_limit_ricci_lipschitz Φ hsrc hinit bf co
   let M : ℝ := 2 * L
   have hM : 0 ≤ M := mul_nonneg (by norm_num) hL
   intro ε hε
@@ -670,7 +670,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
     nlinarith
   let η : ℝ := ε * h / 8
   have hη : 0 < η := by positivity
-  obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ P.metric bf hsrc htgt
+  obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ P.metric bf hsrc
     0 τ co co.gInf (fun _ _ => rfl) K hK 0 η hη
   obtain ⟨kg, hkg⟩ := bf.grow_cover K hK
   refine ⟨max kc kg, ?_⟩
@@ -682,12 +682,12 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
   refine ⟨hKsrc, ?_⟩
   intro q hq v w hv hw
   let qs : SourceDomain Φ (co.φ k) := ⟨q, hKsrc hq⟩
-  let f : ℝ → ℝ := fun r => (sourceMetric Φ hsrc htgt (co.φ k) r).inner qs v w
-  let f' : ℝ → ℝ := fun r => -2 * ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) r) qs v w
+  let f : ℝ → ℝ := fun r => (sourceMetric Φ (co.φ k) r).inner qs v w
+  let f' : ℝ → ℝ := fun r => -2 * ricciTensor (sourceMetric Φ (co.φ k) r) qs v w
   let g : ℝ → ℝ := fun r => (co.gInf r).inner q v w
   let g' : ℝ → ℝ := fun r => -2 * ricciTensor (co.gInf r) q v w
   have hfdAll (r : ℝ) (hr : r ∈ Icc 0 τ) : HasDerivWithinAt f (f' r) (Ici 0) r :=
-    source_right_equation Φ hsrc htgt (co.φ k) r hr qs v w
+    source_right_equation Φ (co.φ k) r hr qs v w
   have hfc : ContinuousOn f (Icc 0 τ) := fun r hr =>
     (hfdAll r hr).continuousWithinAt.mono Icc_subset_Ici_self
   have hfd : ∀ r ∈ Ico 0 τ, HasDerivWithinAt f (f' r) (Ici 0) r :=
@@ -714,8 +714,8 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
       |f' s - f' t| ≤ M * |s - t| := by
     have hr := (hsource (co.φ k) s hs t ht qs v w).trans (hunit |s - t| (abs_nonneg _))
     have hh2 := mul_le_mul_of_nonneg_left hr (by norm_num : (0 : ℝ) ≤ 2)
-    change |-2 * ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) s) qs v w -
-      (-2 * ricciTensor (sourceMetric Φ hsrc htgt (co.φ k) t) qs v w)| ≤ _
+    change |-2 * ricciTensor (sourceMetric Φ (co.φ k) s) qs v w -
+      (-2 * ricciTensor (sourceMetric Φ (co.φ k) t) qs v w)| ≤ _
     rw [← mul_sub, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
     simpa only [M, mul_assoc] using hh2
   have hgl (s : ℝ) (hs : s ∈ Icc 0 τ) (t : ℝ) (ht : t ∈ Icc 0 τ) :
@@ -726,7 +726,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
     rw [← mul_sub, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
     simpa only [M, mul_assoc] using hh2
   have hval (r : ℝ) (hr : r ∈ Icc 0 τ) : |f r - g r| ≤ η :=
-    value_error_of_canonical_sup Φ hsrc htgt (co.φ k) K hK hKsrc co.gInf r η hη.le
+    value_error_of_canonical_sup Φ hsrc (co.φ k) K hK hKsrc co.gInf r η hη.le
       (hkc k hkconv r hr) q hq v w hv hw
   intro t ht
   have hforward : t + h ≤ τ := by linarith [ht.2]

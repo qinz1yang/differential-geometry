@@ -79,7 +79,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_add_left {x : M}
     (A : Tensor04At (I := I) (M := M) x)
     (x₁ x₂ y z w : TangentSpace I x) :
@@ -95,7 +95,7 @@ private theorem tensor04StandardAt_add_left {x : M}
   rw [hupdate (x₁ + x₂), hupdate x₁, hupdate x₂] at h
   exact h
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_smul_left {x : M}
     (A : Tensor04At (I := I) (M := M) x)
     (a : Real) (v y z w : TangentSpace I x) :
@@ -128,7 +128,7 @@ noncomputable def algebraicCurvatureTensorSubmodule (x : M) :
     change IsAlgCurvForm (fun x y z w => c * tensor04StandardAt A x y z w)
     exact hA.smul c
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 @[simp]
 theorem mem_algebraicCurvatureTensorSubmodule {x : M}
     {A : Tensor04At (I := I) (M := M) x} :
@@ -136,7 +136,7 @@ theorem mem_algebraicCurvatureTensorSubmodule {x : M}
       IsAlgCurvForm (tensor04StandardAt (I := I) (M := M) A) :=
   Iff.rfl
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem mem_algebraicCurvatureTensorSubmodule_iff_algebraicCurvatureSubmodule
     {x : M} (A : Tensor04At (I := I) (M := M) x) :
     A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x ↔
@@ -154,7 +154,7 @@ private theorem mem_algebraicCurvatureTensorSubmodule_iff_algebraicCurvatureSubm
     fin_cases i <;> simp [vec4]
   rw [h]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem mem_algebraicCurvatureTensorSubmodule_iff_symmetries {x : M}
     {A : Tensor04At (I := I) (M := M) x} :
     A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x ↔
@@ -181,7 +181,7 @@ theorem mem_algebraicCurvatureTensorSubmodule_iff_symmetries {x : M}
         anti_last := hLast
         bianchi := hBianchi }
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem tensor04StandardAt_compContinuousLinearMap
     {x : M} (A : Tensor04At (I := I) (M := M) x)
     (L : TangentSpace I x →L[Real] TangentSpace I x)
@@ -197,7 +197,7 @@ theorem tensor04StandardAt_compContinuousLinearMap
   funext i
   fin_cases i <;> simp [vec4]
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem compContinuousLinearMap_mem_algebraicCurvatureTensorSubmodule
     {x : M} (L : TangentSpace I x →L[Real] TangentSpace I x)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -224,7 +224,7 @@ theorem compContinuousLinearMap_mem_algebraicCurvatureTensorSubmodule
   · exact fun X Y Z W => hA.anti_last _ _ _ _
   · exact fun X Y Z W => hA.bianchi _ _ _ _
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem tensor04StandardAt_pair_swap_of_mem_algebraicCurvatureTensorSubmodule
     {x : M} {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)

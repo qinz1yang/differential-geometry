@@ -39,7 +39,7 @@ theorem continuousOn_chartDensity_gSeqExt [I.Boundaryless]
     let : IsManifold I ∞ P.M := P.smooth
     let : SigmaCompactSpace P.M := P.sigmaCompact
     ContinuousOn
-      (fun q : ℝ × E => chartDensity (gSeqExt (I := I) Φ R bf hsrc htgt k q.1)
+      (fun q : ℝ × E => chartDensity (gSeqExt (I := I) Φ R bf hsrc k q.1)
         alpha ((extChartAt I alpha).symm q.2))
       (X.D.carrier ×ˢ K) := by
   let : TopologicalSpace P.M := P.topology
@@ -49,7 +49,7 @@ theorem continuousOn_chartDensity_gSeqExt [I.Boundaryless]
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let G : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrict X.D
+      (fun t => gSeqExt (I := I) Φ R bf hsrc k t)).restrict X.D
   have hGram : ContinuousOn (chartGramOp G alpha) (X.D.carrier ×ˢ K) :=
     continuousOn_chartGramOp_gSeqExt Φ R bf hsrc htgt k alpha hKchart
   have hdet : Continuous (fun A : E →L[ℝ] E =>
@@ -73,7 +73,7 @@ theorem FlowMetricConvergenceData.continuousOn_chartDensity [I.Boundaryless]
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -117,7 +117,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_chartDensity_prod [I.Bounda
       let : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -130,7 +130,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_chartDensity_prod [I.Bounda
     let : SigmaCompactSpace P.M := P.sigmaCompact
     TendstoUniformlyOn
       (fun k (q : ℝ × E) =>
-        chartDensity (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) q.1)
+        chartDensity (gSeqExt (I := I) Φ R bf hsrc (co.φ k) q.1)
           alpha ((extChartAt I alpha).symm q.2))
       (fun q => chartDensity (co.gInf q.1) alpha ((extChartAt I alpha).symm q.2))
       atTop (Icc beta psi ×ˢ K) := by

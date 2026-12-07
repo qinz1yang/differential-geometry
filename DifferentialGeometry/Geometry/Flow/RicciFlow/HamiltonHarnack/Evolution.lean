@@ -6227,7 +6227,7 @@ noncomputable def oneTimeUhlenbeckVector
   X + (s - t) • ricciEndAt (I := I) g
     (metricRicci (I := I) (M := M) g x) X
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor02At_apply_affine_slots {x : M}
     (T : Tensor02At (I := I) (M := M) x)
     (A B RA RB : TangentSpace I x) (r : Real) :
@@ -6265,7 +6265,7 @@ private theorem tensor02At_apply_affine_slots {x : M}
       hsecond (A + r • RA) B RB
     _ = _ := by rw [hfirst A RA B, hfirst A RA RB]; ring
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor02At_hasDerivWithinAt_affine_slots
     {x : M} {D : Set Real} {t : Real}
     (T : Real -> Tensor02At (I := I) (M := M) x)
@@ -6315,7 +6315,7 @@ private theorem tensor02At_hasDerivWithinAt_affine_slots
     rfl
   · rfl
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor04At_apply_affine_slots {x : M}
     (T : Tensor04At (I := I) (M := M) x)
     (A B C D RA RB RC RD : TangentSpace I x) (r : Real) :
@@ -6396,7 +6396,7 @@ private theorem tensor04At_apply_affine_slots {x : M}
     hfirstTwo A RA B RB C RD, hfirstTwo A RA B RB RC RD]
   ring
 
-omit [FiniteDimensional Real E] in
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor04At_hasDerivWithinAt_affine_slots
     {x : M} {Dset : Set Real} {t : Real}
     (T : Real -> Tensor04At (I := I) (M := M) x)

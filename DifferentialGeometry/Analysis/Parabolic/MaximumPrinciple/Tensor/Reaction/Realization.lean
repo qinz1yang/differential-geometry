@@ -99,7 +99,7 @@ def tensor02OfRawAt
     Tensor02At (I := I) (M := M) x :=
   (rawCurriedCLM (I := I) (M := M) A hA).uncurryLeft
 
-omit [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor02OfRawAt_realizes
     (A : RawTwoTensorField (I := I) (M := M)) (x : M)
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x) :
@@ -108,7 +108,7 @@ theorem tensor02OfRawAt_realizes
   intro v w
   rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor02_realizes_ext
     {A : RawTwoTensorField (I := I) (M := M)} {x : M}
     {T U : Tensor02At (I := I) (M := M) x}

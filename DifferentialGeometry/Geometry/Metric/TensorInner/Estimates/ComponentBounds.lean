@@ -244,7 +244,7 @@ theorem cotangentSharp_eq_sum_orthonormal_basis
   · intro j _ hj; rw [hoff i j (fun h => hj h.symm), zero_mul]
   · intro h; exact absurd (Finset.mem_univ i) h
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem tensor0S_snoc_sum_last
     {n r : ℕ} {x : M}
     (T : Tensor0SSpace (r + 1) I x)
@@ -279,7 +279,7 @@ theorem tensor0S_snoc_sum_last
 
 section
 variable [IsManifold I 1 M]
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem tensor0S_vec5_sum_last
     {n : ℕ} {x : M}
     (T : Tensor0SSpace 5 I x)
@@ -307,7 +307,7 @@ theorem tensor0S_vec5_sum_last
   rw [T.map_update_smul, ← hupd]
   simp [smul_eq_mul]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem tensor0S_vec4_sum_last
     {n : ℕ} {x : M}
     (T : Tensor0SSpace 4 I x)
@@ -383,7 +383,7 @@ theorem abs_tensor_sharp_last_le
 
 section
 variable [IsManifold I 1 M]
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem sum_sq_update_le_compNormSqMulti {n r : ℕ}
     {x : M}
     (T : Tensor0SSpace r I x)

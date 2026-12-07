@@ -62,7 +62,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -111,7 +111,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
   let d := fun k z => (fderiv ℝ (f k) z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let d₀ := fun z => (fderiv ℝ f₀ z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let Q := fun k z => chartGradientBilin
-    (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+    (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
       ((extChartAt I x).symm z.1) (d k z) (d k z)
   let Q₀ := fun z => chartGradientBilin (co.gInf (1 - z.2)) x
     ((extChartAt I x).symm z.1) (d₀ z) (d₀ z)
@@ -136,17 +136,17 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
       exact mul_ne_zero (by norm_num) (ha'pos.trans_le hz.2.1).ne')
   have hlinear : Tendsto (fun k => ∫ z in C, dψ z * f k z ∂ν) atTop
       (𝓝 (∫ z in C, dψ z * f₀ z ∂ν)) :=
-    tendsto_integral_poleEndpoint_redLength_chart
+    tendsto_integral_poleEndpoint_redLength_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha'pos hbase
       rho hrho ell hconv' x hK hKt hKJ dψ hdψ
   have hzero : Tendsto (fun k => ∫ z in C, V z * f k z ∂ν) atTop
       (𝓝 (∫ z in C, V z * f₀ z ∂ν)) :=
-    tendsto_integral_poleEndpoint_redLength_chart
+    tendsto_integral_poleEndpoint_redLength_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha'pos hbase
       rho hrho ell hconv' x hK hKt hKJ V hV
   have hscalar : Tendsto (fun k => ∫ z in C, ψ z * S k z ∂ν) atTop
       (𝓝 (∫ z in C, ψ z * S₀ z ∂ν)) :=
-    tendsto_integral_poleEndpoint_scalar_chart
+    tendsto_integral_poleEndpoint_scalar_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha' rho hrho x hK hKt ψ hψon
   have henergy : Tendsto (fun k => ∫ z in C, ψ z * Q k z ∂ν) atTop
       (𝓝 (∫ z in C, ψ z * Q₀ z ∂ν)) := by
@@ -165,7 +165,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     filter_upwards [hc] with k hk
     exact (hψon.mul hk).integrableOn_compact (hK.prod isCompact_Icc)
   have henergyInt : ∀ᶠ k in atTop, IntegrableOn (fun z => ψ z * Q k z) C ν := by
-    have hi := eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic
+    have hi := eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c') ha' hbase
       rho hrho x hW hK hKW hWt hWJ ν ψ hψon
     simpa only [smul_apply, smul_eq_mul] using hi
@@ -173,7 +173,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     intro z hz
     obtain ⟨hzK, hzT⟩ := hψC hz
     exact ⟨hKW hzK, haa.trans_le hzT.1, hzT.2.trans_lt hcc⟩
-  have hhj := hrho.eventually (eventually_poleEndpoint_redLength_weak_hamilton_jacobi
+  have hhj := hrho.eventually (eventually_poleEndpoint_redLength_weak_hamilton_jacobi (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c) ha.le hbase
     x hW hWt hWJ ψ hψ hψc hψW)
   have hid : ∀ᶠ k in atTop,

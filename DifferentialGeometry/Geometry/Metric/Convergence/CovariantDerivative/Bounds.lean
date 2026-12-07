@@ -1912,7 +1912,7 @@ theorem normSqRS_one_two_eq_componentL2Sq3
   rw [DifferentialGeometry.Geometry.Connection.componentL2Sq3_eq_sum_upper_first]
   simp only [Tensor0SBundle.componentRSField_apply, Tensor0SBundle.componentRS_apply]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M] in
 theorem applyCons3
     {Idx : Type*}
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

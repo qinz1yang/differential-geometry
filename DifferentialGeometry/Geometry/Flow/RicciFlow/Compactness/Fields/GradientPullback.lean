@@ -29,37 +29,37 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem normGradSqFun_gSeqExt_of_chi_eq_one
     (Phi : PointedCGHMaps X P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (k : ℕ) (t : ℝ) (x : P.M) (hx : x ∈ Phi.source k) (hchi : bf.chi k x = 1)
     {f : (X.term (phi k)).M → ℝ}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Phi.map k x)) :
-    normGradSqFun (gSeqExt Phi R bf hsrc htgt k t) (f ∘ Phi.map k) x =
+    normGradSqFun (gSeqExt Phi R bf hsrc k t) (f ∘ Phi.map k) x =
       normGradSqFun ((X.term (phi k)).S.base.metric t) f (Phi.map k x) := by
   have hPhi := (Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ hx
   apply normGradSqFun_comp_of_pullback_inner
-    (gSeqExt Phi R bf hsrc htgt k t) ((X.term (phi k)).S.base.metric t)
+    (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.base.metric t)
     (hPhi.mdifferentiableAt (by simp)) _
     (hPhi.mfderivToContinuousLinearEquiv (by simp)).surjective hf
   intro v w
-  have heq := gSeqExt_inner_of_mem Phi R bf hsrc htgt k t x hx v w
+  have heq := gSeqExt_inner_of_mem Phi R bf hsrc k t x hx v w
   rw [hchi, one_smul, sub_self, zero_smul, add_zero] at heq
   exact heq.trans
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
-      Phi hsrc htgt k t x hx v w)
+      Phi hsrc k t x hx v w)
 
 theorem eventually_normGradSqFun_gSeqExt_eq_on_compact
     (Phi : PointedCGHMaps X P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop, ∀ t : ℝ, ∀ x ∈ K, ∀ f : (X.term (phi k)).M → ℝ,
       MDifferentiableAt I 𝓘(ℝ, ℝ) f (Phi.map k x) →
-      normGradSqFun (gSeqExt Phi R bf hsrc htgt k t) (f ∘ Phi.map k) x =
+      normGradSqFun (gSeqExt Phi R bf hsrc k t) (f ∘ Phi.map k) x =
         normGradSqFun ((X.term (phi k)).S.base.metric t) f (Phi.map k x) := by
   obtain ⟨N, hN⟩ := bf.grow_cover K hK
   filter_upwards [eventually_ge_atTop N] with k hk
   intro t x hx f hf
   obtain ⟨W, _hW, hgrow, hchi⟩ := bf.chi_one k
-  exact normGradSqFun_gSeqExt_of_chi_eq_one Phi R bf hsrc htgt k t x
+  exact normGradSqFun_gSeqExt_of_chi_eq_one Phi R bf hsrc k t x
     (bf.grow_subset k (hN k hk hx)) (hchi x (hgrow (hN k hk hx))) hf
 
 end DifferentialGeometry.CheegerGromovCompactness

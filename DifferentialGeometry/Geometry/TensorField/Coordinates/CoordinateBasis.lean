@@ -139,7 +139,7 @@ def component0S
     (A : Tensor0SSpace s I x) (slots : Fin s -> Idx) : 𝕜 :=
   A (fun a => basis (slots a))
 
-omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 @[simp]
 theorem component0S_apply
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
@@ -147,7 +147,7 @@ theorem component0S_apply
     component0S (I := I) basis A slots = A (fun a => basis (slots a)) :=
   rfl
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem component0S_congr_slots
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
     (A : Tensor0SSpace s I x) {slots slots' : Fin s -> Idx}
@@ -155,7 +155,7 @@ theorem component0S_congr_slots
     component0S (I := I) basis A slots = component0S (I := I) basis A slots' := by
   rw [h]
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I 1 M] in
 @[simp]
 theorem tensor0SBasis_repr
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
@@ -170,7 +170,7 @@ def coordMap0S
     Tensor0SSpace s I x →ₗ[𝕜] ((Fin s -> Idx) -> 𝕜) :=
   ((tensor0SBasis (I := I) basis s).equivFun).toLinearMap
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I 1 M] in
 @[simp]
 theorem coordMap0S_apply
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
@@ -187,7 +187,7 @@ def coordEquiv0S
     Tensor0SSpace s I x ≃ₗ[𝕜] ((Fin s -> Idx) -> 𝕜) :=
   (tensor0SBasis (I := I) basis s).equivFun
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I 1 M] in
 @[simp]
 theorem coordEquiv0S_apply
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
@@ -199,7 +199,7 @@ theorem coordEquiv0S_apply
     component0S (I := I) basis A slots
   exact tensor0SBasis_repr (I := I) basis A slots
 
-omit [Fintype Idx] [DecidableEq Idx] in
+omit [Fintype Idx] [DecidableEq Idx] [IsManifold I 1 M] in
 theorem ext0S_basis [Finite Idx]
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
     {A B : Tensor0SSpace s I x}
@@ -212,6 +212,7 @@ theorem ext0S_basis [Finite Idx]
   ext slots
   simpa using h slots
 
+omit [IsManifold I 1 M] in
 theorem basisTensor0S_component
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
     (slots slots' : Fin s -> Idx) :

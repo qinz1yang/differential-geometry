@@ -692,19 +692,19 @@ private theorem compact_core_limit_rm_bound
       Real.sqrt (normSq0S ((Z j).base.metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
     let Φ := compactCorePointedMaps g north Z hZ
     let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
-    let htgt := compactCorePointedMaps_targetSigma g north Z hZ
-    ∀ (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ g bf hsrc htgt 0 τ),
+    ∀ (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ g bf hsrc 0 τ),
       (∀ stage t, t ∈ Icc 0 τ →
         letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
         letI : ChartedSpace StandardTerminalCoreLimits.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
         letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
         ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
-          Λ⁻¹ * g.inner y.val v v ≤ (sourceMetric Φ hsrc htgt stage t).inner y v v) →
+          Λ⁻¹ * g.inner y.val v v ≤ (sourceMetric Φ stage t).inner y v v) →
       (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-        metricCovDerivNorm q (gSeqExt Φ g bf hsrc htgt stage t) g x ≤ Cq) →
+        metricCovDerivNorm q (gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) →
       ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.E3,
         Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B := by
-  intro Φ hsrc htgt bf co hbound hcovTail t ht x
+  intro Φ hsrc bf co hbound hcovTail t ht x
+  have htgt : TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
   have hRicSeq := fun j => ricci_bound_of_mixed_zero τ hτ (Z j) B (hRm j)
   have hlow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hconv := co.ricNorm_convergence_at Φ g bf hsrc htgt 0 τ Λ⁻¹ hlow hbound hcovTail ht x
@@ -735,18 +735,17 @@ private theorem exists_compact_core_reference_limit
       Real.sqrt (normSq0S ((Z j).base.metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
     let Φ := compactCorePointedMaps g north Z hZ
     let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
-    let htgt := compactCorePointedMaps_targetSigma g north Z hZ
     ∃ bf : BumpFamily Φ,
-    ∃ co : FlowMetricConvergenceData Φ g bf hsrc htgt 0 τ,
+    ∃ co : FlowMetricConvergenceData Φ g bf hsrc 0 τ,
       (∀ stage t, t ∈ Icc 0 τ →
         letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
         letI : ChartedSpace StandardTerminalCoreLimits.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
         letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
         ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
           Λ⁻¹ * g.inner y.val v v ≤
-            (sourceMetric Φ hsrc htgt stage t).inner y v v) ∧
+            (sourceMetric Φ stage t).inner y v v) ∧
       (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-        metricCovDerivNorm q (gSeqExt Φ g bf hsrc htgt stage t) g x ≤ Cq) ∧
+        metricCovDerivNorm q (gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) ∧
       co.gInf 0 = g ∧
       (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
       (∀ (r : ℕ) (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
@@ -765,7 +764,8 @@ private theorem exists_compact_core_reference_limit
           metricDerivNorm a (co.gInf s) (co.gInf t) g x ≤ Lp * |s - t|) ∧
       ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.E3,
         Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B := by
-  intro Φ hsrc htgt
+  intro Φ hsrc
+  have htgt : TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
   have hi := compactCorePointedMaps_initial g north Z hZ hzero
   obtain ⟨hesrc, hbounds⟩ :=
     compactCorePointedMaps_reference_bounds g north Z hZ hzero τ Λ C L hC hL he hc hl
@@ -895,18 +895,17 @@ theorem standard_uniform_terminal_core_limits :
                   ((Z stage).base.metric 0) x ≤ LZ N * |s - t|) ∧
               let Φ := compactCorePointedMaps (G T) north Z hZ
               let hsrc := compactCorePointedMaps_sourceSigma (G T) north Z hZ
-              let htgt := compactCorePointedMaps_targetSigma (G T) north Z hZ
               ∃ bf : BumpFamily Φ,
-              ∃ co : FlowMetricConvergenceData Φ (G T) bf hsrc htgt 0 τ,
+              ∃ co : FlowMetricConvergenceData Φ (G T) bf hsrc 0 τ,
                 (∀ stage t, t ∈ Icc 0 τ →
                   letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
                   letI : ChartedSpace StandardTerminalCoreLimits.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
                   letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
                   ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
                     ΛZ⁻¹ * (G T).inner y.val v v ≤
-                      (sourceMetric Φ hsrc htgt stage t).inner y v v) ∧
+                      (sourceMetric Φ stage t).inner y v v) ∧
                 (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-                  metricCovDerivNorm q (gSeqExt Φ (G T) bf hsrc htgt stage t) (G T) x ≤ Cq) ∧
+                  metricCovDerivNorm q (gSeqExt Φ (G T) bf hsrc stage t) (G T) x ≤ Cq) ∧
                 co.gInf 0 = G T ∧
                 (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
                 (∀ (r : ℕ) (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),

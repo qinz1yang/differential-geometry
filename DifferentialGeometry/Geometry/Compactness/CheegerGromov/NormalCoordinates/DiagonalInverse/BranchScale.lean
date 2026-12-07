@@ -46,7 +46,6 @@ theorem normal_branch_scale_lt
 def HasControlledNormalBranch
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) Y)
-    (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) (q : NNReal) (δ ρ : Real) : Prop := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
@@ -55,7 +54,6 @@ def HasControlledNormalBranch
     (I := I) (M := Y.M) (n := ∞) (by decide)
   letI : SigmaCompactSpace Y.M := Y.sigmaCompact
   letI : T2Space Y.M := Y.t2
-  letI : ConnectedSpace Y.M := hconn
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   letI : TopologicalSpace.MetrizableSpace Y.M :=
     Manifold.metrizableSpace I Y.M
@@ -70,26 +68,26 @@ def HasControlledNormalBranch
   letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
   exact ∃ hq : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e
+      ∃ he : IsNormalDiag (I := I) Y hcomplete x q δ e
           (c := c2RadiusNormalBallChart (I := I) Y x),
         NormalDiagFence (I := I) Y x q e
           (c := c2RadiusNormalBallChart (I := I) Y x) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) ρ,
           normalPair (I := I) Y x w ∈
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).dom) ∧
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) δ,
           normalPair (I := I) Y x w ∈
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).dom) ∧
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom) ∧
         normalTanHome (I := I) Y x '' Metric.ball (0 : E × E) q =
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).hom.source ∧
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).hom.source ∧
         normalPairHome (I := I) Y x '' e.target =
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).dom ∧
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom ∧
         (∀ w ∈ e.target,
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).inv
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).inv
               (normalPair (I := I) Y x w) =
             normalTangent (I := I) Y x (e.symm w)) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) δ,
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).inv
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).inv
               (normalPair (I := I) Y x w) =
             normalTangent (I := I) Y x (e.symm w)) ∧
         ∃ η : NNReal, η < 1 / 24 ∧
@@ -103,11 +101,10 @@ namespace HasControlledNormalBranch
 theorem mono
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) Y)
-    (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {δ ρ ρ' : Real}
-    (h : HasControlledNormalBranch (I := I) Y hcomplete hconn x q δ ρ)
+    (h : HasControlledNormalBranch (I := I) Y hcomplete x q δ ρ)
     (hρ : ρ' ≤ ρ) :
-    HasControlledNormalBranch (I := I) Y hcomplete hconn x q δ ρ' := by
+    HasControlledNormalBranch (I := I) Y hcomplete x q δ ρ' := by
   dsimp only [HasControlledNormalBranch] at h ⊢
   rcases h with ⟨hq, e, he, hfence, hclosed, hδdom, htransport⟩
   refine ⟨hq, e, he, hfence, ?_, hδdom, htransport⟩
@@ -119,8 +116,8 @@ theorem toDom
     (hcomplete : MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (x : Y.M) {q : NNReal} {δ ρ : Real}
-    (h : HasControlledNormalBranch (I := I) Y hcomplete hconn x q δ ρ) :
-    HasNormalBranchDom (I := I) Y hcomplete hconn x q δ ρ := by
+    (h : HasControlledNormalBranch (I := I) Y hcomplete x q δ ρ) :
+    HasNormalBranchDom (I := I) Y hcomplete x q δ ρ := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -143,26 +140,26 @@ theorem toDom
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
   change ∃ hq : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) Y hcomplete hconn x q δ e
+      ∃ he : IsNormalDiag (I := I) Y hcomplete x q δ e
           (c := c2RadiusNormalBallChart (I := I) Y x),
         NormalDiagFence (I := I) Y x q e
           (c := c2RadiusNormalBallChart (I := I) Y x) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) ρ,
           normalPair (I := I) Y x w ∈
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).dom) ∧
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) δ,
           normalPair (I := I) Y x w ∈
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).dom) ∧
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom) ∧
         normalTanHome (I := I) Y x '' Metric.ball (0 : E × E) q =
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).hom.source ∧
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).hom.source ∧
         normalPairHome (I := I) Y x '' e.target =
-            (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).dom ∧
+            (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).dom ∧
         (∀ w ∈ e.target,
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).inv
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).inv
               (normalPair (I := I) Y x w) =
             normalTangent (I := I) Y x (e.symm w)) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) δ,
-          (IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he).inv
+          (IsNormalDiag.toBranch (I := I) Y hcomplete x hq he).inv
               (normalPair (I := I) Y x w) =
             normalTangent (I := I) Y x (e.symm w)) ∧
         ∃ η : NNReal, η < 1 / 24 ∧
@@ -204,7 +201,7 @@ theorem exists_normal_branch_control_scales
           ∀ k (x : (X.obj k).M),
             hd.dist k x (X.obj k).basepoint ≤ R →
             HasControlledNormalBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x q δ (aρ * hd.mu R) := by
+              x q δ (aρ * hd.mu R) := by
   obtain ⟨aq, aδ, haq, haδ, hscale⟩ := h.exists_phase_scale
   let aρ : Real := min aδ (aq / 2)
   have haρ : 0 < aρ := by
@@ -282,7 +279,7 @@ theorem exists_normal_branch_control_scales
   have hclosed : ∀ w ∈ Metric.closedBall (0 : E × E) (aρ * hd.mu R),
       normalPair (I := I) (X.obj k) x w ∈
         (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-          (hconn k) x hq he).dom := by
+          x hq he).dom := by
     intro w hw
     exact IsNormalDiag.pair_mem_of_closed (I := I) (X.obj k)
       (hcomplete.complete k) (hconn k) x hq he hw hqExp hρδ hρExp
@@ -303,43 +300,43 @@ theorem exists_normal_branch_control_scales
   have hδdom : ∀ w ∈ Metric.closedBall (0 : E × E) δ,
       normalPair (I := I) (X.obj k) x w ∈
         (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-          (hconn k) x hq he).dom := by
+          x hq he).dom := by
     intro w hw
     rw [← htransport.2.1]
     exact ⟨w, hδtarget hw, normalPairHome_apply (I := I) (X.obj k) x w⟩
   have hδinv : ∀ w ∈ Metric.closedBall (0 : E × E) δ,
       (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-          (hconn k) x hq he).inv (normalPair (I := I) (X.obj k) x w) =
+          x hq he).inv (normalPair (I := I) (X.obj k) x w) =
         normalTangent (I := I) (X.obj k) x (e.symm w) := by
     intro w hw
     exact htransport.2.2 w (hδtarget hw)
   change ∃ hq' : 0 < q,
     ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-      ∃ he : IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k) (hconn k)
+      ∃ he : IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
           x q δ e (c := c2RadiusNormalBallChart (I := I) (X.obj k) x),
         NormalDiagFence (I := I) (X.obj k) x q e
           (c := c2RadiusNormalBallChart (I := I) (X.obj k) x) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) (aρ * hd.mu R),
           normalPair (I := I) (X.obj k) x w ∈
             (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x hq' he).dom) ∧
+              x hq' he).dom) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) δ,
           normalPair (I := I) (X.obj k) x w ∈
             (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x hq' he).dom) ∧
+              x hq' he).dom) ∧
         normalTanHome (I := I) (X.obj k) x '' Metric.ball (0 : E × E) q =
             (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x hq' he).hom.source ∧
+              x hq' he).hom.source ∧
         normalPairHome (I := I) (X.obj k) x '' e.target =
             (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x hq' he).dom ∧
+              x hq' he).dom ∧
         (∀ w ∈ e.target,
           (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x hq' he).inv (normalPair (I := I) (X.obj k) x w) =
+              x hq' he).inv (normalPair (I := I) (X.obj k) x w) =
             normalTangent (I := I) (X.obj k) x (e.symm w)) ∧
         (∀ w ∈ Metric.closedBall (0 : E × E) δ,
           (IsNormalDiag.toBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x hq' he).inv (normalPair (I := I) (X.obj k) x w) =
+              x hq' he).inv (normalPair (I := I) (X.obj k) x w) =
             normalTangent (I := I) (X.obj k) x (e.symm w)) ∧
         ∃ η : NNReal, η < 1 / 24 ∧
           ApproximatesLinearOn
@@ -384,7 +381,7 @@ theorem normalMinScale
             letI : T2Space (TangentBundle I (X.obj k).M) :=
               (X.obj k).t2TangentBundle
             HasControlledNormalBranch (I := I) (X.obj k) (hcomplete.complete k)
-                (hconn k) x q δ (aMin * hd.mu R) ∧
+                x q δ (aMin * hd.mu R) ∧
               aMin * hd.mu R ≤ hb.radius k x ∧
               (aMin * hd.mu R) / 2 ≤
                 Geometry.Riemannian.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
@@ -426,9 +423,9 @@ theorem normalMinScale
   have hρsmall : aMin * hd.mu R ≤ aρ * hd.mu R :=
     mul_le_mul_of_nonneg_right haMinρ (hd.mu_nonneg R)
   have hbranch : HasControlledNormalBranch (I := I) (X.obj k) (hcomplete.complete k)
-      (hconn k) x q δ (aMin * hd.mu R) :=
+      x q δ (aMin * hd.mu R) :=
     HasControlledNormalBranch.mono (I := I) (X.obj k) (hcomplete.complete k)
-      (hconn k) x (hfull k x hx) hρsmall
+      x (hfull k x hx) hρsmall
   have hMinRatio : aMin ≤ h.ratio := haMinGp.trans h.metricCoerciveRatio_le_ratio
   have hradius : aMin * hd.mu R ≤ hb.radius k x :=
     (mul_le_mul_of_nonneg_right hMinRatio (hd.mu_nonneg R)).trans
@@ -462,7 +459,7 @@ theorem exists_normal_branch_domain_scales
           ∀ k (x : (X.obj k).M),
             hd.dist k x (X.obj k).basepoint ≤ R →
             HasNormalBranchDom (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x q δ (aρ * hd.mu R) := by
+              x q δ (aρ * hd.mu R) := by
   obtain ⟨aq, aδ, aρ, haq, haδ, haρ, hall⟩ :=
     exists_normal_branch_control_scales (I := I) h hcomplete hconn
   refine ⟨aq, aδ, aρ, haq, haδ, haρ, ?_⟩

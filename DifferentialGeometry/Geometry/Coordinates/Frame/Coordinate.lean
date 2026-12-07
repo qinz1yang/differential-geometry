@@ -25,9 +25,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-abbrev CoordinateIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    [hfinite : FiniteDimensional 𝕜 E] :=
-  let _ := hfinite
+abbrev CoordinateIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E] :=
   Fin (Module.finrank 𝕜 E)
 
 structure LocalChartAt (x₀ : M) where
@@ -193,7 +191,7 @@ structure Frame {x₀ : M} (C : LocalChartAt (I := I) x₀) where
 
 namespace Frame
 
-omit [CompleteSpace 𝕜] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem mem_source {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {x : M} (hx : x ∈ F.domain) :
     x ∈ C.source :=
@@ -204,7 +202,7 @@ def basisAt {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame) {x : M}
     Module.Basis (CoordinateIdx (𝕜 := 𝕜) E) 𝕜 (TangentSpace I x) :=
   F.isLocalFrame.toBasisAt hx
 
-omit [CompleteSpace 𝕜] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem basisAt_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {x : M} (hx : x ∈ F.domain) (i : CoordinateIdx (𝕜 := 𝕜) E) :
     F.basisAt hx i = F.frame i x := by
@@ -713,7 +711,7 @@ def comp0S {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
   component0S (I := I) (F.basisAt hx) A slots
 
-omit [CompleteSpace 𝕜] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem comp0S_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {s : ℕ} {x : M} (hx : x ∈ F.domain)
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x)

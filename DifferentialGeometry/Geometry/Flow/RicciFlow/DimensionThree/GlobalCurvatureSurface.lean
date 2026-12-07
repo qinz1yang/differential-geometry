@@ -47,15 +47,11 @@ theorem exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -132,15 +128,11 @@ theorem exists_positive_surface_global_product_on_interval_of_curvatureOperatorI
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -180,14 +172,10 @@ private theorem closed_past_product_morse
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (G : SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
                 (RealTimeInterval.infiniteClosed T t₀ ht₀))
               (Phi : (N × ℝ) ≃ₘ⟮(𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(ℝ, ℝ), I⟯ M),
@@ -277,14 +265,10 @@ theorem exists_positive_surface_global_product_on_closed_past_of_curvatureOperat
       Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) = 1) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold (𝓡 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+      (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) N),
+      ∃ _ : IsManifold (𝓡 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (G : SolutionOn (I := 𝓡 2) (M := N)
                 (RealTimeInterval.infiniteClosed T t₀ ht₀))
               (Phi : (N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ M),

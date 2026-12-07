@@ -286,7 +286,7 @@ private theorem metricTensorField_scaleMetric
   ext v
   simp [metricTensorField_apply, scaleMetric_inner, smul_eq_mul]
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [IsManifold I 1 M] in
 private theorem metricTracePair0SAt_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     {x : M} (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)

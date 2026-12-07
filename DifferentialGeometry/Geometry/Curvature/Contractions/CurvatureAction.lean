@@ -76,6 +76,7 @@ variable {n : ℕ}
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 theorem riemannCurvature13_apply_eq_riemannCurvature04_raise
     (g : SmoothRiemannianMetric I M) {x : M}
     (Rm13 : Tensor13At (I := I) (M := M) x)
@@ -100,6 +101,7 @@ theorem riemannCurvature13_apply_eq_riemannCurvature04_raise
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04_vec4_sum_last
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (A B C : TangentSpace I x)
@@ -130,6 +132,7 @@ private theorem tensor04_vec4_sum_last
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 theorem cotangentSharp_orthoBasis_expand
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
@@ -164,6 +167,7 @@ theorem cotangentSharp_orthoBasis_expand
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 theorem curvatureAction0SAt_orthoBasis_eq_sum
     (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
     (Rm13 : Tensor13Section (I := I) (M := M))
@@ -200,6 +204,7 @@ theorem curvatureAction0SAt_orthoBasis_eq_sum
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 theorem abs_curvatureAction0SAt_le
     (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
     (Rm13 : Tensor13Section (I := I) (M := M))
@@ -256,6 +261,7 @@ theorem abs_curvatureAction0SAt_le
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 1 M] in
 theorem curvatureAction0SAt_eq_neg_sum_riemann04_raise
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13Section (I := I) (M := M))

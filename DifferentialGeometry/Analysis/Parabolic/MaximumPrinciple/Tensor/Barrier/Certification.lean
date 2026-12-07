@@ -358,7 +358,7 @@ structure TensorWeakMaximumPrincipleRegularityOn
 
 namespace TensorWeakMaximumPrincipleRegularityOn
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem toCompactness
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -1131,7 +1131,7 @@ private theorem exists_small_delta
     (And.intro hdelta_pos
       (And.intro hdelta_le_delta0 (And.intro htime hstrict)))
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem tensorBarrier_strict_supersolution
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
@@ -1170,7 +1170,7 @@ theorem tensorBarrier_strict_supersolution
     hsubInterior hparabolic.evaluatedInequality
     metricDeriv reactionErr metricGain hmetric_deriv hgain hreaction hmargin
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [IsManifold I 1 M] in
 theorem certSlab_of_regularity
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}

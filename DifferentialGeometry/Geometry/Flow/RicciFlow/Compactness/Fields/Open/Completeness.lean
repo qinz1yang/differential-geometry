@@ -34,9 +34,9 @@ omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
 theorem complete_at
     (hP : MetricComplete (I := I) P)
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ : Real}
-    (co : OpenMetricConvergenceData (I := I) Φ P.metric bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ P.metric bf hsrc a b t₀)
     (c : Nat → Real) (hc : ∀ n, 0 < c n)
     (hseq : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted;
@@ -45,7 +45,7 @@ theorem complete_at
         t ∈ RealTimeInterval.openWindow a b t₀ n →
           ∀ (x : P.M) (v : TangentSpace I x),
             c n * P.metric.inner x v v ≤
-              (gSeqExt (I := I) Φ P.metric bf hsrc htgt (co.φ k) t).inner x v v)
+              (gSeqExt (I := I) Φ P.metric bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ Set.Ioo a b) :
     MetricComplete (I := I)
       ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by

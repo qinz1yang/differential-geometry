@@ -169,15 +169,11 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
     (hdual : ∀ a x, ∀ v : TangentSpace I x,
       (g a).inner x (X x) v = (g a₀).inner x (X x) v) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel m) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : A → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m) N)
               (F : Diffeomorph

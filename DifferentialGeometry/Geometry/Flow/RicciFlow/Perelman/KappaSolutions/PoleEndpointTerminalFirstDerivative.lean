@@ -53,8 +53,8 @@ theorem exists_poleEndpoint_redLength_limit_chart_fderiv_bound
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 ≤ a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -71,7 +71,7 @@ theorem exists_poleEndpoint_redLength_limit_chart_fderiv_bound
       ‖fderiv ℝ (fun w : E => ell ((extChartAt I x).symm w, t)) y‖ ≤ K := by
   have hLL : LocallyLipschitzOn (Metric.closedBall z rOut ×ˢ Icc a c)
       (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) :=
-    locallyLipschitzOn_poleEndpoint_redLength_limit_chart
+    locallyLipschitzOn_poleEndpoint_redLength_limit_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
       rho hrho ell hconv x hWt hWJ
   obtain ⟨K, hK⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
@@ -139,8 +139,8 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -188,7 +188,7 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
     exact Metric.mem_closedBall.mpr ((Metric.mem_ball.mp hy).trans hMid).le
   have hLL : LocallyLipschitzOn (Metric.closedBall center rOut ×ˢ Icc (1 : ℝ) 2)
       (fun v : E × ℝ => ell ((extChartAt I α).symm v.1, v.2)) :=
-    locallyLipschitzOn_poleEndpoint_redLength_limit_chart
+    locallyLipschitzOn_poleEndpoint_redLength_limit_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ le_rfl hbase
       rho hrho ell hconv α hWt hWJ
   obtain ⟨Ktime, hKtime⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
@@ -207,10 +207,10 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
     have hval : dist (f₁ y) (fn n y) ≤ (Ktime : ℝ) * dist (1 : ℝ) (θ n) := by
       simpa only [fn, f₁, dist_prod_same_left] using hv
     exact hval.trans_lt hn
-  obtain ⟨Kgrad, hKgrad⟩ := exists_poleEndpoint_redLength_limit_chart_fderiv_bound
+  obtain ⟨Kgrad, hKgrad⟩ := exists_poleEndpoint_redLength_limit_chart_fderiv_bound (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ le_rfl hbase
       rho hrho ell hconv α center hMid hWt hWJ
-  obtain ⟨B, hB⟩ := co.exists_chart_coefficient_bound_on_closed_band Phi
+  obtain ⟨B, hB⟩ := co.exists_chart_coefficient_bound_on_closed_band (htgt := htgt) Phi
     (by rfl : (Y).D.carrier = Iic 0) (by intro t ht; exact ht)
     α (isCompact_closedBall center rOut) hWt (by norm_num : (1 : ℝ) < 2)
   let L : ℝ≥0 := Kgrad * ∑ k : Fin (Module.finrank ℝ E), ‖chartModelBasis E k‖₊

@@ -52,19 +52,20 @@ private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) :
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 
+include htgt in
 theorem standard_closed_limit_curvature_bound
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ) :
+    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
+    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Icc 0 τ, ∀ q : P.M,
       normSq0S (co.gInf t) q 4 (metricRm04 (co.gInf t) q) ≤ B := by
   obtain ⟨Λ, hΛ, _C, _L, _hC, _hL, hb⟩ := standard_closed_reference_bounds τ hτ hlt
-  have hbounds := hb S x P φ Φ hsrc htgt hinit
+  have hbounds := hb S x P φ Φ hsrc hinit
   have hcLow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hbound : ∀ j t, t ∈ Icc 0 τ → ∀ (y : SourceDomain Φ j)
       (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * P.metric.inner y.val v v ≤ (sourceMetric Φ hsrc htgt j t).inner y v v :=
+      Λ⁻¹ * P.metric.inner y.val v v ≤ (sourceMetric Φ j t).inner y v v :=
     fun j t ht y v => (((hbounds.1 j).1 t ht).2 y (mem_univ y) v).1
-  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc htgt 0 τ (by
+  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc 0 τ (by
     intro a
     obtain ⟨Ca, hCa, hcov⟩ := hbounds.2.cov a
     exact ⟨Ca, hCa, fun j t ht y _ => hcov j t ht y⟩)

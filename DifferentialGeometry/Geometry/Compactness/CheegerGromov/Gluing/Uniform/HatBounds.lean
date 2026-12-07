@@ -162,7 +162,7 @@ theorem center_average_uniformly_converges_to_identity_of_support_cages
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
           (center gamma)) '' sourceK gamma -> Binf gamma v ∈ V gamma) :
     let hcomplete :=
-      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -225,7 +225,7 @@ theorem center_average_uniformly_converges_to_identity_of_support_cages
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   let hcomplete :=
-    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
   let pointsSeq := decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
   exact centerAverage.uniformTwoIdDataSelf (I := I)
     (g := (X.obj (L.φ n)).metric) (join := join)
@@ -370,7 +370,7 @@ theorem center_average_uniformly_converges_to_identity_of_hat_cages
             NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
         Binf gamma v ∈ V gamma) :
     let hcomplete :=
-      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -434,7 +434,7 @@ theorem center_average_uniformly_converges_to_identity_of_hat_cages
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   let hcomplete :=
-    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
   let pointsSeq :=
     decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
   let sourceK : Fin (pb.A r) -> Set (X.obj (L.φ n)).M :=

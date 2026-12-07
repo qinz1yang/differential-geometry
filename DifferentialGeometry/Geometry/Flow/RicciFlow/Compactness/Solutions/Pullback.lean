@@ -183,16 +183,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-def solutionOnPullback [hSigma : SigmaCompactSpace M] [T2Space M]
+def solutionOnPullback [T2Space M]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) :
     SolutionOn (I := I) (M := M) D := by
-  let _ := hSigma
   exact { base := { metric := fun t => Diffeomorph.pullbackMetric (I := I) (S.base.metric t) Φ } }
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem solutionOnPullback_eq_pullback
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) :
     solutionOnPullback S Φ = S.pullback Φ := by
@@ -201,7 +200,7 @@ theorem solutionOnPullback_eq_pullback
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] in
 private theorem pullback_coeff_eq
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
     (x : M) (X Y : TangentSpace I x) :
@@ -213,7 +212,7 @@ private theorem pullback_coeff_eq
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metricFamilySmoothOn_pullback
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     [T2Space N]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
@@ -226,7 +225,7 @@ theorem metricFamilySmoothOn_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricVariationEquation_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -256,7 +255,7 @@ theorem metricVariationEquation_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -270,7 +269,7 @@ theorem scalar_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarCont_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -291,7 +290,7 @@ theorem scalarCont_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarTime_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -310,7 +309,7 @@ theorem scalarTime_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNorm_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -333,7 +332,7 @@ theorem ricciNorm_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNormSpace_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -352,7 +351,7 @@ theorem ricciNormSpace_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciCont_pullback
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -371,7 +370,7 @@ theorem ricciCont_pullback
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rm04Cont_pullback
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     [T2Space N]
     [IsManifold I 1 M]
     [IsManifold I 1 N]
@@ -390,7 +389,7 @@ theorem rm04Cont_pullback
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompleteSpace E] in
 theorem smoothConnection_pullback
-    [SigmaCompactSpace M] [T2Space M]
+    [T2Space M]
     [IsManifold I 1 M]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) :
@@ -404,7 +403,7 @@ omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem isSolutionOn_pullback
     [FiniteDimensional ℝ E]
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+    [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
     [IsManifold I 1 M] [IsManifold I 1 N]
     {D : RealTimeInterval}

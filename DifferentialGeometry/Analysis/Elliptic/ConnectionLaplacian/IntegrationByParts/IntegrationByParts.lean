@@ -126,7 +126,7 @@ theorem covDerivLift_unit (g : SmoothRiemannianMetric I M)
       (leviCivitaConnection (I := I) g) X T x slots).symm
   exact (congrArg (fun A : Tensor0SSpace s I x => A slots) key).trans hslot
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] [IsManifold I ∞ M] in
 private theorem tensor0SSum_apply {x : M} {s : ℕ} {ι : Type*} (t : Finset ι)
     (F : ι → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (m : Fin s → TangentSpace I x) :

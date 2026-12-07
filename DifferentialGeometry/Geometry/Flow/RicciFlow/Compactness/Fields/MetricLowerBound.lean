@@ -39,15 +39,15 @@ theorem lower_of
       letI : ChartedSpace H P.M := P.charted;
       letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    {β ψ c : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {β ψ c : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hseq : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted;
       letI : IsManifold I ∞ P.M := P.smooth;
       ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ (x : P.M) (v : TangentSpace I x),
           c * R.inner x v v ≤
-            (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t).inner x v v) :
+            (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
@@ -61,10 +61,10 @@ theorem lower_of
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro t ht x v
   have hinner : Filter.Tendsto
-      (fun k ↦ (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t).inner x v v)
+      (fun k ↦ (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v)
       Filter.atTop (nhds ((co.gInf t).inner x v v)) := by
     apply metricInner_tendsto (I := I)
-      (fun k ↦ gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)
+      (fun k ↦ gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)
       (co.gInf t) R x
     intro ε hε
     obtain ⟨k₀, hk₀⟩ := co.convergencePt {x} isCompact_singleton 0 ε hε

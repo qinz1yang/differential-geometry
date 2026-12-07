@@ -90,7 +90,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem tensor04StdAt_eq_apply {x : M}
     (A : Tensor04At (I := I) (M := M) x) (a b c d : TangentSpace I x) :
     tensor04StandardAt A a b c d = A ![a, b, c, d] := by

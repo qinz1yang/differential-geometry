@@ -35,6 +35,7 @@ def fiberHamiltonIveyRegion
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem mem_fiberHamiltonIveyRegion
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K τ : ℝ) (x : M) (A : Tensor04At (I := I) (M := M) x) :
@@ -46,6 +47,7 @@ theorem mem_fiberHamiltonIveyRegion
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem fiberHamiltonIveyRegion_eq_inter_preimage_euclidean
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K τ : ℝ) (x : M) :
@@ -78,6 +80,7 @@ theorem fiberHamiltonIveyRegion_eq_inter_preimage_euclidean
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem convex_fiberHamiltonIveyRegion
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) (x : M) :
@@ -103,6 +106,7 @@ theorem convex_fiberHamiltonIveyRegion
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem zero_mem_fiberHamiltonIveyRegion
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) (x : M) :
@@ -122,6 +126,7 @@ theorem zero_mem_fiberHamiltonIveyRegion
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem nonempty_fiberHamiltonIveyRegion
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) (x : M) :
@@ -335,6 +340,7 @@ private lemma hamiltonIveyConvexMatrixRegionSupportEuclidean_eq_of_euclideanMatr
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private lemma fiberHamiltonIveySupport_eq
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K τ : ℝ) (x : M) {ν : Tensor04At (I := I) (M := M) x}
@@ -659,6 +665,7 @@ theorem fiberHamiltonIveySupport_eq_sSup
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem mem_fiberHamiltonIveyNormalDirections_iff
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) (x : M)

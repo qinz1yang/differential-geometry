@@ -28,7 +28,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem eventually_laplacian_gSeqExt_comp_map
     (Phi : PointedCGHMaps X P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop,
       letI : TopologicalSpace (X.term (phi k)).M := (X.term (phi k)).topology
@@ -36,11 +36,11 @@ theorem eventually_laplacian_gSeqExt_comp_map
       letI : IsManifold I ∞ (X.term (phi k)).M := (X.term (phi k)).smooth
       ∀ (t : ℝ) (f : (X.term (phi k)).M → ℝ) (V : Set (X.term (phi k)).M),
         IsOpen V → ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V → ∀ y ∈ K, Phi.map k y ∈ V →
-          laplacian (Geometry.Connection.leviCivitaConnection (gSeqExt Phi R bf hsrc htgt k t))
-            (gSeqExt Phi R bf hsrc htgt k t) (f ∘ Phi.map k) y =
+          laplacian (Geometry.Connection.leviCivitaConnection (gSeqExt Phi R bf hsrc k t))
+            (gSeqExt Phi R bf hsrc k t) (f ∘ Phi.map k) y =
           laplacian (Geometry.Connection.leviCivitaConnection ((X.term (phi k)).S.base.metric t))
             ((X.term (phi k)).S.base.metric t) f (Phi.map k y) := by
-  filter_upwards [eventually_gSeqExt_eq_pullback Phi R bf hsrc htgt K hK] with k hk
+  filter_upwards [eventually_gSeqExt_eq_pullback Phi R bf hsrc K hK] with k hk
   let : TopologicalSpace (X.term (phi k)).M := (X.term (phi k)).topology
   let : ChartedSpace H (X.term (phi k)).M := (X.term (phi k)).charted
   let : IsManifold I ∞ (X.term (phi k)).M := (X.term (phi k)).smooth
@@ -52,7 +52,7 @@ theorem eventually_laplacian_gSeqExt_comp_map
     intro z
     exact (Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ (hUs z.2)
   exact laplacian_comp_of_local_isometry_on
-    (gSeqExt Phi R bf hsrc htgt k t) ((X.term (phi k)).S.base.metric t)
+    (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.base.metric t)
     hU hPhi (hm t) hV hf (hKU hy) hyV
 
 end DifferentialGeometry.CheegerGromovCompactness

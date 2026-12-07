@@ -487,7 +487,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
       (X.term (phi (i + N0))).smooth (X.term (phi (i + N0))).t2
       (X.term (phi (i + N0))).sigmaCompact X.D (X.term (phi (i + N0))).S
       (X.term (phi (i + N0))).isSolution (Phi.partialDiffeomorph (i + N0)) U
-      inferInstance (hUmap i) (gSeq i) (hpair i)
+      (hUmap i) (gSeq i) (hpair i)
   obtain ⟨Cw, hCw⟩ := covOrder_Ico_tail (I := I) (K := K) (U := U)
     (t0 := a) (omega := 0) (gSeq := gSeq) (gRef := L.S.base.metric a)
     hK U.isOpen hKU p Bm hBm KShi hKShi (fun _ => 1) (fun _ => zero_le_one)
@@ -942,7 +942,7 @@ theorem pointed_time_jets_uniform_on_closed_time
       (X.term (phi (n + N₀))).smooth (X.term (phi (n + N₀))).t2
       (X.term (phi (n + N₀))).sigmaCompact X.D (X.term (phi (n + N₀))).S
       (X.term (phi (n + N₀))).isSolution (Phi.partialDiffeomorph (n + N₀)) V
-      inferInstance (hVsource n) (G' n) (hpair n)
+      (hVsource n) (G' n) (hpair n)
   choose T hT hmetric using hflow
   have hgram (i j : Fin (Module.finrank ℝ E)) (Q : Set E) (hQ : IsCompact Q)
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
@@ -1050,7 +1050,7 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
       (X.term (phi (n + N₀))).smooth (X.term (phi (n + N₀))).t2
       (X.term (phi (n + N₀))).sigmaCompact X.D (X.term (phi (n + N₀))).S
       (X.term (phi (n + N₀))).isSolution (Phi.partialDiffeomorph (n + N₀)) V
-      inferInstance (hVsource n) (G' n) (hpair n)
+      (hVsource n) (G' n) (hpair n)
   choose T hT hmetric using hflow
   have hgram' (i j : Fin (Module.finrank ℝ E)) (Q : Set E) (hQ : IsCompact Q)
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :

@@ -221,10 +221,10 @@ theorem standard_cylinder_closed_limit_eq_shrinking
     (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x)
       cylinderPointedReference φ)
     (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 =
+    (hinit : ∀ j, sourceMetric Φ j 0 =
       sourceMetricRestriction Φ cylinderReferenceMetric j)
     (bf : BumpFamily Φ)
-    (co : FlowMetricConvergenceData Φ cylinderReferenceMetric bf hsrc htgt 0 τ)
+    (co : FlowMetricConvergenceData Φ cylinderReferenceMetric bf hsrc 0 τ)
     (hzero : co.gInf 0 = cylinderReferenceMetric)
     (hgram : ∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderIdentification.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞

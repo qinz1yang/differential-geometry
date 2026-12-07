@@ -45,9 +45,9 @@ theorem exists_standard_scalar_cylinder_subsequence
   have hid := standard_cylinder_closed_limit_eq_shrinking Φ hsrc htgt hinit bf co hzero hgram hpde
     τ ⟨hτ.le, le_rfl⟩ hτ1
   obtain ⟨Λ, hΛ, _, _, _, _, hb⟩ := standard_closed_reference_bounds τ hτ hlt
-  have hbounds := hb S x cylinderPointedReference φ Φ hsrc htgt hinit
+  have hbounds := hb S x cylinderPointedReference φ Φ hsrc hinit
   have hcLow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
-  have hcovTail := covTail_of_bounds Φ cylinderReferenceMetric bf hsrc htgt 0 τ (by
+  have hcovTail := covTail_of_bounds Φ cylinderReferenceMetric bf hsrc 0 τ (by
     intro a
     obtain ⟨Ca, hCa, hcov⟩ := hbounds.2.cov a
     exact ⟨Ca, hCa, fun j t ht y _ => hcov j t ht y⟩)

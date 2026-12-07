@@ -47,9 +47,10 @@ private theorem continuousOn_chart_pullback
 namespace HalfLineMetricConvergenceData
 
 variable {R : SmoothRiemannianMetric I P.M}
-  {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-  (co : HalfLineMetricConvergenceData Φ R bf hsrc htgt)
+  {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+  (co : HalfLineMetricConvergenceData Φ R bf hsrc)
 
+include htgt in
 theorem continuousOn_chartDensity
     (hreg : Iio 0 ⊆ X.D.regular) (α : P.M) :
     ContinuousOn (fun z : ℝ × E =>
@@ -59,9 +60,10 @@ theorem continuousOn_chartDensity
       (fun p : ℝ × P.M => chartDensity (I := I) (co.gInf p.1) α p.2)
       (Iio 0 ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     (chartDensity_family_contMDiffOn (I := I) (M := P.M) co.gInf α
-      (gramSmooth (I := I) (Φ := Φ) co hreg α)).continuousOn
+      (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg α)).continuousOn
   exact continuousOn_chart_pullback (I := I) α _ hc
 
+include htgt in
 theorem continuousOn_chartGradientBilin
     (hreg : Iio 0 ⊆ X.D.regular) (α : P.M) :
     ContinuousOn (fun z : ℝ × E =>
@@ -73,7 +75,7 @@ theorem continuousOn_chartGradientBilin
     apply Geometry.Curvature.continuousOn_chartGramOp
     intro i j
     exact continuousOn_chart_pullback (I := I) α _
-      ((gramSmooth (I := I) (Φ := Φ) co hreg α i j).continuousOn)
+      ((gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg α i j).continuousOn)
   have hc := Geometry.Curvature.continuousOn_smul_chartGradientBilin G α
     (fun z hz => by exact hz.2) hgram (fun _ => (1 : ℝ)) continuousOn_const
   simpa only [one_smul, G, MetricConnectionFamily.restrict_metric, lcMetricFamily] using hc

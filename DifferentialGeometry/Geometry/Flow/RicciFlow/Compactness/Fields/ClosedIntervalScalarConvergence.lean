@@ -62,7 +62,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar_on_closed_interval
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    {a b : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ico a b ⊆ X.D.regular)
     {K : Set P.M} (hK : letI : TopologicalSpace P.M := P.topology; IsCompact K) :
     letI : TopologicalSpace P.M := P.topology
@@ -92,9 +92,9 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar_on_closed_interval
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨L, hL, hEqInf⟩ := exists_metric_uniform_equivalent_on_compact co.gInf R
-    isCompact_Icc hK (FlowMetricConvergenceData.metric_cont Φ hslab co)
+    isCompact_Icc hK (FlowMetricConvergenceData.metric_cont (htgt := htgt) Φ hslab co)
   obtain ⟨Nlow, hNlow⟩ := FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-    Φ R bf hsrc htgt co hK hL hEqInf
+    Φ R bf hsrc co hK hL hEqInf
   let lam : ℝ := min L⁻¹ (2 * L)⁻¹
   have hLpos : 0 < L := zero_lt_one.trans_le hL
   have hlam : 0 < lam := lt_min (inv_pos.mpr hLpos)
@@ -110,7 +110,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar_on_closed_interval
       ((hEqInf t ht).2 x hx v).1
   have hlowSeq (k : ℕ) (hk : Nlow ≤ k) (t : ℝ) (ht : t ∈ Icc a b)
       (x : P.M) (hx : x ∈ K) (v : TangentSpace I x) :
-      lam * R.inner x v v ≤ (gSeqExt Φ R bf hsrc htgt (co.φ k) t).inner x v v :=
+      lam * R.inner x v v ≤ (gSeqExt Φ R bf hsrc (co.φ k) t).inner x v v :=
     (mul_le_mul_of_nonneg_right (min_le_right _ _) (hRnonneg x v)).trans
       ((hNlow k hk t ht).2 x hx v).1
   obtain ⟨Ncov, hNcov⟩ := co.convergencePt K hK 2 1 zero_lt_one
@@ -119,16 +119,16 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar_on_closed_interval
   have hbddInf (t : ℝ) (ht : t ∈ Icc a b) (x : P.M) (hx : x ∈ K)
       (q : ℕ) (hq : q ≤ 2) : metricCovDerivNorm q (co.gInf t) R x ≤ B + 1 := by
     have hdiff : metricDerivNorm q (co.gInf t)
-        (gSeqExt Φ R bf hsrc htgt (co.φ Ncov) t) R x < 1 := by
+        (gSeqExt Φ R bf hsrc (co.φ Ncov) t) R x < 1 := by
       rw [metricDerivNorm_symm]
       exact hNcov Ncov le_rfl t ht q hq x hx
     exact (covNorm_le_add q (co.gInf t)
-      (gSeqExt Φ R bf hsrc htgt (co.φ Ncov) t) R x).trans
+      (gSeqExt Φ R bf hsrc (co.φ Ncov) t) R x).trans
         (add_le_add (hbase q hq t ht x hx) hdiff.le)
   have hbddSeq (k : ℕ) (hk : Ncov ≤ k) (t : ℝ) (ht : t ∈ Icc a b)
       (x : P.M) (hx : x ∈ K) (q : ℕ) (hq : q ≤ 2) :
-      metricCovDerivNorm q (gSeqExt Φ R bf hsrc htgt (co.φ k) t) R x ≤ B + 2 := by
-    have htri := covNorm_le_add q (gSeqExt Φ R bf hsrc htgt (co.φ k) t)
+      metricCovDerivNorm q (gSeqExt Φ R bf hsrc (co.φ k) t) R x ≤ B + 2 := by
+    have htri := covNorm_le_add q (gSeqExt Φ R bf hsrc (co.φ k) t)
       (co.gInf t) R x
     have hb := hbddInf t ht x hx q hq
     have hd := hNcov k hk t ht q hq x hx
@@ -144,7 +144,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar_on_closed_interval
   filter_upwards [eventually_ge_atTop Nlow, eventually_ge_atTop Ncov,
     eventually_ge_atTop Ngrow, eventually_ge_atTop Ndelta] with k hklow hkcov hkgrow hkdelta
   rintro ⟨t, x⟩ ⟨ht, hx⟩
-  let u := gSeqExt Φ R bf hsrc htgt (co.φ k) t
+  let u := gSeqExt Φ R bf hsrc (co.φ k) t
   have hsum : (∑ q ∈ Finset.range 3, metricDerivNorm q u (co.gInf t) R x) ≤
       3 * delta := by
     calc

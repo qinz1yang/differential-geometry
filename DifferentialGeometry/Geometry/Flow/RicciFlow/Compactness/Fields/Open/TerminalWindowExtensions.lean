@@ -38,8 +38,8 @@ theorem StaticTerminalLimit.exists_metric_extensions_on_window
     let Y := L.windowSequence (hw.le.trans hwd.le)
     let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
     ∃ (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-      (htgt : TargetIsSigmaCompact Phi),
-      let G := gSeqExt Phi L.space.metric bf hsrc htgt
+      (_ : TargetIsSigmaCompact Phi),
+      let G := gSeqExt Phi L.space.metric bf hsrc
       (∀ K : Set L.space.M, IsCompact K → ∀ᶠ i in atTop,
         ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
           U ⊆ (L.maps.partialDiffeomorph i).source ∧
@@ -69,10 +69,10 @@ theorem StaticTerminalLimit.exists_metric_extensions_on_window
       fun x hx => ⟨hgrow (hN i hi hx), bf.grow_subset i (hN i hi hx)⟩,
       inter_subset_right, ?_⟩
     intro t x hx v w
-    have heq := gSeqExt_inner_of_mem Phi L.space.metric bf hsrc htgt i t x hx.2 v w
+    have heq := gSeqExt_inner_of_mem Phi L.space.metric bf hsrc i t x hx.2 v w
     rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
     exact heq.trans
-      (KappaSolutions.pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
+      (KappaSolutions.pointed_srcMetric_inner_eq_pullback Phi hsrc i t x hx.2 v w)
   · intro i K hK p
     let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
     exact exists_metric_extension_time_lipschitz_constant_on_closed_interval

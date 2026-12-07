@@ -47,15 +47,11 @@ private theorem exists_complete_surface_product_at_rank_one
       ⟨metricRm04At (S.family.metric s) x₀,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 1) :
     ∃ (N : Type) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h₀ : SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -551,15 +547,11 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_existence_and_un
       ⟨metricRm04At (S.family.metric s) x₀,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 1) :
     ∃ (N : Type) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold
           𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph

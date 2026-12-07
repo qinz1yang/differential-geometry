@@ -496,8 +496,8 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLength_mul_redDensity
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -664,8 +664,8 @@ namespace HalfLineMetricConvergenceData
 
 theorem tendsto_lintegral_poleEndpoint_sqrt_redLength_mul_redDensity_of_redLength
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -760,8 +760,8 @@ namespace HalfLineMetricConvergenceData
 
 theorem exists_uniform_poleEndpoint_sqrt_redLength_limit_integral_bound
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -856,8 +856,8 @@ namespace HalfLineMetricConvergenceData
 theorem exists_uniform_redDensity_limit_radialDistanceCutoff_flux_lintegral_bound
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -974,8 +974,8 @@ namespace HalfLineMetricConvergenceData
 theorem exists_uniform_redDensity_limit_radialDistanceCutoff_flux_integral_bound
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -1099,8 +1099,8 @@ namespace HalfLineMetricConvergenceData
 private theorem continuousOn_chartGramMatrix_time_sub
     {X : PointedFlowSeq (I := I)} (Phi : PointedCGHMaps X P phi)
     {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : Iic (0 : ℝ) ⊆ X.D.carrier) {a c : ℝ} (ha : 1 ≤ a)
     (alpha : P.M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun v : Ioo a c × P.M =>
@@ -1182,8 +1182,8 @@ private theorem integrable_integral_gaussian_gradient_pairing
 theorem exists_uniform_redDensity_limit_radialDistanceCutoff_time_integral_bound
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -1258,7 +1258,7 @@ theorem exists_uniform_redDensity_limit_radialDistanceCutoff_time_integral_bound
       ContinuousOn (fun v : Ioo a c × P.M =>
         Tensor.Coordinates.chartGramMatrix (G v.1) alpha v.2 i j)
         (univ ×ˢ (chartAt H alpha).source) :=
-    fun alpha i j => continuousOn_chartGramMatrix_time_sub Phi co
+    fun alpha i j => continuousOn_chartGramMatrix_time_sub (htgt := htgt) Phi co
       (fun _ ht => ht) ha alpha i j
   exact ⟨hfi, integrable_integral_gaussian_gradient_pairing ha
     (co.gInf (1 - a)) G ell cutoff hcutoff hgram (C / r) hnorm⟩
@@ -1319,8 +1319,8 @@ namespace HalfLineMetricConvergenceData
 theorem tendsto_integral_mul_redDensity_limit_radialDistanceCutoff_flux
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -1349,7 +1349,7 @@ theorem tendsto_integral_mul_redDensity_limit_radialDistanceCutoff_flux
         ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) l (𝓝 0) := by
   intro flux
   obtain ⟨_, _, htime⟩ :=
-    co.exists_uniform_redDensity_limit_radialDistanceCutoff_time_integral_bound
+    co.exists_uniform_redDensity_limit_radialDistanceCutoff_time_integral_bound (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi kappa hancient p hbase psi hpsi ell hconv
       ha hac hcomplete
   obtain ⟨C, _, hspatial⟩ :=
@@ -1468,8 +1468,8 @@ private theorem integrable_and_integral_time_transport {a c : ℝ}
 theorem tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mass
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ i, redLength ((U).term i).S 0 p (q i) 1 ≤ A)
@@ -1590,7 +1590,7 @@ theorem tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mas
       AEStronglyMeasurable (fun s => ∫ y, χ i y * w (s, y) ∂ν s) μ := by
     filter_upwards [hpos, hχbound] with i hi hbi
     have hmI : AEStronglyMeasurable (fun s : Ioo a c => ∫ y, χ i y * u s y ∂ν s) volume :=
-      co.aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp Phi
+      co.aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp (htgt := htgt) Phi
         (fun _ ht => ht) ha volume ell z hi
     have hbI : ∀ᵐ s : Ioo a c, ‖∫ y, χ i y * u s y ∂ν s‖ ≤ m := by
       filter_upwards [hmass] with s hms
@@ -1613,7 +1613,7 @@ theorem tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mas
       (fun s => by simp_rw [hw_apply s])
     exact (htr.1.mpr hmInt).aestronglyMeasurable
   obtain ⟨_, _, hfluxInt⟩ :=
-    co.exists_uniform_redDensity_limit_radialDistanceCutoff_time_integral_bound
+    co.exists_uniform_redDensity_limit_radialDistanceCutoff_time_integral_bound (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi kappa hancient p hbase psi hpsi ell hconv
       ha hac hcomplete
   have hfluxSpatial : ∀ᶠ i in l, ∀ᵐ s ∂μ,
@@ -1639,7 +1639,7 @@ theorem tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mas
         (g s).inner y (X s y) (gradientFun (g s) (χ i) y) ∂ν s))
       (fun s : Ioo a c => eta s * ∫ y, flux i s y ∂ν s)
       (fun s => by rw [hflux i s])).1.mpr hweighted
-  have hfluxLimI := co.tendsto_integral_mul_redDensity_limit_radialDistanceCutoff_flux
+  have hfluxLimI := co.tendsto_integral_mul_redDensity_limit_radialDistanceCutoff_flux (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi kappa hancient p hbase psi hpsi ell hconv
     ha hac hcomplete z (fun s : Ioo a c => eta (s : ℝ))
     hetaMeas hetaBound hradii

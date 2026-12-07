@@ -29,10 +29,8 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 def LaplacianNonnegativeAtSpatialMin
-    [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M) : Prop := by
-  let _ := hVectorBundle
   exact forall {f : M -> Real} {x : M},
     IsLocalMin f x ->
       MDifferentiableAt I 𝓘(Real, Real) f x ->
@@ -87,7 +85,6 @@ theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
 
 theorem laplacianNonnegativeAtSpatialMin_of_metricCompatible
     [I.Boundaryless]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g) :

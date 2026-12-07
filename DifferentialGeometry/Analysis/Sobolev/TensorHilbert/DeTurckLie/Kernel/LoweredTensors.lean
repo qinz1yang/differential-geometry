@@ -121,6 +121,7 @@ lemma cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (g
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold I ∞ M] in
 lemma cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
     cotangentToDual (I := I) (x := x) om (a - b) =
@@ -129,6 +130,7 @@ lemma cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative (x : M) (
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold I ∞ M] in
 lemma cotangentToDual_map_add_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
     cotangentToDual (I := I) (x := x) om (a + b) =

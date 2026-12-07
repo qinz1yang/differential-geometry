@@ -35,7 +35,7 @@ structure BumpMetricConvergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (ρ : Nat → Nat)
     (gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -50,7 +50,7 @@ structure BumpMetricConvergence
     ∀ K : Set P.M, IsCompact K → ∀ p : Nat, ∀ ε : Real, 0 < ε →
       ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k → ∀ t, t ∈ Set.Icc β ψ →
         metricDerivNormSupOn (I := I) K p
-          (gSeqExt (I := I) Φ R bf hsrc htgt (ρ k) t) (gInf t) R < ε
+          (gSeqExt (I := I) Φ R bf hsrc (ρ k) t) (gInf t) R < ε
   convergencePt : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -60,7 +60,7 @@ structure BumpMetricConvergence
       ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k → ∀ t, t ∈ Set.Icc β ψ →
         ∀ a : Nat, a ≤ p → ∀ x, x ∈ K →
           metricDerivNorm (I := I) a
-            (gSeqExt (I := I) Φ R bf hsrc htgt (ρ k) t) (gInf t) R x < ε
+            (gSeqExt (I := I) Φ R bf hsrc (ρ k) t) (gInf t) R x < ε
 
 namespace BumpMetricConvergence
 
@@ -71,16 +71,16 @@ theorem comp
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {ρ : Nat → Nat}
     {gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M}
     {β ψ : Real}
-    (h : BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gInf β ψ)
+    (h : BumpMetricConvergence (I := I) Φ R bf hsrc ρ gInf β ψ)
     (η : Nat → Nat) (hη : StrictMono η) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt (ρ ∘ η) gInf β ψ := by
+    BumpMetricConvergence (I := I) Φ R bf hsrc (ρ ∘ η) gInf β ψ := by
   refine ⟨?_, ?_⟩
   · intro K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := h.convergence K hK p ε hε
@@ -100,7 +100,7 @@ theorem of_compSubseq
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     (ρ : Nat -> Nat) (hρ : StrictMono ρ) {τ : Nat -> Nat}
     {gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -110,8 +110,8 @@ theorem of_compSubseq
     (h : BumpMetricConvergence (I := I) (Φ.compSubseq ρ hρ) R
       (BumpFamily.compSubseq (I := I) Φ bf ρ hρ)
       (SourceIsSigmaCompact.compSubseq (I := I) Φ hsrc ρ hρ)
-      (TargetIsSigmaCompact.compSubseq (I := I) Φ htgt ρ hρ) τ gInf β ψ) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt (ρ ∘ τ) gInf β ψ := by
+      τ gInf β ψ) :
+    BumpMetricConvergence (I := I) Φ R bf hsrc (ρ ∘ τ) gInf β ψ := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -122,15 +122,15 @@ theorem of_compSubseq
     obtain ⟨k₀, hk₀⟩ := h.convergence K hK p ε hε
     refine ⟨k₀, fun k hk t ht => ?_⟩
     change metricDerivNormSupOn (I := I) K p
-      (gSeqExt (I := I) Φ R bf hsrc htgt (ρ (τ k)) t) (gInf t) R < ε
-    rw [← gSeqExt_compSubseq (I := I) (Φ := Φ) R bf hsrc htgt ρ hρ]
+      (gSeqExt (I := I) Φ R bf hsrc (ρ (τ k)) t) (gInf t) R < ε
+    rw [← gSeqExt_compSubseq (I := I) (Φ := Φ) R bf hsrc ρ hρ]
     exact hk₀ k hk t ht
   · intro K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := h.convergencePt K hK p ε hε
     refine ⟨k₀, fun k hk t ht a ha x hx => ?_⟩
     change metricDerivNorm (I := I) a
-      (gSeqExt (I := I) Φ R bf hsrc htgt (ρ (τ k)) t) (gInf t) R x < ε
-    rw [← gSeqExt_compSubseq (I := I) (Φ := Φ) R bf hsrc htgt ρ hρ]
+      (gSeqExt (I := I) Φ R bf hsrc (ρ (τ k)) t) (gInf t) R x < ε
+    rw [← gSeqExt_compSubseq (I := I) (Φ := Φ) R bf hsrc ρ hρ]
     exact hk₀ k hk t ht a ha x hx
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -140,16 +140,16 @@ theorem of_tail
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {ρ : Nat → Nat}
     {gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M}
     {β ψ : Real} (m : Nat)
-    (h : BumpMetricConvergence (I := I) Φ R bf hsrc htgt
+    (h : BumpMetricConvergence (I := I) Φ R bf hsrc
       (fun k => ρ (k + m)) gInf β ψ) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gInf β ψ := by
+    BumpMetricConvergence (I := I) Φ R bf hsrc ρ gInf β ψ := by
   refine ⟨?_, ?_⟩
   · intro K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := h.convergence K hK p ε hε
@@ -169,16 +169,16 @@ theorem mono
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {ρ : Nat → Nat}
     {gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M}
     {β ψ c d : Real}
-    (h : BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gInf β ψ)
+    (h : BumpMetricConvergence (I := I) Φ R bf hsrc ρ gInf β ψ)
     (hsub : Set.Icc c d ⊆ Set.Icc β ψ) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gInf c d := by
+    BumpMetricConvergence (I := I) Φ R bf hsrc ρ gInf c d := by
   refine ⟨?_, ?_⟩
   · intro K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := h.convergence K hK p ε hε
@@ -194,16 +194,16 @@ protected theorem congr
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {ρ : Nat → Nat}
     {A B : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M}
     {β ψ : Real}
-    (h : BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ A β ψ)
+    (h : BumpMetricConvergence (I := I) Φ R bf hsrc ρ A β ψ)
     (hAB : ∀ t, t ∈ Set.Icc β ψ → A t = B t) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ B β ψ := by
+    BumpMetricConvergence (I := I) Φ R bf hsrc ρ B β ψ := by
   refine ⟨?_, ?_⟩
   · intro K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := h.convergence K hK p ε hε
@@ -221,15 +221,15 @@ theorem unique
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {ρ : Nat → Nat}
     {A B : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M}
     {β₁ ψ₁ β₂ ψ₂ t : Real}
-    (hA : BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ A β₁ ψ₁)
-    (hB : BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ B β₂ ψ₂)
+    (hA : BumpMetricConvergence (I := I) Φ R bf hsrc ρ A β₁ ψ₁)
+    (hB : BumpMetricConvergence (I := I) Φ R bf hsrc ρ B β₂ ψ₂)
     (htA : t ∈ Set.Icc β₁ ψ₁) (htB : t ∈ Set.Icc β₂ ψ₂) :
     A t = B t := by
   let : TopologicalSpace P.M := P.topology
@@ -238,7 +238,7 @@ theorem unique
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   refine metricCInf_unique (I := I)
-    (fun k => gSeqExt (I := I) Φ R bf hsrc htgt (ρ k) t) (A t) (B t) R R ?_ ?_
+    (fun k => gSeqExt (I := I) Φ R bf hsrc (ρ k) t) (A t) (B t) R R ?_ ?_
   · intro K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := hA.convergence K hK p ε hε
     exact ⟨k₀, fun k hk => hk₀ k hk t htA⟩
@@ -257,9 +257,9 @@ theorem bump_convergence
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    {β ψ : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt co.φ co.gInf β ψ :=
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {β ψ : Real} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ) :
+    BumpMetricConvergence (I := I) Φ R bf hsrc co.φ co.gInf β ψ :=
   ⟨co.convergence, co.convergencePt⟩
 
 end FlowMetricConvergenceData
@@ -269,7 +269,7 @@ structure OpenMetricConvergenceData
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (a b t₀ : Real) where
   φ : Nat → Nat
   strictMono : StrictMono φ
@@ -278,7 +278,7 @@ structure OpenMetricConvergenceData
     letI : IsManifold I ∞ P.M := P.smooth
     Real → SmoothRiemannianMetric I P.M
   convergenceOn : ∀ n : Nat,
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt φ gInf
+    BumpMetricConvergence (I := I) Φ R bf hsrc φ gInf
       (RealTimeInterval.openWindowLeft a t₀ n)
       (RealTimeInterval.openWindowRight b t₀ n)
 
@@ -289,10 +289,10 @@ noncomputable def atWindow
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ : Real}
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀) (n : Nat) :
-    FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) (n : Nat) :
+    FlowMetricConvergenceData (I := I) Φ R bf hsrc
       (RealTimeInterval.openWindowLeft a t₀ n)
       (RealTimeInterval.openWindowRight b t₀ n) where
   φ := co.φ
@@ -308,11 +308,11 @@ theorem convergence_Icc
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ c d : Real}
-    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (ht₀ : t₀ ∈ Set.Ioo a b) (hcd : Set.Icc c d ⊆ Set.Ioo a b) :
-    BumpMetricConvergence (I := I) Φ R bf hsrc htgt co.φ co.gInf c d := by
+    BumpMetricConvergence (I := I) Φ R bf hsrc co.φ co.gInf c d := by
   obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_superset ht₀ hcd
   exact BumpMetricConvergence.mono (Φ := Φ) (co.convergenceOn n) hn
 
@@ -325,7 +325,7 @@ theorem nonempty_openMetricConvergenceData
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (hrefine : ∀ n : Nat, ∀ ρ : Nat → Nat, StrictMono ρ →
       ∃ τ : Nat → Nat, StrictMono τ ∧
@@ -333,17 +333,17 @@ theorem nonempty_openMetricConvergenceData
           letI : ChartedSpace H P.M := P.charted
           letI : IsManifold I ∞ P.M := P.smooth
           Real → SmoothRiemannianMetric I P.M,
-          BumpMetricConvergence (I := I) Φ R bf hsrc htgt (ρ ∘ τ) gN
+          BumpMetricConvergence (I := I) Φ R bf hsrc (ρ ∘ τ) gN
             (RealTimeInterval.openWindowLeft a t₀ n)
             (RealTimeInterval.openWindowRight b t₀ n)) :
-    Nonempty (OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀) := by
+    Nonempty (OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) := by
   classical
   let Pwin : Nat → (Nat → Nat) → Prop := fun n ρ =>
     ∃ gN : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M,
-      BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gN
+      BumpMetricConvergence (I := I) Φ R bf hsrc ρ gN
         (RealTimeInterval.openWindowLeft a t₀ n)
         (RealTimeInterval.openWindowRight b t₀ n)
   obtain ⟨φ, hφ, hPφ⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall Pwin
@@ -395,7 +395,7 @@ theorem exists_openMetricConvergenceData_of_bounds
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
     (cLow : Nat -> Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
@@ -416,7 +416,7 @@ theorem exists_openMetricConvergenceData_of_bounds
               sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
               sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -426,7 +426,7 @@ theorem exists_openMetricConvergenceData_of_bounds
         t ∈ RealTimeInterval.openWindow a b t₀ n ->
         ∀ z : P.M, z ∈ bf.grow k ->
           metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= C)
+            (gSeqExt (I := I) Φ R bf hsrc k t) R z <= C)
     (hlipTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : T2Space P.M := P.t2
@@ -438,8 +438,8 @@ theorem exists_openMetricConvergenceData_of_bounds
           t ∈ RealTimeInterval.openWindow a b t₀ n ->
           ∀ q : Nat, q <= p -> ∀ z : P.M, z ∈ bf.grow k ->
             metricDerivNorm (I := I) q
-              (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <=
+              (gSeqExt (I := I) Φ R bf hsrc k s)
+              (gSeqExt (I := I) Φ R bf hsrc k t) R z <=
                 Lt * |s - t|)
     (hlipSource : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -467,10 +467,10 @@ theorem exists_openMetricConvergenceData_of_bounds
               ∀ q : Nat, q <= p ->
                 ∀ y : SourceDomain (I := I) Φ k, y ∈ C ->
                   metricDerivNorm (I := I) q
-                    (sourceMetric (I := I) Φ hsrc htgt k s)
-                    (sourceMetric (I := I) Φ hsrc htgt k t)
+                    (sourceMetric (I := I) Φ k s)
+                    (sourceMetric (I := I) Φ k t)
                     (sourceMetricRestriction (I := I) Φ R k) y <= Ls * |s - t|) :
-    Nonempty (OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀) := by
+    Nonempty (OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) := by
   classical
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -502,16 +502,16 @@ theorem exists_openMetricConvergenceData_of_bounds
           letI : IsManifold I ∞
               (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
                 sourceDomSmooth (I := I) (Φ.compSubseq ρ hρ) k
-          (sourceMetric (I := I) (Φ.compSubseq ρ hρ) hsrcρ htgtρ k t).inner y v v := by
+          (sourceMetric (I := I) (Φ.compSubseq ρ hρ) k t).inner y v v := by
     intro k t ht y v
     have hb := hbound n (ρ k) t ht y v
-    rw [← sourceMetric_compSubseq (I := I) (Φ := Φ) hsrc htgt ρ hρ k] at hb
+    rw [← sourceMetric_compSubseq (I := I) (Φ := Φ) ρ hρ k] at hb
     exact hb
   have hcovTailρ : ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real),
       t ∈ RealTimeInterval.openWindow a b t₀ n ->
       ∀ z : P.M, z ∈ bfρ.grow k ->
         metricCovDerivNorm (I := I) q
-          (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ htgtρ k t) R z <= C := by
+          (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ k t) R z <= C := by
     intro q
     obtain ⟨C, hC⟩ := hcovTail n q
     refine ⟨C, fun k t ht z hz => ?_⟩
@@ -524,8 +524,8 @@ theorem exists_openMetricConvergenceData_of_bounds
         t ∈ RealTimeInterval.openWindow a b t₀ n ->
         ∀ q : Nat, q <= p -> ∀ z : P.M, z ∈ bfρ.grow k ->
           metricDerivNorm (I := I) q
-            (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ htgtρ k s)
-            (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ htgtρ k t) R z <=
+            (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ k s)
+            (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ k t) R z <=
               Lt * |s - t| := by
     intro p
     obtain ⟨Lt, hLt0, hLt⟩ := hlipTail n p
@@ -556,8 +556,8 @@ theorem exists_openMetricConvergenceData_of_bounds
             ∀ q : Nat, q <= p ->
               ∀ y : SourceDomain (I := I) (Φ.compSubseq ρ hρ) k, y ∈ C ->
                 metricDerivNorm (I := I) q
-                  (sourceMetric (I := I) (Φ.compSubseq ρ hρ) hsrcρ htgtρ k s)
-                  (sourceMetric (I := I) (Φ.compSubseq ρ hρ) hsrcρ htgtρ k t)
+                  (sourceMetric (I := I) (Φ.compSubseq ρ hρ) k s)
+                  (sourceMetric (I := I) (Φ.compSubseq ρ hρ) k t)
                   (sourceMetricRestriction (I := I) (Φ.compSubseq ρ hρ) R k) y <=
                     Ls * |s - t| := by
     intro k C hC p
@@ -570,7 +570,7 @@ theorem exists_openMetricConvergenceData_of_bounds
       RealTimeInterval.openWindowRight b t₀ n :=
     (RealTimeInterval.initial_mem_window ht₀ n).1.trans
       (RealTimeInterval.initial_mem_window ht₀ n).2
-  let coρ := flowMetricConvergenceData (I := I) (Φ := Φ.compSubseq ρ hρ) R bfρ hsrcρ htgtρ
+  let coρ := flowMetricConvergenceData (I := I) (Φ := Φ.compSubseq ρ hρ) R bfρ hsrcρ
     (RealTimeInterval.openWindowLeft a t₀ n)
     (RealTimeInterval.openWindowRight b t₀ n) hβψ (cLow n) (hcLow n)
     hboundρ hcovTailρ hlipTailρ hlipSourceρ

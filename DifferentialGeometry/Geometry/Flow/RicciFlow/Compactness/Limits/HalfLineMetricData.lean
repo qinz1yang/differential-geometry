@@ -90,8 +90,8 @@ theorem exists_complete_halfLineMetricConvergenceData_of_local_curvature_bound
         (R : SmoothRiemannianMetric I P.M),
         R = P.metric ∧ RiemannianMetricComplete R ∧
         ∃ (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-          (htgt : TargetIsSigmaCompact Phi)
-          (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
+          (_ : TargetIsSigmaCompact Phi)
+          (co : HalfLineMetricConvergenceData Phi R bf hsrc),
           ConnectedSpace P.M ∧
             ∀ t : ℝ, t ≤ 0 →
               MetricComplete ({ P with metric := co.gInf t } : PointedRiemannianManifold I) := by
@@ -114,13 +114,13 @@ theorem exists_complete_halfLineMetricConvergenceData_of_local_curvature_bound
   have htgt : TargetIsSigmaCompact Phi := fun i =>
     DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Phi.target_open i)
   obtain ⟨bf⟩ := nonempty_bumpFamily Phi
-  let G := gSeqExt Phi P.metric bf hsrc htgt
-  have hG := eventually_gSeqExt_eq_pullback Phi P.metric bf hsrc htgt
+  let G := gSeqExt Phi P.metric bf hsrc
+  have hG := eventually_gSeqExt_eq_pullback Phi P.metric bf hsrc
   have hbounds := exists_eventually_pointed_extension_metric_bounds_on_compact
     X hD hcomplete mc.strictMono.tendsto_atTop mc.maps mc.convergence.metrics hcanonical
     mc.limit_complete G hG hlocal hlower
   have hlow := exists_eventually_pointed_metric_extension_lower_bound X
-    mc.strictMono.tendsto_atTop mc.maps mc.convergence.metrics hcanonical bf hsrc htgt hlower
+    mc.strictMono.tendsto_atTop mc.maps mc.convergence.metrics hcanonical bf hsrc hlower
   have hwindow (n : ℕ) : Icc (-(n : ℝ)) 0 ⊆ Icc (-((n : ℝ) + 1)) 0 :=
     fun _ ht => ⟨by linarith [ht.1], ht.2⟩
   have hind (n i : ℕ) (K : Set P.M) (hK : IsCompact K) (p : ℕ) :
@@ -148,7 +148,7 @@ theorem exists_complete_halfLineMetricConvergenceData_of_local_curvature_bound
     obtain ⟨C, L, _hC, _hL, hb⟩ := hbounds ((n : ℝ) + 1) (by positivity) q K hK
     exact ⟨C, hb.mono fun _ hi x hx => hi.1 q le_rfl t (hwindow n ht) x hx⟩
   obtain ⟨co⟩ := exists_halfLineMetricConvergenceData_of_eventual_pointwise_lower
-    Phi P.metric bf hsrc htgt hind hlip hcov (fun n t ht x => by
+    Phi P.metric bf hsrc hind hlip hcov (fun n t ht x => by
       obtain ⟨c, hc, hb⟩ := hlow ((n : ℝ) + 1) (by positivity)
       exact ⟨c, hc, (hb {x} isCompact_singleton).mono fun _ hi v =>
         hi t (hwindow n ht) x (mem_singleton x) v⟩)

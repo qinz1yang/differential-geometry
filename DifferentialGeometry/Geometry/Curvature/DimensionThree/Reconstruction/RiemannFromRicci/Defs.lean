@@ -80,7 +80,7 @@ def ricciCovAt
       fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
     simpa [hleft, hY] using hmap
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem ricciCovAt_add
     (Ric : Tensor02At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
@@ -102,7 +102,7 @@ private theorem ricciCovAt_add
     fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
   simpa [ricciCovAt, hleft, hX, hY] using hmap
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem ricciCovAt_smul
     (Ric : Tensor02At (I := I) (M := M) x)
     (c : Real) (X : TangentSpace I x) :

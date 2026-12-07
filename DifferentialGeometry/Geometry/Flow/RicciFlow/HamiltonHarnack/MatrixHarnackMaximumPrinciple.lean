@@ -1810,6 +1810,7 @@ private theorem exists_contMDiff_eqOn_nhd_of_contMDiffOn
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [SigmaCompactSpace M]
     [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor0SOneFormToStrongDual_apply {x : M}
     (W : Tensor0SSpace 1 I x) (X : TangentSpace I x) :
     tensor0SOneFormToStrongDual (I := I) W X =
@@ -4391,7 +4392,7 @@ private theorem hamiltonHarnackQuadraticAt_restrictOpen
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
     (O : TopologicalSpace.Opens M)
-    [SigmaCompactSpace O] [T2Space O] [BoundarylessManifold I O]
+    [T2Space O] [BoundarylessManifold I O]
     [IsManifold I 1 O] [IsManifold I 2 O]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) O]
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : O)

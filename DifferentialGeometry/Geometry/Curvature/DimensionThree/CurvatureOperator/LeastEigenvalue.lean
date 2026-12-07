@@ -37,7 +37,7 @@ noncomputable def curvatureOperatorMatrixAt
       (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_isHermitian
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -67,6 +67,7 @@ theorem curvatureOperatorMatrixAt_isHermitian
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_trace_eq_sectionalSum
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -79,7 +80,7 @@ theorem curvatureOperatorMatrixAt_trace_eq_sectionalSum
   simp [Matrix.diag]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_eigenvalues_trace_eq_sectionalSum
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -105,7 +106,7 @@ noncomputable def orderedSectionalCurvaturesAt
   (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -130,7 +131,7 @@ theorem curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     _ = ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := hperm.symm
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem orderedSectionalCurvaturesAt_antitone
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -138,7 +139,7 @@ theorem orderedSectionalCurvaturesAt_antitone
   (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀_antitone
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem orderedSectionalCurvaturesAt_two_le_one
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -147,7 +148,7 @@ theorem orderedSectionalCurvaturesAt_two_le_one
   (orderedSectionalCurvaturesAt_antitone (I := I) x basis A) (by decide : (1 : Fin 3) ≤ 2)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem orderedSectionalCurvaturesAt_one_le_zero
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -157,6 +158,7 @@ theorem orderedSectionalCurvaturesAt_one_le_zero
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -538,7 +540,7 @@ theorem algebraicCurvatureIdentityQuadraticEval_nonneg
         exact sq_nonneg _)))
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_rayleigh_lower
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -654,6 +656,7 @@ private theorem sum_antisym_pair_eq_bivectorSum {F : Fin 3 → Fin 3 → Real}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_first {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -667,6 +670,7 @@ private theorem tensor04StandardAt_expand_first {x : M}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_second {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -689,6 +693,7 @@ private theorem tensor04StandardAt_expand_second {x : M}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_third {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -708,7 +713,7 @@ private theorem tensor04StandardAt_expand_third {x : M}
     hForm.pair_swap v w (basis p) q]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_fourth {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -728,7 +733,7 @@ private theorem tensor04StandardAt_expand_fourth {x : M}
     hForm.pair_swap v w z (basis p)]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_repr {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -763,7 +768,7 @@ private theorem tensor04StandardAt_expand_repr {x : M}
   ring
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_bivectorQuad_expand {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -840,7 +845,7 @@ private theorem tensor04StandardAt_bivectorQuad_expand {x : M}
   ring
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -994,6 +999,7 @@ theorem algebraicCurvatureOperatorQuadraticEval_rayleighLower
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_quad_eq_inner
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)

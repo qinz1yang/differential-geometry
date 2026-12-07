@@ -35,8 +35,8 @@ namespace HalfLineMetricConvergenceData
 theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
     [PreconnectedSpace P.M]
     (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : Iic (0 : ℝ) ⊆ X.D.carrier)
     {a c : ℝ} (ha : 1 ≤ a) (μ : Measure (Ioo a c))
     (ell : C(P.M × Ici (1 : ℝ), ℝ)) (p : P.M) {r : ℝ} (hr : 0 < r) :

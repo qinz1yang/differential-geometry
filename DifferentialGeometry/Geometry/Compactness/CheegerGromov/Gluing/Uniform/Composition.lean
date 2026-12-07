@@ -206,7 +206,7 @@ theorem uniformHatIdOfComp
     (hKV : forall gamma : Fin (pb.A r), forall v : E,
       v ∈ coordK gamma -> Binf gamma v ∈ V gamma) :
     let hcomplete :=
-      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -413,7 +413,7 @@ theorem uniformHatIdSelfComp
     (hKV : forall gamma : Fin (pb.A r), forall v : E,
       v ∈ coordK gamma -> Binf gamma v ∈ V gamma) :
     let hcomplete :=
-      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -487,7 +487,7 @@ theorem uniformHatIdSelfComp
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   let hcomplete :=
-    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
   let pointsSeq :=
     decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
   exact

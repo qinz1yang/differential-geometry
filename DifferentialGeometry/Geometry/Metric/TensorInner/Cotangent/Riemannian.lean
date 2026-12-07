@@ -49,7 +49,7 @@ def cotangentToDual {x : M} (α : Tensor0SSpace 1 I x) :
     Module.Dual Real (TangentSpace I x) :=
   (cotangentToCLM (I := I) α).toLinearMap
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem cotangentToDual_apply {x : M}
     (α : Tensor0SSpace 1 I x) (X : TangentSpace I x) :
     cotangentToDual (I := I) α X = α (fun _ : Fin 1 => X) := by
@@ -65,13 +65,13 @@ def cotangentToDualLinear {x : M} :
     ext X
     rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem cotangentToDualLinear_apply {x : M}
     (α : Tensor0SSpace 1 I x) :
     cotangentToDualLinear (I := I) α = cotangentToDual (I := I) α := by
   rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem cotangentToDualLinear_injective {x : M} :
     Function.Injective (cotangentToDualLinear (I := I) (x := x)) := by
   intro α β h

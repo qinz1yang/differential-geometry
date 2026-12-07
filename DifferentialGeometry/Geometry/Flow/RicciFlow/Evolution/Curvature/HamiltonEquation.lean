@@ -147,6 +147,7 @@ private theorem coordNab2_eq
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I 1 M]
   [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04_sum_last
     {Idx : Type*} [Fintype Idx] {x : M}
     (T : Tensor04At (I := I) (M := M) x)
@@ -266,6 +267,7 @@ private theorem rawTensor_apply
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I 1 M]
   [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem hessVar_apply {x : M}
     (N : Tensor04At (I := I) (M := M) x)
     (A B C D : TangentSpace I x) :

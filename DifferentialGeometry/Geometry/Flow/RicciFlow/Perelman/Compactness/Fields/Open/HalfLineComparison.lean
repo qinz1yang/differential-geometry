@@ -31,8 +31,8 @@ theorem HalfLineMetricConvergenceData.eventually_metric_comparison
     {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
@@ -42,7 +42,7 @@ theorem HalfLineMetricConvergenceData.eventually_metric_comparison
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
   let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hL : IsSolutionOn L := co.isSolutionOn Phi hcarrier hregular
+  have hL : IsSolutionOn L := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   obtain ⟨n, hn⟩ := exists_nat_ge (1 - a)
   have hnb : -(n : ℝ) < 0 := by linarith
   have hslab : Icc (-(n : ℝ) - 1) 0 ⊆ X.D.carrier := by
@@ -116,8 +116,8 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
     {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
     {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
-    {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : X.D.regular = Iio 0)
     (c : ℕ → ℝ) (hc : ∀ i, 0 < c i) (hctop : Tendsto c atTop (𝓝 1))
     (T : ℝ) (hT : 0 < T) (K : Set P.M) (hK : IsCompact K)
@@ -143,7 +143,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
   obtain ⟨bf'⟩ := nonempty_bumpFamily Psi
   let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
   have hL : IsSolutionOn L := by
-    have hsol := co.isSolutionOn Phi hcarrier hregular.symm.subset
+    have hsol := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular.symm.subset
     apply isSolutionOn_timeRestrict hsol
     · rw [hcarrier]; exact Subset.rfl
     · rw [hregular]; exact Subset.rfl
@@ -154,13 +154,13 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
     rw [parabolicTime, zero_add]
   have hnorm : ∀ Q : Set P.M, IsCompact Q → ∀ r : ℕ, ∀ eta : ℝ, 0 < eta →
       ∃ N : ℕ, ∀ i ≥ N, ∀ s ∈ Icc (-T) 0,
-        metricDerivNormSupOn Q r (gSeqExt Psi R bf' hsrc' htgt' i s) (co.gInf s) R < eta := by
+        metricDerivNormSupOn Q r (gSeqExt Psi R bf' hsrc' i s) (co.gInf s) R < eta := by
     intro Q hQ r eta heta
-    have hconv := co.parabolicRescale_extension_converges Phi hcarrier hregular.symm.subset
+    have hconv := co.parabolicRescale_extension_converges (htgt := htgt) Phi hcarrier hregular.symm.subset
       c hc hctop T hT Q hQ r (eta / 2) (by positivity)
     have hold := co.strictMono.tendsto_atTop.eventually
-      (eventually_gSeqExt_eq_pullback Phi R bf hsrc htgt Q hQ)
-    have hnew := eventually_gSeqExt_eq_pullback Psi R bf' hsrc' htgt' Q hQ
+      (eventually_gSeqExt_eq_pullback Phi R bf hsrc Q hQ)
+    have hnew := eventually_gSeqExt_eq_pullback Psi R bf' hsrc' Q hQ
     obtain ⟨N, hN⟩ := eventually_atTop.mp (hconv.and (hold.and hnew))
     refine ⟨N, fun i hi s hs => ?_⟩
     obtain ⟨hconv, ⟨U, hU, hQU, _hUsrc, hUeq⟩, V, hV, hQV, _hVsrc, hVeq⟩ := hN i hi
@@ -168,16 +168,16 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
       (eta / 2) (by positivity) ?_) (by linarith)
     intro a ha x hx
     have hlocal : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        (gSeqExt Psi R bf' hsrc' htgt' i s).inner y v w =
+        (gSeqExt Psi R bf' hsrc' i s).inner y v w =
           (scaleMetric (c i) (hc i)
-            (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i))).inner y v w := by
+            (gSeqExt Phi R bf hsrc (co.φ i) (s / c i))).inner y v w := by
       filter_upwards [(hU.inter hV).mem_nhds ⟨hQU hx, hQV hx⟩] with y hy
       intro v w
       rw [hVeq s y hy.2 v w, hsourceMetric]
       change (c i) * ((X.term (phi (co.φ i))).S.base.metric (s / c i)).inner
         (Phi.map (co.φ i) y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map (co.φ i)) y v)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map (co.φ i)) y w) =
-          (c i) * (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i)).inner y v w
+          (c i) * (gSeqExt Phi R bf hsrc (co.φ i) (s / c i)).inner y v w
       rw [hUeq (s / c i) y hy.1 v w]
     rw [metricDerivNorm_eq_of_metric_eventuallyEq a _ _ _ R x hlocal]
     exact ((derivNorm_le_sup hQ ha _ _ _ hx).trans_lt (hconv s hs)).le

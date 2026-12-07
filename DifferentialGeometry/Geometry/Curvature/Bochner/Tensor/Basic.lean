@@ -1505,7 +1505,7 @@ section Tensor02ProductProducer
 
 variable [FiniteDimensional Real E]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem ricciNormScalarLaplacianExpansionInFrame_of_tensor02_product_rule
     (ricciNormLap : Time -> M -> Real)
     (roughLapRic : Time -> M -> Idx -> Idx -> Real)

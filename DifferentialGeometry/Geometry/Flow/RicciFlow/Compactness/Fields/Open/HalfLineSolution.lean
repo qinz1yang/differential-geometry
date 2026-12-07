@@ -28,8 +28,8 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_carrier_subset
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
-    {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+    (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hreg : Iio 0 ⊆ X.D.regular) {D : RealTimeInterval}
     (hD : D.carrier ⊆ Iio 0) :
     letI : TopologicalSpace P.M := P.topology
@@ -46,9 +46,9 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_carrier_subset
   have hS : IsSolutionOn ({ base := { metric := co.gInf } } :
       SolutionOn (I := I) (M := P.M) D₀) := by
     apply isSolutionOn_of_joint_metric D₀ (uniqueDiffOn_Iio 0) co.gInf
-      (co.metricCLMSection_smooth (Φ := Φ) hreg)
+      (co.metricCLMSection_smooth (htgt := htgt) (Φ := Φ) hreg)
     intro t ht x v w
-    exact (co.metric_hasDerivAt Φ hreg ht x v w).hasDerivWithinAt
+    exact (co.metric_hasDerivAt (htgt := htgt) Φ hreg ht x v w).hasDerivWithinAt
   exact isSolutionOn_timeRestrict hS hD (fun t ht => hD (D.regular_subset ht))
 
 end DifferentialGeometry.CheegerGromovCompactness

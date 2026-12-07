@@ -30,7 +30,7 @@ private theorem section_apply_contMDiff {r : ℕ}
   TensorMultilinear.contMDiffAt_section_apply (fun b => A b) (A.contMDiff y)
     (fun i b => V i b) (fun i => (V i).contMDiff y)
 
-omit [I.Boundaryless] [T2Space M] in
+omit [I.Boundaryless] [T2Space M] [IsManifold I ∞ M] in
 private theorem hasDerivAt_apply_update {r : ℕ} {x : M}
     {B : ℝ → Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r x}
     {Bd : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r x}

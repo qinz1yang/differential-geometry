@@ -168,6 +168,7 @@ theorem abs_metricRm04StandardAt_centeredChartBasis_le_of_jet_bounds
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M] [I.Boundaryless] in
+omit [IsManifold I ∞ M] in
 private theorem coordInner0S_four_le_of_component_bounds
     {Idx : Type*} [Fintype Idx] {x : M}
     {A : Tensor0SBundle.Tensor0SSpace 4 I x}

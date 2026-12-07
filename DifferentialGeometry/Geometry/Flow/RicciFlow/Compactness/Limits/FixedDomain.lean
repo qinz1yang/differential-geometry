@@ -77,20 +77,20 @@ private theorem fixed_domain_metric_limit
     chi_one := fun _ => ⟨univ, isOpen_univ, subset_univ _, fun _ _ => rfl⟩ }
   have hsrc : SourceIsSigmaCompact Phi := fun _ => isSigmaCompact_univ
   have htgt : TargetIsSigmaCompact Phi := fun _ => isSigmaCompact_univ
-  have hG (i : ℕ) (t : ℝ) : gSeqExt Phi P.metric bf hsrc htgt i t =
+  have hG (i : ℕ) (t : ℝ) : gSeqExt Phi P.metric bf hsrc i t =
       (S i).base.metric t := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    have h := gSeqExt_inner_of_mem Phi P.metric bf hsrc htgt i t x (mem_univ _) v w
-    change _ = (1 : ℝ) • (sourceMetric Phi hsrc htgt i t).inner ⟨x, mem_univ _⟩ v w +
+    have h := gSeqExt_inner_of_mem Phi P.metric bf hsrc i t x (mem_univ _) v w
+    change _ = (1 : ℝ) • (sourceMetric Phi i t).inner ⟨x, mem_univ _⟩ v w +
       (1 - 1 : ℝ) • P.metric.inner x v w at h
     rw [one_smul, sub_self, zero_smul, add_zero] at h
     refine h.trans ((DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
-      Phi hsrc htgt i t x (mem_univ _) v w).trans ?_)
+      Phi hsrc i t x (mem_univ _) v w).trans ?_)
     change ((S i).base.metric t).inner x (mfderiv I I id x v) (mfderiv I I id x w) = _
     rw [mfderiv_id]
     rfl
-  let co : FlowMetricConvergenceData Phi P.metric bf hsrc htgt a b := {
+  let co : FlowMetricConvergenceData Phi P.metric bf hsrc a b := {
     φ := rho
     strictMono := hrho
     gInf := g
@@ -106,16 +106,16 @@ private theorem fixed_domain_metric_limit
       exact (derivNorm_le_sup hK hq _ _ _ hx).trans_lt (hN i hi t ht) }
   have htime' : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ i in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q (gSeqExt Phi P.metric bf hsrc htgt i s)
-          (gSeqExt Phi P.metric bf hsrc htgt i t) P.metric x ≤ L * |s - t| := by
+        metricDerivNorm q (gSeqExt Phi P.metric bf hsrc i s)
+          (gSeqExt Phi P.metric bf hsrc i t) P.metric x ≤ L * |s - t| := by
     intro K hK p
     filter_upwards [htime K hK p] with i hi
     obtain ⟨L, hL⟩ := hi
     exact ⟨L, fun s hs t ht q hq x hx => by
       rw [hG, hG]
       exact hL s hs t ht q hq x hx⟩
-  refine ⟨co.isSolutionOn_closed hab rfl Subset.rfl htime', ?_⟩
-  apply co.gramSmoothIcc (Φ := Phi) hab Subset.rfl Subset.rfl
+  refine ⟨co.isSolutionOn_closed (htgt := htgt) hab rfl Subset.rfl htime', ?_⟩
+  apply co.gramSmoothIcc (htgt := htgt) (Φ := Phi) hab Subset.rfl Subset.rfl
   apply co.gramJets_of_stage (Φ := Phi)
   intro r p i j C hC hCt
   have hK : IsCompact ((extChartAt I p).symm '' C) :=
@@ -123,7 +123,7 @@ private theorem fixed_domain_metric_limit
   filter_upwards [hrho.tendsto_atTop.eventually (htime' _ hK r)] with k hk
   obtain ⟨L, hL⟩ := hk
   exact chartGram_jets_continuousOn_of_metric_time_lipschitz
-    (gSeqExt Phi P.metric bf hsrc htgt (rho k)) P.metric (Icc a b) p r hC hCt hL i j
+    (gSeqExt Phi P.metric bf hsrc (rho k)) P.metric (Icc a b) p r hC hCt hL i j
 
 theorem isSolutionOn_of_fixed_domain_metric_convergence
     (P : PointedRiemannianManifold (I := I))

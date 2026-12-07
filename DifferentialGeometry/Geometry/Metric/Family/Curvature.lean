@@ -44,7 +44,7 @@ def toTensorField (Ric : RicciAtFamily (I := I) (M := M)) :
     DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real :=
   fun t x X Y => Ric t x (DifferentialGeometry.Geometry.Curvature.vec2 X Y)
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 @[simp] theorem toTensorField_apply
     (Ric : RicciAtFamily (I := I) (M := M))
     (t : Real) (x : M) (X Y : TangentSpace I x) :

@@ -20,6 +20,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 
+omit [IsManifold I 1 M] in
 theorem inner0S_comp_of_isometry
     {g0 g1 : SmoothRiemannianMetric I M} {p y : M}
     (e : TangentSpace I p ≃L[Real] TangentSpace I y)

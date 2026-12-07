@@ -43,13 +43,13 @@ theorem eventually_metric_comparison_of_extension_gram_convergence
     (hgram : ∀ (p : P.M) (i j : Fin (Module.finrank ℝ ThreeSpace)), ∀ Q : Set ThreeSpace,
       IsCompact Q → Q ⊆ (extChartAt Topology.Manifold.ThreeSpaceModel p).target → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc u v, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (gSeqExt Phi R bf hsrc htgt n t) p i j) y -
+        ‖iteratedFDeriv ℝ r (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (gSeqExt Phi R bf hsrc n t) p i j) y -
           iteratedFDeriv ℝ r (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (L.base.metric t) p i j) y‖ ≤ ε)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.base.metric
       (fun t => (X.term (phi i)).S.base.metric t) (Phi.map i) K (Icc u v) order ε) := by
   classical
-  let G : ℕ → ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M := gSeqExt Phi R bf hsrc htgt
+  let G : ℕ → ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M := gSeqExt Phi R bf hsrc
   obtain ⟨B, hBzero, hB⟩ := exists_pointed_extension_time_jets_on_closed_window
     Phi R bf hsrc htgt hac hcb hslab hregular
   obtain ⟨C, hCzero, hC⟩ := exists_closedWindow_metric_time_fields L hL
@@ -67,9 +67,9 @@ theorem eventually_metric_comparison_of_extension_gram_convergence
       fun x hx => ⟨hgrow (hN i hi hx), bf.grow_subset i (hN i hi hx)⟩,
       inter_subset_right, ?_⟩
     intro t x hx v w
-    have heq := gSeqExt_inner_of_mem Phi R bf hsrc htgt i t x hx.2 v w
+    have heq := gSeqExt_inner_of_mem Phi R bf hsrc i t x hx.2 v w
     rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
-    exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
+    exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc i t x hx.2 v w)
   exact eventually_pointed_metric_comparison_on_strict_closedWindow Phi L hL
     hac hcb hslab hregular hslab₀ hregular₀ G hG B C hBzero hCzero hB
     (fun q t ht x => (hC q t ht x).2) huv hJb hgram K hK order ε hε
@@ -113,7 +113,7 @@ theorem eventually_metric_comparison_of_extension_convergence
     (gRef : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M)
     (hconv : ∀ K : Set P.M, IsCompact K → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc u v,
-        metricDerivNormSupOn (I := Topology.Manifold.ThreeSpaceModel) K r (gSeqExt Phi R bf hsrc htgt n t)
+        metricDerivNormSupOn (I := Topology.Manifold.ThreeSpaceModel) K r (gSeqExt Phi R bf hsrc n t)
           (L.base.metric t) gRef < ε)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.base.metric
@@ -121,7 +121,7 @@ theorem eventually_metric_comparison_of_extension_convergence
   apply eventually_metric_comparison_of_extension_gram_convergence Phi R bf hsrc htgt L hL
     hac hcb hslab hregular hslab₀ hregular₀ huv hJb ?_ K hK order ε hε
   intro p i j Q hQ hQt r
-  exact uniform_chartGram_jets_of_metricDerivNormSupOn gRef (gSeqExt Phi R bf hsrc htgt)
+  exact uniform_chartGram_jets_of_metricDerivNormSupOn gRef (gSeqExt Phi R bf hsrc)
     L.base.metric (Icc u v) hconv p hQ hQt r i j
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -164,7 +164,7 @@ theorem eventually_metric_comparison_of_extension_subsequence_convergence
     (gRef : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M)
     (hconv : ∀ K : Set P.M, IsCompact K → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc u v,
-        metricDerivNormSupOn (I := Topology.Manifold.ThreeSpaceModel) K r (gSeqExt Phi R bf hsrc htgt (f n) t)
+        metricDerivNormSupOn (I := Topology.Manifold.ThreeSpaceModel) K r (gSeqExt Phi R bf hsrc (f n) t)
           (L.base.metric t) gRef < ε)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.base.metric
@@ -209,7 +209,7 @@ theorem eventually_metric_comparison
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
     {rho : ℕ → ℕ} (hrho : StrictMono rho) {β ψ : ℝ}
     {D₀ : RealTimeInterval} (L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D₀) (hL : IsSolutionOn L)
-    (hconv : BumpMetricConvergence Phi R bf hsrc htgt rho L.base.metric β ψ)
+    (hconv : BumpMetricConvergence Phi R bf hsrc rho L.base.metric β ψ)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)

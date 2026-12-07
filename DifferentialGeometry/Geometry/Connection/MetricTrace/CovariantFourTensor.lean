@@ -80,7 +80,7 @@ def covariantFourTracePerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_tensor0S_update_zero {s : ℕ} {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> TangentSpace I x) (a : Fin s) :

@@ -91,7 +91,7 @@ theorem metricDerivNormSupOn_le_of_forall
 
 omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [IsManifold I 1 M] in
 theorem timeLipschitz_of_hasDerivAt
     (gRef : SmoothRiemannianMetric I M) (a : Nat)
     (g : Real → SmoothRiemannianMetric I M)

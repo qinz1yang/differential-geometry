@@ -97,7 +97,7 @@ structure FlowMetricConvergenceData
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real) where
   φ : Nat -> Nat
   strictMono : StrictMono φ
@@ -114,7 +114,7 @@ structure FlowMetricConvergenceData
       exists k0 : Nat, forall k : Nat, k0 <= k ->
         forall t, t ∈ Set.Icc β ψ ->
           metricDerivNormSupOn (I := I) K p
-            (gSeqExt (I := I) Φ R bf hsrc htgt (φ k) t) (gInf t) R < ε
+            (gSeqExt (I := I) Φ R bf hsrc (φ k) t) (gInf t) R < ε
   convergencePt : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -124,7 +124,7 @@ structure FlowMetricConvergenceData
       exists k0 : Nat, forall k : Nat, k0 <= k ->
         forall t, t ∈ Set.Icc β ψ -> forall a : Nat, a <= p -> forall x, x ∈ K ->
           metricDerivNorm (I := I) a
-            (gSeqExt (I := I) Φ R bf hsrc htgt (φ k) t) (gInf t) R x < ε
+            (gSeqExt (I := I) Φ R bf hsrc (φ k) t) (gInf t) R x < ε
 
 namespace FlowMetricConvergenceData
 
@@ -133,11 +133,11 @@ noncomputable def restrict
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ c d : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hsub : Set.Icc c d ⊆ Set.Icc β ψ) :
-    FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt c d where
+    FlowMetricConvergenceData (I := I) Φ R bf hsrc c d where
   φ := co.φ
   strictMono := co.strictMono
   gInf := co.gInf
@@ -156,11 +156,11 @@ noncomputable def compSubseq
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {β ψ : Real}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (η : Nat → Nat) (hη : StrictMono η) :
-    FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ where
+    FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ where
   φ := co.φ ∘ η
   strictMono := co.strictMono.comp hη
   gInf := co.gInf
@@ -183,7 +183,7 @@ noncomputable def flowMetricConvergenceData
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real) (hβψ : β <= ψ)
     (cLow : Real) (hcLow : 0 < cLow)
     (hbound : letI : TopologicalSpace P.M := P.topology;
@@ -197,21 +197,21 @@ noncomputable def flowMetricConvergenceData
             letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
             letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k t).inner y v v)
+            (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
       forall q : Nat, exists C : Real, forall (k : Nat) (t : Real), t ∈ Set.Icc β ψ ->
         forall z : P.M, z ∈ bf.grow k ->
-          metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= C)
+          metricCovDerivNorm (I := I) q (gSeqExt (I := I) Φ R bf hsrc k t) R z <= C)
     (hlipTail : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
       forall p : Nat, exists Lt : Real, 0 <= Lt /\
         forall (k : Nat) (s t : Real), s ∈ Set.Icc β ψ -> t ∈ Set.Icc β ψ ->
           forall a : Nat, a <= p -> forall z : P.M, z ∈ bf.grow k ->
-            metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc htgt k s)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z <= Lt * |s - t|)
+            metricDerivNorm (I := I) a (gSeqExt (I := I) Φ R bf hsrc k s)
+              (gSeqExt (I := I) Φ R bf hsrc k t) R z <= Lt * |s - t|)
     (hlipSource : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
@@ -229,10 +229,10 @@ noncomputable def flowMetricConvergenceData
           exists Ls : Real, 0 <= Ls /\
             forall (s t : Real), s ∈ Set.Icc β ψ -> t ∈ Set.Icc β ψ ->
               forall b : Nat, b <= p -> forall y : SourceDomain (I := I) Φ k, y ∈ C ->
-                metricDerivNorm (I := I) b (sourceMetric (I := I) Φ hsrc htgt k s)
-                  (sourceMetric (I := I) Φ hsrc htgt k t)
+                metricDerivNorm (I := I) b (sourceMetric (I := I) Φ k s)
+                  (sourceMetric (I := I) Φ k t)
                   (sourceMetricRestriction (I := I) Φ R k) y <= Ls * |s - t|) :
-    FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ := by
+    FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ := by
   classical
   letI : TopologicalSpace P.M := P.topology
   letI : ChartedSpace H P.M := P.charted
@@ -246,12 +246,12 @@ noncomputable def flowMetricConvergenceData
   have hne : Nonempty P.M := ⟨P.basepoint⟩
   have hd := DifferentialGeometry.Topology.exists_dense_seq_Icc (beta := β) (psiT := ψ) hβψ
   have hAA := exists_metric_subsequence_tendsto_in_derivative_sup_norm_on_compacts_uniformly_on_time_interval (I := I) hne β ψ R
-    (gSeqExt (I := I) Φ R bf hsrc htgt)
+    (gSeqExt (I := I) Φ R bf hsrc)
     hd.choose hd.choose_spec.1 hd.choose_spec.2
-    (hgLip_gSeqExt (I := I) Φ R bf hsrc htgt β ψ hlipTail hlipSource)
-    (hbdd_gSeqExt (I := I) Φ R bf hsrc htgt β ψ hcovTail)
+    (hgLip_gSeqExt (I := I) Φ R bf hsrc β ψ hlipTail hlipSource)
+    (hbdd_gSeqExt (I := I) Φ R bf hsrc β ψ hcovTail)
     (fun rho _hρ =>
-      hlow_gSeqExt (I := I) Φ R bf hsrc htgt cLow β ψ hcLow hbound rho)
+      hlow_gSeqExt (I := I) Φ R bf hsrc cLow β ψ hcLow hbound rho)
   refine
     { φ := hAA.choose
       strictMono := hAA.choose_spec.1
@@ -262,36 +262,36 @@ noncomputable def flowMetricConvergenceData
   obtain ⟨k0, hk0⟩ := hAA.choose_spec.2.choose_spec K hK p ε hε
   refine ⟨k0, fun k hk t ht a hap x hx => ?_⟩
   choose Cf hCf using fun q : Nat =>
-    hbdd_gSeqExt (I := I) Φ R bf hsrc htgt β ψ hcovTail
+    hbdd_gSeqExt (I := I) Φ R bf hsrc β ψ hcovTail
       hAA.choose hAA.choose_spec.1 t ht q K hK
   have hbddAbove : BddAbove {r : Real | exists b : Nat, b <= p ∧ exists z : P.M, z ∈ K ∧
-      metricDerivNorm (I := I) b (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose k) t)
+      metricDerivNorm (I := I) b (gSeqExt (I := I) Φ R bf hsrc (hAA.choose k) t)
         (hAA.choose_spec.2.choose t) R z = r} := by
     refine ⟨(Finset.range (p + 1)).sup' ⟨0, Finset.mem_range.2 (Nat.succ_pos p)⟩
       (fun b => Cf b + Cf b + 1), ?_⟩
     rintro r ⟨b, hbp, z, hzK, rfl⟩
     obtain ⟨m0, hm0⟩ := hAA.choose_spec.2.choose_spec {z} isCompact_singleton p 1 zero_lt_one
-    have hz : metricDerivNorm (I := I) b (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose m0) t)
+    have hz : metricDerivNorm (I := I) b (gSeqExt (I := I) Φ R bf hsrc (hAA.choose m0) t)
         (hAA.choose_spec.2.choose t) R z < 1 :=
       lt_of_le_of_lt
         (derivNorm_le_sup_sing (I := I) p
-          (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose m0) t)
+          (gSeqExt (I := I) Φ R bf hsrc (hAA.choose m0) t)
           (hAA.choose_spec.2.choose t) R z b hbp)
         (hm0 m0 le_rfl t ht)
     have htri := metricDerivNorm_triangle (I := I) b
-      (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose k) t)
-      (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose m0) t)
+      (gSeqExt (I := I) Φ R bf hsrc (hAA.choose k) t)
+      (gSeqExt (I := I) Φ R bf hsrc (hAA.choose m0) t)
       (hAA.choose_spec.2.choose t) R z
     have hcov : metricDerivNorm (I := I) b
-        (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose k) t)
-        (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose m0) t) R z <= Cf b + Cf b :=
+        (gSeqExt (I := I) Φ R bf hsrc (hAA.choose k) t)
+        (gSeqExt (I := I) Φ R bf hsrc (hAA.choose m0) t) R z <= Cf b + Cf b :=
       le_trans
         (derivNorm_le_cov_add (I := I) b
-          (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose k) t)
-          (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose m0) t) R z)
+          (gSeqExt (I := I) Φ R bf hsrc (hAA.choose k) t)
+          (gSeqExt (I := I) Φ R bf hsrc (hAA.choose m0) t) R z)
         (add_le_add (hCf b k z hzK) (hCf b m0 z hzK))
     have hle : metricDerivNorm (I := I) b
-        (gSeqExt (I := I) Φ R bf hsrc htgt (hAA.choose k) t)
+        (gSeqExt (I := I) Φ R bf hsrc (hAA.choose k) t)
         (hAA.choose_spec.2.choose t) R z <= Cf b + Cf b + 1 := by linarith
     exact le_trans hle
       (Finset.le_sup' (fun b => Cf b + Cf b + 1) (Finset.mem_range.2 (Nat.lt_succ_of_le hbp)))
@@ -306,7 +306,7 @@ private theorem ofRP_supOn_def
     (gInf : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       Real -> SmoothRiemannianMetric I P.M)
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (hsrc : SourceIsSigmaCompact Φ)
     (k : Nat) (K : Set P.M) (p : Nat) (t : Real) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -324,7 +324,7 @@ private theorem ofRP_supOn_def
         (hsrc k)
         (fun _ => sourceMetricRestriction (I := I) Φ R k) gInf).derivNormSupOn (I := I) K p t
       = metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ k K) p
-          (sourceMetric (I := I) Φ hsrc htgt k t)
+          (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ (k := k) (gInf t))
           (sourceMetricRestriction (I := I) Φ R k) := rfl
 
@@ -335,7 +335,7 @@ theorem restrictPullback_derivNormSupOn_eq
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (k : Nat) (K : Set P.M) (p : Nat) (t : Real)
     (gIt : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
@@ -357,7 +357,7 @@ theorem restrictPullback_derivNormSupOn_eq
         (hsrc k)
         (fun _ => sourceMetricRestriction (I := I) Φ R k) gInf).derivNormSupOn (I := I) K p t
       = metricDerivNormSupOn (I := I) K p
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t) gIt R := by
+          (gSeqExt (I := I) Φ R bf hsrc k t) gIt R := by
   classical
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -389,10 +389,10 @@ theorem restrictPullback_derivNormSupOn_eq
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) ↥O := by
     change IsManifold I ∞ ↥O; infer_instance
   have hmTF : metricTensorField (I := I)
-        ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O)
+        ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O)
       = metricTensorField (I := I)
         ((sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O) := by
+          (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O) := by
     refine DFunLike.ext _ _ (fun y => ?_)
     refine ContinuousMultilinearMap.ext (fun v => ?_)
     have hyW : ((y : SourceDomain (I := I) Φ k) : P.M) ∈ W := y.2
@@ -400,74 +400,74 @@ theorem restrictPullback_derivNormSupOn_eq
       (y : SourceDomain (I := I) Φ k).2
     let vSource : Fin 2 → TangentSpace I (y : SourceDomain (I := I) Φ k) := fun i => v i
     calc
-      ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O).inner
+      ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O).inner
           y (v 0) (v 1) =
-        (sourceMetric (I := I) Φ hsrc htgt k t).inner
+        (sourceMetric (I := I) Φ k t).inner
           (y : SourceDomain (I := I) Φ k) (vSource 0) (vSource 1) := by
             rw [SmoothRiemannianMetric.restrictOpen_inner]
       _ = (sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).inner
+          (gSeqExt (I := I) Φ R bf hsrc k t)).inner
           (y : SourceDomain (I := I) Φ k) (vSource 0) (vSource 1) := by
             rw [resSource_inner (I := I) Φ k]
-            rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t
+            rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t
               ((y : SourceDomain (I := I) Φ k) : P.M) hysrc (vSource 0) (vSource 1)]
             rw [hW1 _ hyW]
             simp
       _ = ((sourceMetricRestriction (I := I) Φ (k := k)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O).inner
+          (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O).inner
           y (v 0) (v 1) := by
             rw [SmoothRiemannianMetric.restrictOpen_inner]
   have hpt : forall z, z ∈ sourceCompactSet (I := I) Φ k K -> forall a : Nat, a <= p ->
-      metricDerivNorm (I := I) a (sourceMetric (I := I) Φ hsrc htgt k t)
+      metricDerivNorm (I := I) a (sourceMetric (I := I) Φ k t)
         (sourceMetricRestriction (I := I) Φ (k := k) gIt) (sourceMetricRestriction (I := I) Φ R k) z
       = metricDerivNorm (I := I) a
-        (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+        (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
         (sourceMetricRestriction (I := I) Φ (k := k) gIt) (sourceMetricRestriction (I := I) Φ R k) z := by
     intro z hz a _ha
     have hzW : z ∈ O := hgrowW (hKgrow hz)
-    calc metricDerivNorm (I := I) a (sourceMetric (I := I) Φ hsrc htgt k t)
+    calc metricDerivNorm (I := I) a (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ (k := k) gIt) (sourceMetricRestriction (I := I) Φ R k) z
         = metricDerivNorm (I := I) a
-            ((sourceMetric (I := I) Φ hsrc htgt k t).restrictOpen (I := I) O)
+            ((sourceMetric (I := I) Φ k t).restrictOpen (I := I) O)
             ((sourceMetricRestriction (I := I) Φ (k := k) gIt).restrictOpen (I := I) O)
             ((sourceMetricRestriction (I := I) Φ R k).restrictOpen (I := I) O)
             (⟨z, hzW⟩ : ↥O) :=
           (metricDerivNorm_restrictOpen (I := I) _ _ _ O a (⟨z, hzW⟩ : ↥O)).symm
       _ = metricDerivNorm (I := I) a
             ((sourceMetricRestriction (I := I) Φ (k := k)
-              (gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrictOpen (I := I) O)
+              (gSeqExt (I := I) Φ R bf hsrc k t)).restrictOpen (I := I) O)
             ((sourceMetricRestriction (I := I) Φ (k := k) gIt).restrictOpen (I := I) O)
             ((sourceMetricRestriction (I := I) Φ R k).restrictOpen (I := I) O)
             (⟨z, hzW⟩ : ↥O) :=
           derivNorm_congr_left (I := I) a _ _ _ _ (⟨z, hzW⟩ : ↥O) hmTF
       _ = metricDerivNorm (I := I) a
-            (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+            (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
             (sourceMetricRestriction (I := I) Φ (k := k) gIt) (sourceMetricRestriction (I := I) Φ R k) z :=
           metricDerivNorm_restrictOpen (I := I) _ _ _ O a (⟨z, hzW⟩ : ↥O)
   calc (SourceDomainMetricData.ofRestrictPullback (I := I) (Φ := Φ) (k := k)
         (hsrc k)
         (fun _ => sourceMetricRestriction (I := I) Φ R k) gInf).derivNormSupOn (I := I) K p t
       = metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ k K) p
-          (sourceMetric (I := I) Φ hsrc htgt k t)
+          (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ (k := k) (gInf t))
           (sourceMetricRestriction (I := I) Φ R k) :=
-        ofRP_supOn_def (I := I) Φ R gInf hsrc htgt k K p t
+        ofRP_supOn_def (I := I) Φ R gInf hsrc k K p t
     _ = metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ k K) p
-          (sourceMetric (I := I) Φ hsrc htgt k t)
+          (sourceMetric (I := I) Φ k t)
           (sourceMetricRestriction (I := I) Φ (k := k) gIt)
           (sourceMetricRestriction (I := I) Φ R k) := by rw [hmet]
     _ = metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Φ k K) p
-          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc htgt k t))
+          (sourceMetricRestriction (I := I) Φ (k := k) (gSeqExt (I := I) Φ R bf hsrc k t))
           (sourceMetricRestriction (I := I) Φ (k := k) gIt)
           (sourceMetricRestriction (I := I) Φ R k) :=
         supOn_congr_left (I := I) (sourceCompactSet (I := I) Φ k K) p _ _ _ _ hpt
     _ = metricDerivNormSupOn (I := I) (Subtype.val '' sourceCompactSet (I := I) Φ k K) p
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t) gIt R := by
+          (gSeqExt (I := I) Φ R bf hsrc k t) gIt R := by
         exact supOn_resSource_eq (I := I) Φ hsrc k
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t) gIt R
+          (gSeqExt (I := I) Φ R bf hsrc k t) gIt R
           (sourceCompactSet (I := I) Φ k K) p
     _ = metricDerivNormSupOn (I := I) K p
-          (gSeqExt (I := I) Φ R bf hsrc htgt k t) gIt R := by
+          (gSeqExt (I := I) Φ R bf hsrc k t) gIt R := by
         rw [sourceCompactSet_image_eq (I := I) Φ k hKsrc]
 
 include finiteE in
@@ -476,9 +476,9 @@ theorem restrictPullback_derivNormSupOn_tendsto_zero
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (gInf : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       Real -> SmoothRiemannianMetric I P.M)
@@ -506,7 +506,7 @@ theorem restrictPullback_derivNormSupOn_tendsto_zero
   refine ⟨max k0c k0g, fun k hk t ht => ?_⟩
   have hkg : K ⊆ bf.grow (co.φ k) :=
     hk0g (co.φ k) (le_trans (le_trans (le_max_right _ _) hk) (co.strictMono.id_le k))
-  rw [restrictPullback_derivNormSupOn_eq (I := I) Φ R bf hsrc htgt (co.φ k) K p t (co.gInf t) gInf
+  rw [restrictPullback_derivNormSupOn_eq (I := I) Φ R bf hsrc (co.φ k) K p t (co.gInf t) gInf
     (hmetric t ht) hkg]
   exact hk0c k (le_trans (le_max_left _ _) hk) t ht
 
@@ -516,9 +516,9 @@ theorem gInf_zero_eq
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (β ψ : Real)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt β ψ)
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (h0 : (0 : Real) ∈ Set.Icc β ψ)
     (g0 : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
@@ -531,7 +531,7 @@ theorem gInf_zero_eq
           |(letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
             letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
             letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-            (sourceMetric (I := I) Φ hsrc htgt k 0).inner ⟨x, hx⟩ v w)
+            (sourceMetric (I := I) Φ k 0).inner ⟨x, hx⟩ v w)
             - g0.inner x v w| < ε) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -552,7 +552,7 @@ theorem gInf_zero_eq
     · subst hu; simp
     · exact (R.pos x u hu).le
   have hT1 : Tendsto
-      (fun k => (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) 0).inner x v w)
+      (fun k => (gSeqExt (I := I) Φ R bf hsrc (co.φ k) 0).inner x v w)
       atTop (nhds ((co.gInf 0).inner x v w)) := by
     rw [Metric.tendsto_atTop]
     intro ε hε
@@ -570,10 +570,10 @@ theorem gInf_zero_eq
     refine ⟨k0, fun k hk => ?_⟩
     have hpt := hk0 k hk 0 h0 0 le_rfl x (Set.mem_singleton x)
     have hbound := metricInnerApply_diff_le (I := I)
-      (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) 0) (co.gInf 0) R x v w
+      (gSeqExt (I := I) Φ R bf hsrc (co.φ k) 0) (co.gInf 0) R x v w
     rw [Real.dist_eq]
     have h1 : n * metricDerivNorm (I := I) 0
-          (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) 0) (co.gInf 0) R x * Cx
+          (gSeqExt (I := I) Φ R bf hsrc (co.φ k) 0) (co.gInf 0) R x * Cx
         <= n * (ε / (n * Cx + 1)) * Cx :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpt.le hn0) hCx0
     have h2 : n * (ε / (n * Cx + 1)) * Cx < ε := by
@@ -587,7 +587,7 @@ theorem gInf_zero_eq
             exact div_mul_cancel₀ ε hden.ne'
     exact lt_of_le_of_lt (le_trans hbound h1) h2
   have hT2 : Tendsto
-      (fun k => (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) 0).inner x v w)
+      (fun k => (gSeqExt (I := I) Φ R bf hsrc (co.φ k) 0).inner x v w)
       atTop (nhds (g0.inner x v w)) := by
     rw [Metric.tendsto_atTop]
     intro ε hε
@@ -608,9 +608,9 @@ theorem gInf_zero_eq
       sourceDomCharted (I := I) Φ (co.φ k)
     let : IsManifold I ∞ (SourceDomain (I := I) Φ (co.φ k)) :=
       sourceDomSmooth (I := I) Φ (co.φ k)
-    have heq : (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) 0).inner x v w
-        = (sourceMetric (I := I) Φ hsrc htgt (co.φ k) 0).inner ⟨x, hxsrc⟩ v w := by
-      rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt (co.φ k) 0 x hxsrc v w, hχ]
+    have heq : (gSeqExt (I := I) Φ R bf hsrc (co.φ k) 0).inner x v w
+        = (sourceMetric (I := I) Φ (co.φ k) 0).inner ⟨x, hxsrc⟩ v w := by
+      rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc (co.φ k) 0 x hxsrc v w, hχ]
       simp
     rw [Real.dist_eq, heq]
     exact hk1 (co.φ k) hφk1 hxsrc

@@ -648,7 +648,7 @@ theorem centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normal
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e)
+    (he : IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e)
     (hf : NormalDiagFence (I := I) (X.obj k) x q e)
     {ι : Type} [Fintype ι] (mu : ι → Real) (xi : ι → E)
     (join : (X.obj k).M → (X.obj k).M → Real → (X.obj k).M)
@@ -692,7 +692,7 @@ theorem centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normal
       let B : DiagonalInverseBranch (I := I) (X.obj k).metric
           (normal_enorm (I := I) (X.obj k)) x :=
         IsNormalDiag.toBranch (I := I) (Y := X.obj k)
-          (hcomplete := hcomplete) (hconn := hconn) (x := x)
+          (hcomplete := hcomplete) (x := x)
           (q := q) (δ := δ) (e := e) (hq := hq) (h := he)
       normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
         (normal_enorm (I := I) (X.obj k)) x B
@@ -729,7 +729,7 @@ theorem centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normal
   change ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r, _
   intro h hρ hρq hρmetric hρexp
   let c := centerOfMass (I := I) (X.obj k).metric mu points join p r h
-  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he
   change (∀ i, max (riemannianEDist I x c) (riemannianEDist I x (points i)) <
     ENNReal.ofReal (ρ / 2)) →
       normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric

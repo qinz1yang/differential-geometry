@@ -917,9 +917,8 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
     (Φ : PointedCGHMaps (I := I) Y P phi)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
-    (htgt : TargetIsSigmaCompact Φ)
     {δ T : ℝ} (hδ : 1 < δ)
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (1 - T) (-(δ - 1) / 2))
+    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc (1 - T) (-(δ - 1) / 2))
     (hG : MetricFamilySmoothOn (Y).D co.gInf)
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -959,10 +958,10 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
     linarith [ht.2]
   obtain ⟨Λ, A, hΛ, hA, n₁, href⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_reference_metric_bounds
-      Φ R bf hsrc htgt co hG hwindowRegular hK
+      Φ R bf hsrc co hG hwindowRegular hK
   obtain ⟨K₀, C, N, _hK₀, _hC, _hN, n₂, hcoeff⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_time_interval
-      Φ R bf hsrc htgt co hG hwindowRegular hboundary hK
+      Φ R bf hsrc co hG hwindowRegular hboundary hK
   obtain ⟨n₃, hcost⟩ := eventually_atTop.mp hcost
   obtain ⟨n₄, hcapture⟩ := eventually_atTop.mp hcapture
   obtain ⟨D, hD, hsupport⟩ :=

@@ -106,8 +106,7 @@ def TensorRSModel (r s : ℕ) (𝕜 : Type*) (E : Type*) [NontriviallyNormedFiel
   (Tensor0SModel r 𝕜 E) →L[𝕜] (Tensor0SModel s 𝕜 E)
 
 def Tensor0SSpace (s : ℕ) (I : ModelWithCorners 𝕜 E H)
-    [hMfd : IsManifold I 1 M] (x : M) : Type _ :=
-  let _ := hMfd
+    (x : M) : Type _ :=
   Bundle.continuousMultilinearMap 𝕜 s E (TangentSpace I : M → Type _) x
 
 @[reducible]
@@ -180,32 +179,32 @@ instance tensor0SSpace_isSMulApply (s : ℕ) (x : M) :
     IsSMulApply 𝕜 (Tensor0SSpace s I x) where
   smul_apply _ _ _ := rfl
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 @[ext]
 theorem tensor0SSpace_ext (s : ℕ) (x : M)
     {T T' : Tensor0SSpace s I x}
     (h : ∀ v : Fin s → TangentSpace I x, T v = T' v) : T = T' :=
   ContinuousMultilinearMap.ext (M₁ := fun _ : Fin s => TangentSpace I x) (M₂ := 𝕜) h
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 @[simp]
 protected theorem Tensor0SSpace.zero_apply (s : ℕ) (x : M)
     (v : Fin s → TangentSpace I x) :
     (0 : Tensor0SSpace s I x) v = 0 := rfl
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 @[simp]
 protected theorem Tensor0SSpace.smul_apply (s : ℕ) (x : M)
     (c : 𝕜) (A : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (c • A) v = c • A v := rfl
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 @[simp]
 theorem Tensor0SSpace.nsmul_apply (s : ℕ) (x : M)
     (n : ℕ) (A : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (n • A) v = n • A v := rfl
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 protected theorem Tensor0SSpace.sub_apply (s : ℕ) (x : M)
     (A B : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (A - B) v = A v - B v := by
@@ -218,7 +217,7 @@ noncomputable def Tensor0SSpace.domDomCongr {s s' : ℕ} {x : M}
   unfold Tensor0SSpace at A ⊢
   exact ContinuousMultilinearMap.domDomCongr e A
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 @[simp]
 theorem Tensor0SSpace.domDomCongr_apply {s s' : ℕ} {x : M}
     (e : Fin s ≃ Fin s') (A : Tensor0SSpace s I x)
@@ -227,14 +226,14 @@ theorem Tensor0SSpace.domDomCongr_apply {s s' : ℕ} {x : M}
   unfold Tensor0SSpace.domDomCongr Tensor0SSpace
   rfl
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 theorem Tensor0SSpace.map_update_smul {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) (m : Fin s → TangentSpace I x)
     (i : Fin s) (c : 𝕜) (v : TangentSpace I x) :
     A (Function.update m i (c • v)) = c • A (Function.update m i v) :=
   ContinuousMultilinearMap.map_update_smul A m i c v
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 theorem Tensor0SSpace.map_update_add {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) (m : Fin s → TangentSpace I x)
     (i : Fin s) (v w : TangentSpace I x) :
@@ -242,14 +241,14 @@ theorem Tensor0SSpace.map_update_add {s : ℕ} {x : M}
       A (Function.update m i v) + A (Function.update m i w) :=
   ContinuousMultilinearMap.map_update_add A m i v w
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 theorem Tensor0SSpace.map_smul_univ {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) (c : Fin s → 𝕜)
     (v : Fin s → TangentSpace I x) :
     A (fun i => c i • v i) = (∏ i, c i) • A v :=
   ContinuousMultilinearMap.map_smul_univ A c v
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 protected theorem Tensor0SSpace.map_sum {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) {α : Fin s → Type*}
     [∀ i, Fintype (α i)]
@@ -290,7 +289,7 @@ instance tensor0SSpace_isNormableSpace (s : ℕ) (x : M) :
     (tensor0SSpaceNormedAddCommGroup s x).toSeminormedAddCommGroup (tensor0SSpaceNormedSpace s x)
 
 @[reducible]
-def CotangentSpace (I : ModelWithCorners 𝕜 E H) [IsManifold I 1 M] (x : M) :=
+def CotangentSpace (I : ModelWithCorners 𝕜 E H) (x : M) :=
   Tensor0SSpace 1 I x
 
 @[reducible]
@@ -459,7 +458,7 @@ noncomputable def TensorRSModel.congrLinearEquiv
     (ContinuousLinearEquiv.continuousMultilinearMapCongrLeft
       (F := ℝ) (fun _ : Fin s => L))
 
-omit [FiniteDimensional 𝕜 E] in
+omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 private theorem tensor0SSpace_type_eq (s : ℕ) (x : M) :
     Tensor0SSpace s I x =
     ContinuousMultilinearMap 𝕜 (fun _ : Fin s => E) 𝕜 := by

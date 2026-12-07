@@ -37,7 +37,7 @@ noncomputable def uhlenbeckCurvatureOperatorMatrixAsMatrix
     (pulledRm : FourComp M (Fin 3)) : Real → M → Matrix (Fin 3) (Fin 3) Real :=
   fun t x i j => uhlenbeckCurvatureOperatorMatrix pulledRm t x (i, j)
 
-omit [FiniteDimensional Real E] [CompleteSpace E] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     {A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x}
@@ -53,7 +53,7 @@ theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     curvatureOperatorMatrixAt
   simp [hpull]
 
-omit [FiniteDimensional Real E] [CompleteSpace E] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     {A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x}

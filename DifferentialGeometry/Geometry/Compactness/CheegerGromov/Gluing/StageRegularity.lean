@@ -626,7 +626,6 @@ theorem stage_root_tail
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (δ gamma) e
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))
@@ -649,7 +648,7 @@ theorem stage_root_tail
     (hdiag :
       let Lphi := L.subseq hphi
       ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (δ alpha) (e n)
         (c := d.chart (Lphi.φ n)
@@ -745,7 +744,6 @@ theorem stage_jet_tail
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (δ gamma) e
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))
@@ -768,7 +766,7 @@ theorem stage_jet_tail
     (hdiag : ∀ alpha,
       let Lphi := L.subseq hphi
       ∀ n, IsNormalDiag (I := I) (X.obj (Lphi.φ n))
-        (hcomplete.complete (Lphi.φ n)) (hconn (Lphi.φ n))
+        (hcomplete.complete (Lphi.φ n))
         (seqCenterD inp.decay P Lphi n (alpha.1 : Nat))
         (q alpha) (δ alpha) (e alpha n)
         (c := d.chart (Lphi.φ n)
@@ -1034,7 +1032,6 @@ theorem cm_tail
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
           IsNormalDiag (I := I) (X.obj ((L.subseq hphi).φ n))
               (hcomplete.complete ((L.subseq hphi).φ n))
-              (hconn ((L.subseq hphi).φ n))
               x0 (q gamma) (δ gamma) e
               (c := d.chart ((L.subseq hphi).φ n) x0) ∧
             NormalDiagFence (I := I) (X.obj ((L.subseq hphi).φ n))

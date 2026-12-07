@@ -84,12 +84,12 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).sigmaCompact
       (X.term (mc.subseq k)).S.family.metric 0
-  have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon hsrc htgt
+  have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon
   dsimp only at hcanonRel
   obtain ⟨Crel, hCrel, hrelZero⟩ := hcanonRel
   have hsrcZero (k : Nat) :
       targetReferenceMetricPullback (I := I) Phi gRefT k =
-        sourceMetric (I := I) Phi hsrc htgt k 0 := by
+        sourceMetric (I := I) Phi k 0 := by
     let : TopologicalSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).topology
     let : ChartedSpace H (X.term (mc.subseq k)).M :=
@@ -117,9 +117,9 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
     intro k
     rw [hsrcZero k]
     exact hrelZero k
-  have hinit := CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon hsrc htgt
+  have hinit := CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon
   dsimp only at hinit
-  have hcp := CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon hsrc htgt
+  have hcp := CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon
   dsimp only at hcp
   let beta : Nat → Real := fun n => RealTimeInterval.openWindowLeft a 0 n
   let psi : Nat → Real := fun n => RealTimeInterval.openWindowRight b 0 n
@@ -222,7 +222,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
         MovingShiBoundOn (I := I)
           (Set.univ : Set (SourceDomain (I := I) Phi k))
           (beta n) (psi n)
-          (fun _ t => sourceMetric (I := I) Phi hsrc htgt k t) N KShi := by
+          (fun _ t => sourceMetric (I := I) Phi k t) N KShi := by
     intro N
     obtain ⟨KShi, hKShi, hShi⟩ := hShiT n N
     exact ⟨KShi, hKShi, fun k =>
@@ -244,7 +244,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
         MetricUniformEquivalentOn (I := I)
           (Set.univ : Set (SourceDomain (I := I) Phi k))
           (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
-          (sourceMetric (I := I) Phi hsrc htgt k t) (Crel * Bmax n) := by
+          (sourceMetric (I := I) Phi k t) (Crel * Bmax n) := by
     intro k t ht
     let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
       sourceDomTop (I := I) Phi k
@@ -261,7 +261,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
     exact metricUniformEquivalentOn_of_le (I := I) hEq
       (mul_le_mul_of_nonneg_left (hBmajor n t ht) (zero_le_one.trans hCrel))
   have sourceData (n : Nat) : SourceMetricCovariantLipschitzBounds (I := I) Phi mc.limit.metric
-      hsrc htgt (beta n) (psi n) :=
+      (beta n) (psi n) :=
     source_metric_covariant_lipschitz_bounds_of_solution (I := I) Phi mc.limit.metric hsrc htgt
       (hzeroWindow n) (hregular n)
       (Crel * Bmax n) (hBsrc n) (hequivSource n) (hShiSource n) hinit
@@ -283,7 +283,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
             sourceDomCharted (I := I) Phi k
           letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
             sourceDomSmooth (I := I) Phi k
-          (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v := by
+          (sourceMetric (I := I) Phi k t).inner y v v := by
     intro n k t ht y v
     have ht' : t ∈ Set.Icc (beta n) (psi n) := by
       simpa only [beta, psi, RealTimeInterval.openWindow] using ht
@@ -295,7 +295,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
       t ∈ RealTimeInterval.openWindow a b 0 n →
       ∀ z : mc.limit.M, z ∈ bf.grow k →
         metricCovDerivNorm (I := I) q
-          (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k t)
+          (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k t)
           mc.limit.metric z ≤ C := by
     intro n
     have hcovSource : ∀ q : Nat, ∃ C : Real, 0 ≤ C ∧
@@ -312,12 +312,12 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
             letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
               sourceDomSigmaOf (I := I) Phi k (hsrc k)
             metricCovDerivNorm (I := I) q
-              (sourceMetric (I := I) Phi hsrc htgt k t)
+              (sourceMetric (I := I) Phi k t)
               (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y ≤ C := by
       intro q
       obtain ⟨C, hC, hboundC⟩ := (sourceData n).cov q
       exact ⟨C, hC, fun k t ht y _ => hboundC k t ht y⟩
-    have hcov := covTail_of_bounds (I := I) Phi mc.limit.metric bf hsrc htgt
+    have hcov := covTail_of_bounds (I := I) Phi mc.limit.metric bf hsrc
       (beta n) (psi n) hcovSource
     intro q
     obtain ⟨C, hC⟩ := hcov q
@@ -329,8 +329,8 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
         t ∈ RealTimeInterval.openWindow a b 0 n →
         ∀ q : Nat, q ≤ p → ∀ z : mc.limit.M, z ∈ bf.grow k →
           metricDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k s)
-            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k t)
+            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k s)
+            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc k t)
             mc.limit.metric z ≤ Lt * |s - t| := by
     intro n
     have hlipG : ∀ p : Nat, ∃ Lt : Real, 0 ≤ Lt ∧
@@ -349,14 +349,14 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
               letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
                 sourceDomSigmaOf (I := I) Phi k (hsrc k)
               metricDerivNorm (I := I) q
-                (sourceMetric (I := I) Phi hsrc htgt k s)
-                (sourceMetric (I := I) Phi hsrc htgt k t)
+                (sourceMetric (I := I) Phi k s)
+                (sourceMetric (I := I) Phi k t)
                 (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y ≤ Lt * |s - t| := by
       intro p
       obtain ⟨Lt, hLt, hlip⟩ := (sourceData n).lip p
       exact ⟨Lt, hLt, fun k s t hs ht q hq y _ =>
         hlip k s t hs ht q hq y⟩
-    have hlip := lipTail_of_source (I := I) Phi mc.limit.metric bf hsrc htgt
+    have hlip := lipTail_of_source (I := I) Phi mc.limit.metric bf hsrc
       (beta n) (psi n) hlipG
     intro p
     obtain ⟨Lt, hLt, hlipLt⟩ := hlip p
@@ -388,8 +388,8 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
             ∀ q : Nat, q ≤ p →
               ∀ y : SourceDomain (I := I) Phi k, y ∈ C →
                 metricDerivNorm (I := I) q
-                  (sourceMetric (I := I) Phi hsrc htgt k s)
-                  (sourceMetric (I := I) Phi hsrc htgt k t)
+                  (sourceMetric (I := I) Phi k s)
+                  (sourceMetric (I := I) Phi k t)
                   (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y ≤
                     Ls * |s - t| := by
     intro n k C _hC p

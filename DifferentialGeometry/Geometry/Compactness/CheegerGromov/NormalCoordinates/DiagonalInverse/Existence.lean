@@ -59,7 +59,7 @@ theorem exists_normalDiagonal
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (normalPhaseK h (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e ∧
+      IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e ∧
       NormalDiagFence (I := I) (X.obj k) x q e ∧
       ApproximatesLinearOn
         (e.symm : E × E → E × E)
@@ -198,7 +198,7 @@ theorem normalDiagAt
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (normalPhaseK h (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e := by
+      IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e := by
   obtain ⟨δ, e, hδ, hδeq, he, _hfence, _hinvApprox⟩ :=
     exists_normalDiagonal (I := I) h k x hcomplete hconn hrMetric hrQuarter
       q hq hqWide hqAccel herr

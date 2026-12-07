@@ -80,8 +80,8 @@ namespace HalfLineMetricConvergenceData
 
 theorem metric_zero_le_poleEndpoint_limit_of_ancient
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {kappa : ℝ} (hAncient : IsAncientKappaSolution kappa F)
     {s : ℝ} (hs : s ≤ 0) (x : P.M) (v : TangentSpace I x) :
     (co.gInf 0).inner x v v ≤ (co.gInf s).inner x v v := by
@@ -98,8 +98,8 @@ theorem metric_zero_le_poleEndpoint_limit_of_ancient
 
 theorem metric_complete_poleEndpoint_limit_of_ancient
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {kappa : ℝ} (hAncient : IsAncientKappaSolution kappa F)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
@@ -114,8 +114,8 @@ theorem metric_complete_poleEndpoint_limit_of_ancient
 
 theorem metric_complete_poleEndpoint_limit_time_sub_of_ancient
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi}
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {kappa : ℝ} (hAncient : IsAncientKappaSolution kappa F)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))

@@ -125,9 +125,7 @@ theorem sourceComplete
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
-    (n : Nat) (hX : SeqMetricComplete (I := I) X)
-    (hconn : letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology;
-      ConnectedSpace (X.obj (L.φ n)).M) :
+    (n : Nat) (hX : SeqMetricComplete (I := I) X) :
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -135,7 +133,6 @@ theorem sourceComplete
     letI : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
     letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
       (X.obj (L.φ n)).t2TangentBundle
-    letI : ConnectedSpace (X.obj (L.φ n)).M := hconn
     letI : TopologicalSpace.MetrizableSpace (X.obj (L.φ n)).M :=
       Manifold.metrizableSpace I (X.obj (L.φ n)).M
     letI : T3Space (X.obj (L.φ n)).M := inferInstance
@@ -149,7 +146,6 @@ theorem sourceComplete
     letI : EMetricSpace (X.obj (L.φ n)).M :=
       EMetricSpace.ofRiemannianMetric I (X.obj (L.φ n)).M
     CompleteSpace (X.obj (L.φ n)).M := by
-  let _ := hconn
   have h := MetricComplete.complete (I := I) (X.obj (L.φ n)) (hX.complete (L.φ n))
   simpa using h
 

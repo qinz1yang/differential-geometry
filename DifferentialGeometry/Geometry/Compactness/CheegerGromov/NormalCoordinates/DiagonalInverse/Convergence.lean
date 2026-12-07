@@ -31,9 +31,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 def HasDiagPairConvergence
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
     (c : ∀ n : Nat, (X.obj n).M)
     (qStage qInf : NNReal) (deltaStage deltaInf : Real)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
@@ -43,7 +40,7 @@ def HasDiagPairConvergence
   0 < qStage ∧ 0 < qInf ∧ qInf < qStage ∧
   0 < deltaStage ∧ 0 < deltaInf ∧
   (∀ n, IsNormalDiag (I := I) (X.obj n)
-    (hcomplete.complete n) (hconn n) (c n) qStage deltaStage (e n)
+    (hcomplete.complete n) (c n) qStage deltaStage (e n)
       (c := chart n (c n))) ∧
   eInf.source = Metric.ball (0 : E × E) qInf ∧
   eInf 0 = 0 ∧
@@ -73,19 +70,15 @@ def HasDiagPairConvergence
 theorem HasDiagPairConvergence.subseq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     (f : Nat → Nat) (hf : Tendsto f Filter.atTop Filter.atTop) :
     HasDiagPairConvergence (I := I) (hcomplete.subseq f)
-      (PointedRiemannianSeq.connected_subseq hconn f)
       (fun n => c (f n)) qStage qInf deltaStage deltaInf
       (fun n => e (f n)) eInf
       (chart := fun n x => chart (f n) x) := by
@@ -105,25 +98,22 @@ theorem HasDiagPairConvergence.subseq
 theorem HasDiagPairConvergence.congr_stage
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaStage' deltaInf : Real}
     {e e' : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     (hfence : ∀ n, NormalDiagFence (I := I) (X.obj n) (c n)
       qStage (e n) (c := chart n (c n)))
     (hdeltaStage' : 0 < deltaStage')
     (hnormal' : ∀ n, IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n) qStage deltaStage' (e' n)
+      (hcomplete.complete n) (c n) qStage deltaStage' (e' n)
         (c := chart n (c n)))
     (hfence' : ∀ n, NormalDiagFence (I := I) (X.obj n) (c n)
       qStage (e' n) (c := chart n (c n))) :
-    HasDiagPairConvergence (I := I) hcomplete hconn c
+    HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage' deltaInf e' eInf (chart := chart) := by
   rcases h with
     ⟨hqStage, hqInf, hqInfStage, hdeltaStage, hdeltaInf,
@@ -132,7 +122,7 @@ theorem HasDiagPairConvergence.congr_stage
       himage, hstageMap, hinv⟩
   have heq : ∀ n, e n ≈ e' n := fun n ↦
     IsNormalDiag.eqOnSource (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n)
+      (hcomplete.complete n) (c n)
       (c := chart n (c n))
       (hnormal n) (hfence n) (hnormal' n) (hfence' n)
   have hqInfStageReal : (qInf : Real) < qStage := by
@@ -214,15 +204,12 @@ theorem HasDiagPairConvergence.congr_stage
 theorem HasDiagPairConvergence.exists_inverse_convergence_radius
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart)) :
     ∃ delta0 : Real, 0 < delta0 ∧
       (∀ n, ContDiffOn Real ∞
@@ -260,15 +247,12 @@ theorem HasDiagPairConvergence.exists_inverse_convergence_radius
 theorem HasDiagPairConvergence.exists_diag_inv
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     {K : Set E} (hK : IsCompact K)
     (hKq : K ⊆ Metric.ball (0 : E) qInf) :
@@ -344,9 +328,6 @@ theorem exists_diagInv_convergence
     {hb : NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb)
     (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
     (R : Real) (c : ∀ n : Nat, (X.obj n).M)
     (hc : ∀ n, hd.dist n (c n) (X.obj n).basepoint ≤ R)
     (qStage qInf : NNReal) (hqInf : 0 < qInf)
@@ -384,7 +365,7 @@ theorem exists_diagInv_convergence
     (heInf : (eInf : E × E → E × E) =
       fun z ↦ (z.1, (ΦInf z 1).1))
     (hdiag : ∀ n, IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n) qStage delta (e n))
+      (hcomplete.complete n) (c n) qStage delta (e n))
     (hInf_source : eInf.source = Metric.ball (0 : E × E) qInf)
     (hInf_zero : eInf 0 = 0)
     (hInf_cd : ContDiffOn Real ∞ (eInf : E × E → E × E)
@@ -506,7 +487,7 @@ theorem exists_diagPair_at
     ∃ (deltaStage deltaInf : Real)
         (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-      HasDiagPairConvergence hcomplete hconn c q (q / 2)
+      HasDiagPairConvergence hcomplete c q (q / 2)
         deltaStage deltaInf e eInf ∧
       ∀ n, NormalDiagFence (I := I) (X.obj n) (c n) q (e n) := by
   classical
@@ -574,7 +555,7 @@ theorem exists_diagPair_at
     simpa only [η, N, cInf] using hInfApprox
   obtain ⟨hforward, delta₀, hdelta₀, hdelta₀lt, hInfMaps,
       hstageMaps, hinverse⟩ :=
-    h.exists_diagInv_convergence hcomplete hconn R c hc q qInf hqInf
+    h.exists_diagInv_convergence hcomplete R c hc q qInf hqInf
       hqInfStage deltaStage deltaInf hdeltaStage hdeltaInf
       hgInf_cd hgInf_lo hg_convergence
       (fun n z hz ↦ ⟨hΦ0 n z hz, hΦcurve n z hz⟩)
@@ -583,7 +564,7 @@ theorem exists_diagPair_at
       hInfSmooth hInfTarget hInfSymmSmooth
   refine ⟨deltaStage, deltaInf, e, eInf, ?_, hfence⟩
   simpa only [qInf] using
-    (show HasDiagPairConvergence hcomplete hconn c q qInf
+    (show HasDiagPairConvergence hcomplete c q qInf
       deltaStage deltaInf e eInf from
       ⟨hq, hqInf, hqInfStage, hdeltaStage, hdeltaInf, hdiag,
         hInfSource, hInfZero, hInfTarget, hInfSmooth, hInfSymmSmooth,
@@ -612,7 +593,7 @@ theorem exists_diagPair_convergence
     ∃ (qStage qInf : NNReal) (deltaStage deltaInf : Real)
         (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-      HasDiagPairConvergence hcomplete hconn c qStage qInf deltaStage deltaInf e eInf := by
+      HasDiagPairConvergence hcomplete c qStage qInf deltaStage deltaInf e eInf := by
   classical
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E)))
@@ -668,7 +649,7 @@ theorem exists_diagPair_convergence
     simpa only [η, T, N] using hInfApprox
   obtain ⟨hforward, delta₀, hdelta₀, hdelta₀lt, hInfMaps,
       hstageMaps, hinverse⟩ :=
-    h.exists_diagInv_convergence hcomplete hconn R c hc qStage qInf hqInf
+    h.exists_diagInv_convergence hcomplete R c hc qStage qInf hqInf
       hqInfStage deltaStage deltaInf hdeltaStage hdeltaInf
       hgInf_cd hgInf_lo hg_convergence
       (fun n z hz ↦ ⟨hΦ0 n z hz, hΦcurve n z hz⟩)

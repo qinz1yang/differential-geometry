@@ -242,7 +242,7 @@ private theorem hessianTrace_eq_half_hessianScalar
   simpa [delta, identityInvMetric, diagonalInvMetric, hessianScalar,
     metricNablaRic, metricNabla2Ric] using h
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M] [IsManifold I ∞ M] in
 private theorem rm04RicciContractionAt_identityInvMetric_apply
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {x : M}
     (basis : Module.Basis Idx ℝ (TangentSpace I x))

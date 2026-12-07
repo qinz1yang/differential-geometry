@@ -29,9 +29,10 @@ variable {R : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     SmoothRiemannianMetric I P.M}
-  {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-  (co : HalfLineMetricConvergenceData Φ R bf hsrc htgt)
+  {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+  (co : HalfLineMetricConvergenceData Φ R bf hsrc)
 
+include htgt in
 theorem contDiffOn_chartDensity
     (hreg : Iio 0 ⊆ X.D.regular) (α : P.M) {x : P.M}
     (hx : letI : TopologicalSpace P.M := P.topology
@@ -46,10 +47,11 @@ theorem contDiffOn_chartDensity
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
-  have hc := chartDensity_family_contMDiffOn co.gInf α (gramSmooth Φ co hreg α)
+  have hc := chartDensity_family_contMDiffOn co.gInf α (gramSmooth (htgt := htgt) Φ co hreg α)
   exact (hc.comp (contMDiffOn_id.prodMk contMDiffOn_const)
     (fun s hs => ⟨hs, hx⟩)).contDiffOn
 
+include htgt in
 theorem hasDerivAt_chartDensity
     (hreg : Iio 0 ⊆ X.D.regular)
     {t : ℝ} (ht : t < 0) (α : P.M) {x : P.M}
@@ -67,12 +69,13 @@ theorem hasDerivAt_chartDensity
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   have hd := Integral.Measure.hasDerivAt_chartDensity_of_chartGram_contMDiffOn
-    isOpen_Iio (gramSmooth Φ co hreg) ht α hx
+    isOpen_Iio (gramSmooth (htgt := htgt) Φ co hreg) ht α hx
   have htrace := DifferentialGeometry.RicciFlow.traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
-    co.gInf (metric_hasDerivAt Φ co hreg ht) x
+    co.gInf (metric_hasDerivAt (htgt := htgt) Φ co hreg ht) x
   rw [htrace] at hd
   exact hd.congr_deriv (by ring)
 
+include htgt in
 theorem hasDerivAt_chartDensity_time_sub
     (hreg : Iio 0 ⊆ X.D.regular)
     {a t : ℝ} (ht : a < t) (α : P.M) {x : P.M}
@@ -88,7 +91,7 @@ theorem hasDerivAt_chartDensity_time_sub
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : IsManifold I ∞ P.M := P.smooth
-  have hd := (hasDerivAt_chartDensity Φ co hreg (sub_neg.mpr ht) α hx).comp t
+  have hd := (hasDerivAt_chartDensity (htgt := htgt) Φ co hreg (sub_neg.mpr ht) α hx).comp t
     ((hasDerivAt_const t a).sub (hasDerivAt_id t))
   exact hd.congr_deriv (by ring)
 

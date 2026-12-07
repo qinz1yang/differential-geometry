@@ -115,11 +115,11 @@ private theorem continuousOn_poleEndpoint_chart_coefficients
     (k : ℕ) {J : Set ℝ} {V : Set E} (hJ : J ⊆ Ici 1)
     (hV : V ⊆ (extChartAt I a).target) :
     ContinuousOn
-      (fun p : ℝ × E => chartDensityOnE (gSeqExt Phi R bf hsrc htgt k (1 - p.1)) a p.2)
+      (fun p : ℝ × E => chartDensityOnE (gSeqExt Phi R bf hsrc k (1 - p.1)) a p.2)
       (J ×ˢ V) ∧
       ContinuousOn
         (fun p : ℝ × E =>
-          chartGradientBilin (gSeqExt Phi R bf hsrc htgt k (1 - p.1)) a ((extChartAt I a).symm p.2))
+          chartGradientBilin (gSeqExt Phi R bf hsrc k (1 - p.1)) a ((extChartAt I a).symm p.2))
         (J ×ˢ V) := by
   have hpair : ContinuousOn (fun p : ℝ × E => (1 - p.1, p.2)) (J ×ˢ V) :=
     (continuousOn_const.sub continuousOn_fst).prodMk continuousOn_snd
@@ -136,7 +136,7 @@ private theorem continuousOn_poleEndpoint_chart_coefficients
   · have h := continuousOn_smul_chartGradientBilin_gSeqExt Phi R bf hsrc htgt k a
       (K := (extChartAt I a).target) Subset.rfl (fun _ => (1 : ℝ)) continuousOn_const
     have hplain : ContinuousOn
-        (fun p : ℝ × E => chartGradientBilin (gSeqExt Phi R bf hsrc htgt k p.1)
+        (fun p : ℝ × E => chartGradientBilin (gSeqExt Phi R bf hsrc k p.1)
           a ((extChartAt I a).symm p.2))
         ((Y).D.carrier ×ˢ (extChartAt I a).target) := by
       simpa only [one_smul] using h
@@ -149,7 +149,7 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc htgt k (1 - s)
+        fun s => gSeqExt Phi R bf hsrc k (1 - s)
       let ell : ℝ → P.M → ℝ :=
         fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -249,7 +249,7 @@ theorem locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_flux
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M) (k : ℕ) {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     let metric : ℝ → SmoothRiemannianMetric I P.M :=
-      fun s => gSeqExt Phi R bf hsrc htgt k (1 - s)
+      fun s => gSeqExt Phi R bf hsrc k (1 - s)
     let ell : ℝ → P.M → ℝ :=
       fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
     let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2

@@ -286,7 +286,7 @@ theorem ricciEnd_inner
     g.inner x (ricciEndAt (I := I) g Ric X) Y = Ric (vec2 X Y) := by
   simp [ricciEndAt, ricciCovAt, cotangentSharp_inner]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp]
 theorem standardRmCompAt_apply
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -295,7 +295,7 @@ theorem standardRmCompAt_apply
     standardRmCompAt basis Rm04 i j k l =
       rm04CompAt (I := I) basis Rm04 i j k l := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem rm04Comp_displayedRiemannFromRicci3D_at_of_curvature_symmetries
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     {Rm04 : Tensor04At (I := I) (M := M) x}
@@ -386,7 +386,7 @@ theorem rm04Comp_displayedRiemannFromRicci3D_at_of_leviCivita_realizes
     (algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
       (I := I) g Rm04 hRm04 basis)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem firstTrace_delta3_eq_neg_standardRicci3
     {Rm04 : Tensor04At (I := I) (M := M) x}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}

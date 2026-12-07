@@ -38,8 +38,8 @@ theorem FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_co
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace P.M]
     (Phi : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    {a b : ℝ} (co : FlowMetricConvergenceData Phi R bf hsrc htgt a b)
+    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
+    {a b : ℝ} (co : FlowMetricConvergenceData Phi R bf hsrc a b)
     (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
       (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
     {J : Set P.M} (hJ : IsCompact J) :
@@ -62,10 +62,10 @@ theorem FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_co
     exists_metric_uniform_equivalent_on_compact co.gInf R isCompact_Icc hK hG
   obtain ⟨N, hN⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
-      Phi R bf hsrc htgt co hK hL hlimit
+      Phi R bf hsrc co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
-      Phi R bf hsrc htgt K hK)
+      Phi R bf hsrc K hK)
   refine ⟨Real.sqrt (2 * L), Real.sqrt_nonneg _, ?_⟩
   filter_upwards [eventually_ge_atTop N, hevent] with k hk hmetric
   intro t ht x hx y hxy

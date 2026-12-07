@@ -34,32 +34,32 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem eventually_curvDerivNorm_gSeqExt_eq
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ i in atTop, ∀ t : ℝ, ∀ j : ℕ, ∀ x ∈ K,
-      curvDerivNorm j (gSeqExt Φ R bf hsrc htgt i t) x =
+      curvDerivNorm j (gSeqExt Φ R bf hsrc i t) x =
         curvDerivNorm j ((X.term (subseq i)).S.base.metric t) (Φ.map i x) := by
-  filter_upwards [eventually_gSeqExt_eq_pullback Φ R bf hsrc htgt K hK] with i hi
+  filter_upwards [eventually_gSeqExt_eq_pullback Φ R bf hsrc K hK] with i hi
   obtain ⟨U, hU, hKU, hUΦ, hmetric⟩ := hi
   intro t j x hx
   have heq := curvDerivNorm_eq_of_local_pullback
-    (gSeqExt Φ R bf hsrc htgt i t) ((X.term (subseq i)).S.base.metric t)
+    (gSeqExt Φ R bf hsrc i t) ((X.term (subseq i)).S.base.metric t)
     (Φ.partialDiffeomorph i) ⟨U, hU⟩ hUΦ (hmetric t) j ⟨x, hKU hx⟩
   exact heq
 
 theorem FlowMetricConvergenceData.exists_eventually_curvDerivNorm_bound
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular) (hboundary : BoundarylessManifold I P.M)
     {K : Set P.M} (hK : IsCompact K) (j : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x ∈ K,
-      curvDerivNorm j (gSeqExt Φ R bf hsrc htgt (co.φ k) t) x ≤ C := by
+      curvDerivNorm j (gSeqExt Φ R bf hsrc (co.φ k) t) x ≤ C := by
   obtain ⟨C, hC, N, hbound⟩ :=
     FlowMetricConvergenceData.exists_eventually_intrinsic_curvature_derivative_bound
-      Φ R bf hsrc htgt co hG hreg hboundary hK j
+      Φ R bf hsrc co hG hreg hboundary hK j
   refine ⟨C, hC, N, ?_⟩
   intro k hk t ht x hx
   rw [curvDerivNorm, curvDerivNormSq, curvCovDeriv_normSq_eq]
@@ -68,8 +68,8 @@ theorem FlowMetricConvergenceData.exists_eventually_curvDerivNorm_bound
 theorem FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
-    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt a b)
+    (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
+    {a b : ℝ} (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc a b)
     (hG : MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular) (hboundary : BoundarylessManifold I P.M)
     {K : Set P.M} (hK : IsCompact K) (j : ℕ) :
@@ -78,9 +78,9 @@ theorem FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
         (Φ.map (co.φ k) x) ≤ C := by
   obtain ⟨C, hC, N₁, hbound⟩ :=
     FlowMetricConvergenceData.exists_eventually_curvDerivNorm_bound
-      Φ R bf hsrc htgt co hG hreg hboundary hK j
+      Φ R bf hsrc co hG hreg hboundary hK j
   have heq := co.strictMono.tendsto_atTop.eventually
-    (eventually_curvDerivNorm_gSeqExt_eq Φ R bf hsrc htgt hK)
+    (eventually_curvDerivNorm_gSeqExt_eq Φ R bf hsrc hK)
   obtain ⟨N₂, hN₂⟩ := Filter.eventually_atTop.1 heq
   refine ⟨C, hC, max N₁ N₂, ?_⟩
   intro k hk t ht x hx

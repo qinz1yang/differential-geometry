@@ -245,7 +245,7 @@ theorem mvfderiv_sub_at
     mvfderiv (I := I) f x v - mvfderiv (I := I) g x v
   simpa only [sub_apply] using hsub
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma tensor0S_update_curvature_diag
     {s : ℕ} {x : M}
     (alpha :
@@ -276,7 +276,7 @@ lemma metricTraceInput_eq_finCons {s : ℕ} {x : M}
       Fin.cons X (Fin.cons Y tail) := by
   rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma first_slot_torsionCorrection_eq
     {s : ℕ} {x : M}
     (nablaAlpha :

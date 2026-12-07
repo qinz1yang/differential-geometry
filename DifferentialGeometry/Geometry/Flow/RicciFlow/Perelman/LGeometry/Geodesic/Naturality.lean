@@ -172,7 +172,7 @@ theorem isLRegularizedCurve_pull
               (lVelocity (I := I) alpha s) := hacc
       rw [← hvelEq, ← hnat, hacc', lRegularizedAccel_pull, lVelocity_pull]
 
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless] in
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem solution_pull_inv
     (S : SolutionOn (I := I) (M := N) D) (Phi : M ≃ₘ⟮I, I⟯ N) :
     solutionOnPullback (I := I) (solutionOnPullback (I := I) S Phi) Phi.symm = S := by

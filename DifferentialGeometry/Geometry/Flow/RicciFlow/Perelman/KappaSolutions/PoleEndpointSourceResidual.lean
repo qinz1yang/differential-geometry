@@ -144,7 +144,7 @@ private theorem integrable_density_residual_of_chart_support
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
     (ha : 1 < a)
@@ -235,7 +235,7 @@ private theorem integrable_density_residual_of_chart_support
     fun y _ t ht => hconv y t ht
   have hlimitLip : LocallyLipschitzOn (Ioo a' c' ×ˢ W)
       (fun z : ℝ × E => f (z.1, (extChartAt I x).symm z.2)) :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconvJ x hWt hWJ).mono
         (fun _ hz => ⟨⟨(haa.trans hz.1.1).le, (hz.1.2.trans hcc).le⟩, hz.2⟩)
@@ -303,7 +303,7 @@ theorem integrable_poleEndpoint_redDensity_limit_residual
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
     (ha : 1 < a)
@@ -408,7 +408,7 @@ theorem integrable_poleEndpoint_redDensity_limit_residual_of_contMDiff
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {a c A : ℝ}
     (ha : 1 < a)
@@ -539,7 +539,7 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -658,7 +658,7 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
     fun y _ t ht => hconv y t ht
   have hlimitLip : LocallyLipschitzOn (Ioo a' c' ×ˢ W)
       (fun z : ℝ × E => f (z.1, (extChartAt I x).symm z.2)) :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconvJ x hWt hWJ).mono
         (fun _ hz => ⟨⟨(haa.trans hz.1.1).le, (hz.1.2.trans hcc).le⟩, hz.2⟩)
@@ -727,7 +727,7 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -872,7 +872,7 @@ theorem
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1132,7 +1132,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1376,7 +1376,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
@@ -1467,7 +1467,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_const_mass
   have hagreeOn (s : Ioo a' c') (y : P.M) :
       ell (y, (s : ℝ)) = ellC (y, ⟨(s : ℝ), ha'.trans s.property.1.le⟩) :=
     hagree y s (ha'.trans s.property.1.le)
-  have hcutoff := co.tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mass
+  have hcutoff := co.tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mass (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi kappa hF p hbase psi hpsi ellC hconv
     ha' hac hcompleteOn ell hagreeOn m hmass P.basepoint η hηC1 hηsupp hradii
   exact co.integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_radial_cutoff_limit
@@ -1541,7 +1541,7 @@ theorem integral_poleEndpoint_redDensity_limit_residual_eq_zero_of_ancient_of_co
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcomplete : MetricComplete
       ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)

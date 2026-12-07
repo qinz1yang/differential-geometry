@@ -137,7 +137,7 @@ theorem exists_pointed_extension_time_jets
   have htgt : TargetIsSigmaCompact Phi := fun i =>
     DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Phi.target_open i)
   obtain ⟨bf⟩ := nonempty_bumpFamily Phi
-  let G : ℕ → ℝ → SmoothRiemannianMetric I P.M := gSeqExt Phi P.metric bf hsrc htgt
+  let G : ℕ → ℝ → SmoothRiemannianMetric I P.M := gSeqExt Phi P.metric bf hsrc
   have hBi (i : ℕ) :
       ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2,
         (∀ t, B 0 t = metricTensorField (G i t)) ∧
@@ -149,7 +149,7 @@ theorem exists_pointed_extension_time_jets
     let : T2Space (SourceDomain Phi i) := sourceDomT2 Phi i
     let : SigmaCompactSpace (SourceDomain Phi i) := sourceDomSigmaOf Phi i (hsrc i)
     exact exists_bump_metric_time_jets P.metric (sourceOpen Phi i)
-      (sourceFlow Phi i (hsrc i) (htgt i))
+      (sourceFlow Phi i)
       (isSolutionOn_sourceFlow Phi i (hsrc i) (htgt i)) hcarrier hregular
       (bf.chi i) (bf.chi_smooth i) (bf.chi_mem_Icc i) (bf.chi_support i)
   choose B hBzero hBderiv using hBi
@@ -162,9 +162,9 @@ theorem exists_pointed_extension_time_jets
     fun x hx => ⟨hgrow (hN i hi hx), bf.grow_subset i (hN i hi hx)⟩,
     inter_subset_right, ?_⟩
   intro t x hx v w
-  have heq := gSeqExt_inner_of_mem Phi P.metric bf hsrc htgt i t x hx.2 v w
+  have heq := gSeqExt_inner_of_mem Phi P.metric bf hsrc i t x hx.2 v w
   rw [hchi x hx.1, one_smul, sub_self, zero_smul, add_zero] at heq
-  exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc htgt i t x hx.2 v w)
+  exact heq.trans (pointed_srcMetric_inner_eq_pullback Phi hsrc i t x hx.2 v w)
 
 theorem exists_pointed_extension_time_jets_on_closed_window
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -175,13 +175,13 @@ theorem exists_pointed_extension_time_jets_on_closed_window
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hreg : Ioo a b ⊆ X.D.regular) :
     ∃ B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2,
-      (∀ i t, B i 0 t = metricTensorField (gSeqExt Phi R bf hsrc htgt i t)) ∧
+      (∀ i t, B i 0 t = metricTensorField (gSeqExt Phi R bf hsrc i t)) ∧
       ∀ i q t, t ∈ Icc c b → ∀ x : P.M,
         HasDerivWithinAt (fun s => B i q s x) (B i (q + 1) t x) (Icc c b) t := by
   classical
   have hBi (i : ℕ) :
       ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2,
-        (∀ t, B 0 t = metricTensorField (gSeqExt Phi R bf hsrc htgt i t)) ∧
+        (∀ t, B 0 t = metricTensorField (gSeqExt Phi R bf hsrc i t)) ∧
         ∀ q t, t ∈ Icc c b → ∀ x : P.M,
           HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t := by
     let : TopologicalSpace (SourceDomain Phi i) := sourceDomTop Phi i
@@ -191,10 +191,10 @@ theorem exists_pointed_extension_time_jets_on_closed_window
     let : SigmaCompactSpace (SourceDomain Phi i) := sourceDomSigmaOf Phi i (hsrc i)
     obtain ⟨A, hA0, hA⟩ :=
       CanonicalNeighborhood.exists_closedWindow_metric_time_fields
-        (sourceFlow Phi i (hsrc i) (htgt i)) (isSolutionOn_sourceFlow Phi i (hsrc i) (htgt i))
+        (sourceFlow Phi i) (isSolutionOn_sourceFlow Phi i (hsrc i) (htgt i))
         hac hcb hslab hreg
     exact Geometry.Metric.exists_bump_metric_time_jets_of_tower R (sourceOpen Phi i)
-      (sourceMetric Phi hsrc htgt i) A hA0 (Icc c b) (fun q t ht x => (hA q t ht x).2)
+      (sourceMetric Phi i) A hA0 (Icc c b) (fun q t ht x => (hA q t ht x).2)
       (bf.chi i) (bf.chi_smooth i) (bf.chi_mem_Icc i) (bf.chi_support i)
   choose B hB0 hB using hBi
   exact ⟨B, hB0, hB⟩

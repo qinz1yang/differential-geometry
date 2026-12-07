@@ -80,7 +80,6 @@ theorem eventually_edgeCompactDomain_and_components {Δ β₂ Λ₀ : ℝ} (hΔ 
           type_of% (C.edgeBaseDiskBundle (by linarith) hc hϑ hε0 hε hμ hτ
             (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1) ∧
           let _ := A.edgeChartedSpace1
-          have _ := A.edge_isManifold1.1
           (
           IsCompact (C.edgeProj '' {x : C.edgeSource |
               (x : Y i) ∈ C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier ∧ C.edgeHeight x ≤ 4 * Δ}) ∧

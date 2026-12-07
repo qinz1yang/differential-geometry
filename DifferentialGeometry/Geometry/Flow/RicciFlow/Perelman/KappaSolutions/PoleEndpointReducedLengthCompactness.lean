@@ -49,8 +49,8 @@ theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -81,7 +81,7 @@ theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
     obtain ⟨J, c, hJ, _, _, embed, hembed, hembed_val⟩ :=
       (K.isCompact n).exists_subset_prod_Icc_of_subset_prod_Ici
     obtain ⟨N, hN⟩ :=
-      exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interval
+      exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interval (htgt := htgt)
         F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
         (a := 1) (c := c) le_rfl hbase
     refine ⟨N, fun z entourage hEntourage => ?_⟩
@@ -94,7 +94,7 @@ theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
     obtain ⟨J, c, hJ, _, hcontain, _⟩ :=
       (K.isCompact n).exists_subset_prod_Icc_of_subset_prod_Ici
     obtain ⟨V, _, hcost⟩ :=
-      exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+      exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
         F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
         (a := 1) (c := c) zero_lt_one hbase
     refine ⟨V, ?_⟩

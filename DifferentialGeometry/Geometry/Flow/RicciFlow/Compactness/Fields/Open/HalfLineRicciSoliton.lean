@@ -30,9 +30,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     letI : IsManifold I ∞ P.M := P.smooth
     SmoothRiemannianMetric I P.M}
   {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
-  {htgt : TargetIsSigmaCompact Φ}
-  (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc htgt)
+  (htgt : TargetIsSigmaCompact Φ)
+  (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
 
+include htgt in
 theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
     (hreg : Iio 0 ⊆ X.D.regular) (a : ℝ) (D : RealTimeInterval)
     (f : ℝ → P.M → ℝ) {t : ℝ} (ht : t ∈ D.regular) (htpos : 0 < t) (hat : a < t) :
@@ -64,7 +65,7 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
   let D₀ : RealTimeInterval := RealTimeInterval.infiniteOpen 0 (-1) (by norm_num)
   let S : SolutionOn (I := I) (M := P.M) D₀ := { base := { metric := co.gInf } }
   have hS : IsSolutionOn S :=
-    co.isSolutionOn_of_carrier_subset (Φ := Φ) hreg (D := D₀) Subset.rfl
+    co.isSolutionOn_of_carrier_subset (htgt := htgt) (Φ := Φ) hreg (D := D₀) Subset.rfl
   have htime : a - t ∈ D₀.regular := by
     change a - t < 0
     exact sub_neg.mpr hat

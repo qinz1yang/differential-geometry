@@ -31,14 +31,14 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem FlowMetricConvergenceData.isSolutionOn_closed
     {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b : ℝ} (hab : a < b)
     (hcarrier : X.D.carrier = Icc a b) (hregular : Ioo a b ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (htime : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ k in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q (gSeqExt Φ R bf hsrc htgt k s)
-          (gSeqExt Φ R bf hsrc htgt k t) R x ≤ L * |s - t|) :
+        metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
+          (gSeqExt Φ R bf hsrc k t) R x ≤ L * |s - t|) :
     IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M) X.D) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 P.M := IsManifold.of_le (n := ∞) (by decide)
@@ -51,10 +51,10 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
     filter_upwards [co.strictMono.tendsto_atTop.eventually (htime _ hK r)] with k hk
     obtain ⟨L, hL⟩ := hk
     exact chartGram_jets_continuousOn_of_metric_time_lipschitz
-      (gSeqExt Φ R bf hsrc htgt (co.φ k)) R (Icc a b) p r hC hCt hL i j)
-  have hgram := co.gramSmoothIcc (Φ := Φ) hab hcar hregular hjets
-  apply isSolutionOn_of_reg co.gInf (FlowMetricConvergenceData.metricSmooth (Φ := Φ) hcarrier co)
-    (fun t ht x v w => FlowMetricConvergenceData.metricPDE_regular (Φ := Φ) hcar co ht x v w)
+      (gSeqExt Φ R bf hsrc (co.φ k)) R (Icc a b) p r hC hCt hL i j)
+  have hgram := co.gramSmoothIcc (htgt := htgt) (Φ := Φ) hab hcar hregular hjets
+  apply isSolutionOn_of_reg co.gInf (FlowMetricConvergenceData.metricSmooth (htgt := htgt) (Φ := Φ) hcarrier co)
+    (fun t ht x v w => FlowMetricConvergenceData.metricPDE_regular (htgt := htgt) (Φ := Φ) hcar co ht x v w)
   · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint co.gInf (Icc a b)
       hgram
   · intro t ht x
@@ -94,14 +94,14 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
     {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (htime : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ k in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q (gSeqExt Φ R bf hsrc htgt k s)
-          (gSeqExt Φ R bf hsrc htgt k t) R x ≤ L * |s - t|) :
+        metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
+          (gSeqExt Φ R bf hsrc k t) R x ≤ L * |s - t|) :
     IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M)
       (RealTimeInterval.closed a b hab.le)) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -126,14 +126,14 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
     chi_one := bf.chi_one }
   have hsrc' : SourceIsSigmaCompact Ψ := hsrc
   have htgt' : TargetIsSigmaCompact Ψ := htgt
-  have hG : gSeqExt Ψ R cut hsrc' htgt' = gSeqExt Φ R bf hsrc htgt := rfl
-  let co' : FlowMetricConvergenceData Ψ R cut hsrc' htgt' a b := {
+  have hG : gSeqExt Ψ R cut hsrc' = gSeqExt Φ R bf hsrc := rfl
+  let co' : FlowMetricConvergenceData Ψ R cut hsrc' a b := {
     φ := co.φ
     strictMono := co.strictMono
     gInf := co.gInf
     convergence := by simpa only [hG] using co.convergence
     convergencePt := by simpa only [hG] using co.convergencePt }
-  exact co'.isSolutionOn_closed hab rfl Subset.rfl (by simpa only [hG] using htime)
+  exact co'.isSolutionOn_closed (htgt := htgt') hab rfl Subset.rfl (by simpa only [hG] using htime)
 
 end DifferentialGeometry.CheegerGromovCompactness
 

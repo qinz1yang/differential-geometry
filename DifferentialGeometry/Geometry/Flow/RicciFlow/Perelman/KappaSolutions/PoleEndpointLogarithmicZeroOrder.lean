@@ -56,11 +56,11 @@ theorem continuousOn_poleEndpoint_chartDensity
     (k : ℕ) {a c : ℝ} (ha : 1 ≤ a) (x : P.M) {K : Set E}
     (hKt : K ⊆ (extChartAt I x).target) :
     ContinuousOn (fun z : E × ℝ =>
-      chartDensity (gSeqExt Phi R bf hsrc htgt k (1 - z.2)) x
+      chartDensity (gSeqExt Phi R bf hsrc k (1 - z.2)) x
         ((extChartAt I x).symm z.1)) (K ×ˢ Icc a c) := by
   let G : MetricConnectionFamilyOn (I := I) (M := P.M) (Y).D :=
     (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt Phi R bf hsrc htgt k t)).restrict (Y).D
+      (fun t => gSeqExt Phi R bf hsrc k t)).restrict (Y).D
   have hgram : ContinuousOn (chartGramOp G x) ((Y).D.carrier ×ˢ K) :=
     continuousOn_chartGramOp_gSeqExt Phi R bf hsrc htgt k x hKt
   have hd := Geometry.Metric.continuousOn_chartDensity_of_continuousOn_chartGram G x hgram
@@ -81,14 +81,14 @@ namespace HalfLineMetricConvergenceData
 
 theorem tendstoUniformlyOn_poleEndpoint_chartDensity
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
     (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target) :
     TendstoUniformlyOn
       (fun k (z : E × ℝ) =>
-        chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+        chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
           ((extChartAt I x).symm z.1))
       (fun z => chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1))
       atTop (K ×ˢ Icc a c) := by
@@ -119,13 +119,13 @@ theorem tendstoUniformlyOn_poleEndpoint_chartDensity
 
 theorem continuousOn_poleEndpoint_chartDensity_limit
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target) :
     ContinuousOn (fun z : E × ℝ =>
       chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)) (K ×ˢ Icc a c) := by
-  have hu := tendstoUniformlyOn_poleEndpoint_chartDensity
+  have hu := tendstoUniformlyOn_poleEndpoint_chartDensity (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha id tendsto_id x hK hKt
   apply hu.continuousOn
   exact (Eventually.of_forall fun k => continuousOn_poleEndpoint_chartDensity
@@ -134,15 +134,15 @@ theorem continuousOn_poleEndpoint_chartDensity_limit
 theorem integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar
     [NeZero (Module.finrank ℝ E)]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
     (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target)
     (w : E × ℝ → ℝ) (hw : ContinuousOn w (K ×ˢ Icc a c)) :
     let ν := (modelHaar (E := E)).prod (volume : Measure ℝ)
     let f := fun k (z : E × ℝ) =>
-      w z * chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      w z * chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1) *
       ((U).term (phi (co.φ (rho k)))).S.scalar (-z.2)
         (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1))
@@ -156,7 +156,7 @@ theorem integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar
   let ν := (modelHaar (E := E)).prod (volume : Measure ℝ)
   let C : Set (E × ℝ) := K ×ˢ Icc a c
   let density : ℕ → E × ℝ → ℝ := fun k z =>
-    chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+    chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
       ((extChartAt I x).symm z.1)
   let density₀ : E × ℝ → ℝ := fun z =>
     chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
@@ -167,19 +167,19 @@ theorem integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar
     metricScalarAt (co.gInf (1 - z.2)) ((extChartAt I x).symm z.1)
   have hC : IsCompact C := hK.prod isCompact_Icc
   have hDensity : TendstoUniformlyOn density density₀ atTop C :=
-    tendstoUniformlyOn_poleEndpoint_chartDensity
+    tendstoUniformlyOn_poleEndpoint_chartDensity (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha rho hrho x hK hKt
   have hDensityCont (k : ℕ) : ContinuousOn (density k) C :=
     continuousOn_poleEndpoint_chartDensity
       F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt (co.φ (rho k)) ha x hKt
   have hDensity₀ : ContinuousOn density₀ C :=
-    continuousOn_poleEndpoint_chartDensity_limit
+    continuousOn_poleEndpoint_chartDensity_limit (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha x hK hKt
   have hScalar : TendstoUniformlyOn scalar scalar₀ atTop C := by
     let J : Set P.M := (extChartAt I x).symm '' K
     have hJ : IsCompact J :=
       hK.image_of_continuousOn ((continuousOn_extChartAt_symm x).mono hKt)
-    have hu := tendstoUniformlyOn_poleEndpoint_scalar
+    have hu := tendstoUniformlyOn_poleEndpoint_scalar (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha hJ
     apply Metric.tendstoUniformlyOn_iff.mpr
     intro epsilon hepsilon
@@ -251,8 +251,8 @@ theorem integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLen
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 1 ≤ a)
@@ -270,7 +270,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLen
     let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
       (volume : Measure ℝ)
     let Fk := fun k (z : E × ℝ) =>
-      chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+      chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
         ((extChartAt I x).symm z.1) * w z *
         (c₀ - redLength ((U).term (phi (co.φ (rho k)))).S 0 p
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) z.2)
@@ -289,7 +289,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLen
       (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) z.2
   let f₀ : E × ℝ → ℝ := fun z => ell ((extChartAt I x).symm z.1, z.2)
   let r : ℕ → E × ℝ → ℝ := fun k z =>
-    chartDensity (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+    chartDensity (gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
       ((extChartAt I x).symm z.1)
   let r₀ : E × ℝ → ℝ := fun z =>
     chartDensity (co.gInf (1 - z.2)) x ((extChartAt I x).symm z.1)
@@ -316,16 +316,16 @@ theorem integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLen
     continuousOn_poleEndpoint_chartDensity F hcar hreg b hbmem tau q hsigma
       Phi R bf hsrc htgt (co.φ (rho k)) ha x hKt
   have hr₀ : ContinuousOn r₀ C :=
-    continuousOn_poleEndpoint_chartDensity_limit F hcar hreg b hbmem tau q hsigma
+    continuousOn_poleEndpoint_chartDensity_limit (htgt := htgt) F hcar hreg b hbmem tau q hsigma
       Phi R co ha x hK hKt
   have hru : TendstoUniformlyOn r r₀ atTop C :=
-    tendstoUniformlyOn_poleEndpoint_chartDensity F hcar hreg b hbmem tau q hsigma
+    tendstoUniformlyOn_poleEndpoint_chartDensity (htgt := htgt) F hcar hreg b hbmem tau q hsigma
       Phi R co ha rho hrho x hK hKt
   have hsource : ∀ᶠ k in atTop, IntegrableOn (G k) C ν := by
     filter_upwards [hf] with k hk
     exact ((hr k).mul hw |>.mul (continuousOn_const.sub hk)).integrableOn_compact hC
   obtain ⟨V, _hV, hupper⟩ :=
-    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
+    exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) ha0 hbase
   let M := max V 0

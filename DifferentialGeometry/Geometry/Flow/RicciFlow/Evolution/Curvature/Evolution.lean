@@ -134,7 +134,7 @@ private theorem vec5_self {x : M} (u : Fin 5 → TangentSpace I x) :
   funext i
   fin_cases i <;> rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem secondCyc {x : M}
     {al : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x}
     (h : DifferentialGeometry.Geometry.Curvature.SecondBianchiAt (I := I) al)

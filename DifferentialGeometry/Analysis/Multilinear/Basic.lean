@@ -80,7 +80,7 @@ section LowerTri
 
 variable {x : M}
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem lowerTri02_add_left
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (u₁ u₂ Z : TangentSpace I x) :
@@ -102,7 +102,7 @@ private theorem lowerTri02_add_left
     _ = q (fun a : Fin 2 => if a = 0 then u₁ else Z) +
         q (fun a : Fin 2 => if a = 0 then u₂ else Z) := by rw [hupd, hupd]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem lowerTri02_sub_left
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (u₁ u₂ Z : TangentSpace I x) :

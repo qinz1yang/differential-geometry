@@ -217,12 +217,14 @@ def WindowedModelWitness.toRestrictOpen
     rw [trans_subtypeVal_symm_source U x]
     exact ⟨hw, hwU⟩
 
+omit [SigmaCompactSpace ↥U] in
 @[simp] theorem WindowedModelWitness.toRestrictOpen_model
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
       (modelRadius eps + 1) ⊆ (U : Set M)) :
     (W.toRestrictOpen hU).model = W.model := rfl
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.toRestrictOpen_embedding
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -230,6 +232,7 @@ theorem WindowedModelWitness.toRestrictOpen_embedding
     (W.toRestrictOpen hU).embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm := rfl
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.toRestrictOpen_strict
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -246,6 +249,7 @@ theorem WindowedModelWitness.toRestrictOpen_strict
           ((W.toRestrictOpen hU).model.S.base.metric s) y < eps :=
   hstrict
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -261,6 +265,7 @@ theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
   exact trans_subtypeVal_symm_preservesTangentOrientationAt (N := W.model.M)
     U x W.embedding o oN hO
 
+omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.orientedWitness_toRestrictOpen
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
