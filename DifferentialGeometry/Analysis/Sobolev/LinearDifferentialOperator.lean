@@ -22,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 structure SmoothLinearDifferentialOperator (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (F : Type*) (m : ℕ) where
+    (m : ℕ) where
   g : SmoothRiemannianMetric I M
   r : ℕ
   s : ℕ

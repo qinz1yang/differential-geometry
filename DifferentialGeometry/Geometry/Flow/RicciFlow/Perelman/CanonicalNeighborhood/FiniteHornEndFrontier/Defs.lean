@@ -37,7 +37,7 @@ def FiniteHornEndRealization.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop 
           ScaleDirectionNet L.metric horn ∧ ScaleSeparatedEndRays L.metric horn ∧
           (∀ (angles : EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
             (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-            ConeDistanceRealization horn angles ray d) ∧
+            ConeDistanceRealization horn angles d) ∧
           ScaleCurvatureUpperBound horn horn.axial (hornScaleRadii horn)
 
 def _root_.DifferentialGeometry.Geometry.Neck.ScalarBoundedAbove {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -32,11 +32,9 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 theorem closedRowsNumerics_of_register {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {εr : ℝ}
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : ClosedRowsNumerics S := by
+    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2) : ClosedRowsNumerics R εr := by
   obtain ⟨-, -, hgram, -⟩ := hT.complete_caps
   obtain ⟨hγ0, hγ1, -⟩ := R.gram_request_of_below hgram
   exact ⟨hεr, R.later.qe_le_half, hγ0.le,
@@ -51,7 +49,7 @@ theorem exists_closedCutChoice_with_fdcFacts {K : ℕ} {T : ClosedStaticThreshol
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} (B : ClosedStageBases S)
-    (N : ClosedRowsNumerics S) (H : ClosedCutDecompositionFactsForAllChoices S B) :
+    (N : ClosedRowsNumerics R εr) (H : ClosedCutDecompositionFactsForAllChoices S B) :
     ∃ D : ClosedCutChoice S B,
       D.slimSet = (interior S.chain.zeroUnion)ᶜ ∩
         S.chain.slimMap ⁻¹' D.K₃.carrier ∧

@@ -357,9 +357,8 @@ lemma eigenvectorChartRHS_ae_zero_off_chartPouKernel
 
 omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
 private lemma tensorChartBilinear_uniform_diffQuot_bound_of_data
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
+    {g : SmoothRiemannianMetric I M} {α : M}
+    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {R₀ : ℝ} (hR₀_pos : 0 < R₀)
@@ -454,9 +453,8 @@ private lemma tensorChartBilinear_uniform_diffQuot_bound_of_data
 
 omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
 lemma tensorChartBilinear_chartComponent_and_weakPartials_memW1p
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
+    {g : SmoothRiemannianMetric I M} {α : M}
+    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {R₀ : ℝ} (hR₀_pos : 0 < R₀)
@@ -477,11 +475,11 @@ lemma tensorChartBilinear_chartComponent_and_weakPartials_memW1p
     (Metric.cthickening_mono (by rw [hR_dq_def]; linarith) (closure Ω'')).trans h_room
   obtain ⟨MBound, hM_nn, h_uniform_bd⟩ :=
     tensorChartBilinear_uniform_diffQuot_bound_of_data
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_h2 :=
     tensor_h2_chart_local_of_uniform_bound (I := I) (M := M)
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR_dq_pos h_room_dq hM_nn h_uniform_bd
   have h_dwp_memLp_Ω'' :
       ∀ j, MemLp (D.weakPartial j) 2 ((volume : Measure EuclN).restrict Ω'') :=

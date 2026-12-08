@@ -116,7 +116,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 theorem StageChain.stage_submersion_slim_range
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 6 * (10 ^ 5 * Δ)) :
     LinearMap.range (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
@@ -126,7 +126,7 @@ theorem StageChain.stage_submersion_slim_range
 
 namespace StageBases
 
-variable {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
+variable {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts P Ξ S eg cw}
 
 theorem point (B : StageBases C) (st : Fin 3) {p : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :

@@ -13,7 +13,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-structure PLTwoSidedDoubleCrossingData (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+structure PLTwoSidedDoubleCrossingData (E : Type*) where
   first : E
   second : E
   firstSheet : Set E

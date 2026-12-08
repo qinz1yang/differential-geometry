@@ -86,7 +86,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_th
   intro g hEq hjet
   have hK := hKuniform.bounds g hEq hjet
   obtain ⟨u, gforce, hsolve⟩ :=
-    exists_background_lowRegularity_solution (I := I) (M := M) g gBase K hK hT le_rfl hT1
+    exists_background_lowRegularity_solution (I := I) (M := M) g gBase K hK hT le_rfl
   let hsolveAt : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT
       u gforce (lowRegularityStateRadius K.top K.slope K.outer K.realize) := {
     bounds := hK

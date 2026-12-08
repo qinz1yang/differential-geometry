@@ -34,10 +34,10 @@ def splitMap {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ
     (WithLp.toLp 2 ((0 : ℝ), c.z)) β₁ c.split
 
 open Classical in
-def slimRaw (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) (x : X) : ℝ :=
+def slimRaw (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (j : X) (x : X) : ℝ :=
   if hj : j ∈ S.centres then (splitMap (S.centre j hj) x).fst else 0
 
-def slimList (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (i : X) : Set X :=
+def slimList (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (i : X) : Set X :=
   {j | j ∈ S.centres ∧ (tsupport (S.cutoff j) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty}
 
 theorem split_map_center {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
@@ -46,19 +46,19 @@ theorem split_map_center {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetric ρ 
   exact @KleinerLottApprox.basepoint X (WithLp 2 (ℝ × c.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j _ β₁ c.split
 
-theorem slim_raw_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {j : X} (hj : j ∈ S.centres)
+theorem slim_raw_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) {j : X} (hj : j ∈ S.centres)
     (x : X) : slimRaw S j x = (splitMap (S.centre j hj) x).fst := by
   unfold slimRaw
   rw [dite_eq_left hj]
 
-theorem slim_raw_center (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) : slimRaw S j j = 0 := by
+theorem slim_raw_center (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (j : X) : slimRaw S j j = 0 := by
   by_cases hj : j ∈ S.centres
   · rw [slim_raw_of_mem S hj, split_map_center]
     rfl
   · unfold slimRaw
     rw [dite_eq_right hj]
 
-theorem slim_raw_self (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (i x : X) :
+theorem slim_raw_self (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (i x : X) :
     ρ i / ρ i * slimRaw S i x - 1 * slimRaw S i x - ρ i / ρ i * slimRaw S i i = 0 := by
   rw [div_self (hρ i).ne', slim_raw_center]
   simp only [one_mul, mul_zero, sub_self]

@@ -39,7 +39,7 @@ section FD
 
 variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs U₁ U₂ Ue₁ Ue₂)
-  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
 
 theorem dist_lt_of_fullMarker_and_meet (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     {I : Type*} (ι : I → MarkerIndex L) (t : Finset (BlockTag L Z))
@@ -83,7 +83,7 @@ section Stages
 theorem cutoff_eq_one_of_coord_le
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (j : L.circle.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖blockCoord L Z (.inl j) p‖ ≤ 8) : L.circle.cutoff j.1 p = 1 := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2

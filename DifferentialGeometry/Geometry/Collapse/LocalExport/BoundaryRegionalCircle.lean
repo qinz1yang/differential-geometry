@@ -152,14 +152,14 @@ theorem exists_regional_circleFamily :
         SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * ρ p),
         SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
-      ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ U₂,
+      ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁,
         (∀ j (hj : j ∈ C.centres),
           let c := C.chart j hj
           let ζ := C.cutoff j
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           ζ = c.formulaCutoff) ∧
         Nonempty (∀ j (hj : j ∈ C.centres),
-          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ U₂ C j hj) := by
+          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ C j hj) := by
   classical
   obtain ⟨a₂, ha₂, hK2⟩ := exists_circleChart_with_tests_at_scale_complete.{0}
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
@@ -227,7 +227,7 @@ theorem exists_regional_circleFamily :
   let cutoff : X → X → ℝ := fun j => if hj : j ∈ J then ζc j hj else 0
   have hcutoff : ∀ j (hj : j ∈ J), cutoff j = ζc j hj := fun j hj => dite_eq_left hj
   simp_rw [← hcutoff] at hcc
-  let circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ U₂ :=
+  let circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ :=
     { centres := J
       finite_centres := hJfin
       centres_subset := hJS

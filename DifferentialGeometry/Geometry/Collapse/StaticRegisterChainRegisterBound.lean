@@ -136,10 +136,8 @@ theorem roughData {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold �
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : StageChain P.toLocalChartAtlas K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ
-      st.Sig st.e st.c (stageCwAt st))
     (hT05 : circleGraphApproximation P (st.e 0)) (hE06 : edgeGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (st.e 1))
-    (hS04 : slimGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (st.e 2)) : RoughStratumCharts C := by
+    (hS04 : slimGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (st.e 2)) : RoughStratumCharts P (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Sig st.e (stageCwAt st) := by
   obtain ⟨hos, hone, hrank, hsig, hcw⟩ := st.choice
   exact ⟨hT05, hE06, hS04, hos, hone, hrank, hsig, hcw⟩
 
@@ -150,9 +148,8 @@ theorem roughData_withRegisterBound {X : Type} [MetricSpace X] [ChartedSpace E3 
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : StageChain P.toLocalChartAtlas K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ
-      st.Sig st.e st.c (stageCwAt st))
-    (hR : RoughStratumCharts C) : RoughChartOutputWithAdjustmentBound C (registerCadj K) :=
+    (hR : RoughStratumCharts P (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Sig st.e (stageCwAt st)) : RoughChartOutputWithAdjustmentBound P (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Sig st.e st.c
+      (stageCwAt st) (registerCadj K) :=
   { hR with
     c_lt_adj := st.c_two_bounds.1
     c_two_lt := st.c_two_bounds.2.1 }
@@ -173,7 +170,7 @@ def withRegisterBound {K : ℕ} (st : ClosedStage (earlyDataShared K)) {X : Type
       (stageCwAt st)) :
     StageChainWithAdjustmentBound P K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
       (stageCwAt st) (registerCadj K) :=
-  C.toStageChainWithAdjustmentBound (st.roughData_withRegisterBound C.toChain C.rough)
+  C.toStageChainWithAdjustmentBound (st.roughData_withRegisterBound C.rough)
 
 theorem withRegisterBound_toStageChainWithPlanes {K : ℕ} (st : ClosedStage (earlyDataShared K))
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]

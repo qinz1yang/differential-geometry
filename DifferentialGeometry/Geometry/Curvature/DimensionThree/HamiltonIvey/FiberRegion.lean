@@ -27,6 +27,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
+attribute [local instance] tensor04At_finiteDimensional
+
 def fiberHamiltonIveyRegion
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K τ : ℝ) (x : M) : Set (Tensor04At (I := I) (M := M) x) :=

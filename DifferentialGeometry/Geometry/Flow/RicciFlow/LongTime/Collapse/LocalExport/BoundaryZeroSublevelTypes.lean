@@ -65,8 +65,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           (∀ oM : ManifoldOrientation I3 ((W n).pieceInterior ⊤) 3, ∀ c (hc : c ∈ F.centres),
             ∀ t ∈ Icc (1 / 5 : ℝ) 2,
               CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
@@ -253,8 +252,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
     rw [inducedMetricSpace_ball (ĝ n)]; exact hy), (hmod i).2.2.1, (hmod i).2.2.2.1,
     (hmod i).2.2.2.2, hδδ'.trans_le (min_le_left _ _), (hwit i (hJ5 i hi)).2.1⟩
   let F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x) (fun x => hρ x) β Ns
-      C o δ εr e T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x} :=
+      C o δ εr e T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x} :=
     { centres := J
       finite_centres := hfin
       centres_subset := fun i hi => hJU i hi

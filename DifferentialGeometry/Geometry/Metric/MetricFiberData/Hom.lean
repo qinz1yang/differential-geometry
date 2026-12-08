@@ -50,8 +50,8 @@ def real : MetricFiberData Real :=
       change 0 <= a * a
       nlinarith [sq_nonneg a])
 
-def pullback [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
-    [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+def pullback [AddCommGroup V] [Module Real V]
+    [AddCommGroup W] [Module Real W]
     (e : V ≃ₗ[Real] W) (D : MetricFiberData W) : MetricFiberData V where
   flat := e.trans (D.flat.trans e.dualMap)
   symm := by
@@ -69,8 +69,8 @@ def ofFiniteDimensional (V : Type*) [AddCommGroup V] [Module ℝ V]
     (WithLp.linearEquiv 2 ℝ (Fin (Module.finrank ℝ V) → ℝ)).symm
   pullback e ofInnerProductSpace
 
-def homFlatLinear [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
-    [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+def homFlatLinear [AddCommGroup V] [Module Real V]
+    [AddCommGroup W] [Module Real W]
     (DV : MetricFiberData V) (DW : MetricFiberData W) :
     (V →ₗ[Real] W) →ₗ[Real] Module.Dual Real (V →ₗ[Real] W) where
   toFun A :=
@@ -327,6 +327,7 @@ section Isometries
 variable [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 @[simp] theorem pullback_inner (e : V ≃ₗ[ℝ] W) (D : MetricFiberData W) (v w : V) :
     (pullback e D).inner v w = D.inner (e v) (e w) := rfl
 
@@ -338,6 +339,7 @@ variable {V' W' : Type*}
   [AddCommGroup V'] [Module ℝ V'] [FiniteDimensional ℝ V']
   [AddCommGroup W'] [Module ℝ W'] [FiniteDimensional ℝ W']
 
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] [FiniteDimensional ℝ V'] [FiniteDimensional ℝ W'] in
 theorem adjoint_congr
     (DV : MetricFiberData V) (DW : MetricFiberData W)
     (DV' : MetricFiberData V') (DW' : MetricFiberData W')

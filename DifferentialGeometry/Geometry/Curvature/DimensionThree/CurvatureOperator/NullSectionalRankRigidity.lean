@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
 
 theorem map_eq_zero_of_inner_map_self_eq_zero
-    {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : MetricFiberData V) (A : V →ₗ[ℝ] V)
     (hsymm : D.IsSymmetric A) (hnonneg : ∀ v : V, 0 ≤ D.inner (A v) v)
     {v : V} (hzero : D.inner (A v) v = 0) : A v = 0 := by

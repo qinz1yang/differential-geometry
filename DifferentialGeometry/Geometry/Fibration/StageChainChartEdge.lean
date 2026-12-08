@@ -133,7 +133,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
@@ -207,7 +207,7 @@ theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     _ _ hw₀ (hnormal w₀ hw₀u) hr one_le_gafGraphOmega (os_small R 1)
 
 theorem edge_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) {q : X}
     (hq : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x)
@@ -322,7 +322,7 @@ theorem edge_section_inputs (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c 
     exact ⟨⟨hh.2.2.1, h6, ht6⟩, (C.plat hO (p := secE y) ⟨j, hh.2.2.1, h6, ht6⟩).2.2⟩
 
 theorem edge_chart_inputs (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
@@ -415,7 +415,7 @@ theorem edge_chart_inputs (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
       hmw.le⟩
 
 theorem edge_assemble (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ)
     (hΦd : ∀ y, DifferentiableAt ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) y)
     (hΦb : ∀ y, ‖fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) y‖ ≤
@@ -525,7 +525,7 @@ theorem edge_assemble (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     convert herr a ha y hy using 3
 
 theorem edge_chart_one_sheet_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
@@ -579,7 +579,7 @@ theorem edge_chart_one_sheet_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ 
     (C.edge_section_inputs j secE hsecC hsec hO)
 
 theorem edge_chart_one_sheet (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) :
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset) :
     BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (C.edgePatch j) (ball 0 (11 / 2 * Δ)) ∧
       (∀ w ∈ C.edgePatch j, ∃ p, (p ∈ ball j.1 (100 * Δ * ρ j.1) ∧

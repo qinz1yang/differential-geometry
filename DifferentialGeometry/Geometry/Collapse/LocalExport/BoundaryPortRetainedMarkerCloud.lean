@@ -48,7 +48,7 @@ abbrev MarkerIndex (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ �
 
 def markerTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) :
     MarkerIndex L → BlockTag L Z
   | .inl j => .inl j
   | .inr (.inl j) => .inr (.inl j)
@@ -77,14 +77,14 @@ def markerCutoff (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β 
 
 def markerValue (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
     (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
   (y (markerTag L Z i)).snd
 
 theorem lipschitzWith_markerValue
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
         :
     LipschitzWith 1 (markerValue L Z i) :=
   lipschitzWith_blockSpace_snd (markerTag L Z i)
@@ -115,7 +115,7 @@ theorem mem_marker_ball_of_markerCutoff_ne_zero
 theorem markerValue_globalBlockMap
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ)
     (i : MarkerIndex L) (p : X) :
     markerValue L Z i (globalBlockMap L Z p) = ρ (markerCentre L i) *
       (Subtype.val : ball (markerCentre L i)

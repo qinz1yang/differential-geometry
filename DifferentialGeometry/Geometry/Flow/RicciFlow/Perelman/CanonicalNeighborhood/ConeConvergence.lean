@@ -36,7 +36,7 @@ def hornAnnulusRelation {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpace
       p.2 = γ.point (r * d i)}
 
 structure ConeAnnulusRealization {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
-    (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
+    (angles : EndAngles H) (d : ℕ → ℝ) : Prop where
   angles_le : ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
     s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
       endComparisonAngle γ γ' s t ≤ angles.angle γ γ'
@@ -123,7 +123,7 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
     {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (angles : EndAngles H)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hreal : ConeAnnulusRealization H angles ray d) :
+    (hreal : ConeAnnulusRealization H angles d) :
     Nonempty (AnnularConvergence H angles ray d) := by
   classical
   have hpos : ∀ i, 0 < d i := fun i => (hd i).1
@@ -268,7 +268,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_cone_convergence_o
     (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-        ConeAnnulusRealization H angles ray d) :
+        ConeAnnulusRealization H angles d) :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
@@ -279,7 +279,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_cone_convergence_o
       (hcone g H hdepth angles ray d hd hzero)⟩
 
 structure ConeDistanceRealization {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
-    (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
+    (angles : EndAngles H) (d : ℕ → ℝ) : Prop where
   lower : ∀ a b : ℝ, 0 < a → a < b → ∃ err : ℕ → ℝ, (∀ i, 0 < err i) ∧
     Filter.Tendsto err Filter.atTop (nhds 0) ∧ ∀ᶠ i in Filter.atTop,
       ∀ (γ γ' : EndRay H.endpoint) (r r' : ℝ), r ∈ Set.Icc a b → r' ∈ Set.Icc a b →
@@ -344,18 +344,18 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_endComparisonAngle
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.coneAnnulusRealization_of_coneDistanceRealization
     {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
-    {ray : EndRay H.endpoint} {d : ℕ → ℝ}
+    {d : ℕ → ℝ}
     (hangle : ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
       s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
         endComparisonAngle γ γ' s t ≤ angles.angle γ γ')
-    (h : ConeDistanceRealization H angles ray d) : ConeAnnulusRealization H angles ray d :=
+    (h : ConeDistanceRealization H angles d) : ConeAnnulusRealization H angles d :=
   ⟨hangle, h.lower, h.dense⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_cone_convergence_of_coneDistanceRealization
     (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-        ConeDistanceRealization H angles ray d) :
+        ConeDistanceRealization H angles d) :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →

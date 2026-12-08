@@ -155,8 +155,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           (∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius) ∧
@@ -378,8 +377,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           (∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius) ∧
@@ -583,8 +581,7 @@ theorem eventually_zero_shell_coordinate_original :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ

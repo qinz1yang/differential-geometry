@@ -231,7 +231,7 @@ structure StageChainWithPlanes
     toChain.sel 2 = planes₂.rsel x₀
   plane_eq : toChain.plane 0 = planes₀.plane ∧ toChain.plane 1 = planes₁.plane ∧
     toChain.plane 2 = planes₂.plane
-  rough : RoughStratumCharts toChain
+  rough : RoughStratumCharts P Ξ S eg cw
 
 end Object
 

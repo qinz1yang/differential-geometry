@@ -121,14 +121,14 @@ theorem exists_regional_circleFamily_residual :
         SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * ρ p),
         SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
-      ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ U₂,
+      ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁,
         (∀ j (hj : j ∈ C.centres),
           let c := C.chart j hj
           let ζ := C.cutoff j
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           ζ = c.formulaCutoff) ∧
         Nonempty (∀ j (hj : j ∈ C.centres),
-          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ U₂ C j hj) ∧
+          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ C j hj) ∧
         ∀ j (hj : j ∈ C.centres),
           let c := C.chart j hj
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -198,7 +198,7 @@ theorem exists_regional_circleFamily_residual :
       (hmodel j (hJS hj).1) Y a F (hsec1 j (hJS hj).1)
     exact ⟨c, ζc, h1, h2, h3, h4, h5, Y, mY, a, F, h6, h7, h8⟩
   choose cc ζc hcc using hcdata
-  let circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ U₂ :=
+  let circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ :=
     { centres := J
       finite_centres := hJfin
       centres_subset := hJS
@@ -224,7 +224,7 @@ theorem exists_regional_circleFamily_residual :
           linarith [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   have hadapted : ∀ j (hj : j ∈ J),
-      Nonempty (CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ U₂ circle j hj) := by
+      Nonempty (CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ circle j hj) := by
     intro j hj
     obtain ⟨Y, mY, a, F, hadapt, hlip, htest⟩ := (hcc j hj).2.2.2.2.2
     exact ⟨{ Y := Y
@@ -261,7 +261,7 @@ theorem exists_regional_circleFamily_residual_dist :
         SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * ρ p),
         SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
-      ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ U₂,
+      ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁,
         ∀ j (hj : j ∈ C.centres), ∀ x, dist x j < 200 * ρ j →
           (let c := C.chart j hj; letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
             ‖c.coord x‖ ≤ 8) →

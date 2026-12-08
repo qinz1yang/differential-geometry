@@ -30,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [ConnectedSpace M] [T3Space M]
 
 structure StrictDistanceConvexity (g : SmoothRiemannianMetric I M)
-    {ι : Type} [Fintype ι] (points : ι → M)
+    {ι : Type} (points : ι → M)
     (join : M → M → ℝ → M) (p : M) (r : ℝ) : Prop where
   mid :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=

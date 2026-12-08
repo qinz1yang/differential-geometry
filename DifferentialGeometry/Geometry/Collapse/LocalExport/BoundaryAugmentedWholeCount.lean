@@ -52,13 +52,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-def zeroImageMeetingList (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+def zeroImageMeetingList (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     {M : Type*} (f : X → M) (D : Set M) : Set X :=
   {k | ∃ hk : k ∈ Z.centres, (f '' tsupport (fun y => Calculus.annularCutoff
     Calculus.cutoffProfile ((Z.zero k hk).radial y)) ∩ D).Nonempty}
 
 theorem zeroImageMeetingList_eq
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {M : Type*} {f : X → M}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {M : Type*} {f : X → M}
     (hf : Injective f) {p : X} {ℓ : ℝ} {D : Set M} (hD : f '' ball p (ℓ * ρ p) = D) :
     zeroImageMeetingList Z f D = zeroMeetingListOn Z p ℓ := by
   ext k
@@ -66,7 +66,7 @@ theorem zeroImageMeetingList_eq
     image_nonempty, mem_ofPred_eq]
 
 theorem zero_tsupport_subset_ball
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (he : e < 1 / 40)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (he : e < 1 / 40)
     {k : X} (hk : k ∈ Z.centres) :
     tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile ((Z.zero k hk).radial y)) ⊆
       ball k (Z.zero k hk).radius := by

@@ -131,13 +131,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_directi
   have htb : TotallyBounded (Set.univ : Set angles.quotient) :=
     totallyBounded_quotient_of_scaleDirectionNet H angles hnet
   exact ⟨htb, Metric.compactSpace_completion_of_totallyBounded htb,
-    exists_pos_angle_of_separatedEndRays H angles (separatedEndRays_of_scaleSeparated H angles hsep)⟩
+    exists_pos_angle_of_separatedEndRays H angles (separatedEndRays_of_scaleSeparated H hsep)⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_cone_convergence {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hreal : Geometry.Neck.FiniteHorn.ConeDistanceRealization H angles ray d)
+    (hreal : Geometry.Neck.FiniteHorn.ConeDistanceRealization H angles d)
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) :
     Nonempty (Geometry.Neck.FiniteHorn.AnnularConvergence H angles ray d) :=
   Geometry.Neck.FiniteHorn.nonempty_annularConvergence_of_coneAnnulusRealization H angles ray d hd hzero

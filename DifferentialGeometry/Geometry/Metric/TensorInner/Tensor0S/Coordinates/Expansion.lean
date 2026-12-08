@@ -241,7 +241,7 @@ theorem linearMap_trace_nonneg_of_metric_inner_apply_self_nonneg
 
 private theorem homFlatLinear_eq_sum_invGram
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {W : Type*} [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+    {W : Type*} [AddCommGroup W] [Module Real W]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -321,7 +321,7 @@ private theorem homFlatLinear_eq_sum_invGram
 
 theorem hom_normSq_eq_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {W : Type*} [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+    {W : Type*} [AddCommGroup W] [Module Real W]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -335,7 +335,7 @@ theorem hom_normSq_eq_basis
 
 theorem hom_inner_eq_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {W : Type*} [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+    {W : Type*} [AddCommGroup W] [Module Real W]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)

@@ -75,7 +75,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 open Classical in
 def edgeModelComponent (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) : (t : BlockTag L Z) → ℝ → WithLp 2 (ℝ² × ℝ)
   | .inl _ => 0
   | .inr (.inl j) =>
@@ -99,13 +99,13 @@ def edgeModelComponent (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ 
 
 def edgeModelGraph (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) : ℝ → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
   blockGraph (edgeModelComponent L Z i sgn c)
 
 def edgeModelListed (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X) : BlockTag L Z →
         Prop
   | .inl _ => False
   | .inr (.inl j) => j.1 ∈ slimComparisonList L i
@@ -117,7 +117,7 @@ open Classical in
 theorem edgeModelComponent_eq_zero_of_not_listed
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) (t : BlockTag L Z) (ht : ¬ edgeModelListed L Z i t) :
     edgeModelComponent L Z i sgn c t = 0 := by
   rcases t with j | j | j | k | q
@@ -134,7 +134,7 @@ open Classical in
 theorem contDiff_edgeModelComponent
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) (t : BlockTag L Z) :
     ContDiff ℝ ∞ (edgeModelComponent L Z i sgn c t) := by
   have haff : ∀ (σ c' : ℝ), ContDiff ℝ ∞ (fun a : ℝ => σ * a + c') :=
@@ -159,14 +159,14 @@ theorem contDiff_edgeModelComponent
 theorem contDiff_edgeModelGraph
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) : ContDiff ℝ ∞ (edgeModelGraph L Z i sgn c) :=
   contDiff_piLp' 2 (contDiff_edgeModelComponent L Z i sgn c)
 
 theorem edgeModelGraph_own_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) (j : L.edgeB.finite_centres.toFinset) (hj : j.1 = i) (a : ℝ) :
     edgeModelGraph L Z i sgn c a (.inr (.inr (.inl j))) = WithLp.toLp 2 (planeAxis a, 1) := by
   change edgeModelComponent L Z i sgn c (.inr (.inr (.inl j))) a = _
@@ -177,7 +177,7 @@ open Classical in
 theorem blockRestrict_edgeModelGraph
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) (a : ℝ) :
     blockRestrict (zeroSlimEdgeTags L Z) (edgeModelGraph L Z i sgn c a) = edgeModelGraph L Z
         i sgn c a := by
@@ -201,7 +201,7 @@ open Classical in
 theorem edge_model_kernel_bounds
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {i : X} (hi : i ∈
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {i : X} (hi : i ∈
         L.edgeB.centres)
     (sgn c : BlockTag L Z → ℝ) (hΔ : 1 ≤ Δ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hS : ∀ j ∈ slimComparisonList L i, 99 / 100 ≤ ρ j / ρ i)
@@ -474,7 +474,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem edgeModelGraph_fderiv_norm_lower_bound
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {i : X}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {i : X}
     (hi : i ∈ L.edgeB.centres) (sgn c : BlockTag L Z → ℝ) (a x : ℝ) :
     ‖x‖ ≤ ‖fderiv ℝ (edgeModelGraph L Z i sgn c) a x‖ := by
   let j : L.edgeB.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
@@ -499,7 +499,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs U₁ U₂ Ue₁ Ue₂)
-  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
 
 theorem edgeComparisonList_ratio_gt (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     {i j : X} (hj : j ∈ edgeComparisonList L i) : 99 / 100 * ρ i < ρ j := by
@@ -547,7 +547,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem edgeModelGraph_marker_fderiv_eq_zero
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ) (i : X)
     (sgn c : BlockTag L Z → ℝ) (j : L.edgeB.finite_centres.toFinset) (a : ℝ)
     (hplat : j.1 ≠ i → j.1 ∈ edgeComparisonList L i →
       |(ρ j.1 / ρ i)⁻¹ * (sgn (.inr (.inr (.inl j))) * a + c (.inr (.inr (.inl j))))| < 8 * Δ)

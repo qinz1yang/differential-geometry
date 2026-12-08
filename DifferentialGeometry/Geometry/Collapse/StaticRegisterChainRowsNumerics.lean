@@ -65,7 +65,7 @@ theorem edge_row (S : ClosedChainOrientedRowsSource K R M δ εr Λz) :
     type_of% (S.chain.toStageChainWithPlanes.row R.two_le_Δ) :=
   S.chain.toStageChainWithPlanes.row R.two_le_Δ
 
-theorem edge_height_row (N : ClosedRowsNumerics S) :
+theorem edge_height_row (N : ClosedRowsNumerics R εr) :
     type_of% (S.chain.toStageChainWithPlanes.edge_height_row R.two_le_Δ
       R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
       (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
@@ -79,7 +79,7 @@ theorem edge_height_row (N : ClosedRowsNumerics S) :
     (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
     (R.collar_le N.strategy_below).2.2.le
 
-theorem edge_disk_bundle_partial_row (N : ClosedRowsNumerics S) :
+theorem edge_disk_bundle_partial_row (N : ClosedRowsNumerics R εr) :
     type_of% (S.chain.edge_disk_bundle_partial_row R.two_le_Δ
       R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
       (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
@@ -93,17 +93,17 @@ theorem edge_disk_bundle_partial_row (N : ClosedRowsNumerics S) :
     (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
     (R.collar_le N.strategy_below).2.2.le
 
-theorem circle_remainder_partial_row (N : ClosedRowsNumerics S) :
+theorem circle_remainder_partial_row (N : ClosedRowsNumerics R εr) :
     type_of% (S.chain.circle_remainder_partial_row (R.beta_two_le N.strategy_below)
       (R.gamma_add_beta_lt N.strategy_below) N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le) :=
   S.chain.circle_remainder_partial_row (R.beta_two_le N.strategy_below)
     (R.gamma_add_beta_lt N.strategy_below) N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le
 
-theorem zeroDomain_extraction (N : ClosedRowsNumerics S) :
+theorem zeroDomain_extraction (N : ClosedRowsNumerics R εr) :
     ∀ k, type_of% (S.chain.toStageChainWithPlanes.zeroDomain_extraction N.eps_lt N.e_le k) := fun k =>
   S.chain.toStageChainWithPlanes.zeroDomain_extraction N.eps_lt N.e_le k
 
-theorem exists_slimPiece_decomposition (N : ClosedRowsNumerics S) :
+theorem exists_slimPiece_decomposition (N : ClosedRowsNumerics R εr) :
     type_of% (S.chain.exists_slim_piece_decomposition N.eps_lt) :=
   S.chain.exists_slim_piece_decomposition N.eps_lt
 

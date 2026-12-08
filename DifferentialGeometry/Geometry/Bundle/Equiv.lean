@@ -17,11 +17,11 @@ open Bundle
 
 structure VectorBundleHom
     (𝕜 : Type*) [NontriviallyNormedField 𝕜]
-    {B₁ : Type*} [TopologicalSpace B₁] {B₂ : Type*} [TopologicalSpace B₂]
-    (F₁ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
+    {B₁ : Type*} {B₂ : Type*}
+    (F₁ : Type*)
     (E₁ : B₁ → Type*) [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
     [TopologicalSpace (TotalSpace F₁ E₁)]
-    (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
+    (F₂ : Type*)
     (E₂ : B₂ → Type*) [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
     [TopologicalSpace (TotalSpace F₂ E₂)] where
   baseMap : B₁ → B₂
@@ -61,6 +61,7 @@ def mk'
   fiberLinearMap := φ
   fiber_compat := hcompat
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 @[ext]
 theorem ext (A B : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂)
     (h : A.toFun = B.toFun) : A = B := by
@@ -80,10 +81,12 @@ theorem ext (A B : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂)
   have h1 := hA x v; rw [hB] at h1
   exact TotalSpace.mk_inj.mp h1.symm
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 theorem baseMap_eq (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (x : B₁) :
     f.baseMap x = (f.toFun ⟨x, 0⟩).proj := by
   simp [f.fiber_compat, map_zero]
 
+omit [NormedSpace 𝕜 F₂] in
 theorem baseMapContinuous
     [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
     [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
@@ -94,6 +97,7 @@ theorem baseMapContinuous
   exact (FiberBundle.continuous_proj F₂ E₂).comp
     (f.continuous_toFun.comp (Bundle.Trivialization.continuous_zeroSection 𝕜))
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 @[simp]
 theorem proj_eq (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (p : TotalSpace F₁ E₁) :
     (f.toFun p).proj = f.baseMap p.proj := by
@@ -120,11 +124,11 @@ end VectorBundleHom
 
 structure VectorBundleEquiv
     (𝕜 : Type*) [NontriviallyNormedField 𝕜]
-    {B₁ : Type*} [TopologicalSpace B₁] {B₂ : Type*} [TopologicalSpace B₂]
-    (F₁ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
+    {B₁ : Type*} {B₂ : Type*}
+    (F₁ : Type*)
     (E₁ : B₁ → Type*) [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
     [TopologicalSpace (TotalSpace F₁ E₁)]
-    (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
+    (F₂ : Type*)
     (E₂ : B₂ → Type*) [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
     [TopologicalSpace (TotalSpace F₂ E₂)] where
   baseMap : B₁ → B₂
@@ -160,6 +164,7 @@ def mk'
   fiberLinearEquiv := φ
   fiber_compat := hcompat
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 @[ext]
 theorem ext (A B : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂)
     (h : A.toHomeomorph = B.toHomeomorph) : A = B := by
@@ -176,10 +181,12 @@ theorem ext (A B : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂)
   have h₁ := hA x v; rw [hB] at h₁
   exact TotalSpace.mk_inj.mp h₁.symm
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 theorem baseMap_eq (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) (x : B₁) :
     e.baseMap x = (e.toHomeomorph ⟨x, 0⟩).proj := by
   simp [e.fiber_compat, map_zero]
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 theorem baseMapBijective (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) :
     Function.Bijective e.baseMap := by
   constructor
@@ -195,6 +202,7 @@ theorem baseMapBijective (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) :
     rw [this] at hxv
     exact ⟨x, congrArg TotalSpace.proj hxv⟩
 
+omit [TopologicalSpace B₁] [TopologicalSpace B₂] [NormedSpace 𝕜 F₁] [NormedSpace 𝕜 F₂] [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] in
 @[simp]
 theorem proj_eq (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) (p : TotalSpace F₁ E₁) :
     (e.toHomeomorph p).proj = e.baseMap p.proj := by

@@ -71,7 +71,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def edgeModelBlockSign (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (aS aE aZ : X → ℝ) :
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (aS aE aZ : X → ℝ) :
     BlockTag L Z → ℝ
   | .inl _ => 1
   | .inr (.inl j) => signClamp (aS j.1)
@@ -81,7 +81,7 @@ def edgeModelBlockSign (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ 
 
 def edgeModelBlockShift (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X) : BlockTag L Z →
         ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * slimRaw L.slim j.1 i
@@ -94,7 +94,7 @@ def edgeModelBlockShift (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ
 theorem abs_edgeModelBlockSign_le_one
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (aS aE aZ : X → ℝ)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (aS aE aZ : X → ℝ)
     (t : BlockTag L Z) : |edgeModelBlockSign L Z aS aE aZ t| ≤ 1 := by
   rcases t with j | j | j | k | q
   · simp [edgeModelBlockSign]

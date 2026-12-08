@@ -206,7 +206,6 @@ private theorem shiftSec_barrierRegularity
     TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (shiftSec S f))
-      (fun _ x => (0 : TangentSpace I x))
       (shiftReact f) T where
   tensor_eval_continuous := by
     intro x v w
@@ -407,11 +406,10 @@ theorem ricci_upper_bound_add_smul_metric_preserved
   have hbar := shiftSec_barrierRegularity (I := I) S hS.isSolution hdim hTsub hTreg hf.continuous
   have hreg :
       TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
-        (fun t : Real => S.base.metric t) (shiftSec S f)
-        (fun _ x => (0 : TangentSpace I x)) (shiftReact f) T :=
+        (fun t : Real => S.base.metric t) (shiftSec S f) (shiftReact f) T :=
     DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
       (G := S.family) (S := shiftSec S f)
-      (X := fun _ x => (0 : TangentSpace I x)) (N := shiftReact f) (T := T)
+      (N := shiftReact f) (T := T)
       hTsub hS.isSolution.smoothMetric
       (shiftSec_symm (I := I) S f (Set.Icc 0 T))
       (by simpa [SolutionOn.family] using hbar)

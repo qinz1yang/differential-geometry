@@ -540,8 +540,7 @@ theorem eventually_zeroModelFamilyOn_boundary_succ :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           Nonempty (ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}) := by
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}) := by
   obtain ⟨δ1, hδ1, htot⟩ := total_witnesses_boundary_succ
   obtain ⟨δ2, hδ2, hcand0⟩ := ofReal_ten_lt_of_near_zero_stratum
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
@@ -734,8 +733,7 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_succ :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           ∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius := by

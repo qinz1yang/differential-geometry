@@ -264,7 +264,7 @@ theorem on_eq {s : Set X} {qstar : X → M}
   simp [centerAverageOn, hx]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
+    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [Fintype ι] in
 theorem inputOfFill {qstar : X → M} (x : X)
     (hcomplete :
       letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -312,7 +312,7 @@ theorem inputOfFill {qstar : X → M} (x : X)
   · simpa [activeFill, hzero] using hactive i hzero
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
+    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [Fintype ι] in
 theorem inputOfFillSelf {qstar : X -> M} (x : X)
     (hcomplete :
       letI : RiemannianBundle (fun x : M => TangentSpace I x) :=

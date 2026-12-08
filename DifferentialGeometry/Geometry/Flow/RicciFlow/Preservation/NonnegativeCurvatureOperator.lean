@@ -859,7 +859,6 @@ private theorem ricciUpperBoundBarrierRegularity
     TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
-      (fun _t x => (0 : TangentSpace I x))
       ricciUpperBoundReact T where
   tensor_eval_continuous := by
     intro x v w
@@ -946,11 +945,10 @@ private theorem ricciUpperBoundSecCore
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular) :
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (ricciUpperBoundSec S)
-      (fun _t x => (0 : TangentSpace I x)) ricciUpperBoundReact T := by
+      (fun t : Real => S.base.metric t) (ricciUpperBoundSec S) ricciUpperBoundReact T := by
   exact DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
     (G := S.family) (S := ricciUpperBoundSec S)
-    (X := fun _t x => (0 : TangentSpace I x)) (N := ricciUpperBoundReact) (T := T)
+    (N := ricciUpperBoundReact) (T := T)
     hTsub hS.smoothMetric
     (ricci_upper_bound_sec_symm (I := I) S (Set.Icc 0 T))
     (by simpa [SolutionOn.family] using ricciUpperBoundBarrierRegularity (I := I) S hS hdim hTsub hTreg)

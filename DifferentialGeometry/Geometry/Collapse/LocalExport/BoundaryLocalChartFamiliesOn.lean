@@ -37,7 +37,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   (X : Type u) [mX : MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
 
-structure CircleFamilyOn (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (U₁ U₂ : Set X) where
+structure CircleFamilyOn (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (U₁ : Set X) where
   centres : Set X
   finite_centres : centres.Finite
   centres_subset : centres ⊆ U₁ ∩ scaledSplittingStratum.{u, 0} ρ hρ β 2
@@ -113,7 +113,7 @@ structure SlimCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
 
 structure SlimFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ) (U₁ U₂ : Set X) where
+    (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ) (U₁ : Set X) where
   centres : Set X
   finite_centres : centres.Finite
   centres_subset : centres ⊆ {p | p ∈ U₁ ∧ p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 1 ∧
@@ -196,8 +196,8 @@ structure ChartFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (σc μ b s b' s' ε γc βc : ℝ) (U₁ U₂ : Set X) where
   contMDiff_scale : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ
   lipschitz_scale : LipschitzWith (Real.toNNReal Λ) ρ
-  circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂
-  slim : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂
+  circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁
+  slim : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁
   edge : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂
   exhaustion : ∀ x ∈ U₂, x ∈ scaledSplittingStratum.{u, 0} ρ hρ β 0 ∨
     (∃ j ∈ circle.centres, x ∈ ball j (2 * ρ j)) ∨
@@ -261,8 +261,8 @@ structure ChartFamilyEOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
 
 structure CircleAdaptedCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (γ : ℝ) (U₁ U₂ : Set X)
-    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) (j : X) (hj : j ∈ C.centres) where
+    (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (γ : ℝ) (U₁ : Set X)
+    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁) (j : X) (hj : j ∈ C.centres) where
   Y : Type
   [instY : MetricSpace Y]
   a : Y
@@ -307,7 +307,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 structure ZeroModelFamilyOn (g : SmoothRiemannianMetric I M) (ρ : M → ℝ)
     (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) {ι : Type} (N C : ι → Type) [∀ b, MetricSpace (N b)]
     [∀ b, ChartedSpace H (N b)] [∀ b, MetricSpace (C b)] (o : ∀ b, C b) (δ ε e T V : ℝ)
-    (U₁ U₂ : Set M) where
+    (U₁ : Set M) where
   centres : Set M
   finite_centres : centres.Finite
   centres_subset : centres ⊆ U₁
@@ -337,14 +337,14 @@ structure LocalChartFamilyWithZeroModelsOn (X : Type) [mX : MetricSpace X] [Char
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ) (U₁ U₂ : Set X)
     extends ChartFamilyEOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ U₁ U₂ where
   circleAdapted : ∀ j (hj : j ∈ circle.centres),
-    CircleAdaptedCentreOn X g hmetric ρ hρ β γ U₁ U₂ circle j hj
+    CircleAdaptedCentreOn X g hmetric ρ hρ β γ U₁ circle j hj
   N : X → Type
   C : X → Type
   [instMetricN : ∀ a, MetricSpace (N a)]
   [instChartedN : ∀ a, ChartedSpace E3 (N a)]
   [instMetricC : ∀ a, MetricSpace (C a)]
   o : ∀ a, C a
-  zero : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂
+  zero : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁
 
 section Closed
 
@@ -355,7 +355,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 def CircleFamilyOn.ofClosed (C : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) :
-    CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β univ univ :=
+    CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β univ :=
   { C with
     centres_subset := fun _ hj => ⟨mem_univ _, C.centres_subset hj⟩
     covers := fun p hp => C.covers p hp.2 }
@@ -365,7 +365,7 @@ def SlimCentreOn.ofClosed {j : X} (S : SlimCentre X g hmetric ρ hρ (β 1) Δ �
   { S with }
 
 def SlimFamilyOn.ofClosed (S : SlimFamily X g hmetric ρ hρ β Δ σs K) :
-    SlimFamilyOn X g hmetric ρ hρ β Δ σs K univ univ :=
+    SlimFamilyOn X g hmetric ρ hρ β Δ σs K univ :=
   { S with
     centres_subset := fun _ hj => ⟨mem_univ _, (S.centres_subset hj).1, (S.centres_subset hj).2⟩
     covers := fun p hp => S.covers p hp.2
@@ -381,7 +381,7 @@ def EdgeFamilyOn.ofClosed (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b'
 def ZeroModelFamilyOn.ofClosed {ι : Type} {N C : ι → Type} [∀ a, MetricSpace (N a)]
     [∀ a, ChartedSpace E3 (N a)] [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
-    ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V univ univ :=
+    ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V univ :=
   { Z with
     centres_subset := subset_univ _
     covers_stratum := fun _ hx => Z.covers_stratum hx.2 }

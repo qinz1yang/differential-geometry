@@ -638,17 +638,15 @@ theorem chartBilinear_diff_variational_identity
     (h_combine.trans h_goal_RHS_decomp.symm)
 
 def tensorDiffVariationalSource
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
+    {g : SmoothRiemannianMetric I M} {α : M}
+    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
     (l : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   diffVariationalSource (I := I) (M := M) g α D.toChartData l
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 theorem tensorChartComponent_diff_variational_identity
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
+    {g : SmoothRiemannianMetric I M} {α : M}
+    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
     (l : Fin (Module.finrank ℝ E))
     (h_u_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 D.uChart
       (chartTargetEuclid (I := I) (M := M) α))

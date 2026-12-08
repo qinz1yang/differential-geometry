@@ -37,7 +37,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem zspDomain_subset_ball
     (L : LocalChartFamilyWithEdgeFamilyOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁)
     (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
@@ -66,7 +66,7 @@ theorem zspDomain_subset_ball
 theorem closedBall_subset_interior_zspDomain
     (L : LocalChartFamilyWithEdgeFamilyOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁)
     (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
@@ -110,7 +110,7 @@ theorem closedBall_subset_interior_zspDomain
 theorem isClosed_zspDomain
     (L : LocalChartFamilyWithEdgeFamilyOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁)
     (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
     (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)

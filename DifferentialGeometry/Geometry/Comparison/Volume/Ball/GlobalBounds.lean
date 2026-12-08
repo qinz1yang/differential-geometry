@@ -661,11 +661,11 @@ theorem exists_volume_bounds_of_radialComparison
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {a K Rm Vb b A B R s : ℝ},
       (D : RadialFrameFamily (I := I) g p R b) →
-      RadialScaleBounds (I := I) g p D a K Rm Vb B →
-      RadialDomainBounds (I := I) g p D ρ a R s →
+      RadialScaleBounds b a K Rm Vb B →
+      RadialDomainBounds (I := I) g p b ρ a R s →
       RadialFrameBounds (I := I) g p D a A →
-      RadialCurvatureBounds (I := I) g p D Rm Vb K →
-      RadialComparisonBounds (I := I) g p D a K A B B →
+      RadialCurvatureBounds (I := I) g p R b Rm Vb K →
+      RadialComparisonBounds (I := I) g p b a K A B B →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
@@ -705,11 +705,11 @@ theorem exists_vol_scale
         (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
         (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
           ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
-        RadialScaleBounds (I := I) g p D a K Rm Vb B ∧
-        RadialDomainBounds (I := I) g p D ρ a R s ∧
+        RadialScaleBounds b a K Rm Vb B ∧
+        RadialDomainBounds (I := I) g p b ρ a R s ∧
         RadialFrameBounds (I := I) g p D a A ∧
-        RadialCurvatureBounds (I := I) g p D Rm Vb K ∧
-        RadialComparisonBounds (I := I) g p D a K A B B) →
+        RadialCurvatureBounds (I := I) g p R b Rm Vb K ∧
+        RadialComparisonBounds (I := I) g p b a K A B B) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *

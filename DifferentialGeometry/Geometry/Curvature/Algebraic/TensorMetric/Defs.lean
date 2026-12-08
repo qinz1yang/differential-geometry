@@ -23,6 +23,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
 variable [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
 
+attribute [local instance] tensor04At_finiteDimensional
+
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     [SigmaCompactSpace M] [T2Space M] in
 @[expose] noncomputable def algebraicCurvatureTensorProjection

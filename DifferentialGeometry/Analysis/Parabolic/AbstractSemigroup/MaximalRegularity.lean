@@ -18,7 +18,7 @@ open scoped ENNReal NNReal Topology InnerProductSpace
 universe uι uX uY
 
 structure SpectralFrame (ι : Type uι) (X : Type uX)
-    [NormedAddCommGroup X] [NormedSpace Real X] (T : Real) where
+    [NormedAddCommGroup X] (T : Real) where
   weight : ι → Real
   weight_pos : ∀ i, 0 < weight i
   coeff : timeL2 X T → ι → timeL2 Real T
@@ -75,7 +75,7 @@ namespace SpectralFrame
 
 variable {ι : Type uι} {X : Type uX} [NormedAddCommGroup X] [NormedSpace Real X] [CompleteSpace X] {T : Real}
 
-omit [CompleteSpace X] in
+omit [CompleteSpace X] [NormedSpace ℝ X] in
 theorem norm_le (F : SpectralFrame ι X T) {v f : timeL2 X T}
     (hsumv : Summable (fun i => F.weight i * ‖F.coeff v i‖ ^ 2))
     (hcoeff : ∀ i, ‖F.coeff v i‖ ≤ 2 * ‖F.coeff f i‖) :
@@ -115,8 +115,8 @@ theorem norm_le (F : SpectralFrame ι X T) {v f : timeL2 X T}
 end SpectralFrame
 
 structure SpectralMaximalRegularity (ι : Type uι) (X : Type uX) (Y : Type uY)
-    [NormedAddCommGroup X] [NormedSpace Real X]
-    [NormedAddCommGroup Y] [NormedSpace Real Y] (T : Real) where
+    [NormedAddCommGroup X]
+    [NormedAddCommGroup Y] (T : Real) where
   lam : ι → Real
   hlam : ∀ i, 0 ≤ lam i
   domain : SpectralFrame ι X T
@@ -156,7 +156,7 @@ def spectralLaplacian (D : SpectralMaximalRegularity ι X Y T) :
     timeL2 Y T → timeL2 X T :=
   D.lap
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℝ X] [NormedSpace ℝ Y] in
 private theorem summable_deriv (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T) :
     Summable (fun i => D.domain.weight i * ‖D.derivMode hT f i‖ ^ 2) := by
@@ -181,30 +181,30 @@ private theorem summable_deriv (D : SpectralMaximalRegularity ι X Y T)
     (fun i => mul_nonneg (D.domain.weight_pos i).le (sq_nonneg _))
     hbound (hbase.mul_left 4)
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℝ X] [NormedSpace ℝ Y] in
 theorem coeff_spectralDeriv (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T) :
     D.domain.coeff (D.spectralDeriv hT f) = fun i => D.derivMode hT f i :=
   D.domain.coeff_synth _ (D.summable_deriv hT f)
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℝ X] [NormedSpace ℝ Y] in
 theorem coeff_spectralSolution (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T)
     (hsum : Summable (fun i => D.target.weight i * ‖D.solutionMode hT f i‖ ^ 2)) :
     D.target.coeff (D.spectralSolution hT f) = fun i => D.solutionMode hT f i :=
   D.target.coeff_synth _ hsum
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℝ Y] in
 theorem spectralOp_trace0 (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T) :
     timeH1.trace0 X T (D.spectralOp hT f) = 0 := rfl
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℝ Y] in
 theorem spectralOp_timeDeriv (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T) :
     timeH1.timeDeriv X T (D.spectralOp hT f) = D.spectralDeriv hT f := rfl
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace Real Y] in
 theorem spectralOp_solves_perMode (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T)
     (hsum : Summable (fun i => D.target.weight i * ‖D.solutionMode hT f i‖ ^ 2))
@@ -218,7 +218,7 @@ theorem spectralOp_solves_perMode (D : SpectralMaximalRegularity ι X Y T)
   rw [perModeConvolutionDerivL2_apply, sub_eq_neg_add]
   simp only [neg_smul]
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace Real Y] in
 theorem spectralOp_solves (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 ≤ T) (f : timeL2 X T)
     (hsum : Summable (fun i => D.target.weight i * ‖D.solutionMode hT f i‖ ^ 2)) :
@@ -244,7 +244,7 @@ theorem spectralOp_solves (D : SpectralMaximalRegularity ι X Y T)
     _ = D.spectralLaplacian (D.spectralSolution hT f) + f :=
       D.domain.synth_coeff _
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace Real X] [NormedSpace Real Y] in
 theorem spectralOp_norm_le (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 < T) (f : timeL2 X T) :
     ‖D.spectralOp hT.le f‖ ≤ 2 * ‖f‖ := by
@@ -295,7 +295,7 @@ theorem spectralOp_norm_le (D : SpectralMaximalRegularity ι X Y T)
   rwa [Real.sqrt_sq (norm_nonneg _),
     Real.sqrt_sq (mul_nonneg (by norm_num) (norm_nonneg _))] at hroot
 
-omit [CompleteSpace X] [CompleteSpace Y] in
+omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace Real Y] in
 theorem exists_maximalRegularitySolution (D : SpectralMaximalRegularity ι X Y T)
     (hT : 0 < T) (f : timeL2 X T)
     (hsum : Summable (fun i => D.target.weight i * ‖D.solutionMode hT.le f i‖ ^ 2)) :

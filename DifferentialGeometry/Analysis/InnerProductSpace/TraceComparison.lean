@@ -137,6 +137,7 @@ private def bilinearTraceOperator (D : MetricFiberData V)
     (A : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) : V →ₗ[ℝ] V :=
   D.flat.symm.toLinearMap.comp A
 
+omit [FiniteDimensional ℝ V] in
 private theorem linearIndependent_of_metric_orthonormal
     (D : MetricFiberData V) {ι : Type*} [Finite ι] [DecidableEq ι]
     (b : ι → V)
@@ -181,6 +182,7 @@ private noncomputable def basisOfMetricOrthonormal
   exact basisOfLinearIndependentOfCardEqFinrank (b := b)
     (linearIndependent_of_metric_orthonormal D b hb) hcard
 
+omit [FiniteDimensional ℝ V] in
 private theorem coe_basisOfMetricOrthonormal
     (D : MetricFiberData V) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hne : Nonempty ι) (b : ι → V)
@@ -192,6 +194,7 @@ private theorem coe_basisOfMetricOrthonormal
   exact coe_basisOfLinearIndependentOfCardEqFinrank
     (b := b) (linearIndependent_of_metric_orthonormal D b hb) hcard
 
+omit [FiniteDimensional ℝ V] in
 private theorem sum_bilinear_eq_trace
     (D : MetricFiberData V) (A : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     {ι : Type*} [Fintype ι] [DecidableEq ι]

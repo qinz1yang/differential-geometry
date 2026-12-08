@@ -34,8 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {X : Type*} [mX : MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {U₁ U₂ : Set X}
 
-theorem CircleFamilyOn.tsupport_cutoff_subset_closedBall (F : CircleFamilyOn I X ρ hρ β U₁
-    U₂) {j : X}
+theorem CircleFamilyOn.tsupport_cutoff_subset_closedBall (F : CircleFamilyOn I X ρ hρ β U₁) {j : X}
     (hj : j ∈ F.centres) : tsupport (F.cutoff j) ⊆ closedBall j (102 * ρ j) := by
   refine (closure_mono ?_).trans closure_ball_subset_closedBall
   intro x hx

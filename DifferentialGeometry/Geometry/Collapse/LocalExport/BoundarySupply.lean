@@ -303,8 +303,7 @@ def activeEdge :
 def activeCircle :
     letI := inducedMetricSpace S.completion.metric
     CircleFamilyOn 𝓘(ℝ, E3) (W.pieceInterior ⊤) (fun x => S.rho x) (fun x => S.rho_pos x) β
-      {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} :=
+      {x | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   S.family.circle
@@ -314,8 +313,7 @@ def activeSlim :
     letI := S.completion.complete
     SlimFamilyOn (W.pieceInterior ⊤) S.completion.metric
       (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x)
-      β Δ σs K {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} :=
+      β Δ σs K {x | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   S.family.slim

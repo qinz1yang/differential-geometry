@@ -175,8 +175,7 @@ theorem exists_low_regularity_solution_of_uniform_bounds
         (hjet : ∀ a : ℕ, a ≤ 3 →
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ),
         ∀ {T : ℝ} (hT : 0 < T)
-          (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize)
-          (_ : T ≤ 1),
+          (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize),
           ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
             (gforce : timeL2
               (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
@@ -184,9 +183,9 @@ theorem exists_low_regularity_solution_of_uniform_bounds
               (hK.bounds g hEq hjet) hT u gforce := by
   refine ⟨lowRegularityTimeHorizon_pos K.top_nonneg K.base_nonneg K.slope_nonneg
     K.zero_nonneg K.outer_pos K.realize_pos, ?_⟩
-  intro g hEq hjet T hT hTτ hT1
+  intro g hEq hjet T hT hTτ
   exact exists_background_lowRegularity_solution (I := I) (M := M) g gBase K
-    (hK.bounds g hEq hjet) hT hTτ hT1
+    (hK.bounds g hEq hjet) hT hTτ
 
 theorem exists_low_regularity_solution_of_uniform_caps
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (U : LowRegularityHorizonParameters)
@@ -197,8 +196,7 @@ theorem exists_low_regularity_solution_of_uniform_caps
         (_hjet : ∀ a : ℕ, a ≤ 3 →
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ),
         ∀ {T : ℝ} (hT : 0 < T)
-          (_ : T ≤ lowRegularityTimeHorizon U.top U.base U.slope U.zeroBd U.outer U.realize)
-          (_ : T ≤ 1),
+          (_ : T ≤ lowRegularityTimeHorizon U.top U.base U.slope U.zeroBd U.outer U.realize),
           ∃ (K : LowRegularityBoundParameters)
             (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gBase K)
             (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
@@ -208,10 +206,10 @@ theorem exists_low_regularity_solution_of_uniform_caps
               IsBackgroundLowRegularitySolution (I := I) (M := M) g gBase K hK hT u gforce := by
   refine ⟨lowRegularityTimeHorizon_pos U.top_nonneg U.base_nonneg U.slope_nonneg
     U.zero_nonneg U.outer_pos U.realize_pos, ?_⟩
-  intro g hEq hjet T hT hTτ hT1
+  intro g hEq hjet T hT hTτ
   obtain ⟨K, hK, hcap⟩ := hU.bounds g hEq hjet
   obtain ⟨u, gforce, hsol⟩ := exists_background_lowRegularity_solution (I := I) (M := M) g gBase K hK
-    hT (hTτ.trans (horizon_le_of_cap hcap)) hT1
+    hT (hTτ.trans (horizon_le_of_cap hcap))
   exact ⟨K, hK, u, gforce, hcap, hsol⟩
 
 theorem exists_uniform_low_regularity_solution
@@ -224,8 +222,7 @@ theorem exists_uniform_low_regularity_solution
           (_hjet : ∀ a : ℕ, a ≤ 3 →
             MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ),
           ∀ {T : ℝ} (hT : 0 < T)
-            (_ : T ≤ lowRegularityTimeHorizon U.top U.base U.slope U.zeroBd U.outer U.realize)
-            (_ : T ≤ 1),
+            (_ : T ≤ lowRegularityTimeHorizon U.top U.base U.slope U.zeroBd U.outer U.realize),
             ∃ (K : LowRegularityBoundParameters)
               (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gBase K)
               (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)

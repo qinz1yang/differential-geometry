@@ -126,7 +126,7 @@ variable {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ 
   [mC : ∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set M}
 
 theorem ZeroModelFamilyOn.nonempty_coneMap
-    (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂) {c : M} (hc : c ∈ F.centres) :
+    (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁) {c : M} (hc : c ∈ F.centres) :
     Nonempty (@KleinerLottApprox M (C (F.zero c hc).model)
       (mM.rescale ((F.zero c hc).radius)⁻¹ (inv_pos.mpr (F.zero c hc).radius_pos)) (mC _) c
       (o (F.zero c hc).model) δ) := by
@@ -135,7 +135,7 @@ theorem ZeroModelFamilyOn.nonempty_coneMap
   exact ⟨h⟩
 
 theorem ZeroModelFamilyOn.radial_clauses
-    (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂) {c : M} (hc : c ∈ F.centres) :
+    (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁) {c : M} (hc : c ∈ F.centres) :
     ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ (F.zero c hc).radial
       {x | 3 / 40 ≤ ((F.zero c hc).radius)⁻¹ * dist x c ∧
         ((F.zero c hc).radius)⁻¹ * dist x c ≤ 11} ∧
@@ -157,8 +157,8 @@ theorem ZeroModelFamilyOn.shell_split {β : ℕ → ℝ} (hβ : 0 < β 1) (hβon
       letI mM := inducedMetricSpace g
       ∀ (ρ : M → ℝ) (hρ : ∀ p, 0 < ρ p) {ι : Type} {N C : ι → Type} [∀ a, MetricSpace (N a)]
         [∀ a, ChartedSpace E3 (N a)] [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
-        {δ εr e T V : ℝ} {U₁ U₂ : Set M}
-        (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂),
+        {δ εr e T V : ℝ} {U₁ : Set M}
+        (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁),
       δ < δ' →
       (∀ c (hc : c ∈ F.centres), Nonempty (RadialConeData (o (F.zero c hc).model))) →
       (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
@@ -180,7 +180,7 @@ theorem ZeroModelFamilyOn.shell_split {β : ℕ → ℝ} (hβ : 0 < β 1) (hβon
   obtain ⟨δ₃, Λ₃, hδ₃, hΛ₃, h82⟩ :=
     original_radial_selected_shell_export.{0, 0} (n := 3) (by norm_num) hβ hβone
   refine ⟨δ₃, Λ₃, hδ₃, hΛ₃, ?_⟩
-  intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ U₂ F hδ hcone hbuf hloc c hc q hq1 hq2
+  intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ F hδ hcone hbuf hloc c hc q hq1 hq2
   let mM := inducedMetricSpace g
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   have hdim : dimH (univ : Set M) ≤ 3 := by
@@ -217,8 +217,8 @@ theorem ZeroModelFamilyOn.adapted {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
       letI mM := inducedMetricSpace g
       ∀ (ρ : M → ℝ) (hρ : ∀ p, 0 < ρ p) {ι : Type} {N C : ι → Type} [∀ a, MetricSpace (N a)]
         [∀ a, ChartedSpace E3 (N a)] [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
-        {δ εr e T V : ℝ} {U₁ U₂ : Set M}
-        (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂),
+        {δ εr e T V : ℝ} {U₁ : Set M}
+        (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁),
       δ < δ' → εr ≤ ε →
       (∀ c (hc : c ∈ F.centres), Nonempty (RadialConeData (o (F.zero c hc).model))) →
       (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
@@ -260,7 +260,7 @@ theorem ZeroModelFamilyOn.adapted {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
     selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
       hβ hβζ hζone
   refine ⟨ε, δ₄, Λ₄, hε, hε4, hδ₄, hΛ₄, ?_⟩
-  intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ U₂ F hδ hεr hcone hbuf c hc q hq1
+  intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ F hδ hεr hcone hbuf c hc q hq1
     hq2 lam hlam hΛ
   let mM := inducedMetricSpace g
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg

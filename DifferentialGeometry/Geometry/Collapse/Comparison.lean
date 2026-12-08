@@ -421,14 +421,14 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem circlePatch_compact_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     IsCompact (C.circlePatch j ∩
       ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) ⁻¹' closedBall 0 4) := by
   obtain ⟨-, -, -, -, -, -, hK⟩ := C.circle_chart_one_sheet R j
   exact hK _ (closedBall_subset_ball (by norm_num)) (isCompact_closedBall 0 4)
 
 theorem edgePatch_compact_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) :
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset) :
     IsCompact (C.edgePatch j ∩
       ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ⁻¹'
         closedBall 0 (4 * Δ)) := by

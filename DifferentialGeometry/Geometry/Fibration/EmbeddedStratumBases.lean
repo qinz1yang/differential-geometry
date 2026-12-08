@@ -77,7 +77,7 @@ namespace StageBases
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts P Ξ S eg cw}
 
 theorem exists_plateau_preimage (B : StageBases C) (st : Fin 3)
     {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
@@ -253,7 +253,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem row (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) {cadj : ℝ} (hc : c 2 < cadj) :
+    (R : RoughStratumCharts P Ξ S eg cw) {cadj : ℝ} (hc : c 2 < cadj) :
     type_of% ((C.bases R).embedded_bases_row hc) :=
   (C.bases R).embedded_bases_row hc
 

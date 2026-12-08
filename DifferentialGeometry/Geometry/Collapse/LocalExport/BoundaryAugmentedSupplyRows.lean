@@ -368,9 +368,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-theorem norm_mvfderiv_circle_coord_le {β : ℕ → ℝ} {γ : ℝ} {U₁ U₂ : Set X}
-    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {j : X} (hj : j ∈ C.centres)
-    (ad : CircleAdaptedCentreOn X g hmetric ρ hρ β γ U₁ U₂ C j hj) (hγ : 0 ≤ γ) {x : X}
+theorem norm_mvfderiv_circle_coord_le {β : ℕ → ℝ} {γ : ℝ} {U₁ : Set X}
+    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁) {j : X} (hj : j ∈ C.centres)
+    (ad : CircleAdaptedCentreOn X g hmetric ρ hρ β γ U₁ C j hj) (hγ : 0 ≤ γ) {x : X}
     (hx : dist x j < 200 * ρ j) (u : TangentSpace 𝓘(ℝ, E3) x) :
     ‖mvfderiv 𝓘(ℝ, E3) (let c := C.chart j hj;
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j)); c.coord) x u‖ ≤

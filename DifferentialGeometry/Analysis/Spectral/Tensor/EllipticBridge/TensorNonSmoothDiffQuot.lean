@@ -35,9 +35,8 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_h2_chart_local_of_uniform_bound
     [I.Boundaryless]
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
+    {g : SmoothRiemannianMetric I M} {α : M}
+    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {h₀ : ℝ} (hh₀ : 0 < h₀)

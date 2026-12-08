@@ -52,7 +52,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem circle_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0) {q : X}
     (hq : cgpGlobalMap P.toLocalChartFamily P.zero q = x) (hqj : q ∈ ball j.1 (200 * ρ j.1))
@@ -88,7 +88,7 @@ theorem circle_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
     one_le_gafGraphOmega (os_small R 0)
 
 theorem circle_chart_one_sheet (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     BijOn ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) (C.circlePatch j)
         (ball 0 (11 / 2 * 1)) ∧
       (∀ w ∈ C.circlePatch j, ∃ p, (p ∈ ball j.1 (200 * ρ j.1) ∧

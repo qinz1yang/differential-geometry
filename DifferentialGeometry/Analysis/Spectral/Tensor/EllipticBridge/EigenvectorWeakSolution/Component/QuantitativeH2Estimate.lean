@@ -88,7 +88,7 @@ theorem eigenvector_chartComponent_h2_quantitative
   classical
   obtain ⟨C_geom, hC_geom_nn, hC_geom⟩ :=
     tensor_h2_chart_local_of_data_quantitative (I := I) (M := M) (g := g)
-      (α := α) (r := r) (s := s) (P₀ := P₀)
+      (α := α)
       hη hη_support hη_range hN h_fderiv_eta hΩ' hΩ'_chart hΩ'_compact
       hη_in_Ω' hR₀_pos hh_support_in_Ω' hη_one_on_Ω'' hΩ''_open
       hΩ''_compact_closure h_room

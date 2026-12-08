@@ -34,8 +34,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem tensor_h2_chart_local_of_data_quantitative
     [I.Boundaryless]
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
+    {g : SmoothRiemannianMetric I M} {α : M}
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
     {N : ℝ} (hN : 0 ≤ N) (h_fderiv_eta : ∀ x : EuclN, ‖fderiv ℝ η x‖ ≤ N)
@@ -52,7 +51,7 @@ theorem tensor_h2_chart_local_of_data_quantitative
       chartTargetEuclid (I := I) (M := M) α) :
     ∃ C_geom : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ,
       (∀ i k, 0 ≤ C_geom i k) ∧
-      ∀ (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
+      ∀ (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
         (i k : Fin (Module.finrank ℝ E)),
         ∃ g_ik : EuclN → ℝ,
           MemLp g_ik 2 ((volume : Measure EuclN).restrict Ω'') ∧

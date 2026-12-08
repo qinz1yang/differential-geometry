@@ -42,6 +42,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
+attribute [local instance] tensor04At_finiteDimensional
+
 section IntrinsicRegionData
 
 variable {T : ℝ} (hT : 0 < T)
@@ -1151,7 +1153,7 @@ private theorem fiberRegionPropagationOn_of_flatSupport
           inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun x => inferInstance
-      exact HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T)
+      exact HasFlatSupportSectionsOn (Set.Icc 0 T)
         (V := fun x : M => Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
         (regionNormalDirections (I := I) (S.base.metric 0) basisAt)
@@ -3713,7 +3715,7 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
           (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun _ ↦ inferInstance
-      exact HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T)
+      exact HasFlatSupportSectionsOn (Set.Icc 0 T)
         (V := fun x : M ↦ Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
         (regionNormalDirections (I := I) (S.base.metric 0) basisAt)

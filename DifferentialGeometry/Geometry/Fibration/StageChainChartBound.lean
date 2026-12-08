@@ -34,13 +34,14 @@ namespace StageChain
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem os_small {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
-    (R : RoughStratumCharts C) (st : Fin 3) : 8 * eg st * (1 + gafGraphOmega) ≤ 1 := by
+theorem os_small
+    (R : RoughStratumCharts P Ξ S eg cw) (st : Fin 3) : 8 * eg st * (1 + gafGraphOmega) ≤ 1 := by
   have hΩ := one_le_gafGraphOmega
-  have he : 0 ≤ eg st := (C.numbers.1 st).2.2.2
   have h := (R.os st).2.2
   rw [lt_div_iff₀ (by positivity)] at h
-  nlinarith [mul_nonneg he (sub_nonneg.mpr hΩ)]
+  rcases le_or_gt 0 (eg st) with he | he
+  · nlinarith [mul_nonneg he (sub_nonneg.mpr hΩ)]
+  · nlinarith [mul_nonneg (neg_pos.mpr he).le (sub_nonneg.mpr hΩ)]
 
 end StageChain
 

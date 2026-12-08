@@ -83,7 +83,6 @@ def TensorReactionSymmInputOn
 structure TensorBarrierRegularityOn
     (G : Real -> SmoothRiemannianMetric I M)
     (S : TwoTensorFamily (I := I) (M := M))
-    (X : TimeDependentVectorField (I := I) (M := M))
     (N : TwoTensorReaction (I := I) (M := M))
     (T : Real) : Prop where
   tensor_eval_continuous :

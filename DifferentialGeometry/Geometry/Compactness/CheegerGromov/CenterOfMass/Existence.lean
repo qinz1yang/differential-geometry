@@ -34,7 +34,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [ConnectedSpace M] [T3Space M]
 
 structure CenterOfMassConditions (g : SmoothRiemannianMetric I M)
-    {ι : Type} [Fintype ι] (μ : ι → ℝ) (points : ι → M)
+    {ι : Type} (μ : ι → ℝ) (points : ι → M)
     (join : M → M → ℝ → M) (p : M) (r : ℝ) : Prop where
   complete :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=

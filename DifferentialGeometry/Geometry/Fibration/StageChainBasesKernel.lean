@@ -142,7 +142,7 @@ namespace StageBases
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts P Ξ S eg cw}
 
 theorem ker_circle (B : StageBases C)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
@@ -242,7 +242,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem ker_eq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (st : Fin 3) {p : X} (hp : p ∈ C.carrier st) :
+    (R : RoughStratumCharts P Ξ S eg cw) (st : Fin 3) {p : X} (hp : p ∈ C.carrier st) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p).toLinearMap =

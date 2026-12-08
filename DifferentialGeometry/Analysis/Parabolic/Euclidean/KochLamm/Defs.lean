@@ -20,8 +20,8 @@ variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-structure KochLammCylinderIndex (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (T : ℝ) where
+structure KochLammCylinderIndex (V : Type*)
+    (T : ℝ) where
   center : V
   radius : ℝ
   radius_pos : 0 < radius

@@ -93,6 +93,15 @@ abbrev Tensor02At (x : M) :=
 abbrev Tensor04At (x : M) :=
   Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x
 
+omit [IsManifold I ∞ M] in
+/-- The fiber `Tensor04At x` is finite-dimensional because the model space `E` is. Unlike the general instance
+for `Tensor0SSpace`, this proof does not go through the tangent bundle's vector-bundle structure, so it needs
+no `IsManifold` assumption; it is used as a local instance where that assumption is omitted. -/
+theorem tensor04At_finiteDimensional (x : M) :
+    FiniteDimensional Real (Tensor04At (I := I) (M := M) x) :=
+  DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional
+    (F := TangentSpace I x) 4
+
 abbrev Tensor13At (x : M) :=
   TensorRSSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 3 x
 

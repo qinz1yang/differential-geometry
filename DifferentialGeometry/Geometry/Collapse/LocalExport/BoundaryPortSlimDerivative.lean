@@ -210,7 +210,7 @@ theorem SlimCentreOn.test_phys {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetr
   have hg : intrinsicGeodesic gR hnR x ((ρ j / d) • v) (dist x y) = y := hgeo _ _ hct
   exact P.test x hxR y hyR hxyR _ hw hg
 
-theorem exists_slimRawCoord_displacement (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ}
+theorem exists_slimRawCoord_displacement (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X}
     (hi : i ∈ S.centres) {x : X} (hx : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i)) {a : ℝ}
     (ha : a = 1 ∨ a = -1) :
@@ -281,7 +281,7 @@ theorem exists_slimRawCoord_displacement (S : SlimFamilyOn X g hmetric ρ hρ β
     rw [he, ha2, mul_one]
     linarith [neg_abs_le (a * ((F y).fst - ((F x).fst + 10 * (1000000 * Δ) * a)))]
 
-theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {θ E δ : ℝ}
+theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) {θ E δ : ℝ}
     (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E) (hEθ : E < θ ^ 2 / 10 ^ 6)
     (hδ : 0 < δ) (hδθ : δ < θ ^ 2 / 10 ^ 6) (hσs : 0 < σs) (hσθ : σs < θ ^ 2 / 10 ^ 6)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i j : X} (hi : i ∈ S.centres)
@@ -435,7 +435,7 @@ theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
-theorem mem_slim_ball_of_slimCutoffProfile_ne_zero (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ E vs : ℝ}
+theorem mem_slim_ball_of_slimCutoffProfile_ne_zero (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) {δ E vs : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
     {i j : X} (hi : i ∈ S.centres) (hj : j ∈ S.centres) (hs1 : 99 / 100 < ρ j / ρ i)
     (hdij : dist i j < 2 * (1000000 * Δ) * ρ i) {a : ℝ} (ha : a = 1 ∨ a = -1)

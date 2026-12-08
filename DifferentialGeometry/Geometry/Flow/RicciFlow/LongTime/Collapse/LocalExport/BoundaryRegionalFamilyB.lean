@@ -101,7 +101,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : �
           curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
       ∃ L : ChartFamilyEOn X g hmetric ρ hρpos Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ U₁ U₂,
         Nonempty (∀ j (hj : j ∈ L.circle.centres),
-          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ U₂ L.circle j hj) ∧
+          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ L.circle j hj) ∧
         (∀ j (hj : j ∈ L.circle.centres),
           let c := L.circle.chart j hj
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))

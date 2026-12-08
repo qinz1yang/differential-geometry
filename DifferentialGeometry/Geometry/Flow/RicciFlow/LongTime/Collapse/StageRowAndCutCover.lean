@@ -32,7 +32,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem stage_row_and_cut_cover (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S) (N : ClosedRowsNumerics S) (hK : 5 ≤ K) (A : SmoothStageBases S)
+    (B : ClosedStageBases S) (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
     (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)) :
     type_of% (StageChainWithAdjustmentBound.row_complete S.F.family S.chain A
       (R.beta_two_le N.strategy_below) (R.gamma_add_beta_lt N.strategy_below) N.eps_lt

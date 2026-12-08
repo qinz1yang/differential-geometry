@@ -46,7 +46,7 @@ theorem register_yields_closed_rows_of_face_descent_and_junction_rims (K : ℕ) 
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics S, ∃ Hm : ∀ B : ClosedStageBases S,
+            ∃ N : ClosedRowsNumerics R εr, ∃ Hm : ∀ B : ClosedStageBases S,
               ClosedCutDecompositionFactsForAllChoices S B, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S)
               (X : SlimExit (S.stagesAtZ B N.strategy_below N.eps_lt Ab).A
                 (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut)

@@ -11,7 +11,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Cone
 
-structure AnnularConvergence (Y : Type*) [MetricSpace Y] (W : Type*) [MetricSpace W] where
+structure AnnularConvergence (Y : Type*) [MetricSpace Y] (W : Type*) where
   relation : ℝ → ℝ → ℕ → Set ((ℝ × Y) × W)
   error : ℝ → ℝ → ℕ → ℝ
   error_pos : ∀ a b i, 0 < error a b i
@@ -25,7 +25,7 @@ structure AnnularConvergence (Y : Type*) [MetricSpace Y] (W : Type*) [MetricSpac
 
 theorem AnnularConvergence.exists_convergent_annular_representatives
     {Y : Type*} [MetricSpace Y] [CompactSpace Y]
-    {W : Type*} [MetricSpace W] [Nonempty W]
+    {W : Type*} [Nonempty W]
     (C : AnnularConvergence Y W) {a b : ℝ} (ha : 0 < a) (hab : a < b)
     (x : ℝ × Y) (hx : x.1 ∈ Icc a b) :
     ∃ (y : ℕ → ℝ × Y) (w : ℕ → W),

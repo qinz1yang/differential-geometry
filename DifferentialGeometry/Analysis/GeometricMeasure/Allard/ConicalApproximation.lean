@@ -1862,14 +1862,13 @@ private theorem conical_second_ball_subset {n ℓ : ℕ} {ξ : Amb n ℓ} {θ ρ
         have hle : 1 - θ + ρ ≤ 1 := by linarith only [hρθ]
         exact mul_le_one_of_nonneg hτ1 (by linarith [hθ, hρ0]) hle
 
-private structure ConicalSecondTail {n ℓ : ℕ} {U : Set (Amb n ℓ)}
-    (V : Varifold n U) (C d L ρ τ : ℝ) (ξ : Amb n ℓ) where
+private structure ConicalSecondTail (n ℓ : ℕ) where
   G : Amb n ℓ → ℝ
   gk : ℕ → Amb n ℓ → ℝ
 
 private theorem ConicalSecondTail.second {n ℓ : ℕ} {U : Set (Amb n ℓ)}
     {V : Varifold n U} {C d L ρ τ : ℝ} {ξ : Amb n ℓ}
-    (D : ConicalSecondTail V C d L ρ τ ξ)
+    (D : ConicalSecondTail n ℓ)
     (hτ0 : 0 < τ)
     (hGlow : (V.weight (closedBall (τ • ξ) (τ * ρ))).toReal ≤ ∫ x, D.G x ∂V.weight)
     (hlimG : Tendsto (fun j : ℕ => ∫ x, D.gk j (τ⁻¹ • x) ∂V.weight) atTop

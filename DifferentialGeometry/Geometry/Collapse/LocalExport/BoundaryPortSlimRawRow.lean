@@ -89,7 +89,7 @@ theorem slim_list_bounds (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ h�
   have := mul_nonneg (by positivity : (0 : ℝ) ≤ 1000000 * Δ) (hρ i).le
   nlinarith
 
-theorem reference_comparison (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ} (hΔ : 1 ≤ Δ)
+theorem reference_comparison (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) {δ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X} (hi : i ∈ S.centres) :
     letI := (S.centre i hi).instZ
     100 * (1000000 * Δ) ≤ (β 1)⁻¹ ∧

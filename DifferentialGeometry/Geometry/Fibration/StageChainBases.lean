@@ -48,7 +48,7 @@ theorem contMDiff (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   ((gafStageQ P.toLocalChartFamily P.zero st).starProjection).contMDiff.comp C.stage_smooth.2.2
 
 theorem theta_contDiffAt_markedBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (st : Fin 3) :
+    (R : RoughStratumCharts P Ξ S eg cw) (st : Fin 3) :
     ∀ w ∈ C.markedBase st, ContDiffAt ℝ ∞ (C.laterTransport st) w := by
   fin_cases st
   · intro w hw
@@ -59,7 +59,7 @@ theorem theta_contDiffAt_markedBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ
     exact contDiffAt_id
 
 theorem circleBasesSpec (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) :
+    (R : RoughStratumCharts P Ξ S eg cw) :
     CircleBasesSpec C (fun j => Classical.choose (C.circle_chart_one_sheet R j).2.2) where
   patch j := by
     have h := C.circle_chart_one_sheet R j
@@ -79,11 +79,11 @@ theorem circleBasesSpec (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   submersion j _ hp hη := C.submersion_circle R j hp hη
 
 def circleBases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) : CircleBases C :=
+    (R : RoughStratumCharts P Ξ S eg cw) : CircleBases C :=
   ⟨fun j => Classical.choose (C.circle_chart_one_sheet R j).2.2, C.circleBasesSpec R⟩
 
 theorem edgeBasesSpec (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) :
+    (R : RoughStratumCharts P Ξ S eg cw) :
     EdgeBasesSpec C (fun j => Classical.choose (C.edge_chart_one_sheet R j).2.2) where
   patch j := by
     have h := C.edge_chart_one_sheet R j
@@ -103,11 +103,11 @@ theorem edgeBasesSpec (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   submersion j _ hp hη ht := C.submersion_edge R j hp hη ht
 
 def edgeBases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) : EdgeBases C :=
+    (R : RoughStratumCharts P Ξ S eg cw) : EdgeBases C :=
   ⟨fun j => Classical.choose (C.edge_chart_one_sheet R j).2.2, C.edgeBasesSpec R⟩
 
 theorem slimBasesSpec (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) :
+    (R : RoughStratumCharts P Ξ S eg cw) :
     SlimBasesSpec C (fun j => Classical.choose (C.slim_chart_one_sheet R j).2.2) where
   patch j := by
     have h := C.slim_chart_one_sheet R j
@@ -127,11 +127,11 @@ theorem slimBasesSpec (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   submersion j _ hp hη := C.submersion_slim R j hp hη
 
 def slimBases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) : SlimBases C :=
+    (R : RoughStratumCharts P Ξ S eg cw) : SlimBases C :=
   ⟨fun j => Classical.choose (C.slim_chart_one_sheet R j).2.2, C.slimBasesSpec R⟩
 
 theorem laterBases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) : LaterStageBases C where
+    (R : RoughStratumCharts P Ξ S eg cw) : LaterStageBases C where
   native_scope := C.markedBase_subset_zeroSet
   projection_eq_laterTransport := C.factor
   later_last := C.theta_two_eq_id
@@ -142,7 +142,7 @@ theorem laterBases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   rf st _ hw₀ := C.restricted_fiber_eq_stage_fiber R st hw₀
 
 def bases (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) : StageBases C where
+    (R : RoughStratumCharts P Ξ S eg cw) : StageBases C where
   circle := C.circleBases R
   edge := C.edgeBases R
   slim := C.slimBases R

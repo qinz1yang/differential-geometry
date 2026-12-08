@@ -29,9 +29,9 @@ theorem four_family_cover_of_rank_le_two {X : Type} [mX : MetricSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂)
-    (slim : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂)
+    {σc μ b s b' s' ε γc βc : ℝ} {U₁ Ue₁ Ue₂ : Set X}
+    (circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁)
+    (slim : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁)
     (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc Ue₁ Ue₂) (hΔ : 0 < Δ)
     {x : X} (hx1 : x ∈ U₁) (hx2 : x ∈ Ue₂) (hrank : scaledSplittingRank.{0, 0} ρ hρ β x ≤ 2) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨

@@ -93,7 +93,7 @@ theorem exists_rows_link_of_numerics {K : ℕ}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
+    (N : ClosedRowsNumerics R εr) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
     (Hrows : RemainingRowExits S B (S.goodCut B N.strategy_below N.eps_lt)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧

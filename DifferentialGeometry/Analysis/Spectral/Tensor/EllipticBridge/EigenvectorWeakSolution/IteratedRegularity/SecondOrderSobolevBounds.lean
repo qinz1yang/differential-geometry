@@ -399,7 +399,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
       linarith only [hR₀_pos]) (closure Ω'')).trans h_room
   obtain ⟨C_geom, hC_geom_nn, hC_geom⟩ :=
     tensor_h2_chart_local_of_data_quantitative (I := I) (M := M) (g := g)
-      (α := α) (r := r) (s := s) (P₀ := P₀)
+      (α := α)
       hη_smooth hη_support hη_range hN_nn h_fderiv_eta hΩ'_open h_closureΩ'_in_chart
       hΩ'_compact_closure hη_in_Ω' hε_pos hh_support_in_Ω' hη_one_on_Ω''
       hΩ''_open hΩ''_compact_closure h_room_ε
@@ -460,7 +460,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
   clear_value C_geom_max C₂ C₁ C'
   refine ⟨K_prom * C', mul_pos hK_prom_pos hC'_pos, ?_⟩
   intro i directions D_m h_dir h_parent
-  let D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
+  let D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
     EigenvectorIteratedTensorChartBilinearData.toTensorChartBilinearH1ComplData
       (I := I) (M := M) g r s i α P₀ D_m h_parent
   have h_raw_fchart :
@@ -501,7 +501,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
   refine ⟨h_first, ?_⟩
   obtain ⟨h_uChart_memW1p, h_wp_memW1p⟩ :=
     tensorChartBilinear_chartComponent_and_weakPartials_memW1p
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_chosen_ae_wp : ∀ i' : Fin (Module.finrank ℝ E),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero

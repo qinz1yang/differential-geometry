@@ -71,7 +71,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem circle_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (O : CloudManifold (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => S 0 * ρ (C.sel 0 x)) (C.plane 0))
     {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
@@ -146,7 +146,7 @@ theorem circle_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
   exact hv
 
 theorem stage_submersion_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun q =>
@@ -239,7 +239,7 @@ theorem edge_unit_derivative_error (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
     _ = Hd := by rw [← hsq, mul_one]
 
 theorem edge_stage_finish (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     (O : CloudManifold (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1))
     {p : X} (hx : (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero 1)
@@ -303,7 +303,7 @@ theorem edge_stage_finish (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
   exact hv
 
 theorem edge_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset)
     (O : CloudManifold (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1))
     {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)
@@ -364,7 +364,7 @@ theorem edge_stage_hasMFDerivAt (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S e
   exact (hg.hasMFDerivAt.comp p hg₁.hasMFDerivAt).congr_of_eventuallyEq hloc'
 
 theorem stage_submersion_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)
     (ht : cgpHeight P.toLocalChartFamily p < 6 * Δ) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
@@ -447,7 +447,7 @@ theorem slim_stage_input_close (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg
   exact h2.trans_eq (mul_left_comm _ _ _)
 
 theorem slim_rank_margin (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) {Hd : ℝ} (hHd : Hd < c 1) :
+    (R : RoughStratumCharts P Ξ S eg cw) {Hd : ℝ} (hHd : Hd < c 1) :
     Hd + Ξ 2 * (3 * sgpGraphBound + eg 2 + Hd) < 1 / 2 := by
   have hΩ := one_le_gafGraphOmega
   have hΞ0 := (C.numbers.1 2).1
@@ -459,7 +459,7 @@ theorem slim_rank_margin (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (by linarith [hos.2.2, (C.numbers.1 2).2.2.2]) (by linarith)
 
 theorem slim_stage_rank (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C)
+    (R : RoughStratumCharts P Ξ S eg cw)
     (O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (C.sel 2 x)) (C.plane 2))
     {p : X} (hx : cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p ∈
@@ -494,7 +494,7 @@ theorem slim_stage_rank (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (C.slim_stage_input_close p hH.2 hρi) hQ hΞ0.le (C.slim_rank_margin R hH.1)⟩
 
 theorem slim_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset)
     (O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (C.sel 2 x)) (C.plane 2))
     {p : X} (hp : p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1))
@@ -648,7 +648,7 @@ theorem slim_kappa_eventuallyEq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S e
     (congrArg _ hq).trans (slimKappa_starProjection j _)
 
 theorem stage_submersion_slim_of_active (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset)
     {O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (C.sel 2 x)) (C.plane 2)}
     (hO : C.slot 2 = .active O) {p : X} (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
@@ -669,7 +669,7 @@ theorem stage_submersion_slim_of_active (C : StageChain P.toLocalChartAtlas Kj �
   exact C.slim_stage_core R j O hp6 hη7 hz
 
 theorem stage_submersion_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 6 * (10 ^ 5 * Δ)) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
@@ -729,7 +729,7 @@ theorem slim_kappa_eq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   rfl
 
 theorem submersion_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
@@ -745,7 +745,7 @@ theorem submersion_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
       (C.stage_submersion_circle R j hp (hη.trans (by norm_num)))
 
 theorem submersion_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 5 * Δ)
     (ht : cgpHeight P.toLocalChartFamily p < 5 * Δ) :
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E p) ∈
@@ -766,7 +766,7 @@ theorem submersion_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
       (C.factor 1 p).symm⟩
 
 theorem submersion_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
@@ -786,7 +786,7 @@ theorem submersion_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
           (mul_pos (by norm_num) (lt_of_lt_of_le zero_lt_one hΔ)))))
 
 theorem mem_finalBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (st : Fin 3) {p : X}
+    (R : RoughStratumCharts P Ξ S eg cw) (st : Fin 3) {p : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) ∈ C.finalBase st := by
   revert hp

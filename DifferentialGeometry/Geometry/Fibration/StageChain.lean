@@ -1899,7 +1899,7 @@ namespace StageChain
 
 structure Conditions (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V)
-    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
+    (Ξ Γ S eg c : Fin 3 → ℝ)
     (sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Prop where
@@ -2049,7 +2049,7 @@ structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc 
   sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X
   plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
     Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
-  conditions : StageChain.Conditions P Kj Ξ Γ S eg c cw sel plane
+  conditions : StageChain.Conditions P Ξ Γ S eg c sel plane
   slot : ∀ st, StageSlot P st Kj (sel st) (plane st) (Ξ st) (S st) (cw st)
 
 namespace StageChain

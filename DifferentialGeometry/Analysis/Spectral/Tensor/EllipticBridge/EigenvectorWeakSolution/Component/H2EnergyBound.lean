@@ -269,7 +269,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       h_room
   obtain ⟨C_geom, hC_geom_nn, hC_geom⟩ :=
     tensor_h2_chart_local_of_data_quantitative (I := I) (M := M) (g := g)
-      (α := α) (r := r) (s := s) (P₀ := P₀)
+      (α := α)
       hη_smooth hη_support hη_range hN_nn h_fderiv_eta hΩ'_open
       h_closureΩ'_in_chart hΩ'_compact_closure hη_in_Ω' hε_pos hh_support_in_Ω'
       hη_one_on_Ω'' hΩ''_open hΩ''_compact_closure h_room_ε
@@ -385,7 +385,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     rw [hC_def]
     exact add_nonneg (mul_nonneg hK_prom_pos.le hCint_nn) zero_le_one
   refine ⟨C, hC_nn, fun i => ?_⟩
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
+  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
     eigenvectorTensorChartBilinearData (I := I) (M := M)
       g r s i α P₀
     with hD_def
@@ -601,7 +601,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     exact ENNReal.ofReal_le_ofReal (by rw [← hDATA_def]; exact h_real_le)
   obtain ⟨h_uChart_memW1p, h_wp_memW1p⟩ :=
     tensorChartBilinear_chartComponent_and_weakPartials_memW1p
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_uChart_memWkp_two_Ω'' :
       MemWkp (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' := by

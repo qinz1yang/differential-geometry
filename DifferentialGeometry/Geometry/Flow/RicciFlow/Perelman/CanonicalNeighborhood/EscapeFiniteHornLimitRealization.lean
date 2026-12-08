@@ -54,7 +54,7 @@ structure HornOnLimit (X : FlowSequence.{u}) (L : CheegerGromovLimit X) where
   separatedRays : FiniteHorn.ScaleSeparatedEndRays L.metric horn
   coneRealization : ∀ (angles : FiniteHorn.EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
     (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-    FiniteHorn.ConeDistanceRealization horn angles ray d
+    FiniteHorn.ConeDistanceRealization horn angles d
   depth_ok : hornDepthThreshold.{u} ≤ horn.collarDepth
   curvatureUpper : FiniteHorn.ScaleCurvatureUpperBound horn horn.axial radii
 

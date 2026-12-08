@@ -250,7 +250,7 @@ theorem parallel_global_extension [I.Boundaryless]
     (hY_initial.trans hV'_initial.symm)
 
 structure ParallelTransportSegment
-    (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (a b t₀ : ℝ) : Prop where
+    (α : M) (γ : ℝ → M) (a b t₀ : ℝ) : Prop where
   interval_nonempty : a ≤ b
   initial_mem : t₀ ∈ Set.Ioo a b
   velocity_continuous : ContinuousOn (fun t => deriv (chartCurve (I := I) α γ) t) (Set.Icc a b)
@@ -261,7 +261,7 @@ structure ParallelTransportSegment
 
 noncomputable def parallelTransport [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
-    (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ : E) :
+    (hd : ParallelTransportSegment (I := I) α γ a b t₀) (v₀ : E) :
     SectionAlongCurve I M γ :=
   ⟨(parallel_global_extension (I := I) g α γ hd.interval_nonempty hd.initial_mem
       hd.velocity_continuous hd.curve_continuous hd.curve_hasDerivAt
@@ -270,7 +270,7 @@ noncomputable def parallelTransport [I.Boundaryless]
 omit [NeZero (Module.finrank ℝ E)] in
 lemma parallelTransport_spec [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
-    (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ : E) :
+    (hd : ParallelTransportSegment (I := I) α γ a b t₀) (v₀ : E) :
     (parallelTransport (I := I) g α γ hd v₀).toFun t₀ = v₀ ∧
       IsParallelChart (I := I) g α γ
         (fun t => deriv (chartCurve (I := I) α γ) t)
@@ -282,14 +282,14 @@ lemma parallelTransport_spec [I.Boundaryless]
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem parallelTransport_initial [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
-    (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ : E) :
+    (hd : ParallelTransportSegment (I := I) α γ a b t₀) (v₀ : E) :
     (parallelTransport (I := I) g α γ hd v₀).toFun t₀ = v₀ :=
   (parallelTransport_spec (I := I) g α γ hd v₀).1
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransport_isParallel [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
-    (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ : E) :
+    (hd : ParallelTransportSegment (I := I) α γ a b t₀) (v₀ : E) :
     IsParallelChart (I := I) g α γ
       (fun t => deriv (chartCurve (I := I) α γ) t)
       (parallelTransport (I := I) g α γ hd v₀).toFun (Set.Ioo a b) :=
@@ -363,7 +363,7 @@ theorem chartGramAlongCurve_hasDerivAt_zero_of_parallel [I.Boundaryless]
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransport_preserves_inner_product [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
-    (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ w₀ : E)
+    (hd : ParallelTransportSegment (I := I) α γ a b t₀) (v₀ w₀ : E)
     {t : ℝ} (ht : t ∈ Set.Ioo a b) :
     AlongCurve.chartGramAlongCurve (I := I) g α γ
         (parallelTransport (I := I) g α γ hd v₀).toFun

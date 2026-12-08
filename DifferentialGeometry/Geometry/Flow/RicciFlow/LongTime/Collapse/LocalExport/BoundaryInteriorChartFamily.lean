@@ -86,8 +86,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
         Nonempty (∀ j (hj : j ∈ L.circle.centres),
           CircleAdaptedCentreOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
             (fun x => ρ x) (fun x => hρ x) β γ
-            {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} L.circle j hj) ∧
+            {x | ENNReal.ofReal 10 < distanceToBoundary W g x} L.circle j hj) ∧
         (∀ j (hj : j ∈ L.circle.centres),
           let c := L.circle.chart j hj
           letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

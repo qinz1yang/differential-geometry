@@ -76,8 +76,8 @@ structure IsBundleHeatReactionOn [∀ x, NormedAddCommGroup (V x)] [∀ x, Inner
 
 omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
-structure HasFlatSupportSectionsOn (I : ModelWithCorners Real E H)
-    [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
+structure HasFlatSupportSectionsOn
+    [∀ x, NormedAddCommGroup (V x)]
     (timeSet : Set Real)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (N : (x : M) → Set (V x)) (support : Real → (x : M) → V x → Real) : Prop where
@@ -136,7 +136,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.1 q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N support)
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N support)
     (hsupport_cont : ∀ ν : (x : M) → V x, ∀ x : M,
       ContinuousOn (fun t : Real => support t x (ν x)) (Set.Icc 0 T))
     (hsupport_time : ∀ ν : (x : M) → V x, ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M,
@@ -624,7 +624,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_mem_of_support_tangent
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.1 q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N support)
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N support)
     (hsupport_cont : ∀ ν : (x : M) → V x, ∀ x : M,
       ContinuousOn (fun t : Real => support t x (ν x)) (Set.Icc 0 T))
     (hsupport_time : ∀ ν : (x : M) → V x, ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M,
@@ -675,7 +675,7 @@ theorem bundle_closed_convex_heat_reaction_with_drift_mem_of_support_tangent
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N (fun _ => support))
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N (fun _ => support))
     (htangent : ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M, ∀ p : V x,
       p ∈ C x → ∀ ν : V x, ν ∈ N x → support x ν = inner ℝ ν p →
         source t x p ν ≤ 0)
@@ -726,7 +726,7 @@ theorem bundle_closed_convex_heat_reaction_mem_of_support_tangent
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N (fun _ => support))
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N (fun _ => support))
     (htangent : ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M, ∀ p : V x,
       p ∈ C x → ∀ ν : V x, ν ∈ N x → support x ν = inner ℝ ν p →
         source t x p ν ≤ 0)

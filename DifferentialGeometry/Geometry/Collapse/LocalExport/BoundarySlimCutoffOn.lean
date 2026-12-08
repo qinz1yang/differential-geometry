@@ -98,15 +98,15 @@ namespace SlimFamilyOn
 variable {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {U₁ U₂ : Set X}
 
 open Classical in
-def cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) : X → ℝ :=
+def cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (j : X) : X → ℝ :=
   if hj : j ∈ S.centres then (S.centre j hj).cutoff else 0
 
-theorem cutoff_eq_centre_cutoff_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {j : X}
+theorem cutoff_eq_centre_cutoff_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) {j : X}
     (hj : j ∈ S.centres) : S.cutoff j = (S.centre j hj).cutoff := by
   unfold cutoff
   rw [dite_eq_left hj]
 
-theorem tsupport_cutoff_subset (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
+theorem tsupport_cutoff_subset (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (j : X) :
     tsupport (S.cutoff j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   by_cases hj : j ∈ S.centres
   · rw [S.cutoff_eq_centre_cutoff_of_mem hj]
@@ -117,7 +117,7 @@ theorem tsupport_cutoff_subset (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K 
     rw [h0, tsupport_zero]
     exact empty_subset _
 
-theorem contMDiff_cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
+theorem contMDiff_cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁) (j : X) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (S.cutoff j) := by
   by_cases hj : j ∈ S.centres
   · rw [S.cutoff_eq_centre_cutoff_of_mem hj]

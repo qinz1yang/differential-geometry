@@ -406,7 +406,7 @@ theorem strict_distance_convexity
     (heta : eta < (1 / 24 : NNReal))
     (hqAcc : 3 * CB * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
-    {ι : Type} [Fintype ι] (points : ι → (X.obj k).M)
+    {ι : Type} (points : ι → (X.obj k).M)
     (p : (X.obj k).M) (r R : Real) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted

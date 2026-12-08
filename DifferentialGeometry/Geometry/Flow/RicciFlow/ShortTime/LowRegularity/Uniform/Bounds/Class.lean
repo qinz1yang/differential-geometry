@@ -730,13 +730,12 @@ structure IsBackgroundLowRegularitySolution (g₀ g_bg : SmoothRiemannianMetric 
 theorem exists_background_lowRegularity_solution (g₀ g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters) (hK : HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K) :
     ∀ {T : ℝ} (hT : 0 < T)
-      (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize)
-      (_ : T ≤ 1),
+      (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
         (gforce : timeL2
           (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
         IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hK hT u gforce := by
-  intro T hT hTτ hT1
+  intro T hT hTτ
   obtain ⟨u, gforce, hmap, hmem, hforce, htrace, hpde, hbound⟩ :=
     exists_lowRegularity_solution_of_remainder_bounds (I := I) (M := M) g₀ g_bg K.threshold_lt
       K.top_nonneg K.base_nonneg K.slope_nonneg K.outer_pos K.realize_pos

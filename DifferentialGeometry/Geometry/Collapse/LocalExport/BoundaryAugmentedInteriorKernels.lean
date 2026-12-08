@@ -34,8 +34,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
 open Classical in
-def CircleFamilyOn.coord {β : ℕ → ℝ} {U₁ U₂ : Set X}
-    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) (j : X) : X → ℝ² :=
+def CircleFamilyOn.coord {β : ℕ → ℝ} {U₁ : Set X}
+    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁) (j : X) : X → ℝ² :=
   if hj : j ∈ C.centres then
     (let c := C.chart j hj
      letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -43,8 +43,8 @@ def CircleFamilyOn.coord {β : ℕ → ℝ} {U₁ U₂ : Set X}
   else 0
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-theorem CircleFamilyOn.contMDiffOn_coord {β : ℕ → ℝ} {U₁ U₂ : Set X}
-    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {j : X} (hj : j ∈ C.centres) :
+theorem CircleFamilyOn.contMDiffOn_coord {β : ℕ → ℝ} {U₁ : Set X}
+    (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁) {j : X} (hj : j ∈ C.centres) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.coord j) (ball j (200 * ρ j)) := by
   have hc := C.chart_center j hj
   have hrj := hρ j

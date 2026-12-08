@@ -142,7 +142,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-theorem CircleFamilyOn.no_three (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {i : X}
+theorem CircleFamilyOn.no_three (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁) {i : X}
     (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
     ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
       ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))

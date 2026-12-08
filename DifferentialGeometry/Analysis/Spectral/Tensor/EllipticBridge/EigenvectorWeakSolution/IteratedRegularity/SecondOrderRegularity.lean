@@ -229,7 +229,7 @@ def EigenvectorIteratedTensorChartBilinearData.toTensorChartBilinearH1ComplData
       (d := Module.finrank ℝ E) (m + 1) 2
       (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α)) :
-    TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ where
+    TensorChartBilinearH1ComplData (I := I) (M := M) g α where
   toChartData :=
     eigenvectorIteratedChartBilinearH1ComplData
       (I := I) (M := M) g r s i α P₀ D_m h_parent
@@ -253,7 +253,7 @@ theorem eigenvectorChartIteratedPartial_memWkp_two_two
         g r s i α P₀ m directions)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
+  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
     EigenvectorIteratedTensorChartBilinearData.toTensorChartBilinearH1ComplData
       (I := I) (M := M) g r s i α P₀ D_m h_parent
     with hD_def
@@ -305,7 +305,7 @@ theorem eigenvectorChartIteratedPartial_memWkp_two_two
     exact ((h1.trans h2).trans h3).trans hR_α_subset
   obtain ⟨h_uChart_memW1p, h_wp_memW1p⟩ :=
     tensorChartBilinear_chartComponent_and_weakPartials_memW1p
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_uChart_memWkp_two_Ω'' :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp

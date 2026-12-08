@@ -36,7 +36,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
 abbrev BlockTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : Type :=
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) : Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edgeB.finite_centres.toFinset ⊕ Z.finite_centres.toFinset ⊕ Bool
 
@@ -53,7 +53,7 @@ def edgeMarker (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ
   cgpEdgeH (edgeHeight L x / Δ) * cfsRamp edgeTransition (1 / 2) 1 (edgeCutoffSum L x)
 
 def blockRadius (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : BlockTag L Z → X → ℝ
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) : BlockTag L Z → X → ℝ
   | .inl j => fun _ => ρ j
   | .inr (.inl j) => fun _ => ρ j
   | .inr (.inr (.inl j)) => fun _ => ρ j
@@ -62,7 +62,7 @@ def blockRadius (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β �
   | .inr (.inr (.inr (.inr _))) => ρ
 
 def blockCutoff (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : BlockTag L Z → X → ℝ
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) : BlockTag L Z → X → ℝ
   | .inl j => L.circle.cutoff j
   | .inr (.inl j) => L.slim.cutoff j
   | .inr (.inr (.inl j)) => L.edgeB.cutoff j
@@ -72,7 +72,7 @@ def blockCutoff (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β �
   | .inr (.inr (.inr (.inr true))) => edgeMarker L
 
 def blockCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : BlockTag L Z → X → ℝ²
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) : BlockTag L Z → X → ℝ²
   | .inl j =>
       let c := L.circle.chart j.1 ((Set.Finite.mem_toFinset _).mp j.2)
       letI := mX.rescale (ρ j.1)⁻¹ (inv_pos.mpr (hρ j.1))
@@ -86,14 +86,14 @@ def blockCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ
   | .inr (.inr (.inr (.inr true))) => fun x => planeAxis (edgeHeight L x)
 
 def globalBlockMap (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) :
     X → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
   blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z)
 
 section Domains
 
 variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
 
 def edgeSmoothDomain : Set X :=
   {x | ∃ j ∈ L.edgeB.centres, x ∈ ball j (100 * Δ * ρ j) ∧ |L.edgeB.coord j x| < 10 * Δ ∧
@@ -132,7 +132,7 @@ end Domains
 section Pieces
 
 variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
 
 theorem continuous_edgeCutoffSum (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
@@ -241,7 +241,7 @@ end Pieces
 
 private theorem cgpBlockConditions_BAUGP
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ∀ i : BlockTag L Z,
       IsOpen (blockDomain L Z i) ∧
@@ -305,7 +305,7 @@ private theorem cgpBlockConditions_BAUGP
 
 theorem contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) := by
   have h := cgpBlockConditions_BAUGP L Z hΔ he hmargin
@@ -316,7 +316,7 @@ theorem contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball
 section Identities
 
 variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
 
 abbrev scaleBlockTag : BlockTag L Z := .inr (.inr (.inr (.inr false)))
 
@@ -403,7 +403,7 @@ theorem edgeCutoff_eq_zero_of_not_mem_ball (hΔ : 0 < Δ) {j p : X}
 end Identities
 
 theorem globalBlockMap_contMDiff_and_edge_rows (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) ∧
       (∀ p, (globalBlockMap L Z p (scaleBlockTag L Z)).snd = ρ p) ∧

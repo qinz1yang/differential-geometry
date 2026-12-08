@@ -46,7 +46,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def isListedBlockTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X) : BlockTag L Z →
         Prop
   | .inl j => j.1 = i ∨ (tsupport (L.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
   | .inr (.inl j) => (tsupport (L.slim.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
@@ -58,7 +58,7 @@ def isListedBlockTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ
 open Classical in
 def listedBlockTags (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : Finset
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X) : Finset
         (BlockTag L Z) :=
   Finset.univ.filter (isListedBlockTag L Z i)
 
@@ -71,7 +71,7 @@ def listedEdgeTags (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ �
 theorem mem_listedBlockTags
     {L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂}
-    {Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂} {i : X} {t : BlockTag L
+    {Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁} {i : X} {t : BlockTag L
         Z} :
     t ∈ listedBlockTags L Z i ↔ isListedBlockTag L Z i t := by
   classical
@@ -90,7 +90,7 @@ open Classical in
 theorem card_listedBlockTags_add_card_listedEdgeTags_le
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (hcount : ({j | j ∈ L.circle.centres ∧
           (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard : ℝ) +
         {j | j ∈ L.slim.centres ∧
@@ -195,7 +195,7 @@ def circleBlockLinear (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ �
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Acf : X → ℝ² →L[ℝ] ℝ²) : BlockTag L Z → ℝ² →L[ℝ] ℝ²
   | .inl j => Acf j.1
   | .inr _ => 0
@@ -211,7 +211,7 @@ def scalarBlockLinear (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ �
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (i : X) (Asf Aef Azf : X → ℝ² →L[ℝ] ℝ¹) : BlockTag L Z → ℝ² →L[ℝ] ℝ
   | .inl _ => 0
   | .inr (.inl j) => (EuclideanSpace.proj (0 : Fin 1)).comp (Asf j.1)
@@ -223,7 +223,7 @@ def scalarBlockOffset (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ �
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (i : X) : BlockTag L Z → ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * slimRawCoord L j.1 i

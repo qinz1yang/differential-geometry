@@ -93,7 +93,7 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
             ((volume : Measure EuclN).restrict Ω'')
           ≤ ENNReal.ofReal (MBound j k)) := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
+  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
     eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
     with hD_def
   set K_α : Set EuclN := closure Ω'' with hK_α_def
@@ -198,7 +198,7 @@ theorem eigenvector_chartComponent_memWkp
             (I := I) (M := M) g r s) i) α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω'' := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
+  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
     eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
     with hD_def
   have h_closureΩ''_in_chart :
@@ -219,7 +219,7 @@ theorem eigenvector_chartComponent_memWkp
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_h2 :=
     tensor_h2_chart_local_of_uniform_bound (I := I) (M := M)
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR_dq_pos h_room_dq hM_nn h_diffQuot_bd
   have h_uChart_memLp_vol_Ω'' :
       MemLp D.uChart 2 ((volume : Measure EuclN).restrict Ω'') :=

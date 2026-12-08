@@ -4470,11 +4470,10 @@ theorem isClosedEmbedding_morseAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1)
   exact (contMDiff_morseAttachingEmbedding hk c ε r data hε hεr hεr' hf hreg).continuous.isClosedEmbedding
     (morseAttachingEmbedding_injective hk c ε r data hε hr hεr)
 
-structure MorseSmoothAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ)
+structure MorseSmoothAttachingEmbedding {m : ℕ} (k : ℕ) (c ε : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} [I.Boundaryless]
     [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M] {f : M → ℝ}
-    (data : MorseChart (m + 1) k hk c I f)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hreg : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
     [NeZero k] [NeZero (m + 1 - k)] where
@@ -4503,7 +4502,7 @@ noncomputable def morseSmoothAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1) (
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hreg : ∀ x : M, f x = c - ε → ¬ IsCriticalPointAt I f x)
     [NeZero k] [NeZero (m + 1 - k)] :
-    MorseSmoothAttachingEmbedding hk c ε r data hf hreg :=
+    MorseSmoothAttachingEmbedding k c ε hf hreg :=
   { toFun := morseAttachingEmbedding hk c ε r data hε hεr
     contMDiff := contMDiff_morseAttachingEmbedding hk c ε r data hε hεr hεr' hf hreg
     injective := morseAttachingEmbedding_injective hk c ε r data hε hr hεr

@@ -298,7 +298,7 @@ theorem shortSlab_cert
     {N : TwoTensorReaction (I := I) (M := M)}
     {t0 T : Real}
     (ht0 : t0 ∈ Set.Icc 0 T)
-    (hreg : TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S X N T)
+    (hreg : TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S N T)
     (hcert :
       ∃ delta : Real, 0 < delta ∧ t0 + delta ≤ T ∧
         TensorStrictCertSlab (I := I) (M := M) G S X N delta t0)
@@ -373,7 +373,7 @@ theorem weak_maximum_principle_of_cert
     {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
-    (hreg : TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S X N T)
+    (hreg : TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S N T)
     (hcert :
       ∀ t0 : Real, t0 ∈ Set.Icc 0 T -> t0 < T ->
         ∃ delta : Real, 0 < delta ∧ t0 + delta ≤ T ∧
@@ -400,7 +400,7 @@ theorem weak_maximum_principle_section_sec
     {nabla2S : TensorNabla2SecFamily (I := I) (M := M)}
     {cov : Real -> CovariantDerivative I E (TangentSpace I : M -> Type _)}
     {T : Real}
-    (hreg : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T)
+    (hreg : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T)
     (hparabolic : TensorParabolicSupersolutionWithDriftOn
       (I := I) (M := M) G (twoTensorSecToFamily (I := I) (M := M) S) X N
       (fun t x => nabla2S t x) (fun t x => nablaS t x) T)
@@ -438,7 +438,7 @@ structure TensorWeakMaximumPrincipleAssumptions
     (nabla2S : TensorNabla2SecFamily (I := I) (M := M))
     (T : Real) : Prop where
   time_nonneg : 0 ≤ T
-  regularity : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T
+  regularity : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T
   parabolic :
     TensorParabolicSupersolutionWithDriftOn
       (I := I) (M := M) G (twoTensorSecToFamily (I := I) (M := M) S) X N

@@ -75,8 +75,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_succ :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
@@ -261,8 +260,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_succ :
     rw [inducedMetricSpace_ball (ĝ n)]; exact hy), (hmod i).2.2.1, (hmod i).2.2.2.1,
     (hmod i).2.2.2.2, hδδ'.trans_le (min_le_left _ _), (hwit i (hJ5 i hi)).2.1⟩
   let F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x) (fun x => hρ x) β Ns
-      C o δ εr e T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x} :=
+      C o δ εr e T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x} :=
     { centres := J
       finite_centres := hfin
       centres_subset := fun i hi => hJU i hi

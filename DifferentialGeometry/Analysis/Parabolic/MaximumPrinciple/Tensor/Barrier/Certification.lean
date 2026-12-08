@@ -307,7 +307,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 structure TensorWeakMaximumPrincipleCompactness
     (G : Real -> SmoothRiemannianMetric I M)
     (S : TwoTensorFamily (I := I) (M := M))
-    (X : TimeDependentVectorField (I := I) (M := M))
     (N : TwoTensorReaction (I := I) (M := M))
     (T : Real) : Prop where
   symmetric : TwoTensorFamilySymmetricOn (I := I) (M := M) S (Set.Icc 0 T)
@@ -315,7 +314,7 @@ structure TensorWeakMaximumPrincipleCompactness
     ∀ t, t ∈ Set.Icc 0 T -> ∀ x,
       TwoTensorBilinearAt (I := I) (M := M) (S t) x
   barrierRegularity :
-    TensorBarrierRegularityOn (I := I) (M := M) G S X N T
+    TensorBarrierRegularityOn (I := I) (M := M) G S N T
   firstNullCompactness :
     ∀ epsilon delta t0 : Real,
       0 < epsilon ->
@@ -334,7 +333,7 @@ structure TensorWeakMaximumPrincipleRegularityOn
     ∀ t, t ∈ Set.Icc 0 T -> ∀ x,
       TwoTensorBilinearAt (I := I) (M := M) (S t) x
   barrierRegularity :
-    TensorBarrierRegularityOn (I := I) (M := M) G S X N T
+    TensorBarrierRegularityOn (I := I) (M := M) G S N T
   firstNullCompactness :
     ∀ epsilon delta t0 : Real,
       0 < epsilon ->
@@ -366,7 +365,7 @@ theorem toCompactness
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (h : TensorWeakMaximumPrincipleRegularityOn (I := I) (M := M) G S X N T) :
-    TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S X N T where
+    TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S N T where
   symmetric := h.symmetric
   bilinear := h.bilinear
   barrierRegularity := h.barrierRegularity
@@ -377,7 +376,6 @@ end TensorWeakMaximumPrincipleRegularityOn
 structure TensorWeakMaximumPrincipleSectionCompactness
     (G : Real -> SmoothRiemannianMetric I M)
     (S : TwoTensorSecFamily (I := I) (M := M))
-    (X : TimeDependentVectorField (I := I) (M := M))
     (N : TwoTensorReaction (I := I) (M := M))
     (T : Real) : Prop where
   symmetric :
@@ -385,7 +383,7 @@ structure TensorWeakMaximumPrincipleSectionCompactness
       (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T)
   barrierRegularity :
     TensorBarrierRegularityOn (I := I) (M := M) G
-      (twoTensorSecToFamily (I := I) (M := M) S) X N T
+      (twoTensorSecToFamily (I := I) (M := M) S) N T
   unitSlabCompact :
     ∀ delta t0 : Real,
       0 < delta ->
@@ -432,7 +430,7 @@ structure TensorWeakMaximumPrincipleSectionRegularity
       (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T)
   barrierRegularity :
     TensorBarrierRegularityOn (I := I) (M := M) G
-      (twoTensorSecToFamily (I := I) (M := M) S) X N T
+      (twoTensorSecToFamily (I := I) (M := M) S) N T
   unitSlabCompact :
     ∀ delta t0 : Real,
       0 < delta ->
@@ -492,7 +490,6 @@ theorem ofCompact
     [CompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorSecFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (hsym :
@@ -500,7 +497,7 @@ theorem ofCompact
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
     (hbar :
       TensorBarrierRegularityOn (I := I) (M := M) G
-        (twoTensorSecToFamily (I := I) (M := M) S) X N T)
+        (twoTensorSecToFamily (I := I) (M := M) S) N T)
     (hMetric :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -527,7 +524,7 @@ theorem ofCompact
                 (twoTensorSecToFamily (I := I) (M := M) S)
                 epsilon delta t0 t x v v)
             (Set.Icc t0 (t0 + delta))) :
-    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T where
+    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T where
   symmetric := hsym
   barrierRegularity := hbar
   unitSlabCompact := by
@@ -547,7 +544,6 @@ theorem ofTotal
     [CompactSpace M] [T2Space M]
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorSecFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (hsym :
@@ -555,7 +551,7 @@ theorem ofTotal
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
     (hbar :
       TensorBarrierRegularityOn (I := I) (M := M) G
-        (twoTensorSecToFamily (I := I) (M := M) S) X N T)
+        (twoTensorSecToFamily (I := I) (M := M) S) N T)
     (hMetric :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -586,9 +582,9 @@ theorem ofTotal
                 (twoTensorSecToFamily (I := I) (M := M) S)
                 epsilon delta t0 t x v v)
             (Set.Icc t0 (t0 + delta))) :
-    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T :=
+    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T :=
   ofCompact (I := I) (M := M)
-    (G := G) (S := S) (X := X) (N := N) (T := T)
+    (G := G) (S := S) (N := N) (T := T)
     hsym hbar
     (fun delta t0 hdelta hsub =>
       DifferentialGeometry.Analysis.Parabolic.metricFamQuadCont (I := I) (M := M)
@@ -606,7 +602,6 @@ theorem ofSmoothMetric
     {D : RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
     {S : TwoTensorSecFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
@@ -616,7 +611,7 @@ theorem ofSmoothMetric
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
     (hbar :
       TensorBarrierRegularityOn (I := I) (M := M) (fun t => G.metric t)
-        (twoTensorSecToFamily (I := I) (M := M) S) X N T)
+        (twoTensorSecToFamily (I := I) (M := M) S) N T)
     (hTensor :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -638,9 +633,9 @@ theorem ofSmoothMetric
                 (twoTensorSecToFamily (I := I) (M := M) S)
                 epsilon delta t0 t x v v)
             (Set.Icc t0 (t0 + delta))) :
-    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) (fun t => G.metric t) S X N T :=
+    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) (fun t => G.metric t) S N T :=
   ofTotal (I := I) (M := M)
-    (G := fun t => G.metric t) (S := S) (X := X) (N := N) (T := T)
+    (G := fun t => G.metric t) (S := S) (N := N) (T := T)
     hsym hbar
     (fun _delta _t0 _hdelta hsub =>
       metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
@@ -652,12 +647,11 @@ omit [IsManifold I 2 M] in
 theorem toRaw
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorSecFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
-    (h : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T) :
+    (h : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T) :
     TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G
-      (twoTensorSecToFamily (I := I) (M := M) S) X N T where
+      (twoTensorSecToFamily (I := I) (M := M) S) N T where
   symmetric := h.symmetric
   bilinear := fun t _ht x => twoTensorSecToFamily_bilin (I := I) (M := M) S t x
   barrierRegularity := h.barrierRegularity
@@ -684,7 +678,7 @@ theorem toCompactness
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (h : TensorWeakMaximumPrincipleSectionRegularity (I := I) (M := M) G S X N T) :
-    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T where
+    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T where
   symmetric := h.symmetric
   barrierRegularity := h.barrierRegularity
   unitSlabCompact := h.unitSlabCompact
@@ -705,7 +699,7 @@ theorem ofCompact
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
     (hbar :
       TensorBarrierRegularityOn (I := I) (M := M) G
-        (twoTensorSecToFamily (I := I) (M := M) S) X N T)
+        (twoTensorSecToFamily (I := I) (M := M) S) N T)
     (hMetric :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -778,7 +772,7 @@ theorem ofTotal
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
     (hbar :
       TensorBarrierRegularityOn (I := I) (M := M) G
-        (twoTensorSecToFamily (I := I) (M := M) S) X N T)
+        (twoTensorSecToFamily (I := I) (M := M) S) N T)
     (hMetric :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -856,7 +850,7 @@ theorem ofSmoothMetric
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
     (hbar :
       TensorBarrierRegularityOn (I := I) (M := M) (fun t => G.metric t)
-        (twoTensorSecToFamily (I := I) (M := M) S) X N T)
+        (twoTensorSecToFamily (I := I) (M := M) S) N T)
     (hTensor :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -982,10 +976,9 @@ omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
 theorem strictBarrierBounds
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T t0 : Real}
-    (hreg : TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S X N T)
+    (hreg : TensorWeakMaximumPrincipleCompactness (I := I) (M := M) G S N T)
     (ht0 : t0 ∈ Set.Icc 0 T)
     (ht0T : t0 < T) :
     ∃ delta0 K : Real,
@@ -1222,7 +1215,7 @@ theorem strictCert_sec
     {t0 T : Real}
     (ht0 : t0 ∈ Set.Icc 0 T)
     (ht0T : t0 < T)
-    (hreg : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T)
+    (hreg : TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T)
     (hparabolic : TensorParabolicSupersolutionWithDriftOn
       (I := I) (M := M) G (twoTensorSecToFamily (I := I) (M := M) S) X N
       (fun t x => nabla2S t x) (fun t x => nablaS t x) T)

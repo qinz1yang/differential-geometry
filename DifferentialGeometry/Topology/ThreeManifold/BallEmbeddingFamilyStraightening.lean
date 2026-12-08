@@ -194,7 +194,7 @@ universe u
 
 theorem ballEmbeddingAmbientIsotopic_of_ballMarkingIsotopic
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
-    (I : Type u) [Fintype I] (B B' : DifferentialGeometry.Topology.BallMarking M I)
+    (I : Type u) (B B' : DifferentialGeometry.Topology.BallMarking M I)
     (h : B.Isotopic B') :
     BallEmbeddingAmbientIsotopic I M.Carrier M.orientation
       (fun i => OrientedBallEmbedding.ofOrientedBallChart (B.ball i))

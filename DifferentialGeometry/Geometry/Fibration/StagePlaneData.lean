@@ -20,7 +20,7 @@ open DifferentialGeometry.Analysis
 section Data
 
 structure StagePlaneData (X H E ι : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] (S T : Set H) where
+    (S T : Set H) where
   rpre : T → X
   pre : S → X
   ref : S → ι
@@ -55,14 +55,17 @@ theorem StagePlaneData.plane_of_mem (A : StagePlaneData X H E ι S T) {x : H}
   rw [StagePlaneData.plane, dite_eq_left hx]
   rfl
 
+omit [NormedSpace ℝ E] [NormedAddCommGroup E] in
 theorem StagePlaneData.rsel_of_mem (A : StagePlaneData X H E ι S T) (x₀ : X) {x : H}
     (hx : x ∈ T) : A.rsel x₀ x = A.rpre ⟨x, hx⟩ := by
   rw [StagePlaneData.rsel, dite_eq_left hx]
 
+omit [NormedSpace ℝ E] [NormedAddCommGroup E] in
 theorem StagePlaneData.radius_of_mem (A : StagePlaneData X H E ι S T) (x₀ : X) (sg : ℝ)
     (ρ : X → ℝ) {x : H} (hx : x ∈ T) : A.radius x₀ sg ρ x = sg * ρ (A.rpre ⟨x, hx⟩) := by
   rw [StagePlaneData.radius, A.rsel_of_mem x₀ hx]
 
+omit [NormedSpace ℝ E] [NormedAddCommGroup E] in
 theorem StagePlaneData.rsel_spec (A : StagePlaneData X H E ι S T) (x₀ : X) (f : X → H)
     (h : ∀ x : T, f (A.rpre x) = x.1) : ∀ x ∈ T, f (A.rsel x₀ x) = x := fun x hx => by
   rw [A.rsel_of_mem x₀ hx]

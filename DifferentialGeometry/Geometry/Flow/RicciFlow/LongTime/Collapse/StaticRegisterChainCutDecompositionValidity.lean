@@ -40,7 +40,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
         ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            Nonempty (ClosedRowsNumerics S) ∧ ∀ B : ClosedStageBases S,
+            Nonempty (ClosedRowsNumerics R εr) ∧ ∀ B : ClosedStageBases S,
               ClosedCutDecompositionFactsForAllChoices S B := by
   classical
   have h2 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
@@ -127,7 +127,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   obtain ⟨C, hCx⟩ := hchain T hTU'.below R F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections hεr0.le hεrε₀
     hΛz x₀
   refine ⟨⟨F, C⟩, hCx, ⟨closedRowsNumerics_of_register hT0.below hT0.Nb_eq hT0.cw_eq
-    (by linarith only [hεr14]) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
+    (by linarith only [hεr14])⟩, fun B => ⟨fun D => ?_⟩⟩
   have hεr2 : εr < 1 / 2 := by linarith only [hεr14]
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   have hwin : ∀ p, firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ F.ρ p ∧

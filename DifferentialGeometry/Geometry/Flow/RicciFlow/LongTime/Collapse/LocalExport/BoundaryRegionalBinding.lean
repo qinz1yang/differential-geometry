@@ -90,8 +90,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentres
         Nonempty (∀ j (hj : j ∈ L.circle.centres),
           CircleAdaptedCentreOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
             (fun x => ρ x) (fun x => hρ x) β γ
-            {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} L.circle j hj) := by
+            {x | ENNReal.ofReal 10 < distanceToBoundary W g x} L.circle j hj) := by
   obtain ⟨a₂, ha₂, hRegional⟩ := exists_regional_chartFamily_withCircleAdaptedCentres hσs hσs1 K hK
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hGamma⟩ := hRegional γ hγ hγ1

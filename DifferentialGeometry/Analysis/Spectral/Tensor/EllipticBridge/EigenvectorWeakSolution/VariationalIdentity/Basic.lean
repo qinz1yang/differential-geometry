@@ -885,7 +885,7 @@ def eigenvectorTensorChartBilinearData
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
+    TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
   ⟨{ uChart := fun y =>
         ((tensorL2ChartComponent (I := I) (M := M) g r s
           (tensorResolventEigenbasisVec (I := I) (M := M)

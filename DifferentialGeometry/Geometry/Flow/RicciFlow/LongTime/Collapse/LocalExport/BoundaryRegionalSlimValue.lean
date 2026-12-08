@@ -79,7 +79,7 @@ theorem exists_regional_slimFamily_vs {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
           curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * (Δ * ρ p)),
         SectionalBoundedBelowAt g y (-((2000000 * (Δ * ρ p)) ^ 2)⁻¹)) →
-      ∃ S : SlimFamilyOn X g hmetric ρ hρpos β Δ σs K U₁ U₂,
+      ∃ S : SlimFamilyOn X g hmetric ρ hρpos β Δ σs K U₁,
         ∀ j (hj : j ∈ S.centres),
           (let P := (S.centre j hj).zeroLevelChart
           letI := (S.centre j hj).instZ

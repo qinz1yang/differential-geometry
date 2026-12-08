@@ -64,14 +64,14 @@ theorem edgeInput_none (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ 
 
 def edgeLinear (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (Bτ : ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))))
 
 def edgeOffset (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (c1 : BlockTag L Z → ℝ) (cτ : ℝ) :
     EuclideanSpace ℝ (Option Se) :=
   WithLp.toLp 2 (fun q : Option Se => Option.elim q cτ fun j : Se => c1 (.inr (.inr (.inl j.1))))
@@ -79,7 +79,7 @@ def edgeOffset (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ
 theorem globalBlockMap_edgeBlock_eq_network
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {i y : X}
     (j : L.edgeB.finite_centres.toFinset) (hj : j ∈ Se)
     (hy : L.edgeB.cutoff j.1 y =
@@ -122,7 +122,7 @@ theorem edgeCutoffSum_eq_network
 theorem globalBlockMap_edgeMarker_eq_network
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {i y : X}
     (hcut : ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
       edgeCoordinateProfile (L.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
@@ -243,7 +243,7 @@ private theorem tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
 theorem edgeInput_close_edgeLinear_add_edgeOffset
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) {x : X} (η : X → ℝ²)
     (ν : TangentSpace 𝓘(ℝ, E3) x → ℝ) (hν : ∀ w, 0 ≤ ν w) {θ : ℝ} (hθ : 0 ≤ θ)
@@ -329,7 +329,7 @@ theorem scale_ratio_derivative_bounds
 theorem globalBlockMap_edgeBlock_close_networkBlock
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i))
@@ -374,7 +374,7 @@ theorem globalBlockMap_edgeBlock_close_networkBlock
 theorem globalBlockMap_edgeMarker_close_networkBlock
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i))

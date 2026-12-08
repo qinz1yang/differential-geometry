@@ -63,8 +63,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
           ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
           (∀ oM : ManifoldOrientation I3 ((W n).pieceInterior ⊤) 3, ∀ c (hc : c ∈ F.centres),
             ∀ t ∈ Icc (1 / 5 : ℝ) 2,
               CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨

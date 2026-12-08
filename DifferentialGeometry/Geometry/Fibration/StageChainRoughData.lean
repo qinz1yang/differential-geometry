@@ -41,9 +41,8 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 structure RoughStratumCharts
-    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-    (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Prop where
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz) (Ξ S eg cw : Fin 3 → ℝ) : Prop where
   circle : circleGraphApproximation P (eg 0)
   edge : edgeGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (eg 1)
   slim : slimGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (eg 2)
@@ -62,11 +61,11 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
 
-theorem eps_lt_margin (R : RoughStratumCharts C) (j : Fin 3) :
+theorem eps_lt_margin (R : RoughStratumCharts P Ξ S eg cw) (j : Fin 3) :
     Ξ j < 1 / (2 * gafGraphOmega) ∧ Ξ j / 3 < 1 / (2 * gafGraphOmega) := by
   have hΩ := one_le_gafGraphOmega
   obtain ⟨hΞ, -, -⟩ := R.os j
-  have hΞpos : 0 < Ξ j := (C.numbers.1 j).1
+  have hpos : (0 : ℝ) < 1 / (2 * gafGraphOmega) := one_div_pos.mpr (by linarith)
   have h1 : 1 / (1000 * (gafGraphOmega + 1)) ≤ 1 / (2 * gafGraphOmega) :=
     one_div_le_one_div_of_le (by positivity) (by linarith)
   exact ⟨hΞ.trans_le h1, by linarith⟩

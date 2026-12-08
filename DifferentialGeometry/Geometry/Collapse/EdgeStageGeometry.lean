@@ -147,9 +147,7 @@ universe u
 
 
 structure ClosedRowsNumerics {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Prop where
+    (R : ClosedStaticRegister (earlyDataShared K) T) (εr : ℝ) : Prop where
   eps_lt : εr < 1 / 2
   qe_le : R.later.err.co.qe ≤ 1 / 2
   gamma_nonneg : 0 ≤ R.later.circle.γ
@@ -212,7 +210,7 @@ theorem closed_geometric_exports_without_charts_of_rows {K : ℕ} {T : ClosedSta
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
+    (N : ClosedRowsNumerics R εr) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
     (Hrows : RemainingRowExitsForAllChoices S B) : Nonempty (ClosedGeometricExportsWithoutCharts S B) := by
   exact (exists_closedCutChoice S B N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le).elim
     fun D _ => (Hrows.exits D (Htail.facts D)).map ClosedExitsOverWithoutCharts.toExports
@@ -224,7 +222,7 @@ theorem closed_rows_of_stage_rows_link {K : ℕ} {T : ClosedStaticThresholds (ea
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
+    (N : ClosedRowsNumerics R εr) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
     (Hrows : RemainingRowExitsForAllChoices S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S B Rw := by
   exact (closed_geometric_exports_without_charts_of_rows S B N Htail Hrows).elim

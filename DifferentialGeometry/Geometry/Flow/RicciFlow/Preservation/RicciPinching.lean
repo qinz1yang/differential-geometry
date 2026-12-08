@@ -595,7 +595,6 @@ theorem pinchBarrierRegularity
     TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      (fun _t x => (0 : TangentSpace I x))
       (shiftNRaw (I := I) (M := M) delta) T where
   tensor_eval_continuous := by
     intro x v w
@@ -655,17 +654,15 @@ theorem pinchSec_tensorWeakMaximumPrincipleSectionCompactness
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     (hbar : TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X N T) :
+      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta)) N T) :
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (pinchSec (I := I) S delta) X N T := by
+      (fun t : Real => S.base.metric t) (pinchSec (I := I) S delta) N T := by
   exact DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
     (G := S.family) (S := pinchSec (I := I) S delta)
-    (X := X) (N := N) (T := T)
+    (N := N) (T := T)
     hTsub hS.smoothMetric
     (pinchSec_symm (I := I) S delta (Set.Icc 0 T))
     (by simpa [SolutionOn.family] using hbar)
@@ -683,7 +680,7 @@ structure RicciWeakMaximumPrincipleAssumptions
   N : TwoTensorReaction (I := I) (M := M)
   regularity :
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
-      (fun t : Real => S.base.metric t) S.ricci X N T
+      (fun t : Real => S.base.metric t) S.ricci N T
   parabolic :
     TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
@@ -734,7 +731,7 @@ structure RicciPinchingWeakMaximumPrincipleAssumptions
     twoTensorSecToFamily (I := I) (M := M) S =
       pinchTensor (I := I) (M := M) G Ric scalar delta
   regularity :
-    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S X N T
+    TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M) G S N T
   parabolic :
     TensorParabolicSupersolutionWithDriftOn (I := I) (M := M) G
       (twoTensorSecToFamily (I := I) (M := M) S) X N
@@ -788,7 +785,7 @@ structure RicciPinchingFlowWeakMaximumPrincipleAssumptions
   N : TwoTensorReaction (I := I) (M := M)
   regularity :
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (pinchSec (I := I) S delta) X N T
+      (fun t : Real => S.base.metric t) (pinchSec (I := I) S delta) N T
   spatial :
     TensorSpatialDerivs (I := I) (M := M)
       (fun t : Real => S.base.connection t) (pinchSec (I := I) S delta)
@@ -816,8 +813,7 @@ def ofBarrier
     (N : TwoTensorReaction (I := I) (M := M))
     (hbar : TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X N T)
+      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta)) N T)
     (hparabolic :
       TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
         (fun t : Real => S.base.metric t)
@@ -846,8 +842,7 @@ def ofSymmNull
     (N : TwoTensorReaction (I := I) (M := M))
     (hbar : TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X N T)
+      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta)) N T)
     (hparabolic :
       TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
         (fun t : Real => S.base.metric t)
@@ -876,8 +871,7 @@ def ofShiftN
     (X : TimeDependentVectorField (I := I) (M := M))
     (hbar : TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X (shiftNRaw (I := I) (M := M) delta) T)
+      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta)) (shiftNRaw (I := I) (M := M) delta) T)
     (hparabolic :
       TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
         (fun t : Real => S.base.metric t)
@@ -907,7 +901,6 @@ def ofShiftNReact
     (hbar : TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      (fun _t x => (0 : TangentSpace I x))
       (shiftNRaw (I := I) (M := M) delta) T)
     (hreact :
       ∀ t, t ∈ Set.Ioc 0 T -> ∀ x, ∀ v : TangentSpace I x,
@@ -934,7 +927,6 @@ def ofShiftNDirect
     (hbar : TensorBarrierRegularityOn (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      (fun _t x => (0 : TangentSpace I x))
       (shiftNRaw (I := I) (M := M) delta) T) :
     RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta :=
   ofShiftN (I := I) (M := M) hS.isSolution hdelta13 hdim hTsub

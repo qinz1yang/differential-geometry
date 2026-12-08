@@ -64,7 +64,7 @@ section Tags
 theorem edge_graph_own_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j))
     {i : X} (hi : i ∈ L.edgeB.centres) (sgn c : BlockTag L Z → ℝ)
     (j : L.edgeB.finite_centres.toFinset) (hj : j.1 = i) {x : X}
@@ -121,7 +121,7 @@ theorem edge_graph_own_block
 theorem edge_graph_edge_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 1 ≤ Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j))
     {i : X} (sgn c : BlockTag L Z → ℝ) (j : L.edgeB.finite_centres.toFinset) (hji : j.1 ≠ i)
     (hjl : j.1 ∈ edgeComparisonList L i) (hs : 99 / 100 ≤ ρ j.1 / ρ i) {θ : ℝ} (hθ1 : θ ≤ 1)
@@ -220,7 +220,7 @@ theorem edge_graph_edge_block
 theorem edge_graph_slim_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) {i : X}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 1 ≤ Δ) {i : X}
     (sgn c : BlockTag L Z → ℝ) (j : L.slim.finite_centres.toFinset)
     (hjl : j.1 ∈ slimComparisonList L i) (hs : 99 / 100 ≤ ρ j.1 / ρ i) {θ : ℝ}
     (hθ1 : θ ≤ 1) (hσ : |sgn (.inr (.inl j))| ≤ 1) {x : X}
@@ -312,7 +312,7 @@ theorem edge_graph_slim_block
 theorem edge_graph_zero_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {i : X}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {i : X}
     (sgn c : BlockTag L Z → ℝ) (k : Z.finite_centres.toFinset)
     (hkl : k.1 ∈ Collapse.zeroMeetingListOn Z i (20 * Δ))
     (hs : 1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i) {θ : ℝ}
@@ -396,7 +396,7 @@ theorem edge_graph_zero_block
 theorem edge_graph_unlisted_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : X)
     (sgn c : BlockTag L Z → ℝ) (t : BlockTag L Z) (hl : ¬ edgeModelListed L Z i t) {x
         : X}
     (hx : x ∉ tsupport (blockCutoff L Z t)) (w : TangentSpace 𝓘(ℝ, E3) x) :

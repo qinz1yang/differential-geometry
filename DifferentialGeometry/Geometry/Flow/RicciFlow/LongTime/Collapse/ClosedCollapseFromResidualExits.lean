@@ -26,7 +26,7 @@ section Gate
 variable (K : ℕ) (hres : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{0})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
       (B : ClosedStageBases S)
       (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)),
       ∃ (Ab : SmoothStageBases S)
@@ -131,7 +131,7 @@ theorem closed_binding_gate (hK : 10 ≤ K) (A : ℝ → ℝ)
           ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-              ∃ N : ClosedRowsNumerics S, ∃ B : ClosedStageBases S,
+              ∃ N : ClosedRowsNumerics R εr, ∃ B : ClosedStageBases S,
                 ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) ∧
                 ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                   ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw :=

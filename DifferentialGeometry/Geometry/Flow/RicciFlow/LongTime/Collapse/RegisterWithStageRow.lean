@@ -33,7 +33,7 @@ theorem exists_register_with_stage_row (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics S, ∃ Hm : ∀ B : ClosedStageBases S,
+            ∃ N : ClosedRowsNumerics R εr, ∃ Hm : ∀ B : ClosedStageBases S,
               ClosedCutDecompositionFactsForAllChoices S B, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S),
               type_of% (S.stage_row_facts B N.strategy_below N.nb_eq N.cw_eq N.eps_lt
                 (le_trans (by norm_num) hK) Ab ((Hm B).facts _)) :=

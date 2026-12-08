@@ -52,7 +52,7 @@ theorem nonempty_hornOnLimit_of_finiteHorn_of_frontiers {X : FlowSequence.{u}}
     (hsep : ScaleSeparatedEndRays L.metric horn)
     (hcone : ∀ (angles : EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
       (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-      ConeDistanceRealization horn angles ray d)
+      ConeDistanceRealization horn angles d)
     (hupper : ScaleCurvatureUpperBound horn horn.axial (hornScaleRadii horn)) :
     Nonempty (HornOnLimit X L) :=
   ⟨{ horn := horn
@@ -71,7 +71,7 @@ theorem finiteHorn_frontiers_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerG
       ScaleDirectionNet L.metric K.horn ∧ ScaleSeparatedEndRays L.metric K.horn ∧
       (∀ (angles : EndAngles K.horn) (ray : Geometry.EndRay K.horn.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-        ConeDistanceRealization K.horn angles ray d) ∧
+        ConeDistanceRealization K.horn angles d) ∧
       ScaleCurvatureUpperBound K.horn K.horn.axial K.radii :=
   ⟨K.depth_ok, K.directionNet, K.separatedRays, K.coneRealization, K.curvatureUpper⟩
 
@@ -85,7 +85,7 @@ theorem nonempty_hornOnLimit_of_collarDepthFrontiers {X : FlowSequence.{u}}
       H₀ ≤ H.collarDepth →
       ∀ (angles : EndAngles H) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-        ConeDistanceRealization H angles ray d)
+        ConeDistanceRealization H angles d)
     (horn : FiniteHorn L.metric)
     (hdepth : max H₀ (hornDepthThreshold.{u}) ≤ horn.collarDepth)
     (hupper : ScaleCurvatureUpperBound horn horn.axial (hornScaleRadii horn)) :

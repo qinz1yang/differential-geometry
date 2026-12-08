@@ -19,9 +19,8 @@ structure PrincipalConnectionForm
     (G : Type*) [Group G] [TopologicalSpace G] [ChartedSpace H G]
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace k EP]
     {HP : Type*} [TopologicalSpace HP] (IP : ModelWithCorners k EP HP)
-    {B : Type*} [TopologicalSpace B] (P : B → Type*) [∀ x, Torsor G (P x)]
-    [∀ x, TopologicalSpace (P x)] [TopologicalSpace (TotalSpace G P)]
-    [FiberBundle G P]
+    {B : Type*} (P : B → Type*) [∀ x, Torsor G (P x)]
+    [TopologicalSpace (TotalSpace G P)]
     [ChartedSpace HP (TotalSpace G P)] [IsManifold IP 1 (TotalSpace G P)] (n : ℕ∞ω) where
   toFun : ∀ p : TotalSpace G P, TangentSpace IP p →L[k] GroupLieAlgebra I G
   contMDiff : ContMDiff (M' := E) IP.tangent 𝓘(k, E) n

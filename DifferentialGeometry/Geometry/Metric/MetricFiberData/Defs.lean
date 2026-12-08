@@ -16,8 +16,7 @@ namespace DifferentialGeometry.Tensor0SBundle
 
 noncomputable section
 
-structure MetricFiberData (V : Type*) [AddCommGroup V] [Module Real V]
-    [FiniteDimensional Real V] where
+structure MetricFiberData (V : Type*) [AddCommGroup V] [Module Real V] where
   flat : V ≃ₗ[Real] Module.Dual Real V
   symm : forall v w : V, flat v w = flat w v
   nonneg : forall v : V, 0 <= flat v v
@@ -54,18 +53,22 @@ def inner (D : MetricFiberData V) (v w : V) : Real :=
 def sharp (D : MetricFiberData V) : Module.Dual Real V ≃ₗ[Real] V :=
   D.flat.symm
 
+omit [FiniteDimensional ℝ V] in
 @[simp] theorem inner_apply (D : MetricFiberData V) (v w : V) :
     D.inner v w = D.flat v w := by
   rfl
 
+omit [FiniteDimensional ℝ V] in
 theorem inner_comm (D : MetricFiberData V) (v w : V) :
     D.inner v w = D.inner w v := by
   exact D.symm v w
 
+omit [FiniteDimensional ℝ V] in
 theorem inner_nonneg (D : MetricFiberData V) (v : V) :
     0 <= D.inner v v := by
   exact D.nonneg v
 
+omit [FiniteDimensional ℝ V] in
 theorem inner_self_eq_zero_iff (D : MetricFiberData V) (v : V) :
     D.inner v v = 0 ↔ v = 0 := by
   constructor
@@ -101,6 +104,7 @@ theorem inner_self_eq_zero_iff (D : MetricFiberData V) (v : V) :
   · intro hv
     simp [hv, inner]
 
+omit [FiniteDimensional ℝ V] in
 theorem inner_pos_of_ne_zero (D : MetricFiberData V) {v : V} (hv : v ≠ 0) :
     0 < D.inner v v := by
   have hnonneg := D.inner_nonneg v
@@ -127,6 +131,7 @@ theorem inner_pos_of_ne_zero (D : MetricFiberData V) {v : V} (hv : v ≠ 0) :
     intro x hx
     exact (D.inner_self_eq_zero_iff x).1 (by simpa using hx)
 
+omit [FiniteDimensional ℝ V] in
 theorem toCore_inner (D : MetricFiberData V) (v w : V) :
     letI : InnerProductSpace.Core Real V := D.toCore
     letI : NormedAddCommGroup V := InnerProductSpace.Core.toNormedAddCommGroup
@@ -139,6 +144,7 @@ theorem toCore_inner (D : MetricFiberData V) (v w : V) :
 def orthogonal (D : MetricFiberData V) (W : Submodule Real V) : Submodule Real V :=
   LinearMap.BilinForm.orthogonal D.flat.toLinearMap W
 
+omit [FiniteDimensional ℝ V] in
 @[simp] theorem mem_orthogonal
     (D : MetricFiberData V) (W : Submodule Real V) (v : V) :
     v ∈ D.orthogonal W ↔ ∀ w ∈ W, D.inner w v = 0 :=
@@ -224,6 +230,7 @@ theorem IsSymmetric.range_eq_orthogonal_ker
 
 variable {W : Type*} [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
 
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 theorem map_orthogonal_of_inner_eq
     (DV : MetricFiberData V) (DW : MetricFiberData W)
     (e : V ≃ₗ[Real] W)
@@ -368,6 +375,7 @@ def adjoint (DV : MetricFiberData V) (DW : MetricFiberData W)
   DV.flat.symm.toLinearMap.comp
     (A.dualMap.comp DW.flat.toLinearMap)
 
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 theorem adjoint_inner
     (DV : MetricFiberData V) (DW : MetricFiberData W)
     (A : V →ₗ[Real] W) (y : W) (x : V) :

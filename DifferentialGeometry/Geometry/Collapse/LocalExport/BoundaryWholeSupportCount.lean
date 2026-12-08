@@ -176,13 +176,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-def zeroMeetingListOn (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+def zeroMeetingListOn (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (p : X) (ℓ : ℝ) : Set X :=
   {k | ∃ hk : k ∈ Z.centres, (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
     ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty}
 
 theorem zero_cutoff_tsupport_subset_annulus
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
     (he : e < 1 / 40) {k : X} (hk : k ∈ Z.centres) {x : X}
     (hx : x ∈ tsupport (fun y =>
       Calculus.annularCutoff Calculus.cutoffProfile ((Z.zero k hk).radial y))) :
@@ -200,7 +200,7 @@ theorem zero_cutoff_tsupport_subset_annulus
   constructor <;> nlinarith
 
 theorem ncard_zeroMeetingListOn_le_one
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {Λ : NNReal}
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
     (zeroMeetingListOn Z p ℓ).ncard ≤ 1 := by

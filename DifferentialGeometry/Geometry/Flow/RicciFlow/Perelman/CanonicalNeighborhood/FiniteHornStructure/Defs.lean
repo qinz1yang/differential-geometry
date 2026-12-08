@@ -79,7 +79,7 @@ structure RealizedFiniteHorn (X : FlowSequence.{u}) where
   separatedRays : ScaleSeparatedEndRays metric horn
   coneRealization : ∀ (angles : Geometry.Neck.FiniteHorn.EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
     (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-    Geometry.Neck.FiniteHorn.ConeDistanceRealization horn angles ray d
+    Geometry.Neck.FiniteHorn.ConeDistanceRealization horn angles d
   depth_ok : hornDepthThreshold.{u} ≤ horn.collarDepth
   curvatureUpper : ScaleCurvatureUpperBound horn horn.axial radii
 

@@ -32,7 +32,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem stage_row_closed_rows_and_certificate (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S) (N : ClosedRowsNumerics S) (hK : 5 ≤ K) (A : SmoothStageBases S)
+    (B : ClosedStageBases S) (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
     (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)) :
     type_of% (S.stage_row_and_cut_cover B N hK A Htail) ∧
       ∃ Rw : Rows W (BoundaryTori.empty W),
@@ -52,7 +52,7 @@ theorem exists_register_with_closed_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics S, ∃ Hm : ∀ B : ClosedStageBases S,
+            ∃ N : ClosedRowsNumerics R εr, ∃ Hm : ∀ B : ClosedStageBases S,
               ClosedCutDecompositionFactsForAllChoices S B, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S),
               type_of% (S.stage_row_and_cut_cover B N (le_trans (by norm_num) hK) Ab
                 ((Hm B).facts _)) ∧

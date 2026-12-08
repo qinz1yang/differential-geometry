@@ -35,7 +35,7 @@ theorem exists_closed_rows_and_rimProduct_certificate_of_remainingRowExits (K : 
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics S, ∀ B : ClosedStageBases S,
+            ∃ N : ClosedRowsNumerics R εr, ∀ B : ClosedStageBases S,
               RemainingRowExits S B (S.goodCut B N.strategy_below N.eps_lt) →
                 ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                   ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
@@ -104,7 +104,7 @@ theorem register_yields_closed_rows_and_strongCertificate_of_exits (K : ℕ) (hK
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics S, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S)
+            ∃ N : ClosedRowsNumerics R εr, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S)
               (zero : ZeroDomainExit S)
               (X : SlimExit (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
@@ -180,7 +180,7 @@ theorem register_yields_closed_rows_gate (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics S, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S)
+            ∃ N : ClosedRowsNumerics R εr, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S)
               (zero : ZeroDomainExit S)
               (X : SlimExit (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)

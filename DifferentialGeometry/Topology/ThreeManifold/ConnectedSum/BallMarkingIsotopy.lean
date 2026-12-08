@@ -39,6 +39,7 @@ def Isotopic : Prop :=
 
 namespace Transport
 
+omit [Fintype I] in
 protected theorem refl : B.Transport B :=
   ⟨Diffeomorph.refl (𝓡 3) M.Carrier ∞, fun _ _ _ => rfl⟩
 
@@ -46,43 +47,51 @@ end Transport
 
 namespace Isotopic
 
+omit [Fintype I] in
 protected theorem refl : B.Isotopic B :=
   ⟨fun _ => Diffeomorph.refl (𝓡 3) M.Carrier ∞, contMDiff_snd, contMDiff_snd, rfl,
     fun _ _ _ => rfl⟩
 
 end Isotopic
 
+omit [Fintype I] in
 theorem Isotopic.toTransport (h : B.Isotopic B') : B.Transport B' := by
   obtain ⟨H, -, -, -, hH⟩ := h
   exact ⟨H 1, hH⟩
 
+omit [Fintype I] in
 theorem transport_to_ballChart (h : B.Transport B') (i : I) :
     Manifold.BallChartTransport (B.ball i).toBallChart (B'.ball i).toBallChart := by
   obtain ⟨Φ, hΦ⟩ := h
   exact ⟨Φ, hΦ i⟩
 
+omit [Fintype I] in
 theorem transport_of_ballChartTransport [Subsingleton I] {i : I}
     (h : Manifold.BallChartTransport (B.ball i).toBallChart (B'.ball i).toBallChart) :
     B.Transport B' := by
   obtain ⟨Φ, hΦ⟩ := h
   exact ⟨Φ, fun j x hx => by rw [Subsingleton.elim j i]; exact hΦ x hx⟩
 
+omit [Fintype I] in
 theorem transport_iff_ballChartTransport [Subsingleton I] (i : I) :
     B.Transport B' ↔
       Manifold.BallChartTransport (B.ball i).toBallChart (B'.ball i).toBallChart :=
   ⟨fun h => B.transport_to_ballChart B' h i, fun h => B.transport_of_ballChartTransport B' h⟩
 
+omit [Fintype I] in
 theorem isotopic_to_ballChart (h : B.Isotopic B') (i : I) :
     Manifold.BallChartIsotopic (B.ball i).toBallChart (B'.ball i).toBallChart := by
   obtain ⟨H, hH, hHi, hH0, hH1⟩ := h
   exact ⟨H, hH, hHi, hH0, hH1 i⟩
 
+omit [Fintype I] in
 theorem isotopic_of_ballChartIsotopic [Subsingleton I] {i : I}
     (h : Manifold.BallChartIsotopic (B.ball i).toBallChart (B'.ball i).toBallChart) :
     B.Isotopic B' := by
   obtain ⟨H, hH, hHi, hH0, hH1⟩ := h
   exact ⟨H, hH, hHi, hH0, fun j x hx => by rw [Subsingleton.elim j i]; exact hH1 x hx⟩
 
+omit [Fintype I] in
 theorem isotopic_iff_ballChartIsotopic [Subsingleton I] (i : I) :
     B.Isotopic B' ↔
       Manifold.BallChartIsotopic (B.ball i).toBallChart (B'.ball i).toBallChart :=
@@ -208,7 +217,8 @@ universe u
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I]
 
-theorem BallMarking.isotopic_of_supportFamily (B B' : BallMarking M I)
+omit [Fintype I] in
+theorem BallMarking.isotopic_of_supportFamily [Finite I] (B B' : BallMarking M I)
     (J : I → ℝ → Diffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞)
     (U : I → Set M.Carrier)
     (hJ : ∀ i, ContMDiff (𝓘(ℝ).prod (𝓡 3)) (𝓡 3) ∞
@@ -222,6 +232,7 @@ theorem BallMarking.isotopic_of_supportFamily (B B' : BallMarking M I)
     (hJ1 : ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2,
       J i 1 ((B.ball i).chart x) = (B'.ball i).chart x) :
     B.Isotopic B' := by
+  have := Fintype.ofFinite I
   refine ⟨fun t ↦ Manifold.diffeomorphList J (Finset.univ : Finset I).toList (fun _ ↦ t),
     Manifold.contMDiff_diffeomorphList_univ_diagonal J hJ,
     Manifold.contMDiff_diffeomorphList_univ_diagonal_symm J hJi,
@@ -234,7 +245,8 @@ theorem BallMarking.isotopic_of_supportFamily (B B' : BallMarking M I)
     (Finset.nodup_toList _) hmem hy]
   exact hJ1 i x hx
 
-theorem BallMarking.transport_of_supportDiffeomorphFamily (B B' : BallMarking M I)
+omit [Fintype I] in
+theorem BallMarking.transport_of_supportDiffeomorphFamily [Finite I] (B B' : BallMarking M I)
     (F : I → Diffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞) (U : I → Set M.Carrier)
     (hdisj : ∀ i j, i ≠ j → Disjoint (U i) (U j))
     (hfix : ∀ i x, x ∉ U i → F i x = x ∧ (F i).symm x = x)
@@ -242,6 +254,7 @@ theorem BallMarking.transport_of_supportDiffeomorphFamily (B B' : BallMarking M 
     (hF1 : ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2,
       F i ((B.ball i).chart x) = (B'.ball i).chart x) :
     B.Transport B' := by
+  have := Fintype.ofFinite I
   refine ⟨Manifold.diffeomorphList (fun i _ ↦ F i) (Finset.univ : Finset I).toList
     (fun _ ↦ (1 : ℝ)), ?_⟩
   intro i x hx
@@ -497,6 +510,7 @@ universe u
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I]
 
+omit [Fintype I] in
 theorem BallMarking.disjoint_reserve_of_disjoint_support_regions {B B' : BallMarking M I}
     {V : I → Set M.Carrier} (hV : ∀ k, B.reserve k ∪ B'.reserve k ⊆ V k)
     (hdisj : ∀ k l, k ≠ l → Disjoint (V k) (V l)) {i j : I} (hij : i ≠ j) :
@@ -504,6 +518,7 @@ theorem BallMarking.disjoint_reserve_of_disjoint_support_regions {B B' : BallMar
   (hdisj i j hij).mono (fun _ hy => hV i (subset_union_right hy))
     (fun _ hy => hV j (subset_union_left hy))
 
+omit [Fintype I] in
 theorem BallMarking.not_exists_disjoint_support_regions_of_not_disjoint {B B' : BallMarking M I}
     {i j : I} (hij : i ≠ j) (h : ¬ Disjoint (B'.reserve i) (B.reserve j)) :
     ¬ ∃ V : I → Set M.Carrier,
@@ -539,6 +554,7 @@ def orientationCompatible (B B' : BallMarking M I) : Prop :=
   ∀ i, 0 < (fderiv ℝ (fun x : BallMarkingIsotopy.E₃ => (B'.ball i).chart.symm ((B.ball i).chart x))
     (0 : BallMarkingIsotopy.E₃)).det
 
+omit [Fintype I] in
 theorem orientationCompatible_self (B : BallMarking M I) : orientationCompatible B B := by
   intro i
   have h0 : (0 : BallMarkingIsotopy.E₃) ∈ (B.ball i).chart.source :=
@@ -551,7 +567,8 @@ theorem orientationCompatible_self (B : BallMarking M I) : orientationCompatible
   rw [show (ContinuousLinearMap.id ℝ BallMarkingIsotopy.E₃).det = 1 from map_one _]
   norm_num
 
-theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Set BallMarkingIsotopy.E₃}
+omit [Fintype I] in
+theorem isotopic_of_relativeSupportRegion [Finite I] (B B' : BallMarking M I) {V : I → Set BallMarkingIsotopy.E₃}
     (hV : relativeSupportRegion B B' V) (htube : straightLineTube B B' V)
     (hori : orientationCompatible B B') : B.Isotopic B' := by
   classical
@@ -664,6 +681,7 @@ theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Se
     exact Set.disjoint_left.mp ((hdisjV i j hij).mono_left (hres_sub i))
       ⟨x, hx, rfl⟩ (hUsub j hxu)
 
+omit [Fintype I] in
 theorem disjoint_reserve_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Set BallMarkingIsotopy.E₃}
     (hV : relativeSupportRegion B B' V) {i j : I} (hij : i ≠ j) :
     Disjoint (B.reserve i) ((B'.ball j).chart '' V j) := by
@@ -673,6 +691,7 @@ theorem disjoint_reserve_of_relativeSupportRegion (B B' : BallMarking M I) {V : 
   obtain ⟨x, hx, rfl⟩ := hy
   exact hsrcV i x hx
 
+omit [Fintype I] in
 theorem disjoint_reserve_of_relativeSupportRegion_self (B : BallMarking M I) {V : I → Set BallMarkingIsotopy.E₃}
     (hV : relativeSupportRegion B B V) {i j : I} (hij : i ≠ j) :
     Disjoint (B.reserve i) (B.reserve j) := by
@@ -683,6 +702,7 @@ theorem disjoint_reserve_of_relativeSupportRegion_self (B : BallMarking M I) {V 
   obtain ⟨x, hx, rfl⟩ := hy
   exact hsrcV j x hx
 
+omit [Fintype I] in
 theorem exists_relativeSupportRegion_self_of_subsingleton (B : BallMarking M I) [Subsingleton I] :
     ∃ V : I → Set BallMarkingIsotopy.E₃, relativeSupportRegion B B V ∧ straightLineTube B B V := by
   refine ⟨fun i => (B.ball i).chart.source, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
@@ -701,10 +721,12 @@ theorem exists_relativeSupportRegion_self_of_subsingleton (B : BallMarking M I) 
     rw [hsymm]
     simpa using h0
 
+omit [Fintype I] in
 theorem isotopic_self_of_subsingleton (B : BallMarking M I) [Subsingleton I] : B.Isotopic B := by
   obtain ⟨V, hV, htube⟩ := B.exists_relativeSupportRegion_self_of_subsingleton
   exact B.isotopic_of_relativeSupportRegion B hV htube B.orientationCompatible_self
 
+omit [Fintype I] in
 theorem exists_relativeSupportRegion_of_disjoint_support_regions (B B' : BallMarking M I)
     (W : I → Set M.Carrier) (hopen : ∀ i, IsOpen (W i))
     (htarget : ∀ i, W i ⊆ (B'.ball i).chart.target)
@@ -742,6 +764,7 @@ theorem exists_relativeSupportRegion_of_disjoint_support_regions (B B' : BallMar
     rw [himg i, himg j]
     exact hdisj i j hij
 
+omit [Fintype I] in
 theorem exists_relativeSupportRegion_of_isEmpty (B B' : BallMarking M I) [IsEmpty I] :
     ∃ V : I → Set BallMarkingIsotopy.E₃, relativeSupportRegion B B' V ∧ straightLineTube B B' V := by
   refine ⟨fun i => (B'.ball i).chart.source, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
@@ -755,6 +778,7 @@ theorem exists_relativeSupportRegion_of_isEmpty (B B' : BallMarking M I) [IsEmpt
   · intro i
     exact isEmptyElim i
 
+omit [Fintype I] in
 theorem isotopic_of_isEmpty (B B' : BallMarking M I) [IsEmpty I] : B.Isotopic B' := by
   obtain ⟨V, hV, htube⟩ := B.exists_relativeSupportRegion_of_isEmpty B'
   exact B.isotopic_of_relativeSupportRegion B' hV htube fun i => isEmptyElim i
@@ -837,7 +861,8 @@ universe u
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I]
 
-theorem BallMarking.isotopic_of_relative_transition_tube (B B' : BallMarking M I)
+omit [Fintype I] in
+theorem BallMarking.isotopic_of_relative_transition_tube [Finite I] (B B' : BallMarking M I)
     (hover : ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2,
       (B.ball i).chart x ∈ (B'.ball i).chart.target)
     (V : I → Set BallMarkingIsotopy.E₃) (hVopen : ∀ i, IsOpen (V i))
@@ -879,6 +904,7 @@ theorem BallMarking.singleton_isotopic_of_affine (c : OrientedBallChart M) (s : 
   BallMarking.isotopic_of_ballChartIsotopic _ _
     (i := PUnit.unit) (ballChartIsotopic_affine c s r hr hs)
 
+omit [Fintype I] in
 theorem BallMarking.isotopic_of_transition_tube [Subsingleton I] (B B' : BallMarking M I)
     (i : I)
     (hover : ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2, (B.ball i).chart x ∈ (B'.ball i).chart.target)
@@ -942,12 +968,14 @@ def RelativeTransitionTube (B B' : BallMarking M I) : Prop :=
     ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2,
       (B.ball i).chart x ∉ (B'.ball j).chart '' V j
 
-theorem isotropic_of_relativeTransitionTube (B B' : BallMarking M I)
+omit [Fintype I] in
+theorem isotropic_of_relativeTransitionTube [Finite I] (B B' : BallMarking M I)
     (h : B.RelativeTransitionTube B') : B.Isotopic B' := by
   obtain ⟨hover, V, hVopen, hVsub, hVψ, hVball, hseg, hdisj, havoid⟩ := h
   exact BallMarking.isotopic_of_relative_transition_tube B B' hover V hVopen hVsub
     hVψ hVball hseg hdisj havoid
 
+omit [Fintype I] in
 theorem relativeTransitionTube_refl_of_subsingleton (B : BallMarking M I) [Subsingleton I] :
     B.RelativeTransitionTube B := by
   exact ⟨fun i x hx => (B.ball i).chart.map_source ((B.ball i).closedBall_subset_source hx),

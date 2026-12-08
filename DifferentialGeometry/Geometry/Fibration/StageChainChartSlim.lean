@@ -120,7 +120,7 @@ theorem sgpFullGraph_slope_le (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg 
     hzsgn hs0 hs01.2.2.2.1 a).1).trans sgpGraphBound_le_gafGraphOmega
 
 theorem slim_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1),
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
@@ -173,10 +173,10 @@ theorem slim_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     hπT hT
     (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j.1
       ((Set.Finite.mem_toFinset _).mp j.2)).coord q)
-    hrough one_le_gafGraphOmega (C.os_small R 2) v hv
+    hrough one_le_gafGraphOmega (os_small R 2) v hv
 
 theorem slim_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset)
     {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2) {q : X}
     (hq : cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q = x)
@@ -243,7 +243,7 @@ theorem slim_scale (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) {p : 
     nlinarith only [hmul, hr0]
 
 theorem slim_hgraph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1),
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
@@ -417,7 +417,7 @@ theorem slim_hsecv (j : P.slim.finite_centres.toFinset) (hΔ : 1 ≤ Δ) (secE :
   exact h
 
 theorem slim_hgraph_section (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1),
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
@@ -502,7 +502,7 @@ theorem slot_two_active (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
 
 theorem slim_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1),
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
@@ -601,7 +601,7 @@ theorem slim_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
       (C.slim_hplat j hO secE hsec)
 
 theorem slim_chart_one_sheet_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1),
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
@@ -638,7 +638,7 @@ theorem slim_chart_one_sheet_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ 
     exact C.slim_core R j sgn cc zsgn zc hsgn hzsgn hcl hO secE hsecC hsec
 
 theorem slim_chart_one_sheet (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) :
+    (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) :
     BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
         (C.slimPatch j) (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
       (∀ w ∈ C.slimPatch j, ∃ p, (p ∈ ball j.1 (1000000 * Δ * ρ j.1) ∧

@@ -226,7 +226,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem block_eq_zero_of_notMem_tsupport
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {t : BlockTag L Z} {x :
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {t : BlockTag L Z} {x :
         X}
     (hx : x ∉ tsupport (blockCutoff L Z t)) :
     globalBlockMap L Z x t = 0 ∧
@@ -240,7 +240,7 @@ theorem block_eq_zero_of_notMem_tsupport
 theorem globalBlockMap_scaleBlock_eq
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (y : X) :
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (y : X) :
     globalBlockMap L Z y (scaleBlockTag L Z) = WithLp.toLp 2 (0, ρ y) := by
   change WithLp.toLp 2 ((ρ y * 1) • (0 : ℝ²), ρ y * 1) = _
   rw [smul_zero, mul_one]
@@ -248,7 +248,7 @@ theorem globalBlockMap_scaleBlock_eq
 theorem norm_scale_block_sub_le
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) {i x : X}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i)) :
     ‖(ρ i)⁻¹ • globalBlockMap L Z x (scaleBlockTag L Z) - WithLp.toLp 2 (0, 1)‖ ≤ 10 * Λ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
