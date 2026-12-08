@@ -12,7 +12,6 @@ public import DifferentialGeometry.Topology.Covering.CompactLift
 public import DifferentialGeometry.Topology.Covering.Deck
 public import DifferentialGeometry.Topology.Covering.DeckGroup
 public import DifferentialGeometry.Topology.Covering.DeckMonodromy
-public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
 
 @[expose] public section
 

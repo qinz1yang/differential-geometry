@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
-public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
